@@ -18,7 +18,7 @@ export const sparkrayProvider: RegistryEntry = {
   baseUrl: "https://api.sparkray.ai/v1/chat/completions",
   authType: "apikey",
   authHeader: "bearer",
-  defaultContextLength: 1000000,
+  defaultContextLength: 128000,
   passthroughModels: true,
   models: [
     {
