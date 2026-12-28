@@ -314,7 +314,8 @@ test("shared set size includes live REGISTRY and retired Designer + Felo + Qwen 
   // megabrain is retired at its operator's request: its id "megabrain" and alias "mb"
   // leave the REGISTRY walk (607 → 605) and join RUNTIME_RETIRED_PROVIDER_IDS as
   // tombstones (605 → 607), so the count stays and a stale pin still fails closed.
-  assert.equal(RESERVED_PREFIX_COUNT, 607);
+  // Fluence registers id "fluence" and alias "fluence" (one prefix, +1: 607 → 608).
+  assert.equal(RESERVED_PREFIX_COUNT, 608);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("tinycms-web"), true);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("tcw"), true);
   assert.equal(isReservedProviderPrefix(" TCW "), true);
