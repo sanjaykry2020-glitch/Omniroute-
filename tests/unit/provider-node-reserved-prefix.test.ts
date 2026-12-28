@@ -314,7 +314,8 @@ test("shared set size includes live REGISTRY and retired Designer + Felo + Qwen 
   // megabrain is retired at its operator's request: its id "megabrain" and alias "mb"
   // leave the REGISTRY walk (607 → 605) and join RUNTIME_RETIRED_PROVIDER_IDS as
   // tombstones (605 → 607), so the count stays and a stale pin still fails closed.
-  assert.equal(RESERVED_PREFIX_COUNT, 607);
+  // Voight reserves its id and the alias "vgt" (607 → 609).
+  assert.equal(RESERVED_PREFIX_COUNT, 609);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("tinycms-web"), true);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("tcw"), true);
   assert.equal(isReservedProviderPrefix(" TCW "), true);
@@ -389,6 +390,8 @@ test("shared set size includes live REGISTRY and retired Designer + Felo + Qwen 
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("lt"), true);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("martllm"), true);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("mll"), true);
+  assert.equal(RESERVED_PROVIDER_PREFIXES.has("voight"), true);
+  assert.equal(RESERVED_PROVIDER_PREFIXES.has("vgt"), true);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("opencode-server"), true);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("ocs"), true);
   for (const id of ["replicate", "cerebrium", "hetzner", "grokified", "obscurify"]) {
