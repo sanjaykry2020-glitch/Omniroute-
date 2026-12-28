@@ -3819,6 +3819,10 @@ paths:
               properties:
                 enabled:
                   type: boolean
+                requireLossyCompressionHeader:
+                  type: boolean
+                  default: false
+                  description: Require a client opt-in header to run configured lossy compression.
                 defaultMode:
                   type: string
                   enum: [off, lite, standard, aggressive, ultra, rtk, stacked]

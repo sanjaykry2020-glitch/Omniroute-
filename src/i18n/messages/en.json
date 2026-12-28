@@ -9810,6 +9810,8 @@
     "compressionStylesTileTitle": "Output styles",
     "compressionSettingsOutputIntensity": "Output intensity",
     "compressionEffectivePipeline": "Effective pipeline:",
+    "compressionRequireLossyHeader": "Require a client header for lossy compression",
+    "compressionRequireLossyHeaderDesc": "Without this requirement, enabled engines run on ordinary requests. Lossy steps can rewrite messages or shorten tool output. Turn this on to require clients to opt in for those steps.",
     "compressionDerivedOff": "off",
     "compressionDerivedRuns": "runs: {pipeline}",
     "compressionDerivedMode": "mode: {mode}",

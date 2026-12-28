@@ -1,0 +1,1 @@
+- **fix(compression):** Run configured engines when prompt compression is enabled. Operators who want clients to opt into lossy steps can require a request header in Context Settings. Prompt compression still ships off. ([#24558](https://github.com/cheaper-inference/OmniRoute/pull/24558)) — thanks @thomasmaerz
