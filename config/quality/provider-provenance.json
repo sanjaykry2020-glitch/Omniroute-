@@ -1999,6 +1999,19 @@
         "url": "https://dataforseo.com/terms-of-service",
         "checkedAt": "2026-12-24"
       }
+    },
+    {
+      "providerId": "sparkray",
+      "addedOn": "2026-12-26",
+      "discoveredVia": "contributor-pr",
+      "sourceUrl": "https://sparkray.ai/docs/openai-compatible",
+      "checkedAt": "2026-12-26",
+      "checkedExcerpt": "One API and Studio for image, video, audio and language models. Pay as you go from one USD balance, with no subscription.",
+      "tos": {
+        "verdict": "ok",
+        "url": "https://sparkray.ai/legal/terms",
+        "checkedAt": "2026-12-26"
+      }
     }
   ],
   "contributorPending": [
