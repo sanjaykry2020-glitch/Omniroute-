@@ -2043,7 +2043,8 @@
     "telnyx",
     "wavespeed",
     "mistral-vibe",
-    "deepseek-search"
+    "deepseek-search",
+    "anubis-router"
   ],
   "factsByProvider": {
     "nutrient": {

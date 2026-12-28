@@ -314,7 +314,8 @@ test("shared set size includes live REGISTRY and retired Designer + Felo + Qwen 
   // megabrain is retired at its operator's request: its id "megabrain" and alias "mb"
   // leave the REGISTRY walk (607 → 605) and join RUNTIME_RETIRED_PROVIDER_IDS as
   // tombstones (605 → 607), so the count stays and a stale pin still fails closed.
-  assert.equal(RESERVED_PREFIX_COUNT, 607);
+  // Anubis Router reserves its ID and the distinct alias "anubis" (+2: 607 → 609).
+  assert.equal(RESERVED_PREFIX_COUNT, 609);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("tinycms-web"), true);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("tcw"), true);
   assert.equal(isReservedProviderPrefix(" TCW "), true);
@@ -323,6 +324,8 @@ test("shared set size includes live REGISTRY and retired Designer + Felo + Qwen 
   assert.equal(isReservedProviderPrefix(" TASW "), true);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("lunaroute"), true);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("lr"), true);
+  assert.equal(RESERVED_PROVIDER_PREFIXES.has("anubis-router"), true);
+  assert.equal(RESERVED_PROVIDER_PREFIXES.has("anubis"), true);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("mistral-vibe"), true);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("mvibe"), true);
   assert.equal(RESERVED_PROVIDER_PREFIXES.has("rosebud"), true);
