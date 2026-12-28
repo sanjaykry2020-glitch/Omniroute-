@@ -136,6 +136,7 @@ export const IMAGE_ONLY_PROVIDER_IDS = new Set([
   "deepai",
   "deapi",
   "wavespeed",
+  "pixelrouter",
 ]);
 
 export const AGGREGATOR_PROVIDER_IDS = new Set([
@@ -312,6 +313,7 @@ export const VIDEO_PROVIDER_IDS = new Set([
   "novita",
   "deapi",
   "wavespeed",
+  "pixelrouter",
 ]);
 
 // IDE Providers: editors with built-in AI subscription (separate section in UI).

@@ -221,7 +221,7 @@ async function postHandler(request, context) {
 
   await clearErrorAfterMediaSuccess(credentials, "VIDEO", log);
   return successfulMediaGenerationResponse({
-    result: { data: result.data },
+    result: { data: result.data, costUsd: result.costUsd },
     billingMode: "video",
     provider,
     model: body.model,
