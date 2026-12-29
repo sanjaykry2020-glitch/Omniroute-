@@ -439,6 +439,7 @@ import { modapiProvider } from "./registry/modapi/index.ts";
 import { scaledownProvider } from "./registry/scaledown/index.ts";
 import { iteracomputeProvider } from "./registry/iteracompute/index.ts";
 import { bf16Provider } from "./registry/bf16/index.ts";
+import { ainestraProvider } from "./registry/ainestra/index.ts";
 
 export const REGISTRY: Record<string, RegistryEntry> = {
   aimlapi: aimlapiProvider,
@@ -882,4 +883,5 @@ export const REGISTRY: Record<string, RegistryEntry> = {
   iteracompute: iteracomputeProvider,
   nodecode: nodecodeProvider,
   bf16: bf16Provider,
+  ainestra: ainestraProvider,
 };
