@@ -252,6 +252,7 @@ Lakukan NOT jalankan `npm run build` diikuti dengan `npm run build:cli` yang ber
   - Membuka Keluaran GitHub dengan badan changelog
   - Memasang pemasang Electron (jika dibina)
 - [ ] Atau secara manual:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

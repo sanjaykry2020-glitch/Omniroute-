@@ -6,11 +6,13 @@
 
 > **TL;DR** — სამი ბრძანება, ერთი ადგილობრივი საბოლოო წერტილი, ნულოვანი ყოველთვიური გადასახადი. არ არის SaaS ბილინგი, არ არის მრავალბინიანი იზოლაცია, არ არის მასპინძლირებული სწრაფი დამუშავების ჰოპი. თქვენი მოთხოვნები პირდაპირ მიდის თქვენს მიერ არჩეულ პროვაიდერთან.
 
+<!-- -->
+
 > **ვერსიის შენიშვნა:** ეს ნაკადი ვრცელდება** v3.8.51** on. მის მიერ გამოყენებული ორი ფაილი (`docker-compose.selfhost.yml` და `.env.selfhost.example`) არ არის v3.8.50-ში ან რომელიმე უფრო ადრეულ ტეგში. v3.8.50-ზე გამოიყენეთ ერთი კონტეინერის [`docker run` ნაკადი Docker სახელმძღვანელოში](../guides/DOCKER_GUIDE.md#quick-run).
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env      # then edit the 2 lines marked "EDIT ME"
@@ -47,11 +49,11 @@ OmniRoute აგზავნის დახვეწილ `docker-compose.yml`
 
 ## ნაბიჯი 1 — კონფიგურაცია (1 წთ)
 
-ჩამოტვირთეთ ორი თვითმასპინძელი ფაილი ცარიელ დირექტორიაში, ჩამაგრებული გამოშვების ტეგზე და შექმენით თქვენი `.env` შაბლონიდან:
+ჩამოტვირთეთ ორი თვითმმართველი ფაილი ცარიელ დირექტორიაში და შექმენით თქვენი `.env` შაბლონიდან. `main` ფილიალი ფლობს უახლეს გამოცემას:
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env
@@ -84,7 +86,7 @@ docker logs omniroute | grep BOOTSTRAP
 docker compose -f docker-compose.selfhost.yml up -d
 ```
 
-გაიყვანს `cheaperinference/omniroute:latest` (მრავალთაღოვანი AMD64 + ARM64, ~ 530 MB შეკუმშული) და `redis:8.8.5-alpine`, იწყებს ორივეს და ელოდება Redis იყოს ჯანმრთელი აპის ჩატვირთვამდე.
+გაიყვანს `cheaperinference/omniroute:latest` (მრავალთაღოვანი AMD64 + ARM64, ~ 530 MB შეკუმშული) და `redis:8.8.6-alpine`, იწყებს ორივეს და ელოდება Redis იყოს ჯანმრთელი აპის ჩატვირთვამდე.
 
 ### ნაბიჯი 3 — დადასტურება (30 წმ)
 
@@ -102,7 +104,7 @@ docker inspect --format '{{.State.Health.Status}}' omniroute
 http://127.0.0.1:20128
 ```
 
-~ 300 წმ `up -d` ის ფარგლებში საბოლოო წერტილი ხელმისაწვდომია ადგილობრივად და ჯანმრთელობის შემოწმება არის `healthy` — მიღების ზოლი თვითმმართველობის მასპინძლის საკითხიდან.
+~ 300 წმ `up -d` ის ფარგლებში საბოლოო წერტილი ხელმისაწვდომია ადგილობრივად და ჯანმრთელობის შემოწმება არის `healthy` — მიღების ზოლი თვითმმართველობის მასპინძლის ნომრიდან.
 
 ---
 
@@ -183,16 +185,22 @@ TLS / დომენისთვის გაუშვით Caddy ან Traef
 ## მონაცემები, სარეზერვო ასლები და გადატვირთვები
 
 - **დათა რეჟ** : `./data` (შეკვრა-დამონტაჟებული `/app/data` ზე). ყველა SQLite DBs, მიგრაცია, აუდიტის ბილიკი და დაშიფრული პროვაიდერის გასაღები აქ ცხოვრობს.
-- **სარეზერვო ასლები** : SQLite ავტომატური სარეზერვო ასლი ჩართულია ნაგულისხმევად (`DISABLE_SQLITE_AUTO_BACKUP` არ არის დაყენებული → ჩართულია). ხელით სნეფშოტისთვის:
+- **სარეზერვო ასლები** : SQLite ავტომატური სარეზერვო ასლი ჩართულია ნაგულისხმევად (`DISABLE_SQLITE_AUTO_BACKUP` არ არის დაყენებული → ჩართულია). მექანიკური სნეპშოტისთვის:
+
   ```bash
   ./bin/snapshot-data.sh
   ```
+
   აღდგენა `./bin/restore-data.sh` ით.
+
 - **დაფის პაროლის გადატვირთვა** :
+
   ```bash
   docker exec -it omniroute node bin/reset-password.mjs
   ```
+
 - **პოლიტიკის გადატვირთვა** (routing/failover/quota ქარხნულ პარამეტრებზე):
+
   ```bash
   docker exec -it omniroute node bin/restore-policies.sh
   ```
@@ -204,7 +212,7 @@ TLS / დომენისთვის გაუშვით Caddy ან Traef
 <details>
 <summary><code>cp: cannot stat '.env.selfhost.example': No such file or directory</code></summary>
 
-თვითმმართველის ფაილები არ არის თქვენს ამჟამინდელ დირექტორიაში. ჩამოტვირთეთ ისინი ჯერ (იხ. [ნაბიჯი 1](#step-1--configure-1-min) ); ისინი იგზავნება v3.8.51-დან, ამიტომ ტეგით დამაგრებული URLs არ არსებობს v3.8.50 ან უფრო ადრე. v3.8.50-ზე გამოიყენეთ [`docker run` flow](../guides/DOCKER_GUIDE.md#quick-run).
+თვითმმართველის ფაილები არ არის თქვენს ამჟამინდელ დირექტორიაში. ჯერ ჩამოტვირთეთ ისინი (იხ. [ნაბიჯი 1](#step-1--configure-1-min) ). ისინი განკუთვნილია v3.8.51 და მოგვიანებით. v3.8.50-ზე გამოიყენეთ [`docker run` flow](../guides/DOCKER_GUIDE.md#quick-run).
 </details>
 
 <details>

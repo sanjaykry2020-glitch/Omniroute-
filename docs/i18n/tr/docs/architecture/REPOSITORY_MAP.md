@@ -116,7 +116,7 @@ Açıkladıkları kodun yanında iç içe kılavuzlar da mevcuttur: `open-sse/se
 | `eslint.complexity.config.mjs`            | Yalnızca çekirdek `complexity` + `max-lines-per-function` ile bağımsız yapılandırma (testler tarafından kullanılır) |
 | `prettier.config.mjs` / `.prettierignore` | Prettier kuralları ve istisnalar                                                                                    |
 | `.editorconfig`                           | Düzenleyici varsayılanları (2 boşluklu girinti)                                                                     |
-| `.markdownlint.json`                      | Tavsiye niteliğindeki indirim tüyosu (`npm run lint:md`)                                                            |
+| `.markdownlint.json`                      | Tavsiye niteliğinde işaretleme tüyü (`npm run lint:md`), `.markdownlint-cli2.jsonc` atladığı dosyalar               |
 | `.vale.ini`                               | Tavsiye niteliğinde düzyazı tüyü (`npm run lint:prose`), `.vale/` kelime dağarcığı                                  |
 
 ### Testler, değerlendirme ve kapsam
@@ -239,8 +239,8 @@ Yaklaşık 90 alt klasör artı yaklaşık 90 üst düzey modül. Ana gruplar:
 | OAuth ve kimlik bilgileri          | `oauth/` (sağlayıcılar/, hizmetler/, yardımcılar/), `zed-oauth/`, `copilot/`, `cursor/`, `credentialHealth/`        | `resolvePublicCred()` (operatör belgesi, kamuya açıklanmaz)                                                                                    |
 | Güvenlik ve yönetim                | `guardrails/`, `compliance/`, `pii/`, `security/`                                                                   | [GUARDRAILS.md](../security/GUARDRAILS.md), [COMPLIANCE.md](../security/COMPLIANCE.md)                                                         |
 | Temsilci özellikleri               | `a2a/`, `acp/`, `cloudAgent/`, `memory/`, `skills/`, `agentSkills/`                                                 | [AGENT_PROTOCOLS_GUIDE.md](../frameworks/AGENT_PROTOCOLS_GUIDE.md), [MEMORY.md](../frameworks/MEMORY.md), [SKILLS.md](../frameworks/SKILLS.md) |
-| Eklentiler ve hizmetler            | `plugins/`, `services/` (yerleşik hizmet yükleyicileri ve denetleyici)                                              | [PLUGINS.md](../frameworks/PLUGINS.md), [EMBEDDED-SERVICES.md](../frameworks/EMBEDDED-SERVICES.md)                                             |
-| Yönlendirme ve esneklik            | `combos/`, `routing/`, `resilience/`, `reasoningRouting/`, `promptCache/`                                           | [RESILIENCE_GUIDE.md](RESILIENCE_GUIDE.md)                                                                                                     |
+| Eklentiler ve hizmetler            | `plugins/`, `services/` (yerleşik hizmet yükleyicileri ve denetçisi)                                                | [PLUGINS.md](../frameworks/PLUGINS.md), [EMBEDDED-SERVICES.md](../frameworks/EMBEDDED-SERVICES.md)                                             |
+| Yönlendirme ve dayanıklılık        | `combos/`, `routing/`, `resilience/`, `reasoningRouting/`, `promptCache/`                                           | [RESILIENCE_GUIDE.md](RESILIENCE_GUIDE.md)                                                                                                     |
 | Proxy'ler ve ağ oluşturma          | `proxyHealth/`, `proxySubscription/`, `proxyRelay/`, `proxyEvents/`, tünel modülleri                                | [PROXY_GUIDE.md](../ops/PROXY_GUIDE.md), [TUNNELS_GUIDE.md](../ops/TUNNELS_GUIDE.md)                                                           |
 | İşler ve zamanlama                 | `jobs/`, `jobRegistry/`, `warmupScheduler/`                                                                         |                                                                                                                                                |
 | Gözlemlenebilirlik ve dışa aktarma | `monitoring/`, `logExport/`, `webhooks/`, `audit/`, `events/`                                                       | [LOG-EXPORT.md](../frameworks/LOG-EXPORT.md), [WEBHOOKS.md](../frameworks/WEBHOOKS.md)                                                         |
@@ -252,10 +252,10 @@ Bilmeye değer üst düzey modüller:
 
 | Dosya                                                          | Amaç                                                                 |
 | -------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `cacheLayer.ts`, `idempotencyLayer.ts`, `semanticCache.ts`     | Yanıt önbelleğe alma ve geçicilik                                    |
+| `cacheLayer.ts`, `idempotencyLayer.ts`, `semanticCache.ts`     | Yanıt önbelleğe alma ve uyumsuzluk                                   |
 | `webhookDispatcher.ts`                                         | HMAC imzalı web kancası teslimi                                      |
 | `cloudflaredTunnel.ts`, `ngrokTunnel.ts`, `tailscaleTunnel.ts` | Tünel yöneticileri                                                   |
-| `tokenHealthCheck*.ts`, `tokenRefreshCircuit.ts`               | Arka plan kimlik bilgileri sağlık kontrolleri ve yenileme devresi    |
+| `tokenHealthCheck*.ts`, `tokenRefreshCircuit.ts`               | Arka plan kimlik bilgisi sağlık kontrolleri ve yenileme devresi      |
 | `streamingPiiTransform.ts`, `streamingCredentialTransform.ts`  | Akış yanıtı temizleyicileri                                          |
 | `gracefulShutdown.ts`, `serverLifecycle.ts`                    | Süreç yaşam döngüsü                                                  |
 | `*.stub.ts`                                                    | `next.config.mjs` takma adlarla değiştirilen yapı profili taslakları |

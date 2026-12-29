@@ -93,7 +93,11 @@ Content-Type: application/json
 
 > **`X-OmniRoute-Decision` ሲጎድል፡-** ከ 1 ሰከንድ በኋላ መልስ የሌለው የዥረት ጥያቄ (ለአንዳንድ ቀርፋፋ አቅራቢዎች 15 ሴኮንድ እና ለ Claude ኮድ በ `/v1/messages` ላይ) `200` እና keepalive ፍሬሞችን ከወራጅ ምላሾች በፊት ያገኛል፣ ስለዚህ መንገዱን የሚገልጹ ራስጌዎች መላክ አይችሉም። ከ `OMNIROUTE_NONSTREAM_KEEPALIVE_MS` በላይ ለሚጠብቀው የዥረት ያልሆነ ጥያቄም ተመሳሳይ ነው፣ ይህም በነባሪ ጠፍቷል። `X-OmniRoute-Version` በሁለቱም ሁኔታዎች ይላካል.
 
+<!-- -->
+
 > **የጥረት ማሻሻያ፡-** OmniRoute ለ Claude ኢላማ አንድ `reasoning_effort` ሲቀንስ (`max` ወይም `xhigh` ወደ `high` በአምሳያው ላይ ያለ እሱ፣ `minimal` ወደ `none`፣ ማለትም ምንም ማሰብ የለም)፣ ምላሹ `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>` ይይዛል። ጥረቱ እንደተጠየቀው ሲቀመጥ ራስጌው የለም።
+
+<!-- -->
 
 > Nginx ማስታወሻ፡ ከስር ራስጌዎች (ለምሳሌ `x_session_id`) ላይ የምትተማመን ከሆነ `underscores_in_headers on;` አንቃ።
 
@@ -105,7 +109,7 @@ Content-Type: application/json
 
 OmniRoute Anthropic ክስተት ፍሬሞችን ከመልቀቁ በፊት የተጠናቀቀ ምላሽን ያቋቋማል። በተዋቀረው idempotency መስኮት ውስጥ እንደገና መሞከር ተመሳሳዩን ፍሬሞችን፣ መሳሪያ IDs እና በ `X-OmniRoute-Idempotent: true` ያለ ሌላ ሞዴል ትውልድ ማስቆም ይችላል። የማህደረ ትውስታ ደረሰኙ ለተረጋገጠው API ቁልፍ፣ ክፍለ ጊዜ፣ ሞዴል እና ጥያቄ የተገደበ ነው፣ በነባሪ ለአምስት ሰከንድ የሚቆይ (እስከ አንድ ደቂቃ) እና ለአንድ ምላሽ 1 MiB ገደብ አለው። እያንዳንዱ ሂደት እስከ 64 የቅርብ ጊዜ ምላሾችን ይይዛል። የ8 MiB አጠቃላይ በጀት መስኮቱ ካለቀ በኋላ በነባር አስተናጋጆች የተያዙ ቦታዎችን እና ደረሰኞችን ይሸፍናል። የተሰረዘ ወይም ያልተሟላ ምላሽ እንደገና መሞከር ይችላል። ደረሰኙ ባጀት ሲሞላ፣ ተራው አሁንም ይሰራል እና እንደተለመደው ይለቀቃል፣ ነገር ግን OmniRoute ምንም ደረሰኝ አያከማችም፣ ስለዚህ እንደገና መሞከር አዲስ ምላሽ ይፈጥራል። ማንኛውም የመሳሪያ ውፅዓት ከመላኩ በፊት በመጠን ገደቡ ላይ ያለው ምላሽ በስህተት ይዘጋል። መጓጓዣው የራሱን የፒንግ ፒንግ መላክ ይችላል።
 
-ይህ ድጋሚ ማጫወት ብቁ ለሆኑ ቀጥተኛ Gemini ድር ዥረቶች ተፈጻሚ ይሆናል። ምንም መዝገብ የለም፣ መሸጎጫ የለም፣ ምንም ማከማቻ የለም፣ የሂደት ክትትል እና ሚስጥራዊነት-ምላሽ ጭንብል ጥያቄዎች ይህንን ዳግም ማጫወትን ማለፍ። የጥሪው ደንበኛው የትኛውን መሳሪያ እንደሚሠራ አሁንም ይወስናል።
+ይህ ድጋሚ ማጫወት ብቁ ለሆኑ ቀጥተኛ Gemini ድር ዥረቶች ተፈጻሚ ይሆናል። ምንም መዝገብ የለም፣ መሸጎጫ የለም፣ ምንም ማከማቻ የለም፣ የሂደት ክትትል እና ሚስጥራዊነት-ምላሽ ጭንብል ጥያቄዎች ይህን ዳግም ማጫወትን ማለፍ። የጥሪው ደንበኛው አሁንም የትኛውን መሣሪያ እንደሚሠራ ይወስናል።
 
 #### የመለያ መሰካት በጥያቄ
 
@@ -119,8 +123,8 @@ curl http://localhost:20128/v1/chat/completions \
   -d '{"model": "codex/gpt-5.5", "messages": [{"role": "user", "content": "hi"}]}'
 ```
 
-- **መታወቂያውን የት ማግኘት እንደሚቻል።** በዳሽቦርዱ ውስጥ የአቅራቢውን ገጽ ይክፈቱ (** ዳሽቦርድ → አቅራቢዎች → <provider>** ) እና በግንኙነት ረድፍ ላይ የ `xxxxxxxx…` id ቺፕን ጠቅ ያድርጉ — ሙሉ የግንኙነት መታወቂያውን ይቀዳል።
-- **የትኞቹ ጥያቄዎች ያከብራሉ.** ነጠላ ሞዴል ጥያቄዎች (`provider/model`) በ `/v1/chat/completions`፣ `/v1/messages` እና `/v1/responses` ላይ። ኮምቦዎች ራስጌውን ችላ ይሉታል፡ መለያ በእያንዳንዱ ጥምር ደረጃ በምትኩ በደረጃው ግንኙነት በኩል ይሰኩት።
+- **መታወቂያውን የት ማግኘት እንደሚቻል።** በዳሽቦርዱ ውስጥ የአቅራቢውን ገጽ ይክፈቱ (** ዳሽቦርድ → አቅራቢዎች → <provider>** ) እና በግንኙነት ረድፍ ላይ የ `xxxxxxxx…` id ቺፕን ጠቅ ያድርጉ — ሙሉውን የግንኙነት መታወቂያ ይቀዳል።
+- **የትኞቹ ጥያቄዎች ያከብራሉ.** ነጠላ ሞዴል ጥያቄዎች (`provider/model`) በ `/v1/chat/completions`፣ `/v1/messages` እና `/v1/responses` ላይ። ኮምቦዎች የራስጌውን ቸል ይላሉ፡ በእያንዳንዱ ጥምር ደረጃ መለያን በምትኩ በደረጃው ግኑኝነት ይሰኩት። `/v1/audio/transcriptions` ለነጠላ ሞዴል ጥያቄዎችም ያከብረዋል፣በማቀዝቀዝ ላይ ያለ የተሰካ ግንኙነት ፒኑን ካልለቀቀ በስተቀር።
 - **ፒኑ ጥብቅ ነው, ምርጫ አይደለም.** የተሰካው ግንኙነት ብቻ ጥቅም ላይ ይውላል። በጥያቄው ውስጥ አለመሳካት የመለያውን መቀዝቀዝ ይመዘግባል ነገር ግን ያደርጋል** አይደለም** ወደ ተመሳሳዩ አቅራቢ ወደ ወንድም እህት መለያ አሽከርክር።
 - **ማቀዝቀዝ እና ኮታ ፒኑን ይለቃሉ።** የተሰካው ግንኙነት እየቀዘቀዘ፣ በኮታ ተሟጦ ወይም በኮታ ፖሊሲ ሲታገድ፣ በኋላ ጥያቄዎች ልክ እንደ ያልተሰካ ትራፊክ ወደ ሌሎች የአቅራቢው ግንኙነቶች ይመለሳሉ።
 - **ያልታወቁ ወይም የተሰናከሉ መታወቂያዎች አልተሳኩም።** በአቅራቢው ንቁ ገንዳ ውስጥ ያልሆነ መታወቂያ (ተሰርዟል፣ ቦዝኗል፣ ወይም የሌላ አቅራቢ አባል መሆን) ምንም ብቁ መለያ አይተዉም፣ ስለዚህ በጸጥታ ወደ ሌላ ቦታ ከማዞር ይልቅ ጥያቄው አልተሳካም።
@@ -137,13 +141,17 @@ Claude ኮድ ብጁ ራስጌዎችን በ `ANTHROPIC_CUSTOM_HEADERS` ይልካ
 }
 ```
 
-ምንጭ `src/sse/handlers/chat.ts` (ራስጌ ይነበባል)፣ `src/sse/services/auth.ts` እና `src/sse/services/sessionAffinityPin.ts` (የፒን መለቀቅ እና ከገንዳ የጠፋው ቼክ)።
+ምንጭ `src/sse/handlers/chat.ts` (ራስጌ ማንበብ)፣ `src/sse/services/auth.ts` እና `src/sse/services/sessionAffinityPin.ts` (ሚስማር መለቀቅ እና ከመዋኛ ገንዳ የጠፋ ቼክ)።
 
-> **የተጣሉ የጥያቄ መስኮች፡-** ወደ ላይ ያለ 400/422 የጥያቄ መስኮችን ውድቅ ሲያደርግ እና OmniRoute ያለ እነሱ ሲሞክር፣ ምላሹ `X-OmniRoute-Dropped-Fields` በተጣሉ የመስክ ስሞች፣ በነጠላ ሰረዝ የተለዩ እና የተደረደሩ (ለምሳሌ `seed, service_tier`፣ የመልዕክት መስኮች `messages.*.<name>` ያንብቡ) ይይዛል። እሱ ስሞችን ብቻ ይዘረዝራል፣ በጭራሽ ዋጋ የለውም፣ እና ምንም ነገር በማይጣልበት ጊዜ የለም። በዥረት የሚለቀቁ እና የማይለቀቁ ምላሾች ሁለቱም ይሸከማሉ።
+> **የተጣሉ የጥያቄ መስኮች፡-** ወደ ላይ ያለ 400/422 የጥያቄ መስኮችን ውድቅ ሲያደርግ እና OmniRoute ያለ እነሱ ሲሞክር፣ ምላሹ `X-OmniRoute-Dropped-Fields` በተጣሉ የመስክ ስሞች፣ በነጠላ ሰረዝ የተለዩ እና የተደረደሩ (ለምሳሌ `seed, service_tier`፣ የመልዕክት መስኮች `messages.*.<name>` ያንብቡ) ይይዛል። ስሞችን ብቻ ይዘረዝራል፣ በጭራሽ ዋጋ የለውም፣ እና ምንም ነገር ሳይወርድ ሲቀር የለም። በዥረት የሚለቀቁ እና የማይለቀቁ ምላሾች ሁለቱም ይሸከማሉ።
+
+<!-- -->
 
 > **ወጪ ቴሌሜትሪ ራስጌዎች፡-** ያልተለቀቁ የስኬት ምላሾች `X-OmniRoute-*` ወጪ-ቴሌሜትሪ ስብስብ — `X-OmniRoute-Response-Cost` (USD፣ ቋሚ 10 አስርዮሽ፣ `0.0000000000` ለ free/unpriced)፣ `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`፣ `X-OmniRoute-Model`፣ `X-OmniRoute-Provider`፣ `X-OmniRoute-Latency-Ms`፣ `X-OmniRoute-Cache-Hit`፣ እና `X-OmniRoute-Fallback-Attempts` ( > 0 ብቻ) እንዲሁም `X-OmniRoute-Request-Id` እና `X-OmniRoute-Version` ይይዛሉ። እነዚህ በቻት ማጠናቀቂያዎች፣ `/v1/responses`፣ `/v1/messages`፣** እና የመገናኛ ብዙሃን የመጨረሻ ነጥቦች** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations`, እና `/v1/moderations` (ሁልጊዜ `0` ወጪ). የሚዲያ ወጪ የሚሰላው በአንድ ሞዳሊቲ (በምስል፣ በሰከንድ፣ በቁምፊ፣ በፍለጋ ክፍል) ዋጋ ሲገኝ ነው፣ ካልሆነ `0` (ክፍት-ክፍት)።
 
-> **መሸጎጫ-የተመታ ወጪ ትርጉም፡** በትርጓሜ-መሸጎጫ HIT (`X-OmniRoute-Cache-Hit: true`) ላይ ምንም የወዲያ ጥሪ አይደረግም፣ ስለዚህ `X-OmniRoute-Response-Cost` `0.0000000000` ነው (የ** ጭማሪ** ድብደባውን የማገልገል ዋጋ)። የ original/would-have-been ወጪ በ `X-OmniRoute-Cost-Saved` ውስጥ በተናጠል ሪፖርት ተደርጓል። የሂሳብ አከፋፈል ሸማቾች `X-OmniRoute-Response-Cost` መደመር አለባቸው (ምቶች ምንም ዋጋ አይከፍሉም); የመሸጎጫ ትንታኔዎች ድምር `X-OmniRoute-Cost-Saved`.
+<!-- -->
+
+> **መሸጎጫ-የተመታ ወጪ ትርጉም፡** በትርጉም መሸጎጫ HIT (`X-OmniRoute-Cache-Hit: true`) ላይ ምንም የወዲያ ጥሪ አይደረግም፣ ስለዚህ `X-OmniRoute-Response-Cost` `0.0000000000` ነው (የ** ጭማሪ** ድብደባውን የማገልገል ዋጋ)። የ original/would-have-been ወጪ በ `X-OmniRoute-Cost-Saved` ውስጥ በተናጠል ሪፖርት ተደርጓል። የሂሳብ አከፋፈል ሸማቾች `X-OmniRoute-Response-Cost` መደመር አለባቸው (መምታት ምንም ዋጋ የለውም)። የመሸጎጫ ትንታኔዎች ድምር `X-OmniRoute-Cost-Saved`.
 
 ## ልዩ የሚተዳደሩ የክፍለ-ጊዜ ሊዝዎች
 
@@ -638,7 +646,7 @@ curl --fail-with-body "$OMNIROUTE_BASE_URL/v1/music/generations" \
 | POST | `/api/v1/vscode/{token}/api/chat`         | Ollama tokenized ተለዋጭ ስም      |
 | GET  | `/api/v1/vscode/{token}/api/tags`         | Ollama tags ተለዋጭ ስም           |
 
-ሁሉም POST መንገዶች አንድ አይነት ቅርፅ ይከተላሉ `Bearer your-api-key` + በዞድ የተረጋገጠ JSON አካል (`v1RerankSchema`, `v1ModerationSchema`, `v1AudioSpeechSchema`, ወዘተ., `src/shared/validation/schemas.ts` ይመልከቱ). 4xx በሼማ ውድቀት ላይ ተመልሷል።
+ሁሉም POST መንገዶች አንድ አይነት ቅርፅ ይከተላሉ፡- `Bearer your-api-key` + በዞድ የተረጋገጠ JSON አካል (`v1RerankSchema`፣ `v1ModerationSchema`፣ `v1AudioSpeechSchema`፣ ወዘተ፣ `src/shared/validation/schemas.ts` ይመልከቱ)። 4xx በሼማ ውድቀት ላይ ተመልሷል።
 
 `Authorization: Bearer ...` ማያያዝ ለማይችሉ ደንበኞች፣ OmniRoute በ URL ውስጥ API ቁልፎችን በሁለቱም መጠይቅ-ሕብረቁምፊ ተኳሃኝነት (`?token=...`፣ `?apiKey=...`፣ `?api_key=...`፣ `?key=...`) ወይም ከዚህ በታች በተመዘገቡት `/api/v1/vscode/{token}/...` የመጨረሻ ነጥቦችን ይቀበላል።
 
@@ -685,7 +693,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **የአቅራቢ አንጓዎችን ደረጃ ይስጡ፡** `POST /v1/rerank` ወደ OpenAI-ተኳሃኝ የአቅራቢ አንጓዎች (oMLX፣ vLLM፣ Infinity፣ TEI ከጌትዌይ ጀርባ፣…) እንደ `<node-prefix>/<model>` ይመራሉ። Loopback nodes (`localhost`፣ `127.0.0.1`፣ `172.16.0.0/12`) ሁል ጊዜ ብቁ ናቸው፣ እና የአስተናጋጅ ስሞችም እንዲሁ ኦፕሬተሩ በ `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` ውስጥ ይዘረዝራል (ለምሳሌ Docker/Compose አገልግሎት ስም እንደ `http://reranker:8080/v1`፣ እነዚህ በቀጥታ በ `HTTP(S)_PROXY` ወይም በግንኙነት በተሰካ ፕሮክሲ በኩል አይጠሩም)። አንጓዎች በማንኛውም ሌላ አስተናጋጅ — a LAN box ወይም Tailscale peer — ብቁ የሚሆኑት ኦፕሬተሩ የ `RERANK_REMOTE_PROVIDER_NODES` ባህሪ ባንዲራ ሲያነቃ ብቻ ነው።** እና** የመስቀለኛ መንገድ URL አቅራቢውን ወደ ውጪ URL ፖሊሲ (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`) ያልፋል። የማህደረ ትውስታ ኢንጂን ሪራንክ እርምጃ ይህን መንገድ በ loopback ላይ ይጠራዋል፣ ስለዚህ በማስታወሻ ቅንጅቶች ውስጥ `rerankProviderModel` የሚገዛው ተመሳሳይ ህግ ነው።
 >
-> **የአካባቢ አገልጋይ ቅርጾች፡-** መስቀለኛ መንገድ በ `<base>/v1/rerank` እና በ 404, በ `<base>/rerank` (Infinity, TEI) ይባላል. ወደ ላይ ያለው አካል ሁለቱንም የ Cohere/OpenAI ሆሄያት (`documents`, `return_documents`) እና TEI ሆሄ (`texts`, `return_text`) ይሸከማል, እና የላይኛው ምላሽ ወደ Cohere ኤንቨሎፕ የተለመደ ነው: TEI's bare `[{index, score, text}]`, `{results: [{index, score}]}` ከቀጭን መግቢያ መንገዶች, እና Voyage-style `{data: [...]}` ሁሉም በ `{results: [{index, relevance_score, document?}]}` እና በ `top_n` ተደርድረው ወደ ደንበኛ ይመለሳሉ።
+> **የአካባቢ አገልጋይ ቅርጾች፡-** መስቀለኛ መንገድ በ `<base>/v1/rerank` እና በ 404, በ `<base>/rerank` (Infinity, TEI) ይባላል. መንገዱ አስቀድሞ በ `/rerank` ወይም `/reranks` የሚያልቅ መሰረታዊ URL እንደ-is — appending `/v1/rerank` ተብሎ የሚጠራው ሁለት እጥፍ የሆነ መንገድ (`…/v1/reranks/v1/rerank`) ያመነጫል 404s። ወደ ላይ ያለው አካል ሁለቱንም Cohere/OpenAI ሆሄያት (`documents`፣ `return_documents`) እና TEI አጻጻፍ (`texts`፣ `return_text`) ይይዛል፣ እና ወደ ላይ ያለው ምላሽ ወደ Cohere ኤንቨሎፕ የተለመደ ነው TEI's bare `[{index, score, text}]`፣ `{results: [{index, score}]}` ከቀጭን መግቢያ መንገዶች፣ እና Voyage-style `{data: [...]}` ሁሉም በ `{results: [{index, relevance_score, document?}]}` ደርድር ወደ ደንበኛ ይመለሳሉ `top_n`
+
+<!-- -->
 
 > **የአቅራቢ-መስቀለኛ መንገድ ግኝት፡-** በOpenAI-ተኳሃኝ የአቅራቢ መስቀለኛ መንገድ ላይ ያሉ ሞዴሎች በ `GET /v1/models` ውስጥ በመስቀለኛ ቅድመ ቅጥያ ስር ይታያሉ። ምንም የማለቂያ ነጥብ ሜታዳታ የሌላቸው ረድፎች (ለአካባቢው `/v1/models` ዝርዝሮች የተለመደ) የመስቀለኛ መንገድን `apiType` ይወርሳሉ፣ ስለዚህ የ `embeddings` node ሞዴሎች `type: "embedding"` ናቸው እና የ `rerank` መስቀለኛ መንገድ ሞዴሎች ለመወያየት ከመፍታት ይልቅ `type: "rerank"` ናቸው። በተመሳሰለ ወይም በእጅ በተጨመረው ረድፍ ላይ ግልጽ የሆነ `supportedEndpoints` አሁንም ቅድሚያ ይሰጣል።
 
@@ -1508,7 +1518,7 @@ Loopback-ብቻ አስተዳደር መንገድ (አስተዳዳሪ auth)። የ
 
 ---
 
-## የድምጽ ቅጂ ወደ ጽሑፍ መቀየር
+## የድምጽ ቅጂ
 
 ```bash
 POST /v1/audio/transcriptions
@@ -1516,64 +1526,39 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-የተዋቀረ ማንኛውንም STT አቅራቢ በመጠቀም የድምጽ ፋይሎችን ወደ ጽሑፍ ይቀይሩ። የመጀመሪያው የመንገድ
-ክፍል ቤተኛውን አቅራቢ ይመርጣል (`openai/…`, `deepgram/…`)። የሌላ አቅራቢን ሞዴል
-እንደገና የሚያቀርቡ ጌትዌዮች ብቁ መለያ ይጠቀማሉ
-(`openrouter/deepgram/nova-3`)።
+ማንኛውንም የተዋቀሩ STT አቅራቢን በመጠቀም የድምጽ ፋይሎችን ገልብጥ። የመጀመሪያው መንገድ ክፍል ቤተኛ አቅራቢውን ይመርጣል (`openai/…`, `deepgram/…`). የሌላ ሻጭ ሞዴልን እንደገና ወደ ውጭ የሚልኩ መግቢያ መንገዶች ብቁ የሆነ መታወቂያ (`openrouter/deepgram/nova-3`) ይጠቀማሉ።
 
-በ**Speech to Text** ትር ውስጥ **Codex Transcribe (OAuth)** ይምረጡ፣ ወይም
-`model=cx/transcribe` ይላኩ (`codex/transcribe` እንዲሁ ይሰራል)። OmniRoute
-ነባር የCodex OAuth ግንኙነትን እንደገና ይጠቀማል እና ቀረጻውን ወደ ChatGPT የውስጥ
-የቅጂ መቀየሪያ መጨረሻ ነጥብ ይልካል።
+ይምረጡ**Codex ግልባጭ (OAuth)** በውስጡ** ለጽሑፍ ንግግር** ትር፣ ወይም `model=cx/transcribe` ላክ (`codex/transcribe` እንዲሁ ይሰራል)። OmniRoute ያለውን Codex OAuth ግንኙነት እንደገና ይጠቀማል እና ቅጂውን ወደ ChatGPT ውስጣዊ ግልባጭ የመጨረሻ ነጥብ ይልካል።
 
-> **ይፋዊ ያልሆነ መጨረሻ ነጥብ።** ይህ በOpenAI የተመዘገበ API አይደለም። ድምጹ ወደ
-> OpenAI የሚላከው በCodex OAuth መለያ ስር ነው (በግንኙነቱ በተዋቀረው ፕሮክሲ በኩል)፣ እና
-> መጨረሻ ነጥቡ ያለ ማስታወቂያ ሊቀየር ወይም መስራቱን ሊያቆም ይችላል። ይህ በሞዴል ብቻ
-> የሚነቃ አማራጭ ነው፦ `cx/transcribe` በራስ-ሰር በጭራሽ አይመረጥም። ወደ OpenAI
-> ለመላክ ፈቃድ ላላችሁባቸው ድምጾች ብቻ ይጠቀሙበት።
+> **ኦፊሴላዊ ያልሆነ የመጨረሻ ነጥብ።** ይህ የተመዘገበ OpenAI API አይደለም። ኦዲዮው ወደ OpenAI በ Codex OAuth መለያ (በግንኙነቱ የተዋቀረ ፕሮክሲ በኩል) ይላካል፣ እና የመጨረሻው ነጥብ ያለማሳወቂያ ሊቀየር ወይም መስራት ሊያቆም ይችላል። መርጦ መግባቱ በሞዴል ብቻ ነው `cx/transcribe` በጭራሽ በራስ አልተመረጠም። ወደ OpenAI ለመላክ ስልጣን ለተሰጠው ድምጽ ብቻ ይጠቀሙበት።
 
-ይህ ሞዴል እስከ 25 MiB እና 120 ሰከንድ የሚደርስ multipart `file` ይቀበላል። አማራጩ
-`response_format` `json` (ነባሪ፣ `text` መስክ ያለው) ወይም `text` ነው። ቋንቋ፣
-ጥያቄዎች፣ የጊዜ ማህተሞች እና የንዑስ ርዕስ ቅርጸቶች አይደገፉም። FFmpeg ድምጹን
-በአካባቢው ወደ mono 16 kHz PCM16 WAV ይቀይራል። FFmpeg በ`PATH` ላይ መኖር አለበት፦ ነባሪው Docker
-ምስል ይህን አያካትትም፣ ስለዚህ በ`--build-arg OMNIROUTE_INSTALL_FFMPEG=1` ይገንቡ።
-FFmpeg ከሌለ ጥያቄው በ503 ይከሽፋል።
+ይህ ሞዴል ባለብዙ ክፍል `file` እስከ 25 MiB እና 120 ሰከንድ ይቀበላል። የአማራጭ `response_format` `json` (ነባሪ፣ ከ `text` መስክ ጋር) ወይም `text` ነው። ቋንቋ፣ መጠየቂያዎች፣ የጊዜ ማህተሞች እና የትርጉም ጽሑፎች አይደገፉም። FFmpeg ኦዲዮውን በአካባቢው ወደ ሞኖ 16 kHz PCM16 WAV ይለውጠዋል። FFmpeg በ `PATH` ላይ መሆን አለበት፡ ነባሪ Docker ምስል አያካትትም ስለዚህ በ `--build-arg OMNIROUTE_INSTALL_FFMPEG=1` ይገንቡ። ያለ FFmpeg ጥያቄው በ 503 አይሳካም.
 
-**ጥያቄ፦**
+**ጥያቄ፡-**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-**ምላሽ፦**
+**ምላሽ፡-**
 
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**የሞዴል መለያ ምሳሌዎች፦** `openai/whisper-1` (የOpenAI ቁልፍ ያስፈልጋል)፣
-`openrouter/deepgram/nova-3` (የOpenRouter ቁልፍ ያስፈልጋል)፣
-`deepgram/nova-3` (ቤተኛ የDeepgram ቁልፍ ያስፈልጋል)። ብቻውን የሚጠቀም
-`deepgram/nova-3` ጥያቄ **OpenRouterን አይጠቀምም**።
+**ምሳሌ መታወቂያዎች፡-** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. ቅድመ ቅጥያው አቅራቢውን ይመርጣል. ያ አገልግሎት አቅራቢ ቁልፍ ከሌለው ጥያቄው ተመሳሳዩን ሞዴል ወደ ሚዘረዘረው እና የእርስዎ API ቁልፍ የማይዘጋው ወደ መጀመሪያው የተገናኘው አቅራቢ ይሄዳል፣ ስለዚህ `deepgram/nova-3` ቁልፍ ካለው ብቻ OpenRouter በኩል ያልፋል OpenRouter ለብጁ አቅራቢ የሚሆን ኦዲዮ ከዚያ አቅራቢ ጋር ይቆያል።
 
-**የሚደገፉ ቅርጸቶች፦** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
+**የሚደገፉ ቅርጸቶች፡** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`)፦** በGemini Live
-WebSocket ላይ የፋይል-ሁነታ የቅጂ መቀየር (የGemini API ቁልፍ ያስፈልጋል)። ሰቀላው በ`ffmpeg`
-ወደ 16 kHz mono PCM ይቀየራል (`PATH` ላይ መኖር አለበት፣ ፋይሉ ቀድሞውኑ 16 kHz mono PCM WAV ካልሆነ በስተቀር)፣
-ወደ ክፍለ ጊዜው ይለቀቃል እና የመጨረሻው ጽሑፍ እንደ `{ "text": "..." }` ይመለሳል። አማራጭ
-`language` እና `prompt` የቅጽ መስኮች ወደ ፊት ይተላለፋሉ። ገደቦች፦ ከ25 MiB በላይ የሆኑ ሰቀላዎች ወይም
-ከ10 ደቂቃ በላይ የሚረዝም የተፈታ ድምጽ በ`413` ምላሽ ይሰጣሉ፤ ከ60 ሰከንድ በላይ የሚሰራ
-ልወጣ ይቋረጣል እና በ`504` ምላሽ ይሰጣል። የAPI ቁልፉ የሚላከው በ`x-goog-api-key` ራስጌ
-ብቻ ነው፣ በWebSocket URL ውስጥ በጭራሽ አይላክም።
+**OpenAI (`openai/gpt-transcribe`፣ `openai/whisper-1`):** የ `json` ቅርጸትን በ `gpt-transcribe` ተጠቀም። ተደጋጋሚ `languages[]` እና `keywords[]` ቅጽ መስኮች ይወስዳል; አንድ ነጠላ `language` እንደ `languages[]` ይተላለፋል። ለጊዜ ማህተሞች፣ `verbose_json`፣ `srt` ወይም `vtt`፣ `whisper-1` ይጠቀሙ፣ OpenAI በ2027-02-26 ከ `/v1/audio/translations` ጋር ይዘጋል።
+
+**Gemini ቀጥታ (`gemini/gemini-3.5-transcribe-live`):** የፋይል-ሞድ ግልባጭ በ Gemini ቀጥታ WebSocket (የ Gemini API ቁልፍ ያስፈልገዋል)። ሰቀላው ወደ 16 kHz ሞኖ PCM በ `ffmpeg` (በ `PATH` ላይ መሆን አለበት፣ ፋይሉ ቀድሞውኑ 16 kHz ሞኖ PCM WAV ካልሆነ በስተቀር) ወደ ክፍለ-ጊዜው ይለቀቃል እና የተጠናቀቀው ጽሑፍ `{ "text": "..." }` ሆኖ ይመለሳል። አማራጭ `language` እና `prompt` ቅጽ መስኮች ተላልፈዋል። ገደቦች፡ ከ25 MiB በላይ የሚሰቀሉ ወይም ከ10 ደቂቃ በላይ የሚረዝሙ ዲኮድ የተደረገ ኦዲዮ `413` መልስ; ከ60 ሰከንድ በላይ የሚፈጅ ልወጣ ተገድሎ `504` ይመልሳል። የ API ቁልፉ የሚላከው በ `x-goog-api-key` ራስጌ ብቻ ነው፣ በጭራሽ በ WebSocket URL ውስጥ።
 
 ---
 
@@ -1675,7 +1660,9 @@ Content-Type: application/json
 
 > **የመርሃግብር ማስታወሻዎች** (`setBudgetSchema`): `apiKeyId` ያስፈልጋል; ቢያንስ አንዱ `dailyLimitUsd`፣ `weeklyLimitUsd` ወይም `monthlyLimitUsd` ከዜሮ በላይ መሆን አለበት። አማራጭ መስኮች `warningThreshold` (0–1)፣ `resetInterval` (`daily` | `weekly` | `monthly`)፣ `resetTime` (`HH:MM`)። የቅርስ `{keyId, limit, period}` ቅርፅ `400 Bad Request` ይመልሳል።
 
-> ከዜሮ በላይ ያለው እያንዳንዱ ገደብ በራሱ ጊዜ (ቀን፣ ሳምንት ከሰኞ ጀምሮ፣ የቀን መቁጠሪያ ወር፣ UTC፣ በ `resetTime` የተለወጠ) ተፈጻሚ ይሆናል። `resetInterval` ማጠቃለያው እና የማስጠንቀቂያው ሪፖርት የተደረገበትን ጊዜ ይመርጣል። አንድ የቆየ ህግ አሁንም ከላይ ይተገበራል `resetInterval` `weekly` ወይም `monthly` ሲሆን እና የወቅቱ ገደብ ዜሮ ሲሆን `dailyLimitUsd` እንዲሁ ከጠቅላላው የወር አበባ ወጪ ጋር ይጣራል። ውድቅ የተደረገ ጥያቄ `Retry-After` እምቢ ያለውን ገደብ ዳግም ማስጀመር ነው። ብዙ ሲያደርጉ, የቅርብ ጊዜ.
+<!-- -->
+
+> ከዜሮ በላይ ያለው እያንዳንዱ ገደብ በራሱ ጊዜ (ቀን፣ ሳምንት ከሰኞ ጀምሮ፣ የቀን መቁጠሪያ ወር፣ UTC፣ በ `resetTime` የተለወጠ) ተፈጻሚ ነው። `resetInterval` ማጠቃለያው እና የማስጠንቀቂያው ሪፖርት የተደረገበትን ጊዜ ይመርጣል። አንድ የቆየ ህግ አሁንም ከላይ ይተገበራል `resetInterval` `weekly` ወይም `monthly` ሲሆን እና የወቅቱ ገደብ ዜሮ ሲሆን `dailyLimitUsd` እንዲሁ ከጠቅላላው የወር አበባ ወጪ ጋር ይጣራል። ውድቅ የተደረገ ጥያቄ `Retry-After` እምቢ ያለውን ገደብ ዳግም ማስጀመር ነው። ብዙ ሲያደርጉ, የቅርብ ጊዜ.
 
 ## የቶከን ገደቦች
 
@@ -2195,40 +2182,42 @@ devin-cli፣ ወዘተ) ያስተዳድሩ። ሙሉውን ዝርዝር ለማ�
 
 ---
 
-## የማስታወሻ ስርዓት
+## የማህደረ ትውስታ ስርዓት
 
-ዘላቂ ማስታወሻን ያስተዳድሩ (FTS5 + የቬክተር ኢምቤዲንጎች)።
+የማያቋርጥ ማህደረ ትውስታን ያቀናብሩ (FTS5 + የቬክተር መክተቻዎች)።
 
-| ዘዴ     | ዱካ                 | መግለጫ                                                           |
+| ዘዴ     | መንገድ               | መግለጫ                                                           |
 | ------ | ------------------ | -------------------------------------------------------------- |
-| GET    | `/api/memory`      | የማስታወሻ ግቤቶችን ይዘርዝሩ (በወሰን፣ በአይነት፣ በፍለጋ ጥያቄ ያጣሩ)                 |
-| POST   | `/api/memory`      | አዲስ የማስታወሻ ግቤት ይፍጠሩ — አካል፦ `{scope, type, content, metadata?}` |
-| GET    | `/api/memory/[id]` | የተወሰነ የማስታወሻ ግቤት ያግኙ                                           |
-| PUT    | `/api/memory/[id]` | የማስታወሻ ግቤትን ያዘምኑ                                               |
-| DELETE | `/api/memory/[id]` | የማስታወሻ ግቤትን ይሰርዙ                                               |
-| GET    | `/api/memory?q=`   | ማስታወሻን ይፈልጉ (FTS5 + ቬክተር) — ስታቲስቲክሶች በዚያው ምላሽ ውስጥ ይካተታሉ        |
+| GET    | `/api/memory`      | የማህደረ ትውስታ ምዝግቦችን ይዘርዝሩ (በስፋት፣ በአይነት፣ በፍለጋ መጠይቅ አጣራ)           |
+| POST   | `/api/memory`      | አዲስ የማስታወሻ ግቤት — አካል ይፍጠሩ `{scope, type, content, metadata?}`  |
+| GET    | `/api/memory/[id]` | የተወሰነ የማህደረ ትውስታ ግቤት ያግኙ                                       |
+| PUT    | `/api/memory/[id]` | የማህደረ ትውስታ ግቤት ያዘምኑ                                            |
+| DELETE | `/api/memory/[id]` | የማህደረ ትውስታ ግቤት ሰርዝ                                             |
+| GET    | `/api/memory?q=`   | የፍለጋ ማህደረ ትውስታ (FTS5 + vector) — ስታቲስቲክስ በተመሳሳይ ምላሽ ውስጥ ተካትቷል። |
 
-**ማረጋገጫ፦** የአስተዳደር ክፍለ ጊዜ ወይም በአስተዳደር ወሰን የተገደበ የAPI ቁልፍ ያስፈልጋል።
+**ማረጋገጫ፡** የአስተዳደር ክፍለ ጊዜ ወይም አስተዳደር-ወሰን API ቁልፍ ያስፈልገዋል።
 
 ---
 
-## የዌብሁክ አገልግሎቶች
+<a id="webhooks-1"></a>
 
-ለክስተቶች የዌብሁክ ምዝገባዎችን ያስተዳድሩ።
+## Webhook የደንበኝነት ምዝገባዎች እና መላኪያዎች
 
-| ዘዴ     | ዱካ                              | መግለጫ                                                       |
-| ------ | ------------------------------- | ---------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | ሁሉንም የዌብሁክ ምዝገባዎች ይዘርዝሩ                                    |
-| POST   | `/api/webhooks`                 | የዌብሁክ ምዝገባ ይፍጠሩ — አካል፦ `{url, events[], secret?, active?}` |
-| GET    | `/api/webhooks/[id]`            | የተወሰነ የዌብሁክ ምዝገባ ያግኙ                                       |
-| PUT    | `/api/webhooks/[id]`            | የዌብሁክ ምዝገባን ያዘምኑ                                           |
-| DELETE | `/api/webhooks/[id]`            | የዌብሁክ ምዝገባን ይሰርዙ                                           |
-| GET    | `/api/webhooks/[id]/deliveries` | የዌብሁክ የማድረስ ታሪክን ይዘርዝሩ (የስኬት/ውድቀት መዝገብ)                    |
-| POST   | `/api/webhooks/[id]/test`       | የሙከራ ክስተትን ወደ ዌብሁክ ይላኩ                                     |
+ለክስተቶች የድር መንጠቆ ምዝገባዎችን ያስተዳድሩ።
 
-**ማረጋገጫ፦** የአስተዳደር ክፍለ ጊዜ ያስፈልጋል።
+| ዘዴ     | መንገድ                            | መግለጫ                                                                 |
+| ------ | ------------------------------- | -------------------------------------------------------------------- |
+| GET    | `/api/webhooks`                 | ሁሉንም የድር መንጠቆ ምዝገባዎችን ይዘርዝሩ                                          |
+| POST   | `/api/webhooks`                 | የድር መንጠቆ የደንበኝነት ምዝገባ — አካል ይፍጠሩ `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | የተወሰነ የድር መንጠቆ ምዝገባ ያግኙ                                              |
+| PUT    | `/api/webhooks/[id]`            | የድር መንጠቆ ምዝገባን ያዘምኑ                                                  |
+| DELETE | `/api/webhooks/[id]`            | የድር መንጠቆ ምዝገባን ሰርዝ                                                   |
+| GET    | `/api/webhooks/[id]/deliveries` | ለድር መንጠቆ (success/failure log) የመላኪያ ታሪክ ይዘርዝሩ                       |
+| POST   | `/api/webhooks/[id]/test`       | የሙከራ ክስተት ወደ የድር መንጠቆ ይላኩ።                                           |
 
-ስለ ሙሉ የክስተት አይነቶች [የዌብሁክ ማዕቀፍ](../frameworks/WEBHOOKS.md) ይመልከቱ።
+**ማረጋገጫ፡** የአስተዳደር ክፍለ ጊዜ ያስፈልገዋል።
+
+ለሙሉ የክስተት ዓይነቶች [Webhooks Frameworkን](../frameworks/WEBHOOKS.md) ይመልከቱ።
 
 ---
 

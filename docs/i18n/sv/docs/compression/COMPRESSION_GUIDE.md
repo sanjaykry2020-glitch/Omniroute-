@@ -186,18 +186,18 @@ Med Stacked:       10K-2.5K tokens skickade     (78-95% berättigat intervall f�
 
 ## Konfiguration
 
-### Instrumentpanel
+### Instrumentbräda
 
 Navigera till `Dashboard → Context & Cache`:
 
-- **Caveman** — val av läge, språkpaket, förhandsgranskning och globala standardvärden
-- **RTK** — förhandsgranskning av kommandofilter, RTK-säkerhetsinställningar och filterkatalog
-- **Compression Combos** — namngivna motorpipelines som tilldelats routningskombinationer
-- **Auto-Trigger Threshold** — aktiverar komprimering automatiskt när antalet token överskrider tröskelvärdet
+- **Grottman** — -lägesval, språkpaket, förhandsvisning och globala standardinställningar
+- **RTK** — kommando-filter förhandsgranskning, RTK säkerhetsinställningar och filterkatalog
+- **Kompressionskombinationer** — namngivna motorrörledningar tilldelade routingkombinationer
+- **Auto-trigger tröskel** — aktiverar automatiskt komprimering när tokenantalet överstiger tröskeln
 
-### Åsidosättning per kombination
+### Per-Combo Override
 
-I `Dashboard → Context & Cache → Compression Combos` tilldelar du en komprimeringskombination till en routningskombination:
+I `Dashboard → Context & Cache → Compression Combos`, tilldela en kompressionskombination till en routingkombination:
 
 ```txt
 Combo: "free-tier-fallback"
@@ -208,49 +208,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-Detta låter dig använda staplad komprimering med kostnadsfria kodningsleverantörer och samtidigt behålla lite-läget för betalda prenumerationer.
+Detta låter dig använda staplad komprimering på free/coding leverantörer samtidigt som du behåller lite-läge på betalprenumerationer.
 
-Denna tilldelning av "Per-Combo Override" är en annan inställning än åsidosättningen av **komprimeringsläget för routningskombinationen** (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — fältets schema accepterar även `rtk`, `stacked` och `omniglyph`) — den åsidosättningen väljer inte en namngiven pipeline för komprimeringskombinationen, utan anger endast fältet `compressionMode` som används av `resolveCompressionPlan`. Den kan ställas in antingen på kombinationskortet (`Dashboard → Combos`) eller, sedan #6760, per routningskombination i listan "Assign to routing" på `Dashboard → Context & Cache → Compression Combos`, precis bredvid kryssrutan för pipeline-tilldelning som dokumenteras ovan. Båda gränssnitten sparar via samma `PUT /api/combos/{id}`-slutpunkt.
+Denna "Per-Combo Override"-tilldelning är en annan kontroll än** routing-combo komprimeringsläge** åsidosätt (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — fältets schema accepterar också `rtk`, `stacked` och `omniglyph`) — den åsidosättningen väljer inte en namngiven kompressionskombo-pipeline; den ställer bara in `compressionMode` -fältet som konsulteras av `resolveCompressionPlan`. Det kan ställas in antingen på kombinationskortet (`Dashboard → Combos`) eller, eftersom #6760, per routingkombination i listan "Tilldela till routing" på `Dashboard → Context & Cache → Compression Combos`, precis bredvid pipeline-tilldelningskryssrutan som dokumenterats ovan. Båda ytorna kvarstår genom samma `PUT /api/combos/{id}` slutpunkt.
 
-### Åsidosättning per begäran
+### Åsidosättande per begäran
 
-Skicka begärandehuvudet `x-omniroute-compression` för att åsidosätta komprimeringsplanen för en enskild begäran. Det har högst prioritet — det åsidosätter åsidosättningen för routningskombinationen, den aktiva profilen, automatisk aktivering och standardvärdet i panelen. Okända värden ignoreras (begäran avvisas aldrig), och den globala huvudbrytaren gäller fortfarande för allt: när komprimering är globalt avstängd kan rubriken inte aktivera den. Värden:
+Skicka `x-omniroute-compression` -förfrågningshuvudet för att åsidosätta komprimeringsplanen för en enda begäran. Den har den högsta prioritet — den slår överstyrningen av routing-combo, den aktiva profilen, auto-triggern och panelens standard. Okända värden ignoreras (begäran avvisas aldrig) och den globala huvudomkopplaren spärrar fortfarande allt: när komprimering är avstängd globalt kan inte headern slå på den. Värden:
 
-| Värde         | Effekt                                                                                                         |
-| ------------- | -------------------------------------------------------------------------------------------------------------- |
-| `off`         | Ingen komprimering för denna begäran.                                                                          |
-| `default`     | Den panelhärledda standardprofilen (ignorerar den aktiva profilen). Förlustbringande motorer lämnas avstängda. |
-| `safe`        | Samma som om rubriken utelämnas.                                                                               |
-| `allow-lossy` | Behåller operatörens plan för denna begäran, inklusive sammanfattningar, relevansfilter och stilomskrivningar. |
-| `engine:<id>` | En enskild motor när den är aktiverad, till exempel `engine:rtk`. Detta är opt-in per begäran för den motorn.  |
-| `<combo>`     | En namngiven kombination, som först matchas efter namn (skiftlägesokänsligt) och därefter efter id.            |
+| Värde         | Effekt                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------ |
+| `off`         | Ingen komprimering för denna begäran.                                                                  |
+| `default`     | Den panelhärledda standardprofilen (ignorerar den aktiva profilen). Förlustiga motorer är avstängda.   |
+| `safe`        | Samma som att utelämna rubriken.                                                                       |
+| `allow-lossy` | Behåll denna begärans operatörsplan, inklusive sammanfattningar, relevansfilter och stilomskrivningar. |
+| `engine:<id>` | En enda motor när den är aktiverad, t.ex. `engine:rtk`. Detta är opt-in per begäran för den motorn.    |
+| `<combo>`     | En namngiven kombination, matchad av namn (okänslig för skiftlägen) först, sedan med id.               |
 
-Utan `allow-lossy`, `engine:<id>` eller en namngiven kombination tillämpas inga förlustbringande motorer. När ett förlustbringande standardvärde, en automatisk aktivering eller en routningsåtsidosättning nedgraderas behåller OmniRoute de identifierade förlustfria stegen från den konfigurerade staplade pipelinen, i konfigurerad ordning. Den faller endast tillbaka till `session-dedup → lite` när inget konfigurerat förlustfritt steg överlever.
+Utan `allow-lossy`, `engine:<id>` eller en namngiven combo tillämpas inte förlustmotorer. När en förlustlös standard, auto-trigger eller routing åsidosätts nedgraderas, behåller OmniRoute de erkända förlustfria stegen från den konfigurerade staplade pipelinen i konfigurerad ordning. Det faller tillbaka till `session-dedup → lite` endast när inget konfigurerat förlustfritt steg överlever.
 
-Förhandsgranskningen **Effective pipeline** i panelen Settings visar den normala planen i viloläge. När en automatisk aktivering kan köras visar samma förhandsgranskning även den villkorliga effektiva pipelinen, så att panelen och körningens upplösning utan rubrik förblir samordnade.
+Panelen Inställningar** Effektiv pipeline** förhandsgranskning visar den vanliga viloplanen. När en automatisk utlösare kan köras visar samma förhandsgranskning också dess villkorade effektiva pipeline så att panelen och den headerlösa körtidsupplösningen förblir i linje.
 
-Den tillämpade planen återspeglas i svarsrubriken `X-OmniRoute-Compression: <mode>; source=<source>`, där `<source>` är ett av `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` eller `off`.
+Den tillämpade planen ekas tillbaka i `X-OmniRoute-Compression: <mode>; source=<source>` -svarshuvudet, där `<source>` är en av `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` eller `off`.
 
 ### API
 
 ```bash
-# Hämta komprimeringsinställningar
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# Uppdatera komprimeringsinställningar
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# Förhandsgranska en specifik RTK-/staplad nyttolast
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# Lista RTK-filterpaket
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# Testa RTK direkt med valfria kommandometadata
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -465,7 +465,7 @@ Idempotenskontrollen körs innan innehållsförbikopplingen. Om `[OmniRoute Outp
 När förbikopplingen släpper igenom en sväng med meddelanden, använder `placeSystemInstruction()` den första matchande platsen:
 
 1. Ett ledande systemmeddelande med stränginnehåll: blocket läggs till efter dess text.
-2. `system` -fältet på översta nivån: blocket läggs till efter texten i en sträng, eller läggs till som ett nytt textblock till en innehållsblockmatris.
+2. `system` -fältet på översta nivån: blocket läggs till efter texten i en sträng, eller läggs till som ett nytt textblock i en innehållsblockmatris.
 3. Det första senare systemmeddelandet med stränginnehåll: blocket läggs till efter dess text.
 4. En cachebar Claude Messages-begäran utan en systemprompt, med `cacheStableDecision` aktiverat: det nya `system` -fältet på toppnivå behåller blocket i prefixet.
 5. En cachebar chattavslutningsbegäran utan systemprompt, med `cacheStableDecision` aktiverat: ett ledande systemmeddelande håller blocket på samma position.
@@ -486,7 +486,7 @@ I instrumentpanelen:** Kompressionskontext → Kompressionsinställningar** (`/d
 }
 ```
 
-Back-compat: medan `outputStyles` är tom, mappas den äldre `cavemanOutputMode.enabled` -inställningen till `terse-prose` vid `cavemanOutputMode.intensity`. Blocket börjar sedan med `[OmniRoute Output Styles]` markören, där den äldre `applyCavemanOutputMode()` injektorn skrev `[OmniRoute Caveman Output Mode]`. Under markören matchar texten den äldre injektionen i en, pt-BR, es, de, fr, it, ru, id och vi; i ja och zh har det ett extra mellanslag före gränssatsen. `terse-prose` översätts till pt-BR, es, de, fr, it, ru, zh, ja, id och vi, så en begäran vars lösta språk är `hu` får den engelska texten där den äldre injektorn använde sin ungerska.
+Back-compat: medan `outputStyles` är tom, mappas den äldre `cavemanOutputMode.enabled` -inställningen till `terse-prose` vid `cavemanOutputMode.intensity`. Blocket börjar sedan med `[OmniRoute Output Styles]` markören, där den äldre `applyCavemanOutputMode()` injektorn skrev `[OmniRoute Caveman Output Mode]`. Under markören matchar texten den äldre injektionen i en, pt-BR, es, de, fr, it, ru, id och vi; i ja och zh har det ett extra mellanslag före gränssatssatsen. `terse-prose` översätts till pt-BR, es, de, fr, it, ru, zh, ja, id och vi, så en begäran vars lösta språk är `hu` får den engelska texten där den äldre injektorn använde sin ungerska.
 
 Val av utdataspråk (`resolveOutputStyleLanguage()` i `outputStyles/apply.ts`): med `languageConfig.enabled` på, samplar `autoDetect` mänsklig användartext från `messages` eller Responses `input` och kör Caveman-motorns språkdetektor (`detectCompressionLanguage()`). Den läser den senaste textbärande användarprompten, eller den första på en cachebar begäran när `cavemanOutputMode.cacheStableDecision` är på. Detektorn returnerar `zh` för text med Han-tecken och ingen kana; annars returnerar den den av `it`, `pt-BR`, `es`, `de`, `fr`, `ru`, `ja`, `hu` och `id` som har flest ledtrådsmatchningar, och `en` när ingen matchar — -text den inte kan klassificera får engelska, aldrig `defaultLanguage`, och `vi` upptäcks aldrig även om stilarna skickas med `vi`. När begäran inte har någon mänsklig användartext, eller med `autoDetect` av, gäller `defaultLanguage`, sedan engelska. Med `languageConfig.enabled` av, är språket engelska — såvida inte en kompressionskombination gäller för begäran (en kombination som är tilldelad förfrågans routingkombination, eller standardkompressionskombinationen chatCore faller tillbaka till för den inbyggda staplade pipelinen): applicering av en kombination aktiverar `languageConfig.enabled` för den begäran och ställer in paketet `defaultLanguage` 's språket från det ena värdet för det. combo's packs, annars kombons första pack, som standard är `en`), medan den sparade `autoDetect` (på som standard) fortfarande gäller. Caveman-inmatningsmotorn väljer sitt regelpaketspråk olika — per textdel och, med autodetektering avstängd, gated on `enabledPacks`.
 
@@ -496,11 +496,11 @@ Stilen × språkmatrisen är fäst av `tests/unit/compression/output-styles-i18n
 
 `compressToolResult()` i `open-sse/services/compression/toolResultCompressor.ts` komprimerar verktygsresultattext med** 5 strategier** . Den provar dem i denna ordning, och den första aktiverade strategin vars kontroll matchar innehållet avgör resultatet:
 
-1. **`fileContent`** : innehåll av 3 eller fler rader där minst en rad, ignorerar inledande indrag, börjar med `import `, `export `, `function `, `class `, `const `, `let `, `var ` eller `return ` (nyckelordet plus ett mellanslag), eller med `if`, `for` eller `while` följt av `(` eller ` (` 5 första raderna 20, håll raden mitten markerad.
+1. **`fileContent`**: content of 3 or more lines in which at least one line, ignoring leading indentation, starts with `import`, `export`, `function`, `class`, `const`, `let`, `var` or `return` (the keyword plus a space), or with `if`, `for` or `while` followed by `(` or a space followed by `(`, keeps its first 20 and last 5 lines, with the elided middle marked.
 2. **`grepSearch`** : innehåll med minst en rad av formen `<path>:<digits>:`, där texten före det första kolonet inte har något blanksteg, behåller endast dessa rader, högst 30, följt av en räkning av eventuella ytterligare matchningar och listan över matchade filer; varannan rad tas bort. En sådan rad räcker för att utlösa strategin, så en loggrad som börjar med en tidsstämpel som `12:30:45` räknas också.
 3. **`shellOutput`** : utdata som innehåller en ANSI CSI sekvens (`ESC[` sedan siffror eller semikolon sedan en bokstav, som i färgkoder) eller en `$` följt av blanksteg var som helst i texten förlorar dessa sekvenser (andra escapes, som `ESC[?25l` eller en OSC fönstertitelsekvens, behålls) och behåller sina senaste 50 rader upprepade, med konsekventa rader. Eftersom den här kontrollen körs före `json` och `errorMessage`, JSON eller felutgång som innehåller en sådan `$` dem aldrig medan `shellOutput` är på.
 4. **`json`** : en JSON nyttolast över 2 000 tecken som börjar med `{` eller `[` (efter valfritt blanksteg) och analyserar sammanfattas: en array med mer än 7 objekt behåller sina första 5 och sista 2 objekt och dess totala antal, och ett objekt behåller sina första 20 nycklar, med varje kapslat objekt eller ett arrayvärde som ersätts av en `{…N keys}` platshållare och (för ett zq-värde) `_remaining_<N>_keys` markör som räknar nycklarna som fallit förbi de första 20. Skalära värden kopieras hela, så ett objekt med 20 nycklar eller färre utan några kapslade värden dras bara in igen — en minifierad får tecken och förblir oförändrad.
-5. **`errorMessage`** : utdata som innehåller, var som helst och oavsett skiftläge, `error:`, `error ` (ordet följt av ett mellanslag, som i `no error found`), `[error]`, `exception:`, `exception `, `[exception]` eller `traceback` behåller sin första rad, de nästa 10 raderna och de sista 3, med en `… [N frames elided] …` markör i stället för linjerna mellan dem. Markören visas endast när fler än 13 rader följer den första raden, så felutmatning på 14 rader eller färre förkortas inte (vid 12 eller 13 rader har de sista 3 upprepade raderna redan sparats).
+5. **`errorMessage`** : utdata som innehåller, var som helst och oavsett skiftläge, `error:`, `error` (ordet följt av ett mellanslag, som i `no error found`), `[error]`, `exception:`, `exception` följt av ett mellanslag, `[exception]` eller `traceback` behåller sin första rad, de nästa 10 raderna och de sista 3, med en `… [N frames elided] …` markör mellan dem. Markören visas endast när fler än 13 rader följer den första raden, så felutmatning på 14 rader eller färre förkortas inte (vid 12 eller 13 rader har de sista 3 upprepade raderna redan sparats).
 
 Efter att en strategi matchar, även en som inte sparar något, prövas inte de senare strategierna. När matchningsstrategin inte sparar några uppskattade tokens (längd ÷ 4, avrundat uppåt) — till exempel en kodliknande fil på 25 rader eller färre, eller en JSON array över 2 000 tecken med 7 objekt eller färre — behåller den aggressiva `compressToolResult()` det ursprungliga verktygsresultatet: båda anroparna (`compressAggressive()` och `compressAnthropicToolResultBlock()` är stilla under `saved` ) returnerar den strategins resultat. Verktygsresultatsteget är inte sista ordet: motorns reservsammanfattning kan fortfarande förkorta ett `tool` eller `function` meddelande längre än 8 192 tecken (`maxTokensPerMessage`, 2 048, gånger 4).
 

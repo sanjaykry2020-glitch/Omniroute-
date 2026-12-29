@@ -160,44 +160,46 @@ podman logs omniroute 2>&1 | grep "projectId discovered"
 
 ---
 
-## 4. OAuth qayta yoʻnaltirish URI manzili
+## 4. OAuth qayta yo'naltirish URI
 
 ### Muammo
 
-Google OAuth yaroqli qayta yoʻnaltirish URI manzilini talab qiladi. OmniRoute sukut boʻyicha `http://127.0.0.1:20128/callback` (loopback) manzilidan foydalanadi. Bu lokal buildlar uchun ishlaydi, ammo **masofaviy joylashtirishlarda ishlamaydi** (masalan, LAN IP orqali kiriladigan serverda).
+Google OAuth to'g'ri yo'naltirish URI talab qiladi. OmniRoute sukut bo'yicha `http://127.0.0.1:20128/callback` (loopback) dan foydalanadi. Bu mahalliy qurilishlar uchun ishlaydi, lekin** masofaviy joylashtirish uchun muvaffaqiyatsiz** (masalan, LAN IP orqali kirilgan server).
 
-Google quyidagi qayta yoʻnaltirish URI manzillarini rad etadi:
+Google URIs qayta yo'naltirishni rad etadi:
 
-- IP manzillardan foydalanadigan (`.com`, `.org` va hokazo bilan tugaydigan domen boʻlishi kerak)
-- OAuth mijoz konfiguratsiyasida roʻyxatdan oʻtkazilgan qayta yoʻnaltirish URI manzillariga mos kelmaydigan
+- IP manzillaridan foydalaning (domen `.com`, `.org` va boshqalar bilan tugaydigan boʻlishi kerak)
+- OAuth mijoz konfiguratsiyasida ro'yxatdan o'tgan qayta yo'naltirish URIs bilan mos kelmang
 
 ### Yechim
 
-**A variant: Ichki OAuth jarayonidan foydalanish (standart)**
+**Variant A: O'rnatilgan OAuth oqimidan foydalaning (standart)**
 
-- OmniRoute xizmatiga `localhost` yoki `127.0.0.1` orqali kirganingizda ishlaydi
-- Hech qanday konfiguratsiya talab qilinmaydi
+- `localhost` yoki `127.0.0.1` dan OmniRoute ga kirganingizda ishlaydi
+- Hech qanday konfiguratsiya kerak emas
 
-**B variant: Maxsus OAuth hisob maʼlumotlari**
+**Variant B: Maxsus OAuth hisob ma'lumotlari**
 
-- Muhitingizda `ANTIGRAVITY_OAUTH_CLIENT_TYPE=web` qiymatini oʻrnating
-- Oʻzingizning Google OAuth hisob maʼlumotlaringizni kiriting:
+- Sizning muhitingizda `ANTIGRAVITY_OAUTH_CLIENT_TYPE=web` o'rnating
+- O'zingizning Google OAuth hisob ma'lumotlaringizni taqdim eting:
+
   ```
   GOOGLE_OAUTH_CLIENT_ID=your-client-id
   GOOGLE_OAUTH_CLIENT_SECRET=your-client-secret
   ```
-- Google Cloud Console ichida `https://your-domain.com/callback` manzilini ruxsat etilgan qayta yoʻnaltirish URI manzili sifatida roʻyxatdan oʻtkazing
 
-**C variant: Dastlabki kirish uchun agy CLI vositasidan foydalanish**
+- Google Cloud Console’da `https://your-domain.com/callback` vakolatli qayta yo‘naltirish URI sifatida ro‘yxatdan o‘tkazing
 
-- OmniRoute xizmatiga kiradigan kompyuterda `agy login` buyrugʻini ishga tushiring
-- OAuth jarayoni lokal ravishda yakunlanadi va tokenlar saqlanadi
-- Dashboard orqali ulanishni OmniRoute tizimiga import qiling
+**Variant C: Dastlabki kirish uchun agy CLI dan foydalaning**
+
+- OmniRoute ga kiradigan mashinada `agy login` ishga tushiring
+- OAuth oqimi mahalliy darajada yakunlanadi, tokenlar saqlanadi
+- Ulanishni asboblar paneli orqali OmniRoute -ga import qiling
 
 ### Cheklovlar
 
-- Maxsus OAuth hisob maʼlumotlari domen nomini talab qiladi (Google IP manzillarni qayta yoʻnaltirish URI manzillari sifatida qabul qilmaydi)
-- Agar domeningiz boʻlmasa, uning oʻrniga A yoki C variantidan foydalaning
+- Maxsus OAuth hisob maʼlumotlari uchun domen nomi talab qilinadi (Google IP manzillarini URIs yoʻnalishi sifatida qabul qilmaydi)
+- Agar sizda domen bo'lmasa, uning o'rniga A yoki C variantidan foydalaning
 
 ---
 

@@ -34,21 +34,22 @@ OmniRoute 會將權杖數量乘以模型的定價費率，為每個補全請求�
 成本來自[`src/lib/db/settings/pricing.ts`](../../src/lib/db/settings/pricing.ts)中的合併定價表，依優先順序排列（**最高的第一個**）：
 
 1. **使用者覆蓋**—價格在儀表板中或透過`PATCH /api/pricing` （ `pricing`命名空間）設定。
-2. **models.dev 同步**—定價從`https://models.dev/api.json` （ `models_dev_pricing`命名空間）取得。
-3. **LiteLLM同步**—價格從LiteLLM的公共`model_prices_and_context_window.json` （ `pricing_synced`命名空間）取得。
-4. **硬編碼預設值**—費率以[`src/shared/constants/pricing/`](../../src/shared/constants/pricing/)出貨。
+2. **提供者目錄**—提供者在`/v1/models`中為其自己的模型發布的價格，在匯入或同步時與模型清單一起儲存。僅適用於註冊表項設定了`catalogPricing`的提供者，因為目錄在單位上不一致。今天就是FreeTheAi。當帳戶看到某個型號的不同價格時，將使用每種型號的最高費率。
+3. **models.dev 同步**—定價從`https://models.dev/api.json` （ `models_dev_pricing`命名空間）取得。
+4. **LiteLLM同步**—價格從LiteLLM的公共`model_prices_and_context_window.json` （ `pricing_synced`命名空間）取得。
+5. **硬編碼預設值**—費率以[`src/shared/constants/pricing/`](../../src/shared/constants/pricing/)出貨。
 
-對於相同的provider/model，來自較高優先層的值會覆寫較低層中的匹配欄位；上層缺少的欄位仍然可以來自下層。即使兩個獨立的同步作業同時運行，順序也是固定的。 `GET /api/pricing?includeSources=1`傳回`pricing`和`sourceMap`，其每個模型標籤（`user`、 `modelsDev`、 `litellm`、 `default`）標識包含該模型的最高優先權層。
+對於相同的provider/model，來自較高優先層的值會覆寫較低層中的匹配欄位；上層缺少的欄位仍然可以來自下層。即使兩個獨立的同步作業同時運行，順序也是固定的。 `GET /api/pricing?includeSources=1`傳回`pricing`和`sourceMap`，其每個模型標籤（`user`、 `catalog`、 `modelsDev`、 `litellm`、 `default`）標識包含該模型的最高優先權層。
 
 **LiteLLM同步**是選擇加入，預設為停用。它的環境變數（參見[`.env.example`](../../.env.example) ）是：
 
-| 環境變數                | 預設      | 目的                                           |
-| ----------------------- | --------- | ---------------------------------------------- |
-| `PRICING_SYNC_ENABLED`  | `false`   | 啟用後台LiteLLM定價同步。                      |
-| `PRICING_SYNC_INTERVAL` | `86400`   | 同步間隔以秒為單位（每天）。                   |
-| `PRICING_SYNC_SOURCES`  | `litellm` | 僅用於此同步的來源選擇；目前僅支援`litellm` 。 |
+| 環境變數                | 預設      | 目的                                                  |
+| ----------------------- | --------- | ----------------------------------------------------- |
+| `PRICING_SYNC_ENABLED`  | `false`   | 啟用後台LiteLLM定價同步。                             |
+| `PRICING_SYNC_INTERVAL` | `86400`   | 同步間隔以秒為單位（每天）。                          |
+| `PRICING_SYNC_SOURCES`  | `litellm` | 僅用於此同步的來源選擇；支援`litellm`和`freetheai` 。 |
 
-**models.dev 同步**與LiteLLM同步是分開的，預設也是停用的。在設定（models.dev 同步）中啟用它或使用以下變數：
+**models.dev 同步**與LiteLLM同步是分開的，預設也是停用的。在設定（models.dev 同步）中啟用它或使用這些變數：
 
 | 環境變數                   | 預設         | 目的                                                                                              |
 | -------------------------- | ------------ | ------------------------------------------------------------------------------------------------- |
@@ -97,11 +98,11 @@ OmniRoute 會將權杖數量乘以模型的定價費率，為每個補全請求�
 
 ### 語音和圖像
 
-- 成功的`/v1/audio/transcriptions`、 `/v1/audio/speech`和圖像生成嘗試共享數值計算。直接和組合呼叫攜帶呼叫者的API密鑰和所選連接；組合包裝器永遠不會添加第二個借方。
+- 成功的`/v1/audio/transcriptions`、 `/v1/audio/speech`和圖像生成嘗試共享數值計算。直接和組合呼叫攜帶呼叫者的API密鑰和所選連接；組合包裝絕不會增加第二次借記。
 - 提供者報告的USD勝過目錄估計，包括明確的零收費。 OpenRouter的JSON `usage.cost`標準化為`cost_usd`。否則，測量的令牌使用令牌價格，轉錄秒數使用每秒價格，語音輸入使用 Unicode 字元計數，固定價格圖像使用實際返回的數字，而不是請求的`n`。
-- 二進位OpenRouter TTS沒有JSON使用主體。音訊完成或呼叫者取消後， OmniRoute在上查詢其產生ID**相同的**配置了OpenRouter原點。 EU請求永遠不會回退到全域原點。這是一個有界的、只讀的查找；不會重試合成進行記帳。音訊結束後可顯示計費記錄：尋找重試在背景運行最多約 52 秒，包括網路截止時間。
-- 在該查找過程中，音訊回應具有`X-OmniRoute-Cost-Status: pending`並且沒有回應成本標頭。其最終費用出現在使用歷史記錄、分析和對帳後的關鍵分類帳中。如果元資料不可用，則使用配置的資費快照；否則成本仍然未知。
-- 秒、字元和圖像計數具有單獨的計費單位字段，絕不會偽造令牌計數。會計僅保留數位用法，而不保留語音文字、文字記錄或圖像位元組。現有的未定價圖像豁免保持不變：真正缺少的圖像資費不會新鎖定有限密鑰，並且回應會省略成本標頭而不是聲明呼叫免費。定價商店失敗仍然保留失敗關閉執行的使用證據。
+- 二進位OpenRouter TTS沒有JSON使用主體。音訊完成或呼叫者取消後， OmniRoute在上查詢其產生ID**相同的**配置了OpenRouter原點。 EU請求永遠不會回退到全域原點。這是一個有界的、只讀的查找；不會重試合成進行記帳。音訊結束後會出現計費記錄：尋找重試在背景運行最多約 52 秒，包括網路截止時間。
+- 在該查找過程中，音訊回應具有`X-OmniRoute-Cost-Status: pending`並且沒有回應成本標頭。其最終費用出現在使用歷史記錄、分析和對帳後的關鍵帳本中。如果元資料不可用，則使用配置的費率快照；否則成本仍然未知。
+- 秒、字元和圖像計數具有單獨的計費單位字段，絕不會偽造令牌計數。會計僅保留數位用法，而不保留語音文字、文字記錄或圖像位元組。現有的未定價圖像豁免保持不變：真正缺少的圖像資費不會新鎖定有限密鑰，並且回應會省略成本標頭而不是聲明呼叫免費。定價商店故障仍保留故障關閉執行的使用證據。
 
 歷史上的speech/image費用沒有被發明或回填。提供者帳單仍然是發票和未報告費用的電話的參考。
 
@@ -109,43 +110,29 @@ OmniRoute 會將權杖數量乘以模型的定價費率，為每個補全請求�
 
 ## 儀表板：成本頁面
 
-**成本**頁面位於 `/dashboard/costs`
-（`src/app/(dashboard)/dashboard/costs/`）。
-其主要檢視為**成本概覽**分頁
-（`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`），
-此分頁會從 `GET /api/usage/analytics` 載入所有資料。
+這**成本**頁面位於`/dashboard/costs` (`src/app/(dashboard)/dashboard/costs/`)。其主要觀點是**成本概覽**選項卡 (`src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx`)，它會載入`GET /api/usage/analytics`中的所有內容。
 
-顯示內容：
+它顯示的內容：
 
-- **支出資訊方塊** — _今日（1d）_、_7d_、_30d_ 及所選時間範圍的預估支出。
-  範圍選擇器：`7d`、`30d`、`90d`、`all`。
-- **主要指標** — 時間範圍內的請求數、作用中的提供者、作用中的模型，以及每次請求的
-  平均成本。
-- **成本探索器** — 可排序及篩選的表格，依**提供者**、**模型**、
-  **API 金鑰**、**帳戶**或**服務層級**分組，並顯示成本、請求數、權杖數、每次請求的
-  平均成本，以及佔總額的百分比。
-- **權杖用量** — 權杖總數／輸入／輸出，以及輸入與輸出比例。
-- **路由效率** — 後援次數、後援率，以及所請求模型的涵蓋率。
-- **每月預測** — 根據近期每日平均值預測月底支出。
-- **期間比較** — 時間範圍前半段與後半段之間的百分比變化。
-- **圖表** — 每日成本趨勢、提供者佔比（圓餅圖）、主要提供者、主要模型、各 API 金鑰的成本、
-  各帳戶的成本、每週用量模式，以及活動熱度圖。
-- **匯出** — 將目前時間範圍下載為 **CSV** 或 **JSON**（當成本資料非零時，
-  按鈕才會出現）。
+- **花磚**—預計_今天（1 天）_、_7 天_、_30 天_ 和選定視窗的支出。範圍選擇器： `7d`、 `30d`、 `90d`、 `all`。
+- **標題指標**視窗中的—請求、活動提供者、活動模型、每個請求的平均成本。
+- **成本管理器**—和sortable/filterable表分組依據**提供者**,**模型**,**API鍵**,**帳戶**， 或者**服務層**，包含成本、請求、代幣、平均cost/request和總份額 %。
+- **代幣使用**—總/輸入/輸出令牌和輸入：輸出比率。
+- **路由效率**—回退計數、回退率和請求模型覆蓋率。
+- **每月預測**—本月迄今的支出，加上該月剩餘每一天的最近日均支出。
+- **期間比較**—視窗前半部和後半部之間的變化百分比。
+- **圖表**—每日成本趨勢、提供者份額 (圓餅圖)、頂級提供者、頂級型號、 API密鑰成本、帳戶成本、每週使用模式和活動熱圖。
+- **出口**—目前視窗下載為**CSV**或者**JSON** （一旦存在非零成本數據，按鈕就會出現）。
 
-沒有已計價流量時，各列會顯示「舊版／免費」標籤，而不是 `$0`，
-以反映節省追蹤器模型。
+當沒有定價流量時，行呈現為「舊版/免費」標籤而不是`$0`，反映了節省追蹤器模型。
 
-### 相關的成本子頁面
+### 相關費用子頁面
 
-成本區域也包含下列頁面（皆位於 `/dashboard/costs/` 下）：
+成本區域也託管（全部位於`/dashboard/costs/`下）：
 
-- **定價**（`/dashboard/costs/pricing`）— 檢視及覆寫每個模型的價格（呈現
-  共用的定價分頁）。
-- **預算**（`/dashboard/costs/budget`）— 設定各範圍的支出上限（呈現共用的
-  預算分頁）。
-- **配額共享**（`/dashboard/costs/quota-share`）— 共用配額集區及消耗率
-  檢視。
+- **定價**(`/dashboard/costs/pricing`) —查看並覆蓋每個型號的價格（呈現共享定價標籤）。
+- **預算**(`/dashboard/costs/budget`) —設定每個範圍的支出限制（呈現共享預算標籤）。
+- **配額份額**(`/dashboard/costs/quota-share`) —共享配額池和燃燒速率視圖。
 
 ---
 
@@ -176,16 +163,16 @@ OmniRoute 會將權杖數量乘以模型的定價費率，為每個補全請求�
 
 ### 定價
 
-| 方法     | 端點                    | 目的                                                                                                    |
-| -------- | ----------------------- | ------------------------------------------------------------------------------------------------------- |
-| `GET`    | `/api/pricing`          | 合併四層定價（使用者、models.dev、 LiteLLM、預設值）。 `?includeSources=1`返回`pricing` + `sourceMap`。 |
-| `PATCH`  | `/api/pricing`          | 覆蓋`{ provider: { model: { input, output, cached, … } } }`的定價。                                     |
-| `DELETE` | `/api/pricing`          | 刪除使用者價格覆蓋（可選範圍由`?provider=&model=`決定）；同步利率或內建預設值仍作為後備。               |
-| `GET`    | `/api/pricing/defaults` | 顯示預設per-1M回退率。                                                                                  |
-| `GET`    | `/api/pricing/models`   | 定價按型號決定。                                                                                        |
-| `POST`   | `/api/pricing/sync`     | 從外部來源觸發手動同步 (LiteLLM)。                                                                      |
-| `GET`    | `/api/pricing/sync`     | 目前同步狀態。                                                                                          |
-| `DELETE` | `/api/pricing/sync`     | 僅清除 LiteLLM 同步定價 (`pricing_synced`)； models.dev 資料是獨立的。                                  |
+| 方法     | 端點                    | 目的                                                                                                                |
+| -------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/api/pricing`          | 合併五層定價（使用者、提供者目錄、models.dev、 LiteLLM、預設值）。 `?includeSources=1`返回`pricing` + `sourceMap`。 |
+| `PATCH`  | `/api/pricing`          | 覆蓋`{ provider: { model: { input, output, cached, … } } }`的定價。                                                 |
+| `DELETE` | `/api/pricing`          | 刪除使用者價格覆蓋（可選範圍由`?provider=&model=`決定）；同步利率或內建預設值仍作為後備。                           |
+| `GET`    | `/api/pricing/defaults` | 顯示預設per-1M回退率。                                                                                              |
+| `GET`    | `/api/pricing/models`   | 定價按型號決定。                                                                                                    |
+| `POST`   | `/api/pricing/sync`     | 從外部來源觸發手動同步 (LiteLLM)。                                                                                  |
+| `GET`    | `/api/pricing/sync`     | 目前同步狀態。                                                                                                      |
+| `DELETE` | `/api/pricing/sync`     | 僅清除 LiteLLM 同步定價 (`pricing_synced`)； models.dev 資料是獨立的。                                              |
 
 ### 其他與成本相關的終點
 
@@ -209,7 +196,7 @@ omniroute cost                          # last 30d, grouped by provider
 omniroute cost --period 7d              # last 7 days
 omniroute cost --group-by model         # group by provider | model | combo | api-key | day
 omniroute cost --since 2026-06-01 --until 2026-06-13
-omniroute cost --api-key <key> --limit 50
+omniroute cost --api-key <name-or-id> --limit 50
 ```
 
 列：群組、請求、令牌in/out、成本 (USD) 和總計百分比。最後列印總計行（用`--quiet`或`--output json`抑制）。
@@ -218,18 +205,18 @@ omniroute cost --api-key <key> --limit 50
 
 ```bash
 omniroute usage analytics --period 30d [--provider <id>]   # per-provider cost summary
-omniroute usage logs [--limit 100] [--follow] [--api-key <k>] [--search <q>]
+omniroute usage logs [--limit 100] [--follow] [--api-key <name-or-id>] [--search <q>]
 omniroute usage quota [--provider <id>] [--check]
 omniroute usage agy [--json]
-omniroute usage utilization [--api-key <k>]
+omniroute usage utilization
 omniroute usage history [--limit 100]
 omniroute usage proxy-logs [--limit 100]
 
-# Budgets
+# Budgets: each one belongs to an API key, <key> is its name or ID
 omniroute usage budget list
-omniroute usage budget get [scope]
-omniroute usage budget set <amount> [--scope global] [--period monthly]
-omniroute usage budget reset [scope]
+omniroute usage budget get [key]
+omniroute usage budget set <amount> --scope <key> [--period daily|weekly|monthly]
+omniroute usage budget reset <key> [--yes]   # removes every limit, asks first without --yes
 ```
 
 在登入Antigravity CLI的電腦上執行`omniroute usage agy` 。它轉發來自`agy usage`的[本機配額報告](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.22)。 `--json`和`--output json`都回傳本機JSON回應。該報告屬於登入該本地CLI帳戶。對於購買的信用餘額，請開啟本機[`/credits`面板](https://antigravity.google/docs/cli/commands/credits/)。信用使用是可選擇的。在Antigravity CLI設定中啟用[`useG1Credits`](https://antigravity.google/docs/cli/credits/#settings-configuration) ，以便符合資格的個人帳戶可以在計劃配額用完後使用積分。
@@ -242,7 +229,7 @@ omniroute pricing get <model>
 omniroute pricing sync [--provider <p>] [--force]   # POST /api/pricing/sync
 omniroute pricing diff [--model <m>]
 omniroute pricing defaults show
-omniroute pricing defaults set [--input <p>] [--output <p>] [--cache-read <p>] [--cache-write <p>]
+omniroute pricing defaults set [--input <p>] [--output-price <p>] [--cache-read <p>] [--cache-write <p>]
 ```
 
 > `pricing defaults show`讀取`GET /api/pricing/defaults`。若要編輯單一型號的價格，請使用**定價**儀表板頁面或`PATCH /api/pricing`。

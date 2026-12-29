@@ -241,7 +241,7 @@ Do NOT chạy `npm run build` theo sau là một `npm run build:cli` riêng đ�
 - [ ] `npm run build:release` thành công và `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] `npm run check:pack-artifact` clean — no `app.__qa_backup`, `scripts/scratch`, `package-lock.json` hoặc dư lượng cục bộ khác
 - [ ] `dist/server.js` tồn tại sau khi xây dựng
-- [ ] Khói thời gian chạy đóng gói cục bộ tùy chọn: `npm run dev:candidate -- validate` sau `npm run dev:candidate -- build` khởi động tarball được đóng gói trên `DATA_DIR` bị cô lập và kiểm tra `/api/health` + `/v1/models` (xem [Con đường vàng đóng góp](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
+- [ ] Khói thời gian chạy đóng gói cục bộ tùy chọn: `npm run dev:candidate -- validate` sau khi `npm run dev:candidate -- build` khởi động tarball được đóng gói trên một `DATA_DIR` bị cô lập và kiểm tra `/api/health` + `/v1/models` (xem [Con đường vàng đóng góp](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
 
 ### Gắn thẻ và phát hành
 
@@ -251,6 +251,7 @@ Do NOT chạy `npm run build` theo sau là một `npm run build:cli` riêng đ�
   - Mở bản phát hành GitHub với nội dung thay đổi
   - Đính kèm trình cài đặt Electron (nếu được xây dựng)
 - [ ] Hoặc bằng tay:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

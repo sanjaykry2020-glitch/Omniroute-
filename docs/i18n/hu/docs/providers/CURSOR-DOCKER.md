@@ -113,8 +113,8 @@ Ha nem tudja befejezni a böngészős bejelentkezést:
 A csak hozzáférési tokent tartalmazó importálások továbbra is működnek, de frissítési token nélkül lejárnak —
 importálja újra a tokent, amikor a csevegés hitelesítési hibákat ad vissza.
 
-## Kapcsolódó anyagok
+## Összefüggő
 
-- Zed Docker-útmutató: [`docs/providers/ZED-DOCKER.md`](./ZED-DOCKER.md)
-- OpenCodex Cursor-bejelentkezési referencia (külső):
-  https://github.com/lidge-jun/opencodex/blob/main/src/oauth/cursor.ts
+- Zed Docker útmutatás: [`docs/providers/ZED-DOCKER.md`](./ZED-DOCKER.md)
+- OpenCodex Cursor bejelentkezési hivatkozás (külső):
+  <https://github.com/lidge-jun/opencodex/blob/main/src/oauth/cursor.ts>

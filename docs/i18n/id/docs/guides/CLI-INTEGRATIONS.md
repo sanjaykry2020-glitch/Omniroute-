@@ -10,13 +10,12 @@ OmniRoute mengirimkan sekumpulan perintah `setup-*` yang mengonfigurasi pengkode
 
 Katalog dan perintah otomatisasi mencakup serangkaian alat yang berbeda:
 
-| Permukaan                      | Menghitung          | Apa artinya                                                                                                                                  |
-| ------------------------------ | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Katalog alat                   | 39                  | Alat dan agen pengkodean terdokumentasi, termasuk integrasi manual dan IDE                                                                   |
-| `omniroute setup-omp`          | Ya ampun Pi (`omp`) | `~/.omp/agent/models.yml` (`providers.omniroute`, kunci melalui env-var NAME) + opsional `modelRoles` bergabung ke `~/.omp/agent/config.yml` | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup` | Keduanya |
-| `omniroute run <target>`       | 8                   | Luncurkan adaptor yang menyediakan titik akhir, kredensial, dan model target                                                                 |
-| `omniroute configure <target>` | 12                  | Resep konfigurasi interaktif yang didukung oleh perintah `setup-*`                                                                           |
-| perintah `setup-*`             | 16                  | Perintah pengaturan terdaftar, termasuk pengaturan editor guided/manual                                                                      |
+| Permukaan                      | Menghitung | Apa artinya                                                                  |
+| ------------------------------ | ---------- | ---------------------------------------------------------------------------- |
+| Katalog alat                   | 39         | Alat dan agen pengkodean terdokumentasi, termasuk integrasi manual dan IDE   |
+| `omniroute run <target>`       | 8          | Luncurkan adaptor yang menyediakan titik akhir, kredensial, dan model target |
+| `omniroute configure <target>` | 12         | Resep konfigurasi interaktif yang didukung oleh perintah `setup-*`           |
+| perintah `setup-*`             | 16         | Perintah pengaturan terdaftar, termasuk pengaturan editor guided/manual      |
 
 Jumlahnya mencerminkan [manifes alat](../../config/cli-tools-manifest.json) dan [registri perintah](../../bin/cli/commands/registry.mjs) pada 17-11-2026. Entri katalog tidak berarti adaptor peluncuran. Lihat [katalog alat CLI](../reference/CLI-TOOLS.md) untuk inventaris lengkap.
 
@@ -67,6 +66,7 @@ Setiap perintah menghormati** konteks aktif** (diatur dengan `omniroute connect`
 | `omniroute setup-gemini`   | Gemini CLI ( APIGemini asli)        | pemilihan dan model autentikasi `~/.gemini/settings.json` — ; kunci `~/.gemini/.env` —, root server dan lingkungan Gemini                                                                   | `--remote` `--context` `--api-key` `--model` `--yes` `--dry-run` `--port` `--gemini-home` `--settings-path` `--env-path`                   | Keduanya            |
 | `omniroute setup-5dive`    | 5dive (armada agen)                 | Tidak ada apa pun di bawah `$HOME` — yang menulis 5dive** profil autentikasi** (`/var/lib/5dive/auth-profiles/<name>/`) melalui `5dive agent auth set`; hanya root, berjalan di host armada | `--remote` `--api-key` `--model` `--auth-profile` `--agent` `--byo-provider` `--fivedive-bin` `--no-sudo` `--yes` `--dry-run` `--port`     | Keduanya            |
 | `omniroute setup-whycodes` | WhyCodes                            | WhyCodes `config.toml` (`[providers.omniroute]` + `[default_model]`); jalurnya adalah `$WHYCODES_HOME/config.toml` atau `~/.whycodes/config.toml`                                           | `--remote` `--api-key` `--model` `--yes` `--dry-run` `--port` `--config-path`                                                              | Keduanya            |
+| `omniroute setup-omp`      | Ya ampun Pi (`omp`)                 | `~/.omp/agent/models.yml` (`providers.omniroute`, kunci melalui env-var NAME) + opsional `modelRoles` bergabung ke `~/.omp/agent/config.yml`                                                | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup`          | Keduanya            |
 | `omniroute run <target>`   | Peluncuran runtime (umum)           | Tidak ada — yang menelurkan `claude`/`codex`/`aider`/`goose`/`opencode`/`qwen`/`gemini`/`whycodes` dengan env dan args yang tepat; Qwen dan Gemini menggunakan rumah isolasi sementara      | `--remote` `--base-url` `--context` `--provider` `--model` `--api-key` `--api-key-env` `--dry-run` `--json` `--port` `--profile` `--token` | Keduanya            |
 | `omniroute launch`         | Kode Claude                         | Tidak ada — yang memunculkan `claude` dengan injeksi `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN`                                                                                            | `--remote` `--api-key` `--token` `--profile` `--port`                                                                                      | Keduanya            |
 | `omniroute launch <tool>`  | Alat apa pun yang dapat diluncurkan | Tidak ada apa pun di konfigurasi Anda sendiri: konfigurasi per peluncuran di direktori sementara pribadi, token sesi                                                                        | `--model` `--all-models` `--list` `--remote` `--port` `--api-key` `--profile` `--dry-run` `--json`                                         | Keduanya            |
@@ -95,7 +95,7 @@ omniroute configure whycodes
 omniroute configure omp          # per-role model picker, then delegates to setup-omp
 ```
 
-`configure` saat ini mendelegasikan ke resep yang diuji untuk `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes`, dan `omp`. Entri katalog khusus IDE, MITM, dan panduan saja tetap eksplisit alur `setup-*`/manual dan tidak disajikan sebagai target yang dapat diluncurkan.
+`configure` saat ini mendelegasikan ke resep yang diuji untuk `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes`, dan `omp`. Entri katalog khusus IDE, MITM, dan panduan saja tetap mengalir secara eksplisit `setup-*` /manual dan tidak disajikan sebagai target yang dapat diluncurkan.
 
 > `setup-opencode` adalah** ringan yang kompatibel dengan openai** integrasi OpenCode. Ada juga integrasi plugin yang lebih kaya — `omniroute setup opencode` — yang menginstal `@omniroute/opencode-plugin`. Itu adalah perintah yang berbeda; tabel di atas mendokumentasikan `setup-opencode`.
 >

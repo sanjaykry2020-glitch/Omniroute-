@@ -69,41 +69,45 @@ Kapag nag-ulat ang resolution ng modelo ng hindi kilalang modelo, ibinabalik ng 
 
 ### Mga Custom na Header
 
-| Header                   | Direksyon  | Paglalarawan                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `X-OmniRoute-No-Cache`   | Kahilingan | Itakda sa `true` upang i-bypass ang cache                                                                                                                                                                                                                                                                                                                                                                                            |
-| `x-omniroute-no-memory`  | Kahilingan | Itakda sa `true` para laktawan ang memory + skills injection para sa kahilingang ito (mirrors no-cache; iniiwasan ang per-call token/cost overhead)                                                                                                                                                                                                                                                                                  |
-| `x-omniroute-no-log`     | Kahilingan | Itakda sa `true` upang alisin ang mga request/response na payload mula sa mga log ng tawag para sa kahilingang ito sa paghihinuha (lahat ng mga ruta ng chat-family: Mga Pagkumpleto ng Chat, Mga Tugon, Mga Mensahe, Mga Pagkumpleto, Gemini). Ang timestamp, modelo, katayuan, tagal at mga bilang ng token ay naitala pa rin. Pagsamahin sa `x-omniroute-no-memory` at `x-omniroute-no-cache` para sa isang buong content opt-out |
-| `X-OmniRoute-Progress`   | Kahilingan | Itakda sa `true` para sa mga kaganapan sa pag-unlad                                                                                                                                                                                                                                                                                                                                                                                  |
-| `X-Session-Id`           | Kahilingan | Malagkit na session key para sa external na session affinity                                                                                                                                                                                                                                                                                                                                                                         |
-| `x_session_id`           | Kahilingan | Tinanggap din ang variant ng underscore (direktang HTTP)                                                                                                                                                                                                                                                                                                                                                                             |
-| `X-OmniRoute-Session-Id` | Kahilingan | session/conversation tag na ibinigay ng tumatawag (nagpapakain din ng memorya). Kapag naroroon, nanatili sa verbatim sa `call_logs.session_tag` para sa per-session cost attribution (#8249) — na hindi na-synthesize kapag wala                                                                                                                                                                                                     |
-| `Idempotency-Key`        | Kahilingan | Dedup key (5s window)                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `X-Request-Id`           | Kahilingan | Alternatibong susi sa pag-de-de-up                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `x-omniroute-connection` | Kahilingan | I-pin ang isang solong-modelo na kahilingan sa isang koneksyon ng provider (account) sa pamamagitan ng id nito — tingnan [ang Pag-pin ng account bawat kahilingan](#account-pinning-per-request)                                                                                                                                                                                                                                     |
-| `x-omniroute-priority`   | Kahilingan | Itakda sa `background` (case-insensitive) para sa trabahong maaaring ipagpaliban sa ilalim ng lokal na resource pressure. Ang isang inalis na header o anumang iba pang value ay gumagamit ng interactive na priyoridad.                                                                                                                                                                                                             |
-| `X-OmniRoute-Cache`      | Tugon      | `HIT` o `MISS` (hindi nag-stream)                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `X-OmniRoute-Idempotent` | Tugon      | `true` kung i-deduplicate                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `X-OmniRoute-Progress`   | Tugon      | `enabled` kung naka-on ang pagsubaybay sa pag-unlad                                                                                                                                                                                                                                                                                                                                                                                  |
-| `X-OmniRoute-Session-Id` | Tugon      | Epektibong session ID na ginagamit ng OmniRoute                                                                                                                                                                                                                                                                                                                                                                                      |
-| `X-OmniRoute-Request-Id` | Tugon      | Humiling ng correlation id (kapag alam)                                                                                                                                                                                                                                                                                                                                                                                              |
-| `X-OmniRoute-Version`    | Tugon      | OmniRoute build na bersyon, sa sagot sa bawat kahilingan ng kliyente API na pinahintulutan ng valid na kredensyal, o inamin sa isang pagkakataon na hindi nangangailangan ng API key. Ang isang kahilingan na tinanggihan bago ito umabot sa ruta nito ay hindi nakakakuha nito. Maging ang CORS preflights, WebSocket na koneksyon o mga error mula sa API bridge mismo                                                             |
-| `X-OmniRoute-Cost-Saved` | Tugon      | USD ang cache na iniwasan sa isang HIT (cache hit lang)                                                                                                                                                                                                                                                                                                                                                                              |
-| `X-OmniRoute-Decision`   | Tugon      | Routing trace: `strategy=<name>; provider=<alias>; latency_ms=<n>` (`<name>` ang combo strategy, o `single` para sa non-combo request). Ipinadala sa mga sagot sa pagkumpleto, maliban kung ang tugon ay bubukas bago ang upstream na mga sagot (tingnan ang tala sa ibaba)                                                                                                                                                          |
+| Header                   | Direksyon  | Paglalarawan                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------ | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `X-OmniRoute-No-Cache`   | Kahilingan | Itakda sa `true` upang i-bypass ang cache                                                                                                                                                                                                                                                                                                                                                                                        |
+| `x-omniroute-no-memory`  | Kahilingan | Itakda sa `true` para laktawan ang memory + skills injection para sa kahilingang ito (mirrors no-cache; iniiwasan ang per-call token/cost overhead)                                                                                                                                                                                                                                                                              |
+| `x-omniroute-no-log`     | Kahilingan | Itakda sa `true` upang alisin ang mga request/response na payload mula sa mga log ng tawag para sa kahilingang ito sa inference (lahat ng mga ruta ng chat-family: Mga Pagkumpleto ng Chat, Mga Tugon, Mga Mensahe, Mga Pagkumpleto, Gemini). Ang timestamp, modelo, status, tagal at mga bilang ng token ay naitala pa rin. Pagsamahin sa `x-omniroute-no-memory` at `x-omniroute-no-cache` para sa isang buong content opt-out |
+| `X-OmniRoute-Progress`   | Kahilingan | Itakda sa `true` para sa mga kaganapan sa pag-unlad                                                                                                                                                                                                                                                                                                                                                                              |
+| `X-Session-Id`           | Kahilingan | Malagkit na session key para sa external na session affinity                                                                                                                                                                                                                                                                                                                                                                     |
+| `x_session_id`           | Kahilingan | Tinanggap din ang variant ng underscore (direktang HTTP)                                                                                                                                                                                                                                                                                                                                                                         |
+| `X-OmniRoute-Session-Id` | Kahilingan | session/conversation tag na ibinigay ng tumatawag (nagpapakain din ng memorya). Kapag naroroon, nanatili sa verbatim sa `call_logs.session_tag` para sa per-session cost attribution (#8249) — na hindi na-synthesize kapag wala                                                                                                                                                                                                 |
+| `Idempotency-Key`        | Kahilingan | Dedup key (5s window)                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `X-Request-Id`           | Kahilingan | Alternatibong susi sa pag-de-de-up                                                                                                                                                                                                                                                                                                                                                                                               |
+| `x-omniroute-connection` | Kahilingan | I-pin ang isang solong-modelo na kahilingan sa isang koneksyon ng provider (account) sa pamamagitan ng id nito — tingnan [ang Pag-pin ng account bawat kahilingan](#account-pinning-per-request)                                                                                                                                                                                                                                 |
+| `x-omniroute-priority`   | Kahilingan | Itakda sa `background` (case-insensitive) para sa trabahong maaaring ipagpaliban sa ilalim ng lokal na resource pressure. Ang isang inalis na header o anumang iba pang value ay gumagamit ng interactive na priyoridad.                                                                                                                                                                                                         |
+| `X-OmniRoute-Cache`      | Tugon      | `HIT` o `MISS` (hindi nag-stream)                                                                                                                                                                                                                                                                                                                                                                                                |
+| `X-OmniRoute-Idempotent` | Tugon      | `true` kung i-deduplicate                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `X-OmniRoute-Progress`   | Tugon      | `enabled` kung naka-on ang pagsubaybay sa pag-unlad                                                                                                                                                                                                                                                                                                                                                                              |
+| `X-OmniRoute-Session-Id` | Tugon      | Epektibong session ID na ginagamit ng OmniRoute                                                                                                                                                                                                                                                                                                                                                                                  |
+| `X-OmniRoute-Request-Id` | Tugon      | Humiling ng correlation id (kapag alam)                                                                                                                                                                                                                                                                                                                                                                                          |
+| `X-OmniRoute-Version`    | Tugon      | OmniRoute build na bersyon, sa sagot sa bawat kahilingan ng kliyente API na pinahintulutan ng valid na kredensyal, o inamin sa isang pagkakataon na hindi nangangailangan ng API key. Ang isang kahilingan na tinanggihan bago ito umabot sa ruta nito ay hindi nakakakuha nito. Maging ang CORS preflights, WebSocket na koneksyon o mga error mula sa API bridge mismo                                                         |
+| `X-OmniRoute-Cost-Saved` | Tugon      | USD ang cache na iniwasan sa isang HIT (cache hit lang)                                                                                                                                                                                                                                                                                                                                                                          |
+| `X-OmniRoute-Decision`   | Tugon      | Routing trace: `strategy=<name>; provider=<alias>; latency_ms=<n>` (`<name>` ay ang combo strategy, o `single` para sa isang non-combo request). Ipinadala sa mga sagot sa pagkumpleto, maliban kung ang tugon ay bubukas bago ang upstream na mga sagot (tingnan ang tala sa ibaba)                                                                                                                                             |
 
 > **Kapag nawawala `X-OmniRoute-Decision` :** isang streaming request na walang sagot pagkatapos ng 1 s (15 s para sa ilang mas mabagal na provider, at para sa Claude Code on `/v1/messages`) ay nakakakuha ng `200` at keepalive frame nito bago sumagot ang upstream, kaya hindi na maipapadala ang mga header na naglalarawan sa ruta. Nalalapat din ito sa isang kahilingang hindi nag-stream na naghihintay nang mas matagal kaysa `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, na naka-off bilang default. `X-OmniRoute-Version` ay ipinadala sa parehong mga kaso.
 
+<!-- -->
+
 > **Pagsusumikap na muling mapa:** kapag binabaan OmniRoute ang isang `reasoning_effort` para sa isang Claude na target (`max` o `xhigh` sa `high` sa isang modelo na wala nito, `minimal` hanggang `none`, ibig sabihin ay walang iniisip), ang tugon ay nagdadala `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Ang header ay wala kapag ang pagsisikap ay pinananatiling tulad ng hiniling.
+
+<!-- -->
 
 > Nginx note: kung umaasa ka sa mga underscore na header (halimbawa `x_session_id`), paganahin ang `underscores_in_headers on;`.
 
-Sa ilalim ng mataas na resource pressure, ang gateway ay naglalabas ng mga kahilingan sa background at ang mga interactive na kahilingan ay sumusunod sa karaniwang mga panuntunan sa pagpasok. Sa ilalim ng kritikal na presyon, tinatanggihan ang mga kahilingan sa background nang hindi naghihintay ng kapasidad. Ang mga tugon sa pressure sa background ay nagbabalik HTTP `503` na may `error.code` na nakatakda sa `resource_pressure`, `error.reason` na nakatakda sa `background_shed`, at isang `Retry-After` header.
+Sa ilalim ng mataas na presyon ng mapagkukunan, ang gateway ay naglalabas ng mga kahilingan sa background at ang mga interactive na kahilingan ay sumusunod sa karaniwang mga panuntunan sa pagpasok. Sa ilalim ng kritikal na presyon, ang mga kahilingan sa background ay tinatanggihan nang hindi naghihintay ng kapasidad. Ang mga tugon sa pressure sa background ay nagbabalik HTTP `503` na may `error.code` na nakatakda sa `resource_pressure`, `error.reason` na nakatakda sa `background_shed`, at isang `Retry-After` header.
 
 #### Gemini Web Messages stream na muling sumusubok
 
 Para sa isang napatotohanang kahilingan sa streaming `POST /v1/messages` na direktang iruruta sa Gemini Web, magpadala ng tahasang `Idempotency-Key` at isang stable `x-claude-code-session-id`. Gumagana din ang karaniwang Claude Code session ID sa `metadata.user_id`. Ulitin ang parehong identifier, ang parehong katawan ng kahilingan at anumang compression na direktiba para sa muling pagsubok. Magpadala ng bagong susi para sa isang sadyang bagong pagliko.
 
-ibina-buffer OmniRoute ang isang kumpletong tugon bago ilabas ang mga frame ng kaganapang Anthropic nito. Ang muling pagsubok sa na-configure na idempotency window ay maaaring i-replay ang parehong mga frame, tool na IDs at ihinto ang dahilan gamit ang `X-OmniRoute-Idempotent: true` nang walang isa pang henerasyon ng modelo. Ang in-memory na resibo ay saklaw sa napatotohanang API key, session, modelo at kahilingan, tumatagal ng limang segundo bilang default (hanggang isang minuto), at may 1 MiB na limitasyon sa bawat tugon. Ang bawat proseso ay nag-cache ng hanggang 64 na kamakailang tugon. Sinasaklaw din ng 8 MiB na kabuuang badyet ang mga aktibong reservation at resibo na hawak ng mga kasalukuyang waiter pagkatapos mag-expire ang window. Ang isang nakansela o hindi kumpletong tugon ay maaaring subukang muli. Kapag puno na ang badyet ng resibo, tatakbo at normal pa rin ang pagliko, ngunit walang iniimbak na resibo ang OmniRoute para dito, kaya ang muling pagsubok ay bubuo ng bagong tugon. Ang tugon na higit sa limitasyon sa laki ay nagsasara nang may error bago ipadala ang anumang output ng tool. Ang transportasyon ay maaaring magpadala ng sarili nitong keepalive pings.
+ibina-buffer OmniRoute ang isang kumpletong tugon bago ilabas ang mga frame ng kaganapang Anthropic nito. Ang muling pagsubok sa na-configure na idempotency window ay maaaring i-replay ang parehong mga frame, tool IDs at ihinto ang dahilan gamit ang `X-OmniRoute-Idempotent: true` nang walang isa pang henerasyon ng modelo. Ang in-memory na resibo ay saklaw sa napatotohanang API key, session, modelo at kahilingan, tumatagal ng limang segundo bilang default (hanggang isang minuto), at may 1 MiB na limitasyon sa bawat tugon. Ang bawat proseso ay nag-cache ng hanggang 64 na kamakailang tugon. Ang kabuuang 8 MiB na badyet ay sumasaklaw din sa mga aktibong reservation at resibo na hawak ng mga kasalukuyang waiter pagkatapos mag-expire ang window. Ang isang nakansela o hindi kumpletong tugon ay maaaring subukang muli. Kapag puno na ang badyet ng resibo, tatakbo pa rin at normal na dumadaloy ang pagliko, ngunit walang iniimbak na resibo ang OmniRoute para dito, kaya ang muling pagsubok ay bubuo ng bagong tugon. Ang tugon na higit sa limitasyon sa laki ay magsasara nang may error bago ipadala ang anumang output ng tool. Ang transportasyon ay maaaring magpadala ng sarili nitong keepalive pings.
 
 Nalalapat ang replay na ito sa mga kwalipikadong direktang Gemini Web stream. Walang-log, walang-cache, walang tindahan, pagsubaybay sa pag-usad at mga kahilingan sa masking na sensitibo sa pagtugon ay lumalampas sa replay na ito. Ang tumatawag na kliyente ay nagpapasya pa rin kung aling tool ang tatawagan upang isakatuparan.
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Saan mahahanap ang id.** Buksan ang pahina ng provider sa dashboard (** Dashboard → Mga Provider → <provider>** ) at i-click ang `xxxxxxxx…` id chip sa isang connection row — kinokopya nito ang buong connection id.
-- **Aling mga kahilingan parangalan ito.** Mga kahilingan sa solong modelo (`provider/model`) sa `/v1/chat/completions`, `/v1/messages` at `/v1/responses`. Binabalewala ng mga combo ang header: sa halip ay mag-pin ng account sa bawat combo step sa pamamagitan ng sariling koneksyon ng hakbang.
+- **Aling mga kahilingan parangalan ito.** Mga kahilingan sa solong modelo (`provider/model`) sa `/v1/chat/completions`, `/v1/messages` at `/v1/responses`. Binabalewala ng mga combo ang header: sa halip ay mag-pin ng account sa bawat combo step sa pamamagitan ng sariling koneksyon ng hakbang. Pinarangalan din ito ng `/v1/audio/transcriptions` para sa mga single-model na kahilingan, maliban na ang isang naka-pin na koneksyon sa cooldown ay hindi naglalabas ng pin.
 - **Ang pin ay mahigpit, hindi isang kagustuhan.** Eksklusibong ginagamit ang naka-pin na koneksyon. Ang isang pagkabigo sa loob ng kahilingan ay nagtatala ng cooldown ng account ngunit ginagawa nito** hindi** i-rotate sa isang kapatid na account ng parehong provider.
 - **Cooldown at quota ilabas ang pin.** Habang ang naka-pin na koneksyon ay lumalamig, naubos ang quota o na-block ng isang patakaran sa quota, ang mga kahilingan sa ibang pagkakataon ay bumabalik sa iba pang mga koneksyon ng provider, eksakto tulad ng hindi naka-pin na trapiko.
 - **Hindi alam o hindi pinagana ang mga id.** Ang isang id na wala sa aktibong pool ng provider (tinanggal, na-deactivate, o pagmamay-ari ng ibang provider) ay hindi nag-iiwan ng karapat-dapat na account, kaya nabigo ang kahilingan sa halip na tahimik na mag-ruta sa ibang lugar.
@@ -141,7 +145,11 @@ Source: `src/sse/handlers/chat.ts` (header read), `src/sse/services/auth.ts` at 
 
 > **Nag-drop ng mga field ng kahilingan:** kapag tinanggihan ng isang upstream 400/422 ang mga field ng kahilingan at muling sinubukan OmniRoute nang wala ang mga ito, ang tugon ay nagdadala ng `X-OmniRoute-Dropped-Fields` na may mga nalaglag na pangalan ng field, pinaghihiwalay ng kuwit at pinagsunod-sunod (halimbawa `seed, service_tier`; binasa ang mga field sa bawat mensahe `messages.*.<name>`). Naglilista lamang ito ng mga pangalan, hindi kailanman binibigyang halaga, at wala kapag walang nalaglag. Ang mga pagtugon sa pag-stream at hindi pag-stream ay parehong nagdadala nito.
 
+<!-- -->
+
 > **Mga header ng telemetry ng gastos:** Ang mga sagot sa tagumpay na hindi nag-stream ay nagdadala din ng `X-OmniRoute-*` cost-telemetry set — `X-OmniRoute-Response-Cost` (USD, fixed 10 decimal; `0.0000000000` for free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit`, at `X-OmniRoute-Fallback-Attempts` (lamang kapag > 0), plus `X-OmniRoute-Request-Id` at `X-OmniRoute-Version`. Ang mga ito ay ibinubuga ng mga pagkumpleto ng chat, `/v1/responses`, `/v1/messages`,** at ang mga endpoint ng media** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations`, at `/v1/moderations` (palaging nagkakahalaga `0`). Kinakalkula ang gastos ng media sa bawat modality (bawat larawan, bawat segundo, bawat karakter, bawat unit ng paghahanap) kapag available ang pagpepresyo, kung hindi man ay `0` (fail-open).
+
+<!-- -->
 
 > **Semantics ng gastos sa cache-hit:** sa isang semantic-cache HIT (`X-OmniRoute-Cache-Hit: true`) walang upstream na tawag na ginawa, kaya `X-OmniRoute-Response-Cost` ay `0.0000000000` (ang** incremental** gastos ng paghahatid ng hit). Ang halaga original/would-have-been ay iniulat nang hiwalay sa `X-OmniRoute-Cost-Saved`. Ang mga mamimili sa pagsingil ay dapat magsama `X-OmniRoute-Response-Cost` (walang halaga ang mga hit); Ang cache analytics ay maaaring magsama-sama ng `X-OmniRoute-Cost-Saved`.
 
@@ -728,7 +736,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **I-rerank ang mga node ng provider:** `POST /v1/rerank` ay nagruruta din sa mga node ng provider na katugma sa OpenAI (oMLX, vLLM, Infinity, TEI sa likod ng isang gateway, …) na tinutugunan bilang `<node-prefix>/<model>`. Ang mga loopback node (`localhost`, `127.0.0.1`, `172.16.0.0/12`) ay palaging kwalipikado, at gayundin ang mga hostname na inilista ng operator sa `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (hal. isang Docker/Compose service name gaya ng `http://reranker:8080/v1`; ang mga ito ay direktang tinatawag, hindi kailanman sa pamamagitan ng `HTTP(S)_PROXY` o naka-pin na proxy ng koneksyon). Ang mga node sa anumang iba pang host — a LAN box o Tailscale peer — ay karapat-dapat lamang kapag pinagana ng operator ang `RERANK_REMOTE_PROVIDER_NODES` feature flag** at** ang base URL ng node ay pumasa sa patakaran ng provider outbound URL (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Tinatawag ng rerank step ng memory engine ang rutang ito sa loopback, kaya ang parehong panuntunan ay namamahala `rerankProviderModel` sa mga setting ng Memory.
 >
-> **Mga hugis ng lokal na server:** ang node ay tinatawag sa `<base>/v1/rerank` at, sa 404, sa `<base>/rerank` (Infinity, TEI). Dala ng upstream body ang Cohere/OpenAI spelling (`documents`, `return_documents`) at ang TEI spelling (`texts`, `return_text`), at ang upstream na tugon ay na-normalize sa Cohere envelope: TEI's bare `[{index, score, text}]`, `{results: [{index, score}]}` mula sa manipis na mga gateway, at Voyage-style `{data: [...]}` lahat ay bumalik sa client bilang `{results: [{index, relevance_score, document?}]}` at `top_n`
+> **Mga hugis ng lokal na server:** ang node ay tinatawag sa `<base>/v1/rerank` at, sa 404, sa `<base>/rerank` (Infinity, TEI). Ang isang batayang URL na ang landas ay nagtatapos na sa `/rerank` o `/reranks` ay tinatawag na as-is — na nagsasama ng `/v1/rerank` doon ay magbubunga ng dobleng landas (`…/v1/reranks/v1/rerank`) na 404s. Dala ng upstream body ang Cohere/OpenAI spelling (`documents`, `return_documents`) at ang TEI spelling (`texts`, `return_text`), at ang upstream na tugon ay na-normalize sa Cohere envelope: TEI's bare `[{index, score, text}]`, `{results: [{index, score}]}` mula sa manipis na mga gateway, at Voyage-style `{data: [...]}` lahat ay babalik sa client bilang `{results: [{index, relevance_score, document?}]}` at `top_n`
+
+<!-- -->
 
 > **Pagtuklas ng provider-node:** ang mga modelo sa isang OpenAI-compatible na provider node ay lilitaw sa `GET /v1/models` sa ilalim ng node prefix. Ang mga hilera na walang metadata ng endpoint (karaniwang para sa mga lokal na listahan `/v1/models` ) ay nagmamana ng `apiType` ng node, kaya ang mga modelo ng isang `embeddings` node ay `type: "embedding"` at ang mga modelo ng isang `rerank` node ay `type: "rerank"` sa halip na mag-default sa chat; inuuna pa rin ang tahasang `supportedEndpoints` sa isang naka-sync o manu-manong idinagdag na row.
 
@@ -752,11 +762,11 @@ POST /v1/decisions {
 }
 ```
 
-Sa `/v1/decisions` ang allowlist ng modelo ng API key, ang kategorya ng `decisions` endpoint, badyet at saklaw ng koneksyon ay sinusuri bago basahin ang anumang kredensyal. Ang kredensyal ay ang nakaimbak na `openai` na koneksyon sa loob ng saklaw ng key (hindi kailanman isang environment key); ang isang connection base URL ay pinarangalan lamang kapag ito ay isang `http(s)` URL na walang mga kredensyal, query o fragment na hindi tumuturo sa OmniRoute na ito. Aalis ang tawag sa parehong binabantayang transportasyon gaya ng `decision` auto-router ( [AUTO-COMBO](../routing/AUTO-COMBO.md) ): provider outbound guard, walang rettry, walang redirect, 5 s timeout at 64 KB answer cap (mas malaking sagot ay 502). Ang mga katawan ng kahilingan ay limitado sa 4 MiB. Ang bawat tawag ay nagpapadala ng bagong `Idempotency-Key`. Dala ng mga error ang upstream status lang, hindi ang katawan nito, ang URL, ang key o ang prompt.
+Sa `/v1/decisions` ang allowlist ng modelo ng API key, ang kategorya ng `decisions` endpoint, badyet at saklaw ng koneksyon ay sinusuri bago basahin ang anumang kredensyal. Ang kredensyal ay ang nakaimbak na `openai` na koneksyon sa loob ng saklaw ng key (hindi kailanman isang environment key); ang isang connection base URL ay pinarangalan lamang kapag ito ay isang `http(s)` URL na walang mga kredensyal, query o fragment na hindi tumuturo sa OmniRoute na ito. Aalis ang tawag sa parehong binabantayang transportasyon gaya ng `decision` auto-router ( [AUTO-COMBO](../routing/AUTO-COMBO.md) ): provider outbound guard, walang rettry, walang redirect, 5 s timeout at 64 KB answer cap (mas malaking sagot ay 502). Ang mga katawan ng kahilingan ay limitado sa 4 MiB. Nagpapadala ang bawat tawag ng bagong `Idempotency-Key`. Dala ng mga error ang upstream status lang, hindi ang katawan nito, ang URL, ang key o ang prompt.
 
 ### Background at Persistent na mga tugon
 
-Ang patuloy na mode ay nagbibigay-daan sa isang sinusuportahang modelo na patuloy na mangatwiran sa isang kahilingan sa Mga Tugon nang hanggang 24 na oras. Naka-off ito maliban kung hinihiling ito ng kahilingan, at maaari nitong pataasin ang paggamit. Gumagana ito sa `openai` na koneksyon at sa [Codex app-server provider](../guides/CODEX-APP-SERVER-PROVIDER.md#persistent-mode).
+Ang patuloy na mode ay nagbibigay-daan sa isang sinusuportahang modelo na patuloy na mangatwiran sa isang kahilingan sa Mga Tugon nang hanggang 24 na oras. Naka-off ito maliban kung hihilingin ito ng kahilingan, at maaari nitong taasan ang paggamit. Gumagana ito sa `openai` na koneksyon at sa [Codex app-server provider](../guides/CODEX-APP-SERVER-PROVIDER.md#persistent-mode).
 
 ```bash
 POST /v1/responses {
@@ -767,7 +777,7 @@ POST /v1/responses {
 }
 ```
 
-Para sa koneksyong OpenAI, ginagawang `reasoning.experimental.persistent.deadline: "24h"` ng OmniRoute `persistent_mode: true` at idinaragdag ang `clock` tool kapag nawawala ito. Maaari mo ring ipadala `reasoning.experimental.persistent` sa iyong sarili. Ang `"24h"` lang ang tinatanggap na deadline. Gumagana lang `reasoning.effort: "persistent"` sa Codex app-server. Ang isang nakapirming `reasoning.effort`, `truncation` o `conversation` sa parehong kahilingan ay nagbabalik ng 400, at gayundin ang isang provider na hindi sumusuporta sa mode.
+Para sa koneksyong OpenAI, ginagawang `reasoning.experimental.persistent.deadline: "24h"` ng OmniRoute `persistent_mode: true` at idinaragdag ang `clock` tool kapag nawawala ito. Maaari mo ring ipadala `reasoning.experimental.persistent` sa iyong sarili. `"24h"` ang tanging tinatanggap na deadline. Gumagana lang `reasoning.effort: "persistent"` sa Codex app-server. Ang isang nakapirming `reasoning.effort`, `truncation` o `conversation` sa parehong kahilingan ay nagbabalik ng 400, at gayundin ang isang provider na hindi sumusuporta sa mode.
 
 Upang sundan ang isang tugon sa pamamagitan ng id nito, gawin ito gamit ang `background: true` at walang streaming. Sa Codex app-server nangangailangan din ito ng Persistent mode. Ang mga naka-stream na tugon ay hindi sinusubaybayan, kaya ang mga rutang ito ay nagbabalik ng 404 para sa kanila. Sa OpenAI, gumamit ng koneksyon sa default na base URL at isang modelo ng catalog na sumusuporta sa Mga Tugon API: isang kahilingan na kailangang ipadala OmniRoute sa pamamagitan ng Mga Pagkumpleto ng Chat ay nawawala `background` at nakumpleto sa orihinal na tawag.
 
@@ -775,7 +785,7 @@ Upang sundan ang isang tugon sa pamamagitan ng id nito, gawin ito gamit ang `bac
 - kinansela ito `POST /v1/responses/{id}/cancel`.
 - `POST /v1/responses/{id}/steer` na may `{ "input": "..." }` ay nagpapadala ng mga bagong tagubilin sa isang tumatakbong Codex app-server turn. Ang mga koneksyon OpenAI ay nagbabalik ng 400 (`persistent_steering_unsupported`).
 
-Ang isang API key ay maaari lamang basahin, kanselahin o patnubayan ang mga tugon na ginawa nito; anumang iba pang id ay nagbabalik ng 404. Ang mga tawag ay napupunta sa koneksyon na lumikha ng tugon at hindi kailanman nahuhulog sa ibang account. OmniRoute ay nag-iimbak ng routing metadata para sa mga tugon na ito, hindi ang prompt, ang output o mga kredensyal.
+Ang API key ay maaari lamang magbasa, magkansela, o magmaneho ng mga tugon na ginawa nito; anumang iba pang id ay nagbabalik ng 404. Ang mga tawag ay napupunta sa koneksyon na lumikha ng tugon at hindi kailanman nahuhulog sa ibang account. OmniRoute ay nag-iimbak ng routing metadata para sa mga tugon na ito, hindi ang prompt, ang output o mga kredensyal.
 
 ### Nakalaang Mga Ruta ng Provider
 
@@ -1577,7 +1587,7 @@ Ang modelo ng channel (`latest` = v3 hanggang sa 4.0 GA, `next` = rc, `nightly` 
 
 ---
 
-## Transkripsiyon ng Audio
+## Transkripsyon ng Audio
 
 ```bash
 POST /v1/audio/transcriptions
@@ -1585,64 +1595,39 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Mag-transcribe ng mga audio file gamit ang anumang naka-configure na STT provider. Pinipili ng unang
-segment ng path ang native provider (`openai/…`, `deepgram/…`). Gumagamit ang mga gateway na
-nagre-re-export ng modelo ng ibang vendor ng qualified id
-(`openrouter/deepgram/nova-3`).
+I-transcribe ang mga audio file gamit ang anumang naka-configure na STT provider. Pinipili ng unang bahagi ng path ang katutubong provider (`openai/…`, `deepgram/…`). Ang mga gateway na muling nag-e-export ng modelo ng isa pang vendor ay gumagamit ng isang kwalipikadong id (`openrouter/deepgram/nova-3`).
 
-Piliin ang **Codex Transcribe (OAuth)** sa tab na **Speech to Text**, o ipadala ang
-`model=cx/transcribe` (gumagana rin ang `codex/transcribe`). Muling ginagamit ng OmniRoute ang
-umiiral na Codex OAuth connection at ipinapadala ang recording sa internal transcription endpoint
-ng ChatGPT.
+Pumili**Codex Transcribe (OAuth)** sa** Speech to Text** tab, o magpadala ng `model=cx/transcribe` ( gumagana din ang `codex/transcribe` ). Muling ginagamit OmniRoute ang isang umiiral Codex OAuth na koneksyon at ipinapadala ang recording sa panloob na transcription endpoint ng ChatGPT.
 
-> **Hindi opisyal na endpoint.** Hindi ito dokumentadong OpenAI API. Ipinapadala ang audio sa
-> OpenAI sa ilalim ng Codex OAuth account (sa pamamagitan ng naka-configure na proxy ng
-> connection), at maaaring magbago o tumigil sa paggana ang endpoint nang walang abiso. Opt-in
-> lamang ito batay sa modelo: hindi kailanman awtomatikong pinipili ang `cx/transcribe`. Gamitin
-> lamang ito para sa audio na awtorisado kang ipadala sa OpenAI.
+> **Hindi opisyal na endpoint.** Ito ay hindi isang dokumentadong OpenAI API. Ang audio ay ipinapadala sa OpenAI sa ilalim ng Codex OAuth account (sa pamamagitan ng naka-configure na proxy ng koneksyon), at ang endpoint ay maaaring magbago o huminto sa paggana nang walang abiso. Ito ay opt-in sa pamamagitan ng modelo lamang: `cx/transcribe` ay hindi kailanman awtomatikong napili. Gamitin lamang ito para sa audio na awtorisado kang ipadala sa OpenAI.
 
-Tumatanggap ang modelong ito ng multipart `file` na hanggang 25 MiB at 120 segundo. Ang opsyonal na
-`response_format` ay `json` (default, na may field na `text`) o `text`. Hindi sinusuportahan ang
-language, prompts, timestamps, at mga format ng subtitle. Kino-convert ng FFmpeg ang audio nang
-lokal sa mono 16 kHz PCM16 WAV. Dapat nasa `PATH` ang FFmpeg: hindi ito kasama sa default na Docker
-image, kaya mag-build gamit ang `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Kung walang FFmpeg,
-mabibigo ang request na may 503.
+Tumatanggap ang modelong ito ng multipart `file` hanggang 25 MiB at 120 segundo. Ang opsyonal `response_format` ay `json` (default, na may `text` field) o `text`. Hindi sinusuportahan ang mga format ng wika, mga prompt, timestamp, at subtitle. lokal na kino-convert ng FFmpeg ang audio sa mono 16 kHz PCM16 WAV. FFmpeg ay dapat na nasa `PATH`: ang default Docker na imahe ay hindi kasama dito, kaya bumuo gamit ang `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Kung walang FFmpeg ang kahilingan ay nabigo sa 503.
 
-**Request:**
+**Kahilingan:**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-**Response:**
+**Tugon:**
 
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Mga halimbawa ng model id:** `openai/whisper-1` (nangangailangan ng OpenAI key),
-`openrouter/deepgram/nova-3` (nangangailangan ng OpenRouter key),
-`deepgram/nova-3` (nangangailangan ng native Deepgram key). Ang isang bare
-`deepgram/nova-3` request ay **hindi** gumagamit ng OpenRouter.
+**Mga halimbawang id ng modelo:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Pinipili ng prefix ang provider. Kapag walang susi ang provider na iyon, mapupunta ang kahilingan sa unang konektadong provider na naglilista ng parehong modelo at hindi nakaharang ang iyong API key, kaya dumaan `deepgram/nova-3` sa OpenRouter kung may key lang ang OpenRouter. Ang audio para sa isang custom na provider ay nananatili sa provider na iyon.
 
 **Mga sinusuportahang format:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** transkripsiyon sa file mode sa Gemini Live
-WebSocket (nangangailangan ng Gemini API key). Kino-convert ang upload sa 16 kHz mono PCM gamit ang
-`ffmpeg` (dapat nasa `PATH`, maliban kung ang file ay isa nang 16 kHz mono PCM WAV), ini-stream sa
-session, at ibinabalik ang pinal na teksto bilang `{ "text": "..." }`. Ipinapasa ang opsyonal na
-`language` at `prompt` form fields. Mga limitasyon: ang mga upload na lampas 25 MiB o decoded audio
-na mas mahaba sa 10 minuto ay sasagot ng `413`; papatayin ang conversion na tumatakbo nang lampas
-60 s at sasagot ng `504`. Ipinapadala lamang ang API key sa `x-goog-api-key` header, hindi kailanman
-sa WebSocket URL.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** gamitin ang `json` format na may `gpt-transcribe`. Ito ay tumatagal ng paulit-ulit na `languages[]` at `keywords[]` form na mga patlang; isang `language` ang ipinapasa bilang `languages[]`. Para sa mga timestamp, `verbose_json`, `srt` o `vtt`, gamitin `whisper-1`, na magsasara OpenAI sa 2027-02-26 kasama ng `/v1/audio/translations`.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** transkripsyon ng file-mode sa Gemini Live WebSocket (nangangailangan ng Gemini API key). Ang pag-upload ay na-convert sa 16 kHz mono PCM na may `ffmpeg` (dapat ay nasa `PATH`, maliban kung ang file ay isa nang 16 kHz mono PCM WAV), na-stream sa session at ibinalik ang na-finalize na text bilang `{ "text": "..." }`. Ang opsyonal na mga field ng `language` at `prompt` form ay ipinapasa. Mga limitasyon: mga pag-upload na higit sa 25 MiB o na-decode na audio na mas mahaba sa 10 minuto sagot `413`; ang isang conversion na tumatakbo nang mas mahaba sa 60 s ay pinapatay at sinasagot `504`. Ang API key ay ipinadala sa `x-goog-api-key` header lamang, hindi kailanman sa WebSocket URL.
 
 ---
 
@@ -1743,6 +1728,8 @@ Content-Type: application/json
 ```
 
 > **Mga tala ng schema** (`setBudgetSchema`): `apiKeyId` ay kinakailangan; hindi bababa sa isa sa `dailyLimitUsd`, `weeklyLimitUsd`, o `monthlyLimitUsd` ay dapat na mas malaki kaysa sa zero. Mga opsyonal na field: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Ang legacy `{keyId, limit, period}` na hugis ay nagbabalik `400 Bad Request`.
+
+<!-- -->
 
 > Ang bawat limitasyon sa itaas ng zero ay ipinapatupad sa sarili nitong panahon (araw, linggo simula Lunes, buwan ng kalendaryo; UTC, inilipat ng `resetTime`). Pinipili ng `resetInterval` ang panahon kung saan ang buod at ang ulat ng babala. Nalalapat pa rin ang isang mas lumang panuntunan sa itaas: kapag `resetInterval` ay `weekly` o `monthly` at ang limitasyon ng panahong iyon ay zero, `dailyLimitUsd` ay sinusuri din laban sa paggastos ng buong panahon. Ang `Retry-After` ng tinanggihang kahilingan ay ang pag-reset ng limitasyon na tumatanggi dito; kapag ginawa ng ilan, ang pinakabago.
 
@@ -2264,40 +2251,42 @@ Pamahalaan ang semantic cache at reasoning cache.
 
 ---
 
-## Memory System
+## Sistema ng Memorya
 
-Pamahalaan ang persistent memory (FTS5 + vector embeddings).
+Pamahalaan ang patuloy na memorya (FTS5 + vector embeddings).
 
-| Method | Path               | Description                                                                          |
-| ------ | ------------------ | ------------------------------------------------------------------------------------ |
-| GET    | `/api/memory`      | Maglista ng mga memory entry (i-filter ayon sa scope, type, search query)            |
-| POST   | `/api/memory`      | Gumawa ng bagong memory entry — body: `{scope, type, content, metadata?}`            |
-| GET    | `/api/memory/[id]` | Kunin ang partikular na memory entry                                                 |
-| PUT    | `/api/memory/[id]` | I-update ang isang memory entry                                                      |
-| DELETE | `/api/memory/[id]` | Magtanggal ng memory entry                                                           |
-| GET    | `/api/memory?q=`   | Maghanap sa memory (FTS5 + vector) — kasama ang mga istatistika sa parehong response |
+| Pamamaraan | Daan               | Paglalarawan                                                                       |
+| ---------- | ------------------ | ---------------------------------------------------------------------------------- |
+| GET        | `/api/memory`      | Maglista ng mga entry sa memorya (filter ayon sa saklaw, uri, query sa paghahanap) |
+| POST       | `/api/memory`      | Gumawa ng bagong memory entry — body: `{scope, type, content, metadata?}`          |
+| GET        | `/api/memory/[id]` | Kumuha ng partikular na memory entry                                               |
+| PUT        | `/api/memory/[id]` | Mag-update ng memory entry                                                         |
+| DELETE     | `/api/memory/[id]` | Magtanggal ng memory entry                                                         |
+| GET        | `/api/memory?q=`   | Ang memorya ng paghahanap (FTS5 + vector) — stats ay kasama sa parehong tugon      |
 
-**Auth:** Nangangailangan ng management session o API key na may saklaw na management.
+**Awth:** Nangangailangan ng session ng pamamahala o API key na saklaw ng pamamahala.
 
 ---
 
-## Webhooks
+<a id="webhooks-1"></a>
 
-Pamahalaan ang mga subscription sa webhook para sa mga event.
+## Mga subscription at paghahatid sa webhook
 
-| Method | Path                            | Description                                                                       |
-| ------ | ------------------------------- | --------------------------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | Maglista ng lahat ng subscription sa webhook                                      |
-| POST   | `/api/webhooks`                 | Gumawa ng subscription sa webhook — body: `{url, events[], secret?, active?}`     |
-| GET    | `/api/webhooks/[id]`            | Kunin ang partikular na subscription sa webhook                                   |
-| PUT    | `/api/webhooks/[id]`            | I-update ang isang subscription sa webhook                                        |
-| DELETE | `/api/webhooks/[id]`            | Magtanggal ng subscription sa webhook                                             |
-| GET    | `/api/webhooks/[id]/deliveries` | Maglista ng history ng delivery para sa isang webhook (log ng tagumpay/pagkabigo) |
-| POST   | `/api/webhooks/[id]/test`       | Magpadala ng test event sa isang webhook                                          |
+Pamahalaan ang mga subscription sa webhook para sa mga kaganapan.
 
-**Auth:** Nangangailangan ng management session.
+| Pamamaraan | Daan                            | Paglalarawan                                                                    |
+| ---------- | ------------------------------- | ------------------------------------------------------------------------------- |
+| GET        | `/api/webhooks`                 | Ilista ang lahat ng mga subscription sa webhook                                 |
+| POST       | `/api/webhooks`                 | Gumawa ng webhook subscription — body: `{url, events[], secret?, active?}`      |
+| GET        | `/api/webhooks/[id]`            | Kumuha ng partikular na subscription sa webhook                                 |
+| PUT        | `/api/webhooks/[id]`            | Mag-update ng subscription sa webhook                                           |
+| DELETE     | `/api/webhooks/[id]`            | Magtanggal ng subscription sa webhook                                           |
+| GET        | `/api/webhooks/[id]/deliveries` | Ilista ang kasaysayan ng paghahatid para sa isang webhook (success/failure log) |
+| POST       | `/api/webhooks/[id]/test`       | Magpadala ng pansubok na kaganapan sa isang webhook                             |
 
-Tingnan ang [Framework ng Webhooks](../frameworks/WEBHOOKS.md) para sa kumpletong mga uri ng event.
+**Awth:** Nangangailangan ng session ng pamamahala.
+
+Tingnan [ang Webhooks Framework](../frameworks/WEBHOOKS.md) para sa buong uri ng kaganapan.
 
 ---
 

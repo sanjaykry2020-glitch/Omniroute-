@@ -194,7 +194,7 @@ npx playwright install chromium
 
 **זוהי חיובית כוזבת. שום דבר לא נגוע, ואין צורך בפעולה.**
 
-Avast ו- AVG מריצים יוריסטיקה המסמנת קבצי plain-text/Markdown המכילים קישורים רבים בעלי מראה בקשות HTTP. OmniRoute של `README.md` נשלח בתוך חבילת npm (הוא רשום ב- `package.json` → `files`), אז הוא נוחת ב- `node_modules/omniroute/README.md` בהתקנה גלובלית — והוא מכיל ~ 15 דוגמאות `http://localhost:20128/...` (נקודות הקצה MCP HTTP/SSE, A2A `.well-known` URL ו- `curl` snippets). מספיקה צפיפות הקישור כדי להכשיל את ההיוריסטיקה.
+Avast and AVG run a heuristic that flags plain-text/Markdown files containing many HTTP-request-looking links. OmniRoute's `README.md` ships inside the npm package (it is listed in `package.json` → `files`), so it lands at `node_modules/omniroute/README.md` on a global install — and it contains ~15 `http://localhost:20128/...` examples (the MCP HTTP/SSE endpoints, the A2A `.well-known` URL, and `curl` snippets). That link density is enough to trip the heuristic.
 
 אם זה התחיל רק לאחרונה: הקובץ לא השתנה בעין. ה- README הגדיל את טבלת נקודות הקצה שלו (נוספו MCP HTTP + SSE + A2A ) ועוד דוגמאות `curl`, שדחפו אותו מעבר לסף.
 
@@ -220,13 +220,16 @@ Avast ו- AVG מריצים יוריסטיקה המסמנת קבצי plain-text/M
 
 **מה לעשות:**
 
-1. **אמת את ההורדה שלך תחילה** (שולל קובץ מבולבל). כל מהדורה מפרסמת `latest.yml`, ששדה ה- `sha512` שלו (base64) מכסה את מתקין `OmniRoute.Setup.<version>.exe`. ב- PowerShell, מהתיקייה המכילה את המתקין:
+1. **אמת את ההורדה שלך תחילה** (שולל קובץ מבולבל). כל מהדורה מפרסמת `latest.yml`, ששדה `sha512` שלו (base64) מכסה את מתקין `OmniRoute.Setup.<version>.exe`. ב- PowerShell, מהתיקייה המכילה את המתקין:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
-   הפלט חייב להתאים ל- `latest.yml` → `sha512`. אם לא, מחק את הקובץ והורד מחדש רק [מדף ההפצות GitHub](https://github.com/cheaper-inference/OmniRoute/releases).
+
+   הפלט חייב להתאים ל- `latest.yml` → `sha512`. אם לא, מחק את הקובץ והורד מחדש רק [מדף הגרסאות GitHub](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **שחזור + exclude** — לשחזר את הפריטים שהוחזרו מההסגר ולהוסיף אי הכללה עבור `%LOCALAPPDATA%\Programs\OmniRoute` (Kaspersky → Settings → Threats and Exclusions), ולאחר מכן התקן מחדש.
 3. **דווח על חיובי כוזב** — <https://opentip.kaspersky.com/>. דוחות FP שנשלחו על ידי משתמשים מאיצים את הרישום ההיתרים באמת.
 
@@ -249,10 +252,12 @@ Avast ו- AVG מריצים יוריסטיקה המסמנת קבצי plain-text/M
 **לִקְבּוֹעַ:**
 
 1. התקן גרסה נתמכת של Node.js LTS (מומלץ: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. אמת את הגרסה שלך: `node --version` צריך להראות `v24.0.0` או חדש יותר בקו 24.x LTS
 3. התקן מחדש OmniRoute: `npm install -g omniroute`
 4. הפעלה מחדש: `omniroute`
@@ -396,34 +401,36 @@ OmniRoute מרענן אסימונים באופן אוטומטי. אם הבעיו
 
 ## בעיות Docker
 
-### IPv6 / איפוס חיבור ב־Docker
+### Docker IPv6 / איפוס חיבור
 
 <a name="docker-ipv6"></a>
 
-**תסמינים:** `curl http://localhost:20128/v1/models` מחזיר `curl: (56) Recv failure: Connection reset by peer`. לוח הבקרה ונקודות קצה שאינן דורשות אימות פועלים, אך נקודות קצה מאומתות נכשלות — הדבר נראה כמו בעיית אימות, אך אינו כזה.
+**תסמינים:** `curl http://localhost:20128/v1/models` מחזיר `curl: (56) Recv failure: Connection reset by peer`. לוח מחוונים ונקודות קצה לא מאומתות פועלות, אבל נקודות קצה מאומתות נכשלות — זה נראה כמו בעיית אימות אבל לא.
 
-**סיבה:** הפקודה `docker run -p 20128:20128` מפרסמת הן ב־`0.0.0.0`‏ (IPv4) והן ב־`::`‏ (IPv6), אך התהליך בתוך הקונטיינר מאזין ל־IPv4 בלבד. במארחים שבהם `localhost` נפתר תחילה ל־`::1`, החיבור מגיע ליציאת IPv6 שפורסמה, אך אין מאחוריה מאזין ← החיבור מאופס.
+**לִגרוֹם:** `docker run -p 20128:20128` מפרסם גם ב- `0.0.0.0` (IPv4) וגם `::` (IPv6), אבל התהליך בתוך הקונטיינר מאזין ב- IPv4 בלבד. במארחים שבהם `localhost` פותר ל- `::1` תחילה, החיבור נוחת על היציאה → IPv6 שפורסמה ללא מאזין מאחוריו.
 
-**תיקון:**
+**לִקְבּוֹעַ:**
 
-1. **אבחון מהיר:** הריצו `curl -4 http://localhost:20128/v1/models`. אם הפקודה פועלת עם `-4` אך נכשלת בלעדיו, קיימת אי־התאמה באיגוד IPv6.
-2. **תיקון קבוע:** אגדו במפורש ל־IPv4 באמצעות `-p 127.0.0.1:20128:20128` בפקודת `docker run`:
+1. **אבחון מהיר:** רץ `curl -4 http://localhost:20128/v1/models`. אם זה עובד עם `-4` אבל נכשל בלי, יש לך אי-התאמה של IPv6 bind.
+2. **תיקון קבוע:** התחבר ל- IPv4 במפורש באמצעות `-p 127.0.0.1:20128:20128` בפקודה `docker run` שלך:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   פעולה זו כופה איגוד ל־IPv4 וגם מונעת את חשיפת הפרוקסי בכל ממשקי המארח.
+
+   זה מאלץ את ה- IPv4 bind וגם נמנע מחשיפת ה-proxy בכל ממשקי המארח.
 
 ---
 
-### כלי CLI מוצג כלא מותקן
+### כלי CLI מציג לא מותקן
 
-1. בדקו את שדות זמן הריצה: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. למצב נייד: השתמשו ביעד התמונה `runner-cli` (כלי CLI כלולים)
-3. למצב עיגון מהמארח: הגדירו את `CLI_EXTRA_PATHS` ועגנו את ספריית הקבצים הבינאריים של המארח לקריאה בלבד
-4. אם `installed=true` ו־`runnable=false`: הקובץ הבינארי נמצא, אך בדיקת התקינות נכשלה
+1. בדוק שדות זמן ריצה: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. עבור מצב נייד: השתמש ב-image target `runner-cli` (חבילה CLIs)
+3. עבור מצב הרכבה מארח: הגדר `CLI_EXTRA_PATHS` ואת ספריית ה-host bin כקריאה בלבד
+4. אם `installed=true` ו- `runnable=false`: בינארי נמצא אך נכשל בבדיקת הבריאות
 
-### אימות מהיר של זמן הריצה
+### אימות זמן ריצה מהיר
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -500,18 +507,18 @@ curl http://localhost:20128/api/monitoring/health
 
 ---
 
-## בעיות בתמלול שמע
+## בעיות בתמלול אודיו
 
-### שגיאת "מודל שאינו נתמך"
+### שגיאת "דגם לא נתמך".
 
-- השתמשו במזהה מודל שהמקטע הראשון שלו הוא ספק שיש לכם פרטי גישה עבורו (`openai/whisper-1`, `openrouter/deepgram/nova-3`). השימוש ב-`deepgram/nova-3` בלבד דורש מפתח Deepgram מקורי.
-- ודאו שהספק מחובר ב-**לוח הבקרה → ספקים**
+- השתמש במזהה מודל שהקטע הראשון שלו הוא ספק שיש לך אישורים עבורו (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), או כזה שגם ספק מחובר אחר מפרט.
+- ודא שהספק מחובר** Dashboard → ספקים**
 
-### התמלול מוחזר ריק או נכשל
+### התמלול מחזיר ריק או נכשל
 
-- בדקו את תבניות השמע הנתמכות: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- ודאו שגודל הקובץ נמצא בגבולות שהספק מתיר (בדרך כלל < 25MB)
-- בדקו את תוקפו של מפתח ה-API של הספק בכרטיס הספק
+- בדוק פורמטי שמע נתמכים: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- ודא שגודל הקובץ נמצא בגבולות הספק (בדרך כלל < 25MB)
+- בדוק את תוקף מפתח API של ספק בכרטיס הספק
 
 ---
 

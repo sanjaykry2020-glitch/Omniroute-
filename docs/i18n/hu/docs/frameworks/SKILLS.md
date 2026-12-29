@@ -275,25 +275,27 @@ Az átviteli beállításokat és a hatókör-hozzárendeléseket lásd az [MCP-
 
 ---
 
-## Egyéni (nem beépített) képesség hozzáadása
+## Egyéni (nem beépített) készség hozzáadása
 
-1. Regisztrálja a kezelőt a folyamat indulásakor:
+1. Regisztrálja a kezelőt a folyamat indításakor:
+
    ```ts
    skillExecutor.registerHandler("my-handler", async (input, ctx) => { ... });
    ```
-2. Illessze be a képességet a `POST /api/skills/install` végponton keresztül (a `handlerCode` mezőnek meg kell egyeznie a regisztrált kezelő nevével).
-3. Állítsa a `mode` értékét `on` vagy `auto` értékre a `PUT /api/skills/[id]` végponton keresztül.
+
+2. Illessze be a készséget `POST /api/skills/install` keresztül (a `handlerCode` mezőnek meg kell egyeznie a regisztrált kezelő nevével).
+3. Váltsa át `mode` `on` vagy `auto` `PUT /api/skills/[id]` keresztül.
 
 ---
 
-## Üzemeltetési tippek
+## Működési tippek
 
-- **Főkapcsoló:** a `settings.skillsEnabled = false` minden végrehajtást blokkol, és HTTP `503` választ ad az `/api/skills/executions` végponton. A regisztrációs adatbázis továbbra is betöltődik.
-- **Kimenő forgalom korlátozása:** teljesen izolált sandboxoláshoz hagyja beállítatlanul a `SKILLS_SANDBOX_NETWORK_ENABLED` változót (ez az alapértelmezés). A hívásonkénti `networkEnabled: true` beállításhoz továbbra is szükséges a főkapu engedélyezése.
-- **Meghatározott rendszerképek engedélyezése:** az engedélyezési lista kibővítéséhez állítsa be a `SKILLS_ALLOWED_SANDBOX_IMAGES="myorg/sandbox:1.0,node:22-alpine"` változót.
-- **Végrehajtások naplózása:** a `/dashboard/skills/executions` és az `omniroute_skills_executions` egyaránt a `skill_executions` táblát kérdezi le. A sikeres futások tartalmazzák a `durationMs` mezőt, a sikertelenek pedig az `errorMessage` mezőt.
-- **Gyorsítótár érvénytelenítése:** manuális adatbázis-módosítások után hívja meg a `skillRegistry.invalidateCache()` függvényt; ellenkező esetben várjon 60 másodpercet.
-- **Névtelen munkaterület:** ha az `apiKeyId` üres, minden hívás ugyanahhoz az `"anonymous"` munkaterülethez lesz leképezve — a megosztást figyelembe vevő kódnak mindig valódi kulcsot kell átadnia.
+- **Főkapcsoló:** `settings.skillsEnabled = false` blokkol minden végrehajtást, és HTTP `503` adja vissza `/api/skills/executions`. A rendszerleíró adatbázis betöltése folytatódik.
+- **Kijárat zárolása:** tartsa `SKILLS_SANDBOX_NETWORK_ENABLED` beállítást (alapértelmezett) a teljesen légrés homokozóhoz. A hívásonkénti `networkEnabled: true` -hez továbbra is szükség van a főkapura.
+- **Adott képek engedélyezése:** állítsa be `SKILLS_ALLOWED_SANDBOX_IMAGES="myorg/sandbox:1.0,node:22-alpine"` az engedélyezési lista kiterjesztéséhez.
+- **Audit végrehajtás:** a `/dashboard/omni-skills` Végrehajtások lapja és a `omniroute_skills_executions` MCP eszköz egyaránt lekérdezi `skill_executions`. A sikeres futások közé tartozik `durationMs`; a hibák közé tartozik `errorMessage`.
+- **Gyorsítótár érvénytelenítése:** `skillRegistry.invalidateCache()` hívása kézi DB szerkesztések után; ellenkező esetben várjon 60 másodpercet.
+- **Névtelen munkaterület:** amikor `apiKeyId` üres, minden hívás kivonattal ugyanabba a `"anonymous"` munkaterületre — share-aware kódnak mindig valódi kulcsot kell átadnia.
 
 ---
 

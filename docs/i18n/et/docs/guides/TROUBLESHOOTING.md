@@ -205,7 +205,7 @@ Fail on inertne dokumentatsioon, millel pole käivitatavat sisu. Saate selle kar
 1. **Peatage märguanded** — välistage oma viirusetõrje installikataloog (Avast: Settings → Exceptions), lisades oma globaalse `node_modules` tee and/or OmniRoute andmekataloogi (`~/.omniroute/`).
 2. **Teatage valepositiivsest tulemusest** — <https://www.avast.com/false-positive-file-form.php>, karantiinis oleva `README.md` kinnitamine. See on parandus, mis aitab kõiki, kuna see on müüja heuristiline ülereageerimine tekstifailile.
 
-**Miks me seda enda poolel ei "paranda":** Kõik näited on `http://localhost` ja localhost ei saa olla `https` ilma iseallkirjastatud sertifikaadi hõõrdumiseta. Dokumentide moonutamine ühe müüja heuristikast kõrvalehoidmiseks kahjustaks iga lugeja skanneri viga.
+**Miks me seda enda poolel ei "paranda":** Kõik näited on `http://localhost` ja localhost ei saa olla `https` ilma iseallkirjastatud sertifikaadi hõõrdumiseta. Dokumentide moonutamine ühe müüja heuristika vältimiseks kahjustaks iga lugeja skanneri viga.
 
 ### Kaspersky märgib töölauarakenduse kui `PDM:Trojan.Win32.Generic`
 
@@ -221,12 +221,15 @@ Selle märgistatud failid on deklareeritud avatud lähtekoodiga sõltuvuste varu
 **Mida teha:**
 
 1. **Esmalt kinnitage oma allalaadimine** (välistab rikutud faili). Iga väljalase avaldab `latest.yml`, mille `sha512` väli (base64) katab `OmniRoute.Setup.<version>.exe` installeri. PowerShell s installiprogrammi sisaldavast kaustast:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Väljund peab ühtima `latest.yml` → `sha512`. Kui ei, kustutage fail ja laadige see uuesti alla ainult [GitHub väljaannete lehelt](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Taasta + välistamine** — taastab karantiini tagasipööratud üksused ja lisage `%LOCALAPPDATA%\Programs\OmniRoute` -le välistamine (Kaspersky → Settings → Threats and Exclusions), seejärel installige uuesti.
 3. **Teatage valepositiivsest tulemusest** — <https://opentip.kaspersky.com/>. Kasutajate esitatud FP -aruanded kiirendavad tõeliselt lubade loendisse lisamist.
 
@@ -238,7 +241,7 @@ Selle märgistatud failid on deklareeritud avatud lähtekoodiga sõltuvuste varu
 
 ### Sisselogimisleht jookseb kokku või kuvatakse tõrge "Mooduli eneseregistreerimine".
 
-**Põhjus:** Kasutate Node.js versiooni väljaspool OmniRoute heakskiidetud turvalist käitusaja põrandat. Kõige tavalisem juhtum on vanema sõlme 22 või 24 paiga tase, mis jääb allapoole paigatud turvapõrandat, OmniRoute nõuab.
+**Põhjus:** Kasutate Node.js versiooni väljaspool OmniRoute heakskiidetud turvalist käitusaja põrandat. Kõige tavalisem juhtum on vanema sõlme 22 või 24 paiga kasutamine, mis jääb allapoole paigatud turvapõrandat, OmniRoute nõuab.
 
 **Sümptomid:**
 
@@ -249,10 +252,12 @@ Selle märgistatud failid on deklareeritud avatud lähtekoodiga sõltuvuste varu
 **Paranda:**
 
 1. Installige toetatud Node.js LTS väljalase (soovitatav: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Kontrollige oma versiooni: `node --version` peaks 24.x LTS real näitama `v24.0.0` või uuemat
 3. Installige uuesti OmniRoute: `npm install -g omniroute`
 4. Taaskäivitamine: `omniroute`
@@ -270,7 +275,7 @@ npm install -g --ignore-scripts --include=optional omniroute
 omniroute runtime check
 ```
 
-Kui oodatud pakett on installitud ja selle päring nurjub, peatage server ja käivitage `omniroute runtime repair`. See käivitab installitud SQLite paketi sees ülevaadatud lähtekoodi ja kontrollib sellest tulenevat sidumist. Lähteversioon vajab sellele paketile kirjutamisõigust, C ++ tööriistaahelat ja Node.js päiseid. Enne remondi taotlemist installige Termuxisse kohalikud ehitustööriistad (`pkg install python clang make`).
+Kui oodatud pakett on installitud ja selle päring nurjub, peatage server ja käivitage `omniroute runtime repair`. See käivitab installitud SQLite paketi sees ülevaadatud lähtekoodi ja kontrollib sellest tulenevat sidumist. Lähtejärg vajab sellele paketile kirjutamisõigust, C ++ tööriistaahelat ja Node.js päiseid. Enne remondi taotlemist installige Termuxisse kohalikud ehitustööriistad (`pkg install python clang make`).
 
 OmniRoute võib taanduda teistele saadaolevatele SQLite draiveritele. Varukorralduse kohta vaadake [jaotist SQLite Runtime Resolution](../ops/SQLITE_RUNTIME.md).
 
@@ -394,36 +399,38 @@ vaadake faili [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Dockeri probleemid
+## Docker probleemid
 
-### Dockeri IPv6 / ühenduse lähtestamine
+### Docker IPv6 / Ühenduse lähtestamine
 
 <a name="docker-ipv6"></a>
 
-**Sümptomid:** `curl http://localhost:20128/v1/models` tagastab `curl: (56) Recv failure: Connection reset by peer`. Töölaud ja autentimata lõpp-punktid töötavad, kuid autenditud lõpp-punktid ei tööta — see näib autentimisprobleemina, kuid tegelikult ei ole seda.
+**Sümptomid:** `curl http://localhost:20128/v1/models` tagastab `curl: (56) Recv failure: Connection reset by peer`. Armatuurlaud ja autentimata lõpp-punktid töötavad, kuid autentitud lõpp-punktid ebaõnnestuvad. — see näib olevat autentimisprobleem, kuid seda pole.
 
-**Põhjus:** `docker run -p 20128:20128` avaldab pordi nii aadressil `0.0.0.0` (IPv4) kui ka `::` (IPv6), kuid konteineris töötav protsess kuulab ainult IPv4 kaudu. Hostides, kus `localhost` lahendatakse esmalt aadressiks `::1`, suunatakse ühendus avaldatud IPv6-porti, mille taga pole kuulajat → ühendus lähtestatakse.
+**Põhjus:** `docker run -p 20128:20128` avaldab nii `0.0.0.0` (IPv4) kui ka `::` (IPv6), kuid konteineris olev protsess kuulab ainult IPv4. Hostides, kus `localhost` lahendab esimesena `::1`, maandub ühendus IPv6 avaldatud porti, mille taga pole kuulajat, → -ühendus lähtestatakse.
 
-**Parandus:**
+**Paranda:**
 
-1. **Kiire diagnostika:** käivitage `curl -4 http://localhost:20128/v1/models`. Kui see töötab võtmega `-4`, kuid ilma selleta mitte, on tegemist IPv6 sidumise mittevastavusega.
-2. **Püsiv parandus:** siduge port sõnaselgelt IPv4-ga, kasutades käsus `docker run` väärtust `-p 127.0.0.1:20128:20128`:
+1. **Kiire diagnostika:** Käivitage `curl -4 http://localhost:20128/v1/models`. Kui see töötab `-4` ga, kuid ebaõnnestub ilma, on teil IPv6 sidumise mittevastavus.
+2. **Püsiv parandus:** Siduge IPv4 selgesõnaliselt, kasutades `docker run` käsus `-p 127.0.0.1:20128:20128` :
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   See sunnib kasutama IPv4 sidumist ja väldib ühtlasi puhverserveri avaldamist hosti kõigil võrguliidestel.
+
+   See sunnib IPv4 sidumist ja väldib ka puhverserveri paljastamist kõigil hostiliidestel.
 
 ---
 
-### CLI-tööriist kuvatakse installimata olekus
+### CLI tööriist näitab, et pole installitud
 
-1. Kontrollige käituskeskkonna välju: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Portatiivse režiimi jaoks kasutage tõmmise sihtmärki `runner-cli` (kaasasolevad CLI-d)
-3. Hosti haakerežiimi jaoks määrake `CLI_EXTRA_PATHS` ja haakige hosti binaarfailide kataloog kirjutuskaitstuna
-4. Kui `installed=true` ja `runnable=false`, siis binaarfail leiti, kuid tervisekontroll ebaõnnestus
+1. Kontrollige käitusaja välju: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Kaasaskantava režiimi jaoks: kasutage pildi sihtmärki `runner-cli` (komplekteeritud CLIs)
+3. Hostiühendusrežiimi jaoks: määrake `CLI_EXTRA_PATHS` ja ühendage hosti bin kataloog kirjutuskaitstuks
+4. Kui `installed=true` ja `runnable=false`: leiti kahendkood, kuid tervisekontroll ebaõnnestus
 
-### Käituskeskkonna kiire kontroll
+### Kiire käitusaegne valideerimine
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -500,18 +507,18 @@ Kui pakkuja läheb korduvalt olekusse OPEN:
 
 ---
 
-## Heli transkribeerimise probleemid
+## Heli transkriptsiooniprobleemid
 
-### Tõrge „Unsupported model“
+### Viga "Toetamata mudel".
 
-- Kasutage mudeli ID-d, mille esimene segment viitab pakkujale, kelle jaoks teil on identimisteave (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Ainult `deepgram/nova-3` kasutamine nõuab Deepgrami võtit.
-- Veenduge, et pakkuja oleks ühendatud jaotises **Dashboard → Providers**
+- Kasutage mudeli ID-d, mille esimene segment on teenusepakkuja, mille jaoks teil on mandaadid (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), või seda, mille loetleb ka teine ühendatud pakkuja.
+- Veenduge, et teenusepakkuja on ühendatud** Armatuurlaud → pakkujad**
 
-### Transkriptsioon on tühi või nurjub
+### Transkriptsioon tagastatakse tühjana või ebaõnnestub
 
 - Kontrollige toetatud helivorminguid: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Veenduge, et faili suurus jääks pakkuja piirangutesse (tavaliselt < 25MB)
-- Kontrollige pakkuja kaardil pakkuja API-võtme kehtivust
+- Kontrollige, kas faili suurus jääb teenusepakkuja piiridesse (tavaliselt < 25 MB)
+- Kontrollige teenusepakkuja API võtme kehtivust pakkuja kaardil
 
 ---
 

@@ -80,7 +80,7 @@ Apabila resolusi model melaporkan model yang tidak diketahui, OmniRoute mengemba
 | `X-OmniRoute-Session-Id` | Permintaan | Tag session/conversation yang dibekalkan pemanggil (juga menyuap memori). Apabila ada, verbatim berterusan kepada `call_logs.session_tag` untuk atribusi kos setiap sesi (#8249) — tidak pernah disintesis apabila tiada                                                                                                                                                                    |
 | `Idempotency-Key`        | Permintaan | Kunci nyahup (tetingkap 5s)                                                                                                                                                                                                                                                                                                                                                                 |
 | `X-Request-Id`           | Permintaan | Kunci pembayaran alternatif                                                                                                                                                                                                                                                                                                                                                                 |
-| `x-omniroute-connection` | Permintaan | Sematkan permintaan model tunggal pada satu sambungan pembekal (akaun) dengan id — lihat [Penyematan akaun setiap permintaan](#account-pinning-per-request)                                                                                                                                                                                                                                 |
+| `x-omniroute-connection` | Permintaan | Semat permintaan model tunggal kepada satu sambungan pembekal (akaun) dengan id — lihat [Semat akaun setiap permintaan](#account-pinning-per-request)                                                                                                                                                                                                                                       |
 | `x-omniroute-priority`   | Permintaan | Tetapkan kepada `background` (tidak peka huruf besar-besaran) untuk kerja yang boleh ditangguhkan di bawah tekanan sumber tempatan. Pengepala yang ditinggalkan atau sebarang nilai lain menggunakan keutamaan interaktif.                                                                                                                                                                  |
 | `X-OmniRoute-Cache`      | Respon     | `HIT` atau `MISS` (bukan penstriman)                                                                                                                                                                                                                                                                                                                                                        |
 | `X-OmniRoute-Idempotent` | Respon     | `true` jika dinyahduplikasi                                                                                                                                                                                                                                                                                                                                                                 |
@@ -89,11 +89,15 @@ Apabila resolusi model melaporkan model yang tidak diketahui, OmniRoute mengemba
 | `X-OmniRoute-Request-Id` | Respon     | Minta id korelasi (apabila diketahui)                                                                                                                                                                                                                                                                                                                                                       |
 | `X-OmniRoute-Version`    | Respon     | versi binaan OmniRoute, atas jawapan kepada setiap permintaan API pelanggan yang dibenarkan dengan bukti kelayakan yang sah, atau diterima pada contoh yang tidak memerlukan kunci API. Permintaan yang ditolak sebelum ia mencapai laluannya tidak mendapatnya. Begitu juga CORS prapenerbangan, sambungan WebSocket atau ralat dari jambatan API itu sendiri                              |
 | `X-OmniRoute-Cost-Saved` | Respon     | USD cache yang dielakkan pada HIT (cache hits sahaja)                                                                                                                                                                                                                                                                                                                                       |
-| `X-OmniRoute-Decision`   | Respon     | Jejak laluan: `strategy=<name>; provider=<alias>; latency_ms=<n>` (`<name>` ialah strategi kombo, atau `single` untuk permintaan bukan kombo). Dihantar pada respons penyelesaian, melainkan respons dibuka sebelum jawapan huluan (lihat nota di bawah)                                                                                                                                    |
+| `X-OmniRoute-Decision`   | Respon     | Jejak laluan: `strategy=<name>; provider=<alias>; latency_ms=<n>` (`<name>` ialah strategi kombo, atau `single` untuk permintaan bukan kombo). Dihantar pada respons penyiapan, melainkan respons dibuka sebelum jawapan huluan (lihat nota di bawah)                                                                                                                                       |
 
 > **Apabila `X-OmniRoute-Decision` tiada:** permintaan penstriman yang tidak mempunyai jawapan selepas 1 s (15 s untuk sesetengah pembekal yang lebih perlahan dan untuk Kod Claude pada `/v1/messages`) mendapat `200` dan bingkai keepalive sebelum jawapan huluan, jadi pengepala yang menerangkan laluan tidak lagi boleh dihantar. Perkara yang sama berlaku untuk permintaan bukan penstriman yang menunggu lebih lama daripada `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, yang dimatikan secara lalai. `X-OmniRoute-Version` dihantar dalam kedua-dua kes.
 
+<!-- -->
+
 > **Pemetaan semula usaha:** apabila OmniRoute menurunkan `reasoning_effort` untuk sasaran Claude (`max` atau `xhigh` kepada `high` pada model tanpanya, `minimal` kepada `none`, bermakna tidak berfikir), tindak balas membawa `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Pengepala tidak hadir apabila usaha disimpan seperti yang diminta.
+
+<!-- -->
 
 > Nota Nginx: jika anda bergantung pada pengepala garis bawah (contohnya `x_session_id`), dayakan `underscores_in_headers on;`.
 
@@ -101,7 +105,7 @@ Di bawah tekanan sumber yang tinggi, get laluan menumpahkan permintaan latar bel
 
 #### Gemini Web Messages cuba semula strim
 
-Untuk permintaan `POST /v1/messages` penstriman yang disahkan yang dihalakan terus ke Web Gemini, hantar `Idempotency-Key` eksplisit dan `x-claude-code-session-id` stabil . Sesi Claude Code biasa ID dalam `metadata.user_id` juga berfungsi. Ulangi kedua-dua pengecam, badan permintaan yang sama dan sebarang arahan mampatan untuk mencuba semula. Hantar kunci baharu untuk giliran baharu yang disengajakan.
+Untuk permintaan `POST /v1/messages` penstriman yang disahkan yang dihalakan terus ke Web Gemini, hantar `Idempotency-Key` eksplisit dan `x-claude-code-session-id` yang stabil. Sesi Claude Code biasa ID dalam `metadata.user_id` juga berfungsi. Ulangi kedua-dua pengecam, badan permintaan yang sama dan sebarang arahan mampatan untuk mencuba semula. Hantar kunci baharu untuk giliran baharu yang disengajakan.
 
 OmniRoute menimbal balasan yang lengkap sebelum melepaskan bingkai acara Anthropic. Cuba semula dalam tetingkap idempotency yang dikonfigurasikan boleh memainkan semula bingkai yang sama, alat IDs dan stop reason dengan `X-OmniRoute-Idempotent: true` tanpa penjanaan model lain. Resit dalam memori diskop kepada kunci API yang disahkan, sesi, model dan permintaan, bertahan selama lima saat secara lalai (sehingga satu minit), dan mempunyai had 1 MiB setiap balasan. Setiap proses menyimpan sehingga 64 balasan terkini. Jumlah belanjawan 8 MiB juga meliputi tempahan aktif dan resit yang dipegang oleh pelayan sedia ada selepas tetingkap tamat tempoh. Balasan yang dibatalkan atau tidak lengkap boleh dicuba semula. Apabila belanjawan resit penuh, giliran masih berjalan dan mengalir seperti biasa, tetapi OmniRoute tidak menyimpan resit untuknya, jadi percubaan semula menjana balasan baharu. Balasan melebihi had saiz ditutup dengan ralat sebelum sebarang output alat dihantar. Pengangkutan boleh menghantar ping keepalive sendiri.
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Di mana untuk mencari id.** Buka halaman penyedia dalam papan pemuka (** Papan pemuka → Pembekal → <provider>** ) dan klik cip id `xxxxxxxx…` pada baris sambungan — ia menyalin id sambungan penuh.
-- **Yang meminta menghormatinya.** Permintaan model tunggal (`provider/model`) pada `/v1/chat/completions`, `/v1/messages` dan `/v1/responses`. Kombo mengabaikan pengepala: sematkan akaun setiap langkah kombo melalui sambungan langkah itu sendiri.
+- **Yang meminta menghormatinya.** Permintaan model tunggal (`provider/model`) pada `/v1/chat/completions`, `/v1/messages` dan `/v1/responses`. Kombo mengabaikan pengepala: sematkan akaun setiap langkah kombo melalui sambungan langkah itu sendiri. `/v1/audio/transcriptions` juga menghormatinya untuk permintaan model tunggal, kecuali sambungan yang disematkan dalam cooldown tidak melepaskan pin.
 - **Pin adalah ketat, bukan keutamaan.** Sambungan yang disematkan digunakan secara eksklusif. Kegagalan dalam permintaan merekodkan tempoh bertenang akaun tetapi tidak** bukan** putar ke akaun adik beradik penyedia yang sama.
 - **Cooldown dan kuota lepaskan pin.** Semasa sambungan yang disematkan sedang menyejuk, kehabisan kuota atau disekat oleh dasar kuota, permintaan kemudiannya kembali kepada sambungan pembekal yang lain, sama seperti trafik yang dinyahsemat.
 - **Id tidak diketahui atau dilumpuhkan gagal.** Id yang tiada dalam kumpulan aktif penyedia (dipadamkan, dinyahaktifkan atau milik pembekal lain) tidak meninggalkan akaun yang layak, jadi permintaan itu gagal dan bukannya menghala ke tempat lain secara senyap.
@@ -141,7 +145,11 @@ Sumber: `src/sse/handlers/chat.ts` (kepala dibaca), `src/sse/services/auth.ts` d
 
 > **Medan permintaan digugurkan:** apabila 400/422 huluan menolak medan permintaan dan OmniRoute mencuba semula tanpanya, respons membawa `X-OmniRoute-Dropped-Fields` dengan nama medan yang digugurkan, dipisahkan koma dan diisih (contohnya `seed, service_tier`; medan per-mesej dibaca `messages.*.<name>`). Ia menyenaraikan nama sahaja, tidak pernah nilai, dan tiada apabila tiada apa-apa yang digugurkan. Respons penstriman dan bukan penstriman membawanya.
 
+<!-- -->
+
 > **Pengepala telemetri kos:** respons kejayaan bukan penstriman turut membawa set telemetri kos `X-OmniRoute-*` — `X-OmniRoute-Response-Cost` (USD, tetap 10 perpuluhan; `0.0000000000` untuk free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit`, dan `X-OmniRoute-Fallback-Attempts` (hanya apabila > 0), tambah `X-OmniRoute-Request-Id` dan `X-OmniRoute-Version`. Ini dipancarkan oleh pelengkapan sembang, `/v1/responses`, `/v1/messages`,** dan titik akhir media** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` dan `/v1/moderations` (sentiasa kos `0`). Kos media dikira setiap modaliti (setiap imej, sesaat, setiap aksara, setiap unit carian) apabila harga tersedia, jika tidak `0` (gagal dibuka).
+
+<!-- -->
 
 > **Semantik kos terkena cache:** pada HIT cache semantik (`X-OmniRoute-Cache-Hit: true`) tiada panggilan huluan dibuat, jadi `X-OmniRoute-Response-Cost` ialah `0.0000000000` (** pertambahan** kos melayani pukulan). Kos original/would-have-been dilaporkan secara berasingan dalam `X-OmniRoute-Cost-Saved`. Pengguna pengebilan hendaklah menjumlahkan `X-OmniRoute-Response-Cost` (tiada kos hit); analitik cache boleh mengagregat `X-OmniRoute-Cost-Saved`.
 
@@ -725,7 +733,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Susun semula nod pembekal:** `POST /v1/rerank` juga laluan ke nod penyedia serasi OpenAI (oMLX, vLLM, Infinity, TEI di belakang get laluan, …) yang dialamatkan sebagai `<node-prefix>/<model>`. Nod gelung balik (`localhost`, `127.0.0.1`, `172.16.0.0/12`) sentiasa layak, begitu juga nama hos yang disenaraikan oleh operator dalam `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (cth nama perkhidmatan Docker/Compose seperti `http://reranker:8080/v1`; ini dipanggil terus, tidak pernah melalui `HTTP(S)_PROXY` atau proksi yang disematkan sambungan). Nod pada mana-mana hos lain kotak — a LAN atau Tailscale peer — layak hanya apabila pengendali mendayakan bendera ciri `RERANK_REMOTE_PROVIDER_NODES`** dan** URL asas nod melepasi dasar URL keluar pembekal (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Langkah penarafan semula enjin memori memanggil laluan ini melalui gelung balik, jadi peraturan yang sama mengawal `rerankProviderModel` dalam tetapan Memori.
 >
-> **Bentuk pelayan tempatan:** nod dipanggil pada `<base>/v1/rerank` dan, pada 404, pada `<base>/rerank` (Infiniti, TEI). Badan hulu membawa kedua-dua ejaan Cohere/OpenAI (`documents`, `return_documents`) dan ejaan TEI (`texts`, `return_text`), dan tindak balas huluan dinormalkan kepada sampul Cohere : TEI's bare `[{index, score, text}]`, `{results: [{index, score}]}` dari pintu masuk nipis dan `{data: [...]}` gaya Voyage, semuanya kembali kepada klien sebagai `{results: [{index, relevance_score, document?}]}` dan `top_n`
+> **Local server shapes:** the node is called at `<base>/v1/rerank` and, on 404, at `<base>/rerank` (Infinity, TEI). A base URL whose path already ends in `/rerank` or `/reranks` is called as-is — appending `/v1/rerank` there would produce a doubled path (`…/v1/reranks/v1/rerank`) that 404s. The upstream body carries both the Cohere/OpenAI spelling (`documents`, `return_documents`) and the TEI spelling (`texts`, `return_text`), and the upstream response is normalized to the Cohere envelope: TEI's bare `[{index, score, text}]`, `{results: [{index, score}]}` from thin gateways, and Voyage-style `{data: [...]}` all come back to the client as `{results: [{index, relevance_score, document?}]}`, sorted by score and capped at `top_n`.
+
+<!-- -->
 
 > **Penemuan nod pembekal:** model pada nod pembekal serasi OpenAI muncul dalam `GET /v1/models` di bawah awalan nod. Baris yang tidak membawa metadata titik akhir (biasa untuk penyenaraian `/v1/models` tempatan) mewarisi `apiType` nod, jadi model nod `embeddings` ialah `type: "embedding"` dan model nod `rerank` ialah `type: "rerank"` dan bukannya lalai untuk bersembang; `supportedEndpoints` eksplisit pada baris yang disegerakkan atau ditambah secara manual masih diutamakan.
 
@@ -734,7 +744,7 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 Model keputusan menjawab soalan yang ditaip dengan kebarangkalian yang ditentukur dan bukannya menjana teks. Mereka tidak pernah menjadi model sembang, dan kedua-dua format wayar tidak pernah diterjemahkan antara satu sama lain:
 
 - `POST /v1/systemone` — Sistem Satu `{ model, state, questions: { <id>: … } }` (TypeSafe Jev, OpenRouter decisions, Cloudflare Workers AI, Ollama tempatan , Nace, Liquid AI, LunaRoute). Nace menghidangkan `nace/drex-max-v1.2` dan `nace/drex-max-finance`. Model keputusan AI cecair menggunakan awalan `liquid/` (contohnya `liquid/d1.2`), dan LunaRoute berfungsi `lunaroute/clef-flash` dan `lunaroute/djev` (`lr/` juga berfungsi). Masing-masing menggunakan kekunci API sambungannya sendiri.
-- `POST /v1/decisions` — native OpenAI Keputusan `{ model, input, questions: [...] }`, disampaikan oleh sambungan `openai`. Modelnya ialah `openai/gpt-6-luna` ( `gpt-6-luna` kosong juga berfungsi). Jawapan kembali dalam susunan soalan, tidak disentuh.
+- `POST /v1/decisions` — asli OpenAI Keputusan `{ model, input, questions: [...] }`, disampaikan oleh sambungan `openai`. Modelnya ialah `openai/gpt-6-luna` ( `gpt-6-luna` kosong juga berfungsi). Jawapan kembali dalam susunan soalan, tidak disentuh.
 - `GET /v1/systemone/models` — satu katalog kedua-dua jenis; setiap baris menamakan `api_format` (`systemone` atau `decisions`). `limit` / `after` halaman senarai akhir. Pengepala `X-OmniRoute-Catalog-Status` berbunyi `complete`, `partial` atau `unavailable` (503).
 
 ```bash
@@ -1561,27 +1571,13 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Transkripsikan fail audio menggunakan mana-mana penyedia STT yang dikonfigurasikan. Segmen laluan pertama
-memilih penyedia natif (`openai/…`, `deepgram/…`). Gateway yang mengeksport semula model
-vendor lain menggunakan id yang berkelayakan
-(`openrouter/deepgram/nova-3`).
+Transkripsikan fail audio menggunakan mana-mana pembekal STT yang dikonfigurasikan. Segmen laluan pertama memilih pembekal asli (`openai/…`, `deepgram/…`). Gerbang yang mengeksport semula model vendor lain menggunakan id yang layak (`openrouter/deepgram/nova-3`).
 
-Pilih **Codex Transcribe (OAuth)** dalam tab **Pertuturan kepada Teks**, atau hantar
-`model=cx/transcribe` (`codex/transcribe` juga berfungsi). OmniRoute menggunakan semula sambungan Codex OAuth
-sedia ada dan menghantar rakaman kepada titik akhir transkripsi dalaman ChatGPT.
+Pilih**Codex Transkripsikan (OAuth)** dalam** Ucapan kepada Teks** tab, atau hantar `model=cx/transcribe` (`codex/transcribe` juga berfungsi). OmniRoute menggunakan semula sambungan Codex OAuth sedia ada dan menghantar rakaman ke titik akhir transkripsi dalaman ChatGPT.
 
-> **Titik akhir tidak rasmi.** Ini bukan API OpenAI yang didokumenkan. Audio dihantar kepada
-> OpenAI di bawah akaun Codex OAuth (melalui proksi yang dikonfigurasikan untuk sambungan tersebut), dan
-> titik akhir ini boleh berubah atau berhenti berfungsi tanpa notis. Ia adalah pilihan berdasarkan model sahaja:
-> `cx/transcribe` tidak pernah dipilih secara automatik. Gunakannya hanya untuk audio yang anda diberi kuasa untuk
-> hantar kepada OpenAI.
+> **Titik akhir tidak rasmi.** Ini bukan OpenAI API yang didokumenkan. Audio dihantar ke OpenAI di bawah akaun Codex OAuth (melalui proksi yang dikonfigurasikan sambungan), dan titik akhir boleh berubah atau berhenti berfungsi tanpa notis. Ia mengikut serta mengikut model sahaja: `cx/transcribe` tidak pernah dipilih secara automatik. Gunakannya hanya untuk audio yang anda dibenarkan hantar ke OpenAI.
 
-Model ini menerima `file` multipart sehingga 25 MiB dan 120 saat. `response_format` pilihan
-ialah `json` (lalai, dengan medan `text`) atau `text`. Bahasa,
-gesaan, cap masa dan format sari kata tidak disokong. FFmpeg menukar
-audio secara setempat kepada WAV PCM16 mono 16 kHz. FFmpeg mesti berada dalam `PATH`: imej Docker
-lalai tidak menyertakannya, jadi bina dengan `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`.
-Tanpa FFmpeg, permintaan akan gagal dengan 503.
+Model ini menerima `file` berbilang bahagian sehingga 25 MiB dan 120 saat. `response_format` pilihan ialah `json` (lalai, dengan medan `text` ) atau `text`. Bahasa, gesaan, cap masa dan format sari kata tidak disokong. FFmpeg menukar audio secara setempat kepada mono 16 kHz PCM16 WAV. FFmpeg mestilah pada `PATH`: imej Docker lalai tidak menyertakannya, jadi bina dengan `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Tanpa FFmpeg permintaan gagal dengan 503.
 
 **Permintaan:**
 
@@ -1589,34 +1585,25 @@ Tanpa FFmpeg, permintaan akan gagal dengan 503.
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-**Respons:**
+**jawapan:**
 
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Id model contoh:** `openai/whisper-1` (memerlukan kunci OpenAI),
-`openrouter/deepgram/nova-3` (memerlukan kunci OpenRouter),
-`deepgram/nova-3` (memerlukan kunci Deepgram natif). Permintaan
-`deepgram/nova-3` tanpa awalan tidak menggunakan OpenRouter.
+**Contoh id model:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Awalan memilih pembekal. Apabila pembekal itu tidak mempunyai kunci, permintaan pergi ke pembekal pertama yang disambungkan yang menyenaraikan model yang sama dan kunci API anda tidak disekat, jadi `deepgram/nova-3` melalui OpenRouter jika hanya OpenRouter mempunyai kunci. Audio untuk pembekal tersuai kekal dengan pembekal itu.
 
 **Format yang disokong:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** transkripsi mod fail melalui WebSocket Gemini Live
-(memerlukan kunci API Gemini). Muat naik ditukar kepada PCM mono 16 kHz dengan `ffmpeg`
-(mesti berada dalam `PATH`, melainkan fail tersebut sudah merupakan WAV PCM mono 16 kHz), distrim ke sesi dan
-teks yang dimuktamadkan dikembalikan sebagai `{ "text": "..." }`. Medan borang `language` dan `prompt` pilihan
-dihantar semula. Had: muat naik melebihi 25 MiB atau audio dinyahkod yang lebih panjang daripada 10 minit menjawab
-`413`; penukaran yang berjalan lebih daripada 60 saat dihentikan dan menjawab `504`. Kunci API dihantar
-hanya dalam pengepala `x-goog-api-key`, tidak pernah dalam URL WebSocket.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** gunakan format `json` dengan `gpt-transcribe`. Ia memerlukan medan borang `languages[]` dan `keywords[]` berulang; satu `language` dimajukan sebagai `languages[]`. Untuk cap masa, `verbose_json`, `srt` atau `vtt`, gunakan `whisper-1`, yang OpenAI ditutup pada 2027-02-26 bersama-sama dengan `/v1/audio/translations`.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** transkripsi mod fail di atas Gemini Live WebSocket (memerlukan kunci Gemini API ). Muat naik ditukar kepada 16 kHz mono PCM dengan `ffmpeg` (mesti pada `PATH`, melainkan fail itu sudah pun 16 kHz mono PCM WAV), distrim ke sesi dan teks yang dimuktamadkan dikembalikan sebagai `{ "text": "..." }`. Medan borang `language` dan `prompt` pilihan dimajukan. Had: muat naik melebihi 25 MiB atau audio dinyahkod lebih lama daripada 10 minit menjawab `413`; penukaran yang berjalan lebih lama daripada 60 s dimatikan dan menjawab `504`. Kekunci API dihantar dalam pengepala `x-goog-api-key` sahaja, tidak sekali-kali dalam WebSocket URL.
 
 ---
 
@@ -1718,7 +1705,9 @@ Content-Type: application/json
 
 > **Nota skema** (`setBudgetSchema`): `apiKeyId` diperlukan; sekurang-kurangnya satu `dailyLimitUsd`, `weeklyLimitUsd`, atau `monthlyLimitUsd` mestilah lebih besar daripada sifar. Medan pilihan: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Bentuk `{keyId, limit, period}` warisan mengembalikan `400 Bad Request`.
 
-> Setiap had di atas sifar dikuatkuasakan dalam tempohnya sendiri (hari, minggu bermula Isnin, bulan kalendar; UTC, dianjak oleh `resetTime`). `resetInterval` memilih tempoh yang digunakan untuk ringkasan dan laporan amaran. Satu peraturan lama masih terpakai di atas: apabila `resetInterval` ialah `weekly` atau `monthly` dan had tempoh itu ialah sifar, `dailyLimitUsd` juga disemak terhadap perbelanjaan keseluruhan tempoh itu. `Retry-After` permintaan yang ditolak ialah penetapan semula had yang menolaknya; apabila beberapa melakukannya, yang terbaru.
+<!-- -->
+
+> Setiap had di atas sifar dikuatkuasakan dalam tempohnya sendiri (hari, minggu bermula Isnin, bulan kalendar; UTC, dianjak oleh `resetTime`). `resetInterval` memilih tempoh yang digunakan untuk ringkasan dan laporan amaran. Satu peraturan lama masih terpakai di atas: apabila `resetInterval` ialah `weekly` atau `monthly` dan had tempoh itu ialah sifar, `dailyLimitUsd` juga disemak terhadap perbelanjaan keseluruhan tempoh. `Retry-After` permintaan yang ditolak ialah penetapan semula had yang menolaknya; apabila beberapa melakukannya, yang terbaru.
 
 ## Had Token
 
@@ -2244,38 +2233,40 @@ Urus cache semantik dan cache penaakulan.
 
 ## Sistem Memori
 
-Urus memori berterusan (FTS5 + pembenaman vektor).
+Urus ingatan berterusan ( benam vektor FTS5 + ).
 
-| Kaedah | Laluan             | Perihalan                                                                  |
-| ------ | ------------------ | -------------------------------------------------------------------------- |
-| GET    | `/api/memory`      | Senaraikan entri memori (tapis mengikut skop, jenis, pertanyaan carian)    |
-| POST   | `/api/memory`      | Cipta entri memori baharu — badan: `{scope, type, content, metadata?}`     |
-| GET    | `/api/memory/[id]` | Dapatkan entri memori tertentu                                             |
-| PUT    | `/api/memory/[id]` | Kemas kini entri memori                                                    |
-| DELETE | `/api/memory/[id]` | Padam entri memori                                                         |
-| GET    | `/api/memory?q=`   | Cari memori (FTS5 + vektor) — statistik disertakan dalam respons yang sama |
+| Kaedah | Laluan             | Penerangan                                                                   |
+| ------ | ------------------ | ---------------------------------------------------------------------------- |
+| GET    | `/api/memory`      | Senaraikan entri memori (tapis mengikut skop, jenis, pertanyaan carian)      |
+| POST   | `/api/memory`      | Buat entri memori baharu — body: `{scope, type, content, metadata?}`         |
+| GET    | `/api/memory/[id]` | Dapatkan entri ingatan tertentu                                              |
+| PUT    | `/api/memory/[id]` | Kemas kini entri memori                                                      |
+| DELETE | `/api/memory/[id]` | Padamkan entri ingatan                                                       |
+| GET    | `/api/memory?q=`   | Memori carian (FTS5 + vector) statistik — disertakan dalam respons yang sama |
 
-**Pengesahan:** Memerlukan sesi pengurusan atau kunci API dengan skop pengurusan.
+**Pengesahan:** Memerlukan sesi pengurusan atau kunci API skop pengurusan.
 
 ---
 
-## Webhook
+<a id="webhooks-1"></a>
+
+## Langganan dan penghantaran Webhook
 
 Urus langganan webhook untuk acara.
 
-| Kaedah | Laluan                          | Perihalan                                                              |
-| ------ | ------------------------------- | ---------------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | Senaraikan semua langganan webhook                                     |
-| POST   | `/api/webhooks`                 | Cipta langganan webhook — badan: `{url, events[], secret?, active?}`   |
-| GET    | `/api/webhooks/[id]`            | Dapatkan langganan webhook tertentu                                    |
-| PUT    | `/api/webhooks/[id]`            | Kemas kini langganan webhook                                           |
-| DELETE | `/api/webhooks/[id]`            | Padam langganan webhook                                                |
-| GET    | `/api/webhooks/[id]/deliveries` | Senaraikan sejarah penghantaran untuk webhook (log kejayaan/kegagalan) |
-| POST   | `/api/webhooks/[id]/test`       | Hantar acara ujian kepada webhook                                      |
+| Kaedah | Laluan                          | Penerangan                                                            |
+| ------ | ------------------------------- | --------------------------------------------------------------------- |
+| GET    | `/api/webhooks`                 | Senaraikan semua langganan webhook                                    |
+| POST   | `/api/webhooks`                 | Cipta badan — langganan webhook: `{url, events[], secret?, active?}`  |
+| GET    | `/api/webhooks/[id]`            | Dapatkan langganan webhook tertentu                                   |
+| PUT    | `/api/webhooks/[id]`            | Kemas kini langganan webhook                                          |
+| DELETE | `/api/webhooks/[id]`            | Padamkan langganan webhook                                            |
+| GET    | `/api/webhooks/[id]/deliveries` | Senaraikan sejarah penghantaran untuk webhook ( log success/failure ) |
+| POST   | `/api/webhooks/[id]/test`       | Hantar acara ujian ke webhook                                         |
 
 **Pengesahan:** Memerlukan sesi pengurusan.
 
-Lihat [Rangka Kerja Webhook](../frameworks/WEBHOOKS.md) untuk jenis acara penuh.
+Lihat [Rangka Kerja Webhooks](../frameworks/WEBHOOKS.md) untuk jenis acara penuh.
 
 ---
 

@@ -209,17 +209,20 @@ Fayilolin da yake yi wa tutocin hannun jari ne na ayyanannu, tushen tushen tushe
 - `resources/app/.build/next/node_modules/playwright-<hash>/lib/…/agentParser.js` da `workerProcessEntry.js` — [Playwright](https://playwright.dev), ɗakin karatu na sarrafa kansa da aka yi amfani da shi don shigar da mai bada in-app da kuma taɗi mai goyan bayan burauza.
 - `resources/app/.build/next/node_modules/@wreq-js/binding-win32-<arch>-msvc-<hash>/wreq-js.win32-<arch>-msvc.node` — ɗaurin ɗan asalin `wreq-js` ɗin da aka yi amfani da shi don HTTP mai buguwar yatsa akan masu samar da kuki na yanar gizo (`<arch>` shine `x64` ko `arm64`).
 
-**Me ya sa yake yin wuta:** mai sakawa Windows shine** har yanzu ba a sanya hannu a lamba ba** , don haka mai sakawa NSIS mara sa hannu ba shi da suna kuma ba shi da ƙima da ƙima yana gudana a iyakar zalunci. Haɗe tare da haɗe-haɗe na ɗan asalin DLL da ɗaruruwan fayilolin `.js` da aka rubuta a ƙarƙashin `%LOCALAPPDATA%\Programs\OmniRoute` (gami da kundayen adireshi na fakitin hash-saffixed daga ginin Next.js kadai), wannan ya isa ya gamu da cikas. An shirya rattaba hannu kan lamba; har sai ya sauka, sabbin sakewa na iya maimaita wannan.
+**Me ya sa yake yin wuta:** mai sakawa Windows shine** har yanzu ba a sanya hannu a lamba ba** , don haka mai shigar da NSIS wanda ba a sanya hannu ba yana da suna mara kyau kuma yana gudana a iyakar zalunci. Haɗe tare da haɗe-haɗe na ɗan asalin DLL da ɗaruruwan fayilolin `.js` da aka rubuta a ƙarƙashin `%LOCALAPPDATA%\Programs\OmniRoute` (gami da kundayen adireshi na fakitin hash-saffixed daga ginin Next.js kadai), wannan ya isa ya gamu da cikas. An shirya rattaba hannu kan lamba; har sai ya sauka, sabbin sakewa na iya maimaita wannan.
 
 **Abin da za a yi:**
 
 1. **Tabbatar da zazzagewar ku tukuna** (yana hana fayil ɗin da aka lalata). Kowane sakin yana buga `latest.yml`, wanda filin `sha512` (base64) ya ƙunshi mai saka `OmniRoute.Setup.<version>.exe`. A cikin PowerShell, daga babban fayil ɗin da ke ɗauke da mai sakawa:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Abin fitarwa dole ne ya dace da `latest.yml` → `sha512`. Idan ba haka ba, share fayil ɗin kuma sake zazzagewa kawai daga [shafin sakin GitHub](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Mayar da cire +** — yana dawo da abubuwan da aka birkice daga keɓe kuma ƙara keɓancewa don `%LOCALAPPDATA%\Programs\OmniRoute` (Kaspersky → Saituna → Barazana da Cire), sannan sake sakawa.
 3. **Bayar da rahoton tabbataccen ƙarya** — <https://opentip.kaspersky.com/>. Rahoton FP da mai amfani ya ƙaddamar yana haɓaka lissafin izini da gaske.
 
@@ -237,15 +240,17 @@ Fayilolin da yake yi wa tutocin hannun jari ne na ayyanannu, tushen tushen tushe
 
 - Shafin shiga yana nuna fanko allo ko kuskuren uwar garken
 - Console yana nuna `Error: Module did not self-register` ko kurakurai na ɗaure makamancinsu
-- Shafin shiga yana nuna wani** tutar gargadi orange** tare da nau'in Node ɗin ku idan lokacin aiki yana wajen ingantacciyar ingantacciyar manufa
+- Shafin shiga yana nuna wani** tutar gargadi orange** tare da sigar Node ɗin ku idan lokacin aiki yana wajen ingantacciyar manufa mai goyan baya
 
 **Gyara:**
 
 1. Sanya sakin Node.js LTS mai goyan bayan (an shawarta: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Tabbatar da sigar ku: `node --version` yakamata ya nuna `v24.0.0` ko sabo akan layin 24.x LTS
 3. Sake shigar da OmniRoute: `npm install -g omniroute`
 4. Sake kunnawa: `omniroute`
@@ -387,36 +392,38 @@ duba [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Matsalolin Docker
+## Docker Matsaloli
 
-### Docker IPv6 / Sake Saita Haɗi
+### Docker IPv6 / Sake saitin Haɗin
 
 <a name="docker-ipv6"></a>
 
-**Alamomi:** `curl http://localhost:20128/v1/models` yana mayar da `curl: (56) Recv failure: Connection reset by peer`. Dashboard da endpoints marasa tantancewa suna aiki, amma endpoints masu tantancewa suna gaza — yana kama da matsalar tantancewa amma ba haka ba ne.
+**Alamomi:** `curl http://localhost:20128/v1/models` dawo `curl: (56) Recv failure: Connection reset by peer`. Dashboard da wuraren ƙarewa marasa inganci suna aiki, amma ingantattun wuraren ƙarewa sun kasa — yana kama da matsala ta inganta amma ba haka ba.
 
-**Dalili:** `docker run -p 20128:20128` yana buɗe port a kan duka `0.0.0.0` (IPv4) da `::` (IPv6), amma process da ke cikin container yana sauraro a kan IPv4 kawai. A hosts inda `localhost` ke warwarewa zuwa `::1` da farko, haɗin yana isa ga port ɗin IPv6 da aka buɗe ba tare da listener a bayansa ba → sai a sake saita haɗin.
+**Dalili:** `docker run -p 20128:20128` tana bugawa akan duka `0.0.0.0` (IPv4) da `::` (IPv6), amma tsarin cikin kwandon yana sauraron IPv4 kawai. A kan runduna inda `localhost` ya yanke shawarar zuwa `::1` da farko, haɗin gwiwa ya sauka a tashar tashar IPv6 da aka buga ba tare da wani mai saurare ba a bayanta ta sake saita haɗin →.
 
 **Gyara:**
 
-1. **Bincike mai sauri:** Gudanar da `curl -4 http://localhost:20128/v1/models`. Idan yana aiki da `-4` amma yana gaza ba tare da shi ba, kana da rashin daidaiton bind na IPv6.
-2. **Gyara na dindindin:** Yi bind zuwa IPv4 kai tsaye ta amfani da `-p 127.0.0.1:20128:20128` a cikin umarnin `docker run` naka:
+1. **Binciken gaggawa:** Run `curl -4 http://localhost:20128/v1/models`. Idan yana aiki tare da `-4` amma ya kasa ba tare da shi ba, kuna da rashin daidaituwa na IPv6 daure.
+2. **Gyaran dindindin:** Daure zuwa IPv4 a sarari ta amfani da `-p 127.0.0.1:20128:20128` a cikin umarnin `docker run` na ku:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Wannan yana tilasta bind na IPv4 kuma yana hana fallasa proxy a kan dukkan interfaces na host.
+
+   Wannan yana tilasta ɗaure IPv4 kuma yana guje wa fallasa wakili akan duk mu'amalar mai masaukin baki.
 
 ---
 
-### Kayan Aikin CLI Yana Nuna Ba A Shigar Da Shi Ba
+### CLI Ba a Sanya kayan aikin ba
 
-1. Duba filayen runtime: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Don yanayin portable: yi amfani da image target `runner-cli` (CLIs da aka haɗa)
-3. Don yanayin host mount: saita `CLI_EXTRA_PATHS` sannan ka mount directory na bin na host a matsayin read-only
-4. Idan `installed=true` kuma `runnable=false`: an gano binary amma ya gaza healthcheck
+1. Duba filayen lokacin aiki: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Don yanayin šaukuwa: yi amfani da `runner-cli` manufa ta hoto (wanda aka haɗa CLIs)
+3. Don yanayin hawan runduna: saita `CLI_EXTRA_PATHS` da mount host bin directory azaman karantawa kawai
+4. Idan `installed=true` da `runnable=false`: an sami binary amma ya kasa duba lafiyarsa
 
-### Tabbatar da Runtime Cikin Sauri
+### Tabbatar da Lokacin Gudu da sauri
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -493,18 +500,18 @@ Idan provider yana shiga matsayin OPEN akai-akai:
 
 ---
 
-## Matsalolin Rubuta Sauti Zuwa Rubutu
+## Matsalolin Rubutun Sauti
 
-### Kuskuren "Unsupported model"
+### Kuskuren "samfurin mara tallafi".
 
-- Yi amfani da model id wanda ɓangarensa na farko provider ne da kake da bayanan shiga dominsa (`openai/whisper-1`, `openrouter/deepgram/nova-3`). `deepgram/nova-3` shi kaɗai yana buƙatar maɓallin Deepgram na asali.
-- Tabbatar cewa an haɗa provider ɗin a **Dashboard → Providers**
+- Yi amfani da id ɗin ƙira wanda ɓangaren farko shine mai bayarwa da kuke da takaddun shaida don (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), ko ɗaya wanda wani mai haɗin gwiwa shima ya lissafa.
+- Tabbatar an haɗa mai badawa a ciki** Dashboard → Providers**
 
-### Sakamakon rubutawar sauti babu komai ko kuma aikin ya gaza
+### Rubutun ya dawo fanko ko ya kasa
 
-- Duba nau'ikan tsarin sauti da ake tallafawa: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Tabbatar cewa girman fayil ɗin yana cikin iyakokin provider (yawanci < 25MB)
-- Duba ingancin maɓallin API na provider a katin provider ɗin
+- Duba tsarin sauti masu goyan baya: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- Tabbatar da girman fayil ɗin yana tsakanin iyakan mai bada (yawanci < 25MB)
+- Bincika ingancin maɓalli na mai bada API a cikin katin mai bayarwa
 
 ---
 

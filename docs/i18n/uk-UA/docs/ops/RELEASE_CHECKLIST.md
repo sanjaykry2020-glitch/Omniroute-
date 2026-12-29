@@ -144,7 +144,7 @@ quality-gate, quality-extended) і зберігає швидкі та висок
 Хуки Husky живуть у `.husky/` та запускаються автоматично під час операцій git.
 
 - **попередньо здійснити:** `npx lint-staged + node scripts/check/check-docs-sync.mjs + npm run check:any-budget:t11`
-- **попередній натискання:** швидкі детерміновані ворота — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (активовано 2026-06-13). Навмисно виключає `test:unit` (повільний; покривається завданням CI `test-unit` ).
+- **попередній натискання:** швидкі детерміновані ворота — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (активовано 2026-06-13). Навмисно виключає `test:unit` (повільний; охоплюється завданням CI `test-unit` ).
   - Запустіть `npm run test:unit` вручну, перш ніж натискати випускні гілки.
 
 Якщо підхоплення не вдається: виправте основну проблему, не обходьте її за допомогою `--no-verify`.
@@ -163,7 +163,7 @@ quality-gate, quality-extended) і зберігає швидкі та висок
 
 - [ ] `npm run check:docs-sync` проходить (автоматичний запуск шляхом попередньої фіксації)
 - [ ] `npm run check:docs-all` проходить. Його консультативний `check:deprecated-versions` позначає версії, явно пов’язані з OmniRoute (3.6.x і раніше), і ігнорує дати.
-- [ ] `npm run check:env-doc-sync` виходить 0 — код ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env контракт незмінний
+- [ ] `npm run check:env-doc-sync` виходить 0 — код ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env контракт недоторканий
 - [ ] `npm run check:doc-links` виходить 0 — немає зламаних внутрішніх посилань на розцінку після реструктуризації
 - [ ] `docs/architecture/ARCHITECTURE.md` перевірено на дрейф storage/runtime
 - [ ] `docs/guides/TROUBLESHOOTING.md` перевірено на змінну env та операційний дрейф
@@ -251,6 +251,7 @@ npm run build:release
   - Відкриває випуск GitHub з тілом журналу змін
   - Підключає інсталятори Electron (якщо вбудовані)
 - [ ] Або вручну:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

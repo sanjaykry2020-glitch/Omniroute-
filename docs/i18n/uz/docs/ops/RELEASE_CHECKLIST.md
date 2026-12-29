@@ -171,12 +171,12 @@ O'zgarishlarni buzish: qamrovdan keyin `BREAKING CHANGE:` altbilgisi yoki `!` qo
 - [ ] Agar yangi xususiyatda UI bo'lsa: `docs/guides/USER_GUIDE.md` bu haqda eslatib o'tadi
 - [ ] Agar yangi funksiyada API bo'lsa: `docs/reference/API_REFERENCE.md` + `docs/openapi.yaml` yangilandi
 - [ ] Agar yangi xususiyat modul bo'lsa: ajratilgan `docs/<MODULE>.md` mavjud
-- [ ] Agar o'zgarish buzilgan bo'lsa: `docs/guides/TROUBLESHOOTING.md` migratsiya qaydi mavjud
+- [ ] Agar o'zgarishlar buzilgan bo'lsa: `docs/guides/TROUBLESHOOTING.md` migratsiya qaydi mavjud
 
 ### i18n
 
 - [ ] `npm run i18n:check` manba hujjatlari bilan sinxronlangan holda 0 — tarjima holatidan (`.i18n-state.json`) chiqadi (qattiq rejimda oʻzgargan manbalar yoʻq; ogohlantirish rejimi boʻyicha maslahat soʻnggi daqiqada hujjatni qayta koʻrib chiqish uchun qabul qilinadi, lekin teglashdan oldin 0 boʻlishi kerak)
-- [ ] `npm run i18n:check-ui-coverage` 80% qamrov darajasida yoki undan yuqori boʻlgan har bir UI lokalida 0 — chiqadi
+- [ ] `npm run i18n:check-ui-coverage` 80% qamrov darajasida yoki undan yuqori bo‘lgan har bir UI lokalida 0 — chiqadi
 - [ ] `npm run i18n:sync-ui:dry` barcha 66 maqsadli tilda ( `en` manbasidan tashqari har bir mahalliy) 0 ta kalit yetishmayotgani haqida xabar beradi
 - [ ] Agar manba ingliz hujjatlari oʻzgartirilsa, teg qoʻyishdan oldin `npm run i18n:run` ( `.env` da `OMNIROUTE_TRANSLATION_API_KEY` talab qilinadi) ni ishga tushiring.
 - [ ] Agar kichik bo'lsa, tarjima hissalari keyingi nashrga qoldirilishi mumkin ( CHANGELOG trek)
@@ -251,6 +251,7 @@ Do NOT run `npm run build` keyin alohida `npm run build:cli` — joylashtirish u
   - Changelog tanasi bilan GitHub relizini ochadi
   - Electron o'rnatuvchilarni biriktiradi (agar qurilgan bo'lsa)
 - [ ] Yoki qo'lda:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -277,7 +278,7 @@ Joylashtirish ko'nikmalari yorug'lik rsync oqimidan foydalanadi — no `npm pack
 
 - [ ] Run `/capture-release-evidences-cc` (Claude Code mahorati)
   - Yangi funksiyalarning WebP screenshots/recordings suratga oladi
-  - Eslatmalar/blog postlarini chiqarish uchun biriktiriladi
+  - Eslatmalar / blog postlari uchun biriktiriladi
 - [ ] Chiqarish e'lonlari bilan GitHub Discussions / Discord ni yangilang
 - [ ] Keyingi versiya uchun muhim bosqichni oching
 - [ ] Agar muhim bo'lsa: ilova ichidagi banner uchun muhokamani belgilang yoki `news.json` -da post qoldiring

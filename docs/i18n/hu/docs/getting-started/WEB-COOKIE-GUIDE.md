@@ -4,255 +4,251 @@
 
 ---
 
-A Web Cookie-szolgáltatók lehetővé teszik, hogy az OmniRoute egy API-kulcs helyett a meglévő böngésző-munkamenetén keresztül használjon egy AI-szolgáltatást. Akkor hasznosak, ha a szolgáltatáshoz már hozzáfér annak webhelyén keresztül, és azt szeretné, hogy az OmniRoute ugyanazt a hitelesített munkamenetet használja.
+A webes cookie-szolgáltatók lehetővé teszik, hogy a OmniRoute AI szolgáltatást használjon a meglévő böngészőmunkamenetén keresztül a API kulcs helyett. Akkor hasznosak, ha már hozzáfér egy szolgáltatáshoz a webhelyén keresztül, és azt szeretné, hogy OmniRoute ugyanazt a hitelesített munkamenetet használja.
 
-Az API-kulcsot használó szolgáltatókkal ellentétben a Web Cookie-szolgáltatók a böngésző által a webhelynek küldött hitelesítő adatokkal végzik a hitelesítést.
+Az API-kulcs-szolgáltatókkal ellentétben a Web Cookie-szolgáltatók a böngésző által a webhelynek küldött hitelesítő adatok segítségével hitelesítenek.
 
 ---
 
-# Mielőtt elkezdené
+## Mielőtt elkezdené
 
-> **Fontos:** A hitelesítő adatokat mindig egy **élő hálózati kérésből** másolja ki, **ne** a böngésző cookie-tárolójából.
+> **Fontos:** Mindig másolja a hitelesítő adatokat a** élő hálózati kérés** ,** nem** böngészője cookie-tárhelyéről.
 
-Számos hitelesítési problémát az okoz, hogy a cookie-kat nem a megfelelő helyről másolják ki.
+Sok hitelesítési problémát a cookie-k rossz helyről történő másolása okoz.
 
-## NE másoljon a cookie-tárolóból
+### Készítsen NOT másolatot a Cookie Storage-ból
 
-A legtöbb böngészőben a tárolt cookie-k a következő helyen érhetők el:
-
-```
-Fejlesztői eszközök
-→ Alkalmazás (vagy Tárhely)
-→ Cookie-k
-```
-
-Bár ezek a cookie-k helyesnek tűnhetnek, előfordulhat, hogy:
-
-- elavultak
-- hiányosak
-- nem tartalmazzák a csak hitelesített kérésekkel elküldött cookie-kat
-
-Ezeknek az értékeknek a használata akkor is hitelesítési hibákat okozhat, ha érvényesnek tűnnek.
-
-## Másolás élő kérésből
-
-Ehelyett egy sikeres kérés cookie-jait használja:
+A legtöbb böngésző a tárolt sütiket a következő módon teszi közzé:
 
 ```
-Fejlesztői eszközök
-→ Hálózat
-→ Frissítse az oldalt
-→ Nyisson meg egy csevegési vagy beszélgetési kérést
-→ Kérés fejlécei
+DevTools
+→ Application (or Storage)
+→ Cookies
+```
+
+Bár ezek a cookie-k helyesnek tűnnek, ezek lehetnek:
+
+- állott
+- befejezetlen
+- hiányzó cookie-k, amelyeket csak hitelesített kérésekre küldenek
+
+Ezen értékek használata hitelesítési hibákat okozhat, még akkor is, ha érvényesnek tűnnek.
+
+### Másolás élő kérésből
+
+Ehelyett használja a sikeres kérésből származó cookie-kat:
+
+```
+DevTools
+→ Network
+→ Refresh the page
+→ Open a chat or conversation request
+→ Request Headers
 → Cookie
 ```
 
-A `Cookie` kérésfejléc pontosan azokat a hitelesítési információkat tartalmazza, amelyeket a böngésző sikeresen használt.
+A `Cookie` kérés fejléce pontosan azokat a hitelesítési információkat tartalmazza, amelyeket a böngészője sikeresen használt.
 
-A legtöbb Web Cookie-szolgáltató esetében ezt az értéket kell beilleszteni az OmniRoute-ba.
+A legtöbb webes cookie-szolgáltató esetében ez az az érték, amelyet be kell illeszteni OmniRoute.
 
 ---
 
-# Általános beállítás
+## Általános beállítás
 
-A beállítási folyamat a legtöbb Web Cookie-szolgáltatónál azonos.
+A beállítási folyamat a legtöbb webes cookie-szolgáltatónál ugyanaz.
 
 1. Jelentkezzen be a szolgáltató webhelyére.
-2. Nyissa meg a böngésző fejlesztői eszközeit.
-3. Nyissa meg a **Hálózat** lapot.
+2. Nyissa meg a böngésző Fejlesztői eszközeit.
+3. Nyissa meg a** Hálózat** lapon.
 4. Frissítse az oldalt.
 5. Nyisson meg egy hitelesített csevegési vagy beszélgetési kérést.
-6. Másolja ki a szükséges hitelesítő adatokat.
-7. Nyissa meg az OmniRoute-ot.
-8. Lépjen a **Szolgáltatók → Szolgáltató hozzáadása** menüpontra.
-9. Válassza ki a Web Cookie-szolgáltatót.
+6. Másolja ki a szükséges hitelesítési adatokat.
+7. Nyissa meg OmniRoute.
+8. Menj ide** Szolgáltatók → Szolgáltató hozzáadása** .
+9. Válassza ki a webes süti szolgáltatóját.
 10. Illessze be a hitelesítő adatokat.
-11. Kattintson a **Kapcsolat tesztelése** gombra.
-12. Mentse a szolgáltatót.
+11. Kattintson** Kapcsolat tesztelése** .
+12. Mentse el a szolgáltatót.
 
-A szükséges hitelesítő adatok pontos köre a szolgáltatótól függ.
-
----
-
-# Szolgáltatói hitelesítőadat-formátumok
-
-A különböző webhelyek eltérő módon tárolják a hitelesítési adatokat. Egyeseknek csak cookie-kra van szükségük, míg mások további fejléceket vagy tokeneket is igényelhetnek.
-
-| Szolgáltató                     | Hitelesítő adatok formátuma   | Szolgáltatói útmutató            |
-| ------------------------------- | ----------------------------- | -------------------------------- |
-| Claude Web                      | Teljes Cookie kérésfejléc     | `docs/providers/CLAUDE_WEB.md`   |
-| ChatGPT Web (Codex)             | Teljes Cookie fejléc          | `docs/providers/CHATGPT_WEB.md`  |
-| Gemini Web                      | _(ellenőrizendő)_             |                                  |
-| Copilot Web                     | _(ellenőrizendő)_             | `docs/providers/COPILOT-M365.md` |
-| Microsoft 365 Copilot (BizChat) | WS access_token + chathubPath | `docs/providers/COPILOT-M365.md` |
-| Grok Web                        | _(ellenőrizendő)_             |                                  |
-| ...                             | ...                           | ...                              |
-
-> Frissítse ezt a táblázatot, amikor új Web Cookie-szolgáltatók kerülnek hozzáadásra, vagy a meglévő szolgáltatók hitelesítési követelményei megváltoznak.
-
-## NoTrack (notrack-web)
-
-A NoTrack ([notrack.ai](https://notrack.ai)) egy ingyenes, regisztráció nélkül használható fogyasztói csevegőplatform — a munkamenet az első látogatáskor névtelenül jön létre, és három cookie segítségével marad fenn: `uid`, `si_usr_id` és `si_ses_id`. Az OmniRoute ugyanazt a `/api/dispatch` végpontot közvetíti egyetlen modellazonosítón keresztül (`notrack-c`, aliasa: `ntw`).
-
-### Csatlakozás lépései
-
-1. Nyissa meg böngészőjében a [notrack.ai](https://notrack.ai) webhelyet, és várja meg, amíg beállításra kerül a névtelen munkamenet cookie-ja.
-2. Nyissa meg a **Fejlesztői eszközök → Hálózat** panelt, frissítse az oldalt, majd kattintson bármelyik `/api` kérésre.
-3. A **Kérés fejlécei** résznél másolja ki a teljes `Cookie` fejléc értékét.
-4. Az OmniRoute-ban lépjen a **Szolgáltatók → Szolgáltató hozzáadása → NoTrack Web (ingyenes)** menüpontra.
-5. Illessze be a cookie-karakterláncot az `apiKey` mezőbe, majd kattintson a **Mentés** gombra.
-
-Az OmniRoute kinyeri a beillesztett karakterláncból az `uid`, `si_usr_id` és `si_ses_id` értékeket, majd létrehoz egy tiszta `Cookie` fejlécet, amely csak ezeket a párokat tartalmazza — valamint az `nt_session` értéket (a bejelentkezett fiókokhoz beállított `ntk_…` tokent), ha az megtalálható. Ha a három közül bármelyik hiányzik, a rendszer változtatás nélkül továbbítja a beillesztett nyers karakterláncot, így az üzemeltetők alternatív formátumokkal is kísérletezhetnek.
-
-### Modellazonosítók
-
-| Modellazonosító | Megjelenített név | Megjegyzések                                                 |
-| --------------- | ----------------- | ------------------------------------------------------------ |
-| `notrack-c`     | NoTrack C         | Alapértelmezett — a felsőbb szintű `C` továbbítási modell.   |
-| `C`             | NoTrack C         | A `notrack-c` aliasa (nyers felsőbb szintű továbbítási kód). |
-| `notrack`       | NoTrack C         | A `notrack-c` aliasa.                                        |
-| `ntw`           | NoTrack C         | A `notrack-c` rövid aliasa.                                  |
-
-Mind a négy modellazonosító ugyanahhoz a felsőbb szintű továbbítási modellhez (`C`) tartozik.
-
-### Kérési beállítások
-
-A végrehajtó a következő opcionális mezőket fogadja el a kérés törzsében:
-
-| Törzsmező             | Alapértelmezett érték | Cél                                                                                                             |
-| --------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `notrack_mode`        | `usual`               | Továbbítási mód (szabad formátumú karakterlánc; a felsőbb szintű szolgáltatás elfogadja a `usual`, … értékeket) |
-| `notrack_max_turns`   | `6`                   | Azon belső fordulók száma, amelyeket a felsőbb szintű szolgáltatás a válaszadás előtt végrehajthat.             |
-| `notrack_chat_id`     | `null`                | Meglévő felsőbb szintű csevegés folytatása (új csevegéshez hagyja ki).                                          |
-| `notrack_attachments` | `[]`                  | Felsőbb szintű mellékleírók változtatás nélkül továbbított tömbje.                                              |
-| `notrack_regenerate`  | `false`               | Állítsa `true` értékre az előző forduló válaszának újbóli létrehozásához.                                       |
-
-### Képességek
-
-- **Adatfolyamos és nem adatfolyamos** csevegéskiegészítések.
-- **Eszközhívás** — állítsa be a kérésben a `tools: [...]` értéket; a végrehajtó egy eszközhívási boríték szerződésébe szerializálja ezeket, majd a modell válaszait visszaalakítja OpenAI `tool_calls` formátumúra.
-- **`response_format`** — a `json_object` és a `json_schema` támogatott. A végrehajtó kinyeri az első JSON-objektumot a modell válaszából, és a visszaküldés előtt karakterlánccá alakítja.
-- **Következtetési jelzés** — a végrehajtó `reasoning` változásrészt bocsát ki, amikor a felsőbb szintű szolgáltatás `thinking` eseményt küld.
-
-### Korlátozások
-
-- A felsőbb szintű szolgáltatás névtelen használati kvótákat érvényesít — ezek túllépésekor a végrehajtó egy felhasználóbarát üzenettel kiegészített 429-es hibát ad vissza.
-- Minden modellazonosító ugyanahhoz a felsőbb szintű továbbítási modellhez tartozik; nincs modellenkénti váltási lehetőség.
-- A végrehajtó nem hívja meg a felsőbb szintű szolgáltatás `/api/chats` végpontját, ezért a csevegési előzmények és munkamenetek kezelése nem történik automatikusan. Meglévő felsőbb szintű csevegés folytatásához használja a `notrack_chat_id` mezőt.
+A szükséges hitelesítő adatok pontossága a szolgáltatótól függ.
 
 ---
 
-# Mire képesek és mire nem képesek a webes cookie-szolgáltatók
+## Szolgáltatói hitelesítő adatok formátumai
 
-A webes cookie-szolgáltatók egy webhely csevegési felületét használják újra. **Nem** biztosítják ugyanazokat a képességeket, mint a hivatalos API-k.
+A különböző webhelyek eltérően tárolják a hitelesítést. Egyesek csak cookie-kat igényelnek, míg mások további fejléceket vagy tokeneket igényelhetnek.
 
-## Támogatott
+| Szolgáltató                     | Hitelesítési adatformátum          | Szolgáltatói útmutató            |
+| ------------------------------- | ---------------------------------- | -------------------------------- |
+| Claude Web                      | Teljes Cookie-kérés fejléce        | `docs/providers/CLAUDE_WEB.md`   |
+| ChatGPT web (Codex)             | Teljes Cookie fejléc               | `docs/providers/CHATGPT_WEB.md`  |
+| Gemini Web                      | _(ellenőrzés)_                     |                                  |
+| Copilot Web                     | _(ellenőrzés)_                     | `docs/providers/COPILOT-M365.md` |
+| Microsoft 365 Copilot (BizChat) | WS hozzáférési_token + chathubPath | `docs/providers/COPILOT-M365.md` |
+| Grok Web                        | _(ellenőrzés)_                     |                                  |
+| ...                             | ...                                | ...                              |
 
-- Hitelesítés a meglévő böngésző-munkamenet használatával
-- A fiókján keresztül elérhető modellek használata
-- A csevegési válaszok streamelése
-- Nincs szükség API-kulcsra
+> Frissítse ezt a táblázatot, amikor új webes cookie-szolgáltatók kerülnek hozzáadásra, vagy a meglévő szolgáltatók módosítják hitelesítési követelményeiket.
 
-## Nem támogatott
+### NoTrack (notrack-web)
 
-- Függvényhívás
-- Eszközhívás
+NoTrack ( [notrack.ai](https://notrack.ai) ) egy ingyenes fogyasztói csevegőplatform, regisztráció nélkül. — a munkamenet névtelenül jön létre az első látogatáskor, és három cookie-n keresztül fennmarad: `uid`, `si_usr_id` és `si_ses_id`. OmniRoute ugyanazt `/api/dispatch` végpontot proxyzza egyetlen modellazonosítón (`notrack-c`, alias `ntw`) keresztül.
+
+#### A csatlakozás lépései
+
+1. Nyissa meg böngészőjében [a notrack.ai-t](https://notrack.ai), és engedélyezze a névtelen munkamenet-cookie beállítását.
+2. Nyitott**DevTools → hálózat** , frissítse az oldalt, és kattintson bármelyik `/api` kérésre.
+3. In** Fejlécek kérése** , másolja a teljes `Cookie` fejléc értékét.
+4. A OmniRoute nyelven lépjen ide** Szolgáltatók → Szolgáltató hozzáadása → NoTrack Web (ingyenes)** .
+5. Illessze be a sütifüzért a `apiKey` mezőbe, és** Megtakarítás** .
+
+OmniRoute kivonja `uid`, `si_usr_id` és `si_ses_id` a beillesztett karakterláncból, és újraépít egy tiszta `Cookie` fejlécet, amely csak — plusz `nt_session` (a bejelentkezett fiókokhoz beállított `ntk_…` token) párokat tartalmazza, ha vannak. Ha a három közül bármelyik hiányzik, a nyers beillesztett karakterlánc változatlan formában kerül továbbításra, így az operátorok alternatív alakzatokkal kísérletezhetnek.
+
+#### Modellazonosítók
+
+| Modell azonosító | Megjelenítési név | Megjegyzések                                              |
+| ---------------- | ----------------- | --------------------------------------------------------- |
+| `notrack-c`      | NoTrack C         | Alapértelmezett — a felfelé irányuló feladási modell `C`. |
+| `C`              | NoTrack C         | A `notrack-c` álneve (nyers upstream feladási kód).       |
+| `notrack`        | NoTrack C         | A `notrack-c` álneve.                                     |
+| `ntw`            | NoTrack C         | `notrack-c` rövid álneve.                                 |
+
+Mind a négy modellazonosító ugyanarra az upstream feladási modellre (`C`) van leképezve.
+
+#### Lehetőségek kérése
+
+A végrehajtó elfogadja ezeket a nem kötelező mezőket a kérés törzsében:
+
+| Testmező              | Alapértelmezett | Cél                                                                           |
+| --------------------- | --------------- | ----------------------------------------------------------------------------- |
+| `notrack_mode`        | `usual`         | Elküldési mód (szabad formájú karakterlánc; az upstream elfogadja `usual`, …) |
+| `notrack_max_turns`   | `6`             | A felfelé irányuló belső fordulatok száma a válaszadás előtt.                 |
+| `notrack_chat_id`     | `null`          | Folytassa a meglévő csevegést (új csevegés esetén hagyja ki).                 |
+| `notrack_attachments` | `[]`            | Átmenő tömb az upstream csatolmányleírókból.                                  |
+| `notrack_regenerate`  | `false`         | Állítsa be `true`, hogy újragenerált választ kérjen az előző körhöz.          |
+
+#### Képességek
+
+- **Streaming és nem adatfolyam** chat befejezések.
+- **Szerszámhívás** — állítsa be `tools: [...]` a kérésre; a végrehajtó sorba rendezi őket egy eszközhívási borítékszerződésbe, és visszaelemzi a modell válaszait OpenAI `tool_calls` fájlba.
+- **`response_format`** — `json_object` és `json_schema` támogatott. A végrehajtó kibontja az első JSON objektumot a modell válaszából, és a visszatérés előtt stringizálja.
+- **Okosító tipp** — a végrehajtó `reasoning` deltát bocsát ki, amikor az upstream `thinking` eseményt küld.
+
+#### Korlátozások
+
+- Az upstream anonim használati kvótákat kényszerít ki — kioldáskor, a végrehajtó pedig egy 429-et jelenít meg barátságos üzenettel.
+- Az összes modellazonosító ugyanazt az upstream feladási modellt adja meg; nincs modellenkénti kapcsoló.
+- A végrehajtó nem hívja meg az upstream `/api/chats` végpontját, így a csevegési előzmények/munkamenetek nem automatikusan kezelhetők. Használja `notrack_chat_id` egy meglévő upstream csevegés folytatásához.
+
+---
+
+## Mit tehetnek és mit nem tehetnek a webes cookie-szolgáltatók
+
+A webes cookie-szolgáltatók újra felhasználják a webhely csevegőfelületét. Megteszik** nem** ugyanazokat a képességeket nyújtja, mint a hivatalos APIs.
+
+### Támogatott
+
+- Hitelesítés a meglévő böngészőmunkamenet használatával
+- Hozzáférés a fiókján keresztül elérhető modellekhez
+- Csevegési válaszok streamelése
+- Nincs szükség API kulcsra
+
+### Nem támogatott
+
+- Funkcióhívás
+- Szerszámhívás
 - Automatikus fájlszerkesztés
-- Ügynökalapú IDE-munkafolyamatok
-- Kizárólag API-n keresztül elérhető funkciók
+- Ügynöki IDE munkafolyamatok
+- Csak API-funkciók
 
-Ez az elvárt működés, és **nem** hiba.
+Ez az elvárt viselkedés és az is** nem** egy hiba.
 
-Ha eszközök végrehajtására, automatikus fájlszerkesztésre vagy más ügynökalapú munkafolyamatokra van szüksége, Web Cookie szolgáltató helyett használjon **API-kulcsos szolgáltatót**.
-
----
-
-# Az ellenőrzés korlátai
-
-A sikeres **Kapcsolat tesztelése** vagy cookie-ellenőrzés csak azt igazolja, hogy a megadott hitelesítő adatok formátuma a vártnak megfelelőnek tűnik.
-
-A #7857 probléma megoldásáig a sikeres ellenőrzés **nem garantálja**, hogy a szolgáltató hitelesítése sikeres lesz.
-
-Ha a hitelesítés továbbra sem sikerül, ellenőrizze, hogy a hitelesítő adatokat egy élő hálózati kérésből másolta-e ki, nem pedig a böngésző cookie-tárolójából.
+Ha szerszámvégrehajtásra, automatikus fájlszerkesztésre vagy más ügynöki munkafolyamatokra van szüksége, használjon egy** API-kulcs szolgáltató** Web Cookie szolgáltató helyett.
 
 ---
 
-# Hibaelhárítás
+## Érvényesítési figyelmeztetés
 
-## Sikertelen hitelesítés
+Egy sikeres** Kapcsolat tesztelése** vagy a cookie-ellenőrzés csak azt ellenőrzi, hogy a megadott hitelesítő adatok a várt formátumban jelennek-e meg.
 
-Ellenőrizze, hogy a hitelesítő adatokat innen másolta ki:
+#7857 probléma megoldásáig sikeres érvényesítés** nem garantálja** hogy a szolgáltató sikeresen hitelesít.
+
+Ha a hitelesítés továbbra is sikertelen, ellenőrizze, hogy a hitelesítő adatokat egy élő hálózati kérelemből másolta-e ki, nem pedig a böngésző cookie-tárhelyéből.
+
+---
+
+## Hibaelhárítás
+
+### A hitelesítés sikertelen
+
+Ellenőrizze, hogy a hitelesítő adatokat innen másolta-e át:
 
 ```
-Hálózat
-→ Kérés fejlécei
+Network
+→ Request Headers
 → Cookie
 ```
 
-és **nem** innen:
+és** nem** tól:
 
 ```
-Alkalmazás
-→ Cookie-k
+Application
+→ Cookies
 ```
 
 ---
 
-## A cookie működik a böngészőben, de az OmniRoute-ban nem
+### A cookie működik a böngészőben, de nem OmniRoute ban
 
-Egyes szolgáltatók olyan cookie-kat használnak, amelyeket csak hitelesített kérések során küldenek el.
+Egyes szolgáltatók olyan sütiket tartalmaznak, amelyeket csak hitelesített kérések során küldenek el.
 
-Másolja ki újra a hitelesítő adatokat egy friss hálózati kérésből, miután sikeresen megnyitott egy beszélgetést.
-
----
-
-## Lejárt munkamenet
-
-A Web Cookie szolgáltatók a meglévő böngésző-munkamenetét használják.
-
-Ha a böngésző-munkamenete lejár, vagy kijelentkezik, új hitelesítőadat-készletet kell kimásolnia. A támogatott webes szolgáltatók cookie-megújításának automatizálásához tekintse meg a [Böngésző-munkamenet szinkronizálási bővítményét](../guides/SESSION-SYNC-EXTENSION.md).
+Egy beszélgetés sikeres megnyitása után másolja vissza a hitelesítő adatokat egy friss hálózati kérelemből.
 
 ---
 
-## A kapcsolat tesztelése sikeres, de a kérések sikertelenek
+### Munkamenet lejárt
 
-A #7857 probléma megoldásáig a sikeres ellenőrzés nem garantálja, hogy a hitelesítési kérés sikeres lesz.
+A webes cookie-szolgáltatók a meglévő böngészőmunkamenetet használják.
 
-A további hibaelhárítás előtt másolja ki újra a hitelesítő adatokat egy friss, hitelesített kérésből.
+Ha a böngésző munkamenete lejár, vagy kijelentkezik, új hitelesítő adatokat kell másolnia. A támogatott webszolgáltatók cookie-megújításának automatizálásához tekintse meg a [Browser Session Sync Extension](../guides/SESSION-SYNC-EXTENSION.md) kiegészítő eszközt.
 
 ---
 
-## A ChatGPT Web sikertelen, és az "Unsupported ChatGPT integrity dependency" hibaüzenetet jeleníti meg
+### A tesztkapcsolat sikeres, de a kérések sikertelenek
+
+#7857 probléma megoldásáig az érvényesítés átadása nem garantálja a hitelesítési kérés sikerességét.
+
+A további hibaelhárítás előtt másolja vissza hitelesítő adatait egy új hitelesített kérelemből.
+
+---
+
+### ChatGPT Web meghibásodik a „Nem támogatott ChatGPT integritásfüggőséggel”
 
 ```
 [502] ChatGPT Web first-party bridge module failed to load:
 pageerror: Unsupported ChatGPT integrity dependency: DD
 ```
 
-A hitelesítő adat megfelelő — ez a hiba a hídból ered, nem a munkamenetből. A chatgpt.com telepítésenként rendeli hozzá a
-modulazonosítókat, a híd pedig korábban rögzítette az általa példányosított Sentinel-segéd azonosítóját, ezért egy olyan
-chatgpt.com-újraépítés, amely átnevezte a segédet, minden fordulót megszakított, miközben a cookie érvényes maradt. A kapcsolat
-újbóli engedélyezése nem oldja meg a problémát.
+A hitelesítő adat rendben van — a hiba a hídból származik, nem a munkamenetből. A chatgpt.com telepítésenként rendeli hozzá a modulazonosítóit, és az általa példányosított Sentinel helper azonosítójának rögzítésére használt híd, így a chatgpt.com újraépítése, amely átnevezte a helpert, minden körben megszakadt, miközben a cookie érvényes maradt. A kapcsolat újbóli engedélyezése nem tudja megoldani.
 
-Azok a buildek, amelyek a modult az oldal saját futtatókörnyezetén keresztül oldják fel, nem rögzítenek azonosítót, ezért náluk ez nem fordul elő. Ha ezt a
-hibát látja, frissítse az OmniRoute-ot, majd futtassa újra a kapcsolat ellenőrzését.
+Olyan építmények, amelyek a modult az oldal saját futásidejű PIN-kódjával oldják meg, és nem érik el ezt. Ha látja a hibát, frissítse OmniRoute, és futtassa újra a kapcsolatellenőrzést.
 
 ---
 
-# Szolgáltatói példa
+## Szolgáltató példa
 
-A teljes, szolgáltatóspecifikus útmutatóért lásd:
+A teljes szolgáltató-specifikus áttekintésért lásd:
 
 - **Claude Web** — `docs/providers/CLAUDE_WEB.md`
 
-A Claude Web útmutató bemutatja a Web Cookie szolgáltató teljes beállítási folyamatát, és referencia-megvalósításként szolgál.
+A Claude Web útmutató bemutatja a webes cookie-szolgáltatók teljes beállítási folyamatát, és referencia megvalósításként szolgál.
 
 ---
 
-# Bevált gyakorlatok
+## Legjobb gyakorlatok
 
-- A hitelesítő adatokat friss, hitelesített kérésből másolja ki.
-- Kerülje a régi cookie-k újbóli használatát.
-- Tartsa aktívan a böngésző-munkamenetét a Web Cookie szolgáltatók használata közben.
-- A kimásolt cookie-kat bizalmas hitelesítő adatokként kezelje.
-- Használjon API-kulcsos szolgáltatókat, ha függvényhívásra vagy ügynökalapú munkafolyamatokra van szüksége.
+- Hitelesítési adatok másolása egy frissen hitelesített kérelemből.
+- Kerülje a régi cookie-k újrafelhasználását.
+- A webes cookie-szolgáltatók használata közben tartsa aktívan a böngésző munkamenetét.
+- Kezelje a másolt cookie-kat érzékeny hitelesítő adatokként.
+- Használjon API-kulcs-szolgáltatókat, ha függvényhívásokra vagy ügynöki munkafolyamatokra van szüksége.

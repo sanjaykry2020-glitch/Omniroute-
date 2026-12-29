@@ -118,44 +118,46 @@ a `wire_api = "responses"` beállítást használja** — a többit az OmniRoute
 
 ---
 
-## Kontextusablak és tömörítés
+## Kontextus ablak és tömörítés
 
-### Tokenkonfigurációs mezők
+### Token konfigurációs mezők
 
 | Mező                             | Leírás                                                                                                                                                                                                          |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `model_context_window`           | Az aktív modell teljes tokenkerete. Állítsa a modell által megadott korlátra.                                                                                                                                   |
-| `model_auto_compact_token_limit` | Az automatikus előzménytömörítést kiváltó küszöbérték. **Maximum: a `model_context_window` 90%-a** — a 90% feletti értékeket a rendszer figyelmeztetés nélkül figyelmen kívül hagyja.                           |
-| `tool_output_token_limit`        | Az előzményekben eszközhívásonként tárolt kimeneti tokenek felső korlátja. Megakadályozza, hogy egyetlen nagy eszközválasz kitöltse az ablakot. **Ez nem a maximális kimenet** — ez az előzménytárolási korlát. |
-| `compact_prompt`                 | A tömörítés során használt rendszerprompt soron belüli felülbírálása (v0.138+).                                                                                                                                 |
+| `model_context_window`           | Az aktív modell teljes tokenköltsége. Állítsa be a modell által hirdetett korlátot.                                                                                                                             |
+| `model_auto_compact_token_limit` | Az automatikus előzménytömörítést kiváltó küszöb.** Maximum: `model_context_window` 90%-a** A 90% feletti — értékek csendben figyelmen kívül maradnak.                                                          |
+| `tool_output_token_limit`        | Az előzményekben eszközhívás kimenetenként tárolt tokenek korlátozása. Megakadályozza, hogy egyetlen nagy szerszámválasz kitöltse az ablakot.** Ez nem a maximális teljesítmény** — egy történelemtároló sapka. |
+| `compact_prompt`                 | A tömörítés során használt rendszerprompt soron belüli felülírása (v0.138 +).                                                                                                                                   |
 
-> **Megjegyzés a `model_max_output_tokens` mezőről**: Ez a mező **nem része a Codex CLI konfigurációs sémájának** (hiányzik a Codex Rust-kódbázisából). Beállítás esetén a rendszer figyelmeztetés nélkül figyelmen kívül hagyja. Ne hagyatkozzon rá — a `tool_output_token_limit` használatával szabályozza, hogy mennyi eszközkimenet legyen tárolva az előzményekben.
+> **Megjegyzés a `model_max_output_tokens` hoz** : Ez a mező az** nem része a Codex CLI konfigurációs sémájának** (hiányzik a Codex Rust kódbázisból). Ha be van állítva, a rendszer csendben figyelmen kívül hagyja. Ne hagyatkozzon rá. — használja `tool_output_token_limit` annak szabályozására, hogy mennyi szerszámkimenet kerül tárolásra a történelemben.
 
-### Kontextusablakok modellenként
+### Kontextus ablakok modell szerint
 
-| Modell                               | OmniRoute-azonosító                  | Kontextusablak            | `auto_compact` | `tool_output_limit` |
-| ------------------------------------ | ------------------------------------ | ------------------------- | -------------- | ------------------- |
-| GPT-5.5                              | `cx/gpt-5.5`                         | 400k megbízható (1M max.) | 350,000        | 32,768              |
-| Kimi K2.7 (gondolkodó)               | `kmc/kimi-k2.7`                      | 131,072                   | 112,000        | 32,768              |
-| Kimi K2.6                            | `kmc/kimi-k2.6`                      | 131,072                   | 112,000        | 32,768              |
-| GLM-5.2 / 5.2-max (gondolkodó)       | `glm/glm-5.2`                        | 131,072                   | 112,000        | 32,768              |
-| MiMo V2.5 Pro (gondolkodó)           | `opencode-go/mimo-v2.5-pro`          | 131,072                   | 112,000        | 32,768              |
-| Qwen 3.7 Plus (gondolkodó)           | `opencode-go/qwen3.7-plus`           | 32,768                    | 28,000         | 16,384              |
-| DeepSeek V4 Pro (OllamaCloud)        | `ollamacloud/deepseek-v4-pro`        | 131,072                   | 112,000        | 32,768              |
-| DeepSeek V4 Pro                      | `ds/deepseek-v4-pro`                 | 1,000,000                 | 900,000        | 65,536              |
-| MiMo V2.5                            | `opencode-go/mimo-v2.5`              | 131,072                   | 112,000        | 32,768              |
-| Gemma 4 31B (OllamaCloud)            | `ollamacloud/gemma4:31b`             | 32,768                    | 28,000         | 16,384              |
-| Nemotron 3 Super (OllamaCloud)       | `ollamacloud/nemotron-3-super`       | 32,768                    | 28,000         | 16,384              |
-| GPT-OSS 20B (OllamaCloud)            | `ollamacloud/gpt-oss:20b`            | 32,768                    | 28,000         | 16,384              |
-| DeepSeek V4 Flash (OllamaCloud)      | `ollamacloud/deepseek-v4-flash`      | 65,536                    | 56,000         | 16,384              |
-| Gemini 3 Flash Preview (OllamaCloud) | `ollamacloud/gemini-3-flash-preview` | 1,000,000                 | 850,000        | 32,768              |
-| GLM-5 Turbo                          | `glm/glm-5-turbo`                    | 131,072                   | 112,000        | 16,384              |
-| GLM-4.7 Flash                        | `glm/glm-4.7-flash`                  | 131,072                   | 112,000        | 16,384              |
-| Mistral Large Latest                 | `mistral/mistral-large-latest`       | 262,144                   | 220,000        | 16,384              |
+| Modell                                | OmniRoute ID                         | Kontextus ablak           | `auto_compact` | `tool_output_limit` |
+| ------------------------------------- | ------------------------------------ | ------------------------- | -------------- | ------------------- |
+| GPT-5.5                               | `cx/gpt-5.5`                         | 400k megbízható (max. 1M) | 350,000        | 32,768              |
+| Kimi K2.7 (gondolkodva)               | `kmc/kimi-k2.7`                      | 131,072                   | 112,000        | 32,768              |
+| Kimi K2.6                             | `kmc/kimi-k2.6`                      | 131,072                   | 112,000        | 32,768              |
+| GLM-5.2 / 5.2-max (gondolkodva)       | `glm/glm-5.2`                        | 131,072                   | 112,000        | 32,768              |
+| MiMo V2.5 Pro (gondolkodva)           | `opencode-go/mimo-v2.5-pro`          | 131,072                   | 112,000        | 32,768              |
+| Qwen 3.7 Plus (gondolkodva)           | `opencode-go/qwen3.7-plus`           | 32,768                    | 28,000         | 16,384              |
+| DeepSeek V4 Pro (OllamaCloud)         | `ollamacloud/deepseek-v4-pro`        | 131,072                   | 112,000        | 32,768              |
+| DeepSeek V4 Pro                       | `ds/deepseek-v4-pro`                 | 1,000,000                 | 900,000        | 65,536              |
+| MiMo V2.5                             | `opencode-go/mimo-v2.5`              | 131,072                   | 112,000        | 32,768              |
+| Gemma 4 31B (OllamaCloud)             | `ollamacloud/gemma4:31b`             | 32,768                    | 28,000         | 16,384              |
+| Nemotron 3 Super (OllamaCloud)        | `ollamacloud/nemotron-3-super`       | 32,768                    | 28,000         | 16,384              |
+| GPT-OSS 20B (OllamaCloud)             | `ollamacloud/gpt-oss:20b`            | 32,768                    | 28,000         | 16,384              |
+| DeepSeek V4 Flash (OllamaCloud)       | `ollamacloud/deepseek-v4-flash`      | 65,536                    | 56,000         | 16,384              |
+| Gemini 3 Flash előnézet (OllamaCloud) | `ollamacloud/gemini-3-flash-preview` | 1,000,000                 | 850,000        | 32,768              |
+| GLM-5 Turbo                           | `glm/glm-5-turbo`                    | 131,072                   | 112,000        | 16,384              |
+| GLM-4.7 Flash                         | `glm/glm-4.7-flash`                  | 131,072                   | 112,000        | 16,384              |
+| Mistral Nagy Legújabb                 | `mistral/mistral-large-latest`       | 262,144                   | 220,000        | 16,384              |
 
-> **Tömörítési képlet:** `effective_window = model_context_window - min(tool_output_token_limit, 20000)`. A 20k feletti értékek nem módosítják a tömörítés kiváltási küszöbét.
+> **Tömörítési képlet:** `effective_window = model_context_window - min(tool_output_token_limit, 20000)`. A 20k feletti értékek nem változtatják meg a tömörítési triggert.
 
-> **Ökölszabály:** a `model_auto_compact_token_limit` értékét állítsa a `model_context_window` 85–88%-ára. Soha ne lépje túl a 90%-ot — a rendszer figyelmeztetés nélkül figyelmen kívül hagyja.
+<!-- -->
+
+> **Ökölszabály:** állítsa `model_auto_compact_token_limit` t a `model_context_window` 85–88%-ára. Soha ne menj 90% fölé — csendben figyelmen kívül hagyva.
 
 ---
 
@@ -286,47 +288,36 @@ codex -p chat     # cx/gpt-5.5, nincs beállított ráfordítás (kiszolgálói 
 
 ---
 
-## Profilok automatikus létrehozása az `omniroute setup-codex` használatával
+## Profilok automatikus generálása `omniroute setup-codex` segítségével
 
-Ha az OmniRoute-ot VPS-en futtatja, automatikusan létrehozhat profilfájlokat az aktuális modellkatalógusból:
+Ha a OmniRoute VPS n futtatja, akkor automatikusan létrehozhat profilfájlokat az élő modellkatalógusból:
 
 ```bash
-# VPS-ről (a helyi OmniRoute-ot használja a 20128-as porton)
+# The active context, or this machine when there is none
 omniroute setup-codex
 
-# Bármely gépről — adja meg a VPS címét
+# From any machine — point at your VPS
 omniroute setup-codex --remote http://100.x.x.x:20128 --api-key sk-xxx
 
-# Előnézet fájlok írása nélkül
+# Preview without writing files
 omniroute setup-codex --remote http://100.x.x.x:20128 --dry-run
 
-# Csak GLM- és Kimi-profilok létrehozása
+# Only generate GLM and Kimi profiles
 omniroute setup-codex --only glm,kimi
 
-# Írás egy egyéni könyvtárba
+# Write to a custom directory
 omniroute setup-codex --codex-home /path/to/.codex
 ```
 
-A parancs lekéri a `/v1/models` végpontot, az ismert modellekhez finomhangolt profilokat használ, a többi kompatibilis szöveges modellnél pedig a katalógus metaadataira támaszkodik, majd mindegyikhez létrehozza a `~/.codex/<name>.config.toml` fájlt. A művelet idempotens — biztonságosan újrafuttatható.
+A parancs lekéri `/v1/models`, hangolt profilokat használ az ismert modellekhez, visszamegy a katalógus metaadataihoz más kompatibilis szövegmodelleknél, és mindegyikhez `~/.codex/<name>.config.toml` ír. Idempotens — biztonságosan újrafutható.
 
-Ha az alapul szolgáló `config.toml` nem tartalmaz `model_providers.omniroute`-definíciót, az explicit
-`setup-codex` ezt a definíciót minden létrehozott felüldefiniáló fájlba belefoglalja a kiválasztott
-helyi vagy távoli végpont használatával. Az alapfájlt változatlanul hagyja. A meglévő szolgáltatói
-definíció öröklődik, beleértve annak végpont- és hitelesítési beállításait is. Érvénytelen
-alap-TOML esetén a létrehozás még a profilok írása előtt leáll.
+Ha az alap `config.toml` nincs `model_providers.omniroute` -definíciója, az explicit `setup-codex` tartalmazza ezt a definíciót minden egyes generált átfedésben, a kiválasztott helyi vagy távoli végpont használatával. Az alapfájlt változatlanul hagyja. Egy meglévő szolgáltató-definíció öröklődik, beleértve a végpontját és a hitelesítési beállításait. Érvénytelen alap TOML leállítja a generálást a profilok írása előtt.
 
-Ha megadja az `--api-key` kapcsolót vagy az `OMNIROUTE_API_KEY` változót, az újonnan definiált szolgáltató az
-`env_key = "OMNIROUTE_API_KEY"` beállításra hivatkozik; maga a kulcs soha nem kerül mentésre vagy megjelenítésre az
-előnézetben. Állítsa be ezt a változót abban a környezetben, ahol a Codexet elindítja. Megadott
-kulcs nélkül az új definíció nem követel meg kulcsot, így olyan OmniRoute-példányhoz használható,
-amely hitelesítés nélküli kérések fogadására van beállítva.
+`--api-key` vagy `OMNIROUTE_API_KEY` megadásakor az újonnan definiált szolgáltató `env_key = "OMNIROUTE_API_KEY"` re hivatkozik; maga a kulcs soha nem kerül mentésre vagy nyomtatásra az előnézetben. Állítsa be ezt a változót abban a környezetben, ahol elindítja Codex. A megadott kulcs nélkül az új definíciónak nincs kulcskövetelménye a nem hitelesített kérések elfogadására konfigurált OmniRoute példányhoz.
 
-Az alább ismertetett, külön engedélyezhető automatikus katalógusszinkronizálás megőrzi a felüldefiniáló fájlban már
-meglévő szolgáltatói definíciókat, de nem hoz létre új szolgáltatói beállításokat; először konfigurálja a szolgáltatót
-explicit beállítással vagy az irányítópulton. A meglévő szolgáltatói beállítások nem jelennek meg
-a próbaüzem előnézetében, mert üzemeltető által kezelt hitelesítő adatokat tartalmazhatnak.
+Az alábbiakban ismertetett feliratkozási katalógus automatikus szinkronizálása megőrzi a már egy fedvényben lévő szolgáltatói definíciókat, de nem indítja el az új szolgáltatói beállításokat; először konfigurálja a szolgáltatót explicit beállítással vagy az irányítópulttal. A meglévő szolgáltatói beállításokat a rendszer kihagyja a szárazon futtatott előnézetekből, mert üzemeltető által kezelt hitelesítési adatokat tartalmazhatnak.
 
-Az OmniRoute ezeket a profilfájlokat **automatikusan is szinkronizálhatja**, miután egy sikeres szolgáltatói modellfelderítés vagy -importálás módosítja az aktuális katalógust. Ez a funkció **külön engedélyezendő, és alapértelmezés szerint ki van kapcsolva**: kapcsolja be a **CLI Code irányítópulton** („CLI-profilok automatikus szinkronizálása” → Codex), vagy állítsa be az `OMNIROUTE_AUTO_SYNC_CODEX_PROFILES=true` értéket (figyelembe veszi az alapértelmezés szerint bekapcsolt `CLI_ALLOW_CONFIG_WRITES` beállítást is). Ha engedélyezve van, kizárólag különálló `~/.codex/*.config.toml` profilfájlokat ír; soha nem módosítja az aktív/alapértelmezett `~/.codex/config.toml` fájlt, a Codex-lb beállításait, a hitelesítést vagy a szolgáltató kiválasztását.
+OmniRoute is tud** automatikus szinkronizálás** ugyanezek a profilfájlok, miután egy sikeres szolgáltatói modell discovery/import megváltoztatta az élő katalógust. Ez van** alapértelmezés szerint engedélyezni és kikapcsolni** : váltsd át a**CLI kód irányítópult** ("CLI profile auto-Sync" → Codex), vagy állítsa be `OMNIROUTE_AUTO_SYNC_CODEX_PROFILES=true` ( `CLI_ALLOW_CONFIG_WRITES` is tiszteletben tartja, alapértelmezés szerint be van kapcsolva). Ha engedélyezve van, csak különálló `~/.codex/*.config.toml` profilfájlokat ír; soha nem változtatja meg a active/default `~/.codex/config.toml`, a Codex-lb beállításait, a hitelesítést vagy a szolgáltató kiválasztását.
 
 ---
 
@@ -485,14 +476,14 @@ Interaktív munkameneten belül:
 
 ## Hosszú távú feladatok
 
-Két OmniRoute alapértelmezett beállítás csendesen szabotálja a többórás Codex CLI munkameneteket. Egyik Codex CLI sem állítja be a — mindkettő a OmniRoute oldalon él. Azok a felhasználók, akik a fiókokat rögzítő és a tétlenségi leállításokat letiltó upstream proxykról áttelepítenek egy konfigurációt, gyakran mindkettőt eltalálják, és arra a következtetésre jutnak, hogy OmniRoute „nem tud fenntartani egy hosszú munkamenetet”.
+Two OmniRoute defaults can silently sabotage multi-hour Codex CLI sessions. Neither is a Codex CLI setting — both live on the OmniRoute side. Users migrating a config from upstream proxies that pin accounts and disable idle cutoffs often hit both and conclude OmniRoute “cannot sustain a long session.”
 
 | Tünet                                                                                               | Valószínű oka                                                                  | Gomb                     |
 | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------ |
 | A munkamenet folyamatosan vált a fiókok között / a gyorsítótár folyamatossága elvész a körök között | A TTL munkamenet-affinitás `0` (letiltva)                                      | `sessionAffinityTtlMs`   |
 | A kapcsolat megszakad az okok közepette, az ügyfél felé irányuló felszólítás nélkül                 | A tétlen adatfolyam-figyelő 10 perc után kilőtt, felfelé irányuló darab nélkül | `STREAM_IDLE_TIMEOUT_MS` |
 
-Kapcsolódó megbeszélések: [#7126](https://github.com/cheaper-inference/OmniRoute/discussions/7126) (hosszú feladat-eldobások), [#5718](https://github.com/cheaper-inference/OmniRoute/discussions/5718) (miért van alapértelmezetten kikapcsolva az affinitás). Követés: [#7287](https://github.com/cheaper-inference/OmniRoute/issues/7287).
+Kapcsolódó megbeszélések: [#7126](https://github.com/cheaper-inference/OmniRoute/discussions/7126) (hosszú feladat eldobása), [#5718](https://github.com/cheaper-inference/OmniRoute/discussions/5718) (miért van alapértelmezetten kikapcsolva az affinitás). Követés: [#7287](https://github.com/cheaper-inference/OmniRoute/issues/7287).
 
 ### 1. Munkamenet-affinitás — egy beszélgetés rögzítése egy fiókhoz
 
@@ -503,9 +494,11 @@ Kapcsolódó megbeszélések: [#7126](https://github.com/cheaper-inference/OmniR
 - Műszerfal →** Beállítások → Routing** →** Munkamenet-affinitás** →** Affinitás TTL (másodperc)** (`ComboDefaultsTab`)
 - Vagy PATCH beállítások `sessionAffinityTtlMs` bemenettel** ezredmásodperc** (Zod tartomány `0`–`86_400_000`, azaz akár 24 óra)
 
-> Átnevezve #7274 ra a csak Codexben elérhető `codexSessionAffinityTtlMs` ből. A régi kulcs továbbra is olvasható álnévként; az új konfigurációknak `sessionAffinityTtlMs` kell használniuk. Az affinitás most erre vonatkozik** bármilyen** szolgáltató, ha a TTL `0` felett van, nem csak Codex — lásd [`docs/architecture/RESILIENCE_GUIDE.md`](../architecture/RESILIENCE_GUIDE.md) → Session affinitást.
+> Átnevezve #7274 ra a csak Codexben elérhető `codexSessionAffinityTtlMs` ből. A régi kulcs továbbra is olvasható álnévként; az új konfigurációknak `sessionAffinityTtlMs` kell használniuk. Az affinitás most a következőre vonatkozik** bármilyen** szolgáltató, ha a TTL `0` felett van, nem csak Codex — lásd [`docs/architecture/RESILIENCE_GUIDE.md`](../architecture/RESILIENCE_GUIDE.md) → Session affinitást.
 
-> **Qoder és más szolgáltatók.** A beállítás globális, és a PIN-kód szolgáltatónként megmarad, így a `0` feletti TTL egy munkamenetre egy Qoder fiókot is megtart. OmniRoute a munkamenet-kulcsot a munkamenet fejlécéből (`x-session-id`, `x-codex-session-id`, `x-omniroute-session`, `x-claude-code-session-id`), a törzsből (`metadata.session_id`, `conversation_id`, `session_id`, `prompt_cache_key`) vagy az első felhasználói üzenet hash-éből veszi. Ha a TTL értéke `0` (alapértelmezett), a kombináció minden egyes kört egy másik Qoder fiókba küldhet, és egy másik fiókba költöző kör elveszti az első gyorsítótárát. A PAT átvitelen OmniRoute új `qodercli` folyamatot indít minden egyes kérelemhez, így az affinitás megtartja a fiókot, de nem a Qoder ügyfél-munkamenetet. Lásd [Qoder a Szolgáltatói útmutatóban](../getting-started/PROVIDERS-GUIDE.md#qoder-choose-the-credential-transport).
+<!-- -->
+
+> **Qoder és más szolgáltatók.** A beállítás globális, és a PIN-kód szolgáltatónként megmarad, így a `0` feletti TTL egy munkamenetre egy Qoder fiókot is megtart. OmniRoute a munkamenet-kulcsot a munkamenet fejlécéből (`x-session-id`, `x-codex-session-id`, `x-omniroute-session`, `x-claude-code-session-id`), a törzsből (`metadata.session_id`, `conversation_id`, `session_id`, `prompt_cache_key`) vagy az első felhasználói üzenet hash-éből veszi. Ha a TTL értéke `0` (alapértelmezett), a kombináció minden egyes kört egy másik Qoder fiókba küldhet, és egy másik fiókba költöző kör elveszti az első gyorsítótárát. A PAT szállításon OmniRoute új `qodercli` folyamatot indít minden egyes kérelemhez, így az affinitás megtartja a fiókot, de nem a Qoder ügyfél-munkamenetet. Lásd [Qoder a Szolgáltatói útmutatóban](../getting-started/PROVIDERS-GUIDE.md#qoder-choose-the-credential-transport).
 
 **Mi törik, ha 0 marad**
 

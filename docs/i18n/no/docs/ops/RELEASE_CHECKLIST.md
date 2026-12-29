@@ -99,7 +99,7 @@ matrisen automatisk, uten noen etikett.
 
 ### Forhåndsutgivelse
 
-- [ ] Alle PRs rettet mot denne utgivelsen blir slått sammen til `release/vX.Y.0`
+- [ ] Alle PRs målrettet mot denne utgivelsen blir slått sammen til `release/vX.Y.0`
 - [ ] Alle åpne Linear/issue elementer for denne versjonen lukkes eller flyttes til neste milepæl
 - [ ] CI grønn på `release/vX.Y.0` -grenen
 - [ ] Ingen `TODO(release)` -markører i kode: `grep -r "TODO(release)" src/ open-sse/`
@@ -251,6 +251,7 @@ Kjør NOT `npm run build` etterfulgt av en separat `npm run build:cli` for distr
   - Åpner GitHub Release med endringsloggtekst
   - Fester Electron -installatører (hvis bygget)
 - [ ] Eller manuelt:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

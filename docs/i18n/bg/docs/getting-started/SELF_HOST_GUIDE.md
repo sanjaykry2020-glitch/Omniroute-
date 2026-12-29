@@ -6,11 +6,13 @@
 
 > **TL;DR** — три команди, една локална крайна точка, нулеви месечни такси. Без SaaS таксуване, без изолация на множество наематели, без хостван скок за бързо обработване. Вашите подкани отиват направо към избрания от вас доставчик.
 
+<!-- -->
+
 > **Бележка за версията:** този поток се прилага от** v3.8.51** на. Двата файла, които използва (`docker-compose.selfhost.yml` и `.env.selfhost.example`), не са във версия 3.8.50 или друг по-стар етикет. На v3.8.50 вместо това използвайте [потока `docker run` с един контейнер в ръководството Docker](../guides/DOCKER_GUIDE.md#quick-run).
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env      # then edit the 2 lines marked "EDIT ME"
@@ -47,11 +49,11 @@ OmniRoute доставя усъвършенстван `docker-compose.yml` с п
 
 ## Стъпка 1 — Конфигуриране (1 мин.)
 
-Изтеглете двата файла за самостоятелно хостване в празна директория, прикрепени към етикета за освобождаване, и създайте своя `.env` от шаблона:
+Изтеглете двата файла за самостоятелно хостване в празна директория и създайте своя `.env` от шаблона. Клонът `main` притежава най-новата версия:
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env
@@ -84,7 +86,7 @@ docker logs omniroute | grep BOOTSTRAP
 docker compose -f docker-compose.selfhost.yml up -d
 ```
 
-Изтегля `cheaperinference/omniroute:latest` (multi-arch AMD64 + ARM64, ~ 530 MB компресиран) и `redis:8.8.5-alpine`, стартира и двата и изчаква Redis да бъде здрав, преди приложението да се стартира.
+Изтегля `cheaperinference/omniroute:latest` (multi-arch AMD64 + ARM64, ~ 530 MB компресиран) и `redis:8.8.6-alpine`, стартира и двата и изчаква Redis да бъде здрав, преди приложението да се стартира.
 
 ### Стъпка 3 — Проверка (30 s)
 
@@ -183,16 +185,22 @@ npm run build && npm start
 ## Данни, архивиране и нулиране
 
 - **Данни реж** : `./data` (свързване към `/app/data`). Всички SQLite DBs, миграции, одитна пътека и криптирани ключове на доставчика се намират тук.
-- **Архивиране** : SQLite автоматичното архивиране е включено по подразбиране (`DISABLE_SQLITE_AUTO_BACKUP` не е зададен → активиран). За ръчна моментна снимка:
+- **Архивиране** : SQLite автоматичното архивиране е включено по подразбиране (`DISABLE_SQLITE_AUTO_BACKUP` не е зададен → активиран). За ръчна снимка:
+
   ```bash
   ./bin/snapshot-data.sh
   ```
+
   Възстановете с `./bin/restore-data.sh`.
+
 - **Нулирайте паролата на таблото за управление** :
+
   ```bash
   docker exec -it omniroute node bin/reset-password.mjs
   ```
+
 - **Нулирайте правилата** (routing/failover/quota към фабричните настройки):
+
   ```bash
   docker exec -it omniroute node bin/restore-policies.sh
   ```
@@ -204,7 +212,7 @@ npm run build && npm start
 <details>
 <summary><code>cp: cannot stat '.env.selfhost.example': No such file or directory</code></summary>
 
-Файловете за самостоятелно хостване не са в текущата ви директория. Първо ги изтеглете (вижте [Стъпка 1](#step-1--configure-1-min) ); те се доставят от v3.8.51 нататък, така че фиксираният с етикет URLs не съществува за v3.8.50 или по-стари. На v3.8.50 използвайте [потока `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
+Файловете за самостоятелно хостване не са в текущата ви директория. Първо ги изтеглете (вижте [Стъпка 1](#step-1--configure-1-min) ). Те са за v3.8.51 и по-нови. На v3.8.50 използвайте [потока `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
 </details>
 
 <details>

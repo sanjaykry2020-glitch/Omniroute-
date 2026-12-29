@@ -170,15 +170,14 @@ Met Stacked:       10K-2.5K tokens verzonden     (geschikt RTK+Caveman-bereik va
 
 Navigeer naar `Dashboard → Context & Cache`:
 
-- **Caveman** — modusselectie, taalpakketten, voorbeeldweergave en algemene standaardinstellingen
-- **RTK** — voorbeeldweergave van opdrachtfilters, RTK-veiligheidsinstellingen en filtercatalogus
-- **Compressiecombinaties** — benoemde engine-pipelines die aan routeringscombinaties zijn toegewezen
-- **Drempelwaarde voor automatische activering** — compressie automatisch inschakelen wanneer het aantal tokens de drempelwaarde overschrijdt
+- **Holbewoner** — -modusselectie, taalpakketten, preview en algemene standaardinstellingen
+- **RTK** — command-filter preview, RTK -veiligheidsinstellingen en filtercatalogus
+- **Compressie combo's** — benoemde motorpijplijnen toegewezen aan routeringscombinaties
+- **Drempel voor automatisch activeren** — schakelt automatisch compressie in wanneer het aantal tokens de drempel overschrijdt
 
-### Override per combinatie
+### Overschrijven per combinatie
 
-Wijs in `Dashboard → Context & Cache → Compression Combos` een compressiecombinatie toe aan een
-routeringscombinatie:
+Wijs in `Dashboard → Context & Cache → Compression Combos` een compressiecombo toe aan een routeringscombo:
 
 ```txt
 Combo: "free-tier-fallback"
@@ -189,72 +188,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-Hiermee kun je gestapelde compressie gebruiken voor gratis/coding-providers, terwijl je de lite-modus
-op betaalde abonnementen behoudt.
+Hierdoor kunt u gestapelde compressie gebruiken op free/coding providers terwijl u de Lite-modus behoudt op betaalde abonnementen.
 
-Deze toewijzing van een "Per-Combo Override" is een andere instelling dan de **compressiemodusoverride
-voor routeringscombinaties** (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — het schema
-van het veld accepteert ook `rtk`, `stacked` en `omniglyph`) — die override selecteert geen benoemde
-compressiecombinatie-pipeline; deze stelt alleen het veld `compressionMode` in dat door
-`resolveCompressionPlan` wordt geraadpleegd. De instelling kan worden ingesteld op de combinatiekaart
-(`Dashboard → Combos`) of, sinds #6760, per routeringscombinatie in de lijst "Assign to routing" op
-`Dashboard → Context & Cache → Compression Combos`, direct naast het hierboven beschreven selectievakje
-voor pipeline-toewijzing. Beide locaties slaan de instelling op via hetzelfde
-`PUT /api/combos/{id}`-endpoint.
+Deze toewijzing "Per-Combo Override" is een ander besturingselement dan de** routing-combo-compressiemodus** override (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Reacties — het veldschema accepteert ook `rtk`, `stacked` en `omniglyph`) — die override kiest geen benoemde compressie-combo-pijplijn; het stelt alleen het `compressionMode` veld in dat door `resolveCompressionPlan` wordt geraadpleegd. Het kan worden ingesteld op de combokaart (`Dashboard → Combos`) of, sinds #6760, per routeringscombo in de lijst "Toewijzen aan routering" op `Dashboard → Context & Cache → Compression Combos`, direct naast het hierboven gedocumenteerde selectievakje voor pijplijntoewijzing. Beide oppervlakken blijven bestaan via hetzelfde `PUT /api/combos/{id}` eindpunt.
 
-### Override per aanvraag
+### Overschrijving per verzoek
 
-Stuur de aanvraagheader `x-omniroute-compression` mee om het compressieplan voor één aanvraag te
-overschrijven. Deze heeft de hoogste prioriteit — de header overschrijft de override voor de
-routeringscombinatie, het actieve profiel, automatische activering en de standaardinstelling van het
-paneel. Onbekende waarden worden genegeerd (de aanvraag wordt nooit afgewezen) en de algemene
-hoofdschakelaar blijft voor alles bepalend: wanneer compressie globaal is uitgeschakeld, kan de header
-deze niet inschakelen. Waarden:
+Verzend de `x-omniroute-compression` -verzoekheader om het compressieplan voor één verzoek te overschrijven. Het heeft de hoogste prioriteit — en verslaat de routing-combo override, het actieve profiel, auto-trigger en de paneelstandaard. Onbekende waarden worden genegeerd (het verzoek wordt nooit afgewezen) en de globale hoofdschakelaar controleert nog steeds alles: wanneer de compressie globaal is uitgeschakeld, kan de header deze niet inschakelen. Waarden:
 
-| Waarde        | Effect                                                                                                             |
-| ------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `off`         | Geen compressie voor deze aanvraag.                                                                                |
-| `default`     | Het uit het paneel afgeleide standaardprofiel (negeert het actieve profiel). Lossy-engines blijven uitgeschakeld.  |
-| `safe`        | Hetzelfde als wanneer de header wordt weggelaten.                                                                  |
-| `allow-lossy` | Behoud het operatorplan voor deze aanvraag, inclusief samenvattingen, relevantiefilters en stijltransformaties.    |
-| `engine:<id>` | Eén engine wanneer deze is ingeschakeld, bijvoorbeeld `engine:rtk`. Dit is de opt-in per aanvraag voor die engine. |
-| `<combo>`     | Een benoemde combinatie, eerst op naam (hoofdletterongevoelig) en daarna op id gevonden.                           |
+| Waarde        | Effect                                                                                                          |
+| ------------- | --------------------------------------------------------------------------------------------------------------- |
+| `off`         | Geen compressie voor dit verzoek.                                                                               |
+| `default`     | Het van het paneel afgeleide standaardprofiel (negeert het actieve profiel). Verliezende motoren blijven uit.   |
+| `safe`        | Hetzelfde als het weglaten van de koptekst.                                                                     |
+| `allow-lossy` | Bewaar het operatorplan van dit verzoek, inclusief samenvattingen, relevantiefilters en stijlherschrijvingen.   |
+| `engine:<id>` | Een enkele engine indien ingeschakeld, bijvoorbeeld `engine:rtk`. Dit is de opt-in per verzoek voor die engine. |
+| `<combo>`     | Een benoemde combo, eerst gematcht op naam (niet hoofdlettergevoelig) en vervolgens op id.                      |
 
-Zonder `allow-lossy`, `engine:<id>` of een benoemde combinatie worden lossy-engines niet toegepast.
-Wanneer een lossy Default, automatische activering of routeringsoverride wordt gedegradeerd, behoudt
-OmniRoute de herkende lossless stappen uit de geconfigureerde gestapelde pipeline, in de
-geconfigureerde volgorde. Er wordt alleen teruggevallen op `session-dedup → lite` wanneer geen enkele
-geconfigureerde lossless stap behouden blijft.
+Zonder `allow-lossy`, `engine:<id>` of een benoemde combo worden lossy-engines niet toegepast. Wanneer een verliesgevende standaard, automatische trigger of routeringsoverschrijving wordt gedowngraded, bewaart OmniRoute de herkende verliesloze stappen uit de geconfigureerde gestapelde pijplijn in de geconfigureerde volgorde. Het valt alleen terug naar `session-dedup → lite` als geen enkele geconfigureerde verliesloze stap overleeft.
 
-De voorbeeldweergave **Effective pipeline** van het instellingenpaneel toont het normale plan in
-rusttoestand. Wanneer automatische activering kan worden uitgevoerd, toont dezelfde voorbeeldweergave
-ook de voorwaardelijke effectieve pipeline, zodat de oplossing in het paneel en zonder header in de
-runtime op elkaar afgestemd blijven.
+Het paneel Instellingen** Effectieve pijplijn** preview toont het gewone rustplan. Wanneer een automatische trigger kan worden uitgevoerd, toont hetzelfde voorbeeld ook de conditioneel effectieve pijplijn, zodat de paneel- en header-loze runtime-resolutie op één lijn blijven.
 
-Het toegepaste plan wordt teruggegeven in de antwoordheader
-`X-OmniRoute-Compression: <mode>; source=<source>`, waarbij `<source>` een van
-`request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` of `off` is.
+Het toegepaste plan wordt teruggekaatst in de `X-OmniRoute-Compression: <mode>; source=<source>` -antwoordheader, waarbij `<source>` een van de `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` of `off` is.
 
 ### API
 
 ```bash
-# Compressie-instellingen ophalen
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# Compressie-instellingen bijwerken
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# Een specifieke RTK/stacked-payload bekijken
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# RTK-filterpakketten weergeven
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# RTK rechtstreeks testen met optionele opdrachtmetadata
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -377,7 +353,7 @@ Bij lange gesprekken worden veel berichtenwisselingen verzameld, maar oudere ges
 
 - **Laatste 2 beurten (afstand ≤ 2)** : Letterlijk bewaard
 - **Afstand 3** : Caveman-compressie (verwijdering van vulmiddel)
-- **Afstand 4 +** : Assistent-berichten samengevat; gebruikersberichten teruggebracht tot de eerste regel, met een maximum van 120 tekens; andere rollen onaangeroerd. Systeemprompts, reeds verouderde berichten en het laatste gebruikersbericht worden altijd woordelijk weergegeven, ongeacht de afstand. Er wordt niets meteen weggelaten, en de `light` band is onbereikbaar met de standaardwaarden (`light` is gelijk aan `verbatim`).
+- **Afstand 4 +** : Assistent-berichten samengevat; gebruikersberichten teruggebracht tot de eerste regel, met een maximum van 120 tekens; andere rollen onaangeroerd. Systeemprompts, al verouderde berichten en het laatste gebruikersbericht worden altijd woordelijk weergegeven, ongeacht de afstand. Er wordt niets meteen weggelaten, en de `light` band is onbereikbaar met de standaardwaarden (`light` is gelijk aan `verbatim`).
 
 #### Codevoorbeeld
 
@@ -444,7 +420,7 @@ Een compressiecombo** Uitvoermodus** toggle (`outputMode`, level in `outputModeI
 
 ### Uitvoerstijlen (catalogus)
 
-De bovenstaande Caveman-uitvoermodus is de** verouderd pad met één stijl** . Fase 4 generaliseerde het in een catalogus van samenstelbare uitvoerstijlen: `OUTPUT_STYLE_CATALOG` in `open-sse/services/compression/outputStyles/catalog.ts`. Elke stijl is een systeemprompt-instructie die het model zelf om goedkopere uitvoer vraagt; stijlen kunnen samen worden ingeschakeld en worden in catalogusvolgorde geïnjecteerd.
+Caveman-uitvoermodus hierboven is de** verouderd pad met één stijl** . Fase 4 generaliseerde het in een catalogus van samenstelbare uitvoerstijlen: `OUTPUT_STYLE_CATALOG` in `open-sse/services/compression/outputStyles/catalog.ts`. Elke stijl is een systeemprompt-instructie die het model zelf om goedkopere uitvoer vraagt; stijlen kunnen samen worden ingeschakeld en worden in catalogusvolgorde geïnjecteerd.
 
 | Stijl                                    | `id`            | Wat het doet                                                                                                                                                                                                                                               | Instructie talen                              |
 | ---------------------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
@@ -500,11 +476,11 @@ De stijl × taalmatrix wordt vastgezet door `tests/unit/compression/output-style
 
 `compressToolResult()` in `open-sse/services/compression/toolResultCompressor.ts` comprimeert tool-resultaattekst met** 5 strategieën** . Het probeert ze in deze volgorde, en de eerste ingeschakelde strategie waarvan de controle overeenkomt met de inhoud bepaalt het resultaat:
 
-1. **`fileContent`** : inhoud van 3 of meer regels waarin ten minste één regel, waarbij de voorafgaande inspringing wordt genegeerd, begint met `import `, `export `, `function `, `class `, `const `, `let `, `var ` of `return ` (het trefwoord plus een spatie), of met `if`, `for` of `while` gevolgd door `(` of ` (`, waarbij de eerste 20 en laatste 5 regels behouden blijven, waarbij het midden is weggelaten.
+1. **`fileContent`** : inhoud van 3 of meer regels waarin ten minste één regel, waarbij de voorafgaande inspringing wordt genegeerd, begint met `import`, `export`, `function`, `class`, `const`, `let`, `var` of `return` (het trefwoord plus een spatie), of met `if`, `for` of `while` gevolgd door `(` of een spatie gevolgd door `(`, behoudt de eerste 20 en laatste 5 regels, met het midden weggelaten gemarkeerd.
 2. **`grepSearch`** : inhoud met ten minste één regel van de vorm `<path>:<digits>:`, waarbij de tekst vóór de eerste dubbele punt geen witruimte heeft, behoudt alleen die regels, maximaal 30, gevolgd door een telling van eventuele verdere overeenkomsten en de lijst met overeenkomende bestanden; elke andere regel valt weg. Eén zo'n regel is voldoende om de strategie te activeren, dus een logregel die begint met een tijdstempel zoals `12:30:45` telt ook.
 3. **`shellOutput`** : uitvoer die een ANSI CSI reeks bevat (`ESC[` dan cijfers of puntkomma's en dan een letter, zoals in kleurcodes) of een `$` gevolgd door witruimte ergens in de tekst, verliest die reeksen (andere ontsnappingen, zoals `ESC[?25l` of een OSC -venstertitelreeks, blijven behouden) en behoudt de laatste 50 regels, met opeenvolgende herhaalde regels samengevouwen. Omdat deze controle vóór `json` en `errorMessage` wordt uitgevoerd, bereikt JSON of foutuitvoer die een dergelijke `$` bevat deze nooit terwijl `shellOutput` is ingeschakeld.
 4. **`json`** : een JSON payload van meer dan 2.000 tekens die begint met `{` of `[` (na optionele witruimte) en wordt geparseerd: een array van meer dan 7 items behoudt de eerste 5 en laatste 2 items en het totale aantal, en een object behoudt de eerste 20 sleutels, waarbij elk genest object of elke arraywaarde wordt vervangen door een `{…N keys}` placeholder (voor een array is N de lengte ervan) en een `_remaining_<N>_keys` markering die de sleutels telt die voorbij de eerste 20 zijn gevallen. Scalaire waarden worden in hun geheel gekopieerd, dus een object van 20 sleutels of minder zonder geneste waarden wordt alleen opnieuw ingesprongen — een verkleind object tekens krijgt en ongewijzigd blijft.
-5. **`errorMessage`** : uitvoer die, overal en in elke hoofdletter, `error:`, `error ` (het woord gevolgd door een spatie, zoals in `no error found`), `[error]`, `exception:`, `exception `, `[exception]` of `traceback` bevat, behoudt de eerste regel, de volgende 10 regels en de laatste 3, met een `… [N frames elided] …` markering in plaats van de regels ertussen. De markering verschijnt alleen als er meer dan 13 regels de eerste regel volgen, dus de foutuitvoer van 14 regels of minder wordt niet ingekort (bij 12 of 13 regels blijven de laatste 3 herhaalde regels al behouden).
+5. **`errorMessage`** : uitvoer die, overal en in elke hoofdletter, `error:`, `error` bevat (het woord gevolgd door een spatie, zoals in `no error found`), `[error]`, `exception:`, `exception` gevolgd door een spatie, `[exception]` of `traceback` behoudt de eerste regel, de volgende 10 regels en de laatste 3, met een `… [N frames elided] …` markering in plaats van de regels ertussen. De markering verschijnt alleen als er meer dan 13 regels de eerste regel volgen, dus de foutuitvoer van 14 regels of minder wordt niet ingekort (bij 12 of 13 regels blijven de laatste 3 herhaalde regels al behouden).
 
 Nadat een strategie overeenkomt, zelfs als er niets wordt bespaard, worden de latere strategieën niet geprobeerd. Wanneer de matchingstrategie geen geschatte tokens opslaat (lengte ÷ 4, afgerond naar boven) — bijvoorbeeld een codeachtig bestand van 25 regels of minder, of een JSON array van meer dan 2.000 tekens met 7 items of minder — behoudt de agressieve engine het oorspronkelijke toolresultaat: beide bellers (`compressAggressive()` en `compressAnthropicToolResultBlock()`) behouden het origineel wanneer `saved` 0 of lager is, terwijl `compressToolResult()` zelf nog steeds de uitvoer van die strategie retourneert. De tool-resultaatstap is niet het laatste woord: de fallback-samenvatting van de engine kan nog steeds een `tool` of `function` bericht inkorten dat langer is dan 8.192 tekens (`maxTokensPerMessage`, 2.048, maal 4).
 

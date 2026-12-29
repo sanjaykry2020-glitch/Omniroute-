@@ -64,7 +64,7 @@ Asemenea celorlalte liste de pe această pagină, schimbă doar reclamele: fieca
 
 ## Furnizor în numele modelelor (`catalogProviderInName`)
 
-Un boolean de înscriere, `false` în mod implicit, pentru clienții care arată doar `name` al unui model și, prin urmare, nu pot spune la ce furnizor se adresează un rând (#20369, #4516). Când este `true`, fiecare rând de furnizor `name` din lista publică se termină cu ` · <Provider>`, de exemplu `Claude Haiku 5.5 · OpenRouter`. Această etichetă are nevoie de marcajul `MODEL_CATALOG_INCLUDE_NAMES` pentru a fi activat, care este implicit. Când acel steag este dezactivat, lista elimină `name` din fiecare rând, astfel încât sufixul nu apare chiar și atunci când `catalogProviderInName` este adevărat.
+Un boolean de înscriere, `false` în mod implicit, pentru clienții care arată doar `name` al unui model și, prin urmare, nu pot spune la ce furnizor se adresează un rând (#20369, #4516). Când este `true`, fiecare rând de furnizor `name` din lista publică se termină cu un spațiu urmat de `· <Provider>`, de exemplu `Claude Haiku 5.5 · OpenRouter`. Această etichetă are nevoie de marcajul `MODEL_CATALOG_INCLUDE_NAMES` pentru a fi activat, care este implicit. Când acel steag este dezactivat, lista elimină `name` din fiecare rând, astfel încât sufixul nu apare chiar și atunci când `catalogProviderInName` este adevărat.
 
 Comutați-l** Setări → Rutare → Modele API listare** , sau cu `PATCH /api/settings {"catalogProviderInName": true}`.
 

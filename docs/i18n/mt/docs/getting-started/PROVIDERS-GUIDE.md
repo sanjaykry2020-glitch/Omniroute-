@@ -8,22 +8,23 @@
 
 ---
 
-## X'Inhu Fornitur?
+## X'inhu Fornitur?
 
-Aħseb f'fornitur bħal **operatur tat-telefonija**. Bħalma għandek bżonn operatur tat-telefonija biex tagħmel telefonati, għandek bżonn fornitur tal-IA biex tuża mudelli tal-IA. OmniRoute huwa bħal telefon li jaħdem mal-**operaturi kollha** — tista' taqleb bejniethom awtomatikament.
+Aħseb f'fornitur bħal a** trasportatur tat-telefon** . Hekk kif għandek bżonn trasportatur tat-telefon biex tagħmel sejħiet, għandek bżonn fornitur AI biex tuża mudelli AI. OmniRoute huwa bħal telefon li jaħdem bih** trasportaturi kollha** — tista' taqleb bejniethom awtomatikament.
 
 ### Tipi ta' Fornituri
 
-| Tip                | X'Inhu                              | Eżempji                         | Spiża                    |
-| ------------------ | ----------------------------------- | ------------------------------- | ------------------------ |
-| **B'xejn**         | Ma jeħtieġ ebda ħlas                | Kiro, Pollinations              | $0                       |
-| **Ċavetta API**    | Għandek bżonn ċavetta API           | OpenAI, Anthropic, Google       | Ħallas skont l-użu       |
-| **OAuth**          | Idħol bil-kont tiegħek              | Claude Code, GitHub Copilot     | Abbonament               |
-| **Cookie tal-Web** | Juża s-sessjoni tal-browser tiegħek | ChatGPT Web (Codex), Gemini Web | $0 (juża l-kont tiegħek) |
+| Tip            | X'inhu                              | Eżempji                         | Spiża                    |
+| -------------- | ----------------------------------- | ------------------------------- | ------------------------ |
+| **Ħieles**     | Ebda ħlas meħtieġ                   | Kiro, Pollinazzjonijiet         | $0                       |
+| **API Key**    | Għandek bżonn ċavetta API           | OpenAI, Anthropic, Google       | Pay għal kull użu        |
+| **OAuth**      | Idħol mal-kont tiegħek              | Claude Code, GitHub Copilot     | Abbonament               |
+| **Web Cookie** | Juża s-sessjoni tal-browser tiegħek | ChatGPT Web (Codex), Gemini Web | $0 (juża l-kont tiegħek) |
 
-### Fornituri bil-Cookie tal-Web
+### Fornituri tal-Cookie tal-Web
 
-Ara **[WEB-COOKIE-GUIDE.md](./WEB-COOKIE-GUIDE.md)** għal struzzjonijiet ġenerali dwar il-konfigurazzjoni, limitazzjonijiet, soluzzjoni tal-problemi, u gwida dwar l-awtentikazzjoni speċifika għal kull fornitur.
+Ara** [WEB-COOKIE-GUIDE.md](./WEB-COOKIE-GUIDE.md)** għal struzzjonijiet ta' setup ġenerali, limitazzjonijiet, issolvi l-problemi, u gwida ta' awtentikazzjoni speċifika għall-fornitur.
+
 ---
 
 ## Kimi API kompatibilità
@@ -43,81 +44,75 @@ Dawn il-fornituri jużaw konnessjoni taċ-ċavetta API, u l-mudelli taċ-chat ta
 - **LunaRoute** (`lunaroute/` jew `lr/`) tkopri chat, Risposti, Messaġġi, inkorporazzjonijiet, klassifikazzjoni mill-ġdid, traskrizzjoni awdjo, ġenerazzjoni ta 'immaġni u editjar ta' immaġini b'ċavetta waħda. Pereżempju, `lunaroute/glm-5.3-flash` jaħdem fuq `/v1/chat/completions`. L-editjar tal-immaġni jaċċetta sa 4 immaġini ta' referenza. Il-mudelli tad-deċiżjonijiet tagħha huma elenkati taħt [Deċiżjonijiet Ittajpjati](../reference/API_REFERENCE.md#typed-decisions).
 - **ScaleDown** (`scaledown/`) joffri `scaledown/summarize` u `scaledown/extract` fuq `/v1/chat/completions`.
 
-## Bidu Rapidu: Qabbad l-Ewwel Fornitur Tiegħek
+## Bidu malajr: Qabbad l-Ewwel Fornitur Tiegħek
 
-### Konfigurazzjoni fakultattiva tal-ewwel tħaddim għal fornituri bla ħlas
+### Setup mhux obbligatorju tal-fornitur b'xejn għall-ewwel tmexxija
 
-Il-wizard tal-ewwel tħaddim joffri kard espliċita **Ikkonfigura fornituri bla ħlas**. Dan joħloq il-lista
-attwali ta’ fornituri eliġibbli mir-reġistru ta’ fornituri mingħajr awtentikazzjoni ta’ OmniRoute, imbagħad iħallik tirrieżamina u tneħħi l-għażla ta’ kull
-fornitur qabel tikkonferma. OmniRoute juri l-avviż ta’ prekawzjoni tal-fornitur u link għas-sit tiegħu
-sabiex l-ewwel tkun tista’ tirrieżamina t-termini, il-privatezza, id-disponibbiltà u l-limiti tar-rata tal-parti terza.
+Il-wizard tal-ewwel run joffri espliċita** Twaqqaf fornituri b'xejn** karta. Jideriva l-lista eliġibbli attwali mir-reġistru tal-fornitur bla awtorizzazzjoni ta' OmniRoute, imbagħad iħallik tirrevedi u neħħi l-għażla ta' kull fornitur qabel tikkonferma. OmniRoute juri l-avviż ta' kawtela tal-fornitur u link għas-sit tiegħu sabiex tkun tista' tirrevedi l-ewwel termini ta' partijiet terzi, privatezza, disponibbiltà u limiti tar-rata.
 
-Din l-azzjoni hija fakultattiva: it-tlestija tal-wizard qatt ma toħloq konnessjonijiet ma’ fornituri bla ħlas b’mod sieket.
-Toħloq biss fornituri li jkunu għadhom neqsin, ma tibdilx il-konnessjonijiet eżistenti li ġew personalizzati,
-u tirrapporta individwalment il-fornituri maħluqa, dawk diġà kkonfigurati u dawk li fallew. Wara riżultat parzjali, tista’
-terġa’ tipprova b’mod sikur dawk biss li fallew.
+Din l-azzjoni mhix obbligatorja: it-tlestija tal-wizard qatt ma toħloq konnessjonijiet ta' fornitur b'xejn fis-skiet. Joħloq biss fornituri li għadhom neqsin, iħalli konnessjonijiet personalizzati eżistenti mhux mittiefsa, u rapporti maħluqa, diġà kkonfigurati, u fornituri falluti individwalment. Tista' terġa' tipprova b'mod sikur biss il-fallimenti wara riżultat parzjali.
 
-### Għażla A: Fornitur Bla Ħlas (Mingħajr Karta ta’ Kreditu)
+### Għażla A: Fornitur Ħieles (L-ebda Karta ta' Kreditu)
 
-1. Iftaħ id-dashboard fuq `http://localhost:20128`
-2. Mur f’**Fornituri** → **Żid Fornitur**
-3. Agħżel wieħed minn dawn il-fornituri bla ħlas:
-   - **Kiro AI** — Mudelli Claude bla ħlas (ma teħtieġ l-ebda awtentikazzjoni)
-   - **Pollinations** — GPT-5, Claude u Gemini bla ħlas (ma teħtieġ l-ebda ċavetta)
-   - **LongCat** — 10M tokens bla ħlas (għotja ta’ darba, teħtieġ kont + KYC)
-   - **Cloudflare AI** — 50+ mudell, 10K newroni/kuljum
-   - **MLX Gemma 26B** — Mudell lokali għal Apple Silicon (~38.5 tok/s, ~15.9GB RAM)
-   - **MLX Qwen 3.8 27B** — Mudell lokali għal Apple Silicon (~9.1 tok/s, ~13.1GB RAM)
-4. Ikklikkja **Qabbad**
-5. Lest! Issa għandek aċċess bla ħlas għall-AI.
+1. Iftah id-dashboard fi `http://localhost:20128`
+2. Mur fuq** Fornituri** →** Żid Fornitur**
+3. Agħżel wieħed minn dawn il-fornituri b'xejn:
+   - **Kiro AI** — Mudelli Claude b'xejn (l-ebda awtorizzazzjoni meħtieġa)
+   - **Pollinazzjonijiet** — Free GPT-5, Claude, Gemini (l-ebda ċavetta meħtieġa)
+   - **LongCat** — 10M tokens b'xejn (għotja ta' darba, teħtieġ kont + KYC)
+   - **Cloudflare AI** — 50 + mudelli, 10K neurons/day
+   - **MLX Gemma 26B** — Mudell tas-Silikon tat-tuffieħ Lokali (~ 38.5 tok/s, ~ 15.9GB RAM)
+   - **MLX Qwen 3.8 27B** — Mudell tas-Silikon tat-tuffieħ Lokali (~ 9.1 tok/s, ~ 13.1GB RAM)
+4. Ikklikkja** Qabbad**
+5. Magħmul! Issa għandek aċċess AI b'xejn.
 
-### Għażla B: Fornitur b’Ċavetta tal-API (Bi Ħlas)
+### Għażla B: Fornitur Ewlenin API (Imħallas)
 
-1. Ikseb ċavetta tal-API mis-sit web tal-fornitur:
-   - **OpenAI**: https://platform.openai.com/api-keys
-   - **Anthropic**: https://console.anthropic.com/
-   - **Google**: https://aistudio.google.com/apikey
-   - **DeepSeek**: https://platform.deepseek.com/
-   - **Groq**: https://console.groq.com/
-2. Iftaħ id-dashboard fuq `http://localhost:20128`
-3. Mur f’**Fornituri** → **Żid Fornitur**
+1. Ikseb ċavetta API mill-websajt tal-fornitur:
+   - **OpenAI**: <https://platform.openai.com/api-keys>
+   - **Anthropic**: <https://console.anthropic.com/>
+   - **Google**: <https://aistudio.google.com/apikey>
+   - **DeepSeek**: <https://platform.deepseek.com/>
+   - **Groq**: <https://console.groq.com/>
+2. Iftah id-dashboard fi `http://localhost:20128`
+3. Mur fuq** Fornituri** →** Żid Fornitur**
 4. Agħżel il-fornitur tiegħek
-5. Waħħal iċ-ċavetta tal-API tiegħek
-6. Ikklikkja **Qabbad**
-7. Lest! Issa għandek aċċess għall-mudelli ta’ dak il-fornitur.
+5. Paste tiegħek API key
+6. Ikklikkja** Qabbad**
+7. Magħmul! Issa għandek aċċess għall-mudelli ta' dak il-fornitur.
 
-### Għażla C: Fornitur OAuth (Abbonament)
+### Għażla Ċ: Fornitur OAuth (Abbonament)
 
-1. Iftaħ id-dashboard fuq `http://localhost:20128`
-2. Mur f’**Fornituri** → **Żid Fornitur**
-3. Agħżel il-fornitur tiegħek (eż. Claude Code, GitHub Copilot)
-4. Ikklikkja **Qabbad b’OAuth**
-5. Idħol bil-kont tiegħek
-6. Lest! Issa għandek aċċess għall-mudelli tal-abbonament tiegħek.
+1. Iftah id-dashboard fi `http://localhost:20128`
+2. Mur fuq** Fornituri** →** Żid Fornitur**
+3. Agħżel il-fornitur tiegħek (eż., Claude Code, GitHub Copilot)
+4. Ikklikkja** Qabbad ma OAuth**
+5. Idħol mal-kont tiegħek
+6. Magħmul! Issa għandek aċċess għall-mudelli ta' abbonament tiegħek.
 
-### Għażla D: Mudelli MLX Lokali (Apple Silicon)
+### Għażla D: Mudelli MLX lokali (Apple Silicon)
 
-Għal Macs b’Apple Silicon u memorja unifikata, OmniRoute jappoġġja l-konnessjoni ma’ mudelli MLX lokali li jaħdmu permezz ta’ `mlx-lm.server` bħala fornituri lokali regolari kompatibbli ma’ OpenAI.
+Għal Apple Silicon Macs b'memorja unifikata, OmniRoute jappoġġja l-konnessjoni ma' mudelli MLX lokali li jaħdmu permezz ta' `mlx-lm.server` bħala fornituri lokali regolari kompatibbli ma' OpenAI.
 
 #### Prerekwiżiti
 
-- **Apple Silicon Mac** (M1/M2/M3/M4) b’24GB+ memorja unifikata rakkomandata
-- Maniġer tal-pakketti **uv**: `curl -LsSf https://astral.sh/uv/install.sh | sh`
-- **mlx-lm**: `uv pip install mlx-lm`
+- **Apple Silicon Mac** (M1/M2/M3/M4) b'24GB + memorja unifikata rakkomandata
+- **uv** package manager: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+- **mlx-lm** : `uv pip install mlx-lm`
 
-#### Bidu Rapidu
+#### Bidu malajr
 
-1. **Installa d-dipendenzi**:
+1. **Installa dipendenzi** :
 
    ```bash
-   # Installa uv jekk għadu mhux installat
+   # Install uv if not already installed
    curl -LsSf https://astral.sh/uv/install.sh | sh
 
-   # Installa mlx-lm
+   # Install mlx-lm
    uv pip install mlx-lm
    ```
 
-2. **Ibda s-servers MLX manwalment** (f’terminals separati):
+2. **Ibda MLX servers manwalment** (f'terminali separati):
 
    ```bash
    # Terminal 1: Gemma 4 26B A4B IT-QAT (port 11435)
@@ -127,40 +122,41 @@ Għal Macs b’Apple Silicon u memorja unifikata, OmniRoute jappoġġja l-konnes
    uv run mlx_lm.server --model maglun/Qwen3.8-27B-MLX-Mixed-3.80bpw --port 11436 --host 127.0.0.1
    ```
 
-3. **Qabbad fid-Dashboard ta’ OmniRoute**:
-   - Mur f’**Fornituri** → **Żid Fornitur**
-   - Agħżel **MLX Gemma 26B** jew **MLX Qwen 3.8 27B**
-   - Ikklikkja **Qabbad** (ma teħtieġ l-ebda ċavetta tal-API)
+3. **Qabbad OmniRoute Dashboard** :
+   - Mur fuq** Fornituri** →** Żid Fornitur**
+   - Agħżel**MLX Gemma 26B** jew**MLX Qwen 3.8 27B**
+   - Ikklikkja** Qabbad** (l-ebda ċavetta API meħtieġa)
 
-4. **Uża ma’ OpenCode**:
+4. **Uża ma OpenCode** :
+
    ```bash
-   # Ikkonfigura OpenCode biex juża OmniRoute
+   # Configure OpenCode to use OmniRoute
    opencode config set api.base_url http://localhost:20128/v1
    opencode config set api.key <your-omniroute-api-key>
 
-   # Uża mudelli MLX
+   # Use MLX models
    opencode run --model mlx-gemma/gemma-4-26b
    opencode run --model mlx-qwen/qwen3.8-27b
    ```
 
 #### Ġestjoni tal-Memorja
 
-**Importanti**: B’24GB ta’ memorja unifikata, jista’ jaħdem **mudell MLX kbir wieħed biss kull darba**.
+**Importanti** : B'memorja unifikata ta '24GB, biss** mudell MLX kbir wieed jista jimxi kull darba** .
 
-- Gemma 26B: ~15.9GB memorja massima
-- Qwen 3.8 27B: ~13.1GB memorja massima
+- Gemma 26B: ~ 15.9GB peak memory
+- Qwen 3.8 27B: ~ 13.1GB peak memory
 
-Trid timmaniġġja dan manwalment:
+Għandek timmaniġġja dan manwalment:
 
-- Ħaddem server MLX wieħed biss kull darba, jew
-- Ħaddem it-tnejn fuq magni separati, jew
-- Waqqaf wieħed qabel tibda l-ieħor
+- Mexxi server MLX wieħed biss kull darba, jew
+- Mexxi t-tnejn fuq magni separati, jew
+- Waqqaf waħda qabel tibda l-oħra
 
-OmniRoute ma jimmaniġġjax awtomatikament il-proċessi tas-server MLX — huwa jidderieġi biss it-talbiet lejn l-endpoints kompatibbli ma’ OpenAI li tikkonfigura.
+OmniRoute ma jimmaniġġjax awtomatikament il-proċessi tas-server MLX — huwa jindirizza biss it-talbiet lejn l-endpoints kompatibbli mal-OpenAI li tikkonfigura.
 
-#### Appoġġ għas-Sejħiet tal-Għodod
+#### Appoġġ għas-Sejħiet tal-Għodda
 
-Iż-żewġ mudelli jappoġġjaw sejħiet tal-għodod kompatibbli ma’ OpenAI. Ittestja b’dan:
+Iż-żewġ mudelli jappoġġjaw is-sejħa ta 'għodda kompatibbli ma' OpenAI. Test bi:
 
 ```bash
 curl -X POST http://localhost:20128/v1/chat/completions \
@@ -173,15 +169,15 @@ curl -X POST http://localhost:20128/v1/chat/completions \
   }'
 ```
 
-#### Soluzzjoni tal-Problemi
+#### Issolvi l-problemi
 
-| Problema                        | Soluzzjoni                                                                                         |
-| ------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Is-server ma jibdiex            | Iċċekkja `uv run mlx_lm.server --help` u vverifika l-IDs tal-mudelli                               |
-| Memorja insuffiċjenti           | Kun żgur li jkun qed jaħdem mudell wieħed biss; agħlaq apps oħra; iċċekkja Activity Monitor        |
-| Il-konnessjoni ġiet irrifjutata | Ivverifika li s-server qed jaħdem fuq il-port korrett (11435/11436)                                |
-| Risposti bil-mod                | L-ewwel talba ttella’ l-mudell fil-memorja (~30-60s); it-talbiet sussegwenti jkunu veloċi          |
-| Is-sejħiet tal-għodod ifallu    | Kun żgur li l-mudell jappoġġja l-għodod; iċċekkja l-logs ta’ OmniRoute għal żbalji fit-traduzzjoni |
+| Ħruġ                       | Soluzzjoni                                                                                |
+| -------------------------- | ----------------------------------------------------------------------------------------- |
+| Server mhux se jibda       | Iċċekkja `uv run mlx_lm.server --help` u verifika mudell IDs                              |
+| Mingħajr memorja           | Żgura li jimxi mudell wieħed biss; tagħlaq apps oħra; iċċekkja l-Monitor tal-Attività     |
+| Konnessjoni miċħuda        | Ivverifika li s-server qed jaħdem fuq il-port korrett (11435/11436)                       |
+| Risposti bil-mod           | L-ewwel talba tagħbijiet mudell fil-memorja (~ 30-60s); talbiet sussegwenti huma mgħaġġla |
+| Is-sejħa tal-għodda tfalli | Żgura li l-mudell jappoġġja għodod; iċċekkja OmniRoute logs għal żbalji tat-traduzzjoni   |
 
 ---
 
@@ -272,77 +268,56 @@ Imbagħad uża `model: "auto"` u OmniRoute jagħżel awtomatikament l-aħjar wie
 
 ---
 
-## Konfigurazzjoni Speċifika għall-Fornitur
+## Setup Speċifiku għall-Fornitur
 
 ### OpenAI
 
-1. Ikseb ċavetta API: https://platform.openai.com/api-keys
-2. F'OmniRoute: Fornituri → Żid Fornitur → OpenAI
-3. Waħħal iċ-ċavetta API → Qabbad
+1. Ikseb API key: <https://platform.openai.com/api-keys>
+2. OmniRoute: Providers → Add Provider → OpenAI
+3. Paste API key → Connect
 
 ### Anthropic
 
-1. Ikseb ċavetta API: https://console.anthropic.com/
-2. F'OmniRoute: Fornituri → Żid Fornitur → Anthropic
-3. Waħħal iċ-ċavetta API → Qabbad
+1. Ikseb API key: <https://console.anthropic.com/>
+2. OmniRoute: Providers → Add Provider → Anthropic
+3. Paste API key → Connect
 
 ### Google (Gemini)
 
-1. Ikseb ċavetta API: https://aistudio.google.com/apikey
-2. F'OmniRoute: Fornituri → Żid Fornitur → Gemini
-3. Waħħal iċ-ċavetta API → Qabbad
+1. Ikseb API key: <https://aistudio.google.com/apikey>
+2. OmniRoute: Providers → Add Provider → Gemini
+3. Paste API key → Connect
 
 ### DeepSeek
 
-1. Ikseb ċavetta API: https://platform.deepseek.com/
-2. F'OmniRoute: Fornituri → Żid Fornitur → DeepSeek
-3. Waħħal iċ-ċavetta API → Qabbad
+1. Ikseb API key: <https://platform.deepseek.com/>
+2. OmniRoute: Providers → Add Provider → DeepSeek
+3. Paste API key → Connect
 
 ### Qoder: agħżel it-trasport tal-kredenzjali
 
-Qoder jeħtieġ kredenzjali. Iż-żewġ trasporti tiegħu għandhom kapaċitajiet differenti; isem ta' mudell
-waħdu ma jidentifikax x'tista' tagħmel konnessjoni partikolari.
+Qoder teħtieġ kredenzjali. Iż-żewġ trasporti tagħha għandhom kapaċitajiet differenti; isem mudell waħdu ma jidentifikax x'tista 'tagħmel konnessjoni partikolari.
 
-| Kredenzjali                               | Trasport ta' OmniRoute                              | Sejħiet għall-għodod mill-klijent                              | Streaming                                                                |
-| ----------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| PAT li jibda b'`pt-`                      | Proċess lokali `qodercli` fuq il-host ta' OmniRoute | Mhux appoġġjat                                                 | Ibbaferjat: SSE jintbagħat biss wara li s-CLI jirritorna t-tweġiba sħiħa |
-| Token ta' aċċess mhux PAT jew ċavetta API | Endpoint HTTP ta' DashScope kompatibbli ma' OpenAI  | Jgħaddi mingħajr tibdil, soġġett għall-mudell/ċavetta upstream | Mogħdija HTTP/SSE upstream                                               |
+| Kredenzjali                               | OmniRoute trasport                              | Sejħa ta 'għodda ta' min iċempel                 | Streaming                                                            |
+| ----------------------------------------- | ----------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------- |
+| PAT li jibda bi `pt-`                     | Proċess `qodercli` lokali fuq il-host OmniRoute | Mhux appoġġjat                                   | Buffered: SSE jiġi emess biss wara li CLI jirritorna t-tweġiba sħiħa |
+| Token ta' aċċess mhux PAT jew ċavetta API | DashScope Endpoint HTTP kompatibbli mal-OpenAI  | Għaddi minnu, bla ħsara għall-upstream model/key | Upstream HTTP/SSE path                                               |
 
-Għal PAT, installa l-Qoder CLI fuq l-istess host jew container bħal OmniRoute. L-eżegwibbli
-jrid ikun jista' jinstab bħala `qodercli`, jew issettja `CLI_QODER_BIN` għall-path tal-eżegwibbli tiegħu. CLI
-installat biss fuq il-host ta' Docker ma jkunx awtomatikament preżenti fil-container. Binarji
-neqsin jipproduċu żball espliċitu li jidderiġik lejn l-installazzjoni jew l-issettjar tal-path.
+Għal PAT, installa Qoder CLI fuq l-istess host jew kontenitur bħal OmniRoute. L-eżekutibbli għandu jkun jista' jinstab bħala `qodercli`, jew issettja `CLI_QODER_BIN` fil-mogħdija eżekutibbli tiegħu. CLI installat biss fuq il-host Docker ma jkunx preżenti awtomatikament fil-kontenitur. Binarji neqsin jipproduċu żball espliċitu li jidderieġik għall-installazzjoni jew l-issettjar tal-passaġġ.
 
-Il-mogħdija taċ-chat bil-PAT għandha timeout tal-proċess ta' 45 sekonda. Din tiċċattja l-konverżazzjoni fi
-prompt u tinvoka s-CLI fil-modalità ta' stampar mhux streaming. Meta titlob `stream: true`, dan ibiddel
-l-envelop tat-tweġiba għal SSE; ma jipprovdix kunsinna inkrementali ta' tokens upstream.
-Il-validazzjoni tas-CLI/elenkar tal-mudelli juża timeout separat ta' 20 sekonda. Dawn huma l-valuri
-predefiniti attwali tal-kodiċi, mhux settings konfigurabbli tad-dashboard.
+Il-mogħdija taċ-chat PAT għandha timeout tal-proċess ta' 45 sekonda. Iċċattja l-konversazzjoni f'pront u tinvoka l- CLI fil-modalità tal-istampar mhux streaming. It-talba għal `stream: true` tibdel l-envelop tar-rispons għal SSE; ma jipprovdix kunsinna ta' token upstream inkrementali. Elenkar CLI validation/model juża timeout separat ta' 20 sekonda. Dawn huma defaults tal-kodiċi attwali, mhux settings tad-dashboard konfigurabbli.
 
-Uża konnessjonijiet PAT għal chat sempliċi. Talbiet ta' aġent li jġorru `tools` jew `functions`
-antiki jeskludu l-kontijiet PAT waqt l-għażla tal-kredenzjali, inklużi miri combo marbuta. Pool
-imħallat ta' Qoder xorta jista' jagħżel il-kont HTTP tiegħu. Sejħiet diretti lill-eżekutur PAT ifallu wkoll
-b'mod espliċitu qabel ma jniedu s-CLI, minflok iwarrbu d-definizzjonijiet tal-għodod fis-skiet. Din
-ir-restrizzjoni tikkonċerna għodod ipprovduti minn min isejjaħ l-API, mhux kwalunkwe għodda interna li l-Qoder
-CLI jista' juża huwa stess. Ċavetta HTTP ma tiggarantixxix li kull mudell jappoġġja l-għodod; il-verifiki
-normali tal-kapaċitajiet tal-mudell xorta japplikaw.
+Uża konnessjonijiet PAT għal chat sempliċi. It-talbiet tal-aġenti li jġorru `tools` jew `functions` legacy jeskludu l-kontijiet PAT waqt l-għażla tal-kredenzjali, inklużi miri combo ippinjati. Pool Qoder imħallat xorta jista 'jagħżel il-kont HTTP tiegħu. Sejħiet diretti lill-eżekutur PAT jonqsu wkoll b'mod espliċitu qabel ma tniedi CLI minflok ma twaqqa' d-definizzjonijiet tal-għodda fis-skiet. Din ir-restrizzjoni tikkonċerna għodod forniti minn min iċempel API, mhux kwalunkwe għodda interna li Qoder CLI jista' juża huwa stess. Ċavetta HTTP ma tiggarantixxix li kull mudell jappoġġja għodod; il-kontrolli tal-kapaċità tal-mudell normali għadhom japplikaw.
 
-OAuth permezz tal-browser huwa disponibbli biss meta l-amministratur jikkonfigura l-ħames settings kollha:
-`QODER_OAUTH_AUTHORIZE_URL`, `QODER_OAUTH_TOKEN_URL`, `QODER_OAUTH_USERINFO_URL`,
-`QODER_OAUTH_CLIENT_ID`, u `QODER_OAUTH_CLIENT_SECRET`. B'mod predefinit dawn ikunu vojta; installazzjoni
-mhux konfigurata għandha tuża importazzjoni ta' kredenzjali appoġġjata minflok tassumi
-li l-fluss tad-dħul permezz tal-browser huwa lest.
+Browser OAuth huwa disponibbli biss meta l-amministratur jikkonfigura l-ħames settings kollha: `QODER_OAUTH_AUTHORIZE_URL`, `QODER_OAUTH_TOKEN_URL`, `QODER_OAUTH_USERINFO_URL`, `QODER_OAUTH_CLIENT_ID`, u `QODER_OAUTH_CLIENT_SECRET`. Huma default biex vojta; installazzjoni mhux konfigurata għandha tuża importazzjoni ta' kredenzjali appoġġjata minflok tassumi li l-fluss ta' dħul fil-browser huwa lest.
 
-Referenzi tal-implimentazzjoni: [Eżekutur ta' Qoder](../../open-sse/executors/qoder.ts),
-[runtime tas-CLI](../../open-sse/services/qoderCli.ts), u
-[konfigurazzjoni OAuth](../../src/lib/oauth/constants/oauth.ts). Streaming inkrementali bil-PAT
-u timeout konfigurabbli huma titjibiet separati; din l-imġiba ma twegħedhomx.
+Referenzi ta' implimentazzjoni: [Qoder executor](../../open-sse/executors/qoder.ts), [CLI runtime](../../open-sse/services/qoderCli.ts), u [OAuth configuration](../../src/lib/oauth/constants/oauth.ts). Streaming PAT inkrementali u timeout konfigurabbli huma titjib separati; din l-imġieba ma twiegħedhomx.
 
 ### Groq
 
-1. Ikseb ċavetta API: https://console.groq.com/
-2. F'OmniRoute: Fornituri → Żid Fornitur → Groq
-3. Waħħal iċ-ċavetta API → Qabbad
+1. Ikseb API key: <https://console.groq.com/>
+2. OmniRoute: Providers → Add Provider → Groq
+3. Paste API key → Connect
 
 ---
 

@@ -8,7 +8,7 @@ OmniRoute CLI eszközök három kategóriájával integrálható, három dediká
 
 | oldal            | Útvonal                 | Koncepció                                                                                  | Gróf                  |
 | ---------------- | ----------------------- | ------------------------------------------------------------------------------------------ | --------------------- |
-| **CLI kód**      | `/dashboard/cli-code`   | A OmniRoute -ra mutatott kódolóeszközök (kliens → CLI → OmniRoute → szolgáltató)           | 26                    |
+| **CLI kód**      | `/dashboard/cli-code`   | A OmniRoute -ra mutatott kódolóeszközök (kliens → CLI → OmniRoute → szolgáltató)           | 25                    |
 | **CLI ügynökök** | `/dashboard/cli-agents` | Önálló ügynökök, akikre OmniRoute mutat (ugyanaz az áramlás, szélesebb kör)                | 11                    |
 | **ACP ügynökök** | `/dashboard/acp-agents` | CLIs, hogy OmniRoute háttérprogramként jelenik meg stdio/ACP keresztül (fordított áramlás) | lásd a nyilvántartást |
 
@@ -105,7 +105,7 @@ csak az egyik felülethez adnak hozzá a többi nélkül, a tesztcsomag hibával
 
 ---
 
-## 1. CLI kód katalógus (28 eszköz)
+## 1. CLI kód katalógus (30 eszköz)
 
 `/dashboard/cli-code` ban megjelenő összes eszköz. `baseUrlSupport: none` vel rendelkezők MITM vagy egy kézi útmutatón keresztül vannak bekötve az egyéni URL bázis helyett:
 
@@ -133,6 +133,8 @@ csak az egyik felülethez adnak hozzá a többi nélkül, a tesztcsomag hibával
 | összetörni     | Összetörni                | OSS (báj)           | tele           | szokás       | hamis        |
 | qwen           | Qwen kód                  | Alibaba             | tele           | útmutató     | igaz         |
 | openclaude     | OpenClaude                | Gitlawb (OSS)       | tele           | útmutató     | hamis        |
+| atomkód        | AtomCode                  | AtomGit (OSS)       | tele           | útmutató     | hamis        |
+| mistral-vibe   | Mistral Vibe CLI          | Mistral AI          | tele           | szokás       | igaz         |
 | zed            | Zed                       | Zed Industries      | tele           | útmutató     | hamis        |
 | kurzor         | Cursor                    | Bármilyen gömb      | egyik sem      | útmutató     | hamis        |
 | antigravitáció | Antigravity               | Google              | egyik sem      | mitm         | hamis        |
@@ -141,6 +143,7 @@ csak az egyik felülethez adnak hozzá a többi nélkül, a tesztcsomag hibával
 | szokás         | Egyedi CLI                | —                   | tele           | egyedi építő | hamis        |
 
 `baseUrlSupport: "partial"` ellátott eszközöknél a „⚠ Base URL parcial” jelvény látható az irányítópult kártyáján.
+
 ---
 
 ## 2. CLI ügynökkatalógus (11 eszköz)
@@ -724,7 +727,7 @@ omniroute providers edit <id|name> --default-model <model>
 omniroute providers remove <id|name> --yes
 ```
 
-`providers add/import/auth/edit/remove` API-első, ezért az aktív helyi vagy távoli környezet ellen dolgozik. A hitelesítő adatok beviteléhez `--credential-stdin` vagy `--credential-env` kell használni; `--dry-run --json` csak szerkesztett presence/shape. jelent a `providers available` beolvassa a OmniRoute katalógust; `providers list/test/test-all/validate` megtartja a helyi SQLite viselkedését, és nem szükséges, hogy a kiszolgáló fusson.
+`providers add/import/auth/edit/remove` API-első, ezért az aktív helyi vagy távoli környezet ellen dolgozik. A hitelesítő adatok beviteléhez `--credential-stdin` vagy `--credential-env` kell használni; `--dry-run --json` csak szerkesztett presence/shape. jelent a `providers available` beolvassa a OmniRoute katalógust; `providers list/test/test-all/validate` beolvassa a gép adatbázisát, és nem szükséges, hogy a kiszolgáló fusson. Távoli szerver esetén lásd: [A gépen maradó parancsok](../guides/REMOTE-MODE.md#commands-that-stay-on-your-machine).
 
 Egyéni OpenAI-kompatibilis vagy Anthropic-kompatibilis csomópontokhoz csatolja a hitelesítési adatokat a `omniroute nodes add` által visszaadott ID csomóponthoz `omniroute keys add "$NODE_ID" --stdin` használatával. Ehhez futó kiszolgálóra és felügyeleti hitelesítésre van szükség az aktív környezethez. A CLI `POST /api/providers` használja, amely érvényesíti a csomópontot, és bemásolja a végpont beállításait a kapcsolatba. Hiányzó csomópont, engedélyezési hiba vagy nem elérhető kiszolgáló hibát ad vissza helyi tartalék hitelesítő adatok létrehozása nélkül.
 

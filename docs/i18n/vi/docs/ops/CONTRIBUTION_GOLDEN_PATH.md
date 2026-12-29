@@ -40,15 +40,15 @@ Các lệnh bên dưới là các bước kiểm tra tập trung tối thiểu, 
 - Định nghĩa nhà cung cấp trong `src/shared/constants/providers/` và thành phần của nó trong `src/shared/constants/providers.ts`.
 - Các mô hình và khả năng trong `open-sse/config/providerRegistry.ts` hoặc các tệp đăng ký được trích xuất của nó.
 - lựa chọn Executor/translator, cấu hình OAuth hoặc khóa API và nội dung trang tổng quan. Không cam kết các sơ đồ `docs/reference/PROVIDER_REFERENCE.md` hoặc README được tái tạo: bản làm mới bản phát hành sẽ viết lại chúng (`check:pr-derived-paths` không thực hiện được một tính năng PR mang chúng).
-- Thông tin công khai phải sử dụng `resolvePublicCred()`; phản hồi lỗi phải sử dụng các trình trợ giúp lỗi đã được dọn dẹp chung. Xem `docs/security/PUBLIC_CREDS.md` (git; không được biên dịch thành `/docs`) và [Error Sanitization](../security/ERROR_SANITIZATION.md).
+- Thông tin công khai phải sử dụng `resolvePublicCred()`; phản hồi lỗi phải sử dụng các trình trợ giúp lỗi đã được khử trùng được chia sẻ. Xem `docs/security/PUBLIC_CREDS.md` (git; không được biên dịch thành `/docs`) và [Error Sanitization](../security/ERROR_SANITIZATION.md).
 
 **Vòng lặp tập trung**
 
 ```bash
 npm run check:provider-consistency
 npm run check:provider-assets
-node --import tsx/esm --test tests/unit/provider-translate-path-golden.test.ts
-node --import tsx/esm --test tests/unit/<provider-or-executor>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/provider-translate-path-golden.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<provider-or-executor>.test.ts
 npm run gen:provider-reference   # preview the generated reference; do not commit it
 npm run lint
 ```
@@ -67,7 +67,7 @@ npm run lint
 **Vòng lặp tập trung**
 
 ```bash
-node --import tsx/esm --test tests/unit/combo-<behavior>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/combo-<behavior>.test.ts
 npm run test:combo:matrix        # strategy or dispatch changes
 npm run check:known-symbols      # strategy registration changes
 npm run lint
@@ -86,7 +86,7 @@ Sử dụng các thử nghiệm mô phỏng ngược dòng xác định cục b�
 **Vòng lặp tập trung**
 
 ```bash
-node --import tsx --test tests/unit/dashboard/<feature>.test.ts
+node --import tsx --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/dashboard/<feature>.test.ts
 npx vitest run --config vitest.config.ts tests/unit/ui/<component>.test.tsx
 npm run check:dashboard-typecheck
 npm run lint
@@ -131,7 +131,7 @@ Không có `--mode=pr` các cổng này chạy cục bộ ở chế độ phát 
 **Vòng lặp tập trung**
 
 ```bash
-node --import tsx/esm --test tests/unit/cli/<command>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/cli/<command>.test.ts
 node scripts/check/check-cli-i18n.mjs --mode=pr
 npm run build:cli             # generated/bundled CLI changes
 npm run check:pack-policy     # package-surface changes
@@ -144,7 +144,7 @@ Sử dụng lệnh chính xác trong thư mục dữ liệu tạm thời khi hà
 
 **Hợp đồng**
 
-- Các mô-đun miền theo `src/lib/db/`; nhập trực tiếp các mô-đun cụ thể (lớp tái xuất `localDb.ts` cũ đã bị xóa).
+- Các mô-đun tên miền theo `src/lib/db/`; nhập trực tiếp các mô-đun cụ thể (lớp tái xuất `localDb.ts` cũ đã bị xóa).
 - Di chuyển SQL được đánh số, bình thường theo `src/lib/db/migrations/`, an toàn giao dịch, hành vi nâng cấp, chỉ mục và mọi người gọi bị ảnh hưởng bởi lược đồ.
 - Các tuyến đường và trình xử lý không bao giờ phát hành SQL thô một cách trực tiếp.
 
@@ -153,8 +153,8 @@ Sử dụng lệnh chính xác trong thư mục dữ liệu tạm thời khi hà
 ```bash
 npm run check:migration-numbering
 npm run check:db-rules
-node --import tsx/esm --test tests/unit/db/<domain>.test.ts
-node --import tsx/esm --test tests/unit/db/migration-<number>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/db/<domain>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/db/migration-<number>.test.ts
 npm run lint
 ```
 
@@ -171,7 +171,7 @@ Kiểm tra cả cơ sở dữ liệu mới và nâng cấp từ lược đồ tr
 **Vòng lặp tập trung**
 
 ```bash
-node --import tsx/esm --test tests/unit/build/<behavior>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/build/<behavior>.test.ts
 npm run check:build-scope
 npm run check:lockfile         # dependency or lockfile changes
 npm run check:pack-policy      # published package surface changes

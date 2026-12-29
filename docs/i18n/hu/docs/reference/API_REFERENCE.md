@@ -65,35 +65,39 @@ Content-Type: application/json
 }
 ```
 
-Amikor a modellfelbontás ismeretlen modellt jelez, OmniRoute HTTP `404` értéket adja vissza, `error.code` értéke `model_not_found` mielőtt kapcsolatba lépne egy upstream szolgáltatóval. Ez vonatkozik `/v1/messages` és `/v1/responses` is.
+Amikor a modellfelbontás egy ismeretlen modellt jelez, OmniRoute HTTP `404` értéket adja vissza, és `error.code` értéke `model_not_found` mielőtt kapcsolatba lépne egy upstream szolgáltatóval. Ez vonatkozik `/v1/messages` és `/v1/responses` is.
 
 ### Egyéni fejlécek
 
-| Fejléc                   | Irány  | Leírás                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ------------------------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `X-OmniRoute-No-Cache`   | Kér    | A gyorsítótár megkerüléséhez állítsa `true` értékre                                                                                                                                                                                                                                                                                                                                                                          |
-| `x-omniroute-no-memory`  | Kér    | Állítsa `true` értékre, hogy kihagyja a memória + készségek befecskendezését ennél a kérésnél (nem tükrözi a gyorsítótárat; elkerüli a hívásonkénti token/cost többletköltséget)                                                                                                                                                                                                                                             |
-| `x-omniroute-no-log`     | Kér    | Állítsa `true` értékre, hogy kihagyja request/response hasznos adatokat a hívásnaplókból ennél a következtetési kérésnél (minden csevegés-családi útvonal: Csevegés befejezése, Válaszok, Üzenetek, Befejezések, Gemini). Az időbélyeg, a modell, az állapot, az időtartam és a tokenszám továbbra is rögzítve van. Kombinálja `x-omniroute-no-memory` és `x-omniroute-no-cache` billentyűket a teljes tartalom letiltásához |
-| `X-OmniRoute-Progress`   | Kér    | Állítsa `true` ra az előrehaladási eseményekhez                                                                                                                                                                                                                                                                                                                                                                              |
-| `X-Session-Id`           | Kér    | Ragadós munkamenetkulcs a külső munkamenet-affinitáshoz                                                                                                                                                                                                                                                                                                                                                                      |
-| `x_session_id`           | Kér    | Az aláhúzás változat is elfogadott (közvetlen HTTP)                                                                                                                                                                                                                                                                                                                                                                          |
-| `X-OmniRoute-Session-Id` | Kér    | A hívó által biztosított session/conversation címke (memóriát is táplál). Ha jelen van, szó szerint megmaradt `call_logs.session_tag` -ben — munkamenetenkénti költség-hozzárendeléshez (#8249)                                                                                                                                                                                                                              |
-| `Idempotency-Key`        | Kér    | Dedup kulcs (5 másodperces ablak)                                                                                                                                                                                                                                                                                                                                                                                            |
-| `X-Request-Id`           | Kér    | Alternatív dedup kulcs                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `x-omniroute-connection` | Kér    | Egymodelles kérés rögzítése egy szolgáltatói kapcsolathoz (fiókhoz) — azonosítójával, lásd: [Fiókrögzítés kérésenként](#account-pinning-per-request)                                                                                                                                                                                                                                                                         |
-| `x-omniroute-priority`   | Kér    | Állítsa `background` ra (nem érzékeny a kis- és nagybetűkre), ha a munkát el lehet halasztani a helyi erőforrások nyomása alatt. A kihagyott fejléc vagy bármely más érték interaktív prioritást használ.                                                                                                                                                                                                                    |
-| `X-OmniRoute-Cache`      | Válasz | `HIT` vagy `MISS` (nem streaming)                                                                                                                                                                                                                                                                                                                                                                                            |
-| `X-OmniRoute-Idempotent` | Válasz | `true`, ha deduplikált                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `X-OmniRoute-Progress`   | Válasz | `enabled` ha a haladás követése be van kapcsolva                                                                                                                                                                                                                                                                                                                                                                             |
-| `X-OmniRoute-Session-Id` | Válasz | OmniRoute által használt hatékony ID munkamenet                                                                                                                                                                                                                                                                                                                                                                              |
-| `X-OmniRoute-Request-Id` | Válasz | Korrelációs azonosító kérése (ha ismert)                                                                                                                                                                                                                                                                                                                                                                                     |
-| `X-OmniRoute-Version`    | Válasz | OmniRoute build verzió, minden ügyfél API kérésére adott válaszon, amely érvényes hitelesítési adatokkal engedélyezett, vagy olyan példányon engedélyezett, amely nem igényel API kulcsot. A visszautasított kérés, mielőtt elérné az útvonalát, nem kapja meg. CORS elővizsgálatok, WebSocket kapcsolatok vagy magából a API hídból származó hibák sem                                                                      |
-| `X-OmniRoute-Cost-Saved` | Válasz | USD a gyorsítótár elkerülése HIT -n (csak a gyorsítótár találatai)                                                                                                                                                                                                                                                                                                                                                           |
-| `X-OmniRoute-Decision`   | Válasz | Útválasztási nyomkövetés: `strategy=<name>; provider=<alias>; latency_ms=<n>` (`<name>` a kombinált stratégia, vagy `single` nem kombinált kérés esetén). A válaszok kitöltése után elküldve, kivéve, ha a válasz a felfelé irányuló válaszok előtt nyílik meg (lásd az alábbi megjegyzést)                                                                                                                                  |
+| Fejléc                   | Irány  | Leírás                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `X-OmniRoute-No-Cache`   | Kér    | Állítsa `true` értékre a gyorsítótár megkerüléséhez                                                                                                                                                                                                                                                                                                                                                                                  |
+| `x-omniroute-no-memory`  | Kér    | Állítsa `true` értékre, hogy kihagyja a memória + készségek befecskendezését ennél a kérésnél (nem tükrözi a gyorsítótárat; elkerüli a hívásonkénti token/cost többletköltséget)                                                                                                                                                                                                                                                     |
+| `x-omniroute-no-log`     | Kér    | Állítsa `true` értékre, hogy kihagyja request/response hasznos terheléseket a hívásnaplókból ennél a következtetési kérésnél (az összes csevegési család útvonala: Csevegés befejezése, Válaszok, Üzenetek, Befejezések, Gemini). Az időbélyeg, a modell, az állapot, az időtartam és a tokenszám továbbra is rögzítve van. Kombinálja `x-omniroute-no-memory` és `x-omniroute-no-cache` billentyűket a teljes tartalom letiltásához |
+| `X-OmniRoute-Progress`   | Kér    | Állítsa `true` értékre az előrehaladási eseményekhez                                                                                                                                                                                                                                                                                                                                                                                 |
+| `X-Session-Id`           | Kér    | Ragadós munkamenetkulcs a külső munkamenet-affinitáshoz                                                                                                                                                                                                                                                                                                                                                                              |
+| `x_session_id`           | Kér    | Az aláhúzás változat is elfogadott (közvetlen HTTP)                                                                                                                                                                                                                                                                                                                                                                                  |
+| `X-OmniRoute-Session-Id` | Kér    | A hívó által biztosított session/conversation címke (memóriát is táplál). Ha jelen van, szó szerint megmaradt `call_logs.session_tag` -ben — munkamenetenkénti költség-hozzárendeléshez (#8249)                                                                                                                                                                                                                                      |
+| `Idempotency-Key`        | Kér    | Dedup kulcs (5 másodperces ablak)                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `X-Request-Id`           | Kér    | Alternatív dedup kulcs                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `x-omniroute-connection` | Kér    | Egymodelles kérés rögzítése egy szolgáltatói kapcsolathoz (fiókhoz) — azonosítójával, lásd: [Fiókrögzítés kérésenként](#account-pinning-per-request)                                                                                                                                                                                                                                                                                 |
+| `x-omniroute-priority`   | Kér    | Állítsa `background` ra (nem érzékeny a kis- és nagybetűkre), ha a munkát el lehet halasztani a helyi erőforrások nyomása alatt. A kihagyott fejléc vagy bármely más érték interaktív prioritást használ.                                                                                                                                                                                                                            |
+| `X-OmniRoute-Cache`      | Válasz | `HIT` vagy `MISS` (nem streaming)                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `X-OmniRoute-Idempotent` | Válasz | `true`, ha deduplikált                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `X-OmniRoute-Progress`   | Válasz | `enabled` ha a haladás követése be van kapcsolva                                                                                                                                                                                                                                                                                                                                                                                     |
+| `X-OmniRoute-Session-Id` | Válasz | OmniRoute által használt hatékony ID munkamenet                                                                                                                                                                                                                                                                                                                                                                                      |
+| `X-OmniRoute-Request-Id` | Válasz | Korrelációs azonosító kérése (ha ismert)                                                                                                                                                                                                                                                                                                                                                                                             |
+| `X-OmniRoute-Version`    | Válasz | OmniRoute build verzió, minden ügyfél API kérésére adott válaszon, amely érvényes hitelesítési adatokkal engedélyezett, vagy olyan példányon engedélyezett, amely nem igényel API kulcsot. A visszautasított kérés, mielőtt elérné az útvonalát, nem kapja meg. CORS elővizsgálatok, WebSocket kapcsolatok vagy hibák sem a API hídból                                                                                               |
+| `X-OmniRoute-Cost-Saved` | Válasz | USD a gyorsítótár elkerülése HIT -n (csak a gyorsítótár találatai)                                                                                                                                                                                                                                                                                                                                                                   |
+| `X-OmniRoute-Decision`   | Válasz | Útválasztási nyomkövetés: `strategy=<name>; provider=<alias>; latency_ms=<n>` (`<name>` a kombinált stratégia, vagy `single` nem kombinált kérés esetén). A válaszok kitöltése után elküldve, kivéve, ha a válasz a felfelé irányuló válaszok előtt nyílik meg (lásd az alábbi megjegyzést)                                                                                                                                          |
 
 > **Ha hiányzik a `X-OmniRoute-Decision` :** az a streaming kérés, amelyre 1 s után nincs válasz (egyes lassabb szolgáltatóknál 15 mp, `/v1/messages` pedig Claude Code esetén), `200` és a keepalive kereteket a felfelé irányuló válaszok előtt kapja meg, így az útvonalat leíró fejlécek már nem küldhetők el. Ugyanez vonatkozik a nem adatfolyam-kérésekre is, amelyek tovább várnak, mint `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, amely alapértelmezés szerint ki van kapcsolva. `X-OmniRoute-Version` mindkét esetben elküldésre kerül.
 
+<!-- -->
+
 > **Erőfeszítés újratervezése:** amikor OmniRoute csökkenti a `reasoning_effort` egy Claude célhoz (`max` vagy `xhigh` ről `high` -re egy modellen anélkül, `minimal` ről `none` ra, ami azt jelenti, hogy nincs gondolkodás), a válasz `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>` hordoz. A fejléc hiányzik, ha az erőfeszítést a kért módon tartják.
+
+<!-- -->
 
 > Nginx megjegyzés: ha aláhúzásjelekre hagyatkozik (például `x_session_id`), engedélyezze `underscores_in_headers on;`.
 
@@ -103,13 +107,13 @@ Nagy erőforrás-nyomás esetén az átjáró leválasztja a háttérkéréseket
 
 A közvetlenül Gemini Webre irányított hitelesített `POST /v1/messages` streamelési kérés esetén küldjön egy explicit `Idempotency-Key` és egy stabil `x-claude-code-session-id`. A szokásos Claude Code session ID a `metadata.user_id` is működik. Ismételje meg mindkét azonosítót, ugyanazt a kérés törzsét és bármely tömörítési utasítást az újrapróbálkozáshoz. Szándékos új fordulathoz küldjön új kulcsot.
 
-OmniRoute pufferel egy kész választ, mielőtt kiadná Anthropic eseménykereteit. Egy újrapróbálkozás a beállított idempotency ablakban ugyanazokat a kereteket, IDs eszközt és leállítási okot is lejátszhatja `X-OmniRoute-Idempotent: true` vel, további modellgenerálás nélkül. A memóriában lévő nyugta a hitelesített API kulcsra, munkamenetre, modellre és kérésre vonatkozik, alapértelmezés szerint öt másodpercig tart (legfeljebb egy percig), és válaszonként 1 MiB korláttal rendelkezik. Mindegyik folyamat legfeljebb 64 legutóbbi választ tárol el. A 8 MiB összköltségvetés fedezi az aktív foglalásokat és a meglévő pincérek által az időszak lejárta után tartott nyugtákat is. A visszavont vagy hiányos választ újra meg lehet próbálni. Amikor a nyugta-költségvetés megtelik, a kör továbbra is normálisan fut, és OmniRoute nem tárol nyugtát, így az újrapróbálkozás új választ generál. A méretkorlátot meghaladó válasz hibával zárul, mielőtt a szerszám kimenetét elküldené. A transzport képes elküldeni saját fenntartó pingjeit.
+OmniRoute pufferel egy kész választ, mielőtt kiadná Anthropic eseménykereteit. Egy újrapróbálkozás a konfigurált idempotency ablakban ugyanazokat a kereteket, IDs eszközt és leállítási okot is lejátszhatja `X-OmniRoute-Idempotent: true` vel anélkül, hogy újabb modellgenerálást végezne. A memóriában lévő nyugta a hitelesített API kulcsra, munkamenetre, modellre és kérésre vonatkozik, alapértelmezés szerint öt másodpercig tart (legfeljebb egy percig), és válaszonként 1 MiB korláttal rendelkezik. Mindegyik folyamat legfeljebb 64 legutóbbi választ tárol el. A 8 MiB összköltségvetés fedezi az aktív foglalásokat és a meglévő pincérek által az időszak lejárta után tartott nyugtákat is. A visszavont vagy hiányos választ újra meg lehet próbálni. Amikor a nyugta-költségvetés megtelt, a kör továbbra is normálisan fut és streamel, de OmniRoute nem tárol nyugtát, így az újrapróbálkozás új választ generál. A méretkorlátot meghaladó válasz hibával zárul, mielőtt a szerszám kimenetét elküldené. A transzport képes elküldeni saját fenntartó pingjeit.
 
-Ez az ismétlés a jogosult közvetlen Gemini webes adatfolyamokra vonatkozik. A naplózás nélküli, gyorsítótár nélküli, tárolás nélküli, folyamatkövetési és érzékeny válaszmaszkolási kérések megkerülik ezt az ismétlést. A hívó kliens továbbra is eldönti, hogy melyik eszközhívást hajtsa végre.
+Ez az ismétlés a jogosult közvetlen Gemini webes adatfolyamokra vonatkozik. A naplózás nélküli, gyorsítótár nélküli, tárolás nélküli, folyamatkövetési és érzékeny válaszmaszkolási kérések megkerülik ezt a visszajátszást. A hívó kliens továbbra is eldönti, hogy melyik eszközhívást hajtsa végre.
 
 #### Fiók rögzítése kérésenként
 
-Ha egy szolgáltatónak több kapcsolata van (fiókok vagy kulcsok), OmniRoute rendszerint egyet választ a fiókválasztási stratégiája révén. Ehelyett egy kérés rögzíthet egy adott kapcsolatot a `x-omniroute-connection` fejléccel:
+Ha egy szolgáltatónak több kapcsolata van (fiókja vagy kulcsa), OmniRoute általában egyet választ a fiókválasztási stratégiája révén. Ehelyett egy kérés rögzíthet egy adott kapcsolatot a `x-omniroute-connection` fejléccel:
 
 ```bash
 curl http://localhost:20128/v1/chat/completions \
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Hol található az azonosító.** Nyissa meg a szolgáltató oldalát az irányítópulton (** Irányítópult → Szolgáltatók → <provider>** ) és kattintson a `xxxxxxxx…` id chipre egy csatlakozási sorban — ezzel lemásolja a teljes kapcsolatazonosítót.
-- **Amely kérések tiszteletben tartják.** Egymodell kérések (`provider/model`) `/v1/chat/completions`, `/v1/messages` és `/v1/responses` esetén. A kombók figyelmen kívül hagyják a fejlécet: ehelyett kombinált lépésenként rögzítsen egy fiókot a lépés saját kapcsolatán keresztül.
+- **Amely kérések tiszteletben tartják.** Egymodell kérések (`provider/model`) `/v1/chat/completions`, `/v1/messages` és `/v1/responses` esetén. A kombók figyelmen kívül hagyják a fejlécet: ehelyett kombinált lépésenként rögzítsen egy fiókot a lépés saját kapcsolatán keresztül. `/v1/audio/transcriptions` az egymodell kéréseknél is tiszteletben tartja, kivéve, hogy a lehűlés alatti rögzített kapcsolat nem engedi el a tűt.
 - **A gombostű szigorú, nem preferencia.** A rögzített csatlakozást kizárólagosan használják. A kérésben lévő hiba rögzíti a fiók lehűlését, de megtörténik** nem** váltson át ugyanazon szolgáltató testvérfiókjára.
 - **Lehűlés és kvóta engedje el a gombostűt.** Amíg a rögzített kapcsolat lehűl, a kvóta kimerült, vagy a kvótaszabályzat blokkolja, a későbbi kérések visszaszállnak a szolgáltató más kapcsolataihoz, pontosan úgy, mint a rögzítetlen forgalom.
 - **Az ismeretlen vagy letiltott azonosítók sikertelenek.** Az olyan azonosító, amely nem szerepel a szolgáltató aktív készletében (törölt, deaktiválva vagy másik szolgáltatóhoz tartozik), nem hagy jogosult fiókot, így a kérés sikertelen lesz, ahelyett, hogy csendesen máshová irányítana.
@@ -141,7 +145,11 @@ Forrás: `src/sse/handlers/chat.ts` (fejléc beolvasása), `src/sse/services/aut
 
 > **Elvetett kérelmező mezők:** Ha egy felfelé irányuló 400/422 elutasítja a kérésmezőket, és OmniRoute újrapróbálkozik nélkülük, a válasz `X-OmniRoute-Dropped-Fields` tartalmazza az eldobott mezőnevekkel, vesszővel elválasztva és rendezve (például `seed, service_tier`; üzenetenkénti mezők `messages.*.<name>` olvasása). Csak a neveket sorolja fel, soha nem ad meg értékeket, és hiányzik, ha semmit sem dobtak ki. A streaming és a nem streaming válaszok egyaránt hordozzák.
 
+<!-- -->
+
 > **Költség telemetriai fejlécek:** a nem adatfolyamos sikerreakciók is tartalmazzák a `X-OmniRoute-*` költség-telemetriai készletet — `X-OmniRoute-Response-Cost` (USD, fix 10 tizedesjegy; `0.0000000000` > free/unpriced esetén ), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit`, és `X-OmniRoute-Fallback-Attempts`. és `X-OmniRoute-Request-Id` `X-OmniRoute-Version`. Ezeket a chat befejezések bocsátják ki, `/v1/responses`, `/v1/messages`,** és a média végpontjai** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` és `/v1/moderations` (mindig `0` ba kerül). A médiaköltséget a rendszer modalitásonként (képenként, másodpercenként, karakterenként, keresési egységenként) számítja ki, ha elérhető az ár, ellenkező esetben `0` (fail-open).
+
+<!-- -->
 
 > **Gyorsítótár-lekérési költség szemantika:** szemantikai gyorsítótárban HIT (`X-OmniRoute-Cache-Hit: true`) nem történik upstream hívás, így `X-OmniRoute-Response-Cost` a `0.0000000000` (a** járulékos** a találat kiszolgálásának költsége). A original/would-have-been költséget külön jelentjük `X-OmniRoute-Cost-Saved` ben. A számlázó fogyasztóknak `X-OmniRoute-Response-Cost` kell összegezniük (a találatok nem kerülnek semmibe); A gyorsítótár elemzése képes összesíteni `X-OmniRoute-Cost-Saved`.
 
@@ -691,7 +699,7 @@ Felsőbb szintű szolgáltatói szerződések: [hangeffektusok](https://elevenla
 | POST    | `/api/v1/vscode/{token}/chat/completions` | OpenAI tokenizált álnév                            |
 | POST    | `/api/v1/vscode/{token}/responses`        | OpenAI válaszok tokenizált alias                   |
 | POST    | `/api/v1/vscode/{token}/api/chat`         | Ollama tokenizált álnév                            |
-| GET     | `/api/v1/vscode/{token}/api/tags`         | Ollama címkék tokenizált álnevet                   |
+| GET     | `/api/v1/vscode/{token}/api/tags`         | Ollama címkék tokenizált alias                     |
 
 Minden POST útvonal ugyanazt az alakzatot követi: `Bearer your-api-key` + Zod-validált JSON törzs (`v1RerankSchema`, `v1ModerationSchema`, `v1AudioSpeechSchema` stb., lásd `src/shared/validation/schemas.ts`). A 4xx sémahiba esetén kerül visszaadásra.
 
@@ -740,7 +748,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **A szolgáltatói csomópontok újrarangsorolása:** `POST /v1/rerank` OpenAI-kompatibilis szolgáltatói csomópontokhoz is irányít (oMLX, vLLM, Infinity, TEI egy átjáró mögött, …), amelyek `<node-prefix>/<model>` címmel vannak ellátva. A visszahurkolt csomópontok (`localhost`, `127.0.0.1`, `172.16.0.0/12`) mindig jogosultak, és az operátor által a `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` -ben felsorolt gazdagépnevek is (pl. Docker/Compose szolgáltatásnév, például `http://reranker:8080/v1`; ezeket közvetlenül hívják meg, soha nem `HTTP(S)_PROXY` vagy a kapcsolat rögzített proxyján keresztül). Bármilyen más — LAN box vagy Tailscale peer — csomópont csak akkor használható, ha az operátor engedélyezi a `RERANK_REMOTE_PROVIDER_NODES` funkciójelzőt** és** a csomópont alap URL átadja a szolgáltató kimenő URL házirendjét (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). A memóriamotor rerank lépése ezt az útvonalat visszacsatoláson keresztül hívja meg, így ugyanaz a szabály szabályozza `rerankProviderModel` a memóriabeállításokban.
 >
-> **Helyi szerver alakzatok:** a csomópontot `<base>/v1/rerank`, 404-en pedig `<base>/rerank` ben hívják (Infinity, TEI). Az upstream törzs tartalmazza a Cohere/OpenAI helyesírást (`documents`, `return_documents`) és a TEI helyesírást (`texts`, `return_text`), és a felfelé irányuló válasz a Cohere borítékra normalizálódik: TEI bare `[{index, score, text}]`, `{results: [{index, score}]}` from the vékony ügyfélkapu, és back Vozqn-style `{results: [{index, relevance_score, document?}]}` `{data: [...]}` pontszám szerint rendezve és `top_n`-re korlátozva.
+> **Helyi szerver alakzatok:** a csomópontot `<base>/v1/rerank`, 404-en pedig `<base>/rerank` ben hívják (Infinity, TEI). Egy URL bázist, amelynek útja már `/rerank` ben vagy `/reranks` -ben végződik, — nevezzük, ha hozzáfűzi `/v1/rerank` akkor egy megduplázott útvonalat (`…/v1/reranks/v1/rerank`), amely 404s. A felfelé irányuló törzs tartalmazza a Cohere/OpenAI helyesírást (`documents`, `return_documents`) és a TEI helyesírást (`texts`, `return_text`), és az upstream válasz a Cohere borítékra normalizálódik: TEI csupasz `[{index, score, text}]`, `{results: [{index, score}]}` from the vékony Vozqt-sty, és a vékony Vozqt-styly, és a back `{data: [...]}` `{results: [{index, relevance_score, document?}]}`, pontszám szerint rendezve, és `top_n`-re korlátozva.
+
+<!-- -->
 
 > **Szolgáltató-csomópont felfedezés:** Az OpenAI-kompatibilis szolgáltatói csomóponton lévő modellek `GET /v1/models` ban jelennek meg a csomópont előtag alatt. Azok a sorok, amelyek nem hordoznak végponti metaadatokat (jellemzően a helyi `/v1/models` listákra), öröklik a csomópont `apiType`, így a `embeddings` csomópont modelljei `type: "embedding"`, a `rerank` csomópont modelljei pedig `type: "rerank"` ahelyett, hogy alapértelmezetten csevegnének; a szinkronizált vagy manuálisan hozzáadott sorban lévő explicit `supportedEndpoints` továbbra is elsőbbséget élvez.
 
@@ -783,11 +793,11 @@ OpenAI kapcsolat esetén OmniRoute `persistent_mode: true` `reasoning.experiment
 
 Ha a választ az azonosítója alapján szeretné követni, hozza létre azt `background: true` val és streamelés nélkül. A Codex app-szerveren ehhez állandó módra is szükség van. A streamelt válaszokat nem követi nyomon, ezért ezek az útvonalak 404-et adnak vissza értük. OpenAI esetén használjon kapcsolatot az alapértelmezett URL alapértékkel és egy olyan katalógusmodellt, amely támogatja a API válaszokat: egy kérés, amelyet OmniRoute a Chat Completions-en keresztül kell elküldenie, elveszti `background` és az eredeti hívásban fejeződik be.
 
-- `GET /v1/responses/{id}` visszaadja jelenlegi állapotát. A Codex -alkalmazás-szerver kör kimenete csak addig érhető el, amíg az azt elindító OmniRoute folyamat továbbra is megtartja a kört, akár 24 órán keresztül a vége után; újraindítás után az állapot üres kimenettel tér vissza. Ha a kérésnaplózás ki van kapcsolva a API kulcsnál, `output` mindig üres.
+- `GET /v1/responses/{id}` visszaadja jelenlegi állapotát. A Codex -alkalmazás-szerver kör kimenete csak addig érhető el, amíg az azt elindító OmniRoute folyamat továbbra is megtartja a kört, legfeljebb 24 óráig a vége után; újraindítás után az állapot üres kimenettel tér vissza. Ha a kérésnaplózás ki van kapcsolva a API kulcsnál, `output` mindig üres.
 - `POST /v1/responses/{id}/cancel` törli.
 - `POST /v1/responses/{id}/steer` `{ "input": "..." }` -vel új utasításokat küld egy futó Codex alkalmazás-szerver körnek. OpenAI kapcsolatok 400-at adnak vissza (`persistent_steering_unsupported`).
 
-A API gomb csak az általa létrehozott válaszokat tudja olvasni, törölni vagy irányítani; minden más azonosító 404-et ad vissza. A hívások a választ létrehozó kapcsolathoz mennek, és soha nem esnek át másik fiókra. OmniRoute ezekhez a válaszokhoz az útválasztási metaadatokat tárolja, nem a promptot, a kimenetet vagy a hitelesítő adatokat.
+A API billentyű csak az általa létrehozott válaszokat tudja olvasni, törölni vagy irányítani; minden más azonosító 404-et ad vissza. A hívások a választ létrehozó kapcsolathoz mennek, és soha nem esnek át másik fiókra. OmniRoute ezekhez a válaszokhoz az útválasztási metaadatokat tárolja, nem a promptot, a kimenetet vagy a hitelesítő adatokat.
 
 ### Dedikált szolgáltatói útvonalak
 
@@ -1596,7 +1606,7 @@ A csatornamodellt (`latest` = v3 a 4.0 GA ig, `next` = rc, `nightly` = `develop`
 
 ---
 
-## Hangátirat készítése
+## Hang átírása
 
 ```bash
 POST /v1/audio/transcriptions
@@ -1604,35 +1614,21 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Hangfájlok átírása bármely konfigurált STT-szolgáltató használatával. Az első útvonalszegmens
-a natív szolgáltatót választja ki (`openai/…`, `deepgram/…`). Azok az átjárók, amelyek
-egy másik gyártó modelljét teszik elérhetővé, minősített azonosítót használnak
-(`openrouter/deepgram/nova-3`).
+Írjon át hangfájlokat bármely konfigurált STT szolgáltató segítségével. Az első útvonalszegmens kiválasztja a natív szolgáltatót (`openai/…`, `deepgram/…`). Azok az átjárók, amelyek egy másik szállító modelljét újraexportálják, minősített azonosítót (`openrouter/deepgram/nova-3`) használnak.
 
-Válassza a **Codex Transcribe (OAuth)** lehetőséget a **Beszédből szöveg** lapon, vagy küldje a
-`model=cx/transcribe` értéket (a `codex/transcribe` szintén működik). Az OmniRoute újra felhasználja
-a meglévő Codex OAuth-kapcsolatot, és a felvételt elküldi a ChatGPT belső átírási végpontjára.
+Válassza ki**Codex Transcribe (OAuth)** in the** Speech to Text** fület, vagy küldje el `model=cx/transcribe` (`codex/transcribe` is működik). OmniRoute újrafelhasznál egy meglévő Codex OAuth kapcsolatot, és elküldi a felvételt a ChatGPT belső átírási végpontjára.
 
-> **Nem hivatalos végpont.** Ez nem dokumentált OpenAI API. A hanganyagot az OpenAI a
-> Codex OAuth-fiók alatt kapja meg (a kapcsolat konfigurált proxyján keresztül), és a
-> végpont előzetes értesítés nélkül megváltozhat vagy megszűnhet. Ez kizárólag modell alapján
-> engedélyezhető: a `cx/transcribe` soha nem kerül automatikusan kiválasztásra. Csak olyan
-> hanganyaggal használja, amelynek OpenAI részére történő elküldésére jogosult.
+> **Unofficial endpoint.** Ez nem egy dokumentált OpenAI API. A hang OpenAI be kerül a Codex OAuth fiók alatt (a kapcsolat konfigurált proxyján keresztül), és a végpont értesítés nélkül megváltozhat vagy leállhat. Csak modellenként választható: `cx/transcribe` soha nem kerül automatikusan kiválasztásra. Csak olyan hanghoz használja, amelyet jogosult a OpenAI be küldeni.
 
-Ez a modell legfeljebb 25 MiB méretű és 120 másodperc hosszúságú, többrészes `file` fájlt fogad el. Az opcionális
-`response_format` értéke `json` (alapértelmezés szerint, egy `text` mezővel) vagy `text` lehet. A nyelv,
-a promptok, az időbélyegek és a feliratformátumok nem támogatottak. Az FFmpeg helyben monó, 16 kHz-es
-PCM16 WAV formátumra alakítja a hangot. Az FFmpeg-nek szerepelnie kell a `PATH` változóban: az alapértelmezett Docker
--lemezkép nem tartalmazza, ezért a létrehozást a `--build-arg OMNIROUTE_INSTALL_FFMPEG=1` paraméterrel végezze.
-FFmpeg nélkül a kérés 503-as hibával meghiúsul.
+Ez a modell többrészes `file` fogad 25 MiB és 120 másodpercig. Az opcionális `response_format` `json` (alapértelmezett, `text` mezővel) vagy `text`. A nyelv, az üzenetek, az időbélyegek és a feliratformátumok nem támogatottak. FFmpeg a hangot helyileg monóvá alakítja 16 kHz PCM16 WAV. FFmpeg `PATH` kell lennie: az alapértelmezett Docker kép nem tartalmazza, ezért építsd `--build-arg OMNIROUTE_INSTALL_FFMPEG=1` nel. FFmpeg nélkül a kérés 503-mal meghiúsul.
 
-**Kérés:**
+**Kér:**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
 **Válasz:**
@@ -1640,27 +1636,19 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Példa modellazonosítók:** `openai/whisper-1` (OpenAI-kulcs szükséges),
-`openrouter/deepgram/nova-3` (OpenRouter-kulcs szükséges),
-`deepgram/nova-3` (natív Deepgram-kulcs szükséges). A pusztán
-`deepgram/nova-3` modellazonosítóval küldött kérés **nem** használja az OpenRoutert.
+**Example model ids:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Az előtag kiválasztja a szolgáltatót. Ha az adott szolgáltatónak nincs kulcsa, a kérés az első csatlakoztatott szolgáltatóhoz érkezik, amelyik felsorolja ugyanazt a modellt, és amelyet API kulcs nem blokkol, így `deepgram/nova-3` átmegy OpenRouter, ha csak OpenRouter van kulcsa. Az egyéni szolgáltató hangja az adott szolgáltatónál marad.
 
-**Támogatott formátumok:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
+**Supported formats:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** fájlalapú átírás a Gemini Live
-WebSocketen keresztül (Gemini API-kulcs szükséges). A feltöltött fájlt az `ffmpeg`
-16 kHz-es monó PCM-re alakítja (ennek szerepelnie kell a `PATH` változóban, kivéve, ha a fájl már
-16 kHz-es monó PCM WAV), majd az adatfolyamot továbbítja a munkamenetnek, és a véglegesített szöveget
-`{ "text": "..." }` formában adja vissza. Az opcionális `language` és `prompt` űrlapmezők továbbításra kerülnek.
-Korlátok: a 25 MiB-nál nagyobb feltöltések vagy a 10 percnél hosszabb dekódolt hanganyagok esetén
-`413`-as válasz érkezik; ha az átalakítás 60 másodpercnél tovább fut, a folyamat leáll, és
-`504`-es válasz érkezik. Az API-kulcs csak az `x-goog-api-key` fejlécben kerül elküldésre, a WebSocket URL-jében soha.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** használja a `json` formátumot a `gpt-transcribe`. Ismétlődő `languages[]` és `keywords[]` űrlapmezőket igényel; egyetlen `language` `languages[]` néven továbbítódik. `verbose_json`, `srt` vagy `vtt` időbélyegek esetén használja `whisper-1`, amelyet OpenAI 2027-02-26-án `/v1/audio/translations`-val együtt leállít.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** fájlmódú átírás a Gemini Live WebSocket keresztül ( Gemini API kulcs szükséges). A feltöltés 16 kHz mono PCM formátumúvá konvertálódik `ffmpeg` vel ( `PATH`-n kell lennie, kivéve, ha a fájl már 16 kHz mono PCM WAV), streamelésre kerül a munkamenetbe, és a véglegesített szöveg `{ "text": "..." }`-ként jelenik meg. Az opcionális `language` és `prompt` űrlapmezők továbbításra kerülnek. Korlátok: 25 MiB feletti feltöltések vagy 10 percnél hosszabb dekódolt hang válasz `413`; a 60 másodpercnél tovább tartó konverzió megszakad, és `504` választ ad. A API kulcs csak a `x-goog-api-key` fejlécben kerül elküldésre, a WebSocket URL-ban soha.
+
+---
 
 ## Ollama kompatibilitás
 
@@ -1758,9 +1746,11 @@ Content-Type: application/json
 }
 ```
 
-> **Sémajegyzetek** (`setBudgetSchema`): `apiKeyId` is required; `dailyLimitUsd`, `weeklyLimitUsd` vagy `monthlyLimitUsd` közül legalább az egyiknek nagyobbnak kell lennie nullánál. Nem kötelező mezők: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). The legacy `{keyId, limit, period}` shape returns `400 Bad Request`.
+> **Sémajegyzetek** (`setBudgetSchema`): `apiKeyId` kötelező; `dailyLimitUsd`, `weeklyLimitUsd` vagy `monthlyLimitUsd` közül legalább az egyiknek nagyobbnak kell lennie nullánál. Nem kötelező mezők: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Az örökölt `{keyId, limit, period}` alakzat `400 Bad Request` ad vissza.
 
-> Minden nulla feletti határérték a saját időszakában érvényesül (nap, hétfőtől kezdődő hét, naptári hónap; UTC, `resetTime`-vel eltolva). `resetInterval` kiválasztja azt az időszakot, amelyre az összefoglaló és a figyelmeztető jelentés vonatkozik. Egy régebbi szabály még mindig érvényes: ha `resetInterval` `weekly` vagy `monthly`, és az adott időszak határa nulla, `dailyLimitUsd` rendszer a teljes időszak költésével is összeveti. Az elutasított kérés `Retry-After` értéke a visszautasító korlát visszaállítása; when several do, the latest.
+<!-- -->
+
+> Minden nulla feletti határérték a saját időszakában érvényesül (nap, hétfőtől kezdődő hét, naptári hónap; UTC, `resetTime`-vel eltolva). `resetInterval` kiválasztja azt az időszakot, amelyre az összefoglaló és a figyelmeztető jelentés vonatkozik. Egy régebbi szabály még mindig érvényes: ha `resetInterval` `weekly` vagy `monthly`, és az adott időszak határa nulla, `dailyLimitUsd` rendszer a teljes időszak költésével is összeveti. Az elutasított kérés `Retry-After` értéke a visszautasító korlát visszaállítása; amikor többen megteszik, a legújabb.
 
 ## Tokenkorlátok
 
@@ -2280,40 +2270,42 @@ A szemantikai gyorsítótár és a következtetési gyorsítótár kezelése.
 
 ---
 
-## Memóriarendszer
+## Memória rendszer
 
-Perzisztens memória kezelése (FTS5 + vektoros beágyazások).
+Az állandó memória kezelése (FTS5 + vektor beágyazások).
 
-| Method | Path               | Description                                                                                  |
-| ------ | ------------------ | -------------------------------------------------------------------------------------------- |
-| GET    | `/api/memory`      | Memóriabejegyzések listázása (hatókör, típus és keresési lekérdezés szerinti szűréssel)      |
-| POST   | `/api/memory`      | Új memóriabejegyzés létrehozása — törzs: `{scope, type, content, metadata?}`                 |
-| GET    | `/api/memory/[id]` | Egy adott memóriabejegyzés lekérése                                                          |
-| PUT    | `/api/memory/[id]` | Memóriabejegyzés frissítése                                                                  |
-| DELETE | `/api/memory/[id]` | Memóriabejegyzés törlése                                                                     |
-| GET    | `/api/memory?q=`   | Memóriakeresés (FTS5 + vektoros keresés) — a statisztikák ugyanabban a válaszban szerepelnek |
+| Módszer | Útvonal            | Leírás                                                                               |
+| ------- | ------------------ | ------------------------------------------------------------------------------------ |
+| GET     | `/api/memory`      | Memóriabejegyzések listázása (szűrés hatókör, típus, keresési lekérdezés szerint)    |
+| POST    | `/api/memory`      | Hozzon létre egy új memóriabejegyzést — törzs: `{scope, type, content, metadata?}`   |
+| GET     | `/api/memory/[id]` | Szerezzen be egy adott memóriabejegyzést                                             |
+| PUT     | `/api/memory/[id]` | Memóriabejegyzés frissítése                                                          |
+| DELETE  | `/api/memory/[id]` | Memóriabejegyzés törlése                                                             |
+| GET     | `/api/memory?q=`   | A keresési memória (FTS5 + vektor) — statisztikái ugyanabban a válaszban szerepelnek |
 
-**Hitelesítés:** Kezelői munkamenet vagy kezelési hatókörű API-kulcs szükséges.
+**Auth:** Felügyeleti munkamenetet vagy felügyeleti hatókörű API kulcsot igényel.
 
 ---
 
-## Webhookok
+<a id="webhooks-1"></a>
 
-Eseményekhez tartozó webhook-előfizetések kezelése.
+## Webhook előfizetések és szállítások
 
-| Method | Path                            | Description                                                                 |
-| ------ | ------------------------------- | --------------------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | Az összes webhook-előfizetés listázása                                      |
-| POST   | `/api/webhooks`                 | Webhook-előfizetés létrehozása — törzs: `{url, events[], secret?, active?}` |
-| GET    | `/api/webhooks/[id]`            | Egy adott webhook-előfizetés lekérése                                       |
-| PUT    | `/api/webhooks/[id]`            | Webhook-előfizetés frissítése                                               |
-| DELETE | `/api/webhooks/[id]`            | Webhook-előfizetés törlése                                                  |
-| GET    | `/api/webhooks/[id]/deliveries` | Egy webhook kézbesítési előzményeinek listázása (sikeres/sikertelen napló)  |
-| POST   | `/api/webhooks/[id]/test`       | Tesztesemény küldése egy webhooknak                                         |
+Webhook-előfizetések kezelése eseményekhez.
 
-**Hitelesítés:** Kezelői munkamenet szükséges.
+| Módszer | Útvonal                         | Leírás                                                                     |
+| ------- | ------------------------------- | -------------------------------------------------------------------------- |
+| GET     | `/api/webhooks`                 | Az összes webhook-előfizetés listája                                       |
+| POST    | `/api/webhooks`                 | Webhook-előfizetés létrehozása — body: `{url, events[], secret?, active?}` |
+| GET     | `/api/webhooks/[id]`            | Szerezzen be egy adott webhook-előfizetést                                 |
+| PUT     | `/api/webhooks/[id]`            | Webhook-előfizetés frissítése                                              |
+| DELETE  | `/api/webhooks/[id]`            | Webhook-előfizetés törlése                                                 |
+| GET     | `/api/webhooks/[id]/deliveries` | Webhook kézbesítési előzményeinek listázása (success/failure log)          |
+| POST    | `/api/webhooks/[id]/test`       | Tesztesemény küldése webhookba                                             |
 
-A teljes eseménytípus-listát lásd a [Webhookok keretrendszere](../frameworks/WEBHOOKS.md) oldalon.
+**Auth:** Menedzsment munkamenetet igényel.
+
+A teljes eseménytípusért lásd [a Webhooks-keretrendszert](../frameworks/WEBHOOKS.md).
 
 ---
 

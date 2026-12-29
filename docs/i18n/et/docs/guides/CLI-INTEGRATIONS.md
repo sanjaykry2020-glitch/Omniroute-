@@ -10,13 +10,12 @@ OmniRoute saadab `setup-*` -käskude perekonda, mis konfigureerib kodeerimise CL
 
 Kataloog ja automatiseerimiskäsud hõlmavad erinevaid tööriistakomplekte:
 
-| Pind                           | Count            | Mida see tähendab                                                                                                                       |
-| ------------------------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Tööriistade kataloog           | 39               | Dokumenteeritud kodeerimistööriistad ja -agendid, sealhulgas käsitsi ja IDE integratsioonid                                             |
-| `omniroute setup-omp`          | Oh mu Pi (`omp`) | `~/.omp/agent/models.yml` (`providers.omniroute`, võti env-var NAME kaudu ) + valikuline `modelRoles` ühendab `~/.omp/agent/config.yml` | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup` | Mõlemad |
-| `omniroute run <target>`       | 8                | Käivitage adapterid, mis pakuvad sihtmärgi lõpp-punkti, mandaate ja mudelit                                                             |
-| `omniroute configure <target>` | 12               | Interaktiivsed konfiguratsiooniretseptid, mida toetavad `setup-*` käsklused                                                             |
-| `setup-*` käsud                | 16               | Registreeritud häälestuskäsud, sealhulgas guided/manual redaktori häälestus                                                             |
+| Pind                           | Count | Mida see tähendab                                                                           |
+| ------------------------------ | ----- | ------------------------------------------------------------------------------------------- |
+| Tööriistade kataloog           | 39    | Dokumenteeritud kodeerimistööriistad ja -agendid, sealhulgas käsitsi ja IDE integratsioonid |
+| `omniroute run <target>`       | 8     | Käivitage adapterid, mis pakuvad sihtmärgi lõpp-punkti, mandaate ja mudelit                 |
+| `omniroute configure <target>` | 12    | Interaktiivsed konfiguratsiooniretseptid, mida toetavad `setup-*` käsklused                 |
+| `setup-*` käsud                | 16    | Registreeritud häälestuskäsud, sealhulgas guided/manual redaktori häälestus                 |
 
 Arvud kajastavad [tööriista manifesti](../../config/cli-tools-manifest.json) ja [käsuregistrit](../../bin/cli/commands/registry.mjs) 2026-11-17. Kataloogikirje ei tähenda käivitusadapterit. Täieliku inventari leiate [CLI tööriistade kataloogist](../reference/CLI-TOOLS.md).
 
@@ -47,7 +46,7 @@ Kahe kõige rikkalikuma integratsiooni ühekordse käsitsi kirjutatud põhiseadi
 
 ## Meistrilaud
 
-Iga käsk austab** aktiivne kontekst** (seatud `omniroute connect`, vt [kaugjuhtimisrežiim](./REMOTE-MODE.md) ) või selgesõnalised `--remote <url> --api-key <key>` lipud. "Kohalik vs kaugjuhtimispult" tähendab allpool: ilma lippudeta sihib see `http://localhost:20128`; `--remote` (või aktiivse kaugkontekstiga) konfigureerib see selle serveri taustaprogrammiks ja kirjutab konfiguratsiooni lokaalselt. Kataloogipõhised retseptid toovad sellest serverist ka mudeleid.
+Iga käsk austab** aktiivne kontekst** (seatud `omniroute connect`, vt [Kaugrežiim](./REMOTE-MODE.md) ) või selgesõnalisi `--remote <url> --api-key <key>` lippe. "Kohalik vs kaugjuhtimispult" tähendab allpool: ilma lippudeta sihib see `http://localhost:20128`; `--remote` (või aktiivse kaugkontekstiga) konfigureerib see selle serveri taustaprogrammiks ja kirjutab konfiguratsiooni lokaalselt. Kataloogipõhised retseptid toovad sellest serverist ka mudeleid.
 
 | Käsk                       | Tööriist                         | Mida see kirjutab                                                                                                                                                                  | Võtmelipud                                                                                                                                 | Kohalik vs kaugjuhtimispult |
 | -------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
@@ -67,6 +66,7 @@ Iga käsk austab** aktiivne kontekst** (seatud `omniroute connect`, vt [kaugjuht
 | `omniroute setup-gemini`   | Gemini CLI (native Gemini API)   | `~/.gemini/settings.json` — autentimise valik ja mudel; `~/.gemini/.env` — võti, serveri juur ja Gemini keskkond                                                                   | `--remote` `--context` `--api-key` `--model` `--yes` `--dry-run` `--port` `--gemini-home` `--settings-path` `--env-path`                   | Mõlemad                     |
 | `omniroute setup-5dive`    | 5 sukeldumist (agendipark)       | Mitte miski `$HOME` — all ei kirjuta 5sukeldumist** autentimisprofiil** (`/var/lib/5dive/auth-profiles/<name>/`) `5dive agent auth set` kaudu; root-only, töötab laevastiku hostil | `--remote` `--api-key` `--model` `--auth-profile` `--agent` `--byo-provider` `--fivedive-bin` `--no-sudo` `--yes` `--dry-run` `--port`     | Mõlemad                     |
 | `omniroute setup-whycodes` | WhyCodes                         | WhyCodes `config.toml` (`[providers.omniroute]` + `[default_model]`); tee on `$WHYCODES_HOME/config.toml` või `~/.whycodes/config.toml`                                            | `--remote` `--api-key` `--model` `--yes` `--dry-run` `--port` `--config-path`                                                              | Mõlemad                     |
+| `omniroute setup-omp`      | Oh mu Pi (`omp`)                 | `~/.omp/agent/models.yml` (`providers.omniroute`, võti env-var NAME kaudu ) + valikuline `modelRoles` ühendab `~/.omp/agent/config.yml`                                            | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup`          | Mõlemad                     |
 | `omniroute run <target>`   | Käitusaegne käivitamine (üldine) | Mitte midagi — spawn `claude`/`codex`/`aider`/`goose`/`opencode`/`qwen`/`gemini`/`whycodes` õige env ja args; Qwen ja Gemini kasutavad ajutist isoleeritud kodu                    | `--remote` `--base-url` `--context` `--provider` `--model` `--api-key` `--api-key-env` `--dry-run` `--json` `--port` `--profile` `--token` | Mõlemad                     |
 | `omniroute launch`         | Claude kood                      | Miski — ei tekita `claude`, kui `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` on süstitud                                                                                            | `--remote` `--api-key` `--token` `--profile` `--port`                                                                                      | Mõlemad                     |
 | `omniroute launch <tool>`  | Mis tahes käivitatav tööriist    | Teie enda konfiguratsioonis pole midagi: käivituspõhine konfiguratsioon privaatses tempkataloogis, seansi luba                                                                     | `--model` `--all-models` `--list` `--remote` `--port` `--api-key` `--profile` `--dry-run` `--json`                                         | Mõlemad                     |
@@ -95,7 +95,7 @@ omniroute configure whycodes
 omniroute configure omp          # per-role model picker, then delegates to setup-omp
 ```
 
-`configure` delegeerib praegu `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes` ja `omp` testitud retseptidele . Ainult IDE-, MITM ja ainult juhistega kataloogikirjed jäävad selgesõnalisteks `setup-*`/manuaalseteks voogudeks ja neid ei esitata käivitatavate sihtmärkidena.
+`configure` delegeerib praegu `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes` ja `omp` testitud retseptidele . Ainult IDE-, MITM ja ainult juhendiga kataloogikirjed jäävad selgesõnaliseks `setup-*` /manual voogudeks ja neid ei esitata käivitatavate sihtmärkidena.
 
 > `setup-opencode` on** kerge openai-ühilduv** OpenCode integratsioon. Samuti on olemas rikkalikum pluginate integreerimine — `omniroute setup opencode` —, mis installib `@omniroute/opencode-plugin`. Need on erinevad käsud; ülaltoodud tabel dokumenteerib `setup-opencode`.
 >
@@ -173,7 +173,7 @@ omniroute setup-qwen --model qwen/qwen3.8-max-preview
 omniroute setup-continue --dry-run
 ```
 
-Käivitage ilma konfiguratsiooni üldse kirjutamata (ainult env-injection):
+Käivitage ilma konfiguratsiooni kirjutamata (ainult env-injection):
 
 ```bash
 omniroute launch                 # Claude Code → local OmniRoute

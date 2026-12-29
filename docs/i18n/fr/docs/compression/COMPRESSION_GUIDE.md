@@ -187,17 +187,16 @@ Avec Stacked :      10K-2.5K tokens envoyés     (plage éligible RTK+Caveman de
 
 ### Tableau de bord
 
-Accédez à `Dashboard → Context & Cache` :
+Accédez à `Dashboard → Context & Cache`:
 
-- **Caveman** — sélection du mode, packs linguistiques, aperçu et valeurs par défaut globales
-- **RTK** — aperçu des filtres de commandes, paramètres de sécurité RTK et catalogue de filtres
-- **Compression Combos** — pipelines de moteurs nommés attribués aux combos de routage
-- **Auto-Trigger Threshold** — active automatiquement la compression lorsque le nombre de tokens dépasse le seuil
+- **Homme des cavernes** sélection du mode —, modules linguistiques, aperçu et paramètres globaux par défaut
+- **RTK** Aperçu du filtre de commandes —, paramètres de sécurité RTK et catalogue de filtres
+- **Combinaisons de compression** — a nommé les pipelines de moteur affectés aux combos de routage
+- **Seuil de déclenchement automatique** — engage automatiquement la compression lorsque le nombre de jetons dépasse le seuil
 
 ### Remplacement par combo
 
-Dans `Dashboard → Context & Cache → Compression Combos`, attribuez un combo de compression à un
-combo de routage :
+Dans `Dashboard → Context & Cache → Compression Combos`, attribuez un combo de compression à un combo de routage :
 
 ```txt
 Combo: "free-tier-fallback"
@@ -208,70 +207,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-Cela vous permet d'utiliser une compression empilée avec les fournisseurs gratuits/de codage tout en
-conservant le mode lite pour les abonnements payants.
+Cela vous permet d'utiliser la compression empilée sur les fournisseurs free/coding tout en conservant le mode simplifié sur les abonnements payants.
 
-Cette attribution de **remplacement par combo** est un contrôle différent du remplacement du
-**mode de compression du combo de routage** (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — le schéma du champ accepte également
-`rtk`, `stacked` et `omniglyph`) — ce remplacement ne sélectionne pas de pipeline de
-compression nommé ; il définit simplement le champ `compressionMode` consulté par
-`resolveCompressionPlan`. Il peut être défini soit sur la carte du combo (`Dashboard → Combos`), soit, depuis
-#6760, par combo de routage dans la liste « Assign to routing » de
-`Dashboard → Context & Cache → Compression Combos`, juste à côté de la case d'attribution du pipeline
-documentée ci-dessus. Les deux interfaces enregistrent les données via le même endpoint
-`PUT /api/combos/{id}`.
+Cette affectation « Per-Combo Override » est une commande différente de la** mode de compression combo de routage** override (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — le schéma du champ accepte également `rtk`, `stacked` et `omniglyph`) — qui remplace ne sélectionne pas de pipeline combiné de compression nommé ; il définit simplement le champ `compressionMode` consulté par `resolveCompressionPlan`. Il peut être défini soit sur la carte combo (`Dashboard → Combos`) soit, depuis #6760, par combo de routage dans la liste "Attribuer au routage" sur `Dashboard → Context & Cache → Compression Combos`, juste à côté de la case à cocher d'affectation de pipeline documentée ci-dessus. Les deux surfaces persistent via le même point de terminaison `PUT /api/combos/{id}`.
 
-### Remplacement par requête
+### Remplacement par demande
 
-Envoyez l'en-tête de requête `x-omniroute-compression` pour remplacer le plan de compression d'une
-seule requête. Il a la priorité la plus élevée — il prévaut sur le remplacement du combo de routage, le profil actif,
-le déclenchement automatique et la valeur Default du panneau. Les valeurs inconnues sont ignorées (la requête n'est jamais rejetée) et
-le commutateur maître global continue de tout contrôler : lorsque la compression est désactivée globalement, l'en-tête ne peut pas
-l'activer. Valeurs :
+Envoyez l'en-tête de requête `x-omniroute-compression` pour remplacer le plan de compression pour une seule requête. Il a la priorité la plus élevée — il bat le remplacement du combo de routage, le profil actif, le déclenchement automatique et le panneau par défaut. Les valeurs inconnues sont ignorées (la requête n'est jamais rejetée) et le commutateur principal global contrôle toujours tout : lorsque la compression est globalement désactivée, l'en-tête ne peut pas l'activer. Valeurs:
 
-| Value         | Effect                                                                                                                           |
+| Valeur        | Effet                                                                                                                            |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `off`         | Aucune compression pour cette requête.                                                                                           |
-| `default`     | Le profil Default dérivé du panneau (ignore le profil actif). Les moteurs avec perte restent désactivés.                         |
-| `safe`        | Identique à l'omission de l'en-tête.                                                                                             |
-| `allow-lossy` | Conserve le plan opérateur de cette requête, y compris les résumés, les filtres de pertinence et les réécritures de style.       |
-| `engine:<id>` | Un seul moteur lorsqu'il est activé, par exemple `engine:rtk`. Il s'agit de l'activation explicite de ce moteur pour la requête. |
-| `<combo>`     | Un combo nommé, recherché d'abord par nom (sans distinction entre majuscules et minuscules), puis par identifiant.               |
+| `default`     | Le profil par défaut dérivé du panneau (ignore le profil actif). Les moteurs avec perte sont laissés de côté.                    |
+| `safe`        | Identique à omettre l’en-tête.                                                                                                   |
+| `allow-lossy` | Conservez le plan de l'opérateur de cette demande, y compris les résumés, les filtres de pertinence et les réécritures de style. |
+| `engine:<id>` | Un seul moteur lorsqu'il est activé, par exemple `engine:rtk`. Il s'agit de l'adhésion par demande pour ce moteur.               |
+| `<combo>`     | Un combo nommé, correspondant d'abord par nom (insensible à la casse), puis par identifiant.                                     |
 
-Sans `allow-lossy`, `engine:<id>` ou un combo nommé, les moteurs avec perte ne sont pas appliqués. Lorsqu'une valeur
-Default, un déclenchement automatique ou un remplacement de routage avec perte est rétrogradé, OmniRoute conserve les étapes
-sans perte reconnues du pipeline empilé configuré, dans l'ordre configuré. Il revient à
-`session-dedup → lite` uniquement lorsqu'aucune étape sans perte configurée ne subsiste.
+Sans `allow-lossy`, `engine:<id>` ou un combo nommé, les moteurs avec perte ne sont pas appliqués. Lorsqu'un remplacement par défaut, un déclenchement automatique ou un routage avec perte est rétrogradé, OmniRoute conserve les étapes sans perte reconnues du pipeline empilé configuré dans l'ordre configuré. Il revient à `session-dedup → lite` uniquement lorsqu'aucune étape configurée sans perte ne survit.
 
-L'aperçu **Effective pipeline** du panneau Settings affiche le plan ordinaire au repos. Lorsqu'un
-déclenchement automatique peut s'exécuter, le même aperçu affiche également son pipeline effectif conditionnel afin que le panneau et la résolution
-du runtime sans en-tête restent alignés.
+Le panneau Paramètres** Pipeline efficace** L'aperçu montre le plan ordinaire au repos. Lorsqu'un déclencheur automatique peut s'exécuter, le même aperçu affiche également son pipeline effectif conditionnel afin que la résolution d'exécution sans panneau et sans en-tête reste alignée.
 
-Le plan appliqué est renvoyé dans l'en-tête de réponse
-`X-OmniRoute-Compression: <mode>; source=<source>`, où `<source>` correspond à l'une des valeurs suivantes :
-`request-header`, `routing-override`, `active-profile`,
-`auto-trigger`, `default` ou `off`.
+Le plan appliqué est renvoyé dans l'en-tête de réponse `X-OmniRoute-Compression: <mode>; source=<source>`, où `<source>` est l'un des `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` ou `off`.
 
 ### API
 
 ```bash
-# Obtenir les paramètres de compression
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# Mettre à jour les paramètres de compression
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# Prévisualiser une charge utile RTK/stacked spécifique
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# Répertorier les packs de filtres RTK
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# Tester RTK directement avec des métadonnées de commande facultatives
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -465,7 +443,7 @@ Le mode de sortie Caveman ci-dessus est le** chemin à style unique hérité** .
 
 | Style                                          | `id`            | Ce que ça fait                                                                                                                                                                                                                                                                        | Langues d'instruction                         |
 | ---------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Prose laconique                                | `terse-prose`   | Supprimer filler/articles/hedging; garder la substance technique exacte. Même texte que le mode de sortie hérité de l'homme des cavernes (référencé, non retapé).                                                                                                                     | en, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
+| Prose laconique                                | `terse-prose`   | Lâchez filler/articles/hedging; garder la substance technique exacte. Même texte que le mode de sortie hérité de l'homme des cavernes (référencé, non retapé).                                                                                                                        | en, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
 | Moins de code                                  | `less-code`     | échelle YAGNI : plus petit changement fonctionnel, pas d'abstractions non demandées.                                                                                                                                                                                                  | en, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
 | Queue de cheval (développeur senior paresseux) | `ponytail`      | "Le meilleur code est le code jamais écrit": réutilisation de la réécriture >, cause première du symptôme >, différence de travail la plus courte.                                                                                                                                    | en, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
 | J'ai ADHD (l'action d'abord)                   | `i-have-adhd`   | Action d'abord (command/path/snippet avant la prose), étapes délimitées numérotées, ONE étape suivante concrète, pas preamble/recap/closers. Adapté de [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) (MIT).                                                             | en, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
@@ -517,11 +495,11 @@ La matrice du langage de style × est épinglée par `tests/unit/compression/out
 
 `compressToolResult()` dans `open-sse/services/compression/toolResultCompressor.ts` compresse le texte du résultat de l'outil avec** 5 stratégies** . Il les essaie dans cet ordre, et la première stratégie activée dont la vérification correspond au contenu décide du résultat :
 
-1. **`fileContent`** : contenu de 3 lignes ou plus dans lesquelles au moins une ligne, en ignorant l'indentation de début, commence par `import `, `export `, `function `, `class `, `const `, `let `, `var ` ou `return ` (le mot-clé plus un espace), ou par `if`, `for` ou `while` suivi de `(` ou ` (`, conserve ses 20 premiers et ses 5 derniers lignes, avec le milieu élidé marqué.
+1. **`fileContent`** : contenu de 3 lignes ou plus dans lesquelles au moins une ligne, en ignorant l'indentation de début, commence par `import`, `export`, `function`, `class`, `const`, `let`, `var` ou `return` (le mot-clé plus un espace), ou par `if`, `for` ou `while` suivi de `(` ou d'un espace suivi de `(`, conserve ses 20 premiers et 5 dernières lignes, avec le milieu élidé marqué.
 2. **`grepSearch`** : le contenu avec au moins une ligne de la forme `<path>:<digits>:`, où le texte avant les premiers deux-points n'a pas d'espace, conserve uniquement ces lignes, au plus 30, suivies d'un décompte de toutes les autres correspondances et de la liste des fichiers correspondants ; une ligne sur deux est supprimée. Une seule de ces lignes suffit pour déclencher la stratégie, donc une ligne de journal commençant par un horodatage tel que `12:30:45` compte également.
 3. **`shellOutput`** : la sortie qui contient une séquence ANSI CSI (`ESC[` puis des chiffres ou des points-virgules puis une lettre, comme dans les codes de couleur) ou un `$` suivi d'un espace n'importe où dans le texte perd ces séquences (les autres échappements, tels que `ESC[?25l` ou une séquence de titre de fenêtre OSC, sont conservés) et conserve ses 50 dernières lignes, avec les lignes répétées consécutives réduites. Étant donné que cette vérification s'exécute avant `json` et `errorMessage`, JSON ou une sortie d'erreur contenant un tel `$` ne les atteint jamais lorsque `shellOutput` est activé.
 4. **`json`** : une charge utile JSON de plus de 2 000 caractères commençant par `{` ou `[` (après un espace facultatif) et analysée est résumée : un tableau de plus de 7 éléments conserve ses 5 premiers et 2 derniers éléments et son nombre total, et un objet conserve ses 20 premières clés, chaque objet imbriqué ou valeur de tableau étant remplacé par un espace réservé `{…N keys}` (pour un tableau, N est sa longueur) et un marqueur `_remaining_<N>_keys` comptant les clés déposées au-delà de la 20 premiers. Les valeurs scalaires sont copiées entières, donc un objet de 20 clés ou moins sans valeurs imbriquées n'est réindenté que — un objet minifié gagne des caractères et reste inchangé.
-5. **`errorMessage`** : sortie qui contient, n'importe où et dans n'importe quelle casse, `error:`, `error ` (le mot suivi d'un espace, comme dans `no error found`), `[error]`, `exception:`, `exception `, `[exception]` ou `traceback` conserve sa première ligne, les 10 lignes suivantes et les 3 dernières, avec un marqueur `… [N frames elided] …` à la place des lignes entre elles. Le marqueur apparaît uniquement lorsque plus de 13 lignes suivent la première ligne, donc la sortie d'erreur de 14 lignes ou moins n'est pas raccourcie (à 12 ou 13 lignes, les 3 dernières lignes répétées sont déjà conservées).
+5. **`errorMessage`** : sortie qui contient, n'importe où et dans n'importe quelle casse, `error:`, `error` (le mot suivi d'un espace, comme dans `no error found`), `[error]`, `exception:`, `exception` suivi d'un espace, `[exception]` ou `traceback` conserve sa première ligne, les 10 lignes suivantes et les 3 dernières, avec un marqueur `… [N frames elided] …` à la place des lignes entre elles. Le marqueur apparaît uniquement lorsque plus de 13 lignes suivent la première ligne, donc la sortie d'erreur de 14 lignes ou moins n'est pas raccourcie (à 12 ou 13 lignes, les 3 dernières lignes répétées sont déjà conservées).
 
 Après qu'une stratégie corresponde, même si elle ne sauve rien, les stratégies ultérieures ne sont pas essayées. Lorsque la stratégie de correspondance n'enregistre aucun jeton estimé (longueur ÷ 4, arrondie), — par exemple un fichier de type code de 25 lignes ou moins, ou un tableau JSON de plus de 2 000 caractères avec 7 éléments ou moins — le moteur agressif conserve le résultat original de l'outil : les deux appelants (`compressAggressive()` et `compressAnthropicToolResultBlock()`) conservent l'original lorsque `saved` est égal à 0 ou inférieur, tandis que `compressToolResult()` lui-même renvoie toujours le résultat de cette stratégie. sortie. L'étape de résultat de l'outil n'est pas le dernier mot : le résumé de secours du moteur peut toujours raccourcir un message `tool` ou `function` de plus de 8 192 caractères (`maxTokensPerMessage`, 2 048, fois 4).
 

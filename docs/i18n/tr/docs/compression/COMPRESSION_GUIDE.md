@@ -193,17 +193,16 @@ Stacked ile:         10K-2.5K token gönderilir     (uygun RTK+Caveman içeriği
 
 ### Kontrol Paneli
 
-`Dashboard → Context & Cache` bölümüne gidin:
+`Dashboard → Context & Cache` gidin:
 
-- **Caveman** — mod seçimi, dil paketleri, önizleme ve genel varsayılanlar
+- **Mağara adamı** — modu seçimi, dil paketleri, önizleme ve genel varsayılanlar
 - **RTK** — komut filtresi önizlemesi, RTK güvenlik ayarları ve filtre kataloğu
-- **Compression Combos** — yönlendirme kombinasyonlarına atanan adlandırılmış motor işlem hatları
-- **Auto-Trigger Threshold** — belirteç sayısı eşiği aştığında sıkıştırmayı otomatik olarak etkinleştirir
+- **Sıkıştırma Kombinasyonları** Yönlendirme kombinasyonlarına atanan — adlı motor işlem hatları
+- **Otomatik Tetikleme Eşiği** belirteç sayısı eşiği aştığında — otomatik olarak sıkıştırmayı devreye alır
 
 ### Kombinasyon Başına Geçersiz Kılma
 
-`Dashboard → Context & Cache → Compression Combos` bölümünde bir yönlendirme
-kombinasyonuna bir sıkıştırma kombinasyonu atayın:
+`Dashboard → Context & Cache → Compression Combos`, bir yönlendirme birleşimine bir sıkıştırma birleşimi atayın:
 
 ```txt
 Combo: "free-tier-fallback"
@@ -214,71 +213,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-Bu, ücretli aboneliklerde lite modunu korurken ücretsiz/kodlama sağlayıcılarında yığınlanmış
-sıkıştırmayı kullanmanızı sağlar.
+Bu, ücretli aboneliklerde lite modunu korurken free/coding sağlayıcılarında yığın sıkıştırmayı kullanmanıza olanak tanır.
 
-Bu "Per-Combo Override" ataması, **routing-combo compression
-mode** geçersiz kılmasından (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — alanın
-şeması ayrıca `rtk`, `stacked` ve `omniglyph` değerlerini de kabul eder) farklı bir denetimdir; bu
-geçersiz kılma, adlandırılmış bir compression-combo işlem hattı seçmez; yalnızca
-`resolveCompressionPlan` tarafından kullanılan `compressionMode` alanını ayarlar. Bu ayar, kombinasyon
-kartında (`Dashboard → Combos`) veya #6760'dan itibaren
-`Dashboard → Context & Cache → Compression Combos` bölümündeki "Assign to routing" listesinde,
-yukarıda belgelenen işlem hattı atama onay kutusunun hemen yanında, yönlendirme kombinasyonu başına
-ayarlanabilir. Her iki arayüz de aynı `PUT /api/combos/{id}` uç noktası üzerinden kalıcı hâle
-getirilir.
+Bu "Kombo Başına Geçersiz Kılma" ataması,** yönlendirme-birleşik sıkıştırma modu** geçersiz kılma (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — alanın şeması aynı zamanda `rtk`, `stacked` ve `omniglyph` de kabul eder ) geçersiz kılma — adlandırılmış bir sıkıştırma-kombo ardışık düzen seçmez; sadece `resolveCompressionPlan` tarafından başvurulan `compressionMode` alanını ayarlar. Birleşik kartta (`Dashboard → Combos`) veya #6760 beri yukarıda belgelenen boru hattı atama onay kutusunun hemen yanındaki `Dashboard → Context & Cache → Compression Combos`"Yönlendirmeye ata" listesindeki yönlendirme birleşimi başına ayarlanabilir. Her iki yüzey de aynı `PUT /api/combos/{id}` uç noktasından devam eder.
 
-### İstek Başına Geçersiz Kılma
+### İstek başına geçersiz kılma
 
-Tek bir istek için sıkıştırma planını geçersiz kılmak üzere `x-omniroute-compression` istek
-başlığını gönderin. Bu başlık en yüksek önceliğe sahiptir — yönlendirme kombinasyonu geçersiz
-kılmasını, etkin profili, otomatik tetiklemeyi ve paneldeki Default değerini geçersiz kılar. Bilinmeyen
-değerler yok sayılır (istek hiçbir zaman reddedilmez) ve genel ana anahtar her şeyi kontrol etmeye
-devam eder: sıkıştırma genel olarak kapalıyken başlık bunu etkinleştiremez. Değerler:
+Tek bir isteğe ilişkin sıkıştırma planını geçersiz kılmak için `x-omniroute-compression` istek başlığını gönderin. En yüksek önceliğe sahiptir — yönlendirme kombinasyonu geçersiz kılmayı, aktif profili, otomatik tetiklemeyi ve Varsayılan panelden üstündür. Bilinmeyen değerler göz ardı edilir (istek hiçbir zaman reddedilmez) ve genel ana anahtar hala her şeyi kapsar: sıkıştırma genel olarak kapalıyken başlık onu açamaz. Değerler:
 
-| Değer         | Etki                                                                                                                    |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `off`         | Bu istek için sıkıştırma uygulanmaz.                                                                                    |
-| `default`     | Panelden türetilen Default profili (etkin profili yok sayar). Kayıplı motorlar kapalı bırakılır.                        |
-| `safe`        | Başlık hiç gönderilmemiş gibi aynı davranır.                                                                            |
-| `allow-lossy` | Özetler, ilgi filtreleri ve stil yeniden yazımları dâhil olmak üzere bu isteğin operatör planını korur.                 |
-| `engine:<id>` | Etkinleştirildiğinde tek bir motor; örneğin `engine:rtk`. Bu, ilgili motor için istek başına etkinleştirme seçeneğidir. |
-| `<combo>`     | Önce ada (büyük/küçük harfe duyarsız), ardından kimliğe göre eşleştirilen adlandırılmış bir kombinasyon.                |
+| Değer         | Etki                                                                                                            |
+| ------------- | --------------------------------------------------------------------------------------------------------------- |
+| `off`         | Bu istek için sıkıştırma yok.                                                                                   |
+| `default`     | Panelden türetilen Varsayılan profil (aktif profili yok sayar). Kayıplı motorlar devre dışı bırakılır.          |
+| `safe`        | Başlığı atlamakla aynı şey.                                                                                     |
+| `allow-lossy` | Özetler, ilgi filtreleri ve stil yeniden yazımları dahil olmak üzere bu isteğin operatör planını saklayın.      |
+| `engine:<id>` | Etkinleştirildiğinde tek bir motor, örneğin `engine:rtk`. Bu, söz konusu motor için istek başına katılımdır.    |
+| `<combo>`     | Önce ada göre (büyük/küçük harfe duyarlı olmayan), ardından kimliğe göre eşleşen adlandırılmış bir kombinasyon. |
 
-`allow-lossy`, `engine:<id>` veya adlandırılmış bir kombinasyon olmadan kayıplı motorlar uygulanmaz. Kayıplı bir
-Default, otomatik tetikleme veya yönlendirme geçersiz kılması alt seviyeye indirildiğinde OmniRoute,
-yapılandırılmış yığın işlem hattındaki tanınan kayıpsız adımları yapılandırılmış sırada korur.
-Yalnızca yapılandırılmış hiçbir kayıpsız adım kalmadığında `session-dedup → lite` değerine geri
-döner.
+`allow-lossy`, `engine:<id>` veya adlandırılmış bir kombinasyon olmadan kayıplı motorlar uygulanmaz. Kayıplı bir Varsayılan, otomatik tetikleme veya yönlendirme geçersiz kılma düzeyi düşürüldüğünde, OmniRoute yapılandırılmış yığılmış işlem hattından tanınan kayıpsız adımları yapılandırılmış sırayla tutar. Yalnızca yapılandırılmış kayıpsız bir adım hayatta kalmadığında `session-dedup → lite` geri döner.
 
-Ayarlar panelinin **Effective pipeline** önizlemesi, normal kalıcı planı gösterir. Bir otomatik
-tetikleme çalışabildiğinde aynı önizleme, koşullu etkin işlem hattını da gösterir; böylece panel ile
-başlıksız çalışma zamanı çözümlemesi eş zamanlı kalır.
+Ayarlar panelinin** Etkili boru hattı** önizleme sıradan dinlenme planını gösterir. Bir otomatik tetikleme çalıştırılabildiğinde, aynı önizleme aynı zamanda koşullu etkili ardışık düzeni de gösterir, böylece panel ve başlıksız çalışma zamanı çözünürlüğü aynı hizada kalır.
 
-Uygulanan plan, `X-OmniRoute-Compression: <mode>; source=<source>` yanıt başlığında geri döndürülür;
-buradaki `<source>` değerlerinden biri `request-header`, `routing-override`, `active-profile`,
-`auto-trigger`, `default` veya `off` olur.
+Uygulanan plan `X-OmniRoute-Compression: <mode>; source=<source>` yanıt başlığında yankılanır; burada `<source>`, `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` veya `off` biridir.
 
 ### API
 
 ```bash
-# Sıkıştırma ayarlarını al
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# Sıkıştırma ayarlarını güncelle
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# Belirli bir RTK/stacked yükünü önizle
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# RTK filtre paketlerini listele
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# İsteğe bağlı komut meta verileriyle RTK'yı doğrudan test et
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -344,7 +321,7 @@ RTK modu, **[RTK AI](https://github.com/rtk-ai)** tarafından geliştirilen **[R
 
 ## Gelişmiş Sıkıştırma Sistemleri
 
-Yukarıda açıklanan 7 modun ötesinde (kaynak aynı zamanda bu kılavuzun kapsamadığı `codex-responses` ve `omniglyph` modlarını da kabul eder), aşağıdaki bölümler bu modların içinde veya yanında çalışan özellikleri kapsar: Araç Sonucu Sıkıştırma ve Aşamalı Yaşlandırma, agresif motorun 1. ve 2. adımlarıdır (Agresif mod ve yığılmış bir ardışık düzenin `aggressive` adımı), Yığılmış İşlem Hattı Yığınlanmış modun nasıl çalıştığını gösterir, Önbelleğe Duyarlı Sıkıştırma `aggressive` ve `ultra` `standard` düşürür sıkıştırma açıkken sağlayıcıları önbelleğe almak için ve Caveman Çıkış Modu ve Çıkış Stilleri isteğe bağlı sistem istemi talimatlarıdır, varsayılan olarak kapalıdır ve isteği sıkıştırmak yerine modelin çıkışını şekillendirir.
+Yukarıda açıklanan 7 modun ötesinde (kaynak aynı zamanda bu kılavuzun kapsamadığı `codex-responses` ve `omniglyph` modlarını da kabul eder), aşağıdaki bölümler bu modların içinde veya yanında çalışan özellikleri kapsar: Araç Sonucu Sıkıştırma ve Aşamalı Yaşlandırma agresif motorun 1. ve 2. adımlarıdır (Agresif mod ve yığılmış bir ardışık düzenin `aggressive` adımı), Yığılmış İşlem Hattı Yığınlanmış modun nasıl çalıştığını gösterir, Önbelleğe Duyarlı Sıkıştırma `aggressive` ve `ultra` düzeyini `standard` düşürür sıkıştırma açıkken sağlayıcıları önbelleğe almak için ve Caveman Çıkış Modu ve Çıkış Stilleri isteğe bağlı sistem istemi talimatlarıdır, varsayılan olarak kapalıdır ve isteği sıkıştırmak yerine modelin çıkışını şekillendirir.
 
 ### Önbelleğe Duyarlı Sıkıştırma
 
@@ -400,7 +377,7 @@ Uzun konuşmalar birçok mesaj dönüşünü biriktirir, ancak daha eski dönü�
 
 - **Son 2 dönüş ( ≤ 2 mesafesi)** : Kelimesi kelimesine tutuldu
 - **Mesafe 3** : Mağara adamı sıkıştırması (dolgu maddesinin çıkarılması)
-- **Mesafe 4 +** : Asistan mesajları özetlendi; kullanıcı mesajları ilk satıra indirildi ve maksimum 120 karakter; diğer rollere dokunulmadı. Sistem uyarıları, eski mesajlar ve en son kullanıcı mesajları, mesafeye bakılmaksızın her zaman kelimesi kelimesine saklanır. Hiçbir şey doğrudan düşürülmez ve `light` bandına gönderilen varsayılan ayarlarla erişilemez (`light` eşittir `verbatim`).
+- **Mesafe 4 +** : Asistan mesajları özetlendi; kullanıcı mesajları ilk satıra indirildi ve maksimum 120 karakter; diğer rollere dokunulmadı. Sistem uyarıları, eski mesajlar ve en son kullanıcı mesajları, mesafeye bakılmaksızın her zaman kelimesi kelimesine tutulur. Hiçbir şey doğrudan düşürülmez ve `light` bandına gönderilen varsayılan ayarlarla erişilemez (`light` eşittir `verbatim`).
 
 #### Kod örneği
 
@@ -435,7 +412,7 @@ Progresif yaşlanma** her zaman açık** `aggressive` modu — için `compressAg
 
 ### Mağara Adamı Çıkış Modu
 
-Mağara adamı çıkış modu eklendi** sistem istemi talimatları** modelin kendisinden kısa çıktı ister — `lite` seviyesi tam cümleleri tutan kısa yanıtlar ister, `full` ondan "akıllı mağara adamı gibi kısa yanıt vermesini" ister ve `ultra` telgraf çıktısı ister; talimatlar sadece sorar, bunu garanti edemezler. İstekler bunları `applyOutputStyles()` (`open-sse/services/compression/outputStyles/apply.ts`) aracılığıyla alır: `open-sse/handlers/chatCore.ts` ilk önce seçimi geri uyumluluk dolgusu ( `open-sse/services/compression/outputStyles/backCompat.ts` `resolveOutputStyleSelection()` ) ile çözer; bu, `outputStyles` boşken, etkinleştirilmiş bir `cavemanOutputMode` `cavemanOutputMode.intensity` `terse-prose` çıktı stiliyle eşler (aşağıdaki Geri uyumluluk bölümüne bakın); boş olmayan bir `outputStyles` seçimi olduğu gibi kullanılır ve `cavemanOutputMode.enabled` ve `intensity` hiçbir etkisi olmaz, ancak `autoClarity` geçişi hala geçerlidir. `outputMode.ts` talimat metinlerini (`CAVEMAN_INSTRUCTION_BY_LANGUAGE`), içerik atlama işlemini ve enjeksiyonun kullandığı yerleştirme yardımcısını içerir; kendi `applyCavemanOutputMode()` enjektörünün üretim çağırıcısı yoktur.
+Mağara adamı çıkış modu eklendi** sistem istemi talimatları** modelin kendisinden kısa çıktı ister — `lite` düzeyi tam cümleleri tutan kısa yanıtlar ister, `full` ondan "akıllı mağara adamı gibi kısa yanıt vermesini" ister ve `ultra` telgraf çıktısı ister; talimatlar sadece sorar, bunu garanti edemezler. İstekler bunları `applyOutputStyles()` (`open-sse/services/compression/outputStyles/apply.ts`) aracılığıyla alır: `open-sse/handlers/chatCore.ts` ilk önce seçimi geri uyumluluk dolgusu ( `open-sse/services/compression/outputStyles/backCompat.ts` `resolveOutputStyleSelection()` ) ile çözer; bu, `outputStyles` boşken, etkinleştirilmiş bir `cavemanOutputMode` `cavemanOutputMode.intensity` `terse-prose` çıktı stiliyle eşler (aşağıdaki Geri uyumluluk bölümüne bakın); boş olmayan bir `outputStyles` seçimi olduğu gibi kullanılır ve `cavemanOutputMode.enabled` ve `intensity` hiçbir etkisi olmaz, ancak `autoClarity` geçişi hala geçerlidir. `outputMode.ts` talimat metinlerini (`CAVEMAN_INSTRUCTION_BY_LANGUAGE`), içerik atlama işlemini ve enjeksiyonun kullandığı yerleştirme yardımcısını içerir; kendi `applyCavemanOutputMode()` enjektörünün üretim çağırıcısı yoktur.
 
 #### Nasıl çalışır?
 
@@ -523,13 +500,13 @@ The style × language matrix is pinned by `tests/unit/compression/output-styles-
 
 `open-sse/services/compression/toolResultCompressor.ts` `compressToolResult()` araç sonucu metnini şununla sıkıştırır:** 5 strateji** . Bunları bu sırayla dener ve kontrolü içerikle eşleşen ilk etkin strateji sonuca karar verir:
 
-1. **`fileContent`** : Baş girintiyi göz ardı ederek en az bir satırın `import `, `export `, `function `, `class `, `const `, `let `, `var ` veya `return ` (anahtar kelime artı bir boşluk) ile başladığı veya `if`, `for` veya `while` ve ardından `(` veya ` (` ile başladığı, ilk 20 ve son 5 satırının ortası işaretlenmiş olarak korunduğu 3 veya daha fazla satırdan oluşan içerik.
+1. **`fileContent`** : Baş girintiyi göz ardı ederek en az bir satırın `import`, `export`, `function`, `class`, `const`, `let`, `var` veya `return` (anahtar kelime artı bir boşluk) ile başladığı veya `if`, `for` veya `while` ve ardından `(` veya bir boşluk ve ardından `(` geldiği, ilk 20 ve son 5 satırını ortası işaretli olarak koruyan 3 veya daha fazla satırdan oluşan içerik.
 2. **`grepSearch`** : `<path>:<digits>:` biçiminde en az bir satır içeren içerik; burada ilk iki nokta üst üsteden önceki metinde boşluk yoktur, yalnızca bu satırları (en fazla 30) tutar ve ardından diğer eşleşmelerin sayısı ve eşleşen dosyaların listesi gelir; diğer tüm satırlar iptal edilir. Böyle bir satır stratejiyi tetiklemek için yeterlidir, dolayısıyla `12:30:45` gibi bir zaman damgasıyla başlayan bir günlük satırı da sayılır.
 3. **`shellOutput`**: output that contains an ANSI CSI sequence (`ESC[` then digits or semicolons then a letter, as in color codes) or a `$` followed by whitespace anywhere in the text loses those sequences (other escapes, such as `ESC[?25l` or an OSC window-title sequence, are kept) and keeps its last 50 lines, with consecutive repeated lines collapsed. Because this check runs before `json` and `errorMessage`, JSON or error output that contains such a `$` never reaches them while `shellOutput` is on.
 4. **`json`** : `{` veya `[` (isteğe bağlı boşluktan sonra) ile başlayan ve ayrıştırılan 2.000 karakterden fazla bir JSON yükü özetlenir: 7'den fazla öğeden oluşan bir dizi, ilk 5 ve son 2 öğesini ve toplam sayısını tutar ve bir nesne, ilk 20 anahtarını tutar; her yuvalanmış nesne veya dizi değeri, bir `{…N keys}` yer tutucusu (bir dizi için N, uzunluğudur) ve ilk 20'yi geçen tuşları sayan bir `_remaining_<N>_keys` işaretçisi ile değiştirilir. Skaler değerler bütün olarak kopyalanır, bu nedenle iç içe değerleri olmayan 20 veya daha az anahtardan oluşan bir nesne yalnızca yeniden girintilidir — küçültülmüş bir nesne karakter kazanır ve değişmeden kalır.
-5. **`errorMessage`** : herhangi bir yerde ve herhangi bir harf durumunda `error:`, `error ` ( `no error found` olduğu gibi ardından boşluk gelen kelime), `[error]`, `exception:`, `exception `, `[exception]` veya `traceback` içeren çıktı, ilk satırını, sonraki 10 satırı ve son 3 satırını, aralarındaki satırların yerine `… [N frames elided] …` işaretiyle tutar. İşaretçi yalnızca ilk satırı 13'ten fazla satır takip ettiğinde görünür, bu nedenle 14 veya daha az satırın hata çıktısı kısaltılmaz (12 veya 13 satırda son 3 tekrar satırı zaten tutulur).
+5. **`errorMessage`** : herhangi bir yerde ve herhangi bir harf durumunda, `error:`, `error` ( `no error found` olduğu gibi ardından boşluk gelen kelime), `[error]`, `exception:`, `exception` ve ardından bir boşluk, `[exception]` veya `traceback` içeren çıktı, ilk satırını, sonraki 10 satırı ve son 3'ünü, aralarındaki satırların yerine `… [N frames elided] …` işaretiyle tutar. İşaretçi yalnızca ilk satırı 13'ten fazla satır takip ettiğinde görünür, bu nedenle 14 veya daha az satırın hata çıktısı kısaltılmaz (12 veya 13 satırda son 3 tekrar satırı zaten tutulur).
 
-Bir strateji eşleştikten sonra, hiçbir şey kurtarmasa bile daha sonraki stratejiler denenmez. Eşleştirme stratejisi tahmini belirteçleri kaydetmediğinde (uzunluk ÷ 4, yukarı yuvarlanmış) — örneğin 25 satır veya daha az kod benzeri bir dosya veya 7 öğe veya daha az — içeren 2.000 karakterin üzerinde bir JSON dizisi, agresif motor orijinal araç sonucunu korur: `saved` 0 veya altında olduğunda her iki arayan (`compressAggressive()` ve `compressAnthropicToolResultBlock()`) orijinali korur, `compressToolResult()` kendisi ise yine bu stratejinin çıktısını döndürür. Araç-sonuç adımı son söz değildir: Motorun geri dönüş özetleyicisi 8.192 karakterden (`maxTokensPerMessage`, 2.048, çarpı 4) daha uzun bir `tool` veya `function` mesajını yine de kısaltabilir.
+Bir strateji eşleştikten sonra, hiçbir şey kurtarmasa bile daha sonraki stratejiler denenmez. Eşleştirme stratejisi tahmini belirteçleri kaydetmediğinde (uzunluk ÷ 4, yukarı yuvarlanmış) — örneğin 25 satır veya daha az kod benzeri bir dosya veya 7 öğe veya daha az — içeren 2.000 karakterin üzerinde bir JSON dizisi, agresif motor orijinal araç sonucunu korur: `saved` 0 veya altında olduğunda her iki arayan (`compressAggressive()` ve `compressAnthropicToolResultBlock()`) orijinali korur, `compressToolResult()` kendisi ise yine bu stratejinin çıktısını döndürür. Araç-sonuç adımı son söz değildir: Motorun geri dönüş özetleyicisi yine de 8.192 karakterden (`maxTokensPerMessage`, 2.048, çarpı 4) daha uzun bir `tool` veya `function` mesajını kısaltabilir.
 
 #### Ne zaman kullanılmalı
 

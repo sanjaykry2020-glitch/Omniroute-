@@ -167,7 +167,7 @@ Mga pagbabago sa paglabag: magdagdag ng `BREAKING CHANGE:` footer o `!` pagkatap
 - [ ] pumasa `npm run check:docs-all`. Ang advisory `check:deprecated-versions` nito ay nagba-flag ng mga bersyon na tahasang iniuugnay sa OmniRoute (3.6.x at mas maaga) at binabalewala ang mga petsa.
 - [ ] `npm run check:env-doc-sync` exits 0 — code ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env kontrata ay buo
 - [ ] `npm run check:doc-links` exits 0 — walang sirang internal markdown reference pagkatapos ng restructuring
-- [ ] Ni-review ni `docs/architecture/ARCHITECTURE.md` para sa storage/runtime drift
+- [ ] Sinuri ng `docs/architecture/ARCHITECTURE.md` para sa storage/runtime drift
 - [ ] Sinuri ng `docs/guides/TROUBLESHOOTING.md` para sa env var at operational drift
 - [ ] Kung nagbago `.env.example` : na-update `docs/reference/ENVIRONMENT.md`
 - [ ] Kung ang bagong feature ay may UI: binanggit ito ng `docs/guides/USER_GUIDE.md`
@@ -180,7 +180,7 @@ Mga pagbabago sa paglabag: magdagdag ng `BREAKING CHANGE:` footer o `!` pagkatap
 - [ ] `npm run i18n:check` ay lumalabas sa 0 — na estado ng pagsasalin (`.i18n-state.json`) na naka-sync sa mga source docs (walang drifted source sa mahigpit na mode; ang babala sa mode na advisory ay katanggap-tanggap para sa mga huling-minutong doc touch-up, ngunit dapat ay 0 bago mag-tag)
 - [ ] `npm run i18n:check-ui-coverage` ay lumalabas sa 0 — bawat UI locale sa o sa itaas ng 80% coverage floor
 - [ ] Nag-uulat ang `npm run i18n:sync-ui:dry` ng 0 nawawalang key sa lahat ng 66 na target na lokal (bawat lokal maliban sa pinagmulan `en` )
-- [ ] Kung nagbago ang pinagmulang English docs, patakbuhin `npm run i18n:run` (nangangailangan ng `OMNIROUTE_TRANSLATION_API_KEY` sa `.env`) bago mag-tag
+- [ ] Kung nagbago ang pinagmulang English docs, patakbuhin `npm run i18n:run` (kailangan ng `OMNIROUTE_TRANSLATION_API_KEY` sa `.env`) bago mag-tag
 - [ ] Maaaring ipagpaliban ang mga kontribusyon sa pagsasalin sa susunod na release kung minor (track sa CHANGELOG)
 
 ### Mga Migrasyon ng Database
@@ -253,6 +253,7 @@ Gawin NOT run `npm run build` na sinusundan ng isang hiwalay `npm run build:cli`
   - Binubuksan ang GitHub Release na may changelog body
   - Nag-attach ng mga installer Electron (kung binuo)
 - [ ] O mano-mano:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -269,7 +270,7 @@ Gamitin ang mga kasanayan sa pag-deploy ng magaan na rsync flow — no `npm pack
   - `/deploy-vps-both-cc` — pareho
 - [ ] Bago i-deploy, kumpirmahin `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] Dapat tumakbo ang Build kung saan totoo ang `node_modules` (pangunahing checkout o `npm ci`'d worktree — NOT isang naka-symlink na worktree)
-- [ ] Instance na na-deploy ang smoke test:
+- [ ] Na-deploy na halimbawa ng smoke test:
   - Buksan ang `/dashboard/health` → suriin ang bersyon ng string na tumutugma sa paglabas
   - Magpatakbo ng kahilingan sa `/v1/chat/completions` laban sa isang kilalang provider
   - I-verify na ibinabalik `/api/monitoring/health` ang mga `CLOSED` circuit breaker

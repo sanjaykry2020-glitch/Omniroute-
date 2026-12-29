@@ -4,45 +4,26 @@
 
 ---
 
-> **Irányítópult:** **Chaos Mode** (oldalsáv) → `/dashboard/chaos`  
-> **API:** `GET` / `PUT` `/api/chaos/config` · `POST /api/chaos/run` (irányítópult-munkamenet) · `POST /api/skills/collect/chaos` (API-kulcs)  
-> **Forrás:** `src/lib/chaos/chaosExecutor.ts`, `src/lib/chaos/chaosConfig.ts`
+> **Műszerfal:**** Káosz mód** (oldalsáv) → `/dashboard/chaos`**API:** `GET` / `PUT` `/api/chaos/config` · `POST /api/chaos/run` (műszerfali munkamenet) · `POST /api/skills/collect/chaos` (API billentyű)** Forrás:** `src/lib/chaos/chaosExecutor.ts`, `src/lib/chaos/chaosConfig.ts`
 
-A Chaos Mode **egyszerre több szolgáltatónak küld el egy feladatot** — minden részt vevő szolgáltató
-egy modellpéldánnyal járul hozzá, Ön pedig az összes választ egymás mellett (vagy láncolva) kapja meg. Ez egy
-többmodelles végrehajtási felület, nem pedig útválasztási stratégia: a normál `/v1/chat/completions`
-forgalmat soha nem érinti.
+Chaos Mode küld** egy feladatot több szolgáltatónak egyszerre** — minden résztvevő szolgáltató egy modellpéldányt ad hozzá, és Ön egymás mellett (vagy láncolva) megkapja az összes választ. Ez egy többmodell végrehajtási felület, nem egy útválasztási stratégia: a normál `/v1/chat/completions` forgalmát soha nem befolyásolja.
 
-**Egyértelműsítés — három különböző dolog nevében szerepel a „chaos” kifejezés:**
+**Az egyértelműsítés — három különböző dolgot tartalmaz "káosszal" a névben:**
 
-| Dolog                           | Mi ez                                                                                                                                                                                                   | Dokumentáció helye                           |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| **Chaos Mode**                  | Az itt ismertetett irányítópult-oldal és API: egy feladat továbbítása több szolgáltatóhoz (párhuzamosan vagy együttműködő módon).                                                                       | Ez az útmutató                               |
-| `auto/chaos`                    | Auto-Combo-modellazonosító: párhuzamos továbbítás, szolgáltatónként egy modell, modellenként egy upstream-hívás. Nem hibainjektálás ([részletek](#autochaos-parallel-fan-out)).                         | [AUTO-COMBO.md](../routing/AUTO-COMBO.md)    |
-| Chaos-kombináció konfigurációja | Egy tartósan tárolt kombináció, amelynél a `config.chaos.enabled` ugyanilyen módon továbbítja a kérést (csak API-n keresztül); a `judgeModel` csak a végső választ választja ki, szintézishívás nélkül. | `open-sse/services/autoCombo/chaosEngine.ts` |
+| Dolog              | Mi az                                                                                                                                                                         | Ahol dokumentálták                           |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| **Káosz mód**      | Az itt leírt + API irányítópult-oldal: tegyél közzé egy feladatot sok szolgáltatónak (párhuzamos vagy együttműködő).                                                          | Ez az útmutató                               |
+| `auto/chaos`       | Auto-Combo modellazonosító: párhuzamos ventilátor, szolgáltatónként egy modell, egy-egy upstream hívás. Nem hiba befecskendezés ( [részletek](#autochaos-parallel-fan-out) ). | [AUTO-COMBO.md](../routing/AUTO-COMBO.md)    |
+| Chaos combo konfig | Kitartó kombó `config.chaos.enabled` rajongókkal ugyanúgy (csak API); `judgeModel` csak a végső választ választja, szintézishívást nem.                                       | `open-sse/services/autoCombo/chaosEngine.ts` |
 
-### `auto/chaos`: párhuzamos továbbítás
+## `auto/chaos`: párhuzamos ventilátor
 
-Az `auto/chaos` **nem** hibainjektálási vagy rezilienciatesztelési beállítás. Ha a
-`/v1/chat/completions` végponton a `model: "auto/chaos"` értéket kéri:
+`auto/chaos` az** nem** egy hibabefecskendező vagy rugalmasság-tesztelő gomb. `model: "auto/chaos"` kérése a `/v1/chat/completions`:
 
-1. Létrehoz egy panelt, amelyben **szolgáltatónként egy modell** található: minden
-   csatlakoztatott szolgáltató első jelöltje, a jelöltkészlet sorrendjében, legfeljebb 5 taggal
-   (`OMNIROUTE_CHAOS_MAX_PANEL`, maximum 10)
-   (`open-sse/services/autoCombo/virtualFactory.ts`). A `chaos-mode` súlycsomag
-   csak az egyes tagok `weight` értékét állítja be; a továbbítás ezt nem olvassa ki.
-2. Ugyanazt a kérést **párhuzamosan** elküldi minden paneltagnak, így egy kérés
-   paneltagonként egy upstream-hívásba kerül
-   (`open-sse/services/autoCombo/chaosEngine.ts`, indítása:
-   `open-sse/services/combo.ts`).
-3. Érkezéskor paneltagonként egy állapotsort streamel: alapértelmezés szerint egy SSE-megjegyzést
-   (`: chaos <index> ok|fail <model>`), továbbá egy `omni-chaos-part`
-   eseményt (`model`, `index`, `ok`, `error`), ha a kérésben
-   `stream_options.include_chaos_parts: true` szerepel. Ezek nem tartalmaznak válaszszöveget.
-4. **Egy** panelválaszt küld végső, OpenAI-stílusú adatdarabként: az első paneltag
-   válaszát (az `auto/chaos` ezt állítja be `judgeModel` értékként), ha az sikeres, egyébként
-   az utolsó sikeres tagét. A többi panelválaszt nem adja vissza, így
-   N hívásért fizet, és egyetlen befejezést kap.
+1. Panelt épít fel** szolgáltatónként egy modell** : minden csatlakoztatott szolgáltató első jelöltje, jelölt-pool sorrendben, legfeljebb 5 tag (`OMNIROUTE_CHAOS_MAX_PANEL`, maximum 10) (`open-sse/services/autoCombo/virtualFactory.ts`). A `chaos-mode` súlycsomag csak az egyes tagok `weight` állítja be; a fan-out nem olvassa el.
+2. Ugyanazt a kérést küldi el minden paneltagnak** párhuzamosan** , tehát egy kérés paneltagonként egy felfelé irányuló hívásba kerül (`open-sse/services/autoCombo/chaosEngine.ts`, `open-sse/services/combo.ts` ről küldve).
+3. Paneltagonként egy állapotsort továbbít, amikor leszáll: alapértelmezés szerint egy SSE megjegyzést (`: chaos <index> ok|fail <model>`), plusz egy `omni-chaos-part` eseményt (`model`, `index`, `ok`, `error`), amikor a kérés beállítja `stream_options.include_chaos_parts: true`. Ezek nem tartalmaznak válaszszöveget.
+4. Küld** egy** panel válasz az utolsó OpenAI-stílusú darab: az első paneltagé (`auto/chaos` `judgeModel` ként állítja be), ha sikeres, egyébként az utolsó sikeres tagé. A többi panelválasz nem érkezik vissza, így Ön N hívásért fizet, és egy befejezést kap.
 
 ## Beállítás
 

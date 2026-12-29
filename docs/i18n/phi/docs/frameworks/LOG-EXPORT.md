@@ -37,7 +37,7 @@ Ang bawat destinasyon na tumatakbo sa Node ay nagsisimula ng isang hiwalay, pana
 
 Binubuksan ng bata ang nalutas na `DATA_DIR/storage.sqlite` na read-only ng server gamit `node:sqlite`, na may `busy_timeout=5000` at `query_only=ON`. Wala itong ini-import DB singleton at hindi nagsasagawa ng mga paglilipat, pag-backup o pag-update SQLite. Missing/corrupt artifact bookkeeping (kabilang ang corrupt-artifact UPDATE) ay nananatili lamang sa path ng detalye ng dashboard. Ang parehong mga landas ay nagbabahagi ng isang purong solver ng detalye; Ang pag-export ay gumagamit ng mga asynchronous na filesystem reads at ang parehong artifact → legacy inline → legacy disk → none resolution order. Kinukuha ng isang run ang maximum insertion rowid kapag binuksan ng bata ang reader nito; mamaya pagsingit maghintay para sa susunod na run. Ito ay isang hangganan ng pagpapasok, hindi isang pangmatagalang transaksyon SQLite : WAL na manunulat at mga checkpoint ay nananatiling libre sa panahon ng paghihintay sa network. Updates/deletions ng mga umiiral na row ay hindi naka-freeze sa hangganang ito.
 
-Pagkatapos ng bawat tinanggap na batch, ang bata ay naghihintay para sa isang pagkilala. Ang server ay unang nagpatuloy sa cursor na may `advanceLogExportCursor`, pagkatapos ay nagpapadala ng `ack`; walang susunod na batch na magsisimula bago ito. Ang isang pagkabigo sa pagpapadala, pag-crash o timeout ay nagtatala ng pagkabigo nang hindi isinusulong ang batch na iyon. Ang mga dating kinikilalang batch ay nananatiling nakatuon; sa pinakamaraming ang isang hindi kinikilalang batch ay maaaring muling ipadala. Ang tagumpay ay naitala lamang pagkatapos `done` at isang malinis na paglabas ng bata. Ang mga pagkabigo ay nagwawakas sa bata ng SIGTERM, na tataas sa SIGKILL pagkatapos ng 500 ms, at ang runner ay naghihintay para sa pagsasara ng proseso.
+Pagkatapos ng bawat tinanggap na batch, ang bata ay naghihintay para sa isang pagkilala. Ang server ay unang nagpatuloy sa cursor na may `advanceLogExportCursor`, pagkatapos ay nagpapadala ng `ack`; walang susunod na batch na magsisimula bago ito. Ang isang pagkabigo sa pagpapadala, pag-crash o timeout ay nagtatala ng pagkabigo nang hindi isinusulong ang batch na iyon. Ang mga dating kinikilalang batch ay nananatiling nakatuon; sa pinakamaraming ang isang hindi kinikilalang batch ay maaaring ipadala muli. Ang tagumpay ay naitala lamang pagkatapos `done` at isang malinis na paglabas ng bata. Ang mga pagkabigo ay nagwawakas sa bata ng SIGTERM, na tataas sa SIGKILL pagkatapos ng 500 ms, at ang runner ay naghihintay para sa pagsasara ng proseso.
 
 | variable ng kapaligiran                       | Default | Layunin                                       |
 | --------------------------------------------- | ------- | --------------------------------------------- |
@@ -58,7 +58,7 @@ Bilang default, ang pag-export ay nagdadala lamang ng mga field ng buod ng Mga L
 
 | Patlang                          | Kung ano ang hawak nito                                                 |
 | -------------------------------- | ----------------------------------------------------------------------- |
-| `request_body` / `response_body` | Nag-load ang tawag habang nire-render ito ng dashboard                  |
+| `request_body` / `response_body` | Nag-load ang tawag habang nire-render sila ng dashboard                 |
 | `pipeline_route_decision`        | Aling target at modelo ang pinili ng router                             |
 | `pipeline_client_request`        | Ang hilaw na kahilingan ay eksakto kung paano ito ipinadala ng kliyente |
 | `pipeline_openai_request`        | Pagkatapos ng pagsasalin sa panloob na hugis OpenAI                     |
@@ -68,7 +68,11 @@ Bilang default, ang pag-export ay nagdadala lamang ng mga field ng buod ng Mga L
 | `pipeline_error`                 | Detalye ng error sa antas ng pipeline para sa isang nabigong tawag      |
 | `bodies_truncated`               | Tama kapag ang anumang field sa itaas ay tumama `maxBodyBytes`          |
 
-Ito ay mabilis na nilalaman, kaya ito ay** naka-off bilang default** at sadyang isang pagpipilian sa bawat destinasyon. Kung ano ang ipinapadala ay kung ano ang ipinapakita ng dashboard, dahil ang pag-export at `getCallLogById` ay nagbabahagi ng resolusyon ng detalye: ang mga payload ay na-PII-sanitised at sikretong-redacted kapag isinulat ang mga ito, at ang isang tawag na ginawa gamit ang `noLog` API key ay nag-iimbak ng walang payload, kaya wala nang mai-export.
+Ito ay mabilis na nilalaman, kaya ito ay** naka-off bilang default** at sadyang isang pagpipilian sa bawat destinasyon. Kung ano ang ipinapadala ay kung ano ang ipinapakita ng dashboard, dahil ang pag-export at `getCallLogById` ay nagbabahagi ng resolusyon ng detalye. Nangyayari ang redaction kapag naka-log ang isang tawag, hindi kapag na-export ito:
+
+- **Mga kredensyal:** Ang mga patlang tulad ng `api_key`, `authorization` at `password` ay iniimbak bilang `[REDACTED]`. Ang isang key na na-paste sa isang prompt ay text, hindi isang field, kaya ito ay naka-imbak bilang na-type.
+- **Personal na data:** naka-imbak bilang natanggap bilang default. Kapag naka-on `PII_RESPONSE_SANITIZATION`, sa `redact` (ang default na mode) o `block` mode, ang mga uri na napili sa** Dashboard → Mga Setting → Seguridad → PII masking** ay nakamaskara sa mga kahilingan at tugon. `PII_REDACTION_ENABLED` lamang ay hindi sapat: tinatakpan nito ang kahilingang ipinadala sa provider, habang ang kahilingan habang ipinadala ito ng kliyente at ang mga tugon ay iniimbak bilang natanggap. Ang pag-on ng flag ay hindi nagbabago sa mga tawag na naka-log na.
+- **Mga key na walang log:** Ang isang tawag na ginawa gamit ang isang `noLog` API na susi ay nag-iimbak ng walang kargamento, kaya walang mai-export.
 
 Ang mga payload ay binabasa bawat hilera mula sa filesystem artifact, kaya ang hydration ay tumatakbo lamang para sa mga destinasyong humiling nito. Ang isang nawawala o corrupt na artifact ay nag-e-export ng buod nito na may mga null payload sa halip na mabigo ang batch at ma-stranding ang cursor.
 

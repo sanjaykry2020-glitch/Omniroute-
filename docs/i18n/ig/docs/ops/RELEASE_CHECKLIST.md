@@ -252,6 +252,7 @@ Mee NOT na-agba ọsọ `npm run build` sochiri `npm run build:cli` dị iche ma
   - Mepee ntọhapụ GitHub na ahụ mgbanwe
   - Na-agbakwunye ndị nrụnye Electron (ọ bụrụ na arụnyere ya)
 - [ ] Ma ọ bụ aka:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

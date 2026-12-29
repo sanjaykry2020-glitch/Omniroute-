@@ -188,17 +188,16 @@ Ar Stacked:       nosūtīti 10K-2.5K tokenu     (piemērotās RTK+Caveman slodz
 
 ### Informācijas panelis
 
-Pārejiet uz `Dashboard → Context & Cache`:
+Dodieties uz `Dashboard → Context & Cache`:
 
-- **Caveman** — režīma atlase, valodu pakotnes, priekšskatījums un globālie noklusējuma iestatījumi
+- **Alu cilvēks** — režīma izvēle, valodu pakotnes, priekšskatījums un globālie noklusējuma iestatījumi
 - **RTK** — komandu filtra priekšskatījums, RTK drošības iestatījumi un filtru katalogs
-- **Compression Combos** — nosauktas dzinēju konveijera konfigurācijas, kas piešķirtas maršrutēšanas kombinācijām
-- **Auto-Trigger Threshold** — automātiski aktivizē saspiešanu, kad marķieru skaits pārsniedz slieksni
+- **Kompresijas kombinācijas** — nosauca dzinēju cauruļvadus, kas piešķirti maršrutēšanas kombinācijām
+- **Automātiskā palaišanas slieksnis** — automātiski aktivizē saspiešanu, kad marķieru skaits pārsniedz slieksni
 
-### Kombinācijas līmeņa ignorēšana
+### Per-Combo ignorēšana
 
-Sadaļā `Dashboard → Context & Cache → Compression Combos` piešķiriet saspiešanas kombināciju maršrutēšanas
-kombinācijai:
+Programmā `Dashboard → Context & Cache → Compression Combos` maršrutēšanas kombinācijai piešķiriet saspiešanas kombināciju:
 
 ```txt
 Combo: "free-tier-fallback"
@@ -209,69 +208,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-Tas ļauj izmantot kombinētu saspiešanu bezmaksas/kodēšanas pakalpojumu sniedzējiem, vienlaikus saglabājot
-vieglā režīma izmantošanu maksas abonementiem.
+Tas ļauj free/coding pakalpojumu sniedzējiem izmantot stacked saspiešanu, vienlaikus saglabājot vienkāršoto režīmu maksas abonementiem.
 
-Šis **Per-Combo Override** piešķīrums ir atšķirīga vadīkla no **routing-combo compression
-mode** ignorēšanas (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — lauka shēma pieņem arī
-`rtk`, `stacked` un `omniglyph`) — šī ignorēšana neizvēlas nosauktu saspiešanas kombinācijas konveijera
-konfigurāciju; tā tikai iestata `compressionMode` lauku, ko izmanto
-`resolveCompressionPlan`. To var iestatīt kombinācijas kartītē (`Dashboard → Combos`) vai, sākot ar
-#6760, katrai maršrutēšanas kombinācijai sarakstā "Assign to routing"
-sadaļā `Dashboard → Context & Cache → Compression Combos`, tieši blakus iepriekš dokumentētajai
-konveijera piešķiršanas izvēles rūtiņai. Abas saskarnes saglabā datus, izmantojot to pašu
-`PUT /api/combos/{id}` galapunktu.
+Šis "Per-Combo Override" uzdevums atšķiras no vadīklas** routing-combo compression mode** override (Default/Off/Lite/Standard/Aggressive/Ultra/Codex atbildes — lauka shēmā tiek pieņemti arī `rtk`, `stacked` un `omniglyph`) — kas ignorē, neizvēlas nosauktu kompresijas kombinācijas konveijeru; it just sets the `compressionMode` field consulted by `resolveCompressionPlan`. To var iestatīt kombinētajā kartē (`Dashboard → Combos`) vai, kopš #6760, katrai maršrutēšanas kombinācijai `Dashboard → Context & Cache → Compression Combos` sarakstā "Piešķirt maršrutēšanai" tieši blakus iepriekš dokumentētajai konveijera piešķiršanas izvēles rūtiņai. Abas virsmas saglabājas caur to pašu `PUT /api/combos/{id}` beigu punktu.
 
-### Pieprasījuma līmeņa ignorēšana
+### Ignorēšana pēc pieprasījuma
 
-Nosūtiet `x-omniroute-compression` pieprasījuma galveni, lai ignorētu saspiešanas plānu vienam
-pieprasījumam. Tai ir visaugstākā prioritāte — tā ir svarīgāka par maršrutēšanas kombinācijas ignorēšanu, aktīvo profilu,
-automātisko aktivizēšanu un paneļa noklusējuma iestatījumu. Nezināmas vērtības tiek ignorētas (pieprasījums nekad netiek noraidīts), un
-globālais galvenais slēdzis joprojām kontrolē visu: ja saspiešana ir globāli izslēgta, galvene to nevar
-ieslēgt. Vērtības:
+Nosūtiet `x-omniroute-compression` pieprasījuma galveni, lai viena pieprasījuma gadījumā ignorētu saspiešanas plānu. Tam ir visaugstākā prioritāte — kas pārspēj maršrutēšanas kombinācijas ignorēšanu, aktīvo profilu, automātisko palaišanu un paneļa noklusējuma iestatījumu. Nezināmas vērtības tiek ignorētas (pieprasījums nekad netiek noraidīts), un globālais galvenais slēdzis joprojām nodrošina visu: ja saspiešana ir globāli izslēgta, galvene nevar to ieslēgt. Vērtības:
 
-| Vērtība       | Ietekme                                                                                                          |
-| ------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `off`         | Šim pieprasījumam saspiešana netiek izmantota.                                                                   |
-| `default`     | Paneļa atvasinātais Default profils (aktīvais profils tiek ignorēts). Dzinēji ar zudumiem paliek izslēgti.       |
-| `safe`        | Tas pats, kas galvenes nenorādīšana.                                                                             |
-| `allow-lossy` | Saglabā šī pieprasījuma operatora plānu, tostarp kopsavilkumus, atbilstības filtrus un stila pārrakstīšanu.      |
-| `engine:<id>` | Viens iespējots dzinējs, piemēram, `engine:rtk`. Šī ir pieprasījuma līmeņa izvēles iespēja konkrētajam dzinējam. |
-| `<combo>`     | Nosaukta kombinācija, kas vispirms tiek meklēta pēc nosaukuma (neatkarīgi no reģistra), pēc tam pēc ID.          |
+| Vērtība       | Efekts                                                                                                          |
+| ------------- | --------------------------------------------------------------------------------------------------------------- |
+| `off`         | No compression for this request.                                                                                |
+| `default`     | No paneļa iegūtais noklusējuma profils (ignorē aktīvo profilu). Lossy engines are left off.                     |
+| `safe`        | Same as omitting the header.                                                                                    |
+| `allow-lossy` | Saglabājiet šī pieprasījuma operatora plānu, tostarp kopsavilkumus, atbilstības filtrus un stila pārrakstīšanu. |
+| `engine:<id>` | A single engine when enabled, e.g. `engine:rtk`. This is the per-request opt-in for that engine.                |
+| `<combo>`     | Kombinācija ar nosaukumu, kas vispirms tiek saskaņota ar nosaukumu (reģistrjutīgs) un pēc tam ID.               |
 
-Ja nav norādīts `allow-lossy`, `engine:<id>` vai nosaukta kombinācija, dzinēji ar zudumiem netiek lietoti. Ja
-Default, automātiskās aktivizēšanas vai maršrutēšanas ignorēšanas iestatījums ar zudumiem tiek pazemināts,
-OmniRoute saglabā atpazītos bezzudumu soļus no konfigurētā kombinētā konveijera konfigurācijas konfigurētajā secībā.
-Tas izmanto `session-dedup → lite` tikai tad, ja neviens konfigurētais bezzudumu solis nepaliek.
+Bez `allow-lossy`, `engine:<id>` vai nosauktas kombinācijas netiek lietoti dzinēji ar zaudējumiem. Ja tiek pazemināts zaudējums Noklusējuma, automātiskā aktivizētāja vai maršrutēšanas ignorēšana, OmniRoute saglabā atpazītos bezzudumu soļus no konfigurētā stacked konveijera konfigurētā secībā. Tas atgriežas uz `session-dedup → lite` tikai tad, ja netiek saglabāts neviens konfigurēts bezzudumu solis.
 
-Iestatījumu paneļa priekšskatījumā **Effective pipeline** tiek rādīts parastais plāns miera stāvoklī. Ja
-var tikt izpildīta automātiskā aktivizēšana, tajā pašā priekšskatījumā tiek rādīts arī nosacītais efektīvais konveijers,
-lai paneļa un izpildlaika izšķiršana bez galvenes paliktu saskaņota.
+Iestatījumu panelis** Efektīvs cauruļvads** preview shows the ordinary at-rest plan. Kad var palaist automātisko aktivizētāju, tajā pašā priekšskatījumā tiek rādīts arī tā nosacīti efektīvais konveijers, lai panelis un izpildlaika izšķirtspēja bez galvenes būtu saskaņota.
 
-Piemērotais plāns tiek atgriezts `X-OmniRoute-Compression: <mode>; source=<source>` atbildes
-galvenē, kur `<source>` ir viena no vērtībām `request-header`, `routing-override`, `active-profile`,
-`auto-trigger`, `default` vai `off`.
+Lietotais plāns tiek atbalsots `X-OmniRoute-Compression: <mode>; source=<source>` atbildes galvenē, kur `<source>` ir viens no `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` vai `off`.
 
 ### API
 
 ```bash
-# Iegūt saspiešanas iestatījumus
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# Atjaunināt saspiešanas iestatījumus
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# Priekšskatīt konkrētu RTK/stacked lietderīgo slodzi
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# Uzskaitīt RTK filtru pakotnes
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# Tieši testēt RTK ar neobligātiem komandas metadatiem
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -466,15 +445,15 @@ Iepriekš redzamais Caveman izvades režīms ir** mantotais viena stila ceļš**
 | --------------------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | Īsā proza                               | `terse-prose`   | Nometiet filler/articles/hedging; ievērot precīzu tehnisko vielu. Tas pats teksts kā mantotajā alu cilvēka izvades režīmā (norādīts, nav atkārtoti ievadīts).                                                                                                                | lv, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
 | Mazāk kodu                              | `less-code`     | YAGNI kāpnes: mazākās darba izmaiņas, nav nepieprasītu abstrakciju.                                                                                                                                                                                                          | lv, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
-| Zirgaste (slinks vecākais izstrādātājs) | `ponytail`      | "Labākais kods ir kods, kas nekad nav rakstīts": atkārtoti izmantojiet > pārrakstīšanu, galvenais iemesls > simptoms, īsākā darba atšķirība.                                                                                                                                 | lv, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
+| Zirgaste (slinks vecākais izstrādātājs) | `ponytail`      | "Labākais kods ir kods, kas nekad nav rakstīts": atkārtoti izmantojiet > pārrakstīšanu, galvenais cēlonis > simptoms, īsākā darba atšķirība.                                                                                                                                 | lv, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
 | Man ir ADHD (vispirms darbība)          | `i-have-adhd`   | Vispirms darbība (command/path/snippet pirms prozas), numurēti ierobežoti soļi, ONE konkrēts nākamais solis, bez preamble/recap/closers. Pielāgots no [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) (MIT).                                                     | lv, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
 | Pretslīdes UI filtrs                    | `antislop-ui`   | Katrai vizuālajai tehnikai ir jāiztur mērķa pārbaude (hierarhija, identitāte, lasāmība); nav noklusējuma gradients/glass/glow, ierobežotas paletes, nav veidņu izkārtojumu. Abiem pretslīdes stiliem tiek pievienota robeža bez atslābuma kontroles/no-fabricated-pretended. | lv, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
 | Antislop kopija un cilvēka filtrs       | `antislop-copy` | Konkrēta kopija (bez em domuzīmes, vispārīgs CTAs, modes vārdi, tērzēšanas robotu aizvērēji, izdomāti fakti), kā arī cilvēku noteikumi: WCAG AA kontrasts, redzamais fokuss, tastatūras sasniedzamība, empty/loading/error stāvokļi, mobilā plūsma.                          | lv, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
-| Terse CJK (文言)                        | `terse-cjk`     | `full`/`ultra` atbilde klasiskajā ķīniešu valodā (文言); `lite` prasa tikai īsas atbildes bez funkcijas vārdiem, patīkamiem vārdiem vai izrotājumiem.                                                                                                                        | zh (ar lokalizāciju, skatiet tālāk)           |
+| Terse CJK (文言)                        | `terse-cjk`     | `full`/`ultra` atbilde klasiskajā ķīniešu valodā (文言); `lite` prasa tikai īsas atbildes bez funkciju vārdiem, patīkamiem vārdiem vai izrotājumiem.                                                                                                                         | zh (ar lokalizāciju, skatiet tālāk)           |
 
 Katrs stils nodrošina trīs intensitātes līmeņus — `lite`, `full`, `ultra` —, un katrs līmenis beidzas ar koplietojamo robežu klauzulu (`SHARED_BOUNDARIES` in `outputMode.ts`), kas precīzi saglabā kodu blokus, failu ceļus, komandas, kļūdas un URLs. `terse-prose` un `terse-cjk` līmeņa teksti pievieno šim sarakstam identifikatorus.
 
-`terse-cjk` ir lokalizēts ar `zh` divās vietās. Lapā Saspiešanas iestatījumi ir norādīta rinda tikai tad, ja informācijas paneļa UI valoda ir ķīniešu (`zh-CN` vai `zh-TW`), un `applyOutputStyles()` to ievada tikai tad, ja pieprasījuma atrisinātā valoda (skatiet tālāk sadaļu Valodas atlase) ir `zh`. Paslēpjot rindu, saglabātā `terse-cjk` atlase netiek notīrīta: iestatījumos API tiek pieņemts jebkurš stila ID, un, saglabājot citus stilus lapā, tas tiek saglabāts. Pēc pieprasījuma `applyOutputStyles()` valodas pārbaude ir vienīgā lokalizācijas vārti.
+`terse-cjk` ir lokalizēts ar `zh` divās vietās. Lapā Saspiešanas iestatījumi ir norādīta rinda tikai tad, ja informācijas paneļa UI valoda ir ķīniešu (`zh-CN` vai `zh-TW`), un `applyOutputStyles()` to ievada tikai tad, ja pieprasījuma atrisinātā valoda (skatiet tālāk sadaļu Valodas atlase) ir `zh`. Paslēpjot rindu, saglabātā `terse-cjk` atlase netiek notīrīta: iestatījumi API pieņem jebkuru stila ID, un, saglabājot citus stilus lapā, tas tiek saglabāts. Pēc pieprasījuma `applyOutputStyles()` valodas pārbaude ir vienīgā lokalizācijas vārti.
 
 #### Kā darbojas injekcija
 
@@ -516,11 +495,11 @@ Stila × valodas matricu piesprauž `tests/unit/compression/output-styles-i18n-m
 
 `compressToolResult()` `open-sse/services/compression/toolResultCompressor.ts` saspiež rīka rezultāta tekstu ar** 5 stratēģijas** . Tas izmēģina tos šādā secībā, un pirmā iespējotā stratēģija, kuras pārbaude atbilst saturam, nosaka rezultātu:
 
-1. **`fileContent`** : 3 vai vairāku rindu saturs, kurā vismaz viena rindiņa, ignorējot sākuma atkāpi, sākas ar `import `, `export `, `function `, `class `, `const `, `let `, `var ` vai `return ` (atslēgvārds plus atstarpe), vai ar `if`, `for` vai zq2 vai `while`, kam seko `(` vai ` (`. pēdējās 5 rindiņas ar iezīmētu vidusdaļu.
+1. **`fileContent`** : 3 vai vairāku rindiņu saturs, kurā vismaz viena rinda, ignorējot sākuma atkāpi, sākas ar `import`, `export`, `function`, `class`, `const`, `let`, `var` vai `return` (atslēgvārds un atstarpe), vai ar `if`, `for` vai `while`, kam seko `(` vai `(`. 20 un pēdējās 5 rindiņas ar atzīmētu vidusdaļu.
 2. **`grepSearch`** : saturs ar vismaz vienu rindiņu formā `<path>:<digits>:`, kur tekstā pirms pirmā kola nav atstarpes, tiek saglabātas tikai tās rindas, ne vairāk kā 30, kam seko visu turpmāko atbilstību skaits un atbilstošo failu saraksts; katra otrā rindiņa tiek atmesta. Ar vienu šādu rindiņu pietiek, lai aktivizētu stratēģiju, tāpēc tiek ņemta vērā arī žurnāla rinda, kas sākas ar laikspiedolu, piemēram, `12:30:45`.
 3. **`shellOutput`** : izvade, kas satur ANSI CSI secību (`ESC[` pēc tam cipari vai semikoli, pēc tam burts, kā krāsu kodos) vai `$` kam seko atstarpe jebkurā tekstā, šīs secības tiek zaudētas (tiek saglabātas citas atslēgšanās vietas, piemēram, `ESC[?25l` vai OSC loga virsrakstu secība) un tiek saglabātas pēdējās secīgās 50 secīgās rindas. Tā kā šī pārbaude tiek izpildīta pirms `json` un `errorMessage`, JSON vai kļūdas izvade, kas satur šādu `$` nekad tos nesasniedz, kamēr `shellOutput` ir ieslēgts.
 4. **`json`** : JSON lietderīgā slodze, kas pārsniedz 2000 rakstzīmes, kas sākas ar `{` vai `[` (pēc izvēles atstarpes) un parsē, tiek apkopota: masīvs, kurā ir vairāk nekā 7 vienumi, saglabā savus pirmos 5 un pēdējos 2 vienumus un kopējo skaitu, un objekts saglabā savas pirmās 20 atslēgas, katra masīva vērtība tiek aizstāta ar ligzdotu objektu vai masīva vērtību. un `{…N keys}` marķieris `_remaining_<N>_keys` kas skaita atslēgas, kas ir nomestas pāri pirmajām 20. Skalārās vērtības tiek kopētas veselas, tāpēc objekts ar 20 vai mazāk atslēgām bez ligzdotām vērtībām tiek tikai atkārtoti ievilkts. — samazināts viens iegūst rakstzīmes un paliek nemainīgs.
-5. **`errorMessage`** : izvade, kas satur `error:`, `error ` (vārds, kam seko atstarpe, tāpat kā `no error found`), `[error]`, `exception:`, `exception `, `[exception]` vai `traceback` saglabā savu pirmo rindiņu, nākamās 10 rindas un pēdējās 3, starp kurām ir `… [N frames elided] …` marķieris. Marķieris parādās tikai tad, ja pirmajai rindai seko vairāk nekā 13 rindiņas, tāpēc kļūdas izvade līdz 14 rindiņām vai mazāk netiek saīsināta (pie 12 vai 13 rindām pēdējās 3 atkārtotās rindas jau ir saglabātas).
+5. **`errorMessage`** : izvade, kurā jebkur un jebkurā burtu reģistros ir ietverts `error:`, `error` (vārds, kam seko atstarpe, tāpat kā `no error found`), `[error]`, `exception:`, `exception` kam seko atstarpe, `[exception]` vai `traceback` saglabā savu pirmo rindiņu, nākamās 10 rindas un pēdējās 3, starp kurām ir `… [N frames elided] …` rindiņas marķieris. Marķieris parādās tikai tad, ja pirmajai rindai seko vairāk nekā 13 rindiņas, tāpēc kļūdas izvade līdz 14 rindiņām vai mazāk netiek saīsināta (pie 12 vai 13 rindām pēdējās 3 atkārtotās rindas jau ir saglabātas).
 
 Pēc stratēģijas atbilstības, pat tādas, kas neko neglābj, vēlākās stratēģijas netiek izmēģinātas. Ja atbilstības stratēģija nesaglabā aptuvenos marķierus (garums ÷ 4, noapaļots uz augšu) — piemēram, kodam līdzīgs fails ar 25 rindiņām vai mazāk, vai JSON masīvs, kas pārsniedz 2000 rakstzīmes ar 7 vai mazāk vienumiem — agresīvā programma saglabā sākotnējo rīka rezultātu: gan zvanītāji `compressAggressive()` gan `compressAnthropicToolResultBlock()`, kad `saved` zemāk, bet pats `compressToolResult()` joprojām atgriež šīs stratēģijas rezultātu. Rīka-rezultāta darbība nav pēdējais vārds: dzinēja atkāpšanās apkopotājs joprojām var saīsināt `tool` vai `function` ziņojumu, kas ir garāks par 8192 rakstzīmēm (`maxTokensPerMessage`, 2048, 4 reizes).
 
@@ -530,7 +509,7 @@ Rīka rezultāta saspiešana ir agresīvā dzinēja 1. darbība (`compressAggre
 
 ### Stacked Pipeline
 
-Darbojas stacked režīms** vairākus dzinējus pēc kārtas** — parasti RTK vispirms (60–90% ietaupījums no instrumenta izvades), pēc tam Caveman uz atlikušo tekstu (~ 46% ievades ietaupījums). Sastādīts, tas ir** 78–95% piemērotais diapazons** (skatiet iepriekš sadaļu Upstream Savings Math): `1 - (1 - 0.60..0.90) × (1 - 0.46)` vidējie ≈ 89%.
+Darbojas stacked režīms** vairākus dzinējus pēc kārtas** — parasti RTK vispirms (60–90% ietaupījums no instrumenta izvades), pēc tam Caveman uz atlikušo tekstu (~ 46% ievades ietaupījums). Sastāvā, tas ir** 78–95% piemērotais diapazons** (skatiet iepriekš sadaļu Upstream Savings Math): `1 - (1 - 0.60..0.90) × (1 - 0.46)` vidējie ≈ 89%.
 
 #### Kā tas darbojas
 

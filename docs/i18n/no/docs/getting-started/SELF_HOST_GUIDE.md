@@ -6,11 +6,13 @@
 
 > **TL;DR** — tre kommandoer, ett lokalt endepunkt, null månedlige avgifter. Ingen SaaS fakturering, ingen isolasjon av flere leietakere, ingen vertsbasert promptbehandlingshopp. Forespørslene dine går rett til leverandøren du velger.
 
+<!-- -->
+
 > **Versjonsnotat:** denne flyten gjelder fra** v3.8.51** på. De to filene den bruker (`docker-compose.selfhost.yml` og `.env.selfhost.example`) er ikke i v3.8.50 eller noen tidligere tag. På v3.8.50 bruker du i stedet [`docker run` -flyten med én beholder i Docker veiledningen](../guides/DOCKER_GUIDE.md#quick-run).
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env      # then edit the 2 lines marked "EDIT ME"
@@ -47,17 +49,17 @@ Ingen byggeverktøykjede, ingen node, ingen git-klon nødvendig: du laster ned t
 
 ## Trinn 1 — Konfigurer (1 min)
 
-Last ned de to selvvertsfilene til en tom katalog, festet til utgivelseskoden, og lag `.env` din fra malen:
+Last ned de to selvvertsfilene til en tom katalog og lag din `.env` fra malen. `main` -grenen har den siste utgivelsen:
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env
 ```
 
-(Jobber du fra en git-klone av v3.8.51 eller nyere? Begge filene er ved reporoten; bare kjør `cp`.)
+(Jobber du fra en git-klon av v3.8.51 eller nyere? Begge filene er ved reporoten; bare kjør `cp`.)
 
 Skrivefilen leser**`./.env` ved siden av `docker-compose.selfhost.yml`** (`env_file: .env`). Det gjør det** ikke** les `~/.omniroute/.env`: den filen tilhører npm CLI installasjonen (`omniroute` kommando, se [Local binary build](#local-binary-build-optional) ) og har ingen effekt på Docker flyten.
 
@@ -84,7 +86,7 @@ De andre variablene (`DASHBOARD_PORT`, `API_PORT`, `LIVE_WS_PORT`, `OMNIROUTE_ME
 docker compose -f docker-compose.selfhost.yml up -d
 ```
 
-Trekker `cheaperinference/omniroute:latest` (multi-arch AMD64 + ARM64, ~ 530 MB komprimert) og `redis:8.8.5-alpine`, starter begge og venter på at Redis er frisk før appen starter.
+Trekker `cheaperinference/omniroute:latest` (multi-arch AMD64 + ARM64, ~ 530 MB komprimert) og `redis:8.8.6-alpine`, starter begge og venter på at Redis er frisk før appen starter.
 
 ### Trinn 3 — Bekreft (30 s)
 
@@ -184,15 +186,21 @@ For TLS / a-domene, kjør Caddy eller Traefik foran og la `APP_BIND_HOST` stå p
 
 - **Data dir** : `./data` (bind-montert til `/app/data`). Alle SQLite DBs, migrasjoner, revisjonsspor og krypterte leverandørnøkler bor her.
 - **Sikkerhetskopier** : SQLite auto-sikkerhetskopiering er på som standard (`DISABLE_SQLITE_AUTO_BACKUP` er frakoblet → aktivert). For et manuelt øyeblikksbilde:
+
   ```bash
   ./bin/snapshot-data.sh
   ```
+
   Gjenopprett med `./bin/restore-data.sh`.
+
 - **Tilbakestill dashbordpassordet** :
+
   ```bash
   docker exec -it omniroute node bin/reset-password.mjs
   ```
+
 - **Tilbakestill retningslinjer** (routing/failover/quota til fabrikkinnstillinger):
+
   ```bash
   docker exec -it omniroute node bin/restore-policies.sh
   ```
@@ -204,7 +212,7 @@ For TLS / a-domene, kjør Caddy eller Traefik foran og la `APP_BIND_HOST` stå p
 <details>
 <summary><code>cp: cannot stat '.env.selfhost.example': No such file or directory</code></summary>
 
-Selvvertsfilene er ikke i din nåværende katalog. Last dem ned først (se [trinn 1](#step-1--configure-1-min) ); de sendes fra v3.8.51, så den tag-pinnede URLs eksisterer ikke for v3.8.50 eller tidligere. På v3.8.50 bruker du [`docker run` flyten](../guides/DOCKER_GUIDE.md#quick-run).
+Selvvertsfilene er ikke i din nåværende katalog. Last dem ned først (se [trinn 1](#step-1--configure-1-min) ). De er for v3.8.51 og nyere. På v3.8.50 bruker du [`docker run` flyten](../guides/DOCKER_GUIDE.md#quick-run).
 </details>
 
 <details>

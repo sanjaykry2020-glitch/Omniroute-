@@ -209,24 +209,27 @@ Failas yra inertiška dokumentacija, kurioje nėra vykdomojo turinio. Galite sau
 
 ### Kaspersky pažymi darbalaukio programą kaip `PDM:Trojan.Win32.Generic`
 
-**Tai klaidingai teigiamas elgsenos euristikos rezultatas. Niekas nėra užkrėstas.** „Kaspersky“ `PDM:` priešdėlis reiškia, kad nuosprendį priima jo iniciatyvios gynybos modulis (sistemos stebėtojas), kuris sprendžia, ką diegimo programa _daro_, o ne suderina su žinoma kenkėjiška programa. Kai ji įsijungia, „Kaspersky“ „atšaukia“ visą diegimą — ištrindama failus, kuriuos jau parašė — todėl programa sugenda arba jos trūksta.
+**Tai klaidingai teigiamas elgsenos euristikos rezultatas. Niekas nėra užkrėstas.** „Kaspersky“ `PDM:` priešdėlis reiškia, kad nuosprendį priima jo iniciatyvios gynybos modulis (sistemos stebėtojas), kuris sprendžia, ką diegimo programa _daro_, o ne suderina su žinoma kenkėjiška programa. Kai ji įsijungia, „Kaspersky“ „atšaukia“ visą diegimo procesą —, ištrindama failus, kuriuos jau parašė — todėl programa sugenda arba jos trūksta.
 
 Failai, kuriuos ji pažymi, yra deklaruotų atvirojo kodo priklausomybių atsarginės dalys, susietos su darbalaukio programa, pavyzdžiui:
 
 - `resources/app/.build/next/node_modules/playwright-<hash>/lib/…/agentParser.js` ir `workerProcessEntry.js` — [Playwright](https://playwright.dev), naršyklės automatizavimo biblioteka, naudojama programėlės teikėjo prisijungimui ir naršyklės palaikomam pokalbiui.
 - `resources/app/.build/next/node_modules/@wreq-js/binding-win32-<arch>-msvc-<hash>/wreq-js.win32-<arch>-msvc.node` — prisegtas `wreq-js` savasis susiejimas, naudojamas žiniatinklio slapukų teikėjų naršyklės pirštų atspaudams HTTP (`<arch>` yra `x64` arba `arm64`).
 
-**Kodėl užsidega:** Windows montuotojas yra** dar nepasirašytas kodu** , todėl nepasirašytas NSIS diegimo programa neturi jokios reputacijos, o elgsenos euristika veikia esant maksimaliai agresijai. Kartu su susietu vietiniu DLL ir šimtais `.js` failų, parašytų `%LOCALAPPDATA%\Programs\OmniRoute` (įskaitant maišos priesaga paketų katalogus iš atskiros Next.js versijos), to pakanka, kad suveiktų euristika. Planuojamas kodo pasirašymas; kol jis nusileis, nauji leidimai gali tai pakartoti.
+**Kodėl užsidega:** Windows montuotojas yra** dar nepasirašytas kodu** , todėl nepasirašytas NSIS diegimo programos reputacija yra nulinė, o elgsenos euristika veikia esant maksimaliai agresijai. Kartu su susietu vietiniu DLL ir šimtais `.js` failų, parašytų `%LOCALAPPDATA%\Programs\OmniRoute` (įskaitant maišos priesaga paketų katalogus iš atskiros Next.js versijos), to pakanka, kad suveiktų euristika. Planuojamas kodo pasirašymas; kol jis nusileis, nauji leidimai gali tai pakartoti.
 
 **Ką daryti:**
 
 1. **Pirmiausia patvirtinkite atsisiuntimą** (atmeta sugadintą failą). Kiekvienas leidimas skelbia `latest.yml`, kurio `sha512` laukas (base64) apima `OmniRoute.Setup.<version>.exe` diegimo programą. PowerShell iš aplanko, kuriame yra diegimo programa:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Išvestis turi atitikti `latest.yml` → `sha512`. Jei ne, ištrinkite failą ir iš naujo atsisiųskite tik iš [GitHub leidimų puslapio](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Atkurti + išskirti** — atkurkite atšauktus elementus iš karantino ir pridėkite `%LOCALAPPDATA%\Programs\OmniRoute` išskyrimą (Kaspersky → Settings → Threats and Exclusions), tada įdiekite iš naujo.
 3. **Praneškite apie klaidingą teigiamą rezultatą** — <https://opentip.kaspersky.com/>. Vartotojų pateiktos FP ataskaitos tikrai pagreitina įtraukimą į leidžiamus sąrašus.
 
@@ -249,10 +252,12 @@ Failai, kuriuos ji pažymi, yra deklaruotų atvirojo kodo priklausomybių atsarg
 **Pataisyti:**
 
 1. Įdiekite palaikomą Node.js LTS leidimą (rekomenduojama: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Patvirtinkite savo versiją: `node --version` turėtų rodyti `v24.0.0` arba naujesnę 24.x LTS eilutėje
 3. Iš naujo įdiekite OmniRoute: `npm install -g omniroute`
 4. Paleisti iš naujo: `omniroute`
@@ -396,34 +401,36 @@ rasite [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ## Docker problemos
 
-### Docker IPv6 / ryšio nustatymas iš naujo
+### Docker IPv6 / Ryšio atstatymas
 
 <a name="docker-ipv6"></a>
 
-**Požymiai:** `curl http://localhost:20128/v1/models` grąžina `curl: (56) Recv failure: Connection reset by peer`. Valdymo skydelis ir autentifikavimo nereikalaujantys galiniai taškai veikia, tačiau autentifikuojami galiniai taškai neveikia — atrodo, kad tai autentifikavimo problema, nors taip nėra.
+**Simptomai:** `curl http://localhost:20128/v1/models` grąžina `curl: (56) Recv failure: Connection reset by peer`. Prietaisų skydelis ir neautentifikuoti galiniai taškai veikia, tačiau autentifikuoti galiniai taškai sugenda — atrodo, kad yra autentifikavimo problema, bet taip nėra.
 
-**Priežastis:** `docker run -p 20128:20128` publikuoja ir per `0.0.0.0` (IPv4), ir per `::` (IPv6), tačiau procesas konteinerio viduje klausosi tik per IPv4. Pagrindiniuose kompiuteriuose, kuriuose `localhost` pirmiausia nustatomas kaip `::1`, ryšys nukreipiamas į publikuotą IPv6 prievadą, už kurio nėra klausančio proceso → ryšys nustatomas iš naujo.
+**Priežastis:** `docker run -p 20128:20128` skelbia ir `0.0.0.0` (IPv4), ir `::` (IPv6), bet procesas konteineryje klausosi tik IPv4. Kompiuteriuose, kuriuose `localhost` išsprendžiama į `::1` pirmiausia, ryšys patenka į IPv6 paskelbtą prievadą, o už jo nėra klausytojo, → ryšys nustatomas iš naujo.
 
-**Sprendimas:**
+**Pataisyti:**
 
-1. **Greita diagnostika:** paleiskite `curl -4 http://localhost:20128/v1/models`. Jei su `-4` veikia, o be jo neveikia, IPv6 susiejimas nesutampa.
-2. **Nuolatinis sprendimas:** aiškiai susiekite su IPv4, `docker run` komandoje naudodami `-p 127.0.0.1:20128:20128`:
+1. **Greita diagnostika:** Paleisti `curl -4 http://localhost:20128/v1/models`. Jei jis veikia su `-4`, bet nepavyksta be jo, turite IPv6 susiejimo neatitikimą.
+2. **Nuolatinis taisymas:** Aiškiai susiekite su IPv4 naudodami `-p 127.0.0.1:20128:20128` komandoje `docker run` :
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Tai priverstinai susieja su IPv4 ir neleidžia tarpinio serverio pasiekti per visas pagrindinio kompiuterio sąsajas.
+
+   Tai priverčia IPv4 susieti ir taip pat neleidžia atskleisti tarpinio serverio visose pagrindinio kompiuterio sąsajose.
 
 ---
 
-### CLI įrankis rodomas kaip neįdiegtas
+### CLI įrankis rodo neįdiegtą
 
-1. Patikrinkite vykdymo aplinkos laukus: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Nešiojamajam režimui naudokite atvaizdo paskirties objektą `runner-cli` (CLI įrankiai įtraukti)
-3. Pagrindinio kompiuterio prijungimo režimui nustatykite `CLI_EXTRA_PATHS` ir prijunkite pagrindinio kompiuterio vykdomųjų failų katalogą tik skaitymo režimu
-4. Jei `installed=true`, o `runnable=false`: vykdomasis failas rastas, tačiau jo būklės patikra nepavyko
+1. Patikrinkite vykdymo laukus: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Nešiojamajam režimui: naudokite vaizdo taikinį `runner-cli` (supakuotas CLIs)
+3. Pagrindinio kompiuterio prijungimo režimui: nustatykite `CLI_EXTRA_PATHS` ir mount host bin katalogą kaip tik skaitomą
+4. Jei `installed=true` ir `runnable=false`: dvejetainis rastas, bet nepavyko patikrinti sveikatos
 
-### Greitas vykdymo aplinkos patikrinimas
+### Greitas vykdymo laiko patvirtinimas
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -498,18 +505,18 @@ Jei teikėjas pakartotinai pereina į OPEN būseną:
 
 ---
 
-## Garso transkribavimo problemos
+## Garso transkripcijos problemos
 
-### Klaida „Nepalaikomas modelis“
+### Klaida „Nepalaikomas modelis“.
 
-- Naudokite modelio ID, kurio pirmasis segmentas yra teikėjas, kurio prisijungimo duomenis turite (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Norint naudoti vien `deepgram/nova-3`, reikalingas vietinis Deepgram raktas.
-- Įsitikinkite, kad teikėjas prijungtas skiltyje **Valdymo skydas → Teikėjai**
+- Naudokite modelio ID, kurio pirmasis segmentas yra teikėjas, kurio kredencialus turite (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), arba tą, kurį taip pat nurodo kitas prijungtas teikėjas.
+- Patikrinkite, ar teikėjas yra prijungtas** Prietaisų skydelio → teikėjai**
 
-### Transkribavimo rezultatas tuščias arba transkribavimas nepavyksta
+### Transkripcija pateikiama tuščia arba nepavyksta
 
 - Patikrinkite palaikomus garso formatus: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Įsitikinkite, kad failo dydis neviršija teikėjo apribojimų (paprastai < 25MB)
-- Teikėjo kortelėje patikrinkite teikėjo API rakto galiojimą
+- Patikrinkite, ar failo dydis neviršija teikėjo apribojimų (paprastai < 25 MB)
+- Patikrinkite teikėjo API rakto galiojimą teikėjo kortelėje
 
 ---
 

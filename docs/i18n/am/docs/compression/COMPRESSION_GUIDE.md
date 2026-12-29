@@ -177,17 +177,16 @@ range    = 1 - (1 - 0.60..0.90) * (1 - 0.46) = 78.4-94.6%
 
 ### ዳሽቦርድ
 
-ወደ `Dashboard → Context & Cache` ይሂዱ፦
+ወደ `Dashboard → Context & Cache` ሂድ
 
-- **Caveman** — የሁኔታ ምርጫ፣ የቋንቋ ጥቅሎች፣ ቅድመ-ዕይታ እና አለም-አቀፍ ነባሪዎች
-- **RTK** — የትዕዛዝ ማጣሪያ ቅድመ-ዕይታ፣ የRTK የደህንነት ቅንብሮች እና የማጣሪያ ካታሎግ
-- **Compression Combos** — ለማዞሪያ ጥምረቶች የተመደቡ ስም ያላቸው የሞተር ቧንቧዎች
-- **Auto-Trigger Threshold** — የቶከኖች ብዛት ገደቡን ሲያልፍ መጭመቅን በራስ-ሰር ማስነሳት
+- **ዋሻማን** — ሁነታ ምርጫ፣ የቋንቋ ጥቅሎች፣ ቅድመ እይታ እና አለምአቀፍ ነባሪዎች
+- **RTK** — የትዕዛዝ-ማጣሪያ ቅድመ-ዕይታ፣ RTK የደህንነት ቅንብሮች እና የማጣሪያ ካታሎግ
+- **መጭመቂያ Combos** — የተሰየሙ የሞተር ቧንቧዎች ለራውቲንግ ጥንብሮች የተመደቡ ናቸው።
+- **ራስ-ቀስቅሴ ገደብ** የማስመሰያ ብዛት ከገደቡ ሲያልፍ — በራስ-ሰር መጭመቅ ይሳተፋል
 
-### በጥምረት ደረጃ መተካት
+### በኮምቦ መሻር
 
-በ`Dashboard → Context & Cache → Compression Combos` ውስጥ የመጭመቂያ ጥምረትን ለማዞሪያ
-ጥምረት ይመድቡ፦
+በ `Dashboard → Context & Cache → Compression Combos` ውስጥ፣ የማመቂያ ጥምርን ወደ ማዞሪያ ጥምር ይመድቡ
 
 ```txt
 Combo: "free-tier-fallback"
@@ -198,67 +197,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-ይህ በነጻ/ኮዲንግ አቅራቢዎች ላይ የተደራረበ መጭመቂያን እንዲጠቀሙ፣ በክፍያ ምዝገባዎች ላይ ግን ቀላል ሁነታን
-እንዲጠብቁ ያስችላል።
+ይህ በሚከፈልባቸው የደንበኝነት ምዝገባዎች ላይ ቀላል ሁነታን እየጠበቁ በ free/coding አቅራቢዎች ላይ የተቆለለ መጭመቂያን እንዲጠቀሙ ያስችልዎታል።
 
-ይህ "Per-Combo Override" ምደባ ከ**routing-combo compression
-mode** መተካት (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — የመስኩ ስኪማ
-እንዲሁም `rtk`፣ `stacked` እና `omniglyph` ይቀበላል) የተለየ መቆጣጠሪያ ነው — ያ መተካት
-ስም ያለውን የመጭመቂያ-ጥምረት ቧንቧ አይመርጥም፤ በቀላሉ በ
-`resolveCompressionPlan` የሚመረመረውን `compressionMode` መስክ ብቻ ያዘጋጃል። በጥምረት ካርዱ
-(`Dashboard → Combos`) ላይ ወይም፣ ከ#6760 ጀምሮ፣ ከላይ በተገለጸው የቧንቧ ምደባ ማመልከቻ ሳጥን አጠገብ
-በ`Dashboard → Context & Cache → Compression Combos` ውስጥ ባለው "Assign to routing" ዝርዝር ውስጥ
-ለእያንዳንዱ የማዞሪያ ጥምረት ማዘጋጀት ይቻላል። ሁለቱም ቦታዎች በተመሳሳይ
-`PUT /api/combos/{id}` መጨረሻ ነጥብ በኩል ይቀመጣሉ።
+ይህ "በኮምቦ መሻር" ምደባ ከው የተለየ ቁጥጥር ነው።** ማዞሪያ-ኮምቦ መጭመቂያ ሁነታ** መሻር (Default/Off/Lite/Standard/Aggressive/Ultra/Codex ምላሾች — የመስክ ንድፍ እንዲሁ `rtk`, `stacked` እና `omniglyph` ይቀበላል) — የሚሻረው የጨመቅ-ኮምቦ ቧንቧ መስመር አይመርጥም; በ `resolveCompressionPlan` የተማከረውን የ `compressionMode` መስክ ያዘጋጃል። በኮምቦ ካርዱ ላይ (`Dashboard → Combos`) ወይም ከ #6760 ጀምሮ በእያንዳንዱ ማዞሪያ ጥምር በ `Dashboard → Context & Cache → Compression Combos` ላይ ባለው "ለማስቀየም ይመድቡ" በሚለው ዝርዝር ውስጥ ከላይ ከተመዘገበው የቧንቧ መስመር ምደባ አመልካች ሳጥን አጠገብ ሊቀመጥ ይችላል። ሁለቱም ንጣፎች የሚቆዩት በተመሳሳዩ `PUT /api/combos/{id}` የመጨረሻ ነጥብ ነው።
 
-### በጥያቄ ደረጃ መተካት
+### በጥያቄ መሻር
 
-ለአንድ ጥያቄ ብቻ የመጭመቂያ ዕቅዱን ለመተካት `x-omniroute-compression` የጥያቄ ራስጌን ይላኩ። ከሁሉም በላይ
-ቅድሚያ አለው — የማዞሪያ-ጥምረት መተካትን፣ ንቁ መገለጫን፣ ራስ-ሰር ማስነሻን እና የፓነሉን Default ያሸንፋል። የማይታወቁ እሴቶች ችላ
-ይባላሉ (ጥያቄው ፈጽሞ ውድቅ አይደረግም)፣ እና አለም-አቀፉ ዋና ማብሪያ አሁንም ሁሉንም ነገር ይቆጣጠራል፦ መጭመቅ
-በአለም-አቀፍ ደረጃ ሲጠፋ ራስጌው ሊያበራው አይችልም። እሴቶቹ፦
+ለአንድ ነጠላ ጥያቄ የመጨመቂያ ዕቅዱን ለመሻር የ `x-omniroute-compression` ጥያቄ ራስጌ ይላኩ። የራውቲንግ-ኮምቦ መሻርን፣ ገባሪ መገለጫን፣ ራስ-ቀስቅሴን እና የፓነል ነባሪውን የሚመታ ከፍተኛው ቀዳሚ — አለው። ያልታወቁ እሴቶች ችላ ተብለዋል (ጥያቄው በጭራሽ ውድቅ አይደለም) እና የአለምአቀፍ ማስተር ማብሪያ አሁንም ሁሉንም ነገር ይከፍታል፡ መጭመቂያው በአለምአቀፍ ደረጃ ሲጠፋ ራስጌው ሊያበራው አይችልም። እሴቶች፡-
 
-| እሴት           | ተጽዕኖ                                                                       |
-| ------------- | -------------------------------------------------------------------------- |
-| `off`         | ለዚህ ጥያቄ ምንም መጭመቅ አይደረግም።                                                   |
-| `default`     | ከፓነሉ የሚመነጨውን Default መገለጫ ይጠቀማል (ንቁ መገለጫውን ችላ ይላል)። የሚያጡ ሞተሮች እንዳይሠሩ ይተዋሉ። |
-| `safe`        | ራስጌውን እንደመተው ተመሳሳይ ውጤት።                                                    |
-| `allow-lossy` | የዚህን ጥያቄ ኦፕሬተር ዕቅድ፣ ማጠቃለያዎችን፣ የተዛማጅነት ማጣሪያዎችን እና የቅጥ ዳግም-ጽሑፎችን ጨምሮ ያስቀጥላል። |
-| `engine:<id>` | ሲነቃ አንድ ሞተር ብቻ፣ ለምሳሌ `engine:rtk`። ይህ ለዚያ ሞተር በጥያቄ ደረጃ የሚደረግ ፈቃድ ነው።       |
-| `<combo>`     | በስም የተሰየመ ጥምረት፣ መጀመሪያ በስም (የፊደል አጻጻፍን ሳይለይ) ከዚያም በመታወቂያ ይዛመዳል።             |
+| ዋጋ            | ውጤት                                                                   |
+| ------------- | --------------------------------------------------------------------- |
+| `off`         | ለዚህ ጥያቄ ምንም ማመቅ የለም።                                                  |
+| `default`     | ከፓነል የመነጨው ነባሪ መገለጫ (ገባሪውን መገለጫ ችላ ይላል)። የጠፉ ሞተሮች ጠፍተዋል።              |
+| `safe`        | ራስጌውን እንደማስቀር።                                                        |
+| `allow-lossy` | ማጠቃለያዎችን፣ የተዛማጅ ማጣሪያዎችን እና የቅጥ እንደገና መፃፍን ጨምሮ የዚህን ጥያቄ ኦፕሬተር እቅድ አቆይ። |
+| `engine:<id>` | ነጠላ ሞተር ሲነቃ ለምሳሌ `engine:rtk`. ይህ ለዚያ ሞተር በየጥያቄው መርጦ መግባት ነው።         |
+| `<combo>`     | የተሰየመ ጥምር፣ በስም (ጉዳይ የማይሰማ) መጀመሪያ፣ ከዚያ በመታወቂያ የተዛመደ።                   |
 
-`allow-lossy`፣ `engine:<id>` ወይም ስም ያለው ጥምረት ከሌለ የሚያጡ ሞተሮች አይተገበሩም። የሚያጣ Default፣ ራስ-ሰር ማስነሻ ወይም
-የማዞሪያ መተካት ደረጃው ሲቀንስ፣ OmniRoute ከተዋቀረው የተደራረበ ቧንቧ ውስጥ የታወቁትን ኪሳራ-አልባ
-ደረጃዎች በተዋቀረው ቅደም ተከተል ያስቀራል። የተዋቀረ ኪሳራ-አልባ ደረጃ ካልተረፈ ብቻ
-ወደ `session-dedup → lite` ይመለሳል።
+ያለ `allow-lossy`፣ `engine:<id>` ወይም የተሰየመ ጥምር፣ ኪሳራ የሚያስከትሉ ሞተሮች አይተገበሩም። የጠፋ ነባሪ፣ ራስ-ቀስቅሴ ወይም የማዞሪያ መሻር ሲቀነስ፣ OmniRoute ከተዋቀረው የተቆለለ ቧንቧ መስመር ኪሳራ የለሽ ደረጃዎችን በተዋቀረ ቅደም ተከተል ያስቀምጣል። ወደ `session-dedup → lite` የሚመለሰው ምንም የተዋቀረ ኪሳራ የሌለው እርምጃ ሲተርፍ ብቻ ነው።
 
-የSettings ፓነል **Effective pipeline** ቅድመ-ዕይታ በመደበኛ ሁኔታ ያለውን ዕቅድ ያሳያል። ራስ-ሰር ማስነሻ ሊሠራ በሚችልበት ጊዜ፣ ያው ቅድመ-ዕይታ
-ሁኔታዊ ውጤታማ ቧንቧውንም ያሳያል፣ በዚህም የፓነሉ እና ራስጌ-አልባ የሩጫ ጊዜ መፍትሔ እርስ በርስ ይጣጣማሉ።
+የቅንጅቶች ፓነል** ውጤታማ የቧንቧ መስመር** ቅድመ እይታ ተራውን በእረፍት ጊዜ እቅድ ያሳያል። አንድ ራስ-ቀስቅሴ መስራት በሚችልበት ጊዜ፣ ተመሳሳይ ቅድመ እይታ እንዲሁ ሁኔታዊ ውጤታማ የሆነ የቧንቧ መስመር ያሳያል ስለዚህ የፓነሉ እና የራስጌ-ያነሰ የአሂድ ጊዜ መፍታት ይቆያሉ።
 
-የተተገበረው ዕቅድ በ`X-OmniRoute-Compression: <mode>; source=<source>` ምላሽ ራስጌ ውስጥ ይመለሳል፤
-`<source>` ከሚከተሉት አንዱ ነው፦ `request-header`፣ `routing-override`፣ `active-profile`፣
-`auto-trigger`፣ `default` ወይም `off`።
+የተተገበረው እቅድ በ `X-OmniRoute-Compression: <mode>; source=<source>` ምላሽ ራስጌ ውስጥ ተስተጋብቷል፣ እሱም `<source>` ከ `request-header`፣ `routing-override`፣ `active-profile`፣ `auto-trigger`፣ `default` ወይም `off` አንዱ ነው።
 
 ### API
 
 ```bash
-# የመጭመቂያ ቅንብሮችን ያግኙ
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# የመጭመቂያ ቅንብሮችን ያዘምኑ
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# የተወሰነ RTK/stacked ይዘት ቅድመ-ዕይታ
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# የRTK ማጣሪያ ጥቅሎችን ይዘርዝሩ
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# RTKን በአማራጭ የትዕዛዝ ሜታዳታ በቀጥታ ይፈትሹ
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -381,7 +362,7 @@ OpenRouter እንደ መሸጎጫ አቅራቢ የሚቆጠረው ለ `anthropic
 
 - **የመጨረሻዎቹ 2 መዞሪያዎች (ርቀት ≤ 2)** በቃላት ተጠብቆ ቆይቷል
 - **ርቀት 3** ዋሻማን መጭመቅ (መሙያ መወገድ)
-- **ርቀት 4 +** : ረዳት መልእክቶች ተጠቃለዋል; የተጠቃሚ መልእክቶች ወደ መጀመሪያው መስመር ተቀንሰዋል፣ በ120 ቁምፊዎች ተሸፍነዋል። ሌሎች ሚናዎች አልተነኩም. የስርዓት መጠየቂያዎች፣ ቀድሞ ያረጁ መልእክቶች እና የቅርብ ጊዜ የተጠቃሚዎች መልእክት ርቀቱ ምንም ይሁን ምን ሁልጊዜ በቃል ይቀመጣሉ። ምንም ነገር በትክክል አልተጣለም፣ እና የ `light` ባንድ ከተላኩ ነባሪዎች ጋር የማይደረስ ነው (`light` `verbatim` ጋር እኩል ነው)።
+- **ርቀት 4 +** : ረዳት መልእክቶች ተጠቃለዋል; የተጠቃሚ መልእክቶች ወደ መጀመሪያው መስመር ተቀንሰዋል፣ በ120 ቁምፊዎች ተሸፍነዋል። ሌሎች ሚናዎች አልተነኩም. የስርዓት መጠየቂያዎች፣ ቀድሞ ያረጁ መልእክቶች እና የቅርብ ጊዜ የተጠቃሚዎች መልእክት ርቀቱ ምንም ይሁን ምን ሁልጊዜ በቃል ይቀመጣሉ። ምንም ነገር በትክክል አልተጣለም፣ እና የ `light` ባንድ በተላኩ ነባሪዎች (`light` `verbatim` ጋር እኩል ነው) የማይደረስ ነው።
 
 #### የኮድ ምሳሌ
 
@@ -468,7 +449,7 @@ Caveman ውፅዓት ሁነታ ነው** መርጦ መግባት** . ከታመቀ 
 
 `applyOutputStyles()` (`open-sse/services/compression/outputStyles/apply.ts`) ምርጫውን በካታሎግ ላይ ይፈታል (የማይታወቁ መታወቂያዎች እና የአካባቢ-ተዛማጅ ቅጦች ተጥለዋል ፣ በጭራሽ ስህተት የለም ፣ ምንም አይነት ዘይቤ የማይፈታ ምርጫ አካል ሳይለወጥ ፣ እንደ `no_styles` ተዘለለ) ፣ የተመረጠውን መመሪያ በካታሎግ ቅደም ተከተል ያጣምራል ፣ የድንበር አንቀጽን ይጨምራል።** አንድ ጊዜ** (ከደህንነት አንቀጽ፣ `SAFETY_BOUNDARIES` ወይም ትርጉሙ፣ `less-code` ወይም `ponytail` ሲመረጥ) እና እገዳውን በነጠላ idempotency ማርከር (`[OmniRoute Output Styles]`) ይጀምራል፣ ስለዚህ እንደገና ማመልከት ምንም-op ነው። የተፈታው ቋንቋ (ከዚህ በታች ያለውን የቋንቋ ምርጫ ይመልከቱ) ትርጉም ሲኖረው፣ ከእንግሊዝኛ ይልቅ የተተረጎመው መመሪያ ነው የሚወጋው።
 
-የአካላዊ አቅም ማረጋገጫው ከይዘቱ ማለፊያ በፊት ይሰራል። የ `[OmniRoute Output Styles]` ማርከር ቀደም ሲል በከፍተኛ ደረጃ `system` መስክ፣ የሥርዓት መልእክት ከሕብረቁምፊ ይዘት ጋር ከታየ፣ ወይም ምላሾች `instructions` መስክ ለተዛማጅ የጥያቄ ቅርጸት ሰውነቱ ሳይለወጥ እንደ `already_applied` ይቀራል። የ** ራስ-ግልጽነት ማለፊያ** መቀያየር (`cavemanOutputMode.autoClarity`, በነባሪ) የሰውን ተጠቃሚ ጽሑፍ ለደህንነት፣ የማይቀለበስ-እርምጃ፣ ማብራርያ ወይም የትዕዛዝ-ትብ ቁልፍ ቃላትን ይፈትሻል። የረዳት ምላሾችን፣ የመሣሪያ ውፅዓትን እና `<system-reminder>` ክፍሎችን በተጠቃሚ ጽሁፍ ውስጥ ይዘልላል። ዋናው አስታዋሽ ጽሑፍ አሁንም በአምሳያው ላይ ይደርሳል። በነባሪ የቅርብ ጊዜው የሰው ጽሑፍ በእያንዳንዱ ተራ ላይ ይወስናል። `cavemanOutputMode.cacheStableDecision` ሲበራ (በነባሪ፣ በ `PUT /api/settings/compression` አቀናብር)፣ ኢላማው ፈጣን መሸጎጫን የሚደግፍ ወይም መሸጎጫ ምልክት የያዘ ጥያቄ የመጀመሪያው የሰው ጥያቄ የውይይቱን ምርጫ እንዲያዘጋጅ ያስችለዋል። በኋላ ላይ የጽሑፍ መጠየቂያዎች ተመሳሳይ የስርዓት ቅድመ ቅጥያ እና የአጻጻፉን የደህንነት ወሰኖች ያስቀምጡ። ራስ-ግልጽነትን ማጥፋት የቁልፍ ቃል ፍተሻን ይዘላል። የመልቲሞዳል መሰረትን ለመጠበቅ ሚዲያዎችን የሚጠይቁ ጥያቄዎች አሁንም የቅጥ መርፌን ይዘላሉ።
+የአካላዊ አቅም ማረጋገጫው ከይዘቱ ማለፊያ በፊት ይሰራል። የ `[OmniRoute Output Styles]` ማርከር ቀደም ሲል በከፍተኛ ደረጃ `system` መስክ፣ የሥርዓት መልእክት ከሕብረቁምፊ ይዘት ጋር ከታየ፣ ወይም ምላሾች `instructions` መስክ ለተዛማጅ የጥያቄ ቅርጸት ሰውነቱ ሳይለወጥ እንደ `already_applied` ይቀራል። የ** ራስ-ግልጽነት ማለፊያ** መቀያየር (`cavemanOutputMode.autoClarity`፣ በነባሪ) የሰው ተጠቃሚ ጽሑፍን ለደህንነት፣ የማይቀለበስ-እርምጃ፣ ማብራርያ ወይም የትዕዛዝ-sensitive ቁልፍ ቃላትን ይፈትሻል። በተጠቃሚ ጽሑፍ ውስጥ የረዳት ምላሾችን፣ የመሣሪያ ውፅዓትን እና `<system-reminder>` ክፍሎችን ይዘላል። ዋናው አስታዋሽ ጽሑፍ አሁንም በአምሳያው ላይ ይደርሳል። በነባሪ የቅርብ ጊዜው የሰው ጽሑፍ በእያንዳንዱ ዙር ላይ ይወስናል። `cavemanOutputMode.cacheStableDecision` ሲበራ (በነባሪ፣ በ `PUT /api/settings/compression` አቀናብር)፣ ኢላማው ፈጣን መሸጎጫን የሚደግፍ ወይም መሸጎጫ ምልክት የያዘ ጥያቄ የመጀመሪያው የሰው ጥያቄ የውይይቱን ምርጫ እንዲያዘጋጅ ያስችለዋል። በኋላ ላይ የጽሑፍ መጠየቂያዎች ተመሳሳይ የስርዓት ቅድመ ቅጥያ እና የአጻጻፉን የደህንነት ወሰኖች ያስቀምጡ። ራስ-ግልጽነትን ማጥፋት የቁልፍ ቃል ፍተሻን ይዘላል። የመልቲሞዳል መሰረትን ለመጠበቅ ሚዲያዎችን የሚጠይቁ ጥያቄዎች አሁንም የቅጥ መርፌን ይዘላሉ።
 
 ማለፊያው ከመልእክቶች ጋር መዞርን ሲፈቅድ `placeSystemInstruction()` የመጀመሪያውን ተዛማጅ ቦታ ይጠቀማል፡-
 
@@ -479,7 +460,7 @@ Caveman ውፅዓት ሁነታ ነው** መርጦ መግባት** . ከታመቀ 
 5. መሸጎጫ የሚችል የውይይት ማጠናቀቂያ ጥያቄ ያለ የስርዓት መጠየቂያ፣ `cacheStableDecision` ነቅቷል፡ መሪ የስርዓት መልእክት ብሎክውን በተመሳሳይ ቦታ እንዲይዝ ያደርገዋል።
 6. ያለበለዚያ ተከታይ የስርዓት መልእክት ያክሉ። Claude ትርጉም የሚይዘው በመንገዱ የሥርዓት ዙር ፖሊሲ መሠረት ነው።
 
-ለምላሾች አካል፣ራስ-ግልጽነት `input` ሕብረቁምፊን ይፈትሻል ወይም የሰው ተጠቃሚው የ `input` ድርድር ይቀየራል። እገዳው ከ `instructions` ሕብረቁምፊ ጋር ተያይዟል፣ ወይም አካሉ `input` ከተሸከመ እና ምንም `instructions` ሕብረቁምፊ ከሌለው `instructions` ይሆናል። ሕብረቁምፊ `instructions` መስክ ወይም ሕብረቁምፊ ወይም ድርድር `input` የሌለው አካል ሳይለወጥ ይቀራል እና `no_messages` እንደ ይዘላል.
+ለምላሾች አካል፣ራስ-ግልጽነት `input` ሕብረቁምፊን ይፈትሻል ወይም የሰው ተጠቃሚው የ `input` ድርድር ይቀየራል። እገዳው በ `instructions` ሕብረቁምፊ ላይ ተያይዟል፣ ወይም አካሉ `input` ከተሸከመ እና ምንም `instructions` ሕብረቁምፊ ከሌለው `instructions` ይሆናል። ሕብረቁምፊ `instructions` መስክ ወይም ሕብረቁምፊ ወይም ድርድር `input` የሌለው አካል ሳይለወጥ ይቀራል እና `no_messages` እንደ ይዘላል.
 
 #### እንዴት ማንቃት እንደሚቻል
 
@@ -494,21 +475,21 @@ Caveman ውፅዓት ሁነታ ነው** መርጦ መግባት** . ከታመቀ 
 }
 ```
 
-Back-compat `outputStyles` ባዶ ሳለ፣ የድሮው `cavemanOutputMode.enabled` ካርታ ወደ `terse-prose` በ `cavemanOutputMode.intensity` ላይ ያዘጋጃል። ከዚያም እገዳው በ `[OmniRoute Output Styles]` ማርከር ይጀምራል፣ የድሮው `applyCavemanOutputMode()` ኢንጀክተር `[OmniRoute Caveman Output Mode]` በፃፈበት። ከጠቋሚው በታች፣ ጽሑፉ በ en፣ pt-BR፣ es፣ de, fr, it, ru, id እና vi ውስጥ ካለው የርስት መርፌ ጋር ይዛመዳል፤ በጃ እና zh ከድንበር አንቀፅ በፊት አንድ ተጨማሪ ቦታ ይይዛል። `terse-prose` ወደ pt-BR, es, de, fr, it, ru, zh, ja, id እና vi ይተረጎማል, ስለዚህ የተፈታ ቋንቋ `hu` የሆነ ጥያቄ የቅርስ ኢንጀክተሩ የሃንጋሪውን የተጠቀመበት የእንግሊዝኛ ጽሑፍ ያገኛል።
+Back-compat `outputStyles` ባዶ ሳለ፣ የድሮው `cavemanOutputMode.enabled` ካርታ ወደ `terse-prose` በ `cavemanOutputMode.intensity` ያዘጋጃል። ከዚያም እገዳው በ `[OmniRoute Output Styles]` ማርከር ይጀምራል፣ የትሩፋት `applyCavemanOutputMode()` ኢንጀክተር `[OmniRoute Caveman Output Mode]` በፃፈበት። ከጠቋሚው በታች፣ ጽሑፉ በ en፣ pt-BR፣ es፣ de, fr, it, ru, id እና vi ውስጥ ካለው የርስት መርፌ ጋር ይዛመዳል፤ በጃ እና zh ከድንበር አንቀፅ በፊት አንድ ተጨማሪ ቦታ ይይዛል። `terse-prose` ወደ pt-BR, es, de, fr, it, ru, zh, ja, id እና vi ይተረጎማል, ስለዚህ የተፈታ ቋንቋ `hu` የሆነ ጥያቄ የቅርስ ኢንጀክተሩ የሃንጋሪውን የተጠቀመበት የእንግሊዝኛ ጽሑፍ ያገኛል።
 
-የውጤት አይነት የቋንቋ ምርጫ (`resolveOutputStyleLanguage()` in `outputStyles/apply.ts`): በ `languageConfig.enabled` በርቶ፣ `autoDetect` የሰዎችን ተጠቃሚ ጽሑፍ ከ `messages` ወይም ምላሾች `input` ናሙና እና የ Caveman ሞተር ቋንቋ ማወቂያን (`detectCompressionLanguage()`) ያስኬዳል። የቅርብ ጊዜውን የጽሑፍ መልእክት ተጠቃሚ ጥያቄ ያነባል፣ ወይም `cavemanOutputMode.cacheStableDecision` በሚበራበት ጊዜ መሸጎጫ በሚችል ጥያቄ ላይ የመጀመሪያውን ያነባል። ማወቂያው `zh` ለጽሑፍ ከሃን ቁምፊዎች ጋር ይመልሳል እና ምንም ካና የለም; ያለበለዚያ የትኛውንም `it`፣ `pt-BR`፣ `es`፣ `de`፣ `fr`፣ `ru`፣ `ja`፣ `hu` እና `id` በጣም ፍንጭ ይመልሳል፣ እና `en` የትኛውም — ጽሁፍ የማይዛመድ ከሆነ እንግሊዘኛ ያገኛል፣ በጭራሽ `defaultLanguage`፣ እና `vi` በጭራሽ አይታወቅም ምንም እንኳን ዘይቤዎች ጽሑፍ `vi` ። ጥያቄው የሰው ተጠቃሚ ጽሑፍ ከሌለው ወይም `autoDetect` ጠፍቷል፣ `defaultLanguage` ተፈጻሚ ይሆናል፣ ከዚያ እንግሊዝኛ። በ `languageConfig.enabled` ጠፍቶ፣ ቋንቋው እንግሊዝኛ — ነው፣ የማመቂያ ጥምር ለጥያቄው እስካልተተገበረ ድረስ (ለጥያቄው ማዞሪያ ጥምር የተመደበ ጥምር፣ ወይም ነባሪው መጭመቂያ ጥምር chatCore አብሮ ለተሰራው ለተደረደረ የቧንቧ መስመር ተመልሶ ይወድቃል)፡ ጥምር መተግበር ለጥያቄው `languageConfig.enabled` ያበራል እና `defaultLanguage` ከኮምቦው የቋንቋ ጥቅሎች ያዘጋጃል፣ ካልሆነ የተቀመጠበት የቋንቋ እሽግ (የተቀመጠው ጥቅል ከሆነ) የ combo የመጀመሪያ ጥቅል፣ ወደ `en` በነባሪነት የተቀመጠው) የተቀመጠ `autoDetect` (በነባሪ) አሁንም ተፈጻሚ ይሆናል። የ Caveman ግቤት ሞተር የደንብ-ጥቅል ቋንቋውን በተለየ መልኩ — በጽሑፍ ክፍል ይመርጣል እና በራስ-አግኝቶ ጠፍቶ በ `enabledPacks` ላይ ተዘግቷል።
+የውጤት አይነት የቋንቋ ምርጫ (`resolveOutputStyleLanguage()` in `outputStyles/apply.ts`): በ `languageConfig.enabled` በርቶ፣ `autoDetect` የሰዎችን ተጠቃሚ ጽሑፍ ከ `messages` ወይም ምላሾች `input` ናሙና እና የ Caveman ሞተር ቋንቋ ማወቂያን (`detectCompressionLanguage()`) ያስኬዳል። የቅርብ ጊዜውን የጽሑፍ ማዘዣ የተጠቃሚ ጥያቄ ያነባል፣ ወይም የመጀመሪያው `cavemanOutputMode.cacheStableDecision` ሲበራ መሸጎጫ ጥያቄ ላይ ነው። ፈላጊው ከሃን ቁምፊዎች ጋር ለጽሑፍ `zh` ይመልሳል እና ምንም kana; ያለበለዚያ የትኛውንም `it`፣ `pt-BR`፣ `es`፣ `de`፣ `fr`፣ `ru`፣ `ja`፣ `hu` እና `id` በጣም ፍንጭ ይመልሳል፣ እና `en` የትኛውም — ጽሁፍ የማይዛመድ ከሆነ እንግሊዘኛ ያገኛል፣ በጭራሽ `defaultLanguage`፣ እና `vi` በጭራሽ አይታወቅም ምንም እንኳን ዘይቤዎች ጽሑፍ `vi` ። ጥያቄው የሰው ተጠቃሚ ጽሑፍ ከሌለው ወይም `autoDetect` ጠፍቶ፣ `defaultLanguage` ተፈጻሚ ይሆናል፣ ከዚያ እንግሊዝኛ። በ `languageConfig.enabled` ጠፍቶ፣ ቋንቋው እንግሊዝኛ — ነው፣ የማመቂያ ጥምር ለጥያቄው እስካልተተገበረ ድረስ (ለጥያቄው ማዞሪያ ጥምር የተመደበ ጥምር፣ ወይም ነባሪው መጭመቂያ ጥምር chatCore አብሮ ለተሰራው ለተደረደረ የቧንቧ መስመር ተመልሶ ይወድቃል)፡ ጥምር መተግበር ለጥያቄው `languageConfig.enabled` ያበራል እና `defaultLanguage` ከኮምቦው የቋንቋ ጥቅሎች ያዘጋጃል፣ ካልሆነ የተቀመጠበት የቋንቋ እሽግ (የተቀመጠው ጥቅል ከሆነ) የ combo የመጀመሪያ ጥቅል፣ ወደ `en` በነባሪነት የተቀመጠው) የተቀመጠ `autoDetect` (በነባሪ) አሁንም ተፈጻሚ ይሆናል። የ Caveman ግቤት ሞተር የደንብ-ጥቅል ቋንቋውን በተለየ መልኩ — በጽሑፍ ክፍል ይመርጣል እና በራስ-አግኝቶ ጠፍቶ በ `enabledPacks` ላይ ተዘግቷል።
 
 × ቋንቋ ማትሪክስ በ `tests/unit/compression/output-styles-i18n-matrix.test.ts` ተሰክቷል፡ እያንዳንዱ ካታሎግ ዘይቤ በፈተናው `BASELINE_LANGUAGES` ውስጥ መግባት ያስፈልገዋል። የአካባቢ-ጋቴድ ያልሆነ ዘይቤ pt-BR ትርጉም መላክ አለበት (አካባቢያዊ-gated `terse-cjk` ከዚህ ህግ ነፃ ነው) በ `KNOWN_ENGLISH_ONLY` ውስጥ ካልተዘረዘረ በስተቀር፣ ምንም አይነት ትርጉም የሌላቸው ቅጦች ብቻ ሊይዝ ይችላል — ምንም አይነት ትርጉም ያለው የተዘረዘረ ዘይቤ ፈተናውን ወድቋል። እና አንድ ስታይል `BASELINE_LANGUAGES` መግቢያው የዘረዘረውን ቋንቋ ሲያጣ ፈተናውን ይወድቃል። ቅጥ ለመጨመር [EXTENDING_COMPRESSION.md](./EXTENDING_COMPRESSION.md#adding-an-output-style) ን ይመልከቱ።
 
 ### የመሳሪያ ውጤት መጨናነቅ
 
-`compressToolResult()` በ `open-sse/services/compression/toolResultCompressor.ts` የመሳሪያ ውጤት ጽሑፍን ይጭናል።** 5 ስልቶች** . በዚህ ቅደም ተከተል ይሞክራቸዋል፣ እና ቼኩ ከይዘቱ ጋር የሚዛመድ የመጀመሪያው የነቃ ስልት ውጤቱን ይወስናል፡
+`compressToolResult()` በ `open-sse/services/compression/toolResultCompressor.ts` የመሳሪያ ውጤት ጽሑፍን ይጭናል።** 5 ስልቶች** . በዚህ ቅደም ተከተል ይሞክራቸዋል፣ እና የመጀመሪያው የነቃ ስልት ከይዘቱ ጋር የሚዛመድበትን ውጤት ይወስናል፡
 
-1. **`fileContent`** የ 3 ወይም ከዚያ በላይ መስመሮች ይዘት ቢያንስ አንድ መስመር፣ መሪ መግባቱን ችላ በማለት በ `import `፣ `export `፣ `function `፣ `class `፣ `const `፣ `let `፣ `var ` ወይም `return ` (ቁልፍ ቃሉ እና ቦታ) ፣ ወይም በ `if`፣ `for` ወይም `while` በ `(` ወይም ` (` የተከተለ ፣ መካከለኛው 2 እና የመጨረሻ 2 ያለው።
+1. **`fileContent`**: content of 3 or more lines in which at least one line, ignoring leading indentation, starts with `import`, `export`, `function`, `class`, `const`, `let`, `var` or `return` (the keyword plus a space), or with `if`, `for` or `while` followed by `(` or a space followed by `(`, keeps its first 20 and last 5 lines, with the elided middle marked.
 2. **`grepSearch`** : ቅርጹ ቢያንስ አንድ መስመር ያለው ይዘት `<path>:<digits>:`, ከመጀመሪያው ኮሎን በፊት ያለው ጽሑፍ ምንም ነጭ ቦታ የሌለው, እነዚያን መስመሮች ብቻ የሚይዝ, ቢበዛ 30, ተጨማሪ ተጨማሪ ግጥሚያዎች እና የተጣጣሙ ፋይሎች ዝርዝር ይቆጥራሉ; ሁሉም ሌላ መስመር ተጥሏል. ስልቱን ለመቀስቀስ አንድ እንደዚህ አይነት መስመር በቂ ነው፣ ስለዚህ እንደ `12:30:45` ባሉ የጊዜ ማህተም የሚጀምር የምዝግብ ማስታወሻ መስመርም ይቆጥራል።
 3. **`shellOutput`** : የ ANSI CSI ቅደም ተከተል የያዘ (`ESC[` ከዚያም አሃዞች ወይም ሴሚኮሎን ከዚያም ፊደል፣ እንደ ቀለም ኮድ) ወይም `$` ተከትሎ በጽሁፉ ውስጥ የትኛውም ቦታ ላይ ነጭ ቦታ ያለው ውፅዓት እነዚያን ቅደም ተከተሎች ያጣል (ሌሎች ማምለጫዎች፣ እንደ `ESC[?25l` ወይም የ OSC መስኮት ርዕስ ቅደም ተከተል ተቀምጠዋል) እና የመጨረሻዎቹን 50 መስመሮች ያቆያል፣ መስመርም ተደገመ። ይህ ቼክ `json` እና `errorMessage` በፊት ስለሚሄድ፣ `shellOutput` በሚበራበት ጊዜ JSON ወይም የስህተት ውፅዓት እንደዚህ አይነት `$` ያለው በጭራሽ አይደርስባቸውም።
-4. **`json`**: a JSON payload over 2,000 characters that starts with `{` or `[` (after optional whitespace) and parses is summarized: an array of more than 7 items keeps its first 5 and last 2 items and its total count, and an object keeps its first 20 keys, with each nested object or array value replaced by a `{…N keys}` placeholder (for an array, N is its length) and a `_remaining_<N>_keys` marker counting the keys dropped past the first 20. Scalar values are copied whole, so an object of 20 keys or fewer with no nested values is only re-indented — a minified one gains characters and stays unchanged.
-5. **`errorMessage`** : በየትኛውም ቦታ እና በማንኛውም የፊደል መያዣ, `error:`, `error ` (በቦታ የተከተለው ቃል, እንደ `no error found`), `[error]`, `exception:`, `exception `, `[exception]` ወይም `traceback` የመጀመሪያውን መስመር, ቀጣዩን 10 መስመሮችን እና የመጨረሻውን 3 ይይዛል, በመካከላቸው ባሉ መስመሮች ምትክ `… [N frames elided] …` ምልክት ያለው. ምልክት ማድረጊያው የሚመጣው ከ13 በላይ መስመሮች የመጀመሪያውን መስመር ሲከተሉ ብቻ ነው፣ ስለዚህ የ14 መስመሮች ወይም ከዚያ ያነሰ የስህተት ውጤት አያጥርም (በ12 ወይም 13 መስመር የመጨረሻዎቹ 3 ተደጋጋሚ መስመሮች ቀደም ብለው ተቀምጠዋል)።
+4. **`json`** ፦ JSON ከ2,000 ቁምፊዎች በላይ የሚጫነው በ `{` ወይም `[` የሚጀምር (ከአማራጭ ነጭ ቦታ በኋላ) እና መተንተን ተጠቃሏል፡ ከ 7 በላይ እቃዎች ድርድር የመጀመሪያውን 5 እና የመጨረሻ 2 እቃዎችን እና አጠቃላይ ቁጥሩን ያቆያል እና እቃው የመጀመሪያውን 20 ቁልፎችን ይይዛል በእያንዳንዱ ጎጆ እቃ ወይም የድርድር እሴት ይተካዋል እና በ `{…N keys}` ይተካዋል `_remaining_<N>_keys` ማርከር ቁልፎቹን መቁጠር ከመጀመሪያው 20 በላይ ተጥሏል። ስኩላር እሴቶች ሙሉ በሙሉ ይገለበጣሉ፣ ስለዚህ 20 ቁልፎች ወይም ከዚያ ያነሰ ነገር ያለ ምንም የጎጆ እሴት እንደገና ገብቷል — አንድ የተቀነሰ ሰው ቁምፊዎችን ያገኛል እና ሳይለወጥ ይቆያል።
+5. **`errorMessage`** በየትኛውም ቦታ እና በማንኛውም የፊደል መያዣ ውስጥ `error:`፣ `error` (በቦታ የተከተለው ቃል ፣ እንደ `no error found`) ፣ `[error]`፣ `exception:`፣ `exception` በቦታ ፣ `[exception]` ወይም `traceback` የመጀመሪያውን መስመር ፣ ቀጣዩን 10 መስመሮችን እና የመጨረሻውን 3 ይይዛል ፣ በመካከላቸው ባሉት መስመሮች ምትክ `… [N frames elided] …` ምልክት ያለው። ምልክት ማድረጊያው የሚመጣው ከ13 በላይ መስመሮች የመጀመሪያውን መስመር ሲከተሉ ብቻ ነው፣ ስለዚህ የ14 መስመሮች ወይም ከዚያ ያነሰ የስህተት ውጤት አያጥርም (በ12 ወይም 13 መስመር የመጨረሻዎቹ 3 ተደጋጋሚ መስመሮች ቀደም ብለው ተቀምጠዋል)።
 
 አንድ ስትራቴጂ ከተመሳሰለ በኋላ፣ ምንም እንኳን ምንም የማያድን፣ የኋለኞቹ ስልቶች አልተሞከሩም። የማዛመጃው ስልት ምንም የሚገመቱ ምልክቶችን ( ÷ 4 ርዝመት፣ የተጠቀለለ) — ለምሳሌ ኮድ መሰል ፋይል 25 መስመር ወይም ከዚያ ያነሰ፣ ወይም JSON ድርድር ከ2,000 በላይ ቁምፊዎች ያለው 7 ንጥሎች ወይም ያነሰ — የጥቃት ሞተሩ ዋናውን የመሳሪያውን ውጤት ያስቀምጣል፡ ሁለቱም ደዋዮች (`compressAggressive()` እና `compressAnthropicToolResultBlock()`) አሁንም `compressToolResult()` `saved` በታች ይሆናሉ። የስትራቴጂው ውጤት. የመሳሪያ-ውጤት ደረጃ የመጨረሻው ቃል አይደለም፡የኤንጂኑ መውደቅ ማጠቃለያ አሁንም `tool` ወይም `function` መልእክትን ከ8,192 ቁምፊዎች (`maxTokensPerMessage`, 2,048, times 4) ማሳጠር ይችላል።
 
@@ -531,7 +512,7 @@ Input (1000 tokens)
 
 #### መቼ መጠቀም
 
-ለተደራራቢ ሁነታ ተጠቀም ለ፡-
+የተቆለለ ሁነታን ተጠቀም ለ፡-
 
 - መሣሪያ-ከባድ የሥራ ፍሰቶች (ወኪል ኮድ ማድረግ፣ ምርምር)
 - ወጪ ቆጣቢ ባች ሂደት

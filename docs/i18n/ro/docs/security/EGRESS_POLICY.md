@@ -4,13 +4,15 @@
 
 ---
 
-> **Fixați traficul de ieșire la o singură familie IP — `auto`, `ipv4` sau `ipv6` — pentru fiecare proxy, astfel încât o ieșire exclusiv IPv6 să nu revină niciodată în mod neobservat la IPv4.**
+> **Fixați traficul de ieșire la o singură familie IP — `auto`, `ipv4` sau `ipv6` — per proxy, astfel încât o ieșire IPv6-only nu se scurge niciodată înapoi în IPv4.**
 
-> **Sursa de referință:** `open-sse/utils/proxyFamily.ts`, `open-sse/utils/proxyDispatcher.ts`, `open-sse/utils/proxyFetch.ts`, `open-sse/utils/socksConnectorWithFamily.ts`, `open-sse/utils/proxyFamilyResolve.ts`, `src/shared/validation/schemas.ts`, `src/lib/db/proxies.ts`, `src/lib/db/upstreamProxy.ts`, `src/lib/db/migrations/099_proxy_family.sql`
+<!-- -->
 
-OmniRoute permite fiecărui proxy să aibă o **directivă privind familia de adrese pentru traficul de ieșire**. În mod implicit, sistemul de operare alege IPv4 sau IPv6 (dual-stack, „Happy Eyeballs”). Când setați directiva la `ipv4` sau `ipv6`, OmniRoute fixează fiecare conexiune prin acel proxy la familia aleasă și **eșuează în mod închis**, în loc să revină la cealaltă familie.
+> **Sursa adevărului:** `open-sse/utils/proxyFamily.ts`, `open-sse/utils/proxyDispatcher.ts`, `open-sse/utils/proxyFetch.ts`, `open-sse/utils/socksConnectorWithFamily.ts`, `open-sse/utils/proxyFamilyResolve.ts`, `src/shared/validation/schemas.ts`, `src/lib/db/proxies.ts`, `src/lib/db/upstreamProxy.ts`, `src/lib/db/migrations/099_proxy_family.sql`
 
-Această pagină documentează ce este directiva, de ce există, unde o configurați și cum o rezolvă componenta de execuție.
+OmniRoute permite fiecărui proxy să poarte un** adresa-directiva de ieșire a familiei** . În mod implicit, OS alege IPv4 sau IPv6 (dual-stack, „Happy Eyeballs”). Când setați directiva la `ipv4` sau `ipv6`, OmniRoute fixează fiecare conexiune prin acel proxy la familia aleasă și** eșuează închis** mai degrabă decât să revină la cealaltă familie.
+
+Această pagină documentează ce este directiva, de ce există, unde o configurați și cum o rezolvă runtime.
 
 ---
 

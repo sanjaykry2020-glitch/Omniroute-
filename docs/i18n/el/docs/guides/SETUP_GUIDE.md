@@ -60,6 +60,8 @@ PORT=20128 DASHBOARD_PORT=20129 NEXT_PUBLIC_BASE_URL=http://localhost:20129 npm 
 
 > **Windows σημείωση:** Από προεπιλογή, OmniRoute χρησιμοποιεί `%APPDATA%\omniroute` όταν ο κατάλογος `%USERPROFILE%\.omniroute` παλαιού τύπου δεν υπάρχει. Ρυθμίστε `DATA_DIR` για να επιλέξετε μια διαφορετική τοποθεσία καταλόγου δεδομένων.
 
+<!-- -->
+
 > **Σημείωμα:** `npm install` δημιουργεί αυτόματα `.env` από `.env.example` στην πρώτη εκτέλεση. Οι επόμενες εγκαταστάσεις δεν θα αντικαταστήσουν ένα υπάρχον `.env`, επομένως οι προσαρμογές διατηρούνται. Για εκ νέου εμφάνιση, διαγράψτε `.env` πριν από την επανεκτέλεση.
 
 ### Docker
@@ -145,7 +147,7 @@ omniroute providers validate
 ### 1) Συνδέστε παρόχους και δημιουργήστε κλειδί API
 
 1. Ανοίξτε το Dashboard → `Providers` και συνδέστε τουλάχιστον έναν πάροχο (κλειδί OAuth ή API ).
-2. Ανοίξτε το Dashboard → `Endpoints` και δημιουργήστε ένα κλειδί API.
+2. Ανοίξτε τον πίνακα ελέγχου → `Endpoints` και δημιουργήστε ένα κλειδί API.
 3. (Προαιρετικό) Ανοίξτε το Dashboard → `Combos` και ορίστε την εναλλακτική σας αλυσίδα.
 
 ### 2) Σημαδέψτε το Εργαλείο Κωδικοποίησής σας
@@ -164,6 +166,8 @@ Models URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
 Chat URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
 Ollama Tags URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
 ```
+
+Το αρχείο καταγραφής αιτημάτων και το ιστορικό χρήσης αποθηκεύουν αυτές τις διαδρομές με `[redacted]` στη θέση του κλειδιού. Ένας αντίστροφος διακομιστής μεσολάβησης ή ένα αρχείο καταγραφής πρόσβασης μπροστά από το OmniRoute εξακολουθεί να βλέπει το πλήρες URL, επομένως προτιμήστε την κεφαλίδα `Authorization` όποτε μπορεί να τη στείλει ο επεξεργαστής.
 
 Λειτουργεί με Claude Code, Codex CLI, Cursor, Cline, OpenClaw, OpenCode και SDKs συμβατό με OpenAI.
 
@@ -223,7 +227,7 @@ npm run test:protocols:e2e
 
 **Κωδικός Claude :**
 
-Ο κώδικας Claude συνδέεται μέσω HTTP, ο οποίος `omniroute --mcp` (stdio) δεν ξεκινά. Η μεταφορά HTTP είναι απενεργοποιημένη από προεπιλογή: ενεργοποιήστε την πρώτα στον τρέχοντα διακομιστή. Όταν η σύνδεση στον πίνακα εργαλείων είναι ενεργοποιημένη, ένα αίτημα χωρίς διαπιστευτήριο λαμβάνει `401`, οπότε περάστε ένα κλειδί API που περιέχει `mcp:connect` (ή `manage`). ένα κλειδί χωρίς `manage`/`admin` χρειάζεται επίσης το εύρος κάθε εργαλείου (βλ. [MCP Server → MCP toolscopes](../frameworks/MCP-SERVER.md#mcp-tool-scopes) ).
+Ο κώδικας Claude συνδέεται μέσω HTTP, ο οποίος `omniroute --mcp` (stdio) δεν ξεκινά. Η μεταφορά HTTP είναι απενεργοποιημένη από προεπιλογή: ενεργοποιήστε την πρώτα στον τρέχοντα διακομιστή. Όταν είναι ενεργοποιημένη η σύνδεση στον πίνακα εργαλείων, ένα αίτημα χωρίς διαπιστευτήριο λαμβάνει `401`, οπότε περάστε ένα κλειδί API που κρατά `mcp:connect` (ή `manage`). ένα κλειδί χωρίς `manage`/`admin` χρειάζεται επίσης το εύρος κάθε εργαλείου (βλ. [MCP Server → MCP toolscopes](../frameworks/MCP-SERVER.md#mcp-tool-scopes) ).
 
 ```bash
 omniroute mcp enable --transport streamable-http
@@ -254,7 +258,7 @@ claude mcp add --transport http omniroute http://localhost:20128/api/mcp/stream 
 
 Το κλειδί ταξιδεύει ως `Authorization: Bearer <api-key>` (δείτε [MCP Server → Απομακρυσμένη πρόσβαση](../frameworks/MCP-SERVER.md#remote-access-manage-scope-bypass) για απομακρυσμένους κεντρικούς υπολογιστές· ένα απομακρυσμένο κλειδί χρειάζεται `mcp:connect` συν τα πεδία read/write του).
 
-**Πλήρης τεκμηρίωση MCP :** [Διακομιστής MCP README](../../open-sse/mcp-server/README.md) — 110 εργαλεία, ρυθμίσεις παραμέτρων IDE, πελάτες Python/TS/Go. Αναφορά χειριστή για τα εργαλεία συμπίεσης CCR/dedup (δείκτες, προαπαιτούμενα, πεδία ανά εργαλείο, σελιδοποίηση ανάκτησης, διαγνωστικά): [Μηχανές συμπίεσης → Προαπαιτούμενα / οδηγός χειριστή](../compression/COMPRESSION_ENGINES.md#prerequisites--operator-guide-ccr--session-dedup).
+**Πλήρης τεκμηρίωση MCP :** [Διακομιστής MCP Εργαλεία README](../../open-sse/mcp-server/README.md) —, ρυθμίσεις παραμέτρων IDE, πελάτες Python/TS/Go. Αναφορά χειριστή για τα εργαλεία συμπίεσης CCR/dedup (δείκτες, προαπαιτούμενα, πεδία ανά εργαλείο, σελιδοποίηση ανάκτησης, διαγνωστικά): [Μηχανές συμπίεσης → Προαπαιτούμενα / οδηγός χειριστή](../compression/COMPRESSION_ENGINES.md#prerequisites--operator-guide-ccr--session-dedup).
 
 ### Ρύθμιση A2A (Πρωτόκολλο Agent-to-Agent)
 
@@ -359,49 +363,49 @@ export npm_config_fund=false
 export npm_config_audit=false
 
 do_build() {
-	local _gyp_arch
-	case "$XBPS_TARGET_MACHINE" in
-		aarch64*) _gyp_arch=arm64 ;;
-		armv7*|armv6*) _gyp_arch=arm ;;
-		i686*) _gyp_arch=ia32 ;;
-		*) _gyp_arch=x64 ;;
-	esac
+  local _gyp_arch
+  case "$XBPS_TARGET_MACHINE" in
+    aarch64*) _gyp_arch=arm64 ;;
+    armv7*|armv6*) _gyp_arch=arm ;;
+    i686*) _gyp_arch=ia32 ;;
+    *) _gyp_arch=x64 ;;
+  esac
 
-	NODE_ENV=development npm ci --ignore-scripts
-	npm run build
-	cp -r .next/static .next/standalone/.next/static
-	[ -d public ] && cp -r public .next/standalone/public || true
+  NODE_ENV=development npm ci --ignore-scripts
+  npm run build
+  cp -r .next/static .next/standalone/.next/static
+  [ -d public ] && cp -r public .next/standalone/public || true
 
-	local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
-	(cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
+  local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
+  (cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
 
-	local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
-	mkdir -p "$_bs3_release"
-	cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
+  local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
+  mkdir -p "$_bs3_release"
+  cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
 
-	rm -rf .next/standalone/node_modules/@img
+  rm -rf .next/standalone/node_modules/@img
 
-	for _mod in pino-abstract-transport split2 process-warning; do
-		cp -r "node_modules/$_mod" .next/standalone/node_modules/
-	done
+  for _mod in pino-abstract-transport split2 process-warning; do
+    cp -r "node_modules/$_mod" .next/standalone/node_modules/
+  done
 }
 
 do_check() {
-	npm run test:unit
+  npm run test:unit
 }
 
 do_install() {
-	vmkdir usr/lib/omniroute/.next
-	vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
+  vmkdir usr/lib/omniroute/.next
+  vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
 
-	for _d in \
-		.next/standalone/.next/server/app/dashboard \
-		.next/standalone/.next/server/app/dashboard/settings \
-		.next/standalone/.next/server/app/dashboard/providers; do
-		touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
-	done
+  for _d in \
+    .next/standalone/.next/server/app/dashboard \
+    .next/standalone/.next/server/app/dashboard/settings \
+    .next/standalone/.next/server/app/dashboard/providers; do
+    touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
+  done
 
-	cat > "${WRKDIR}/omniroute" <<'EOF'
+  cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
 export PORT="${PORT:-20128}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
@@ -409,11 +413,11 @@ export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
 exec node /usr/lib/omniroute/.next/standalone/server.js "$@"
 EOF
-	vbin "${WRKDIR}/omniroute"
+  vbin "${WRKDIR}/omniroute"
 }
 
 post_install() {
-	vlicense LICENSE
+  vlicense LICENSE
 }
 ```
 

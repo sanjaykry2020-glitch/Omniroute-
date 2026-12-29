@@ -6,11 +6,13 @@
 
 > **TL;DR** — amri tatu, mwisho mmoja wa ndani, ada ya kila mwezi ya sifuri. Hakuna malipo SaaS, hakuna kutengwa kwa wapangaji wengi, hakuna hop ya usindikaji wa haraka iliyopangishwa. Vidokezo vyako huenda moja kwa moja kwa mtoa huduma unayemchagua.
 
+<!-- -->
+
 > **Toleo dokezo:** mtiririko huu unatumika kutoka** v3.8.51** juu. Faili mbili inazotumia (`docker-compose.selfhost.yml` na `.env.selfhost.example`) haziko katika v3.8.50 au lebo yoyote ya awali. Kwenye v3.8.50, tumia [mtiririko wa kontena moja `docker run` kwenye Mwongozo Docker](../guides/DOCKER_GUIDE.md#quick-run) badala yake.
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env      # then edit the 2 lines marked "EDIT ME"
@@ -47,11 +49,11 @@ Hakuna mnyororo wa zana za ujenzi, hakuna Njia, hakuna git clone inayohitajika: 
 
 ## Hatua ya 1 — Sanidi (dakika 1)
 
-Pakua faili mbili za mwenyeji binafsi kwenye saraka tupu, iliyobandikwa kwenye lebo ya kutolewa, na uunde `.env` yako kutoka kwa kiolezo:
+Pakua faili mbili za mwenyeji wa kibinafsi kwenye saraka tupu na uunde `.env` yako kutoka kwa kiolezo. Tawi la `main` linashikilia toleo jipya zaidi:
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env
@@ -84,7 +86,7 @@ Vigezo vingine (`DASHBOARD_PORT`, `API_PORT`, `LIVE_WS_PORT`, `OMNIROUTE_MEMORY_
 docker compose -f docker-compose.selfhost.yml up -d
 ```
 
-Huvuta `cheaperinference/omniroute:latest` (zao nyingi AMD64 + ARM64, ~ 530 MB imebanwa) na `redis:8.8.5-alpine`, huanza zote mbili, na kusubiri Redis kuwa na afya kabla ya programu kuwasha.
+Huvuta `cheaperinference/omniroute:latest` (zao nyingi AMD64 + ARM64, ~ 530 MB imebanwa) na `redis:8.8.6-alpine`, huanza zote mbili, na kusubiri Redis kuwa na afya kabla ya programu kuwasha.
 
 ### Hatua ya 3 — Thibitisha (sek. 30)
 
@@ -184,15 +186,21 @@ Kwa TLS / kikoa, endesha Caddy au Traefik mbele na uache `APP_BIND_HOST` kwa `12
 
 - **Data dir** : `./data` (imefungwa kwa `/app/data`). SQLite DBs, uhamaji, ufuatiliaji na funguo zote za watoa huduma zilizosimbwa huishi hapa.
 - **Hifadhi rudufu** : Hifadhi rudufu otomatiki SQLite imewashwa kwa chaguo-msingi (`DISABLE_SQLITE_AUTO_BACKUP` haijawekwa → imewezeshwa). Kwa muhtasari wa mwongozo:
+
   ```bash
   ./bin/snapshot-data.sh
   ```
+
   Rejesha na `./bin/restore-data.sh`.
+
 - **Weka upya nenosiri la dashibodi** :
+
   ```bash
   docker exec -it omniroute node bin/reset-password.mjs
   ```
+
 - **Weka upya sera** (routing/failover/quota kwa chaguo-msingi za kiwanda):
+
   ```bash
   docker exec -it omniroute node bin/restore-policies.sh
   ```
@@ -204,7 +212,7 @@ Kwa TLS / kikoa, endesha Caddy au Traefik mbele na uache `APP_BIND_HOST` kwa `12
 <details>
 <summary><code>cp: cannot stat '.env.selfhost.example': No such file or directory</code></summary>
 
-Faili za mwenyeji binafsi haziko kwenye saraka yako ya sasa. Pakua kwanza (tazama [Hatua ya 1](#step-1--configure-1-min) ); zinasafirisha kutoka v3.8.51 na kuendelea, kwa hivyo URLs iliyobandikwa tag haipo kwa v3.8.50 au mapema zaidi. Kwenye v3.8.50 tumia [mtiririko `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
+Faili za mwenyeji binafsi haziko kwenye saraka yako ya sasa. Zipakue kwanza (tazama [Hatua ya 1](#step-1--configure-1-min) ). Ni za v3.8.51 na baadaye. Kwenye v3.8.50 tumia [mtiririko wa `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
 </details>
 
 <details>
@@ -248,8 +256,8 @@ Inua `OMNIROUTE_MEMORY_MB` katika `.env` (km `4096`), kisha `docker compose -f d
 Njia mbili za kuirekebisha, bila kubadilisha chaguo-msingi iliyoandikwa:
 
 - **mwenyeji `chown`** kwa mtumiaji wa kontena ili kifungo cha kufunga kiweze kuandikwa. Picha inaendeshwa kama mtumiaji wa `node` (UID/GID 1000): `sudo chown -R 1000:1000 ./data`.
-- **Jijumuishe kwa sauti inayodhibitiwa na Doka** badala ya bind mount: in `docker-compose.selfhost.yml`, toa maoni kwa mstari wa `- ./data:/app/data` na uondoe maoni mbadala `- omniroute-data:/app/data` chini yake, pamoja na ingizo la `omniroute-data:` chini ya kiwango cha juu `volumes:`. Kumbuka kuwa hii inabadilika mahali data yako inaishi:
-  - sauti mpya iliyopewa jina inaanza** tupu** — kwenye usakinishaji uliopo, nakili `./data` ndani yake kwanza, au OmniRoute itaanza kama mfano mpya;
+- **Jijumuishe kwa sauti inayodhibitiwa na Docker** badala ya bind mount: in `docker-compose.selfhost.yml`, toa maoni kwa mstari wa `- ./data:/app/data` na uondoe maoni mbadala `- omniroute-data:/app/data` chini yake, pamoja na ingizo la `omniroute-data:` chini ya kiwango cha juu `volumes:`. Kumbuka kuwa hii inabadilika mahali data yako inaishi:
+  - sauti mpya iliyopewa jina huanza** tupu** — kwenye usakinishaji uliopo, nakili `./data` ndani yake kwanza, au OmniRoute itaanza kama mfano mpya;
   - `bin/snapshot-data.sh` na `bin/restore-data.sh` read/write `./data` kwenye mwenyeji moja kwa moja, kwa hivyo hawataona yaliyomo kwenye kiasi kilichotajwa isipokuwa ukiihifadhi kando, kwa mfano:
 
     ```bash
@@ -263,13 +271,13 @@ Njia mbili za kuirekebisha, bila kubadilisha chaguo-msingi iliyoandikwa:
 <summary>Watoa huduma za vidakuzi vya wavuti (Gemini Web, Claude Turnstile) wanashindwa na
 <code>Executable doesn't exist at .../ms-playwright/chromium</code></summary>
 
-Picha `base` inasafirishwa bila Chromium. Utungaji wa mwenyeji binafsi hutumia picha `base` iliyochapishwa. Kwa watoa huduma za vidakuzi vya wavuti, badilisha hadi utunzi kamili na wasifu wa `web` (ambao hufunga Playwright/Chromium):
+Picha `base` inasafirishwa bila Chromium. Utungaji wa mwenyeji binafsi hutumia picha `base` iliyochapishwa. Kwa watoa huduma za vidakuzi vya wavuti, badilisha hadi utunzi kamili na wasifu wa `web` (ambao hujumuisha Playwright/Chromium):
 
 ```bash
 docker compose --profile web up -d
 ```
 
-Angalia [DOCKER_GUIDE — Maelezo Mafupi Yanayopatikana](../guides/DOCKER_GUIDE.md#available-profiles).
+Angalia [DOCKER_GUIDE — Wasifu Unaopatikana](../guides/DOCKER_GUIDE.md#available-profiles).
 </details>
 
 <details>

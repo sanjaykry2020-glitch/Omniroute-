@@ -32,7 +32,7 @@ Ti ponudniki imajo v revidiranem katalogu ponavljajočo se pot brez ključa ali 
 
 ### Dotacije za prijavo in krediti za posamezne ponudnike
 
-Ti ponudniki ponujajo nepovratna sredstva za registracijo ali promocijske kredite, odvisno od njihovih pravil o upravičenosti. Kot je bilo preverjeno 8. 10. 2026, [določanje cen Cerebras](https://www.cerebras.ai/pricing) zahteva način plačila za enkratni dobropis v višini 5 USD, ki poteče po 30 dneh; ne gre za ponavljajočo se kvoto žetonov. [Omejitve stopnje Gemini](https://ai.google.dev/gemini-api/docs/rate-limits) se razlikujejo glede na projekt, model in stopnjo, zato se ne pretvorijo v zajamčeno mesečno dotacijo žetona.
+Ti ponudniki ponujajo nepovratna sredstva za registracijo ali promocijske kredite, v skladu s svojimi pravili o upravičenosti. Kot je bilo preverjeno 8. 10. 2026, je [za določanje cen Cerebras](https://www.cerebras.ai/pricing) potrebno plačilno sredstvo za enkratni dobropis v višini 5 USD, ki poteče po 30 dneh; ne gre za ponavljajočo se kvoto žetonov. [Omejitve stopnje Gemini](https://ai.google.dev/gemini-api/docs/rate-limits) se razlikujejo glede na projekt, model in stopnjo, zato se ne pretvorijo v zajamčeno mesečno dotacijo žetona.
 
 | Ponudnik      | Brezplačni krediti                                                                           | Modeli                      | Kako pridobiti                                                          |
 | ------------- | -------------------------------------------------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------- |
@@ -45,8 +45,8 @@ Ti ponudniki ponujajo nepovratna sredstva za registracijo ali promocijske kredit
 
 Ti ponudniki imajo** brezplačne stopnje** s posebnimi omejitvami:
 
-| Ponudnik                         | Brezplačna omejitev                                                                             | Modeli                                | Najboljše za |
-| -------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------- | ------------ |
+| Ponudnik                         | Brezplačna omejitev                                                                             | Najboljše za                          |
+| -------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------- |
 | **modeli GitHub**                | Revidirane skupne ocene ~ 18M tokens/month                                                      | Široko vrednotenje modela             |
 | **Objem obraza**                 | Majhen ponavljajoči se mesečni sklad                                                            | Poskusi in raznolikost modelov        |
 | **brezplačni modeli OpenRouter** | Skupni bazen, omejen na zahteve; opcijsko enkratno doplačilo poveča ponavljajoče se nadomestilo | Širok nadomestni katalog              |

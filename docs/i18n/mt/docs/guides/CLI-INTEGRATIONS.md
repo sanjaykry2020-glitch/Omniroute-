@@ -10,13 +10,12 @@ OmniRoute jibgħat familja ta’ kmandi `setup-*` li jikkonfiguraw kodifikazzjon
 
 Il-katalgu u l-kmandi tal-awtomazzjoni jkopru settijiet differenti ta’ għodod:
 
-| Wiċċ                           | Għadd            | Xi jfisser                                                                                                                           |
-| ------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Katalogu tal-għodda            | 39               | Għodod u aġenti ta 'kodifikazzjoni dokumentati, inklużi integrazzjonijiet manwali u IDE                                              |
-| `omniroute setup-omp`          | Oh My Pi (`omp`) | `~/.omp/agent/models.yml` (`providers.omniroute`, key via env-var NAME) + optional `modelRoles` merge into `~/.omp/agent/config.yml` | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup` | It-tnejn |
-| `omniroute run <target>`       | 8                | Tnedija adapters li jfornu l-endpoint, il-kredenzjali u l-mudell tal-mira                                                            |
-| `omniroute configure <target>` | 12               | Riċetti ta' konfigurazzjoni interattivi appoġġjati minn kmandi `setup-*`                                                             |
-| `setup-*` jikkmanda            | 16               | Kmandi tas-setup irreġistrati, inkluż is-setup tal-editur guided/manual                                                              |
+| Wiċċ                           | Għadd | Xi jfisser                                                                              |
+| ------------------------------ | ----- | --------------------------------------------------------------------------------------- |
+| Katalogu tal-għodda            | 39    | Għodod u aġenti ta 'kodifikazzjoni dokumentati, inklużi integrazzjonijiet manwali u IDE |
+| `omniroute run <target>`       | 8     | Tnedija adapters li jfornu l-endpoint, il-kredenzjali u l-mudell tal-mira               |
+| `omniroute configure <target>` | 12    | Riċetti ta' konfigurazzjoni interattivi appoġġjati minn kmandi `setup-*`                |
+| `setup-*` jikkmanda            | 16    | Kmandi tas-setup irreġistrati, inkluż is-setup tal-editur guided/manual                 |
 
 L-għadd jirrifletti l- [manifest tal-għodda](../../config/cli-tools-manifest.json) u [r-reġistru tal-kmand](../../bin/cli/commands/registry.mjs) fl-2026-11-17. Dħul fil-katalgu ma jimplikax adapter tal-varar. Ara l- [katalgu tal-għodda CLI](../reference/CLI-TOOLS.md) għall-inventarju sħiħ.
 
@@ -34,7 +33,7 @@ omniroute providers remove <connection-id> --yes
 
 Għall-iskripts, jippreferu `--credential-stdin` jew `--credential-env`; `--credential` jinżamm għal użu lokali kkontrollat. `providers remove` jeħtieġ `--yes` fuq terminal mhux interattiv, u l-ħames kmandi kollha jonoraw il-kuntest attiv jew l-għażliet globali `--base-url`/`--api-key`.
 
-Is-seletturi tal-fornituri jirrifjutaw prefissi, ismijiet jew ismijiet tal-fornituri ambigwi ID ; uża konnessjoni sħiħa ID meta diversi konnessjonijiet jaqblu. Oħloq u editja kmandi aqra l-konnessjoni salvata lura, u t-tneħħija tivverifika li ma tkunx aktar tinqara. Importazzjoni taqbeż par provider/name eżistenti. L-entrati importati ma jistgħux jegħlbu l-endpoint tal-ġestjoni, il-kuntest jew il-kredenzjali tal-ġestjoni fornuti liż CLI.
+Is-seletturi tal-fornituri jirrifjutaw prefissi, ismijiet jew ismijiet tal-fornituri ID ambigwi; uża konnessjoni sħiħa ID meta diversi konnessjonijiet jaqblu. Oħloq u editja kmandi aqra l-konnessjoni salvata lura, u t-tneħħija tivverifika li ma tkunx aktar tinqara. Importazzjoni taqbeż par provider/name eżistenti. L-entrati importati ma jistgħux jegħlbu l-endpoint tal-ġestjoni, il-kuntest jew il-kredenzjali tal-ġestjoni fornuti liż CLI.
 
 Għas-setup bażi ta' darba, miktuba bl-idejn taż-żewġ integrazzjonijiet l-aktar sinjuri, ara l-għaddasi fil-fond għal kull għodda:
 
@@ -67,6 +66,7 @@ Kull kmand jonora l-** kuntest attiv** (issettjat `omniroute connect`, ara [Remo
 | `omniroute setup-gemini`   | Gemini CLI (native Gemini API)      | `~/.gemini/settings.json` — awth għażla u mudell; ċavetta `~/.gemini/.env` —, għerq tas-server u ambjent Gemini                                                   | `--remote` `--context` `--api-key` `--model` `--yes` `--dry-run` `--port` `--gemini-home` `--settings-path` `--env-path`                   | It-tnejn         |
 | `omniroute setup-5dive`    | 5 dive (flotta tal-aġent)           | Xejn taht `$HOME` — jikteb 5dive** profil awth** (`/var/lib/5dive/auth-profiles/<name>/`) via `5dive agent auth set`; root-only, timxi fuq l-ospitanti tal-flotta | `--remote` `--api-key` `--model` `--auth-profile` `--agent` `--byo-provider` `--fivedive-bin` `--no-sudo` `--yes` `--dry-run` `--port`     | It-tnejn         |
 | `omniroute setup-whycodes` | WhyCodes                            | WhyCodes `config.toml` (`[providers.omniroute]` + `[default_model]`); mogħdija hija `$WHYCODES_HOME/config.toml` jew `~/.whycodes/config.toml`                    | `--remote` `--api-key` `--model` `--yes` `--dry-run` `--port` `--config-path`                                                              | It-tnejn         |
+| `omniroute setup-omp`      | Oh My Pi (`omp`)                    | `~/.omp/agent/models.yml` (`providers.omniroute`, key via env-var NAME) + optional `modelRoles` merge into `~/.omp/agent/config.yml`                              | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup`          | It-tnejn         |
 | `omniroute run <target>`   | Tnedija ta' runtime (ġeneriku)      | Xejn — spawn `claude`/`codex`/`aider`/`goose`/`opencode`/`qwen`/`gemini`/`whycodes` bl-env u l-args it-tajba; Qwen u Gemini jużaw dar iżolata temporanja          | `--remote` `--base-url` `--context` `--provider` `--model` `--api-key` `--api-key-env` `--dry-run` `--json` `--port` `--profile` `--token` | It-tnejn         |
 | `omniroute launch`         | Claude Code                         | Xejn — spawns `claude` ma `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` injettat                                                                                    | `--remote` `--api-key` `--token` `--profile` `--port`                                                                                      | It-tnejn         |
 | `omniroute launch <tool>`  | Kwalunkwe għodda li tista' titnieda | Xejn fil-konfigurazzjoni tiegħek stess: konfigurazzjoni għal kull tnedija f'dir temp privat, token tas-sessjoni                                                   | `--model` `--all-models` `--list` `--remote` `--port` `--api-key` `--profile` `--dry-run` `--json`                                         | It-tnejn         |
@@ -95,7 +95,7 @@ omniroute configure whycodes
 omniroute configure omp          # per-role model picker, then delegates to setup-omp
 ```
 
-`configure` bħalissa tiddelega għar-riċetti ttestjati għal `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes`, u `omp`. L-entrati tal-katalgu IDE biss, MITM u gwida biss jibqgħu `setup-*`/flussi manwali espliċiti u mhumiex ippreżentati bħala miri li jistgħu jiġu varati.
+`configure` bħalissa tiddelega għar-riċetti ttestjati għal `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes`, u `omp`. L-entrati tal-katalgu IDE biss, MITM u gwida biss jibqgħu flussi `setup-*` /manual espliċiti u mhumiex preżentati bħala miri li jistgħu jitniedu.
 
 > `setup-opencode` hija l** ħfief openai-kompatibbli** OpenCode integrazzjoni. Hemm ukoll integrazzjoni tal-plugin aktar sinjuri — `omniroute setup opencode` — li jinstalla `@omniroute/opencode-plugin`. Huma kmandi differenti; it-tabella ta' hawn fuq tiddokumenta `setup-opencode`.
 >

@@ -170,7 +170,7 @@ Bryd ændringer: Tilføj `BREAKING CHANGE:` footer eller `!` efter omfanget (f.e
 - [ ] Hvis `.env.example` ændres: `docs/reference/ENVIRONMENT.md` opdateret
 - [ ] Hvis en ny funktion har en UI: `docs/guides/USER_GUIDE.md` nævner den
 - [ ] Hvis ny funktion har API: `docs/reference/API_REFERENCE.md` + `docs/openapi.yaml` opdateret
-- [ ] Hvis ny funktion er et modul: dedikeret `docs/<MODULE>.md` eksisterer
+- [ ] Hvis ny funktion er et modul: dedikeret `docs/<MODULE>.md` findes
 - [ ] Hvis bryde ændring: `docs/guides/TROUBLESHOOTING.md` har migration note
 
 ### i18n
@@ -194,10 +194,10 @@ Bryd ændringer: Tilføj `BREAKING CHANGE:` footer eller `!` efter omfanget (f.e
 ### Udbyderkatalog (Zod-valideret)
 
 - [ ] `src/shared/constants/providers.ts` Zod skema gyldigt på indlæsningstidspunktet
-  - [ ] Alle udbydere har obligatoriske felter (`id`, `label`, `kind` osv.)
+  - [ ] Alle udbydere har obligatoriske felter (`id`, `label`, `kind`, osv.)
   - [ ] `freeNote` sørgede for nye gratis udbydere
   - [ ] OAuth -udbydere har `oauthConfig` registreret i `src/lib/oauth/constants/oauth.ts`
-- [ ] Hvis ny udbyder tilføjet: tilsvarende executor i `open-sse/executors/`
+- [ ] Hvis ny udbyder tilføjes: tilsvarende udfører i `open-sse/executors/`
 - [ ] Hvis ikke-OpenAI-format: oversætter i `open-sse/translator/`
 - [ ] Modeller registreret i `open-sse/config/providerRegistry.ts`
 - [ ] Enhedstest i `tests/unit/` cover udbyder klassificering og routing
@@ -214,7 +214,7 @@ Hvis `electron/` ændres:
 
 ### Byg layout
 
-Depotet bruger tre distinkte output-mapper — blander dem aldrig:
+Depotet bruger tre forskellige output-mapper — blander dem aldrig:
 
 | Vejviser  | Formål                                                | Sporet?          |
 | --------- | ----------------------------------------------------- | ---------------- |
@@ -234,7 +234,7 @@ npm run build:release
   └─ writes dist/BUILD_SHA       (HEAD sentinel)
 ```
 
-Kør NOT `npm run build` efterfulgt af en separat `npm run build:cli` for at implementere — brug `npm run build:release`, som udfører en ren genopbygning + sentinel i én kommando.
+Kør NOT `npm run build` efterfulgt af en separat `npm run build:cli` til udrulning af — brug `npm run build:release`, som udfører en ren genopbygning af + sentinel i én kommando.
 
 ### Artefaktvalidering
 
@@ -251,6 +251,7 @@ Kør NOT `npm run build` efterfulgt af en separat `npm run build:cli` for at imp
   - Åbner GitHub Release med ændringslog-body
   - Vedhæfter Electron installatører (hvis bygget)
 - [ ] Eller manuelt:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -294,7 +295,7 @@ Radar-meddelelsen er bevidst begået med `active: false`. Aktivering er en separ
 - [ ] Træn en krypteret transaktions-e-mail-levering med den godkendte sender/domain
 - [ ] Bevis sikkerhedskopieringsgendannelse og én overvåget, budgetbegrænset undersøgelseskørsel
 - [ ] Godkend BRL/PIX -gennemgangspolitikken, før du accepterer donationsbeviser
-- [ ] Aktiver kun offentlig checkout efter de foregående gates, og aktiver derefter den nye `news.json` ID
+- [ ] Aktiver kun offentlig udtjekning efter de foregående porte, og aktiver derefter den nye `news.json` ID
 - [ ] Bekræft, at hjemmebanneret bruger lokaliseret kopi, og at en ny ID dukker op igen, efter at en ældre ID er afvist
 
 ## Smoke-test af indlejrede tjenester (v3.8.4+)

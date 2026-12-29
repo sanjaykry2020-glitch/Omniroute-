@@ -4,184 +4,184 @@
 
 ---
 
-Web Cookie provayderlari OmniRoute’ga API kaliti o‘rniga mavjud brauzer seansingiz orqali AI xizmatidan foydalanish imkonini beradi. Ular veb-sayt orqali xizmatga kirish huquqiga ega bo‘lganingizda va OmniRoute ham ayni autentifikatsiyadan o‘tgan seansdan foydalanishini xohlaganingizda foydalidir.
+Web Cookie provayderlari OmniRoute API kaliti o‘rniga mavjud brauzer seansi orqali AI xizmatidan foydalanishga ruxsat beradi. Ular siz allaqachon uning veb-sayti orqali xizmatga kirish imkoniga ega bo'lsangiz va OmniRoute bir xil autentifikatsiya qilingan seansdan foydalanishni xohlasangiz foydali bo'ladi.
 
-API kaliti asosidagi provayderlardan farqli ravishda, Web Cookie provayderlari brauzeringiz veb-saytga yuboradigan hisob ma’lumotlari yordamida autentifikatsiyadan o‘tadi.
+API-kalit provayderlaridan farqli o'laroq, Web Cookie provayderlari brauzeringiz veb-saytga yuboradigan hisob ma'lumotlari yordamida autentifikatsiya qiladi.
 
 ---
 
-# Boshlashdan oldin
+## Boshlashdan oldin
 
-> **Muhim:** Hisob ma’lumotlarini har doim brauzeringizning cookie saqlash joyidan **emas**, balki **jonli tarmoq so‘rovidan** nusxalang.
+> **Muhim:** Hisob ma'lumotlarini har doim a dan nusxalash** jonli tarmoq so'rovi** ,** emas** brauzeringizning cookie fayllari xotirasidan.
 
-Ko‘plab autentifikatsiya muammolari cookie fayllarini noto‘g‘ri joydan nusxalash tufayli yuzaga keladi.
+Ko'pgina autentifikatsiya muammolari cookie-fayllarni noto'g'ri joydan nusxalash natijasida yuzaga keladi.
 
-## Cookie saqlash joyidan nusxalamang
+### Cookie xotirasidan NOT nusxasini oling
 
-Aksariyat brauzerlar saqlangan cookie fayllarini quyidagi joyda ko‘rsatadi:
+Ko'pgina brauzerlar saqlangan cookie-fayllarni quyidagi yo'llar bilan ochadi:
 
 ```
 DevTools
-→ Application (yoki Storage)
+→ Application (or Storage)
 → Cookies
 ```
 
-Bu cookie fayllari to‘g‘ri ko‘rinsa ham, ular quyidagicha bo‘lishi mumkin:
+Ushbu cookie-fayllar to'g'ri ko'rinsa-da, ular quyidagilar bo'lishi mumkin:
 
 - eskirgan
-- to‘liq bo‘lmagan
-- faqat autentifikatsiyadan o‘tgan so‘rovlarda yuboriladigan cookie fayllari mavjud bo‘lmagan
+- to'liqsiz
+- etishmayotgan cookie-fayllar faqat autentifikatsiya qilingan so'rovlar bo'yicha yuboriladi
 
-Bu qiymatlardan foydalanish, hatto ular yaroqli ko‘rinsa ham, autentifikatsiya xatolariga olib kelishi mumkin.
+Ushbu qiymatlardan foydalanish autentifikatsiya xatosiga olib kelishi mumkin, hatto ular yaroqli ko'rinadi.
 
-## Jonli so‘rovdan nusxalang
+### Jonli so'rovdan nusxa oling
 
-Buning o‘rniga muvaffaqiyatli so‘rovdagi cookie fayllaridan foydalaning:
+Buning o'rniga, muvaffaqiyatli so'rovdan cookie-fayllardan foydalaning:
 
 ```
 DevTools
 → Network
-→ Sahifani yangilang
-→ Chat yoki suhbat so‘rovini oching
+→ Refresh the page
+→ Open a chat or conversation request
 → Request Headers
 → Cookie
 ```
 
-`Cookie` so‘rov sarlavhasi brauzeringiz muvaffaqiyatli ishlatgan aniq autentifikatsiya ma’lumotlarini o‘z ichiga oladi.
+`Cookie` so'rovi sarlavhasi brauzeringiz muvaffaqiyatli ishlatgan aniq autentifikatsiya ma'lumotlarini o'z ichiga oladi.
 
-Aksariyat Web Cookie provayderlari uchun OmniRoute’ga aynan shu qiymatni kiritish kerak.
+Aksariyat Web Cookie provayderlari uchun bu qiymat OmniRoute ga kiritilishi kerak.
 
 ---
 
-# Umumiy sozlash
+## Umumiy sozlash
 
-Sozlash jarayoni aksariyat Web Cookie provayderlari uchun bir xil.
+O'rnatish jarayoni ko'pchilik Web Cookie provayderlari uchun bir xil.
 
 1. Provayder veb-saytiga kiring.
-2. Brauzerning dasturchi vositalarini oching.
-3. **Network** yorlig‘ini oching.
+2. Brauzerning Developer Tools-ni oching.
+3. ni oching** Tarmoq** tab.
 4. Sahifani yangilang.
-5. Autentifikatsiyadan o‘tgan chat yoki suhbat so‘rovini oching.
-6. Kerakli autentifikatsiya hisob ma’lumotlarini nusxalang.
-7. OmniRoute’ni oching.
-8. **Providers → Add Provider** bo‘limiga o‘ting.
+5. Tasdiqlangan suhbat yoki suhbat so'rovini oching.
+6. Kerakli autentifikatsiya ma'lumotlarini nusxalash.
+7. OmniRoute ni oching.
+8. ga boring** Provayderlar → Provayderni qo'shish** .
 9. Web Cookie provayderingizni tanlang.
-10. Hisob ma’lumotlarini kiriting.
-11. **Test Connection** tugmasini bosing.
+10. Hisob ma'lumotlarini joylashtiring.
+11. bosing** Sinov ulanishi** .
 12. Provayderni saqlang.
 
-Talab qilinadigan aniq hisob ma’lumotlari provayderga bog‘liq.
+Talab qilinadigan aniq hisob ma'lumotlari provayderga bog'liq.
 
 ---
 
-# Provayder hisob ma’lumotlari formatlari
+## Provayder hisob ma'lumotlari formatlari
 
-Turli veb-saytlar autentifikatsiya ma’lumotlarini turlicha saqlaydi. Ayrimlari faqat cookie fayllarini talab qiladi, boshqalari esa qo‘shimcha sarlavhalar yoki tokenlarni ham talab qilishi mumkin.
+Turli veb-saytlar autentifikatsiyani boshqacha saqlaydi. Ba'zilar faqat cookie-fayllarni talab qiladi, boshqalari esa qo'shimcha sarlavhalar yoki tokenlarni talab qilishi mumkin.
 
-| Provayder                       | Hisob ma’lumotlari formati      | Provayder qo‘llanmasi            |
-| ------------------------------- | ------------------------------- | -------------------------------- |
-| Claude Web                      | To‘liq Cookie so‘rov sarlavhasi | `docs/providers/CLAUDE_WEB.md`   |
-| ChatGPT Web (Codex)             | To‘liq Cookie sarlavhasi        | `docs/providers/CHATGPT_WEB.md`  |
-| Gemini Web                      | _(tekshirish kerak)_            |                                  |
-| Copilot Web                     | _(tekshirish kerak)_            | `docs/providers/COPILOT-M365.md` |
-| Microsoft 365 Copilot (BizChat) | WS access_token + chathubPath   | `docs/providers/COPILOT-M365.md` |
-| Grok Web                        | _(tekshirish kerak)_            |                                  |
-| ...                             | ...                             | ...                              |
+| Provayder                       | Hisob ma'lumotlari formati           | Provayder uchun qo'llanma        |
+| ------------------------------- | ------------------------------------ | -------------------------------- |
+| Claude Web                      | Cookie so'rovining to'liq sarlavhasi | `docs/providers/CLAUDE_WEB.md`   |
+| ChatGPT Web (Codex)             | To'liq Cookie sarlavhasi             | `docs/providers/CHATGPT_WEB.md`  |
+| Gemini Web                      | _(tasdiqlash)_                       |                                  |
+| Copilot Web                     | _(tasdiqlash)_                       | `docs/providers/COPILOT-M365.md` |
+| Microsoft 365 Copilot (BizChat) | WS access_token + chathubPath        | `docs/providers/COPILOT-M365.md` |
+| Grok Web                        | _(tasdiqlash)_                       |                                  |
+| ...                             | ...                                  | ...                              |
 
-> Yangi Web Cookie provayderlari qo‘shilganda yoki mavjud provayderlarning autentifikatsiya talablari o‘zgarganda ushbu jadvalni yangilang.
+> Yangi Web Cookie provayderlari qo'shilishi yoki mavjud provayderlar autentifikatsiya talablarini o'zgartirishi bilan ushbu jadvalni yangilang.
 
-## NoTrack (notrack-web)
+### NoTrack (notrack-web)
 
-NoTrack ([notrack.ai](https://notrack.ai)) — roʻyxatdan oʻtishni talab qilmaydigan bepul foydalanuvchi chat platformasi. Seans birinchi tashrifda anonim tarzda yaratiladi va uchta cookie orqali saqlanadi: `uid`, `si_usr_id` va `si_ses_id`. OmniRoute ayni `/api/dispatch` endpointini bitta model identifikatori (`notrack-c`, taxallusi `ntw`) orqali proksi qiladi.
+NoTrack ( [notrack.ai](https://notrack.ai) ) - bu bepul iste'molchi chat platformasi bo'lib, ro'yxatdan o'tish shart emas — seans birinchi tashrifda anonim ravishda yaratiladi va uchta cookie fayli orqali davom etadi: `uid`, `si_usr_id`, va `si_ses_id`. OmniRoute bir xil `/api/dispatch` so‘nggi nuqtasini bitta model identifikatori (`notrack-c`, taxallus `ntw`) orqali proksi-server qiladi.
 
-### Ulanish bosqichlari
+#### Ulanish uchun qadamlar
 
-1. Brauzeringizda [notrack.ai](https://notrack.ai) saytini oching va anonim seans cookie fayli oʻrnatilishiga ruxsat bering.
-2. **Dasturchi vositalari → Tarmoq** boʻlimini oching, sahifani yangilang va istalgan `/api` soʻrovini bosing.
-3. **Soʻrov sarlavhalari** boʻlimidan toʻliq `Cookie` sarlavhasi qiymatini nusxalang.
-4. OmniRoute ichida **Provayderlar → Provayder qoʻshish → NoTrack Web (Bepul)** boʻlimiga oʻting.
-5. Cookie satrini `apiKey` maydoniga joylashtiring va **Saqlash** tugmasini bosing.
+1. Brauzeringizda [notrack.ai-ni](https://notrack.ai) oching va anonim seans cookie-faylini o'rnatishga ruxsat bering.
+2. Ochiq**DevTools → tarmog'i** , sahifani yangilang va istalgan `/api` so'rovini bosing.
+3. In** Sarlavhalarni so'rash** , to'liq `Cookie` sarlavha qiymatini nusxalash.
+4. OmniRoute ga o'ting** Provayderlar → Provayder qo‘shish → NoTrack Web (bepul)** .
+5. Cookie faylini `apiKey` maydoniga joylashtiring va** Saqlash** .
 
-OmniRoute joylashtirilgan satrdan `uid`, `si_usr_id` va `si_ses_id` qiymatlarini ajratib oladi hamda faqat shu juftliklardan iborat toza `Cookie` sarlavhasini qayta yaratadi. Agar mavjud boʻlsa, unga tizimga kirgan hisoblar uchun oʻrnatiladigan `nt_session` (`ntk_…` tokeni) ham qoʻshiladi. Agar uchta qiymatdan birortasi mavjud boʻlmasa, operatorlar muqobil shakllarni sinab koʻrishi uchun joylashtirilgan xom satr oʻzgartirilmasdan uzatiladi.
+OmniRoute qo‘yilgan satrdan `uid`, `si_usr_id` va `si_ses_id` ajratib oladi va mavjud bo‘lganda faqat — plus `nt_session` (kirgan hisoblar uchun o‘rnatilgan `ntk_…` tokeni) juftlari bilan toza `Cookie` sarlavhasini tiklaydi. Agar uchtadan birortasi etishmayotgan bo'lsa, qo'yilgan xom satr o'zgarishsiz uzatiladi, shuning uchun operatorlar muqobil shakllar bilan tajriba o'tkazishlari mumkin.
 
-### Model identifikatorlari
+#### Model identifikatorlari
 
-| Model identifikatori | Koʻrsatiladigan nom | Izohlar                                                              |
-| -------------------- | ------------------- | -------------------------------------------------------------------- |
-| `notrack-c`          | NoTrack C           | Standart — yuqori oqimdagi dispetcherlik modeli `C`.                 |
-| `C`                  | NoTrack C           | `notrack-c` uchun taxallus (yuqori oqimdagi xom dispetcherlik kodi). |
-| `notrack`            | NoTrack C           | `notrack-c` uchun taxallus.                                          |
-| `ntw`                | NoTrack C           | `notrack-c` uchun qisqa taxallus.                                    |
+| Model identifikatori | Ko'rsatiladigan ism | Eslatmalar                                                   |
+| -------------------- | ------------------- | ------------------------------------------------------------ |
+| `notrack-c`          | NoTrack C           | Standart — yuqori oqim jo'natish modeli `C`.                 |
+| `C`                  | NoTrack C           | `notrack-c` uchun taxallus (xom yuqori oqim jo'natish kodi). |
+| `notrack`            | NoTrack C           | `notrack-c` uchun taxallus.                                  |
+| `ntw`                | NoTrack C           | `notrack-c` uchun qisqa taxallus.                            |
 
-Barcha toʻrtta model identifikatori bir xil yuqori oqimdagi dispetcherlik modeliga (`C`) mos keladi.
+Barcha to'rtta model identifikatorlari bir xil yuqori oqim jo'natish modeliga (`C`) mos keladi.
 
-### Soʻrov parametrlari
+#### So'rov variantlari
 
-Ijrochi soʻrov tanasidagi quyidagi ixtiyoriy maydonlarni qabul qiladi:
+Ijrochi so'rov tanasida ushbu ixtiyoriy maydonlarni qabul qiladi:
 
-| Tana maydoni          | Standart qiymat | Maqsadi                                                                                           |
-| --------------------- | --------------- | ------------------------------------------------------------------------------------------------- |
-| `notrack_mode`        | `usual`         | Dispetcherlik rejimi (ixtiyoriy shakldagi satr; yuqori oqim `usual`, … qiymatlarini qabul qiladi) |
-| `notrack_max_turns`   | `6`             | Yuqori oqim javob berishdan oldin bajarishi mumkin boʻlgan ichki navbatlar soni.                  |
-| `notrack_chat_id`     | `null`          | Mavjud yuqori oqim chatini davom ettirish (yangi chat uchun kiritmang).                           |
-| `notrack_attachments` | `[]`            | Yuqori oqim biriktirma deskriptorlarining oʻzgartirilmasdan uzatiladigan massivi.                 |
-| `notrack_regenerate`  | `false`         | Oldingi navbat uchun javobni qayta yaratishni soʻrash maqsadida `true` qilib belgilang.           |
+| Tana maydoni          | Standart | Maqsad                                                                            |
+| --------------------- | -------- | --------------------------------------------------------------------------------- |
+| `notrack_mode`        | `usual`  | Dispetcherlik rejimi (erkin shakldagi qator; yuqori oqim `usual` qabul qiladi, …) |
+| `notrack_max_turns`   | `6`      | Javob berishdan oldin yuqori oqim olishi mumkin bo'lgan ichki burilishlar soni.   |
+| `notrack_chat_id`     | `null`   | Mavjud yuqoridagi chatni davom ettiring (yangi chat uchun qoldirmang).            |
+| `notrack_attachments` | `[]`     | Yuqoridagi biriktirma identifikatorlarining o'tish massivi.                       |
+| `notrack_regenerate`  | `false`  | Oldingi navbat uchun qayta tiklangan javobni so'rash uchun `true` o'rnating.      |
 
-### Imkoniyatlar
+#### Imkoniyatlar
 
-- **Oqimli va oqimsiz** chat yakunlashlari.
-- **Vositalarni chaqirish** — soʻrovda `tools: [...]` ni belgilang; ijrochi ularni vosita chaqiruvi konverti shartnomasiga muvofiq ketma-ketlashtiradi va model javoblarini qayta OpenAI `tool_calls` formatiga tahlil qiladi.
-- **`response_format`** — `json_object` va `json_schema` qoʻllab-quvvatlanadi. Ijrochi model javobidan birinchi JSON obyektini ajratib oladi va qaytarishdan oldin uni satrga aylantiradi.
-- **Mulohaza ishorasi** — yuqori oqim `thinking` hodisasini yuborganda, ijrochi `reasoning` deltasini chiqaradi.
+- **Oqimli va oqimsiz** suhbatni yakunlash.
+- **Asbobni chaqirish** — so'rov bo'yicha `tools: [...]` o'rnating; ijrochi ularni asbob-qo'ng'iroq konverti shartnomasiga seriyalashtiradi va modelning javoblarini OpenAI `tool_calls` ga qayta tahlil qiladi.
+- **`response_format`** — `json_object` va `json_schema` qo'llab-quvvatlanadi. Ijrochi modelning javobidan birinchi JSON ob'ektini ajratib oladi va qaytishdan oldin uni stringifikatsiya qiladi.
+- **Mantiqiy maslahat** — yuqori oqim `thinking` hodisasini yuborganda ijrochi `reasoning` deltasini chiqaradi.
 
-### Cheklovlar
+#### Cheklovlar
 
-- Yuqori oqim anonim foydalanish kvotalarini qoʻllaydi — limitga yetilganda, ijrochi tushunarli xabar bilan 429 xatosini qaytaradi.
-- Barcha model identifikatorlari bir xil yuqori oqimdagi dispetcherlik modeliga mos keladi; har bir model uchun alohida almashtirish imkoniyati mavjud emas.
-- Ijrochi yuqori oqimning `/api/chats` endpointini chaqirmaydi, shu sababli chat tarixi va seanslar avtomatik tarzda boshqarilmaydi. Mavjud yuqori oqim chatini davom ettirish uchun `notrack_chat_id` dan foydalaning.
+- Yuqori oqim uzilib qolganda anonim foydalanish kvotalarini — amalga oshiradi, ijrochi do'stona xabar bilan 429 ni ko'rsatadi.
+- Barcha model identifikatorlari bir xil yuqori oqim dispetcherlik modeliga o'tadi; har bir model uchun kalit mavjud emas.
+- Ijrochi yuqori oqimning `/api/chats` so'nggi nuqtasini chaqirmaydi, shuning uchun chat tarixi/sessiyalari avtomatik boshqarilmaydi. Mavjud yuqori oqim chatini davom ettirish uchun `notrack_chat_id` foydalaning.
 
 ---
 
-# Veb-cookie provayderlari nimalarni qila oladi va nimalarni qila olmaydi
+## Veb-kuki provayderlari nima qila oladi va nima qila olmaydi
 
-Veb-cookie provayderlari veb-saytning chat interfeysidan qayta foydalanadi. Ular rasmiy APIlar bilan bir xil imkoniyatlarni **taqdim etmaydi**.
+Web Cookie provayderlari veb-saytning chat interfeysidan qayta foydalanadilar. Ular qiladi** emas** rasmiy APIs bilan bir xil imkoniyatlarni taqdim eting.
 
-## Qoʻllab-quvvatlanadi
+### Qo'llab-quvvatlanadi
 
-- Mavjud brauzer seansingiz orqali autentifikatsiya qilish
-- Hisobingiz orqali mavjud modellardan foydalanish
-- Chat javoblarini oqim tarzida olish
-- API kaliti talab qilinmaydi
+- Mavjud brauzer seansidan foydalanib autentifikatsiya qiling
+- Hisobingiz orqali mavjud modellarga kiring
+- Chatdagi javoblarni oqimlash
+- API kaliti shart emas
 
-## Qoʻllab-quvvatlanmaydi
+### Qo'llab-quvvatlanmaydi
 
-- Funksiyalarni chaqirish
-- Vositalarni chaqirish
+- Funktsiya chaqiruvi
+- Asbobni chaqirish
 - Fayllarni avtomatik tahrirlash
-- Agentga asoslangan IDE ish jarayonlari
-- Faqat API orqali mavjud funksiyalar
+- Agent IDE ish jarayonlari
+- Faqat API xususiyatlari
 
-Bu kutilgan xatti-harakat va **xato emas**.
+Bu kutilgan xatti-harakatlar va shunday** emas** xato.
 
-Agar sizga vositalarni ishga tushirish, fayllarni avtomatik tahrirlash yoki boshqa agent ish jarayonlari kerak boʻlsa, Web Cookie provayderi oʻrniga **API kaliti provayderidan** foydalaning.
-
----
-
-# Tekshiruvga oid ogohlantirish
-
-Muvaffaqiyatli **Ulanishni sinash** yoki cookie faylini tekshirish faqat taqdim etilgan hisob maʼlumotlari kutilgan formatda ekanini tasdiqlaydi.
-
-#7857 muammosi hal etilmaguncha, muvaffaqiyatli tekshiruv provayder autentifikatsiyadan muvaffaqiyatli oʻtishini **kafolatlamaydi**.
-
-Agar autentifikatsiya hali ham muvaffaqiyatsiz boʻlsa, hisob maʼlumotlarini brauzerning cookie saqlash joyidan emas, balki faol tarmoq soʻrovidan nusxalaganingizni tekshiring.
+Agar sizga asboblarni bajarish, fayllarni avtomatik tahrirlash yoki boshqa agent ish oqimlari kerak bo'lsa, dan foydalaning** API-kalit provayderi** Web Cookie provayderi o'rniga.
 
 ---
 
-# Muammolarni bartaraf etish
+## Tasdiqlash bo'yicha ogohlantirish
 
-## Autentifikatsiya muvaffaqiyatsiz tugadi
+Muvaffaqiyatli** Sinov ulanishi** yoki cookie-fayllarni tekshirish faqat taqdim etilgan hisobga olish ma'lumotlari kutilgan formatda ekanligini tasdiqlaydi.
 
-Hisob maʼlumotlari quyidagi joydan nusxalanganini tekshiring:
+Muammo #7857 hal qilinmaguncha, muvaffaqiyatli tekshirish** kafolat bermaydi** provayder muvaffaqiyatli autentifikatsiya qiladi.
+
+Agar autentifikatsiya hali ham muvaffaqiyatsiz bo'lsa, hisob ma'lumotlarini brauzer cookie-fayllari xotirasidan emas, balki jonli tarmoq so'rovidan ko'chirib olganingizni tasdiqlang.
+
+---
+
+## Muammolarni bartaraf qilish; nosozliklarni TUZATISH
+
+### Autentifikatsiya muvaffaqiyatsiz tugadi
+
+Hisob ma'lumotlari quyidagilardan ko'chirilganligini tasdiqlang:
 
 ```
 Network
@@ -189,7 +189,7 @@ Network
 → Cookie
 ```
 
-quyidagi joydan **emas**:
+va** emas** dan:
 
 ```
 Application
@@ -198,57 +198,57 @@ Application
 
 ---
 
-## Cookie brauzerda ishlaydi, ammo OmniRoute’da ishlamaydi
+### Cookie brauzerda ishlaydi, lekin OmniRoute emas
 
-Baʼzi provayderlar faqat autentifikatsiyalangan soʻrovlar vaqtida yuboriladigan cookie fayllarini oʻz ichiga oladi.
+Ba'zi provayderlar faqat autentifikatsiya qilingan so'rovlar paytida yuboriladigan cookie-fayllarni o'z ichiga oladi.
 
-Suhbatni muvaffaqiyatli ochganingizdan soʻng, hisob maʼlumotlarini yangi tarmoq soʻrovidan qayta nusxalang.
-
----
-
-## Seans muddati tugagan
-
-Web Cookie provayderlari mavjud brauzer seansingizdan foydalanadi.
-
-Agar brauzer seansingiz muddati tugasa yoki tizimdan chiqsangiz, yangi hisob maʼlumotlari toʻplamini nusxalashingiz kerak. Qoʻllab-quvvatlanadigan veb-provayderlar uchun cookie fayllarini yangilashni avtomatlashtirish maqsadida [Brauzer seansini sinxronlash kengaytmasi](../guides/SESSION-SYNC-EXTENSION.md) yordamchi vositasiga qarang.
+Suhbatni muvaffaqiyatli ochgandan so'ng, yangi tarmoq so'rovidan hisob ma'lumotlarini qayta nusxalang.
 
 ---
 
-## Ulanish sinovi muvaffaqiyatli, ammo soʻrovlar bajarilmaydi
+### Seans muddati tugadi
 
-#7857 muammosi hal etilmaguncha, tekshiruvdan oʻtish autentifikatsiya soʻrovi muvaffaqiyatli boʻlishini kafolatlamaydi.
+Web Cookie provayderlari mavjud brauzer seansidan foydalanadilar.
 
-Muammoni qoʻshimcha tekshirishdan oldin hisob maʼlumotlaringizni yangi autentifikatsiyalangan soʻrovdan qayta nusxalang.
+Agar brauzer seansi tugasa yoki tizimdan chiqsangiz, yangi hisob ma'lumotlari to'plamini nusxalashingiz kerak. Qo'llab-quvvatlanadigan veb-provayderlar uchun cookie-fayllarni yangilashni avtomatlashtirish uchun [Brauzer seansini sinxronlashtirish kengaytmasi](../guides/SESSION-SYNC-EXTENSION.md) yordamchi vositasiga qarang.
 
 ---
 
-## ChatGPT Web "Unsupported ChatGPT integrity dependency" xatosi bilan ishlamaydi
+### Sinov ulanishi o'tdi, lekin so'rovlar bajarilmadi
+
+#7857 muammosi hal etilmaguncha, tekshiruvdan o‘tish autentifikatsiya so‘rovi muvaffaqiyatli bajarilishini kafolatlamaydi.
+
+Muammolarni bartaraf etishdan oldin hisob maʼlumotlaringizni yangi tasdiqlangan soʻrovdan nusxa oling.
+
+---
+
+### ChatGPT Web "Qo'llab-quvvatlanmaydigan ChatGPT yaxlitligiga bog'liqlik" bilan ishlamayapti
 
 ```
 [502] ChatGPT Web first-party bridge module failed to load:
 pageerror: Unsupported ChatGPT integrity dependency: DD
 ```
 
-Hisob maʼlumotlari toʻgʻri — bu xato seansdan emas, koʻprik modulidan kelib chiqadi. chatgpt.com har bir joylashtirish uchun modul identifikatorlarini belgilaydi, koʻprik esa avval oʻzi yaratadigan Sentinel yordamchisining identifikatorini qatʼiy belgilab qoʻyardi. Shu sababli yordamchi nomini oʻzgartirgan chatgpt.com qayta qurilishi cookie yaroqli boʻlib qolganiga qaramay, har bir murojaatni buzdi. Ulanishni qayta avtorizatsiya qilish buni tuzata olmaydi.
+Hisob ma'lumotlari yaxshi — xato seansdan emas, balki ko'prikdan kelib chiqadi. chatgpt.com har bir joylashtirish uchun modul identifikatorlarini tayinlaydi va ko'prik o'zi yaratgan Sentinel yordamchisining identifikatorini pin qilish uchun ishlatiladi, shuning uchun yordamchi nomini o'zgartirgan chatgpt.com qayta qurish cookie fayli o'z kuchini saqlab qolganda har bir burilishni buzdi. Ulanishni qayta avtorizatsiya qilish uni tuzata olmaydi.
 
-Modulni sahifaning oʻz ish vaqti muhiti orqali aniqlaydigan buildlar hech qanday identifikatorni qatʼiy belgilamaydi va bu muammoga duch kelmaydi. Agar ushbu xatoni koʻrsangiz, OmniRoute’ni yangilang va ulanish tekshiruvini qayta ishga tushiring.
+Sahifaning o'z ish vaqti pin no identifikatori orqali modulni hal qiladigan tuzilmalar va bunga tegmang. Xatoni ko'rsangiz, OmniRoute yangilang va ulanishni tekshirishni qayta ishga tushiring.
 
 ---
 
-# Provayder namunasi
+## Provayderga misol
 
-Muayyan provayderga oid toʻliq bosqichma-bosqich qoʻllanma uchun quyidagiga qarang:
+To'liq provayderga oid batafsil ma'lumot uchun qarang:
 
 - **Claude Web** — `docs/providers/CLAUDE_WEB.md`
 
-Claude Web qoʻllanmasi Web Cookie provayderini sozlashning toʻliq jarayonini koʻrsatadi va namunaviy amalga oshirish sifatida xizmat qiladi.
+Claude veb-qo'llanmasi Web Cookie provayderi uchun to'liq sozlash jarayonini namoyish etadi va mos yozuvlar dasturi sifatida xizmat qiladi.
 
 ---
 
-# Eng yaxshi amaliyotlar
+## Eng yaxshi amaliyotlar
 
-- Hisob maʼlumotlarini yangi autentifikatsiyalangan soʻrovdan nusxalang.
-- Eski cookie fayllarini qayta ishlatishdan saqlaning.
-- Web Cookie provayderlaridan foydalanayotganda brauzer seansingizni faol saqlang.
-- Nusxalangan cookie fayllarini maxfiy hisob maʼlumotlari sifatida saqlang.
-- Funksiyalarni chaqirish yoki agent ish jarayonlari kerak boʻlganda API kaliti provayderlaridan foydalaning.
+- Yangi tasdiqlangan soʻrovdan hisob maʼlumotlarini nusxalash.
+- Eski cookie-fayllarni qayta ishlatishdan saqlaning.
+- Veb Cookie provayderlaridan foydalanganda brauzer seansini faol tuting.
+- Nusxalangan cookie-fayllarni maxfiy hisob ma'lumotlari sifatida ko'ring.
+- Funktsiya chaqiruvi yoki agent ish oqimlari kerak bo'lganda API-kalit provayderlaridan foydalaning.

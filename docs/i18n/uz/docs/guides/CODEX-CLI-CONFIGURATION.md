@@ -109,44 +109,46 @@ OmniRouteʼdan foydalanganda sizga hech qachon alohida tarjima proksisi kerak bo
 
 ---
 
-## Kontekst oynasi va ixchamlashtirish
+## Kontekst oynasi va siqish
 
-### Token konfiguratsiyasi maydonlari
+### Token konfiguratsiya maydonlari
 
-| Maydon                           | Tavsif                                                                                                                                                                                                                        |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `model_context_window`           | Faol model uchun umumiy token budjeti. Model uchun eʼlon qilingan limitga sozlang.                                                                                                                                            |
-| `model_auto_compact_token_limit` | Tarixni avtomatik ixchamlashtirishni ishga tushiradigan chegara. **Maksimum: `model_context_window` qiymatining 90%i** — 90%dan yuqori qiymatlar bildirishsiz eʼtiborsiz qoldiriladi.                                         |
-| `tool_output_token_limit`        | Har bir vosita chaqiruvi natijasi uchun tarixda saqlanadigan tokenlar chegarasi. Bitta katta vosita javobi oynani toʻldirib yuborishining oldini oladi. **Bu maksimal chiqish hajmi emas** — bu tarixda saqlash chegarasidir. |
-| `compact_prompt`                 | Ixchamlashtirish vaqtida ishlatiladigan tizim prompti uchun bevosita qayta belgilash (v0.138+).                                                                                                                               |
+| Maydon                           | Tavsif                                                                                                                                                                                                      |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `model_context_window`           | Faol model uchun jami token byudjeti. Modelning e'lon qilingan chegarasiga o'rnating.                                                                                                                       |
+| `model_auto_compact_token_limit` | Tarixni avtomatik siqishni ishga tushiruvchi chegara.** Maksimal: `model_context_window` ning 90%** 90% dan yuqori — qiymatlari jimgina e'tiborga olinmaydi.                                                |
+| `tool_output_token_limit`        | Tarixda har bir asbob chaqiruvi chiqishi uchun saqlangan tokenlarni cheklash. Oynani to'ldirish uchun bitta katta vosita javobini oldini oladi.** Bu maksimal chiqish emas** — bu tarixni saqlash qopqog'i. |
+| `compact_prompt`                 | Siqilish vaqtida foydalaniladigan tizim soʻrovi uchun inline bekor qilish (v0.138 +).                                                                                                                       |
 
-> **`model_max_output_tokens` haqida eslatma**: Bu maydon **Codex CLI konfiguratsiya sxemasiga kirmaydi** (Codex Rust kod bazasida mavjud emas). Sozlansa, u bildirishsiz eʼtiborsiz qoldiriladi. Unga tayanmang — vosita chiqishining qancha qismi tarixda saqlanishini boshqarish uchun `tool_output_token_limit`dan foydalaning.
+> **`model_max_output_tokens` haqida eslatma** : Bu maydon** Codex CLI konfiguratsiya sxemasining bir qismi emas** ( Codex Rust kod bazasida yo'q). Agar o'rnatilgan bo'lsa, u jimgina e'tiborga olinmaydi. Unga tayanmang — `tool_output_token_limit` dan foydalanib tarixda qancha asbob chiqishi saqlanishini nazorat qiling.
 
-### Modellar boʻyicha kontekst oynalari
+### Model bo'yicha kontekstli oynalar
 
-| Model                                | OmniRoute ID                         | Kontekst oynasi           | `auto_compact` | `tool_output_limit` |
-| ------------------------------------ | ------------------------------------ | ------------------------- | -------------- | ------------------- |
-| GPT-5.5                              | `cx/gpt-5.5`                         | 400k ishonchli (maks. 1M) | 350,000        | 32,768              |
-| Kimi K2.7 (fikrlash rejimi)          | `kmc/kimi-k2.7`                      | 131,072                   | 112,000        | 32,768              |
-| Kimi K2.6                            | `kmc/kimi-k2.6`                      | 131,072                   | 112,000        | 32,768              |
-| GLM-5.2 / 5.2-max (fikrlash rejimi)  | `glm/glm-5.2`                        | 131,072                   | 112,000        | 32,768              |
-| MiMo V2.5 Pro (fikrlash rejimi)      | `opencode-go/mimo-v2.5-pro`          | 131,072                   | 112,000        | 32,768              |
-| Qwen 3.7 Plus (fikrlash rejimi)      | `opencode-go/qwen3.7-plus`           | 32,768                    | 28,000         | 16,384              |
-| DeepSeek V4 Pro (OllamaCloud)        | `ollamacloud/deepseek-v4-pro`        | 131,072                   | 112,000        | 32,768              |
-| DeepSeek V4 Pro                      | `ds/deepseek-v4-pro`                 | 1,000,000                 | 900,000        | 65,536              |
-| MiMo V2.5                            | `opencode-go/mimo-v2.5`              | 131,072                   | 112,000        | 32,768              |
-| Gemma 4 31B (OllamaCloud)            | `ollamacloud/gemma4:31b`             | 32,768                    | 28,000         | 16,384              |
-| Nemotron 3 Super (OllamaCloud)       | `ollamacloud/nemotron-3-super`       | 32,768                    | 28,000         | 16,384              |
-| GPT-OSS 20B (OllamaCloud)            | `ollamacloud/gpt-oss:20b`            | 32,768                    | 28,000         | 16,384              |
-| DeepSeek V4 Flash (OllamaCloud)      | `ollamacloud/deepseek-v4-flash`      | 65,536                    | 56,000         | 16,384              |
-| Gemini 3 Flash Preview (OllamaCloud) | `ollamacloud/gemini-3-flash-preview` | 1,000,000                 | 850,000        | 32,768              |
-| GLM-5 Turbo                          | `glm/glm-5-turbo`                    | 131,072                   | 112,000        | 16,384              |
-| GLM-4.7 Flash                        | `glm/glm-4.7-flash`                  | 131,072                   | 112,000        | 16,384              |
-| Mistral Large Latest                 | `mistral/mistral-large-latest`       | 262,144                   | 220,000        | 16,384              |
+| Model                                | OmniRoute ID                         | Kontekst oynasi              | `auto_compact` | `tool_output_limit` |
+| ------------------------------------ | ------------------------------------ | ---------------------------- | -------------- | ------------------- |
+| GPT-5.5                              | `cx/gpt-5.5`                         | 400k ishonchli (maksimal 1M) | 350,000        | 32,768              |
+| Kimi K2.7 (fikrlash)                 | `kmc/kimi-k2.7`                      | 131,072                      | 112,000        | 32,768              |
+| Kimi K2.6                            | `kmc/kimi-k2.6`                      | 131,072                      | 112,000        | 32,768              |
+| GLM-5.2 / 5.2-maks (fikrlash)        | `glm/glm-5.2`                        | 131,072                      | 112,000        | 32,768              |
+| MiMo V2.5 Pro (fikrlash)             | `opencode-go/mimo-v2.5-pro`          | 131,072                      | 112,000        | 32,768              |
+| Qwen 3.7 Plus (fikrlash)             | `opencode-go/qwen3.7-plus`           | 32,768                       | 28,000         | 16,384              |
+| DeepSeek V4 Pro (OllamaCloud)        | `ollamacloud/deepseek-v4-pro`        | 131,072                      | 112,000        | 32,768              |
+| DeepSeek V4 Pro                      | `ds/deepseek-v4-pro`                 | 1,000,000                    | 900,000        | 65,536              |
+| MiMo V2.5                            | `opencode-go/mimo-v2.5`              | 131,072                      | 112,000        | 32,768              |
+| Gemma 4 31B (OllamaCloud)            | `ollamacloud/gemma4:31b`             | 32,768                       | 28,000         | 16,384              |
+| Nemotron 3 Super (OllamaCloud)       | `ollamacloud/nemotron-3-super`       | 32,768                       | 28,000         | 16,384              |
+| GPT-OSS 20B (OllamaCloud)            | `ollamacloud/gpt-oss:20b`            | 32,768                       | 28,000         | 16,384              |
+| DeepSeek V4 Flash (OllamaCloud)      | `ollamacloud/deepseek-v4-flash`      | 65,536                       | 56,000         | 16,384              |
+| Gemini 3 Flash Preview (OllamaCloud) | `ollamacloud/gemini-3-flash-preview` | 1,000,000                    | 850,000        | 32,768              |
+| GLM-5 Turbo                          | `glm/glm-5-turbo`                    | 131,072                      | 112,000        | 16,384              |
+| GLM-4.7 Flash                        | `glm/glm-4.7-flash`                  | 131,072                      | 112,000        | 16,384              |
+| Mistral Large Latest                 | `mistral/mistral-large-latest`       | 262,144                      | 220,000        | 16,384              |
 
-> **Ixchamlashtirish formulasi:** `effective_window = model_context_window - min(tool_output_token_limit, 20000)`. 20k dan yuqori qiymatlar ixchamlashtirishni ishga tushirish chegarasini oʻzgartirmaydi.
+> **Siqilish formulasi:** `effective_window = model_context_window - min(tool_output_token_limit, 20000)`. 20k dan yuqori qiymatlar siqishni tetikini o'zgartirmaydi.
 
-> **Amaliy qoida:** `model_auto_compact_token_limit`ni `model_context_window` qiymatining 85–88%iga sozlang. Hech qachon 90%dan oshirmang — aks holda qiymat bildirishsiz eʼtiborsiz qoldiriladi.
+<!-- -->
+
+> **Asosiy qoida:** `model_auto_compact_token_limit` `model_context_window` ning 85-88% gacha o'rnating. Hech qachon 90% — dan yuqoriga chiqmang.
 
 ---
 
@@ -277,47 +279,36 @@ codex -p chat     # cx/gpt-5.5, daraja belgilanmagan (server standarti)
 
 ---
 
-## `omniroute setup-codex` yordamida profillarni avtomatik yaratish
+## `omniroute setup-codex` bilan avtomatik rejimlarni yaratish
 
-Agar OmniRoute’ni VPS’da ishga tushirsangiz, amaldagi modellar katalogi asosida profil fayllarini avtomatik yaratishingiz mumkin:
+Agar siz OmniRoute VPS da ishga tushirsangiz, jonli modellar katalogidan profil fayllarini avtomatik yaratishingiz mumkin:
 
 ```bash
-# VPS orqali (20128-portdagi mahalliy OmniRoute’dan foydalanadi)
+# The active context, or this machine when there is none
 omniroute setup-codex
 
-# Istalgan kompyuterdan — VPS manzilingizni ko‘rsating
+# From any machine — point at your VPS
 omniroute setup-codex --remote http://100.x.x.x:20128 --api-key sk-xxx
 
-# Fayllarni yozmasdan oldindan ko‘rish
+# Preview without writing files
 omniroute setup-codex --remote http://100.x.x.x:20128 --dry-run
 
-# Faqat GLM va Kimi profillarini yaratish
+# Only generate GLM and Kimi profiles
 omniroute setup-codex --only glm,kimi
 
-# Maxsus katalogga yozish
+# Write to a custom directory
 omniroute setup-codex --codex-home /path/to/.codex
 ```
 
-Buyruq `/v1/models` ma’lumotlarini oladi, ma’lum modellar uchun moslashtirilgan profillardan foydalanadi, boshqa mos matnli modellar uchun katalog metama’lumotlariga qaytadi va har biri uchun `~/.codex/<name>.config.toml` faylini yozadi. Idempotent — uni qayta ishga tushirish xavfsiz.
+Buyruq `/v1/models` oladi, ma'lum modellar uchun sozlangan profillardan foydalanadi, boshqa mos keluvchi matn modellari uchun katalog metama'lumotlariga qaytadi va har biri uchun `~/.codex/<name>.config.toml` yozadi. Idempotent — qayta ishga tushirilishi mumkin.
 
-Agar asosiy `config.toml` faylida `model_providers.omniroute` ta’rifi bo‘lmasa, aniq ishga tushirilgan
-`setup-codex` tanlangan mahalliy yoki masofaviy yakuniy nuqtadan foydalanib, ushbu ta’rifni har bir yaratilgan
-ustama konfiguratsiyaga kiritadi. Asosiy fayl o‘zgarishsiz qoladi. Mavjud provayder
-ta’rifi, jumladan uning yakuniy nuqtasi va autentifikatsiya sozlamalari meros qilib olinadi. Asosiy
-TOML fayli noto‘g‘ri bo‘lsa, profillar yozilishidan oldin yaratish jarayoni to‘xtatiladi.
+Agar `config.toml` bazasida `model_providers.omniroute` ta'rifi bo'lmasa, aniq `setup-codex` tanlangan mahalliy yoki uzoq so'nggi nuqtadan foydalangan holda har bir yaratilgan qoplamada ushbu ta'rifni o'z ichiga oladi. U asosiy faylni o'zgarishsiz qoldiradi. Mavjud provayder ta'rifi, jumladan, uning so'nggi nuqtasi va autentifikatsiya sozlamalari meros qilib olinadi. Noto'g'ri TOML bazasi profil yozishdan oldin yaratishni to'xtatadi.
 
-`--api-key` yoki `OMNIROUTE_API_KEY` taqdim etilganda, yangi ta’riflangan provayder
-`env_key = "OMNIROUTE_API_KEY"` ga murojaat qiladi; kalitning o‘zi hech qachon saqlanmaydi yoki
-oldindan ko‘rishda chiqarilmaydi. Ushbu o‘zgaruvchini Codex’ni ishga tushiradigan muhitda o‘rnating. Kalit
-taqdim etilmasa, autentifikatsiyasiz so‘rovlarni qabul qilishga sozlangan OmniRoute nusxasi
-uchun yangi ta’rifda kalit talabi bo‘lmaydi.
+`--api-key` yoki `OMNIROUTE_API_KEY` ni yetkazib berganingizda, yangi belgilangan provayder `env_key = "OMNIROUTE_API_KEY"` ga ishora qiladi; kalitning o'zi hech qachon saqlanmaydi yoki oldindan ko'rishda chop etilmaydi. Ushbu o'zgaruvchini Codex ishga tushirgan muhitda o'rnating. Taqdim etilgan kalit bo'lmasa, yangi ta'rifda autentifikatsiya qilinmagan so'rovlarni qabul qilish uchun tuzilgan OmniRoute misoli uchun kalit talablari yo'q.
 
-Quyida tavsiflangan ixtiyoriy katalog avtomatik sinxronlash funksiyasi ustama konfiguratsiyada mavjud
-provayder ta’riflarini saqlab qoladi, ammo yangi provayder sozlamalarini boshlang‘ich tarzda yaratmaydi; avval provayderni
-aniq sozlash buyrug‘i yoki boshqaruv paneli orqali sozlang. Mavjud provayder sozlamalari
-`--dry-run` oldindan ko‘rish natijalarida ko‘rsatilmaydi, chunki ular operator boshqaruvidagi hisob ma’lumotlarini o‘z ichiga olishi mumkin.
+Quyida tavsiflangan roʻyxatga olish katalogining avtomatik sinxronlashi provayder taʼriflarini ustki qatlamda saqlaydi, lekin yangi provayder sozlamalarini yuklamaydi; avval provayderni aniq sozlash yoki asboblar paneli bilan sozlang. Mavjud provayder sozlamalari quruq ishga tushirilgan oldindan ko'rishdan olib tashlangan, chunki ular operator tomonidan boshqariladigan hisob ma'lumotlarini o'z ichiga olishi mumkin.
 
-OmniRoute, shuningdek, provayder modellarini muvaffaqiyatli aniqlash/import qilish amaldagi katalogni o‘zgartirgandan so‘ng, ayni shu profil fayllarini **avtomatik sinxronlashi** mumkin. Bu funksiya **ixtiyoriy va sukut bo‘yicha o‘chirilgan**: uni **CLI Code boshqaruv paneli** orqali yoqing ("CLI profile auto-sync" → Codex) yoki `OMNIROUTE_AUTO_SYNC_CODEX_PROFILES=true` qiymatini o‘rnating (u sukut bo‘yicha yoqilgan `CLI_ALLOW_CONFIG_WRITES` parametrini ham hisobga oladi). Yoqilganda, u faqat alohida `~/.codex/*.config.toml` profil fayllarini yozadi; u faol/standart `~/.codex/config.toml` faylini, Codex-lb sozlamalarini, autentifikatsiyani yoki provayder tanlovini hech qachon o‘zgartirmaydi.
+OmniRoute ham mumkin** avtomatik sinxronlash** muvaffaqiyatli provayder modeli discovery/import jonli katalogni o'zgartirgandan so'ng, xuddi shu profil fayllari. Bu** sukut bo'yicha kirish va o'chirish** : dan almashtiring**CLI Code boshqaruv paneli** (“CLI profilini avtomatik sinxronlash” → Codex) yoki `OMNIROUTE_AUTO_SYNC_CODEX_PROFILES=true` o‘rnating (u ham `CLI_ALLOW_CONFIG_WRITES` hurmat qiladi, sukut bo‘yicha yoqilgan). Yoqilganda u faqat alohida `~/.codex/*.config.toml` profil fayllarini yozadi; u hech qachon active/default `~/.codex/config.toml`, Codex-lb sozlamalarini, autentifikatsiyani yoki provayder tanlovini o'zgartirmaydi.
 
 ---
 
@@ -496,6 +487,8 @@ Tegishli munozaralar: [#7126](https://github.com/cheaper-inference/OmniRoute/dis
 
 > Faqat Kodeks `codexSessionAffinityTtlMs` dan #7274 bilan qayta nomlandi. Eski kalit hali ham faqat o'qish uchun taxallus sifatida qabul qilinadi; yangi konfiguratsiyalar `sessionAffinityTtlMs` foydalanishi kerak. Yaqinlik endi tegishli** har qanday** provayder bir marta TTL yuqorida `0`, emas, balki faqat Codex — qarang [`docs/architecture/RESILIENCE_GUIDE.md`](../architecture/RESILIENCE_GUIDE.md) → Sessiya yaqinligi.
 
+<!-- -->
+
 > **Qoder va boshqa provayderlar.** Sozlama global va pin har bir provayderda saqlanadi, shuning uchun `0` dan yuqori TTL ham bir seans uchun bitta Qoder hisobini saqlaydi. OmniRoute sessiya kalitini sessiya sarlavhasidan (`x-session-id`, `x-codex-session-id`, `x-omniroute-session`, `x-claude-code-session-id`), tanadan (`metadata.session_id`, `conversation_id`, `session_id`, `prompt_cache_key`) yoki birinchi foydalanuvchi xabarining xeshidan oladi. TTL at `0` (standart) bilan kombinatsiya har bir burilishni boshqa Qoder hisobiga yuborishi mumkin va boshqa hisobga o'tgan burilish birinchisining tezkor keshini yo'qotadi. PAT transportida OmniRoute har bir so'rov uchun yangi `qodercli` jarayonini boshlaydi, shuning uchun affinity hisobni saqlaydi, lekin Qoder mijoz seansi emas. [Provayderlar qo'llanmasida Qoder](../getting-started/PROVIDERS-GUIDE.md#qoder-choose-the-credential-transport) ga qarang.
 
 **0 da qolganda nima buziladi**
@@ -576,7 +569,7 @@ Bo'sh turgan qo'riqchi ishga tushganda, OmniRoute quyidagi shakldagi chiziqni qa
 [STREAM] Idle timeout: no data from codex for 600000ms (model: cx/gpt-5.5)
 ```
 
-`Idle timeout: no data from` uchun Grep (yoki `stream_idle_timeout` kodi / xato nomi `StreamIdleTimeoutError`). Provayder segmenti ushbu so'rov uchun ishlatiladigan OmniRoute bo'lishidan qat'i nazar (`codex`, boshqa provayder identifikatori yoki `provider` noma'lum bo'lsa) — u har doim ham so'zma-so'z `codex` qatori emas.
+`Idle timeout: no data from` uchun Grep (yoki `stream_idle_timeout` kodi / xato nomi `StreamIdleTimeoutError`). Provayder segmenti ushbu so'rov uchun qanday OmniRoute ishlatilsa (`codex`, boshqa provayder identifikatori yoki noma'lum bo'lsa `provider` ) — u har doim ham `codex` harf qatori emas.
 
 ---
 

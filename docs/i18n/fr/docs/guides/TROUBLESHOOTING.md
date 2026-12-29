@@ -220,13 +220,16 @@ Les fichiers qu'il signale sont des éléments de stock de dépendances open sou
 
 **Ce qu'il faut faire:**
 
-1. **Vérifiez d'abord votre téléchargement** (exclut un fichier falsifié). Chaque version publie `latest.yml`, dont le champ `sha512` (base64) couvre le programme d'installation `OmniRoute.Setup.<version>.exe`. Dans PowerShell, depuis le dossier contenant l'installeur :
+1. **Vérifiez d'abord votre téléchargement** (exclut un fichier falsifié). Chaque version publie `latest.yml`, dont le champ `sha512` (base64) couvre le programme d'installation `OmniRoute.Setup.<version>.exe`. Dans PowerShell, depuis le dossier contenant l'installateur :
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    La sortie doit correspondre `latest.yml` → `sha512`. Si ce n'est pas le cas, supprimez le fichier et retéléchargez-le uniquement à partir de la [page des versions GitHub](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Restaurer l'exclusion de +** — restaure les éléments restaurés de la quarantaine et ajoute une exclusion pour `%LOCALAPPDATA%\Programs\OmniRoute` (Paramètres Kaspersky → → Menaces et exclusions), puis réinstallez.
 3. **Signaler le faux positif** — <https://opentip.kaspersky.com/>. Les rapports FP soumis par les utilisateurs accélèrent véritablement la mise sur liste verte.
 
@@ -249,10 +252,12 @@ Les fichiers qu'il signale sont des éléments de stock de dépendances open sou
 **Réparer:**
 
 1. Installez une version Node.js LTS prise en charge (recommandée : Node.js 24.x) :
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Vérifiez votre version : `node --version` devrait afficher `v24.0.0` ou plus récent sur la ligne 24.x LTS
 3. Réinstaller OmniRoute: `npm install -g omniroute`
 4. Redémarrer : `omniroute`
@@ -394,36 +399,38 @@ consultez [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Problèmes liés à Docker
+## Problèmes Docker
 
-### IPv6 Docker / Réinitialisation de la connexion
+### Docker IPv6 / Réinitialisation de la connexion
 
 <a name="docker-ipv6"></a>
 
-**Symptômes :** `curl http://localhost:20128/v1/models` renvoie `curl: (56) Recv failure: Connection reset by peer`. Le tableau de bord et les points de terminaison non authentifiés fonctionnent, mais les points de terminaison authentifiés échouent — cela ressemble à un problème d'authentification, mais ce n'en est pas un.
+**Symptômes:** `curl http://localhost:20128/v1/models` renvoie `curl: (56) Recv failure: Connection reset by peer`. Le tableau de bord et les points de terminaison non authentifiés fonctionnent, mais les points de terminaison authentifiés échouent — cela ressemble à un problème d'authentification mais ce n'est pas le cas.
 
-**Cause :** `docker run -p 20128:20128` publie à la fois sur `0.0.0.0` (IPv4) et `::` (IPv6), mais le processus à l'intérieur du conteneur écoute uniquement sur IPv4. Sur les hôtes où `localhost` est d'abord résolu en `::1`, la connexion arrive sur le port IPv6 publié, sans processus à l'écoute derrière celui-ci → réinitialisation de la connexion.
+**Cause:** `docker run -p 20128:20128` publie à la fois sur `0.0.0.0` (IPv4) et `::` (IPv6), mais le processus à l'intérieur du conteneur écoute uniquement sur IPv4. Sur les hôtes où `localhost` se résout en `::1` en premier, la connexion atterrit sur le port publié IPv6 sans aucun écouteur derrière la réinitialisation de la connexion →.
 
-**Correction :**
+**Réparer:**
 
-1. **Diagnostic rapide :** Exécutez `curl -4 http://localhost:20128/v1/models`. Si cela fonctionne avec `-4`, mais échoue sans cette option, vous avez une incompatibilité de liaison IPv6.
-2. **Correction permanente :** Forcez explicitement la liaison à IPv4 en utilisant `-p 127.0.0.1:20128:20128` dans votre commande `docker run` :
+1. **Diagnostic rapide :** Exécutez `curl -4 http://localhost:20128/v1/models`. Si cela fonctionne avec `-4` mais échoue sans, vous avez une incompatibilité de liaison IPv6.
+2. **Correction permanente :** Liez-vous explicitement à IPv4 en utilisant `-p 127.0.0.1:20128:20128` dans votre commande `docker run` :
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Cela force la liaison IPv4 et évite également d'exposer le proxy sur toutes les interfaces de l'hôte.
+
+   Cela force la liaison IPv4 et évite également d'exposer le proxy sur toutes les interfaces hôtes.
 
 ---
 
-### L'outil CLI est indiqué comme non installé
+### L'outil CLI montre non installé
 
-1. Vérifiez les champs de l'environnement d'exécution : `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Pour le mode portable : utilisez la cible d'image `runner-cli` (CLI incluses)
-3. Pour le mode de montage de l'hôte : définissez `CLI_EXTRA_PATHS` et montez le répertoire des binaires de l'hôte en lecture seule
-4. Si `installed=true` et `runnable=false` : le binaire a été trouvé, mais le contrôle d'intégrité a échoué
+1. Vérifiez les champs d'exécution : `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Pour le mode portable : utilisez la cible d'image `runner-cli` ( CLIs fourni)
+3. Pour le mode de montage hôte : définissez `CLI_EXTRA_PATHS` et montez le répertoire bin de l'hôte en lecture seule
+4. Si `installed=true` et `runnable=false`: le binaire a été trouvé mais le contrôle de santé a échoué
 
-### Validation rapide de l'environnement d'exécution
+### Validation rapide du temps d'exécution
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -502,16 +509,16 @@ Si un fournisseur passe de manière répétée à l’état OPEN :
 
 ## Problèmes de transcription audio
 
-### Erreur « Modèle non pris en charge »
+### Erreur « Modèle non pris en charge »
 
-- Utilisez un identifiant de modèle dont le premier segment correspond à un fournisseur pour lequel vous disposez d’identifiants (`openai/whisper-1`, `openrouter/deepgram/nova-3`). L’identifiant simple `deepgram/nova-3` nécessite une clé Deepgram native.
-- Vérifiez que le fournisseur est connecté dans **Tableau de bord → Fournisseurs**
+- Utilisez un identifiant de modèle dont le premier segment est un fournisseur pour lequel vous disposez d'informations d'identification (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`) ou un autre qu'un autre fournisseur connecté répertorie également.
+- Vérifiez que le fournisseur est connecté à** Fournisseurs de tableaux de bord →**
 
-### La transcription est vide ou échoue
+### La transcription revient vide ou échoue
 
-- Vérifiez les formats audio pris en charge : `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Vérifiez que la taille du fichier respecte les limites du fournisseur (généralement < 25MB)
-- Vérifiez la validité de la clé API du fournisseur dans sa carte
+- Vérifiez les formats audio pris en charge : `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- Vérifiez que la taille du fichier est dans les limites du fournisseur (généralement < 25 Mo)
+- Vérifiez la validité de la clé API du fournisseur sur la carte du fournisseur.
 
 ---
 

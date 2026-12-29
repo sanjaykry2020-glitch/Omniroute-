@@ -10,24 +10,24 @@
 
 ---
 
-## Sadržaj
+## Садржај
 
-- [Pregled cena](#-pricing-at-a-glance)
-- [Slučajevi upotrebe](#-use-cases)
-- [Podešavanje provajdera](#-provider-setup)
-- [CLI integracija](#-cli-integration)
-- [Implementacija](#-deployment)
-- [Dostupni modeli](#-available-models)
-- [Napredne funkcije](#-advanced-features)
-- [Automatsko rutiranje (bez konfiguracije)](#-auto-routing-zero-config)
-- [MCP i A2A integracija](#-mcp--a2a-integration)
-- [Sistem vештina](#-skills-system)
-- [Sistem memorije](#-memory-system)
-- [Webhook-ovi](#-webhooks)
-- [Cloud agenti](#-cloud-agents)
-- [Programsko upravljanje](#-programmatic-management)
-- [Interni CLI](#-internal-cli)
-- [Desktop aplikacija (Electron)](#-desktop-application-electron)
+- [Цене на први поглед](#-pricing-at-a-glance)
+- [Случајеви употребе](#-use-cases)
+- [Подешавање добављача](#-provider-setup)
+- [CLI Интегратион](#-cli-integration)
+- [Деплоимент](#-deployment)
+- [Доступни модели](#-available-models)
+- [Напредне функције](#-advanced-features)
+- [Аутоматско усмеравање (нулта конфигурација)](#-auto-routing-zero-config)
+- [MCP & A2A интеграција](#-mcp--a2a-integration)
+- [Систем вештина](#-skills-system)
+- [Меморијски систем](#-memory-system)
+- [Вебхоокс](#-webhooks)
+- [Цлоуд Агентс](#️-cloud-agents)
+- [Програмско управљање](#️-programmatic-management)
+- [Интерни CLI](#-internal-cli)
+- [Десктоп апликација (Electron)](#️-desktop-application-electron)
 
 ---
 
@@ -533,60 +533,60 @@ export npm_config_fund=false
 export npm_config_audit=false
 
 do_build() {
-	# Determine target CPU arch for node-gyp
-	local _gyp_arch
-	case "$XBPS_TARGET_MACHINE" in
-		aarch64*) _gyp_arch=arm64 ;;
-		armv7*|armv6*) _gyp_arch=arm ;;
-		i686*) _gyp_arch=ia32 ;;
-		*) _gyp_arch=x64 ;;
-	esac
+  # Determine target CPU arch for node-gyp
+  local _gyp_arch
+  case "$XBPS_TARGET_MACHINE" in
+    aarch64*) _gyp_arch=arm64 ;;
+    armv7*|armv6*) _gyp_arch=arm ;;
+    i686*) _gyp_arch=ia32 ;;
+    *) _gyp_arch=x64 ;;
+  esac
 
-	# 1) Install all deps – skip scripts
-	NODE_ENV=development npm ci --ignore-scripts
+  # 1) Install all deps – skip scripts
+  NODE_ENV=development npm ci --ignore-scripts
 
-	# 2) Build the Next.js standalone bundle
-	npm run build
+  # 2) Build the Next.js standalone bundle
+  npm run build
 
-	# 3) Copy static assets into standalone
-	cp -r .next/static .next/standalone/.next/static
-	[ -d public ] && cp -r public .next/standalone/public || true
+  # 3) Copy static assets into standalone
+  cp -r .next/static .next/standalone/.next/static
+  [ -d public ] && cp -r public .next/standalone/public || true
 
-	# 4) Compile better-sqlite3 native binding
-	local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
-	(cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
+  # 4) Compile better-sqlite3 native binding
+  local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
+  (cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
 
-	# 5) Place the compiled binding into the standalone bundle
-	local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
-	mkdir -p "$_bs3_release"
-	cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
+  # 5) Place the compiled binding into the standalone bundle
+  local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
+  mkdir -p "$_bs3_release"
+  cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
 
-	# 6) Remove arch-specific sharp bundles
-	rm -rf .next/standalone/node_modules/@img
+  # 6) Remove arch-specific sharp bundles
+  rm -rf .next/standalone/node_modules/@img
 
-	# 7) Copy pino runtime deps omitted by Next.js static analysis:
-	for _mod in pino-abstract-transport split2 process-warning; do
-		cp -r "node_modules/$_mod" .next/standalone/node_modules/
-	done
+  # 7) Copy pino runtime deps omitted by Next.js static analysis:
+  for _mod in pino-abstract-transport split2 process-warning; do
+    cp -r "node_modules/$_mod" .next/standalone/node_modules/
+  done
 }
 
 do_check() {
-	npm run test:unit
+  npm run test:unit
 }
 
 do_install() {
-	vmkdir usr/lib/omniroute/.next
-	vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
+  vmkdir usr/lib/omniroute/.next
+  vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
 
-	# Prevent removal of empty Next.js app router dirs by the post-install hook
-	for _d in \
-		.next/standalone/.next/server/app/dashboard \
-		.next/standalone/.next/server/app/dashboard/settings \
-		.next/standalone/.next/server/app/dashboard/providers; do
-		touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
-	done
+  # Prevent removal of empty Next.js app router dirs by the post-install hook
+  for _d in \
+    .next/standalone/.next/server/app/dashboard \
+    .next/standalone/.next/server/app/dashboard/settings \
+    .next/standalone/.next/server/app/dashboard/providers; do
+    touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
+  done
 
-	cat > "${WRKDIR}/omniroute" <<'EOF'
+  cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
 export PORT="${PORT:-20128}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
@@ -594,11 +594,11 @@ export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
 exec node /usr/lib/omniroute/.next/standalone/server.js "$@"
 EOF
-	vbin "${WRKDIR}/omniroute"
+  vbin "${WRKDIR}/omniroute"
 }
 
 post_install() {
-	vlicense LICENSE
+  vlicense LICENSE
 }
 ```
 
@@ -641,7 +641,7 @@ post_install() {
 
 > Листа испод је састављена од `open-sse/config/providerRegistry.ts` за в3.8.0. Каталози у облаку (Gemini, OpenRouter, итд.) се динамички синхронизују — за потпуни отворени каталог уживо** Контролна табла → Провајдери → [провајдер] → Доступни модели** или позовите `GET /api/models/catalog`.
 >
-> Ако се уграђена листа добављача променила, користите** Увоз из /моделс** на тој страници (или омогућите** Ауто-Синц** ) да повучете узводни каталог уживо. Ово је верификовано у в3.8.50 за LLM7.ио (`gemini-3.1-flash-lite`) и UncloseAI (`solidrust/Hermes-3-Llama-3.1-8B-AWQ`); Анонимни приступ опрашивања остао је ограничен узводно током истог проласка теста.
+> Ако се уграђена листа добављача променила, користите** Увоз из /models** на тој страници (или омогућите** Ауто-Синц** ) да повучете узводни каталог уживо. Ово је верификовано у в3.8.50 за LLM7.ио (`gemini-3.1-flash-lite`) и UncloseAI (`solidrust/Hermes-3-Llama-3.1-8B-AWQ`); Анонимни приступ опрашивања остао је ограничен узводно током истог проласка теста.
 
 **Claude код (`cc/`)** — Pro/Max OAuth: `cc/claude-opus-4-8`, `cc/claude-opus-4-7`, `cc/claude-opus-4-6`, `cc/claude-opus-4-5-20251101`, `cc/claude-sonnet-4-6`, `cc/claude-sonnet-4-5-20250929`, `cc/claude-haiku-4-5-20251001`
 
@@ -673,7 +673,7 @@ post_install() {
 
 **Fireworks AI (`fireworks/`)** — Брзо закључивање: `fireworks/accounts/fireworks/models/kimi-k2p6`, `fireworks/accounts/fireworks/models/minimax-m2p7`, `fireworks/accounts/fireworks/models/qwen3p6-plus`, `fireworks/accounts/fireworks/models/glm-5p1`, `fireworks/accounts/fireworks/models/deepseek-v4-pro`
 
-**Cerebras (`cerebras/`)** — Ваферна скала: `cerebras/zai-glm-4.7`, `cerebras/gpt-oss-120b`
+**Cerebras (`cerebras/`)** — Вафер-скала: `cerebras/zai-glm-4.7`, `cerebras/gpt-oss-120b`
 
 **Cohere (`cohere/`)** — фокусиран на РАГ: `cohere/command-a-reasoning-08-2025`, `cohere/command-a-vision-07-2025`, `cohere/command-a-03-2025`, `cohere/command-r-08-2024`
 
@@ -685,7 +685,7 @@ post_install() {
 
 **Gemini (Google Цлоуд `gemini/`)** : Синхронизовано уживо по API кључу са Google — без статичне листе. Повежите кључ** Контролна табла → Провајдери** затим користите** Доступни модели** да увезете тренутни каталог (нпр. `gemini/gemini-3-pro`, `gemini/gemini-3-flash`).
 
-#### Вертек AI са подразумеваним акредитивима апликације
+### Вертек AI са подразумеваним акредитивима апликације
 
 ADC је подразумевано искључен. Прво поставите `OMNIROUTE_VERTEX_ADC=true` на сервер: омогућава Вертек конекцију без кључа да користи сопствени Google Цлоуд идентитет OmniRoute хоста.
 
@@ -696,7 +696,7 @@ gcloud auth application-default login
 export GOOGLE_CLOUD_PROJECT=my-vertex-project
 ```
 
-Започните OmniRoute са тим окружењем. Ин** Контролна табла → Провајдери** , додати а** Вертек AI** или** Вертек AI Партнерс** везу. Оставите поље акредитива празно, унесите Google Цлоуд пројекат ID ако желите да замените пројекат сервера и изаберите регион. Подразумевани регион је `us-central1`. Користите** Провери** да потврдите да сервер може да добије токен пре чувања.
+Започните OmniRoute са тим окружењем. У** Контролна табла → Провајдери** , додати а** Вертек AI** или** Вертек AI Партнерс** везу. Оставите поље акредитива празно, унесите Google Цлоуд пројекат ID ако желите да замените пројекат сервера и изаберите регион. Подразумевани регион је `us-central1`. Користи** Провери** да потврдите да сервер може да добије токен пре чувања.
 
 Испоручени API кључ или акредитив налога услуге имају предност. Када је поље празно, OmniRoute проверава `GOOGLE_APPLICATION_CREDENTIALS` налог услуге или JSON датотеку овлашћеног корисника, затим локалну ADC датотеку коју је креирао гцлоуд, затим приложени налог услуге на Google Цлоуд-у. Покрените гцлоуд где OmniRoute процес може да прочита своју ADC датотеку. За удаљени сервер или контејнер наведите акредитиве у том окружењу.
 
@@ -768,7 +768,7 @@ prefix: "<prefix>" is a reserved provider prefix — choose a different prefix (
 
 - `toolNameMaxLength` (цео број, 1–1024) — за везе компатибилне OpenAI форматом за ћаскање чији гатеваи одбија дугачка имена алата. Дужа имена се шаљу као кратки алиаси и враћају се у одговору. OpenAI, Азуре OpenAI, Азуре AI Фоундри, Mistral, NVIDIA, OpenCode Zen/Go и Мусе Цоде већ имају алиас имена преко 64 знака без подешавања. Вредност везе замењује подразумевану вредност Азуре OpenAI / Азуре AI Фоундри (Азуре веза иза строжег мрежног пролаза) и поставља ограничење за прилагођени компатибилни чвор; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go и Мусе Цоде задржавају ограничење регистра и игноришу га.
 - `quotaEndpoint` — quota/credits тачка мрежног пролаза, прочитајте траку квота на контролној табли и рутирање са свешћу о квотама. Ради на ОпенАИ- и Антхропиц-компатибилним везама; пун облик је документован у `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: поставите га на `"openai-format"` да бисте задржали клијентске `cache_control` маркере у захтевима у ОпенАИ формату, за упстреамове који их прихватају, као што су LiteLLM или прокси компатибилни са Антропиком. Подразумевано је искључено. ОпенАИ-компатибилне везе такође га имају на контролној табли, као** Пролаз контроле кеша** у дијалозима за додавање и уређивање везе. Та опција сама по себи није довољна. Витх** Контрола кеша клијента** на аутоматском (подразумевано), маркери се чувају само за захтеве Claude кода и само када веза такође постави `cache.supportsPromptCaching` на `true`, као у примеру испод. Да бисте их сачували за сваког клијента, изаберите** Алваис Пресерве** уместо тога. `PUT` замењује цео `cache` објекат, па пошаљите оба кључа.
+- `cache.cacheControlPassthrough`: поставите га на `"openai-format"` да бисте задржали клијентске `cache_control` маркере у захтевима у ОпенАИ формату, за упстреамове који их прихватају, као што су LiteLLM или прокси компатибилни са Антропиком. Подразумевано је искључено. ОпенАИ-компатибилне везе такође га имају на контролној табли, као** Пролаз контроле кеша** у дијалозима за додавање и уређивање везе. Та опција сама по себи није довољна. Витх** Контрола кеша клијента** на аутоматском (подразумевано), маркери се чувају само за захтеве Claude кода и само када веза такође постави `cache.supportsPromptCaching` на `true`, као у примеру испод. Да бисте их задржали за сваког клијента, оставите пролаз укључен и подесите** Контрола кеша клијента** да** Алваис Пресерве** . `PUT` замењује цео `cache` објекат, па пошаљите оба кључа.
 
 ```json
 {
@@ -861,12 +861,12 @@ curl http://localhost:20128/api/models/catalog
 - Тунел URLs је ефемеран и мења се сваки пут када stop/start тунел
 - Управљани брзи тунели подразумевано користе HTTP/2 транспорт да би се избегла бучна упозорења QUIC UDP бафера у ограниченим контејнерима
 - Подесите `CLOUDFLARED_PROTOCOL=quic` или `auto` ако желите да поништите избор управљаног транспорта
-- Подесите `CLOUDFLARED_BIN` ако више волите да користите унапред инсталирани `cloudflared` бинарни фајл уместо управљаног преузимања
+- Подесите `CLOUDFLARED_BIN` ако више волите да користите унапред инсталирану `cloudflared` бинарну датотеку уместо управљаног преузимања
 - Панели Cloudflare Куицк Туннел, Tailscale Фуннел и ngrok Туннел се могу приказати или сакрити у** Подешавања → Изглед** . Сакривање панела не зауставља пролазни тунел.
 
 ### LLM Гатеваи Интеллигенце (фаза 9)
 
-- **Семантиц Цацхе** — Аутоматски кешује не-стриминг, температура = 0 одговора (заобилажење са `X-OmniRoute-No-Cache: true`)
+- **Семантиц Цацхе** — Аутоматско кеширање не-стриминга, температура = 0 одговора (заобилажење са `X-OmniRoute-No-Cache: true`)
 - **Рекуест Идемпотенци** — Дедупликује захтеве у року од 5 секунди преко `Idempotency-Key` или `X-Request-Id` заглавља
 - **Праћење напретка** — Опт-ин SSE `event: progress` догађаји преко `X-OmniRoute-Progress: true` заглавља
 
@@ -1022,7 +1022,7 @@ omniroute combo create free-stack \
 
 Конфигуришите преко** Контролна табла → Подешавања → Отпорност** .
 
-OmniRoute имплементира отпорност на нивоу провајдера са пет компоненти:
+OmniRoute имплементира отпорност на нивоу добављача са пет компоненти:
 
 1. **Рекуест Куеуе & Пацинг** — обликовање захтева на нивоу система:
    - **Захтеви у минути (RPM)** — Максималан број захтева у минути по налогу
@@ -1095,14 +1095,14 @@ curl -X POST http://localhost:20128/api/db-backups/import \
 | Таб            | Садржај                                                                                                                                                                              |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **генерал**    | Системски алати за складиштење, подразумевано понашање, видљивост тунела крајње тачке                                                                                                |
-| **Изглед**     | Контроле теме (light/dark/system), видљивост бочне траке, прекидачи панела за Cloudflare/Tailscale/ngrok тунелске картице                                                            |
-| **AI**         | Размишљање о буџету (пролазно/ауто-стрип/цустом/адаптиве — види [THINKING_BUDGET.мд](./THINKING_BUDGET.md) ), глобални системски промпт, брза статистика кеша                        |
+| **Изглед**     | Контроле теме (light/dark/system), видљивост бочне траке, прекидачи панела за Cloudflare/Tailscale/ngrok карте тунела                                                                |
+| **AI**         | Размишљање о буџету (прелаз / ауто-стрип / прилагођени / адаптивни — погледајте [THINKING_BUDGET.мд](./THINKING_BUDGET.md) ), промпт глобалног система, брза статистика кеша         |
 | **Безбедност** | Login/Password подешавања, IP контрола приступа, API аутх за `/models`, блокирање провајдера, заштита промпт-ињецтион                                                                |
 | **Роутинг**    | Глобална стратегија рутирања (Филл Фирст / Роунд Робин / P2C / Рандом / Леаст Усед / Цост Оптимизед), псеудоними модела џокерских знакова, резервни ланци, подразумеване комбинације |
 | **Отпорност**  | Ред захтева, хлађење везе, конфигурација прекидача провајдера и понашање чекања на хлађење                                                                                           |
 | **Напредно**   | Глобална конфигурација проксија (HTTP/SOCKS5), замењује прокси по провајдеру                                                                                                         |
 
-Генерал више не дуплира белешке само за читање и кеширање. Поставке задржавања и оптимизације базе података се одржавају кроз `/api/settings/database`; ручно брисање кеша користи `DELETE /api/cache`. Ограничења редова дневника захтева и проксија контролишу `CALL_LOGS_TABLE_MAX_ROWS` и `PROXY_LOGS_TABLE_MAX_ROWS`.
+Генерал више не дуплира белешке само за читање и кеширање. Поставке задржавања базе података и оптимизације се одржавају кроз `/api/settings/database`; ручно брисање кеша користи `DELETE /api/cache`. Ограничења редова дневника захтева и проксија контролишу `CALL_LOGS_TABLE_MAX_ROWS` и `PROXY_LOGS_TABLE_MAX_ROWS`.
 
 ---
 
@@ -1142,10 +1142,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` је изворна Деепграм рута и потребан јој је Деепграм API кључ. Ако је конфигурисан само OpenRouter, користите `openrouter/deepgram/nova-3`.
+Префикс бира провајдера. Када тај провајдер нема кључ, захтев иде до првог повезаног провајдера који наводи исти модел, тако да `deepgram/nova-3` пролази кроз OpenRouter ако само OpenRouter има кључ.
 
 **Претварање говора у текст (транскрипција)** провајдери:
 
@@ -1191,7 +1191,7 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 | **Најмање коришћени**    | Руте до модела са најмање недавних захтева (користи комбиноване метрике) |
 | **Оптимизовано по цени** | Руте до најјефтинијег доступног модела (користи табелу цена)             |
 
-Могу се подесити подразумеване глобалне комбинације** Дасхбоард → Сеттингс → Роутинг → Цомбо Дефаултс** . Временска ограничења комбинованог циља подразумевано наслеђују временско ограничење тренутног захтева. Користите** Циљно временско ограничење (секунде)** на подразумеване комбинације или појединачне комбинације само када би краће ограничење по циљу требало да покрене бржи резервни део.
+Могу се подесити подразумеване глобалне комбинације** Дасхбоард → Сеттингс → Роутинг → Цомбо Дефаултс** . Временска ограничења комбинованог циља подразумевано наслеђују временско ограничење тренутног захтева. Користи** Циљно временско ограничење (секунде)** на подразумеване комбинације или појединачне комбинације само када би краће ограничење по циљу требало да покрене бржи резервни део.
 
 Комбиноване оптимизације са нултим кашњењем су укључене. Остави** Оптимизације са нултим кашњењем** онемогућено да би се спречило да ове функције кашњења тркају резервне циљеве, прескачу циљеве на основу TTFT историје или компресују резервне захтеве; омогућавајући га, омогућава конфигурисано хеџинг, предиктивно прескакање TTFT а и проактивну резервну компресију за трговину routing/request верношћу за мање кашњење репа.
 
@@ -1247,19 +1247,19 @@ curl -X POST http://localhost:20128/v1/chat/completions \
 
 ---
 
-## 🔌 MCP и A2A интеграција
+## 🔌 MCP & A2A интеграција
 
-OmniRoute је истовремено **MCP сервер** (Model Context Protocol) и **A2A сервер** (Agent-to-Agent JSON-RPC 2.0). Свако IDE окружење или агент домаћин компатибилан са MCP-ом може директно позивати OmniRoute алате — без потребе за додатним омотачем (wrapper).
+OmniRoute је обоје ан**MCP сервер** (Модел Цонтект Протоцол) и ан**A2A сервер** (Агент-то-Агент ЈСОН-РПЦ 2.0). Било који МЦП-компатибилан IDE или агент агент може позвати OmniRoute алате директно — без додатног омотача.
 
-### MCP транспорти
+### MCP транспортс
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **Streamable HTTP**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (за IDE додатке који преферирају stdio)
+- **Стреамабле HTTP** : `http://localhost:20128/api/mcp/stream`
+- **стдио** : `omniroute --mcp` (за IDE додатке који преферирају стдио)
 
-### Повезивање Claude Desktop
+### Повежите Claude Десктоп
 
-Уредите `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) или еквивалентну путању на Windows/Linux:
+Уредите `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) или еквивалент на Windows/Linux:
 
 ```json
 {
@@ -1272,13 +1272,13 @@ OmniRoute је истовремено **MCP сервер** (Model Context Protoc
 }
 ```
 
-### Повезивање Cursor / Continue / VS Code MCP
+### Повежите Cursor / Настави / VS Код MCP
 
-Користите SSE URL `http://localhost:20128/api/mcp/sse` и Bearer API кључ генерисан у **Dashboard → API Keys**.
+Користите SSE URL `http://localhost:20128/api/mcp/sse` и кључ носиоца API генерисан у** Контролна табла → API Кључеви** .
 
-### Опсези (Scopes)
+### Сцопес
 
-MCP тренутно дефинише 32 именована опсега. Сваки Bearer кључ може бити ограничен на одређене опсеге — погледајте [MCP-SERVER.md](../frameworks/MCP-SERVER.md) за меродаван преглед опсега и алата, и [A2A-SERVER.md](../frameworks/A2A-SERVER.md) за JSON-RPC шему.
+MCP дефинише именоване опсеге. Сваки носилац кључа може бити ограничен на специфичне опсеге — видети [MCP-SERVER.md](../frameworks/MCP-SERVER.md) за ауторитативни опсег и инвентар алата и [A2A-SERVER.md](../frameworks/A2A-SERVER.md) за ЈСОН-РПЦ шему.
 
 ---
 

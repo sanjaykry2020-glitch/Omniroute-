@@ -35,7 +35,7 @@ Die beiden Profile sind **Skalierungsoptionen für Bereitstellungen, die an die 
 
 | Service  | Bild                    | Häfen       | Notizen                                                 |
 | -------- | ----------------------- | ----------- | ------------------------------------------------------- |
-| `qdrant` | `qdrant/qdrant:v1.17.1` | `6333` HTTP | HNSW Index; Persistentes Volume `omniroute_qdrant_data` |
+| `qdrant` | `qdrant/qdrant:v1.20.4` | `6333` HTTP | HNSW Index; Persistentes Volume `omniroute-qdrant-data` |
 
 **Aktivierung:** Flip `qdrantEnabled = true` in den Einstellungen UI** oder** set `QDRANT_HOST=qdrant` env. Siehe [`src/lib/memory/qdrant.ts:60`](../../src/lib/memory/qdrant.ts) für die Vorrangregeln (Einstellungstabelle → env var → default).
 

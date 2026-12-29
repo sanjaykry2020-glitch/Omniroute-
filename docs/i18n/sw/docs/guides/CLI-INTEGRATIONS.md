@@ -10,13 +10,12 @@ OmniRoute husafirisha familia ya amri za `setup-*` ambazo husanidi CLI ya usimba
 
 Katalogi na amri za otomatiki hufunika seti tofauti za zana:
 
-| Uso                            | Hesabu           | Nini maana yake                                                                                                                                   |
-| ------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Katalogi ya zana               | 39               | Zana na mawakala wa usimbaji kumbukumbu, ikijumuisha miunganisho ya mwongozo na IDE                                                               |
-| `omniroute setup-omp`          | Oh My Pi (`omp`) | `~/.omp/agent/models.yml` (`providers.omniroute`, ufunguo kupitia env-var NAME) + hiari `modelRoles` kuunganisha katika `~/.omp/agent/config.yml` | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup` | Zote mbili |
-| `omniroute run <target>`       | 8                | Zindua adapta ambazo hutoa mwisho wa lengo, vitambulisho na modeli                                                                                |
-| `omniroute configure <target>` | 12               | Mapishi ya usanidi shirikishi yanayoungwa mkono na amri za `setup-*`                                                                              |
-| amri `setup-*`                 | 16               | Amri za usanidi zilizosajiliwa, pamoja na usanidi wa kihariri guided/manual                                                                       |
+| Uso                            | Hesabu | Nini maana yake                                                                     |
+| ------------------------------ | ------ | ----------------------------------------------------------------------------------- |
+| Katalogi ya zana               | 39     | Zana na mawakala wa usimbaji kumbukumbu, ikijumuisha miunganisho ya mwongozo na IDE |
+| `omniroute run <target>`       | 8      | Zindua adapta ambazo hutoa mwisho wa lengwa, vitambulisho na modeli                 |
+| `omniroute configure <target>` | 12     | Mapishi ya usanidi ingiliani yanayoungwa mkono na amri za `setup-*`                 |
+| amri `setup-*`                 | 16     | Amri za usanidi zilizosajiliwa, pamoja na usanidi wa kihariri guided/manual         |
 
 Hesabu huakisi faili ya [maelezo ya zana](../../config/cli-tools-manifest.json) na [sajili ya amri](../../bin/cli/commands/registry.mjs) mnamo 2026-11-17. Ingizo la katalogi haimaanishi adapta ya uzinduzi. Tazama [katalogi ya zana CLI](../reference/CLI-TOOLS.md) kwa hesabu kamili.
 
@@ -67,6 +66,7 @@ Kila amri inaheshimu** muktadha amilifu** (weka na `omniroute connect`, angalia 
 | `omniroute setup-gemini`   | Gemini CLI (asili Gemini API)               | `~/.gemini/settings.json` — uteuzi wa mwandishi na mfano; `~/.gemini/.env` — ufunguo, mzizi wa seva na mazingira ya Gemini                                                                                       | `--remote` `--context` `--api-key` `--model` `--yes` `--dry-run` `--port` `--gemini-home` `--settings-path` `--env-path`                   | Zote mbili              |
 | `omniroute setup-5dive`    | 5 dive (meli ya wakala)                     | Hakuna kitu chini ya `$HOME` — kinachoandika kupiga mbizi 5** wasifu wa mwandishi** (`/var/lib/5dive/auth-profiles/<name>/`) kupitia `5dive agent auth set`; mizizi pekee, inaendeshwa kwa seva pangishi ya meli | `--remote` `--api-key` `--model` `--auth-profile` `--agent` `--byo-provider` `--fivedive-bin` `--no-sudo` `--yes` `--dry-run` `--port`     | Zote mbili              |
 | `omniroute setup-whycodes` | WhyCodes                                    | WhyCodes `config.toml` (`[providers.omniroute]` + `[default_model]`); njia ni `$WHYCODES_HOME/config.toml` au `~/.whycodes/config.toml`                                                                          | `--remote` `--api-key` `--model` `--yes` `--dry-run` `--port` `--config-path`                                                              | Zote mbili              |
+| `omniroute setup-omp`      | Oh My Pi (`omp`)                            | `~/.omp/agent/models.yml` (`providers.omniroute`, ufunguo kupitia env-var NAME) + hiari `modelRoles` kuunganisha katika `~/.omp/agent/config.yml`                                                                | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup`          | Zote mbili              |
 | `omniroute run <target>`   | Uzinduzi wa wakati wa utekelezaji (kawaida) | Hakuna — iliyozaa `claude`/`codex`/`aider`/`goose`/`opencode`/`qwen`/`gemini`/`whycodes` yenye env na args sahihi; Qwen na Gemini hutumia nyumba iliyotengwa kwa muda                                            | `--remote` `--base-url` `--context` `--provider` `--model` `--api-key` `--api-key-env` `--dry-run` `--json` `--port` `--profile` `--token` | Zote mbili              |
 | `omniroute launch`         | nambari Claude                              | Hakuna — inayozaa `claude` na `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` hudungwa                                                                                                                               | `--remote` `--api-key` `--token` `--profile` `--port`                                                                                      | Zote mbili              |
 | `omniroute launch <tool>`  | Chombo chochote kinachoweza kuzinduliwa     | Hakuna chochote katika usanidi wako mwenyewe: usanidi wa kila uzinduzi katika hali ya joto ya kibinafsi, tokeni ya kikao                                                                                         | `--model` `--all-models` `--list` `--remote` `--port` `--api-key` `--profile` `--dry-run` `--json`                                         | Zote mbili              |
@@ -95,7 +95,7 @@ omniroute configure whycodes
 omniroute configure omp          # per-role model picker, then delegates to setup-omp
 ```
 
-`configure` kwa sasa inawakilisha mapishi yaliyojaribiwa ya `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes`, na `omp`. IDE-pekee, MITM, na maingizo ya orodha ya mwongozo pekee yanasalia kuwa wazi mtiririko wa `setup-*`/manual na hayawasilishwi kama malengo yanayoweza kuzinduliwa.
+`configure` kwa sasa inawakilisha mapishi yaliyojaribiwa ya `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes`, na `omp`. IDE-pekee, MITM, na maingizo ya orodha ya mwongozo pekee yanasalia kuwa mtiririko wa `setup-*` /manual na hayajawasilishwa kama malengo yanayoweza kuzinduliwa.
 
 > `setup-opencode` ndio** lightweight openai-sambamba** ushirikiano OpenCode. Pia kuna muunganisho tajiri wa programu-jalizi — `omniroute setup opencode` — ambao husakinisha `@omniroute/opencode-plugin`. Ni amri tofauti; jedwali hapo juu hati `setup-opencode`.
 >

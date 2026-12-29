@@ -10,6 +10,8 @@ OmniRoute üç farklı ancak birbiriyle ilişkili esneklik mekanizması vardır.
 
 > Kaynak: [diagrams/resilience-3layers.mmd](../diagrams/resilience-3layers.mmd)
 
+<!-- -->
+
 > **Esneklik geçişleri için Env-vs-dashboard önceliği.** — `QUOTA_PREFLIGHT_CUTOFF_ENABLED`, `PROVIDER_COOLDOWN_ENABLED`, `STREAM_RECOVERY_ENABLED`, `STREAM_RECOVERY_MIDSTREAM_ENABLED`, `STREAM_THROUGHPUT_WATCHDOG_ENABLED` — ortamından tohumlanan isteğe bağlı esneklik geçişleri yalnızca _default_ (`DEFAULT_RESILIENCE_SETTINGS`, `src/lib/resilience/settings.ts`) sağlar. `resilienceSettings` bir boole varlığını sürdürdü (Kontrol Paneli →** Ayarlar → Esneklik** / `PATCH /api/resilience`, `key_value` içinde saklanır) env değerini kazanır: normalleştirme (`toBoolean`, `src/lib/resilience/settings/normalize.ts`), mevcut olduğu sürece depolanan boole değerini korur. Kontrol panelinin `false` zaten kaydettiği bir dağıtımda böyle bir env var'ı `true` olarak ayarlamak hiçbir şeyi değiştirmez — geçişi çevirir** Ayarlar → Esneklik** (veya saklanan alanı temizleyin).
 
 ## 1. Sağlayıcı Devre Kesici
@@ -84,7 +86,7 @@ Eşiğin altında sağlayıcı** Olumsuz** soğutma olarak kabul edilir; bir ba�
 
 - OAuth tabanı: 5s
 - API anahtarı tabanı: 3 sn
-- API anahtarı 429: yukarı akış `Retry-After`/reset headers/parseable sıfırlama metnini tercih eder
+- API anahtarı 429: yukarı akış `Retry-After` /reset headers/parseable sıfırlama metnini tercih eder
 - Geri çekilme: `baseCooldownMs * 2 ** failureIndex`
 
 **Sağlayıcı başına yeniden deneme gecikmesi.** Sağlayıcı ayrıntı sayfasında bir** Gecikmeyi yeniden dene** (Otomatik, 15 saniyeden 1 saate kadar) seçeneğini seçin. `resilienceSettings.providerQuotaOverrides[<providerId>].rateLimitCooldownSeconds` kaydeder (1–21600, `PATCH /api/resilience` aracılığıyla). Hız sınırı hatası herhangi bir yukarı akış yeniden deneme ipucu taşımadığında, bu değer sağlayıcı için ölçeklendirilmiş geri çekilmenin yerini alır ve `backoffLevel` 0'a (`open-sse/services/rotationConfig.ts::overrideFor`) sıfırlar. Hız sınırlı hatanın önceliği, önce en yüksek: yukarı akış yeniden deneme ipucu, ardından bağlantı başına `providerSpecificData.rotationOverrides.rateLimitResetSeconds`, ardından sağlayıcı başına yeniden deneme gecikmesi, ardından env `OMNIROUTE_ROTATION_RATE_LIMIT_RESET_SECONDS` ve ardından ölçeklendirilmiş geri çekilme. Alanı otomatik olarak kaldırır. Yalnızca hız sınırı nedenini etkiler, hiçbir zaman terminal durumlarını etkilemez.
@@ -123,11 +125,11 @@ Bunlar, kimlik bilgileri değişene veya operatör bunları sıfırlayana kadar 
 
 `providerSpecificData.disableCooling === true` her geçici arızada bağlantıyı yönlendirilebilir tutar. Hata hala kaydediliyor (`lastError`, `errorCode`), ancak:
 
-- ısrarlı soğutma asla yapışmaz: `src/lib/db/providers.ts` `buildMergedConnectionUpdate()` hangi yazar onları ürettiyse, gelecekteki bir `rateLimitedUntil`, geçici bir `testStatus` (`unavailable` / `rate_limited`) ve `stripTransientCoolingForOptOut()` `backoffLevel` `src/lib/db/providers/coolingOptOut.ts`) bırakır; `setConnectionRateLimitUntil()` işlem dışıdır;
+- ısrarlı soğutma asla yapışmaz: `src/lib/db/providers.ts` `buildMergedConnectionUpdate()` hangi yazar onları ürettiyse, gelecekteki bir `rateLimitedUntil`, geçici bir `testStatus` (`unavailable` / `rate_limited`) ve `backoffLevel` `stripTransientCoolingForOptOut()` (`src/lib/db/providers/coolingOptOut.ts`) düşürür; `setConnectionRateLimitUntil()` işlem dışıdır;
 - bayrağın etkinleştirilmesi halihazırda devam edenleri temizler ve `clearCoolingForOptedOutConnections()` başlangıçta bu tür satırları tarar;
 - model kilitlemeleri (`lockModel`, `lockExactModel`, `recordModelLockoutFailure`, `isModelLocked`), Codex alt (codex/spark) bekleme süreleri, bağlantı kapsamlı devre kesici, bağlantı başına birleşik soğuma izleyicisi, hesap semafor bloğu ve hız sınırı yöneticisinin yukarı akış duraklatmalarının tümü okunan `isConnectionCoolingDisabled()` (`src/lib/db/providers/rateLimit.ts`, 2s önbellek).
 
-Terminal durumları (`banned`, `expired`, `credits_exhausted`, `deactivated`) hala bağlantıyı keser ve aynı şekilde soğutma yerine operatör politikası olan Claude "ekstra kullanımı engelle" harcama koruması (`lastErrorSource: "extra_usage"`) da yapar. Sağlayıcı çapındaki mekanizmalar (sağlayıcı devre kesici, sağlayıcı bekleme süresi penceresi) etkilenmez.
+Terminal durumları (`banned`, `expired`, `credits_exhausted`, `deactivated`) hala bağlantıyı keser ve aynı şekilde soğutma yerine operatör politikası olan Claude "ekstra kullanımı engelle" harcama koruması (`lastErrorSource: "extra_usage"`) da yapar. Sağlayıcı çapındaki mekanizmalar (sağlayıcı devre kesicisi, sağlayıcı bekleme süresi penceresi) etkilenmez.
 
 ### Claude OAuth kullanım duvarı: düşük öncelikli şerit + oturum sınırı sıfırlama
 
@@ -206,12 +208,12 @@ Regresyon korumaları: `tests/unit/banked-reset-policy.test.ts`, `tests/unit/ban
 
 - TTL çözünürlüğü: `src/sse/services/sessionAffinityPin.ts::resolveSessionAffinityTtlMs()`
 - Pin selection/creation: `src/sse/services/sessionAffinityPin.ts::selectSessionAffinityConnection()`
-- Yeni pinler: `fill-first`, `priority` ve `cost-optimized` yeni bir oturumu öncelik sırasına göre ilk uygun hesaba sabitler (hesapların eşzamanlılık sınırında atlanması), böylece daha düşük öncelikler yalnızca yük devretmede kalır. Diğer hesap stratejileri onu en az kullanılan hesaba (`startsNewSessionsOnLru()`) bağlar.
+- Yeni pinler: `fill-first`, `priority` ve `cost-optimized` yeni bir oturumu öncelik sırasına göre ilk uygun hesaba sabitler (hesapların eşzamanlılık sınırında atlanması), böylece daha düşük öncelikler yalnızca yük devretmede kalır. `expiry-first` ve `expiryFirstOrder: "deadline"` bunu kotası ilk sıfırlanan hesaba sabitler. Diğer hesap stratejileri ve varsayılan `rate` sırasındaki `expiry-first`, onu en son kullanılan hesaba (`startsNewSessionsOnLru()`) sabitler.
 - Başlık çıkarma (genel, herhangi bir sağlayıcı): `src/sse/services/auth.ts::extractSessionAffinityKey()`
 - Kalıcı pin tablosu: `sessionAccountAffinity` (`src/lib/db/sessionAccountAffinity.ts`)
 - Ayar: `sessionAffinityTtlMs` (ms cinsinden global TTL, `0` devre dışı bırakılır) — `src/lib/db/settings.ts`. Önceden yapılandırılmış herhangi bir Codex TTL yeni varsayılan olarak taşıyan `124_generic_session_affinity_ttl.sql` geçişiyle Yalnızca Codex `codexSessionAffinityTtlMs` yeniden adlandırıldı.
 
-#7274 önce, `resolveSessionAffinityTtlMs()`, `codex` dışındaki tüm sağlayıcılar için `0` sabit bir şekilde bağlanıyordu; bu nedenle, sabitleme mekanizması ve başlık çıkarma zaten sağlayıcıdan bağımsız olmasına rağmen TTL ayarının (ve oturum başlıklarının) başka hiçbir yerde etkisi yoktu. Düzeltme bu erken dönüşü ortadan kaldırdı; TTL artık genel olarak `0` üzerinde ayarlandığında her sağlayıcı için aynı şekilde geçerlidir.
+#7274 önce, `resolveSessionAffinityTtlMs()`, `codex` dışındaki tüm sağlayıcılar için `0` sabit bir şekilde bağlanıyordu; bu nedenle, sabitleme mekanizması ve başlık çıkarma zaten sağlayıcıdan bağımsız olmasına rağmen TTL ayarının (ve oturum başlıklarının) başka hiçbir yerde etkisi yoktu. Düzeltme bu erken dönüşü ortadan kaldırdı; TTL artık global olarak `0` üzerinde ayarlandığında her sağlayıcı için aynı şekilde uygulanıyor.
 
 Üç oturum benzeşimi başlığı hiçbir zaman yukarı akışa iletilmez — uygulayıcıları, istemci üstbilgilerini aktarmak yerine sıfırdan kendi yukarı akış başlıklarını oluştururlar, dolayısıyla bu yalnızca dahili bir korelasyon kimliği olarak kalır.
 

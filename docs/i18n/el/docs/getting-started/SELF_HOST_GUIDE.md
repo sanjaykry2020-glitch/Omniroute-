@@ -6,11 +6,13 @@
 
 > **TL;DR** — τρεις εντολές, ένα τοπικό τελικό σημείο, μηδενικές μηνιαίες χρεώσεις. Χωρίς χρέωση SaaS, χωρίς απομόνωση πολλών ενοικιαστών, χωρίς υποδοχή επεξεργασίας εντολών. Τα μηνύματά σας πηγαίνουν κατευθείαν στον πάροχο που επιλέγετε.
 
+<!-- -->
+
 > **Σημείωση έκδοσης:** αυτή η ροή ισχύει από** v3.8.51** επί. Τα δύο αρχεία που χρησιμοποιεί (`docker-compose.selfhost.yml` και `.env.selfhost.example`) δεν βρίσκονται στην έκδοση 3.8.50 ή σε κάποια προηγούμενη ετικέτα. Στην έκδοση 3.8.50, χρησιμοποιήστε τη [ροή `docker run` ενός κοντέινερ στον Οδηγό Docker](../guides/DOCKER_GUIDE.md#quick-run).
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env      # then edit the 2 lines marked "EDIT ME"
@@ -47,11 +49,11 @@ OmniRoute αποστέλλει ένα εξελιγμένο `docker-compose.yml` 
 
 ## Βήμα 1 Διαμόρφωση — (1 λεπτό)
 
-Κατεβάστε τα δύο αρχεία self-host σε έναν κενό κατάλογο, καρφιτσωμένο στην ετικέτα κυκλοφορίας και δημιουργήστε `.env` σας από το πρότυπο:
+Κατεβάστε τα δύο αρχεία self-host σε έναν κενό κατάλογο και δημιουργήστε `.env` σας από το πρότυπο. Το υποκατάστημα `main` διαθέτει την πιο πρόσφατη έκδοση:
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env
@@ -84,7 +86,7 @@ docker logs omniroute | grep BOOTSTRAP
 docker compose -f docker-compose.selfhost.yml up -d
 ```
 
-Τραβάει `cheaperinference/omniroute:latest` (πολλαπλού τόξου AMD64 + ARM64, ~ 530 MB συμπιεσμένο) και `redis:8.8.5-alpine`, ξεκινά και τα δύο και περιμένει Redis να είναι υγιές πριν εκκινήσει η εφαρμογή.
+Τραβάει `cheaperinference/omniroute:latest` (πολλαπλού τόξου AMD64 + ARM64, ~ 530 MB συμπιεσμένο) και `redis:8.8.6-alpine`, ξεκινά και τα δύο και περιμένει Redis να είναι υγιές πριν εκκινήσει η εφαρμογή.
 
 ### Βήμα 3 — Verify (30 δευτ.)
 
@@ -184,15 +186,21 @@ npm run build && npm start
 
 - **Δεδομένα σκην** : `./data` (σύνδεση σε `/app/data`). Όλα SQLite DBs, οι μετεγκαταστάσεις, η διαδρομή ελέγχου και τα κρυπτογραφημένα κλειδιά παρόχου βρίσκονται εδώ.
 - **Αντίγραφα ασφαλείας** : Η αυτόματη δημιουργία αντιγράφων ασφαλείας SQLite είναι ενεργοποιημένη από προεπιλογή (`DISABLE_SQLITE_AUTO_BACKUP` είναι απενεργοποιημένο → ενεργοποιημένο). Για ένα μη αυτόματο στιγμιότυπο:
+
   ```bash
   ./bin/snapshot-data.sh
   ```
+
   Επαναφορά με `./bin/restore-data.sh`.
+
 - **Επαναφέρετε τον κωδικό πρόσβασης του πίνακα ελέγχου** :
+
   ```bash
   docker exec -it omniroute node bin/reset-password.mjs
   ```
+
 - **Επαναφορά πολιτικών** (routing/failover/quota στις εργοστασιακές προεπιλογές):
+
   ```bash
   docker exec -it omniroute node bin/restore-policies.sh
   ```
@@ -204,7 +212,7 @@ npm run build && npm start
 <details>
 <summary><code>cp: cannot stat '.env.selfhost.example': No such file or directory</code></summary>
 
-Τα αρχεία self-host δεν βρίσκονται στον τρέχοντα κατάλογο σας. Κατεβάστε τα πρώτα (βλ. [Βήμα 1](#step-1--configure-1-min) ). αποστέλλονται από την έκδοση 3.8.51 και μετά, επομένως το URLs με καρφίτσα δεν υπάρχει για την έκδοση 3.8.50 ή παλαιότερη. Στην έκδοση 3.8.50 χρησιμοποιήστε τη [ροή `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
+Τα αρχεία self-host δεν βρίσκονται στον τρέχοντα κατάλογο σας. Κατεβάστε τα πρώτα (δείτε [Βήμα 1](#step-1--configure-1-min) ). Είναι για έκδοση 3.8.51 και νεότερη έκδοση. Στην έκδοση 3.8.50 χρησιμοποιήστε τη [ροή `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
 </details>
 
 <details>
@@ -250,7 +258,7 @@ docker compose -f docker-compose.selfhost.yml up -d
 - **`chown` ο οικοδεσπότης σκην** στον χρήστη του κοντέινερ, ώστε η βάση σύνδεσης να είναι εγγράψιμη. Η εικόνα εκτελείται ως χρήστης `node` (UID/GID 1000): `sudo chown -R 1000:1000 ./data`.
 - **Επιλέξτε έναν επώνυμο τόμο που διαχειρίζεται το Docker** αντί για το bind mount: στο `docker-compose.selfhost.yml`, σχολιάστε τη γραμμή `- ./data:/app/data` και αφαιρέστε το σχόλιο της εναλλακτικής `- omniroute-data:/app/data` ακριβώς κάτω από αυτήν, συν την καταχώρηση `omniroute-data:` κάτω από το `volumes:` ανώτερου επιπέδου. Λάβετε υπόψη ότι αυτό αλλάζει τη θέση ζωής των δεδομένων σας:
   - ξεκινά ένας νέος τόμος με όνομα** αδειάζω** — σε μια υπάρχουσα εγκατάσταση, αντιγράψτε πρώτα `./data` σε αυτό, διαφορετικά OmniRoute θα εκκινήσει ως νέο στιγμιότυπο.
-  - `bin/snapshot-data.sh` και `bin/restore-data.sh` read/write `./data` απευθείας στον κεντρικό υπολογιστή, επομένως δεν θα βλέπουν τα περιεχόμενα ενός επώνυμου τόμου εκτός εάν δημιουργήσετε αντίγραφα ασφαλείας ξεχωριστά, για παράδειγμα:
+  - `bin/snapshot-data.sh` και `bin/restore-data.sh` read/write `./data` απευθείας στον κεντρικό υπολογιστή, επομένως δεν θα βλέπουν τα περιεχόμενα ενός επώνυμου τόμου εκτός εάν δημιουργήσετε αντίγραφο ασφαλείας ξεχωριστά, για παράδειγμα:
 
     ```bash
     docker run --rm -v omniroute-data:/data -v "$PWD":/backup alpine \

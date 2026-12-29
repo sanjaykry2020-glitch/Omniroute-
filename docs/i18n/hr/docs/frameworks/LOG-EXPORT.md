@@ -44,13 +44,13 @@ Nakon svake prihvaćene serije, dijete čeka potvrdu. Poslužitelj prvo drži ku
 | `OMNIROUTE_LOG_EXPORT_RUN_TIMEOUT_MS`         | 900000 | Ograničenje zidnog sata po odredištu          |
 | `OMNIROUTE_LOG_EXPORT_CHILD_MAX_OLD_SPACE_MB` | 1024   | Podređeni V8 ograničenje starog prostora u MB |
 
-Invalid/non-positive/non-integer vrijednosti koriste zadane vrijednosti. Postavka gomile nije ukupno RSS ograničenje; vrlo velike serije još uvijek mogu iscrpiti dječju memoriju i sigurno propasti. Zadana postavka 1024 MB ostavlja prostora za zadanu seriju od 500 redaka od 512 KiB artefakata s omogućenim tijelima, uključujući BigQuery-ovu JSON serijalizaciju podijeljenu u bajtove. To ne čini seriju tijela od 10 000 redaka sigurnom. Iscrpljenost hrpe V8 bilježi grešku koja se može poduzeti: smanjite veličinu serije ili povećajte `OMNIROUTE_LOG_EXPORT_CHILD_MAX_OLD_SPACE_MB`; kursor ostaje na zadnjoj potvrđenoj seriji. Povijesna inline/disk tijela nisu pokrivena kapom modernih artefakata. Operateri moraju zasebno proračunati RSS, posebno unutar spremnika s ograničenom memorijom.
+Invalid/non-positive/non-integer vrijednosti koriste zadane vrijednosti. Postavka hrpe nije ukupno RSS ograničenje; vrlo velike serije još uvijek mogu iscrpiti dječju memoriju i sigurno propasti. Zadana postavka 1024 MB ostavlja prostora za zadanu seriju od 500 redaka od 512 KiB artefakata s omogućenim tijelima, uključujući BigQuery-ovu JSON serijalizaciju podijeljenu u bajtove. To ne čini seriju tijela od 10 000 redaka sigurnom. Iscrpljenost hrpe V8 bilježi grešku koja se može poduzeti: smanjite veličinu serije ili povećajte `OMNIROUTE_LOG_EXPORT_CHILD_MAX_OLD_SPACE_MB`; kursor ostaje na zadnjoj potvrđenoj seriji. Povijesna inline/disk tijela nisu pokrivena kapom modernih artefakata. Operateri moraju zasebno proračunati RSS, posebno unutar spremnika s ograničenom memorijom.
 
 Dijete nasljeđuje samo razriješene `DATA_DIR`, `NODE_ENV`, eksplicitni `TZ` (razlučivost naslijeđenog naziva datoteke u lokalnom vremenu), `ELECTRON_RUN_AS_NODE` kada je prisutan i sljedeće izlazne ulaze: `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, `NO_PROXY` (i njihovi oblici malim slovima), `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS`, `NODE_EXTRA_CA_CERTS`, `SSL_CERT_FILE`, `SSL_CERT_DIR`. Globalni Undici dispečer dijeli serverovo čisto okruženje-proxy rezoluciju i pravila zaobilaženja lokalnog hosta, uključujući `NO_PROXY`; ne uvozi `proxyFetch.ts` ili njegove DB/feature oznake. Proxy vjerodajnice se redigiraju iz proslijeđenog izlaza i snimljenih pogrešaka. Odredišne vjerodajnice putuju samo u jednoj početnoj IPC poruci, nikad argv ili okruženje; output/error prosljeđivanje ima prefiks i sanirano. Samo je `ExperimentalWarning` onemogućen u podređenim exec argumentima kako bi se izbjeglo ponavljanje Nodeovog SQLite upozorenja pri svakom pokretanju crona; druge vrste upozorenja ostaju vidljive.
 
 Odredišni moduli moraju se moći uvoziti bez ovisnosti Next.js/server-only. Postojeća BigQuery implementacija već ispunjava taj ugovor. Predmemorija tokena pristupa traje samo za podređeno izvođenje, a ne za više izvođenja. Čvor je podržano vrijeme izvođenja (`package.json` motori). Postoji najbolja, nepodržana putanja kompatibilnosti Bun (`bun:sqlite` u `src/lib/db/core.ts` / adapterima i `Dockerfile.bun`), tako da se izvozi ne smiju prekinuti ispod njega. Pod Bun, izvozi zadržavaju prethodnu putanju unutar procesa i emitiraju jednokratno upozorenje: izolacija djeteta heap/timeout nije dostupna. Koristite Node za petlju događaja i OOM izolaciju.
 
-Kada je `includeBodies` omogućen, preferirajte kadencu na razini minute kao što je `OMNIROUTE_LOG_EXPORT_CRON="*/5 * * * *"` umjesto gomilanja zaostatka korisnog opterećenja po satu. Ograničenja serije i redaka i dalje su vezana za svako izvođenje. Pokretanje procesa plaća se po odredištu po izvođenju; ovo mijenja mali trošak pokretanja za izolaciju petlje događaja poslužitelja, a ne smanjenu ukupnu upotrebu CPU.
+Kada je `includeBodies` omogućen, preferirajte kadencu na razini minute kao što je `OMNIROUTE_LOG_EXPORT_CRON="*/5 * * * *"` umjesto gomilanja zaostatka korisnog opterećenja po satu. Ograničenja serije i redaka i dalje su vezana za svako izvođenje. Pokretanje procesa plaća se po odredištu po izvođenju; ovo mijenja male troškove pokretanja za izolaciju petlje događaja poslužitelja, a ne smanjenu ukupnu upotrebu CPU.
 
 ### Korisni teret (upiti i dovršeci)
 
@@ -60,7 +60,7 @@ Prema zadanim postavkama izvoz sadrži samo polja sažetka Dnevnike** popis** po
 | -------------------------------- | ------------------------------------------------------------------ |
 | `request_body` / `response_body` | Opterećenje poziva kako ih prikazuje nadzorna ploča                |
 | `pipeline_route_decision`        | Koji cilj i model je ruter odabrao                                 |
-| `pipeline_client_request`        | Neobrađeni zahtjev točno onakav kakvog ga je klijent poslao        |
+| `pipeline_client_request`        | Neobrađeni zahtjev točno onakav kakav je klijent poslao            |
 | `pipeline_openai_request`        | Nakon prevođenja u unutarnji OpenAI oblik                          |
 | `pipeline_provider_request`      | Kao što je zapravo poslano uzvodno, na dijalektu pružatelja usluga |
 | `pipeline_provider_response`     | Sirovi uzvodni odgovor                                             |
@@ -68,7 +68,11 @@ Prema zadanim postavkama izvoz sadrži samo polja sažetka Dnevnike** popis** po
 | `pipeline_error`                 | Detalj pogreške na razini cjevovoda za neuspjeli poziv             |
 | `bodies_truncated`               | Istina kada bilo koje polje iznad pogodi `maxBodyBytes`            |
 
-Ovo je promptan sadržaj, tako je** isključeno prema zadanim postavkama** i namjerno izbor po odredištu. Ono što se šalje je ono što pokazuje nadzorna ploča, jer izvoz i `getCallLogById` dijele rezoluciju detalja: korisni podaci su već pročišćeni PII-om i tajno redigirani kada su napisani, a poziv upućen s ključem `noLog` API uopće ne pohranjuje korisni sadržaj, tako da nema ništa za izvoz.
+Ovo je promptan sadržaj, tako je** isključeno prema zadanim postavkama** i namjerno izbor po odredištu. Ono što se isporučuje je ono što pokazuje nadzorna ploča, jer export i `getCallLogById` dijele rezoluciju detalja. Redakcija se događa kada se poziv bilježi, a ne kada se izvozi:
+
+- **vjerodajnice:** polja kao što su `api_key`, `authorization` i `password` pohranjena su kao `[REDACTED]`. Ključ zalijepljen u upit je tekst, a ne polje, pa se pohranjuje onako kako je upisan.
+- **Osobni podaci:** pohranjeno prema zadanim postavkama. S uključenim `PII_RESPONSE_SANITIZATION`, u `redact` (zadani način) ili `block` načinu, odabrane vrste u** Nadzorna ploča → Postavke → Sigurnost → PII maskiranje** su maskirani u zahtjevima i odgovorima. `PII_REDACTION_ENABLED` sam po sebi nije dovoljan: maskira zahtjev poslan pružatelju, dok se zahtjev onako kako ga je klijent poslao i odgovori pohranjuju kao što su primljeni. Uključivanje oznake ne mijenja pozive koji su već zabilježeni.
+- **Ključevi bez zapisivanja:** poziv napravljen s ključem `noLog` API uopće ne pohranjuje korisni teret, tako da nema ništa za izvoz.
 
 Korisni učinci se čitaju po retku iz artefakta datotečnog sustava, tako da se hidratacija izvodi samo za odredišta koja su to tražila. Artefakt koji nedostaje ili je oštećen izvozi svoj sažetak s nultim korisnim opterećenjem umjesto da ne uspije u paketu i nasuka kursor.
 

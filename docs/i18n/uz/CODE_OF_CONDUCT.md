@@ -42,7 +42,7 @@ Ushbu Xulq-atvor kodeksi hamjamiyatning barcha makonlarida, shuningdek, shaxs ja
 
 Qo'pollik, ta'qib qilish yoki boshqa yo'l bilan qabul qilib bo'lmaydigan xatti-harakatlar holatlari to'g'risida maxsus xavfsizlik bo'yicha maslahatchi ochish orqali ijro uchun mas'ul bo'lgan jamoa rahbarlariga xabar berilishi mumkin.
 <https://github.com/cheaper-inference/OmniRoute/security/advisories/new>
-yoki xizmat ko'rsatuvchiga diegosouza.pw@outlook.com elektron pochta orqali. Xavfsizlikka sezgir hodisalar uchun [`SECURITY.md`](SECURITY.md) qarang. Barcha shikoyatlar tez va adolatli ko'rib chiqiladi va tekshiriladi.
+yoki <diegosouza.pw@outlook.com> da texnik xizmat ko'rsatuvchi elektron pochta orqali. Xavfsizlikka sezgir hodisalar uchun [`SECURITY.md`](SECURITY.md) qarang. Barcha shikoyatlar tez va adolatli ko'rib chiqiladi va tekshiriladi.
 
 Jamiyatning barcha yetakchilari har qanday voqea haqida muxbirning shaxsiy hayoti va xavfsizligini hurmat qilishlari shart.
 
@@ -74,16 +74,15 @@ Hamjamiyat rahbarlari ushbu Xulq-atvor kodeksini buzadi deb hisoblangan har qand
 
 **Oqibat**: Hamjamiyat doirasidagi har qanday turdagi ochiq muloqotdan doimiy chetlatish.
 
-## Manba
+## Atribut
 
-Ushbu Xulq-atvor kodeksi [Contributor Covenant][homepage]ning
-2.1 versiyasi asosida moslashtirilgan va u quyidagi manzilda mavjud:
-https://www.contributor-covenant.org/version/2/1/code_of_conduct.html.
+Ushbu Xulq-atvor kodeksi [Contributor Covenant][homepage], 2.1 versiyasidan moslashtirilgan
+<https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
 
-Hamjamiyatga ta’sir ko‘rsatmalari [Mozilla xulq-atvor kodeksining qoidalarga rioya etilishini ta’minlash bosqichlari](https://github.com/mozilla/diversity)dan ilhomlangan.
+Hamjamiyatga ta'sir qilish bo'yicha ko'rsatmalar [Mozilla'ning xulq-atvor kodeksidan](https://github.com/mozilla/diversity) ilhomlangan.
 
-[homepage]: https://www.contributor-covenant.org
+[bosh sahifa]: https://www.contributor-covenant.org
 
-Ushbu xulq-atvor kodeksi haqidagi ko‘p beriladigan savollarga javob olish uchun quyidagi manzildagi FAQ bo‘limiga qarang:
-https://www.contributor-covenant.org/faq. Tarjimalar quyidagi manzilda mavjud:
-https://www.contributor-covenant.org/translations.
+Ushbu xulq-atvor kodeksiga oid umumiy savollarga javob olish uchun FAQ sahifasiga qarang
+<https://www.contributor-covenant.org/faq>. Tarjimalar quyidagi manzilda mavjud
+<https://www.contributor-covenant.org/translations>.

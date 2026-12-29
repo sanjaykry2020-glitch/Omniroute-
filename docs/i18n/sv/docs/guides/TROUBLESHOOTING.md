@@ -220,13 +220,16 @@ Filerna som den flaggar är lagerdelar av deklarerade, öppen källkodsberoenden
 
 **Vad du ska göra:**
 
-1. **Verifiera din nedladdning först** (utesluter en manipulerad fil). Varje version publicerar `latest.yml`, vars `sha512` fält (base64) täcker `OmniRoute.Setup.<version>.exe` installationsprogrammet. I PowerShell, från mappen som innehåller installationsprogrammet:
+1. **Verifiera din nedladdning först** (utesluter en manipulerad fil). Varje utgåva publicerar `latest.yml`, vars `sha512` fält (base64) täcker `OmniRoute.Setup.<version>.exe` installationsprogrammet. I PowerShell, från mappen som innehåller installationsprogrammet:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Utdata måste matcha `latest.yml` → `sha512`. Om den inte gör det, radera filen och ladda ner den igen från [sidan GitHub -utgåvor](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Återställ + exclude** — återställ de återställda objekten från karantänen och lägg till en uteslutning för `%LOCALAPPDATA%\Programs\OmniRoute` (Kaspersky → Settings → Threats and Exclusions), installera sedan om.
 3. **Rapportera det falska positiva** — <https://opentip.kaspersky.com/>. Användarinlämnade FP -rapporter påskyndar verkligen godkännandet.
 
@@ -236,7 +239,7 @@ Filerna som den flaggar är lagerdelar av deklarerade, öppen källkodsberoenden
 
 <a name="nodejs-compatibility"></a>
 
-### Inloggningssidan kraschar eller visar felet "Modulsjälvregistrering".
+### Inloggningssidan kraschar eller visar felet "Modul self-registration".
 
 **Orsaka:** Du kör en Node.js version utanför OmniRoute godkända säkra runtime floor. Det vanligaste fallet är att köra en äldre Node 22 eller 24 patchnivå som faller under det patchade säkerhetsgolvet OmniRoute kräver.
 
@@ -244,15 +247,17 @@ Filerna som den flaggar är lagerdelar av deklarerade, öppen källkodsberoenden
 
 - Inloggningssidan visar en tom skärm eller ett serverfel
 - Konsolen visar `Error: Module did not self-register` eller liknande inbyggda bindningsfel
-- Inloggningssidan visar en** orange varningsbanner** med din nodversion om körtiden är utanför den säkra policyn som stöds
+- Inloggningssidan visar en** orange varningsbanner** med din Node-version om körtiden ligger utanför den säkra policy som stöds
 
 **Fixera:**
 
 1. Installera en Node.js LTS version som stöds (rekommenderas: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Verifiera din version: `node --version` bör visa `v24.0.0` eller nyare på 24.x LTS raden
 3. Installera OmniRoute: `npm install -g omniroute`
 4. Omstart: `omniroute`
@@ -394,36 +399,38 @@ finns i [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Docker-problem
+## Docker frågor
 
-### Docker IPv6/återställd anslutning
+### Docker IPv6 / Anslutningsåterställning
 
 <a name="docker-ipv6"></a>
 
-**Symptom:** `curl http://localhost:20128/v1/models` returnerar `curl: (56) Recv failure: Connection reset by peer`. Kontrollpanelen och oautentiserade slutpunkter fungerar, men autentiserade slutpunkter misslyckas – det ser ut som ett autentiseringsproblem, men är inte det.
+**Symtom:** `curl http://localhost:20128/v1/models` returnerar `curl: (56) Recv failure: Connection reset by peer`. Dashboard och oautentiserade slutpunkter fungerar, men autentiserade slutpunkter misslyckas — det ser ut som ett autentiseringsproblem men är det inte.
 
-**Orsak:** `docker run -p 20128:20128` publicerar på både `0.0.0.0` (IPv4) och `::` (IPv6), men processen i containern lyssnar endast på IPv4. På värdar där `localhost` först matchas mot `::1` hamnar anslutningen på den publicerade IPv6-porten utan någon bakomliggande lyssnare → anslutningen återställs.
+**Orsaka:** `docker run -p 20128:20128` publicerar på både `0.0.0.0` (IPv4) och `::` (IPv6), men processen inuti behållaren lyssnar endast på IPv4. På värdar där `localhost` löser sig till `::1` först, landar anslutningen på den publicerade IPv6 porten utan någon lyssnare bakom sig. → -anslutningen återställs.
 
-**Åtgärd:**
+**Fixera:**
 
-1. **Snabbdiagnostik:** Kör `curl -4 http://localhost:20128/v1/models`. Om det fungerar med `-4` men misslyckas utan, har du en konflikt i IPv6-bindningen.
-2. **Permanent åtgärd:** Bind uttryckligen till IPv4 genom att använda `-p 127.0.0.1:20128:20128` i ditt `docker run`-kommando:
+1. **Snabb diagnostik:** Kör `curl -4 http://localhost:20128/v1/models`. Om det fungerar med `-4` men misslyckas utan, har du en IPv6 bindningsfelmatchning.
+2. **Permanent fix:** Bind till IPv4 uttryckligen genom att använda `-p 127.0.0.1:20128:20128` i ditt `docker run` kommando:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Detta tvingar fram IPv4-bindning och förhindrar dessutom att proxyn exponeras på värdens alla nätverksgränssnitt.
+
+   Detta tvingar fram IPv4 bindningen och undviker även att exponera proxyn på alla värdgränssnitt.
 
 ---
 
-### CLI-verktyget visas som ej installerat
+### CLI -verktyget visar inte installerat
 
-1. Kontrollera exekveringsmiljöns fält: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. För portabelt läge: använd avbildningsmålet `runner-cli` (CLI-verktyg ingår)
-3. För värdmonteringsläge: ange `CLI_EXTRA_PATHS` och montera värdens binärkatalog skrivskyddad
-4. Om `installed=true` och `runnable=false`: binärfilen hittades men hälsokontrollen misslyckades
+1. Kontrollera körtidsfält: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. För portabelt läge: använd bildmål `runner-cli` (buntad CLIs)
+3. För värdmonteringsläge: ställ in `CLI_EXTRA_PATHS` och montera host bin-katalogen som skrivskyddad
+4. Om `installed=true` och `runnable=false`: binär hittades men misslyckades med hälsokontrollen
 
-### Snabb validering av exekveringsmiljön
+### Snabb körtidsvalidering
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -500,18 +507,18 @@ Om en leverantör upprepade gånger går över till tillståndet OPEN:
 
 ---
 
-## Problem med ljudtranskribering
+## Ljudtranskriptionsproblem
 
-### Felet "Unsupported model"
+### Felet "Modellen stöds inte".
 
-- Använd ett modell-id vars första segment är en leverantör som du har autentiseringsuppgifter för (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Enbart `deepgram/nova-3` kräver en intern Deepgram-nyckel.
-- Kontrollera att leverantören är ansluten under **Dashboard → Providers**
+- Använd ett modell-id vars första segment är en leverantör du har referenser för (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), eller en som en annan ansluten leverantör också listar.
+- Kontrollera att leverantören är ansluten** Dashboard → leverantörer**
 
-### Transkriberingen är tom eller misslyckas
+### Transkription returnerar tom eller misslyckas
 
-- Kontrollera vilka ljudformat som stöds: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- Kontrollera ljudformat som stöds: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
 - Kontrollera att filstorleken ligger inom leverantörens gränser (vanligtvis < 25 MB)
-- Kontrollera att leverantörens API-nyckel är giltig på leverantörskortet
+- Kontrollera giltigheten av leverantörens API -nyckel i leverantörskortet
 
 ---
 

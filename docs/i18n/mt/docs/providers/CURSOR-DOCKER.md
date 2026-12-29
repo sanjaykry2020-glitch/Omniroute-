@@ -113,8 +113,8 @@ Jekk ma tistax tlesti l-login permezz tal-browser:
 Importazzjonijiet b’token tal-aċċess biss xorta jaħdmu, iżda jiskadu mingħajr token tat-tiġdid —
 erġa’ importa meta ċ-chat jirritorna żbalji tal-awtentikazzjoni.
 
-## Relatat
+## Relatati
 
-- Gwida ta’ Zed għal Docker: [`docs/providers/ZED-DOCKER.md`](./ZED-DOCKER.md)
-- Referenza esterna għal-login ta’ Cursor f’OpenCodex:
-  https://github.com/lidge-jun/opencodex/blob/main/src/oauth/cursor.ts
+- Zed Docker gwida: [`docs/providers/ZED-DOCKER.md`](./ZED-DOCKER.md)
+- OpenCodex Cursor referenza tal-login (esterna):
+  <https://github.com/lidge-jun/opencodex/blob/main/src/oauth/cursor.ts>

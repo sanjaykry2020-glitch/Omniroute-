@@ -6,7 +6,9 @@
 
 > **Vartotojams** : Ieškote paprasto vadovo? Išsamias instrukcijas, kaip gauti nemokamą AI rasite [nemokamų lygių vadove](../getting-started/FREE-TIERS-GUIDE.md).
 
-> **Paskutinį kartą tikrinta:** 2026-11-23. Tą dieną kiekviena eilutė su kvota, kiekvienas atsisakytas pasiūlymas ir visi kortelių vartai buvo iš naujo atidaromi tiekėjo puslapyje (`config/quality/free-catalog-evidence.json`). Ankstesni leidimai: 2026-06-17 vienam teikėjui atliktas tyrimas ir 2026-09-02 dalinis pakartotinis auditas.** Tiesos šaltinis (katalogas):** `open-sse/config/freeModelCatalog.ts` (biudžetai pagal MODELIUS, atšaukti iš fondo). Toliau pateikti žetonų biudžeto skaičiai gauti iš tiesioginio žiniatinklio tyrimo ir yra** aproksimacija** — žr. [metodiką ir įspėjimus](#methodology--caveats).
+<!-- -->
+
+> **Paskutinį kartą tikrinta:** 2026-11-23. Tą dieną kiekviena eilutė su kvota, kiekvienas atsisakytas pasiūlymas ir visi kortelių vartai buvo iš naujo atidaromi tiekėjo puslapyje (`config/quality/free-catalog-evidence.json`). Ankstesni leidimai: 2026-06-17 vienam teikėjui atliktas tyrimas ir 2026-09-02 dalinis pakartotinis auditas.** Tiesos šaltinis (katalogas):** `open-sse/config/freeModelCatalog.ts` (biudžetai pagal MODELIUS, atšaukti iš fondo). Toliau pateikti žetonų biudžeto skaičiai gauti iš tiesioginių žiniatinklio tyrimų ir yra** aproksimacija** — žr. [metodiką ir įspėjimus](#methodology--caveats).
 
 ## TL;DR — kiek laisvos išvados iš tikrųjų surenka OmniRoute ?
 
@@ -231,7 +233,9 @@ Dauguma „nemokamų žetonų per mėnesį“ skaičių šioje srityje yra kiekv
 
 ## ToS dėmesio lentelė
 
-> **ToS vėliava yra patariamoji, o ne maršruto vartai.** Teikėjai, pažymėti `tos` pagal numatytuosius nustatymus vis dar įtraukiami į maršruto parinkimą ir combo/fallback ; vėliava yra tik ant `/dashboard/free-tiers` ir `/api/free-tier/summary`. `excludeTosAvoid` užklausos parametras turi įtakos tik suvestinės rodiniui, o ne visuotiniam maršruto parinkimui. Verdiktas gyvuoja `open-sse/config/freeTierCatalog.ts` (informacinis, neskaitomas maršruto parinkimo variklių).
+> **`avoid` taip pat neleidžia tiekėjui patekti į `auto` maršrutus.** Pagal numatytuosius nustatymus (`excludeTosAvoid`) automatinis maršruto parinkimas praleidžia teikėjus, pažymėtus `avoid`, net jei paskyra prijungta; Tiesioginis modelio prašymas vis dar veikia. Norėdami juos įtraukti, kombinacijų puslapyje įjunkite parinktį „Įtraukti teikėjus, pažymėtus ToS: vengti automatiškai“. Kiti verdiktai yra patariamojo pobūdžio ir pateikiami tik `/dashboard/free-tiers` ir `/api/free-tier/summary` srityse. To galutinio taško `excludeTosAvoid` užklausos parametras filtruoja tik suvestinę, o ne maršrutą. Nuosprendis gyvena `open-sse/config/freeTierCatalog.ts`.
+
+<!-- -->
 
 > Greitai perskaitykite kiekvieno teikėjo sąlygas, skirtas savarankiškai priglobtam vienam vartotojui asmeniniam įgaliotajam serveriui. `caution` = asmeninio naudojimo arba tarpinio serverio sąlyga, kurią verta patikrinti; `ambiguous` = neaiškus; `ok` = aiškiai leidžiama. Informacinės, o ne teisinės konsultacijos — jūs nuspręsite.
 
@@ -257,7 +261,7 @@ Dauguma „nemokamų žetonų per mėnesį“ skaičių šioje srityje yra kiekv
 | `nlpcloud`       | ToS aiškiai draudžia „nustatyti tarpinį serverį ar kitą įrenginį, leidžiantį kitiems per jį pasiekti Paslaugą“ ir suteikia tik neperleidžiamą,…                                                                  |
 | `t3-web`         | ToS aiškiai apriboja paskyras tik asmeniniam naudojimui, draudžia dalytis kredencialais su trečiosiomis šalimis ir draudžia automated/bot/scraping prieigą prie — kaip…                                          |
 
-### ✅ Paprastai leistinas — atsargumas / dviprasmiškas / gerai (kita)
+### ✅ Apskritai leistinas — atsargumas / dviprasmiškas / gerai (kita)
 
 | Teikėjas         | ToS           | Pastaba                                                                                                                                                                                        |
 | ---------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -270,17 +274,17 @@ Dauguma „nemokamų žetonų per mėnesį“ skaičių šioje srityje yra kiekv
 | `monsterapi`     | dviprasmiškas | MonsterAPIToS puslapis (monsterapi.ai/terms-of-service) tyrimo metu buvo nepasiekiamas; jokio konkretaus proxy/resale/person...                                                                |
 | `nous-research`  | dviprasmiškas | Pats Nous portalas yra aggregator/proxy paslauga; naudojant jį kaip užpakalinę programą kitam savarankiškai priglobtam tarpiniam serveriui sukuriamas tarpinis serveris…                       |
 | `stepfun`        | dviprasmiškas | Nerasta jokio aiškaus draudimo savarankiškai priglobti asmeninį tarpinį serverį, tačiau „Step Plan ToS taikoma kūrėjams, naudojantiems konkrečias bendras…                                     |
-| `api-airforce`   | atsargiai     | ToS aiškiai draudžia „kurti konkuruojančias paslaugas be leidimo“ ir „dalytis kredencialais“ — savarankiškai priglobtam asmeniui...                                                            |
+| `api-airforce`   | atsargiai     | ToS aiškiai draudžia „kurti konkuruojančias paslaugas be leidimo“ ir „dalytis kredencialais“ — savarankiškai priglobtam asmeniui…                                                              |
 | `arcee-ai`       | atsargiai     | Nemokama prieiga yra per OpenRouter:free routing layer (ne Arcee tiesioginės API sąlygos); OpenRouter ToS leidžia asmeniniam kūrėjui…                                                          |
-| `baidu`          | atsargiai     | ToS nėra aiškiai peržiūrėtas dėl proxy/resale sąlygų, tačiau platforma reikalauja autentifikavimo tikru vardu (kinų ID typica…                                                                 |
-| `baseten`        | atsargiai     | ToS riboja naudojimą „Kliento vidiniais verslo tikslais“ ir aiškiai draudžia sublicencijuoti, perparduoti arba leisti…                                                                         |
+| `baidu`          | atsargiai     | ToS nėra aiškiai peržiūrėtas dėl proxy/resale sąlygų, tačiau platformai reikalingas tikrojo vardo autentifikavimas (kinų ID typica…                                                            |
+| `baseten`        | atsargiai     | ToS apriboja naudojimą „Kliento vidiniais verslo tikslais“ ir aiškiai draudžia sublicencijuoti, perparduoti arba leisti…                                                                       |
 | `bazaarlink`     | atsargiai     | ToS aiškiai draudžia perparduoti arba sublicencijuoti API raktus trečiosioms šalims; savarankiškai priglobtas asmeninis įgaliotasis serveris, skirtas asmeniniam…                              |
 | `brave-search`   | atsargiai     | ToS draudžia paieškos rezultatų perskirstymą, perpardavimą ir sublicencijavimą; naudodami API, norėdami „atkartoti arba bandyti pakartoti…                                                     |
 | `byteplus`       | atsargiai     | Žetonai yra neperleidžiami ir skirti tik vienai paskyrai; nėra aiškaus įgaliotinio draudimo, tačiau BytePlus pasilieka teisę…                                                                  |
 | `cerebras`       | atsargiai     | ToS suteikia neišimtinę, neperleidžiamą, nesublicencijuojamą teisę asmeniniam ar verslo naudojimui; draudžia perparduoti, s...                                                                 |
 | `cloudflare-ai`  | atsargiai     | Cloudflare Self-Serve ToS §2.2.1(j) draudžia naudoti Paslaugas, kad „teiktų virtualų privatų tinklą ar kitą panašią paslaugą...                                                                |
 | `cohere`         | atsargiai     | Cohere aiškiai draudžia bandomuosius raktus „gamybos ar komerciniais tikslais“; savarankiškai priglobtas asmeninis tarpinio serverio maršrutas per...                                          |
-| `deepinfra`      | atsargiai     | ToS leidžia plačiai legaliai naudoti komerciniais tikslais, tačiau draudžia naudoti „tiesiogiai arba netiesiogiai konkuruojančius su bet kokia...                                              |
+| `deepinfra`      | atsargiai     | ToS leidžia plačiai legaliai naudoti komerciniais tikslais, tačiau draudžia naudoti „tiesiogiai arba netiesiogiai konkuruojant su bet kokia verslo...                                          |
 | `deepseek`       | atsargiai     | Atvira platforma ToS (galioja 2026-04-29) leidžia plačiai naudoti, įskaitant „išvestinių produktų kūrimą“ ir personal/comm…                                                                    |
 | `dify`           | atsargiai     | Savarankiškai priglobtas vieno vartotojo asmeninis tarpinis serveris leidžiamas pagal pakeistą Apache 2.0 licenciją; tačiau diegia keli nuomininkai…                                           |
 | `exa-search`     | atsargiai     | Nerasta jokių aiškių sąlygų „be įgaliotojo“ arba „tik vertinimas“; Exa aktyviai siūlo perpardavėjų partnerių programą, leidžiančią API …                                                       |
@@ -429,7 +433,7 @@ Dauguma „nemokamų žetonų per mėnesį“ skaičių šioje srityje yra kiekv
 
 ---
 
-## Kas pasikeitė nuo išsiųsto katalogo (`freeNote`)
+## Kas pasikeitė nuo pristatymo katalogo (`freeNote`)
 
 > 3.8.0 eros `freeNote` eilutės yra pasenusios. Šio tyrimo metu rasti pataisymai (jie skatina katalogo atnaujinimą `_tasks/features-v3.8.12`):
 
@@ -483,7 +487,7 @@ Dauguma „nemokamų žetonų per mėnesį“ skaičių šioje srityje yra kiekv
 - **`nomic`** — Mūsų išsiųstame freeNote parašyta „Free Nomic Embed API“ be jokios kvalifikacijos, o tai reiškia nuolatinę nemokamą prieigą. Realybė yra vienkartinis 1 mln. žetono bandomasis kreditas, tik — žetonų biudžetą, sumokami abonementai…
 - **`nous-research`** — Pakartotinai patikrinta 2026-10-15: [„Nous Portal Free“ planas](https://portal.nousresearch.com/) siūlo nemokamus modelius su 0 USD mėnesiniu kreditu, bet nesuteikia nemokamos Hermes-4-405B ar Hermes-4-70B prieigos. Abu nepatvirtinti įrašai neįtraukiami į išsiųstą nemokamą katalogą. Tai nereiškia, kad Nous neturi nemokamų modelių. Kadangi #19562 tik nemokamas importavimas skaito Nous tiesioginį modelių sąrašą taip pat, kaip SiliconFlow(#17028): modelis, kurio tiesioginis ID baigiasi `:free`, importuojamas kaip nemokamas, o aiškiai apmokėta žyma arba teigiama kaina tame pačiame įraše jį vetuoja. Hermes-4 yra nemokamas tik tuo atveju, jei paties Nous modelių sąrašas taip pažymėtas.
 - **`nvidia`** — Du aktyvūs nemokamo katalogo galiniai taškai (Gemma 4 31B ir Nemotron 3.5 Super VL) klasifikuojami kaip `recurring-uncapped`: [NVIDIAFAQ](https://docs.api.nvidia.com/nim/docs/product) suteikia kūrėjų programos nariams nemokamą API prieigą prototipams kurti, o jų modelių puslapiuose reklamuojami nemokami galiniai taškai. Reikalinga paskyra ir API raktas. [Katalogo tarifo limito pranešimas](https://build.nvidia.com/search) skelbiamas iki 40 RPM ir 10 000 requests/day, atsižvelgiant į modelio ir eismo ribojimą; joje neskelbiama jokia skaitinė žetonų priemoka. Nulinės token/credit sumos reiškia neapibrėžtą prieigą, o ne neribotą pralaidumą ar atsiskaitymo garantiją. Bandomojo naudojimo apribojimai išlieka (`tos: caution`); bandomosios sąlygos gali leisti kreditus. Pasenusi `openai/gpt-oss-120b` eilutė tvarkoma atskirai [#18443](https://github.com/cheaper-inference/OmniRoute/pull/18443) ir neįtraukta į du pirmiau nurodytus aktyvius modelius.
-- **`ollama-cloud`** — Pakartotinis auditas 2026-11-09 (#19334): Ollama baigė savo nemokamą pakopą ir visus debesų modelius perkėlė į mokėjimą, kaip einate už prieigos raktą (https://ollama.com/pricing). Pašalintas iš laisvos pakopos katalogo.
+- **`ollama-cloud`** — Pakartotinis auditas 2026-11-09 (#19334): Ollama baigė savo nemokamą pakopą ir visus debesų modelius perkėlė į mokėjimą, kaip einate už prieigos raktą (<https://ollama.com/pricing>). Pašalintas iš laisvos pakopos katalogo.
 - **`openrouter`** — RPD sugriežtintas nuo 200 iki 50 nulinio kredito sąskaitoms (RPM nepakito – 20). Katalogo pastaba buvo tiksli RPM, bet RPD buvo pervertinta 4 kartus pagrindinei be kreditų pakopai.** Vykdymo laiko stebėjimas (#6842)** : tai nebėra tik statinis užrašas — `open-sse/services/openrouterQuotaFetcher.ts` apklausos `/api/v1/key` + `/api/v1/credits` už rakto kreditą cap/remaining/reset ir daily/weekly/monthly USD išlaidas, o `open-sse/services/openrouterFreeWindow.ts` lokaliai seka `:free` -model 50 arba 1 000 per dieną `X-RateLimit-*` atsakymus iš aukščiau aprašytų + 20 RPM atsakymų 429s), pasirodė informacijos suvestinės → teikėjo kvotoje.
 - **`phind`** — Phind uždarytas 2026 m. sausio 16 d. Teikėjas dabar buvo** visiškai pašalintas** iš katalogo (registras, vykdytojas ir žiniatinklio slapuko bei API rakto katalogo įrašai) — atitinkantis neveikiančios paslaugos pašalinimo precedentą (#5246 Gemini CLI).
 - **`pollinations`** — Iš dalies atitinka — teiginys "nereikia API rakto" vis dar galioja anoniminei prieigai, tačiau kataloge freeNote nenurodyta, kad: (1) galioja normos ribos ( ~ 1 req/6-15s intervalo droselis anoniminiam...

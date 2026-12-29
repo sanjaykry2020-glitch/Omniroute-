@@ -48,22 +48,22 @@ npm run test:integration
 
 ਵਿਕਾਸ ਲਈ ਮੁੱਖ ਵੇਰੀਏਬਲ:
 
-| ਵੇਰੀਏਬਲ                | ਡਿਫੌਲਟ ਡਿਵੈਲਪਮੈਂਟ        | ਵਰਣਨ                                                                                                   |
-| ---------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `PORT`                 | `20128`                  | ਸਰਵਰ ਪੋਰਟ                                                                                              |
-| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | ਫਰੰਟਐਂਡ ਲਈ ਬੇਸ URL                                                                                     |
-| `JWT_SECRET`           | (ਸ਼ੁਰੂਆਤ 'ਤੇ ਤਿਆਰ)       | JWT ਦਸਤਖਤ ਗੁਪਤ                                                                                         |
-| `INITIAL_PASSWORD`     | _(ਅਨਸੈੱਟ)_               | ਵਿਕਲਪਿਕ ਪਹਿਲਾ-ਬੂਟ ਪਾਸਵਰਡ; ਔਨਬੋਰਡਿੰਗ ਵਿਜ਼ਾਰਡ ਲਈ ਅਣਸੈੱਟ ਛੱਡੋ (ਲੌਗਸ ਆਫ-ਲੂਪਬੈਕ ਵਿੱਚ ਇੱਕ-ਵਾਰ ਬੂਟਸਟਰੈਪ ਟੋਕਨ) |
-| `APP_LOG_LEVEL`        | `info`                   | ਲੌਗ ਵਰਬੋਸਿਟੀ ਪੱਧਰ                                                                                      |
+| ਵੇਰੀਏਬਲ                 | ਡਿਫੌਲਟ ਡਿਵੈਲਪਮੈਂਟ            | ਵਰਣਨ                                                                                   |
+| ---------------------- | ------------------------ | -------------------------------------------------------------------------------------- |
+| `PORT`                 | `20128`                  | ਸਰਵਰ ਪੋਰਟ                                                                               |
+| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | ਫਰੰਟਐਂਡ ਲਈ ਬੇਸ URL                                                                        |
+| `JWT_SECRET`           | (ਸ਼ੁਰੂਆਤ 'ਤੇ ਤਿਆਰ)           | JWT ਦਸਤਖਤ ਗੁਪਤ                                                                          |
+| `INITIAL_PASSWORD`     | _(ਅਨਸੈੱਟ)_                 | ਵਿਕਲਪਿਕ ਪਹਿਲਾ-ਬੂਟ ਪਾਸਵਰਡ; ਔਨਬੋਰਡਿੰਗ ਵਿਜ਼ਾਰਡ ਲਈ ਅਣਸੈੱਟ ਛੱਡੋ (ਲੌਗਸ ਆਫ-ਲੂਪਬੈਕ ਵਿੱਚ ਇੱਕ-ਵਾਰ ਬੂਟਸਟਰੈਪ ਟੋਕਨ) |
+| `APP_LOG_LEVEL`        | `info`                   | ਲੌਗ ਵਰਬੋਸਿਟੀ ਪੱਧਰ                                                                         |
 
 ### ਡੈਸ਼ਬੋਰਡ ਸੈਟਿੰਗਾਂ
 
 ਡੈਸ਼ਬੋਰਡ ਉਹਨਾਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਲਈ UI ਟੌਗਲ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ ਜੋ ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ ਦੁਆਰਾ ਵੀ ਸੰਰਚਿਤ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ:
 
-| ਨਿਰਧਾਰਿਤ ਸਥਾਨ   | ਟੌਗਲ ਕਰੋ            | ਵਰਣਨ                                 |
-| --------------- | ------------------- | ------------------------------------ |
-| ਸੈਟਿੰਗਜ਼ →      | ਡੀਬੱਗ ਮੋਡ           | ਡੀਬੱਗ ਬੇਨਤੀ ਲੌਗਸ ਨੂੰ ਸਮਰੱਥ ਬਣਾਓ (UI) |
-| ਸੈਟਿੰਗਾਂ → ਜਨਰਲ | ਸਾਈਡਬਾਰ ਦਰਿਸ਼ਗੋਚਰਤਾ | Show/hide ਸਾਈਡਬਾਰ ਭਾਗ                |
+| ਨਿਰਧਾਰਿਤ ਸਥਾਨ | ਟੌਗਲ ਕਰੋ            | ਵਰਣਨ                           |
+| ------------- | ----------------- | ------------------------------ |
+| ਸੈਟਿੰਗਜ਼ →       | ਡੀਬੱਗ ਮੋਡ           | ਡੀਬੱਗ ਬੇਨਤੀ ਲੌਗਸ ਨੂੰ ਸਮਰੱਥ ਬਣਾਓ (UI) |
+| ਸੈਟਿੰਗਾਂ → ਜਨਰਲ  | ਸਾਈਡਬਾਰ ਦਰਿਸ਼ਗੋਚਰਤਾ | Show/hide ਸਾਈਡਬਾਰ ਭਾਗ          |
 
 ਇਹ ਸੈਟਿੰਗਾਂ ਡਾਟਾਬੇਸ ਵਿੱਚ ਸਟੋਰ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਅਤੇ ਮੁੜ-ਚਾਲੂ ਹੋਣ 'ਤੇ ਜਾਰੀ ਰਹਿੰਦੀਆਂ ਹਨ, ਸੈੱਟ ਹੋਣ 'ਤੇ env var ਡਿਫੌਲਟ ਨੂੰ ਓਵਰਰਾਈਡ ਕਰਦੇ ਹੋਏ।
 
@@ -91,11 +91,11 @@ PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
 
 ### ਆਉਟਪੁੱਟ ਲੇਆਉਟ ਬਣਾਓ
 
-| ਡਾਇਰੈਕਟਰੀ | ਸਮੱਗਰੀ                                                                   | ਟਰੈਕ ਕੀਤਾ |
-| --------- | ------------------------------------------------------------------------ | --------- |
+| ਡਾਇਰੈਕਟਰੀ  | ਸਮੱਗਰੀ                                                                 | ਟਰੈਕ ਕੀਤਾ |
+| --------- | --------------------------------------------------------------------- | -------- |
 | `src/`    | ਐਪਲੀਕੇਸ਼ਨ ਸਰੋਤ (TypeScript / TSX)                                        | ਹਾਂ       |
 | `.build/` | ਇੰਟਰਮੀਡੀਏਟਸ — `next build` ਆਉਟਪੁੱਟ (gitignored, `distDir = .build/next`) | ਨੰ        |
-| `dist/`   | `assembleStandalone` ਦੁਆਰਾ ਇਕੱਠੇ ਕੀਤੇ ਜਾਣ ਯੋਗ ਬੰਡਲ — (gitigned)          | ਨੰ        |
+| `dist/`   | `assembleStandalone` ਦੁਆਰਾ ਇਕੱਠੇ ਕੀਤੇ ਜਾਣ ਯੋਗ ਬੰਡਲ — (gitigned)             | ਨੰ        |
 
 ਬਿਲਡ ਪਾਈਪਲਾਈਨ ਇੱਕ ਸਿੰਗਲ ਪਾਸ ਹੈ:
 
@@ -138,10 +138,10 @@ git push -u origin feat/your-feature-name
 
 ### ਬ੍ਰਾਂਚ ਨਾਮਕਰਨ
 
-| ਪ੍ਰੀਫਿਕਸ    | ਉਦੇਸ਼                  |
-| ----------- | ---------------------- |
-| `feat/`     | ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ     |
-| `fix/`      | ਬੱਗ ਸੁਧਾਰ              |
+| ਪ੍ਰੀਫਿਕਸ     | ਉਦੇਸ਼                 |
+| ----------- | ------------------- |
+| `feat/`     | ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ       |
+| `fix/`      | ਬੱਗ ਸੁਧਾਰ             |
 | `refactor/` | ਕੋਡ ਦੀ ਮੁੜ-ਸੰਰਚਨਾ      |
 | `docs/`     | ਦਸਤਾਵੇਜ਼ੀ ਤਬਦੀਲੀਆਂ     |
 | `test/`     | ਟੈਸਟ ਜੋੜਨਾ/ਸੁਧਾਰਨਾ     |
@@ -170,7 +170,7 @@ refactor(db): consolidate rate limit tables
 npm run test:all
 
 # Single test file (Node.js native test runner — most tests use this)
-node --import tsx/esm --test tests/unit/your-file.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/your-file.test.ts
 
 # Only the unit tests impacted by your change (same TIA selector as the CI gate, #8084)
 npm run test:scoped            # changes in the last commit (or the working tree)
@@ -228,7 +228,7 @@ npm run test:combo:live:vps:failover     # adds a real cross-provider failover s
 
 PR ਖੋਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ, ਤੁਸੀਂ ਜੋ ਬਦਲਿਆ ਹੈ ਉਸ ਲਈ ਫੋਕਸ ਲੂਪ ਨੂੰ ਚਲਾਉਣ ਲਈ [ਯੋਗਦਾਨ ਗੋਲਡਨ ਪਾਥ ਦੀ](docs/ops/CONTRIBUTION_GOLDEN_PATH.md) ਵਰਤੋਂ ਕਰੋ। ਪੂਰਾ ਯੂਨਿਟ ਸੂਟ ( CI ਵਿੱਚ ਕੱਟਿਆ ਹੋਇਆ, [`docs/architecture/QUALITY_GATES.md`](docs/architecture/QUALITY_GATES.md) ਦੇਖੋ), Vitest, ਕਵਰੇਜ ਫਲੋਰ ਅਤੇ ਰੈਚੈਟ (ਉੱਪਰ "ਕਵਰੇਜ ਨੋਟਸ" ਦੇਖੋ), ਅਤੇ ਉਤਪਾਦਨ ਬਿਲਡ CI ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਹੈ — ਉਹਨਾਂ ਨੂੰ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਚਲਾਉਣਾ ਕੋਈ ਸੰਕੇਤ ਨਹੀਂ ਜੋੜਦਾ ਹੈ ਕਿ PR ਜਾਂਚ ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਨੂੰ ਨਹੀਂ ਦੇਣਗੇ, ਅਤੇ ਛੋਟੀਆਂ ਮਸ਼ੀਨਾਂ 'ਤੇ ਇਹ ਹੋਸਟ (#8084) ਕਰ ਸਕਦਾ ਹੈ:
 
-- ਟੈਸਟ ਫਾਈਲਾਂ ਚਲਾਓ ਜੋ ਤੁਹਾਡੀ ਤਬਦੀਲੀ ਨੂੰ ਕਵਰ ਕਰਦੀਆਂ ਹਨ: `node --import tsx/esm --test tests/unit/<file>.test.ts`
+- ਟੈਸਟ ਫਾਈਲਾਂ ਚਲਾਓ ਜੋ ਤੁਹਾਡੀ ਤਬਦੀਲੀ ਨੂੰ ਕਵਰ ਕਰਦੀਆਂ ਹਨ: `node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<file>.test.ts`
 - `npm run lint` ਚਲਾਓ
 - ਜਦੋਂ ਵੀ ਉਤਪਾਦਨ ਕੋਡ ਬਦਲਦਾ ਹੈ ਤਾਂ ਉਸੇ PR ਵਿੱਚ ਸਵੈਚਲਿਤ ਟੈਸਟਾਂ ਨੂੰ ਸ਼ਾਮਲ ਕਰੋ ਜਾਂ ਅੱਪਡੇਟ ਕਰੋ
 - `node:test` ਫਾਈਲਾਂ ਵਿੱਚ, ਹਰੇਕ ਉੱਚ-ਪੱਧਰੀ `await` (ਜਿਵੇਂ ਕਿ `await import(...)`) ਨੂੰ ਪਹਿਲੇ `test()` / `describe()` ਤੋਂ ਪਹਿਲਾਂ ਰੱਖੋ: `--test-force-exit` ਦੇ ਅਧੀਨ, ਇਸ ਤੋਂ ਬਾਅਦ ਰਜਿਸਟਰ ਕੀਤੇ ਗਏ ਟੈਸਟ ਚੁੱਪਚਾਪ ਕਦੇ ਨਹੀਂ ਚੱਲ ਸਕਦੇ (#18045; `npm run check:test-tla-order` ਦੁਆਰਾ ਲਾਗੂ)
@@ -240,7 +240,7 @@ PR ਖੋਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ, ਤੁਸੀਂ ਜੋ ਬ�
 - ਪ੍ਰਦਾਤਾ ਅਨੁਵਾਦਕ ਅਤੇ ਫਾਰਮੈਟ ਪਰਿਵਰਤਨ
 - ਦਰ ਸੀਮਤ, ਸਰਕਟ ਤੋੜਨ ਵਾਲਾ, ਅਤੇ ਲਚਕੀਲਾਪਨ
 - ਸਿਮੈਂਟਿਕ ਕੈਸ਼, ਇਮਪੋਟੈਂਸੀ, ਪ੍ਰਗਤੀ ਟਰੈਕਿੰਗ
-- ਡਾਟਾਬੇਸ ਓਪਰੇਸ਼ਨ ਅਤੇ ਸਕੀਮਾ (21 DB ਮੋਡੀਊਲ)
+- ਡਾਟਾਬੇਸ ਓਪਰੇਸ਼ਨ ਅਤੇ ਸਕੀਮਾ
 - OAuth ਪ੍ਰਵਾਹ ਅਤੇ ਪ੍ਰਮਾਣਿਕਤਾ
 - API ਅੰਤਮ ਬਿੰਦੂ ਪ੍ਰਮਾਣਿਕਤਾ (Zod v4)
 - MCP ਸਰਵਰ ਟੂਲ ਅਤੇ ਸਕੋਪ ਇਨਫੋਰਸਮੈਂਟ
@@ -292,7 +292,7 @@ src/                        # TypeScript (.ts / .tsx)
 │   ├── a2a/                # Agent-to-Agent v0.3 protocol server
 │   ├── acp/                # Agent Communication Protocol registry
 │   ├── compliance/         # Compliance policy engine
-│   ├── db/                 # SQLite domain modules + 130 migrations
+│   ├── db/                 # SQLite domain modules + migrations
 │   ├── memory/             # Persistent conversational memory
 │   ├── oauth/              # OAuth providers, services, and utilities
 │   ├── skills/             # Extensible skill framework
@@ -310,7 +310,7 @@ src/                        # TypeScript (.ts / .tsx)
 open-sse/                   # @omniroute/open-sse workspace
 ├── executors/              # 150 executor modules (executor classes + per-provider helpers)
 ├── handlers/               # 11 request handlers (chat, responses, embeddings, images, etc.)
-├── mcp-server/             # MCP server (110 unique tools, 3 transports, 33 scopes)
+├── mcp-server/             # MCP server (3 transports)
 ├── services/               # 178 top-level services (combo, autoCombo, rateLimitManager, etc.)
 ├── translator/             # Format translators (OpenAI ↔ Claude ↔ Gemini ↔ Responses ↔ Ollama)
 ├── transformer/            # Responses API transformer
@@ -402,7 +402,7 @@ docs/
 
    ```bash
    npm run check:free-catalog-evidence
-   node --import tsx/esm --test tests/unit/catalog-drift-live-manifest.test.ts
+   node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/catalog-drift-live-manifest.test.ts
    ```
 
 6. PR ਖੋਲ੍ਹੋ ਅਤੇ ਇਸ ਦੇ ਵਰਣਨ ਵਿੱਚ `Closes #<issue>` ਸ਼ਾਮਲ ਕਰੋ।

@@ -10,13 +10,12 @@ Cuireann OmniRoute teaghlach orduithe `setup-*` ar fáil a chumraíonn códú CL
 
 Clúdaíonn an chatalóg agus na horduithe uathoibrithe tacair éagsúla uirlisí:
 
-| Dromchla                       | Áireamh    | Cad a chiallaíonn sé                                                                                                                             |
-| ------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Catalóg uirlisí                | 39         | Uirlisí agus gníomhairí códaithe doiciméadaithe, lena n-áirítear comhtháthú láimhe agus IDE                                                      |
-| `omniroute setup-omp`          | Ó mo `omp` | `~/.omp/agent/models.yml` (`providers.omniroute`, eochair trí env- var NAME) + roghnach `modelRoles` chumasadh isteach `~/.omp/agent/config.yml` | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup` | An dá |
-| `omniroute run <target>`       | 8          | Seol cuibheoirí a sholáthraíonn críochphointe, dintiúir agus samhail an sprice                                                                   |
-| `omniroute configure <target>` | 12         | Oidis chumraíochta idirghníomhach le tacaíocht ó orduithe `setup-*`                                                                              |
-| orduithe `setup-*`             | 16         | Orduithe socraithe cláraithe, lena n-áirítear socrú eagarthóir guided/manual                                                                     |
+| Dromchla                       | Áireamh | Cad a chiallaíonn sé                                                                        |
+| ------------------------------ | ------- | ------------------------------------------------------------------------------------------- |
+| Catalóg uirlisí                | 39      | Uirlisí agus gníomhairí códaithe doiciméadaithe, lena n-áirítear comhtháthú láimhe agus IDE |
+| `omniroute run <target>`       | 8       | Seol cuibheoirí a sholáthraíonn críochphointe, dintiúir agus samhail an sprice              |
+| `omniroute configure <target>` | 12      | Oidis chumraíochta idirghníomhach le tacaíocht ó orduithe `setup-*`                         |
+| orduithe `setup-*`             | 16      | Orduithe socraithe cláraithe, lena n-áirítear socrú eagarthóir guided/manual                |
 
 Léiríonn na háirimh an [léiriú uirlisí](../../config/cli-tools-manifest.json) agus [clárlann na n-orduithe](../../bin/cli/commands/registry.mjs) ar 2026-11-17. Ní chiallaíonn iontráil catalóige adapter seolta. Féach ar an [gcatalóg uirlisí CLI](../reference/CLI-TOOLS.md) don fhardal iomlán.
 
@@ -40,7 +39,7 @@ Maidir leis an mbunsraith aonuaire, lámhscríofa den dá chomhtháthú is saibh
 
 - [cumraíocht cód Claude](./CLAUDE-CODE-CONFIGURATION.md)
 - [cumraíocht Codex CLI](./CODEX-CLI-CONFIGURATION.md)
-- [Mód Cianda](./REMOTE-MODE.md) — tiomáint cian- OmniRoute (VPS / Tailnet) ó do ríomhaire glúine
+- [Mód Cianda](./REMOTE-MODE.md) — cianda OmniRoute (VPS / Tailnet) a thiomáint ó do ríomhaire glúine
 - [VS Cód Copilot Comhrá](./VSCODE-COPILOT.md) — an síneadh OmniCopilot ; is féidir leis na horduithe `setup-*` seo a rith duit ón taobh istigh den eagarthóir
 
 ---
@@ -67,6 +66,7 @@ Tugann gach ordú onóir an** comhthéacs gníomhach** (suite le `omniroute conn
 | `omniroute setup-gemini`   | Gemini CLI ( Gemini API)              | rogha agus múnla an údair `~/.gemini/settings.json` — ; eochair `~/.gemini/.env` —, fréamh an fhreastalaí agus timpeallacht Gemini                                                                  | `--remote` `--context` `--api-key` `--model` `--yes` `--dry-run` `--port` `--gemini-home` `--settings-path` `--env-path`                   | An dá             |
 | `omniroute setup-5dive`    | 5 tumadóireacht (cabhlach gníomhaire) | Ní dhéanfaidh aon ní faoi `$HOME` — scríobhann 5tumadóireacht** próifíl údaráis** (`/var/lib/5dive/auth-profiles/<name>/`) trí `5dive agent auth set`; fréimhe amháin, ritheann ar an ósta cabhlach | `--remote` `--api-key` `--model` `--auth-profile` `--agent` `--byo-provider` `--fivedive-bin` `--no-sudo` `--yes` `--dry-run` `--port`     | An dá             |
 | `omniroute setup-whycodes` | WhyCodes                              | WhyCodes `config.toml` (`[providers.omniroute]` + `[default_model]`); Tá cosán `$WHYCODES_HOME/config.toml` nó `~/.whycodes/config.toml`                                                            | `--remote` `--api-key` `--model` `--yes` `--dry-run` `--port` `--config-path`                                                              | An dá             |
+| `omniroute setup-omp`      | Ó mo `omp`                            | `~/.omp/agent/models.yml` (`providers.omniroute`, eochair trí env- var NAME) + roghnach `modelRoles` chumasadh isteach `~/.omp/agent/config.yml`                                                    | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup`          | An dá             |
 | `omniroute run <target>`   | Seoladh am rite (cineálta)            | Nothing — spawn `claude`/`codex`/`aider`/`goose`/`opencode`/`qwen`/`gemini`/`whycodes` with the right env and args; Qwen and Gemini use a temporary isolated home                                   | `--remote` `--base-url` `--context` `--provider` `--model` `--api-key` `--api-key-env` `--dry-run` `--json` `--port` `--profile` `--token` | An dá             |
 | `omniroute launch`         | Cód Claude                            | Ní dhéanfaidh aon ní — spawns `claude` le `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` ghann                                                                                                         | `--remote` `--api-key` `--token` `--profile` `--port`                                                                                      | An dá             |
 | `omniroute launch <tool>`  | Aon uirlis is féidir a sheoladh       | Níl aon rud i do chumraíocht féin: cumraíocht in aghaidh an tseolta i dtreo sealadach príobháideach, comhartha seisiúin                                                                             | `--model` `--all-models` `--list` `--remote` `--port` `--api-key` `--profile` `--dry-run` `--json`                                         | An dá             |
@@ -95,7 +95,7 @@ omniroute configure whycodes
 omniroute configure omp          # per-role model picker, then delegates to setup-omp
 ```
 
-Faoi láthair déanann `configure` toscairí chuig na hoidis thástáilte le haghaidh `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes`, agus `omp`. Fanann iontrálacha catalóige IDE-amháin, MITM, agus treoir-amháin ina sreafaí soiléire `setup-*`/láimhe agus ní chuirtear i láthair iad mar spriocanna inseolta.
+Faoi láthair déanann `configure` toscairí chuig na hoidis thástáilte le haghaidh `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes`, agus `omp`. Fanann iontrálacha catalóige IDE-amháin, MITM, agus treoir-amháin ina sreafaí soiléire `setup-*` /manual agus ní chuirtear i láthair iad mar spriocanna in-lainseála.
 
 > Tá `setup-opencode` an** lightweight openai-comhoiriúnach** comhtháthú OpenCode. Tá comhtháthú breiseán níos saibhre ann freisin — `omniroute setup opencode` — a shuiteálann `@omniroute/opencode-plugin`. Is orduithe éagsúla iad; na doiciméid thuas `setup-opencode`.
 >

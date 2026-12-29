@@ -75,10 +75,10 @@ _*/                      # private local-only folders (anchored /_* ignore); nev
 | קוֹבֶץ        | מַטָרָה                                                               |
 | ----------- | ------------------------------------------------------------------ |
 | `AGENTS.md` | מקור יחיד של אמת לכל עוזר AI : כנסים, שערים איכותיים, חוקים קשיחים |
-| `CLAUDE.md` | דלתות ספציפיות לקוד קלוד; מייבא `AGENTS.md`                        |
+| `CLAUDE.md` | דלתות ספציפיות לקוד Claude ; מייבא `AGENTS.md`                     |
 | `GEMINI.md` | דלתות ספציפיות למזל תאומים; מצביע בחזרה ל- `AGENTS.md`             |
 
-מדריכים מקוננים קיימים גם לצד הקוד שהם מתארים: `open-sse/services/AGENTS.md` ו- `src/lib/db/AGENTS.md`.
+מדריכים מקוננים קיימים גם ליד הקוד שהם מתארים: `open-sse/services/AGENTS.md` ו- `src/lib/db/AGENTS.md`.
 
 ### מניפסטים של חבילות ושרשרת כלים של צומת
 
@@ -109,29 +109,29 @@ _*/                      # private local-only folders (anchored /_* ignore); nev
 
 ### מוך ועיצוב
 
-| קוֹבֶץ                                      | מַטָרָה                                                                                     |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `eslint.config.mjs`                       | תצורת ESLint שטוחה הראשית (`npm run lint`, עם `config/quality/eslint-suppressions.json`) |
-| `eslint.complexity-ratchets.config.mjs`   | תצורה עצמאית המשמשת את מחגרות המורכבות והמורכבות הקוגניטיבית במעבר ESLint אחד            |
-| `eslint.complexity.config.mjs`            | תצורה עצמאית עם הליבה `complexity` + `max-lines-per-function` בלבד (בשימוש בבדיקות)      |
-| `prettier.config.mjs` / `.prettierignore` | חוקי Prettier והחרגות                                                                    |
-| `.editorconfig`                           | ברירת מחדל של עורך (הזחה של 2 רווחים)                                                    |
-| `.markdownlint.json`                      | מוך סימון מייעץ (`npm run lint:md`)                                                      |
-| `.vale.ini`                               | מוך פרוזה מייעצת (`npm run lint:prose`), אוצר מילים `.vale/`                             |
+| קוֹבֶץ                                      | מַטָרָה                                                                                      |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `eslint.config.mjs`                       | תצורת ESLint שטוחה הראשית (`npm run lint`, עם `config/quality/eslint-suppressions.json`)  |
+| `eslint.complexity-ratchets.config.mjs`   | תצורה עצמאית המשמשת את מחגרות המורכבות והמורכבות הקוגניטיבית במעבר ESLint אחד             |
+| `eslint.complexity.config.mjs`            | תצורה עצמאית עם הליבה `complexity` + `max-lines-per-function` בלבד (בשימוש בבדיקות)       |
+| `prettier.config.mjs` / `.prettierignore` | חוקי Prettier והחרגות                                                                     |
+| `.editorconfig`                           | ברירת מחדל של עורך (הזחה של 2 רווחים)                                                     |
+| `.markdownlint.json`                      | Lint Markdown Advisory (`npm run lint:md`), קבצים שהוא מדלג ב- `.markdownlint-cli2.jsonc` |
+| `.vale.ini`                               | מוך פרוזה מייעצת (`npm run lint:prose`), אוצר מילים `.vale/`                              |
 
 ### בדיקות, הערכה וסיקור
 
-| קוֹבֶץ                          | מַטָרָה                                                                                            |
-| ----------------------------- | ----------------------------------------------------------------------------------------------- |
-| `vitest.config.ts`            | jsdom Vitest suite: `npm run test:vitest:ui` (לוח המחוונים `.tsx`, hoooks, memory/skills tests) |
-| `vitest.mcp.config.ts`        | חבילת Node Vitest : `npm run test:vitest` (MCP, autoCombo, combo, API `.spec.ts`)               |
-| `vitest.quarantine.config.ts` | מפעיל את הקבצים בהסגר הרשומים ב- `config/quality/vitest-exclusions.json`                        |
-| `vitest.e2e-live.config.ts`   | שרתים חיים Vitest suites (`tests/e2e/ecosystem.test.ts`, `tests/e2e/protocol-clients.test.ts`)  |
-| `playwright.config.ts`        | Playwright E2E (`tests/e2e/**/*.spec.ts`, `npm run test:e2e`)                                   |
-| `stryker.conf.mjs`            | בדיקת מוטציות של סטרייקר (`npm run test:mutation`; מחשבת `tap.testFiles` מ- `mutate`)           |
-| `stryker.disablebail.mjs`     | גרסת סטרייקר ללא ערבות, למדידת יתירות בדיקה                                                     |
-| `promptfooconfig.yaml`        | promptfoo LLM-Security Suite                                                                    |
-| `codecov.yml`                 | הגדרות כיסוי תיקון Codecov                                                                      |
+| קוֹבֶץ                          | מַטָרָה                                                                                           |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `vitest.config.ts`            | jsdom Vitest suite: `npm run test:vitest:ui` (לוח המחוונים `.tsx`, hooks, memory/skills tests) |
+| `vitest.mcp.config.ts`        | חבילת Node Vitest : `npm run test:vitest` (MCP, autoCombo, combo, API `.spec.ts`)              |
+| `vitest.quarantine.config.ts` | מפעיל את הקבצים בהסגר הרשומים ב- `config/quality/vitest-exclusions.json`                       |
+| `vitest.e2e-live.config.ts`   | שרתים חיים Vitest suites (`tests/e2e/ecosystem.test.ts`, `tests/e2e/protocol-clients.test.ts`) |
+| `playwright.config.ts`        | Playwright E2E (`tests/e2e/**/*.spec.ts`, `npm run test:e2e`)                                  |
+| `stryker.conf.mjs`            | בדיקת מוטציות של סטרייקר (`npm run test:mutation`; מחשבת `tap.testFiles` מ- `mutate`)          |
+| `stryker.disablebail.mjs`     | גרסת סטרייקר ללא ערבות, למדידת יתירות בדיקה                                                    |
+| `promptfooconfig.yaml`        | promptfoo LLM-Security Suite                                                                   |
+| `codecov.yml`                 | הגדרות כיסוי תיקון Codecov                                                                     |
 
 ### Docker ופריסה
 
@@ -140,7 +140,7 @@ _*/                      # private local-only folders (anchored /_* ignore); nev
 | `Dockerfile`                      | תמונה רב-שלבית (`builder` → `runner-base` → `runner-web` / `runner-cli*`)         |
 | `Dockerfile.bun`                  | תמונה חלופית בזמן ריצה של Bun (נבנה על ידי `docker-publish.yml`)                  |
 | `docker-compose.yml`              | חיבור ברירת מחדל עם פרופילים (בסיס, אינטרנט, cli, מארח, זיכרון, cliproxyapi, ...) |
-| `docker-compose.prod.yml`         | מופע נפרד של תמונת מצב של ייצור ביציאה 20130                                      |
+| `docker-compose.prod.yml`         | מופע נפרד של תמונת מצב ייצור ביציאה 20130                                         |
 | `docker-compose.selfhost.yml`     | מארח עצמי של לולאה בפקודה אחת (מזוג עם `.env.selfhost.example`)                   |
 | `docker-compose.ollama-local.yml` | Docker OmniRoute מדבר עם Ollama יליד מארח                                         |
 | `.dockerignore`                   | אי הכללות Docker build-context                                                    |

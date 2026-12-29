@@ -157,7 +157,7 @@ E2E मैट्रिक्स को स्वचालित रूप से
 
 **वैध दायरे:** `db`, `sse`, `oauth`, `dashboard`, `api`, `cli`, `docker`, `ci`, `mcp`, `a2a`, `memory`, `skills`, `cloud-agent`, `guardrails`, `compression`, `auto-combo`, `resilience`, `providers`, `executors`, `translator`, `domain`, `authz`
 
-ब्रेकिंग परिवर्तन: स्कोप के बाद `BREAKING CHANGE:` पादलेख या `!` जोड़ें (जैसे `feat(api)!: drop /v0`)।
+ब्रेकिंग परिवर्तन: स्कोप के बाद `BREAKING CHANGE:` पाद लेख या `!` जोड़ें (जैसे `feat(api)!: drop /v0`)।
 
 ### प्रलेखन
 
@@ -210,17 +210,17 @@ E2E मैट्रिक्स को स्वचालित रूप से
 - [ ] बिल्ड का `:win`, `:mac`, `:linux` में से कम से कम एक के लिए परीक्षण किया गया
 - [ ] कोड हस्ताक्षर प्रमाणपत्र समाप्त नहीं हुए हैं (यदि हस्ताक्षर कर रहे हैं)
 - [ ] `electron/package.json` संस्करण रूट `package.json` से मेल खाता है
-- [ ] यदि `stable` पर रिलीज़ किया जा रहा है तो ऑटो-अपडेट चैनल पॉइंटर अपडेट किया गया है
+- [ ] यदि `stable` पर जारी किया जाता है तो ऑटो-अपडेट चैनल पॉइंटर अपडेट किया जाता है
 
 ### लेआउट बनाएँ
 
 रिपॉजिटरी तीन अलग-अलग आउटपुट निर्देशिकाओं का उपयोग करती है — उन्हें कभी भी मिश्रित नहीं करता है:
 
-| निर्देशिका | उद्देश्य                                                                 | ट्रैक किया गया?  |
-| ---------- | ------------------------------------------------------------------------ | ---------------- |
-| `src/`     | एप्लिकेशन स्रोत (TypeScript / TSX)                                       | हाँ              |
-| `.build/`  | मध्यवर्ती — `next build` आउटपुट बनाएं (`distDir`)                        | नहीं (gitignore) |
-| `dist/`    | शिप करने योग्य एनपीएम बंडल — `assembleStandalone` द्वारा असेंबल किया गया | नहीं (gitignore) |
+| निर्देशिका  | उद्देश्य                                                              | ट्रैक किया गया?   |
+| --------- | ------------------------------------------------------------------ | --------------- |
+| `src/`    | एप्लिकेशन स्रोत (TypeScript / TSX)                                    | हाँ              |
+| `.build/` | मध्यवर्ती — `next build` आउटपुट बनाएं (`distDir`)                      | नहीं (gitignore) |
+| `dist/`   | शिप करने योग्य एनपीएम बंडल — `assembleStandalone` द्वारा असेंबल किया गया | नहीं (gitignore) |
 
 > **ऑपरेटर नोट:** दूरस्थ VPS छवि निर्देशिका `/usr/lib/node_modules/omniroute/app/` बनी हुई है। केवल** इन-रेपो** बिल्ड आउटपुट स्थानांतरित (`app/` → `dist/`)। दूरस्थ `app/` dir — में तैनाती कौशल rsync `dist/` सामग्री के लिए कोई VPS पथ परिवर्तन की आवश्यकता नहीं है।
 
@@ -239,7 +239,7 @@ npm run build:release
 ### विरूपण साक्ष्य सत्यापन
 
 - [ ] `npm run build:release` सफल होता है और `dist/BUILD_SHA` == `git rev-parse --short HEAD`
-- [ ] `npm run check:pack-artifact` क्लीन — no `app.__qa_backup`, `scripts/scratch`, `package-lock.json`, या अन्य स्थानीय अवशेष
+- [ ] `npm run check:pack-artifact` स्वच्छ — कोई `app.__qa_backup`, `scripts/scratch`, `package-lock.json`, या अन्य स्थानीय अवशेष नहीं
 - [ ] `dist/server.js` निर्माण के बाद मौजूद है
 - [ ] वैकल्पिक स्थानीय पैकेज्ड-रनटाइम धुआं: `npm run dev:candidate -- validate` के बाद `npm run dev:candidate -- build` एक अलग `DATA_DIR` पर पैक किए गए टारबॉल को बूट करता है और `/api/health` + `/v1/models` जाँच करता है ( [योगदान गोल्डन पाथ](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) देखें)
 
@@ -251,6 +251,7 @@ npm run build:release
   - चेंजलॉग बॉडी के साथ GitHub रिलीज़ खोलता है
   - Electron इंस्टालर संलग्न करता है (यदि निर्मित हो)
 - [ ] या मैन्युअल रूप से:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

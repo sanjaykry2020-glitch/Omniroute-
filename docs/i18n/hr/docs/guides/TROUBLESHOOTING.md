@@ -221,12 +221,15 @@ Datoteke koje označava dio su deklariranih ovisnosti otvorenog koda u paketu s 
 **Što učiniti:**
 
 1. **Prvo potvrdite preuzimanje** (isključuje neovlaštenu datoteku). Svako izdanje objavljuje `latest.yml`, čije `sha512` polje (base64) pokriva `OmniRoute.Setup.<version>.exe` instalacijski program. U PowerShell, iz mape koja sadrži instalacijski program:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Izlaz mora odgovarati `latest.yml` → `sha512`. Ako se ne dogodi, izbrišite datoteku i ponovno je preuzmite samo sa [stranice GitHub izdanja](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Vrati + isključi** — vratite vraćene stavke iz karantene i dodajte izuzetak za `%LOCALAPPDATA%\Programs\OmniRoute` (Kaspersky → postavke → prijetnje i izuzeća), zatim ponovno instalirajte.
 3. **Prijavite lažno pozitivno** — <https://opentip.kaspersky.com/>. FP izvješća koja podnose korisnici istinski ubrzavaju stavljanje na popis dopuštenih.
 
@@ -249,10 +252,12 @@ Datoteke koje označava dio su deklariranih ovisnosti otvorenog koda u paketu s 
 **Popraviti:**
 
 1. Instalirajte podržano Node.js LTS izdanje (preporučeno: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Provjerite svoju verziju: `node --version` bi trebao prikazati `v24.0.0` ili noviji na 24.x LTS retku
 3. Ponovno instalirajte OmniRoute: `npm install -g omniroute`
 4. Ponovno pokretanje: `omniroute`
@@ -394,36 +399,38 @@ pogledajte [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Problemi s Dockerom
+## Docker pitanja
 
-### Docker IPv6 / ponovno postavljanje veze
+### Docker IPv6 / Poništavanje veze
 
 <a name="docker-ipv6"></a>
 
-**Simptomi:** `curl http://localhost:20128/v1/models` vraća `curl: (56) Recv failure: Connection reset by peer`. Nadzorna ploča i krajnje točke bez autentifikacije rade, ali autentificirane krajnje točke ne rade — izgleda kao problem s autentifikacijom, ali nije.
+**Simptomi:** `curl http://localhost:20128/v1/models` vraća `curl: (56) Recv failure: Connection reset by peer`. Nadzorna ploča i neautentificirane krajnje točke rade, ali autentificirane krajnje točke ne rade — izgleda kao problem s autentifikacijom, ali nije.
 
-**Uzrok:** `docker run -p 20128:20128` objavljuje priključak i na `0.0.0.0` (IPv4) i na `::` (IPv6), ali proces unutar spremnika osluškuje samo na IPv4. Na računalima na kojima se `localhost` prvo razrješava kao `::1`, veza dolazi na objavljeni IPv6 priključak iza kojeg nema procesa koji ga osluškuje → veza se ponovno postavlja.
+**Uzrok:** `docker run -p 20128:20128` objavljuje i na `0.0.0.0` (IPv4) i `::` (IPv6), ali proces unutar spremnika sluša samo na IPv4. Na hostovima gdje se `localhost` prvo razrješava na `::1`, veza se postavlja na IPv6 objavljeni port bez slušatelja iza njega → reset veze.
 
-**Rješenje:**
+**Popraviti:**
 
-1. **Brza dijagnostika:** Pokrenite `curl -4 http://localhost:20128/v1/models`. Ako radi s `-4`, ali ne radi bez toga, imate nepodudaranje IPv6 povezivanja.
-2. **Trajno rješenje:** Izričito se povežite na IPv4 upotrebom `-p 127.0.0.1:20128:20128` u naredbi `docker run`:
+1. **Brza dijagnostika:** Pokrenite `curl -4 http://localhost:20128/v1/models`. Ako radi sa `-4`, ali ne uspije bez, imate IPv6 neusklađenost povezivanja.
+2. **Trajni popravak:** Izričito se povežite na IPv4 koristeći `-p 127.0.0.1:20128:20128` u svojoj `docker run` naredbi:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Time se nameće povezivanje putem IPv4 te se ujedno izbjegava izlaganje proxy poslužitelja na svim mrežnim sučeljima računala.
+
+   Ovo prisiljava IPv4 vezanje i također izbjegava izlaganje proxyja na svim glavnim sučeljima.
 
 ---
 
-### CLI alat prikazuje da nije instaliran
+### Alat CLI pokazuje da nije instaliran
 
-1. Provjerite polja izvršnog okruženja: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Za prijenosni način rada: upotrijebite cilj slike `runner-cli` (uključeni CLI alati)
-3. Za način rada s montiranjem s glavnog računala: postavite `CLI_EXTRA_PATHS` i montirajte direktorij binarnih datoteka glavnog računala samo za čitanje
-4. Ako je `installed=true`, a `runnable=false`: binarna datoteka pronađena je, ali nije prošla provjeru ispravnosti
+1. Provjerite polja vremena izvođenja: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Za prijenosni način rada: koristite ciljanu sliku `runner-cli` (u paketu CLIs)
+3. Za način montiranja hosta: postavite `CLI_EXTRA_PATHS` i montirajte direktorij bin hosta kao samo za čitanje
+4. Ako `installed=true` i `runnable=false`: binarna datoteka pronađena, ali nije prošla zdravstvenu provjeru
 
-### Brza provjera izvršnog okruženja
+### Brza provjera vremena izvođenja
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -500,18 +507,18 @@ Ako pružatelj opetovano prelazi u stanje OPEN:
 
 ---
 
-## Problemi s transkripcijom zvuka
+## Problemi s prijepisom zvuka
 
-### Pogreška „Nepodržani model”
+### Pogreška "Nepodržani model".
 
-- Upotrijebite ID modela čiji je prvi segment pružatelj za kojeg imate vjerodajnice (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Samostalni `deepgram/nova-3` zahtijeva izvorni ključ za Deepgram.
-- Provjerite je li pružatelj povezan u odjeljku **Nadzorna ploča → Pružatelji**
+- Upotrijebite ID modela čiji je prvi segment pružatelj za kojeg imate vjerodajnice (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`) ili onaj koji drugi povezani pružatelj također navodi.
+- Provjerite je li davatelj povezan** Nadzorna ploča → pružatelji usluga**
 
-### Transkripcija je prazna ili ne uspijeva
+### Transkripcija se vraća prazna ili ne uspijeva
 
-- Provjerite podržane formate zvuka: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Provjerite je li veličina datoteke unutar ograničenja pružatelja (obično < 25MB)
-- Provjerite valjanost API ključa pružatelja na njegovoj kartici
+- Provjerite podržane audio formate: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- Provjerite je li veličina datoteke unutar ograničenja pružatelja (obično < 25 MB)
+- Provjerite valjanost API ključa pružatelja usluga na kartici pružatelja usluga
 
 ---
 

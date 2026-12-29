@@ -116,7 +116,7 @@ _*/                      # private local-only folders (anchored /_* ignore); nev
 | `eslint.complexity.config.mjs`            | Անկախ կոնֆիգուրացիա միայն հիմնական `complexity` + `max-lines-per-function` ով (օգտագործվում է թեստերի միջոցով) |
 | `prettier.config.mjs` / `.prettierignore` | Prettier կանոններն ու բացառումները                                                                             |
 | `.editorconfig`                           | Խմբագրի լռելյայն (2 բացատ նահանջ)                                                                              |
-| `.markdownlint.json`                      | Խորհրդատվական նշագրման լինտ (`npm run lint:md`)                                                                |
+| `.markdownlint.json`                      | Խորհրդատվական նշագրման lint (`npm run lint:md`), այն բաց է թողնում `.markdownlint-cli2.jsonc` ում              |
 | `.vale.ini`                               | Խորհրդատվական արձակ lint (`npm run lint:prose`), բառապաշար `.vale/`                                            |
 
 ### Թեստեր, գնահատում և ծածկույթ
@@ -124,11 +124,11 @@ _*/                      # private local-only folders (anchored /_* ignore); nev
 | Ֆայլ                          | Նպատակը                                                                                               |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `vitest.config.ts`            | jsdom Vitest փաթեթ՝ `npm run test:vitest:ui` (վահանակ `.tsx`, կեռիկներ, memory/skills թեստեր)         |
-| `vitest.mcp.config.ts`        | Հանգույց Vitest հավաքակազմ. `npm run test:vitest` (MCP սերվեր, autoCombo, համակցված, API `.spec.ts`)  |
+| `vitest.mcp.config.ts`        | Հանգույց Vitest փաթեթ՝ `npm run test:vitest` (MCP սերվեր, autoCombo, համակցված, API `.spec.ts`)       |
 | `vitest.quarantine.config.ts` | Գործարկում է `config/quality/vitest-exclusions.json` ում թվարկված կարանտինային ֆայլերը                |
 | `vitest.e2e-live.config.ts`   | Կենդանի սերվերի Vitest փաթեթներ (`tests/e2e/ecosystem.test.ts`, `tests/e2e/protocol-clients.test.ts`) |
 | `playwright.config.ts`        | Playwright E2E (`tests/e2e/**/*.spec.ts`, `npm run test:e2e`)                                         |
-| `stryker.conf.mjs`            | Stryker մուտացիայի թեստավորում (`npm run test:mutation`; `tap.testFiles` հաշվարկը `mutate` ից)        |
+| `stryker.conf.mjs`            | Stryker մուտացիայի փորձարկում (`npm run test:mutation`, `tap.testFiles` ի հաշվարկը `mutate` ից)       |
 | `stryker.disablebail.mjs`     | Stryker տարբերակ առանց գրավի, թեստային ավելորդության չափման համար                                     |
 | `promptfooconfig.yaml`        | promptfoo LLM-security suite                                                                          |
 | `codecov.yml`                 | Codecov patch-ծածկման կարգավորումներ                                                                  |
@@ -213,7 +213,7 @@ src/
 | Ճանապարհ                                                            | Նպատակը                                                                                                                                                                                                                              |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `app/api/v1/`                                                       | Հանրային OpenAI-ի հետ համատեղելի API. զրույց, լրացումներ, պատասխաններ, հաղորդագրություններ, ներկառուցումներ, պատկերներ, աուդիո, տեսանյութեր, երաժշտություն, վերադասավորում, մոդերացիա, որոնում, ֆայլեր, խմբաքանակներ, ws, մոդելներ,… |
-| `app/api/v1beta/`                                                   | Երկվորյակների ոճի վերջնակետեր                                                                                                                                                                                                        |
+| `app/api/v1beta/`                                                   | Երկվորյակների ոճով վերջնակետեր                                                                                                                                                                                                       |
 | `app/api/` (այլ թղթապանակներ)                                       | Կառավարման և ադմինիստրատորի երթուղիներ՝ մատակարարներ, կոմբինացիաներ, կարգավորումներ, ստեղներ, օգտագործում, տեղեկամատյաններ, mcp, a2a, acp, հիշողություն, հմտություններ, evals, webhooks, թունելներ, պլագիններ, ռադարներ, գործիքներ,… |
 | `app/api/tools/agent-bridge/`                                       | AgentBridge REST API — տե՛ս [AGENTBRIDGE.md](../frameworks/AGENTBRIDGE.md)                                                                                                                                                           |
 | `app/api/tools/traffic-inspector/`                                  | Ճանապարհային տեսուչ REST API — տես [TRAFFIC_INSPECTOR.md](../frameworks/TRAFFIC_INSPECTOR.md)                                                                                                                                        |
@@ -223,7 +223,7 @@ src/
 | `app/layout.tsx`, `page.tsx`, `manifest.ts`, `globals.css`          | Արմատային դասավորություն, արմատային մուտք (վերահղումներ), PWA մանիֆեստ, գլոբալ CSS                                                                                                                                                   |
 | `app/error.tsx`, `global-error.tsx`, `not-found.tsx`, `loading.tsx` | Սխալների սահմանները և հետադարձ կապերը                                                                                                                                                                                                |
 
-API երթուղիները հետևում են `Route → CORS → Zod validation → optional auth → policy → handler`; տես [ARCHITECTURE.md](ARCHITECTURE.md) և [API_REFERENCE.md](../reference/API_REFERENCE.md).
+API երթուղիները հետևում են `Route → CORS → Zod validation → optional auth → policy → handler`; տես [ARCHITECTURE.md](ARCHITECTURE.md) եւ [API_REFERENCE.md](../reference/API_REFERENCE.md).
 
 Ռադարի էկրանները տեսանելի են լռելյայն: Հոսքի համաժամացումը սկսվում է Ռադարի կամ Ազատ մակարդակների էկրանից համաձայնությունից հետո: Տես [Ռադարի ակտիվացում](../frameworks/RADAR.md#flag-radar_enabled-default-off) :
 
@@ -285,7 +285,7 @@ API երթուղիները հետևում են `Route → CORS → Zod validatio
 | `shared/components/`                                           | Վահանակի բաղադրիչները և ադապտերները `packages/ui-kit` — ի վրա տես [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)                                                         |
 | `shared/constants/`                                            | Մատակարարների կատալոգ (`providers.ts`), երթուղային ռազմավարություններ, CLI գործիքներ, պատկերակների քարտեզ, վերնագրի վերնագրի հերքման ցուցակ,…                  |
 | `shared/validation/`                                           | Zod սխեմաներ և վավերացման օգնականներ                                                                                                                           |
-| `shared/utils/`                                                | Անջատիչ, API ստեղնի վավերացում, առբերման ժամանակի ընդհատումներ, առանձնահատկությունների դրոշներ,…                                                               |
+| `shared/utils/`                                                | Անջատիչ, API ստեղնի վավերացում, բեռնման ժամանակի ընդհատումներ, առանձնահատկությունների դրոշներ,…                                                                |
 | `shared/middleware/`, `network/`, `services/`, `hooks/`        | Զրույցի ընդունման միջին ծրագիր, ցանցային օգնականներ, հաճախորդների ծառայություններ, React կեռիկներ                                                              |
 
 ---

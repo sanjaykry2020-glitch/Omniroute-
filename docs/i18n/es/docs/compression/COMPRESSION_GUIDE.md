@@ -182,15 +182,14 @@ Con Stacked:          10K-2.5K tokens enviados     (rango elegible de RTK+Cavema
 
 Navega a `Dashboard → Context & Cache`:
 
-- **Caveman** — selección del modo, paquetes de idiomas, vista previa y valores predeterminados globales
-- **RTK** — vista previa del filtro de comandos, configuración de seguridad de RTK y catálogo de filtros
-- **Compression Combos** — canalizaciones de motores con nombre asignadas a combos de enrutamiento
-- **Auto-Trigger Threshold** — activa automáticamente la compresión cuando el recuento de tokens supera el umbral
+- **Cavernícola** Selección de modo —, paquetes de idioma, vista previa y valores predeterminados globales
+- **RTK** Vista previa del filtro de comandos —, configuración de seguridad RTK y catálogo de filtros
+- **Combinaciones de compresión** Canalizaciones de motor con nombre — asignadas a combinaciones de enrutamiento
+- **Umbral de activación automática** — activa automáticamente la compresión cuando el recuento de tokens excede el umbral
 
 ### Anulación por combo
 
-En `Dashboard → Context & Cache → Compression Combos`, asigna un combo de compresión a un
-combo de enrutamiento:
+En `Dashboard → Context & Cache → Compression Combos`, asigne un combo de compresión a un combo de enrutamiento:
 
 ```txt
 Combo: "free-tier-fallback"
@@ -201,72 +200,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-Esto te permite usar compresión apilada en proveedores gratuitos o de programación, mientras mantienes
-el modo lite en las suscripciones de pago.
+Esto le permite usar compresión apilada en proveedores de free/coding mientras mantiene el modo ligero en suscripciones pagas.
 
-Esta asignación de **"Per-Combo Override"** es un control diferente de la anulación del **modo de
-compresión del combo de enrutamiento** (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses;
-el esquema del campo también acepta `rtk`, `stacked` y `omniglyph`): dicha anulación no selecciona
-una canalización de combo de compresión con nombre; simplemente establece el campo
-`compressionMode` que consulta `resolveCompressionPlan`. Se puede establecer en la tarjeta del combo
-(`Dashboard → Combos`) o, desde #6760, por combo de enrutamiento en la lista "Assign to routing" de
-`Dashboard → Context & Cache → Compression Combos`, justo al lado de la casilla de asignación de
-canalización documentada anteriormente. Ambas superficies persisten mediante el mismo endpoint
-`PUT /api/combos/{id}`.
+Esta asignación de "Anulación por combo" es un control diferente del** modo de compresión de combinación de enrutamiento** override (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Respuestas — el esquema del campo también acepta `rtk`, `stacked` y `omniglyph`) — que override no selecciona una canalización combinada de compresión con nombre; simplemente establece el campo `compressionMode` consultado por `resolveCompressionPlan`. Se puede configurar en la tarjeta combinada (`Dashboard → Combos`) o, desde #6760, por combinación de enrutamiento en la lista "Asignar a enrutamiento" en `Dashboard → Context & Cache → Compression Combos`, justo al lado de la casilla de asignación de canalización documentada anteriormente. Ambas superficies persisten a través del mismo punto final `PUT /api/combos/{id}`.
 
 ### Anulación por solicitud
 
-Envía el encabezado de solicitud `x-omniroute-compression` para anular el plan de compresión de una
-sola solicitud. Tiene la precedencia más alta: prevalece sobre la anulación del combo de enrutamiento,
-el perfil activo, el activador automático y el valor predeterminado del panel. Los valores
-desconocidos se ignoran (la solicitud nunca se rechaza) y el interruptor maestro global sigue
-controlándolo todo: cuando la compresión está desactivada globalmente, el encabezado no puede
-activarla. Valores:
+Envíe el encabezado de solicitud `x-omniroute-compression` para anular el plan de compresión para una sola solicitud. Tiene la prioridad más alta — supera la anulación del combo de enrutamiento, el perfil activo, el disparador automático y el panel predeterminado. Los valores desconocidos se ignoran (la solicitud nunca se rechaza) y el interruptor maestro global aún controla todo: cuando la compresión está desactivada globalmente, el encabezado no puede activarla. Valores:
 
-| Valor         | Efecto                                                                                                                              |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `off`         | Sin compresión para esta solicitud.                                                                                                 |
-| `default`     | El perfil Default derivado del panel (ignora el perfil activo). Los motores con pérdida quedan desactivados.                        |
-| `safe`        | Igual que omitir el encabezado.                                                                                                     |
-| `allow-lossy` | Mantiene el plan del operador para esta solicitud, incluidos los resúmenes, los filtros de relevancia y las reescrituras de estilo. |
-| `engine:<id>` | Un único motor cuando está habilitado, por ejemplo, `engine:rtk`. Es la activación explícita de ese motor por solicitud.            |
-| `<combo>`     | Un combo con nombre, identificado primero por nombre (sin distinguir mayúsculas y minúsculas) y después por id.                     |
+| Valor         | Efecto                                                                                                                        |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `off`         | No hay compresión para esta solicitud.                                                                                        |
+| `default`     | El perfil predeterminado derivado del panel (ignora el perfil activo). Los motores con pérdidas se dejan de lado.             |
+| `safe`        | Lo mismo que omitir el encabezado.                                                                                            |
+| `allow-lossy` | Mantenga el plan del operador de esta solicitud, incluidos resúmenes, filtros de relevancia y reescrituras de estilo.         |
+| `engine:<id>` | Un único motor cuando está habilitado, por ejemplo, `engine:rtk`. Esta es la suscripción por solicitud para ese motor.        |
+| `<combo>`     | Un combo con nombre, que coincide primero por nombre (no distingue entre mayúsculas y minúsculas) y luego por identificación. |
 
-Sin `allow-lossy`, `engine:<id>` o un combo con nombre, los motores con pérdida no se aplican. Cuando
-se degrada un valor Default, un activador automático o una anulación de enrutamiento con pérdida,
-OmniRoute conserva los pasos sin pérdida reconocidos de la canalización apilada configurada, en el
-orden configurado. Solo recurre a `session-dedup → lite` cuando no sobrevive ningún paso sin pérdida
-configurado.
+Sin `allow-lossy`, `engine:<id>` o un combo con nombre, no se aplican motores con pérdida. Cuando se degrada una anulación de enrutamiento, activación automática o predeterminada con pérdida, OmniRoute mantiene los pasos sin pérdidas reconocidos de la canalización apilada configurada en el orden configurado. Recurre a `session-dedup → lite` solo cuando no sobrevive ningún paso configurado sin pérdidas.
 
-La vista previa **Effective pipeline** del panel Settings muestra el plan ordinario en reposo. Cuando
-puede ejecutarse un activador automático, la misma vista previa también muestra su canalización
-efectiva condicional, de modo que la resolución del panel y la resolución del tiempo de ejecución sin
-encabezado permanezcan alineadas.
+El panel de configuración** Tubería efectiva** La vista previa muestra el plan normal en reposo. Cuando se puede ejecutar un disparador automático, la misma vista previa también muestra su canalización efectiva condicional para que el panel y la resolución del tiempo de ejecución sin encabezado permanezcan alineados.
 
-El plan aplicado se devuelve en el encabezado de respuesta
-`X-OmniRoute-Compression: <mode>; source=<source>`, donde `<source>` es uno de
-`request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` u `off`.
+El plan aplicado se repite en el encabezado de respuesta `X-OmniRoute-Compression: <mode>; source=<source>`, donde `<source>` es uno de `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` o `off`.
 
 ### API
 
 ```bash
-# Obtener la configuración de compresión
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# Actualizar la configuración de compresión
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# Obtener una vista previa de una carga útil RTK/stacked específica
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# Enumerar los paquetes de filtros de RTK
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# Probar RTK directamente con metadatos de comando opcionales
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -333,7 +309,7 @@ El modo RTK está inspirado en **[RTK - Rust Token Killer](https://github.com/rt
 
 ## Sistemas de compresión avanzados
 
-Más allá de los 7 modos descritos anteriormente (la fuente también acepta los modos `codex-responses` y `omniglyph`, que esta guía no cubre), las secciones siguientes cubren características que funcionan dentro o junto a esos modos: La compresión de resultados de la herramienta y el envejecimiento progresivo son los pasos 1 y 2 del motor agresivo (modo agresivo y un paso `aggressive` de una canalización apilada), la canalización apilada es cómo se ejecuta el modo apilado, la compresión compatible con caché degrada `aggressive` y `ultra` a `standard` para proveedores de almacenamiento en caché. mientras la compresión está activada, y el modo de salida de Caveman y los estilos de salida son instrucciones de aviso del sistema opcionales, desactivadas de forma predeterminada, que dan forma a la salida del modelo en lugar de comprimir la solicitud.
+Más allá de los 7 modos descritos anteriormente (la fuente también acepta los modos `codex-responses` y `omniglyph`, que esta guía no cubre), las secciones siguientes cubren características que funcionan dentro o junto a esos modos: La compresión de resultados de la herramienta y el envejecimiento progresivo son los pasos 1 y 2 del motor agresivo (modo agresivo y un paso `aggressive` de una canalización apilada), la canalización apilada es cómo se ejecuta el modo apilado, la compresión compatible con caché degrada `aggressive` y `ultra` a `standard` para proveedores de almacenamiento en caché. mientras la compresión está activada, y el Modo de salida de Caveman y los Estilos de salida son instrucciones de aviso del sistema opcionales, desactivadas de forma predeterminada, que dan forma a la salida del modelo en lugar de comprimir la solicitud.
 
 ### Compresión basada en caché
 
@@ -474,7 +450,7 @@ Cada estilo incluye tres niveles de intensidad — `lite`, `full`, `ultra` — y
 
 #### Cómo funciona la inyección
 
-`applyOutputStyles()` (`open-sse/services/compression/outputStyles/apply.ts`) resuelve la selección en el catálogo (los identificadores desconocidos y los estilos que no coinciden con la configuración regional se descartan, nunca se produce un error; una selección que no se resuelve en ningún estilo deja el cuerpo sin cambios, se omite como `no_styles`), concatena las instrucciones seleccionadas en el orden del catálogo, agrega la cláusula de límites** una vez** (más la cláusula de seguridad, `SAFETY_BOUNDARIES` o su traducción, cuando se selecciona `less-code` o `ponytail` ), y comienza el bloque con un único marcador de idempotencia (`[OmniRoute Output Styles]`), por lo que volver a aplicar no es una operación. Cuando el idioma resuelto (consulte Selección de idioma a continuación) tiene una traducción, se inyecta la instrucción localizada en lugar del inglés.
+`applyOutputStyles()` (`open-sse/services/compression/outputStyles/apply.ts`) resuelve la selección en el catálogo (los identificadores desconocidos y los estilos que no coinciden con la configuración regional se descartan, nunca es un error; una selección que no se resuelve en ningún estilo deja el cuerpo sin cambios, se omite como `no_styles`), concatena las instrucciones seleccionadas en el orden del catálogo, agrega la cláusula de límites** una vez** (más la cláusula de seguridad, `SAFETY_BOUNDARIES` o su traducción, cuando se selecciona `less-code` o `ponytail` ), y comienza el bloque con un único marcador de idempotencia (`[OmniRoute Output Styles]`), por lo que volver a aplicar no es una operación. Cuando el idioma resuelto (consulte Selección de idioma a continuación) tiene una traducción, se inyecta la instrucción localizada en lugar del inglés.
 
 La verificación de idempotencia se ejecuta antes de omitir el contenido. Si el marcador `[OmniRoute Output Styles]` ya aparece en el campo `system` de nivel superior, un mensaje del sistema con contenido de cadena o el campo Respuestas `instructions` para el formato de solicitud correspondiente, el cuerpo se deja sin cambios como `already_applied`. El** Omisión de claridad automática** toggle (`cavemanOutputMode.autoClarity`, activado de forma predeterminada) verifica el texto del usuario humano en busca de palabras clave de seguridad, acción irreversible, aclaración o sensible al orden. Omite las respuestas del asistente, la salida de la herramienta y aprovecha los segmentos `<system-reminder>` dentro del texto del usuario. El texto recordatorio original aún llega al modelo. Por defecto, el último texto humano decide en cada turno. Con `cavemanOutputMode.cacheStableDecision` activado (desactivado de forma predeterminada; configúrelo a través de `PUT /api/settings/compression`), una solicitud cuyo destino admita el almacenamiento en caché de mensajes o que lleve un marcador de caché permite que el primer mensaje humano establezca la elección para la conversación. Las indicaciones de texto posteriores mantienen el mismo prefijo del sistema y los límites de seguridad existentes del estilo. Al desactivar la claridad automática se omite la verificación de palabras clave. Las solicitudes que transportan medios aún omiten la inyección de estilo para preservar la conexión a tierra multimodal.
 
@@ -512,11 +488,11 @@ La matriz de lenguaje de estilo × está fijada por `tests/unit/compression/outp
 
 `compressToolResult()` en `open-sse/services/compression/toolResultCompressor.ts` comprime el texto del resultado de la herramienta con** 5 estrategias** . Los prueba en este orden y la primera estrategia habilitada cuya verificación coincida con el contenido decide el resultado:
 
-1. **`fileContent`** : contenido de 3 o más líneas en el que al menos una línea, ignorando la sangría inicial, comienza con `import `, `export `, `function `, `class `, `const `, `let `, `var ` o `return ` (la palabra clave más un espacio), o con `if`, `for` o `while` seguido de `(` o ` (`, mantiene sus primeras 20 y últimas 5 líneas, con el medio elidido marcado.
+1. **`fileContent`** : contenido de 3 o más líneas en el que al menos una línea, ignorando la sangría inicial, comienza con `import`, `export`, `function`, `class`, `const`, `let`, `var` o `return` (la palabra clave más un espacio), o con `if`, `for` o `while` seguido de `(` o un espacio seguido de `(`, mantiene sus primeras 20 y últimas 5 líneas, con el medio elidido marcado.
 2. **`grepSearch`** : contenido con al menos una línea del formato `<path>:<digits>:`, donde el texto antes de los primeros dos puntos no tiene espacios en blanco, mantiene solo esas líneas, como máximo 30, seguidas de un recuento de las coincidencias adicionales y la lista de archivos coincidentes; cada dos líneas se eliminan. Una de esas líneas es suficiente para activar la estrategia, por lo que también cuenta una línea de registro que comienza con una marca de tiempo como `12:30:45`.
 3. **`shellOutput`** : la salida que contiene una secuencia ANSI CSI (`ESC[` luego dígitos o punto y coma luego una letra, como en los códigos de color) o un `$` seguido de espacios en blanco en cualquier parte del texto pierde esas secuencias (se mantienen otros escapes, como `ESC[?25l` o una secuencia de título de ventana OSC ) y mantiene sus últimas 50 líneas, con líneas repetidas consecutivas colapsadas. Debido a que esta verificación se ejecuta antes de `json` y `errorMessage`, JSON o la salida de error que contiene dicho `$` nunca llega a ellos mientras `shellOutput` está activado.
 4. **`json`** : se resume una carga útil JSON de más de 2000 caracteres que comienza con `{` o `[` (después de un espacio en blanco opcional) y se analiza: una matriz de más de 7 elementos mantiene sus primeros 5 y últimos 2 elementos y su recuento total, y un objeto mantiene sus primeras 20 claves, con cada objeto anidado o valor de matriz reemplazado por un marcador de posición `{…N keys}` (para una matriz, N es su longitud) y un marcador `_remaining_<N>_keys` que cuenta las claves eliminadas más allá de las primeras 20. Los valores escalares se copian completos, por lo que un objeto de 20 claves o menos sin valores anidados solo se vuelve a sangrar — uno minificado gana caracteres y permanece sin cambios.
-5. **`errorMessage`** : salida que contiene, en cualquier lugar y en cualquier letra mayúscula, `error:`, `error ` (la palabra seguida de un espacio, como en `no error found`), `[error]`, `exception:`, `exception `, `[exception]` o `traceback` mantiene su primera línea, las siguientes 10 líneas y las últimas 3, con un marcador `… [N frames elided] …` en lugar de las líneas entre ellas. El marcador aparece solo cuando más de 13 líneas siguen a la primera línea, por lo que la salida de error de 14 líneas o menos no se acorta (en 12 o 13 líneas, las últimas 3 líneas repetidas ya se mantienen).
+5. **`errorMessage`** : salida que contiene, en cualquier lugar y en cualquier letra mayúscula, `error:`, `error` (la palabra seguida de un espacio, como en `no error found`), `[error]`, `exception:`, `exception` seguida de un espacio, `[exception]` o `traceback` mantiene su primera línea, las siguientes 10 líneas y las últimas 3, con un marcador `… [N frames elided] …` en lugar de las líneas entre ellas. El marcador aparece solo cuando más de 13 líneas siguen a la primera línea, por lo que la salida de error de 14 líneas o menos no se acorta (en 12 o 13 líneas, las últimas 3 líneas repetidas ya se mantienen).
 
 Después de que una estrategia coincide, incluso una que no ahorra nada, las estrategias posteriores no se prueban. Cuando la estrategia de coincidencia no guarda tokens estimados (longitud ÷ 4, redondeado hacia arriba) — por ejemplo, un archivo similar a un código de 25 líneas o menos, o una matriz JSON de más de 2000 caracteres con 7 elementos o menos — el motor agresivo mantiene el resultado original de la herramienta: ambas personas que llaman (`compressAggressive()` y `compressAnthropicToolResultBlock()`) conservan el original cuando `saved` es 0 o menos, mientras que `compressToolResult()` sigue devolviendo el resultado de esa estrategia. El paso de resultado de la herramienta no es la última palabra: el resumidor alternativo del motor aún puede acortar un mensaje `tool` o `function` de más de 8192 caracteres (`maxTokensPerMessage`, 2048, multiplicado por 4).
 

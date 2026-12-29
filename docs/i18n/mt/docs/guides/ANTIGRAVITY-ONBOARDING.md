@@ -160,44 +160,46 @@ podman logs omniroute 2>&1 | grep "projectId discovered"
 
 ---
 
-## 4. URI ta' Ridirezzjoni OAuth
+## 4. OAuth Redirect URI
 
 ### Il-Problema
 
-Google OAuth jirrikjedi URI ta' ridirezzjoni validu. Il-valur predefinit ta' OmniRoute juża `http://127.0.0.1:20128/callback` (loopback). Dan jaħdem għal builds lokali iżda **ma jaħdimx għal deployments remoti** (eż., server aċċessat permezz ta' indirizz IP tal-LAN).
+Google OAuth jeħtieġ redirect validu URI. In-nuqqas ta' OmniRoute juża `http://127.0.0.1:20128/callback` (loopback). Dan jaħdem għal bini lokali iżda** jonqos għal skjeramenti remoti** (eż., server aċċessat permezz ta LAN IP).
 
-Google jirrifjuta URIs ta' ridirezzjoni li:
+Google tirrifjuta redirect URIs li:
 
-- Jużaw indirizzi IP (irid ikun domain li jispiċċa b'`.com`, `.org`, eċċ.)
-- Ma jaqblux mal-URIs ta' ridirezzjoni rreġistrati fil-konfigurazzjoni tal-klijent OAuth
+- Uża indirizzi IP (għandu jkun dominju li jispiċċa `.com`, `.org`, eċċ.)
+- Taqbilx mar-redirect reġistrat URIs fil-konfigurazzjoni tal-klijent OAuth
 
 ### Is-Soluzzjoni
 
-**Għażla A: Uża l-fluss OAuth inkorporat (predefinit)**
+**Għażla A: Uża l-fluss OAuth inkorporat (default)**
 
-- Jaħdem meta taċċessa OmniRoute minn `localhost` jew `127.0.0.1`
-- Ma hija meħtieġa l-ebda konfigurazzjoni
+- Taħdem meta taċċessa OmniRoute minn `localhost` jew `127.0.0.1`
+- Ebda konfigurazzjoni meħtieġa
 
 **Għażla B: Kredenzjali OAuth personalizzati**
 
-- Issettja `ANTIGRAVITY_OAUTH_CLIENT_TYPE=web` fl-ambjent tiegħek
-- Ipprovdi l-kredenzjali Google OAuth tiegħek stess:
+- Issettja `ANTIGRAVITY_OAUTH_CLIENT_TYPE=web` fl-ambjent tieghek
+- Ipprovdi l-kredenzjali tiegħek Google OAuth :
+
   ```
   GOOGLE_OAUTH_CLIENT_ID=your-client-id
   GOOGLE_OAUTH_CLIENT_SECRET=your-client-secret
   ```
-- Irreġistra `https://your-domain.com/callback` bħala URI ta' ridirezzjoni awtorizzat fil-Google Cloud Console
 
-**Għażla C: Uża agy CLI għall-ewwel login**
+- Irreġistra `https://your-domain.com/callback` bħala redirect awtorizzat URI Google Cloud Console
 
-- Ħaddem `agy login` fuq il-magna li se taċċessa OmniRoute
-- Il-fluss OAuth jitlesta lokalment u t-tokens jinħażnu
-- Importa l-konnessjoni f'OmniRoute permezz tad-Dashboard
+**Għażla Ċ: Uża agy CLI għal login inizjali**
+
+- Mexxi `agy login` fuq il-magna li se taċċessa OmniRoute
+- Il-fluss OAuth jitlesta lokalment, it-tokens jinħażnu
+- Importa l-konnessjoni OmniRoute permezz tad-Dashboard
 
 ### Limitazzjonijiet
 
-- Kredenzjali OAuth personalizzati jirrikjedu isem ta' domain (Google ma jaċċettax indirizzi IP bħala URIs ta' ridirezzjoni)
-- Jekk m'għandekx domain, uża l-Għażla A jew C minflok
+- Il-kredenzjali OAuth personalizzati jeħtieġu isem tad-dominju (Google ma jaċċettax indirizzi IP bħala redirect URIs)
+- Jekk m'għandekx dominju, uża Għażla A jew Ċ minflok
 
 ---
 

@@ -156,15 +156,15 @@ Modeļiem, kuriem nav cenu datu, OmniRoute izmaksas **aprēķina aptuveni**, izm
 
 `usageAnalytics.ts` modulis aprēķina informācijas paneļa logrīkus no neapstrādātiem lietošanas datiem. Tā atbalsta 7 laika diapazonus:
 
-| Diapazons | Logs                         | Lietošanas gadījums                |
-| --------- | ---------------------------- | ---------------------------------- |
-| `1d`      | Pēdējās 24 stundas           | Stundas izmaksu smailes noteikšana |
-| `7d`      | Pēdējās 7 dienas             | Iknedēļas apskats                  |
-| `30d`     | Pēdējās 30 dienas            | Ikmēneša norēķini                  |
-| `90d`     | Pēdējās 90 dienas            | Ceturkšņa analīze                  |
-| `ytd`     | Kopš kārtējā gada 1. janvāra | Gada budžeta izsekošana            |
-| `all`     | Visu laiku                   | Mūža statistika                    |
-| `custom`  | Lietotāja definēts start/end | Auditi, ad-hoc vaicājumi           |
+| Diapazons | Logs                         | Lietošanas gadījums               |
+| --------- | ---------------------------- | --------------------------------- |
+| `1d`      | Pēdējās 24 stundas           | Stundu izmaksu smailes noteikšana |
+| `7d`      | Pēdējās 7 dienas             | Iknedēļas apskats                 |
+| `30d`     | Pēdējās 30 dienas            | Ikmēneša norēķini                 |
+| `90d`     | Pēdējās 90 dienas            | Ceturkšņa analīze                 |
+| `ytd`     | Kopš šī gada 1. janvāra      | Gada budžeta izsekošana           |
+| `all`     | Visu laiku                   | Mūža statistika                   |
+| `custom`  | Lietotāja definēts start/end | Auditi, ad-hoc vaicājumi          |
 
 ### Informācijas paneļa logrīki ir aprēķināti
 
@@ -383,7 +383,7 @@ Lietošanas vēstures saglabāšana tiek konfigurēta, izmantojot datu bāzes ie
 
 Pēc noklusējuma lietošanas vēsture tiek saglabāta** 90 dienas** .
 
-Pakalpojumu sniedzēja kvotu momentuzņēmumi tiek tīrīti atsevišķi ar iebūvētu 90 dienu ierobežojumu. Saglabātā vērtība to aizstāj:** Kvotas momentuzņēmumi (dienas)** Datu bāzes iestatījumos akceptē vērtību no 1 līdz 365, un `retention.quotaSnapshots` API akceptē no 1 līdz 3650. Jebkurš saglabājums šajā informācijas paneļa lapā saglabā arī laukā parādīto vērtību.
+Pakalpojumu sniedzēja kvotu momentuzņēmumi tiek tīrīti atsevišķi ar iebūvētu 90 dienu ierobežojumu. Saglabātā vērtība to aizstāj:** Kvotas momentuzņēmumi (dienas)** Datu bāzes iestatījumos akceptē vērtību no 1 līdz 365, un `retention.quotaSnapshots` API akceptē no 1 līdz 3650. Saglabājot datu bāzes iestatījumus informācijas panelī, tiek saglabāta arī šajā laukā parādītā vērtība.
 
 ### Tīrīšana
 
@@ -455,7 +455,7 @@ Vienmēr iestatiet `quotaLimit`, lai novērstu pārmērīgas izmaksas:
 await updateApiKey(keyId, { quotaLimit: 10_00 }); // $10/month cap
 ```
 
-### 5. Revidējiet labākos patērētājus
+### 5. Auditēt labākos patērētājus
 
 Izmantojiet informācijas paneli vai**`/api/usage/analytics`** grupēt pēc API atslēgas un kārtot pēc izmaksām:
 

@@ -4,45 +4,26 @@
 
 ---
 
-> **Tablou de bord:** **Chaos Mode** (bara laterală) → `/dashboard/chaos`  
-> **API:** `GET` / `PUT` `/api/chaos/config` · `POST /api/chaos/run` (sesiune de tablou de bord) · `POST /api/skills/collect/chaos` (cheie API)  
-> **Sursă:** `src/lib/chaos/chaosExecutor.ts`, `src/lib/chaos/chaosConfig.ts`
+> **Bord:**** Modul haos** (bara laterală) → `/dashboard/chaos`**API:** `GET` / `PUT` `/api/chaos/config` · `POST /api/chaos/run` (sesiunea tabloului de bord) · `POST /api/skills/collect/chaos` (tasta API )** Sursă:** `src/lib/chaos/chaosExecutor.ts`, `src/lib/chaos/chaosConfig.ts`
 
-Chaos Mode trimite **o sarcină către mai mulți furnizori simultan** — fiecare furnizor participant
-contribuie cu o instanță de model, iar toate răspunsurile sunt afișate alăturat (sau înlănțuite). Este o
-suprafață de execuție multimodel, nu o strategie de rutare: traficul dvs. obișnuit către `/v1/chat/completions`
-nu este afectat niciodată de aceasta.
+Modul Chaos trimite** o sarcină către mai mulți furnizori simultan** — fiecare furnizor participant contribuie cu o instanță de model și obțineți toate răspunsurile unul lângă altul (sau înlănțuite). Este o suprafață de execuție cu mai multe modele, nu o strategie de rutare: traficul normal `/v1/chat/completions` nu este niciodată afectat de acesta.
 
-**Dezambiguizare — trei lucruri diferite sunt livrate cu „chaos” în nume:**
+**Dezambiguizare — trei lucruri diferite sunt livrate cu „haos” în nume:**
 
-| Element                     | Ce este                                                                                                                                                                                | Unde este documentat                         |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| **Chaos Mode**              | Pagina tabloului de bord + API-ul descris aici: distribuie o sarcină către mai mulți furnizori (în paralel sau colaborativ).                                                           | Acest ghid                                   |
-| `auto/chaos`                | ID de model Auto-Combo: distribuire în paralel, un model per furnizor, câte un apel în amonte pentru fiecare. Nu este injecție de defecțiuni ([detalii](#autochaos-parallel-fan-out)). | [AUTO-COMBO.md](../routing/AUTO-COMBO.md)    |
-| Configurație de combo Chaos | Un combo persistent cu `config.chaos.enabled` distribuie solicitarea în același mod (doar prin API); `judgeModel` selectează doar răspunsul final, fără apel de sinteză.               | `open-sse/services/autoCombo/chaosEngine.ts` |
+| Lucru                   | Ce este                                                                                                                                                                         | Acolo unde este documentat                   |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| **Modul haos**          | Pagina tabloului de bord + API descrisă aici: distribuie o singură sarcină către mai mulți furnizori (paralel sau colaborativ).                                                 | Acest ghid                                   |
+| `auto/chaos`            | Id-ul modelului Auto-Combo: distribuire paralelă, un model pentru fiecare furnizor, câte un apel în amonte. Nu este defect injectie ( [detalii](#autochaos-parallel-fan-out) ). | [AUTO-COMBO.md](../routing/AUTO-COMBO.md)    |
+| Configurație combo haos | O combinație persistentă cu ventilatoare `config.chaos.enabled` în același mod (doar API); `judgeModel` alege doar răspunsul final, fără apel de sinteză.                       | `open-sse/services/autoCombo/chaosEngine.ts` |
 
-### `auto/chaos`: distribuire în paralel
+## `auto/chaos`: fan-out paralel
 
-`auto/chaos` **nu** este un mecanism de injecție de defecțiuni sau de testare a rezilienței. Solicitarea
-`model: "auto/chaos"` pe `/v1/chat/completions`:
+`auto/chaos` este** nu** un buton de injectare a erorilor sau de testare a rezistenței. Solicitarea `model: "auto/chaos"` pe `/v1/chat/completions`:
 
-1. Construiește un panou cu **un model per furnizor**: primul candidat al fiecărui
-   furnizor conectat, în ordinea grupului de candidați, cu până la 5 membri
-   (`OMNIROUTE_CHAOS_MAX_PANEL`, limitat la 10)
-   (`open-sse/services/autoCombo/virtualFactory.ts`). Pachetul de ponderi `chaos-mode`
-   setează doar valoarea `weight` a fiecărui membru; distribuirea nu o citește.
-2. Trimite aceeași solicitare fiecărui membru al panoului **în paralel**, astfel încât o solicitare
-   implică un apel în amonte pentru fiecare membru al panoului
-   (`open-sse/services/autoCombo/chaosEngine.ts`, expediată din
-   `open-sse/services/combo.ts`).
-3. Transmite în flux câte o linie de stare pentru fiecare membru al panoului, pe măsură ce sosește: un comentariu SSE
-   (`: chaos <index> ok|fail <model>`) în mod implicit, plus un eveniment `omni-chaos-part`
-   (`model`, `index`, `ok`, `error`) atunci când solicitarea setează
-   `stream_options.include_chaos_parts: true`. Acestea nu conțin textul răspunsului.
-4. Trimite **un singur** răspuns al panoului drept fragment final în stil OpenAI: răspunsul primului membru
-   al panoului (`auto/chaos` îl setează ca `judgeModel`) atunci când acesta reușește, iar în caz contrar,
-   răspunsul ultimului membru care a reușit. Celelalte răspunsuri ale panoului nu sunt returnate, astfel încât
-   plătiți pentru N apeluri și primiți o singură completare.
+1. Construiește un panou de** un model pentru fiecare furnizor** : primul candidat al fiecărui furnizor conectat, în ordinea grupului de candidați, până la 5 membri (`OMNIROUTE_CHAOS_MAX_PANEL`, plafonat la 10) (`open-sse/services/autoCombo/virtualFactory.ts`). Pachetul de greutate `chaos-mode` stabilește doar `weight` fiecărui membru; fan-out nu-l citește.
+2. Trimite aceeași cerere fiecărui membru al panelului** în paralel** , deci o solicitare costă un apel în amonte per membru al panoului (`open-sse/services/autoCombo/chaosEngine.ts`, expediat de la `open-sse/services/combo.ts`).
+3. Transmite o linie de stare pentru fiecare membru al panoului pe măsură ce ajunge: un comentariu SSE (`: chaos <index> ok|fail <model>`) în mod implicit, plus un eveniment `omni-chaos-part` (`model`, `index`, `ok`, `error`) când cererea setează `stream_options.include_chaos_parts: true`. Acestea au text fără răspuns.
+4. Trimite** unul** răspunsul panoului ca fragment final în stil OpenAI: primul membru al panoului (`auto/chaos` îl setează ca `judgeModel`) atunci când reușește, în caz contrar cel al ultimului membru de succes. Celelalte răspunsuri ale panoului nu sunt returnate, așa că plătiți pentru N apeluri și primiți o completare.
 
 ## Înființat
 

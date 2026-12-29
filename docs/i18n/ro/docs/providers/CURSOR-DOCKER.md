@@ -127,8 +127,8 @@ Importurile care conțin doar tokenul de acces funcționează în continuare, da
 vor expira fără un token de reîmprospătare — reimportați-l atunci când chatul
 returnează erori de autentificare.
 
-## Resurse conexe
+## Înrudit
 
-- Îndrumări Zed pentru Docker: [`docs/providers/ZED-DOCKER.md`](./ZED-DOCKER.md)
-- Referință externă pentru autentificarea Cursor în OpenCodex:
-  https://github.com/lidge-jun/opencodex/blob/main/src/oauth/cursor.ts
+- Zed Docker ghid: [`docs/providers/ZED-DOCKER.md`](./ZED-DOCKER.md)
+- Referință de conectare OpenCodex Cursor (externă):
+  <https://github.com/lidge-jun/opencodex/blob/main/src/oauth/cursor.ts>

@@ -147,30 +147,30 @@ Protokolli üksikasjade kohta vaadake dokumenti [A2A-SERVER.md](./A2A-SERVER.md)
 
 ### API oskused (23)
 
-| ID                     | Piirkond                    | Sisenemispunkt                           |
-| :--------------------- | :-------------------------- | :--------------------------------------- |
-| `omni-auth`            | aut                         | Auth + seansi haldamine                  |
-| `omni-providers`       | pakkujad                    | Pakkuja ühenduse haldamine               |
-| `omni-models`          | mudelid                     | Mudelikataloog ja võimalused             |
-| `omni-combos-routing`  | kombineeritud marsruutimine | Kombineeritud marsruutimise strateegiad  |
-| `omni-api-keys`        | api-võtmed                  | API võtmehaldus                          |
-| `omni-usage-logs`      | kasutuslogid                | Kasutus- ja kululogid                    |
-| `omni-budget`          | eelarve                     | Eelarve valvurid                         |
-| `omni-settings`        | seaded                      | Globaalsed seaded                        |
-| `omni-proxies`         | puhverserverid              | Puhverserveri haldamine                  |
-| `omni-cache`           | vahemälu                    | Semantiline + kiire vahemälu             |
-| `omni-compression`     | kokkusurumine               | Konteksti kompressioonmootorid           |
-| `omni-context-rtk`     | kontekst-rtk                | RTK kompressioon                         |
-| `omni-resilience`      | vastupidavus                | Kaitselülitid + jahutused                |
-| `omni-cli-tools`       | klii-tööriistad             | CLI tööriistad REST puhverserver         |
-| `omni-tunnels`         | tunnelid                    | Tunneli haldamine                        |
-| `omni-sync-cloud`      | sünkroonimispilv            | Pilvesünkroonimine                       |
-| `omni-db-backups`      | db-varukoopiad              | Andmebaasi varukoopiad                   |
-| `omni-webhooks`        | veebihaagid                 | Veebihaagi sündmuste dispetšer           |
-| `omni-mcp`             | mcp                         | MCP server (110 tööriista, 3 transporti) |
-| `omni-agents-a2a`      | agents-a2a                  | A2A agendi protokoll                     |
-| `omni-version-manager` | versioonihaldur             | Versioonide ja värskenduste haldamine    |
-| `omni-inference`       | järeldus                    | Otsene järeldus / lõpetamine             |
+| ID                     | Piirkond                    | Sisenemispunkt                          |
+| :--------------------- | :-------------------------- | :-------------------------------------- |
+| `omni-auth`            | aut                         | Auth + seansi haldamine                 |
+| `omni-providers`       | pakkujad                    | Pakkuja ühenduse haldamine              |
+| `omni-models`          | mudelid                     | Mudelikataloog ja võimalused            |
+| `omni-combos-routing`  | kombineeritud marsruutimine | Kombineeritud marsruutimise strateegiad |
+| `omni-api-keys`        | api-võtmed                  | API võtmehaldus                         |
+| `omni-usage-logs`      | kasutuslogid                | Kasutus- ja kululogid                   |
+| `omni-budget`          | eelarve                     | Eelarve valvurid                        |
+| `omni-settings`        | seaded                      | Globaalsed seaded                       |
+| `omni-proxies`         | puhverserverid              | Puhverserveri haldamine                 |
+| `omni-cache`           | vahemälu                    | Semantiline + kiire vahemälu            |
+| `omni-compression`     | kokkusurumine               | Konteksti kompressioonmootorid          |
+| `omni-context-rtk`     | kontekst-rtk                | RTK kompressioon                        |
+| `omni-resilience`      | vastupidavus                | Kaitselülitid + jahutused               |
+| `omni-cli-tools`       | klii-tööriistad             | CLI tööriistad REST puhverserver        |
+| `omni-tunnels`         | tunnelid                    | Tunneli haldamine                       |
+| `omni-sync-cloud`      | sünkroonimispilv            | Pilvesünkroonimine                      |
+| `omni-db-backups`      | db-varukoopiad              | Andmebaasi varukoopiad                  |
+| `omni-webhooks`        | veebihaagid                 | Veebihaagi sündmuste dispetšer          |
+| `omni-mcp`             | mcp                         | MCP server (stdio, SSE, HTTP voog)      |
+| `omni-agents-a2a`      | agents-a2a                  | A2A agendi protokoll                    |
+| `omni-version-manager` | versioonihaldur             | Versioonide ja värskenduste haldamine   |
+| `omni-inference`       | järeldus                    | Otsene järeldus / lõpetamine            |
 
 ### CLI oskused (21)
 

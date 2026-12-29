@@ -90,7 +90,7 @@ backend አይደለም። `bifrost` ደግሞ ተቃራኒው ነው — (በ�
 
 ## Axis B — ቅብብል ማዞሪያ የኋላ (የመላክ ጎን)
 
-የዝውውር ተኪ ዱካ ብቻ `/api/v1/relay/chat/completions` የመላኪያ ጀርባን ይመርጣል። ዋናው `/api/v1/chat/completions` ገጽ `routingBackend.ts` በጭራሽ አያማክርም።
+የዝውውር ተኪ ዱካ `/api/v1/relay/chat/completions` የመላኪያ ጀርባን ይመርጣል። `/v1/chat/completions` እና `/v1/messages` ተመሳሳይ መቼት በ `src/shared/services/bifrost/bifrostRouting.ts` በኩል ያንብቡ እና አንዳንድ ጥያቄዎችን በአገሬው ቧንቧ ላይ ያስቀምጡ [፡ የ Bifrost የመጨረሻ ነጥቦችን](../frameworks/EMBEDDED-SERVICES.md#44-bifrost-endpoints-8-routes) ይመልከቱ።
 
 - **ምርጫ** (`resolveRelayRoutingBackend`): ነጠላ ዓለም አቀፍ env መቀያየር — `OMNIROUTE_RELAY_BACKEND` / `RELAY_ROUTING_BACKEND` ∈ {`ts`, `bifrost`, `auto`}. ካልተዋቀረ `auto` ቢፍሮስት ሲዋቀር + ሲነቃ፣ ሌላም `ts`.
 - **ባህሪ፡**
@@ -99,7 +99,7 @@ backend አይደለም። `bifrost` ደግሞ ተቃራኒው ነው — (በ�
   - `ts` / ድህረ-ውድቀት፡ ቤተኛ `open-sse` translator/executor ቧንቧ።
 - **ረጋ በይ፥** per-`baseUrl` አለመሳካት ቀዝቀዝ በ `bifrostCooldown.ts`.
 
-ምርጫው ነው።** ዛሬ በሪሌይ ደረጃ ሁሉም-ወይም-ምንም** — በ `release/v3.8.43` ላይ የአንዱ አቅራቢ ወይም የጥያቄ ሞተር መለዋወጥ የለም። የጥያቄው በር እየተጨመረ ያለው በጎን መኪና-አንጸባራቂ ስራ ( [#5869](https://github.com/cheaper-inference/OmniRoute/pull/5869) manifest + [#5870](https://github.com/cheaper-inference/OmniRoute/pull/5870) `shouldTryBifrostForRequest`) ሲሆን ይህም `auto` በBifrost በኩል ግልጽ-ብቁ አቅራቢዎችን ብቻ እንዲመራ ያስችለዋል።
+ምርጫው ነው።** ዛሬ በሪሌይ ደረጃ ሁሉም-ወይም-ምንም** — በ `release/v3.8.43` ላይ የአንዱ አቅራቢ ወይም የጥያቄ ሞተር መለዋወጥ የለም። የጥያቄው በር እየተጨመረ ያለው በጎን መኪና-አንጸባራቂ ሥራ ( [#5869](https://github.com/cheaper-inference/OmniRoute/pull/5869) manifest + [#5870](https://github.com/cheaper-inference/OmniRoute/pull/5870) `shouldTryBifrostForRequest`) ሲሆን ይህም `auto` በBifrost በኩል ግልጽ-ብቁ አቅራቢዎችን ብቻ እንዲመራ ያስችለዋል።
 
 ## የዳሽቦርድ ውህደት
 

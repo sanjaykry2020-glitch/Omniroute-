@@ -47,7 +47,7 @@ Freastalaíonn gach imscaradh ar a chóip féin den tsonraíocht ag `/openapi.ya
 
 ---
 
-## Comhlánuithe Comhrá
+## Críochnaithe Comhrá
 
 ```bash
 POST /v1/chat/completions
@@ -63,38 +63,41 @@ Content-Type: application/json
 }
 ```
 
-Nuair a thuairiscíonn réiteach na samhla samhail anaithnid, seolann OmniRoute `404` HTTP ar ais agus socraítear `error.code` mar `model_not_found` sula ndéanann sé teagmháil le soláthraí réamhtheachtach.
-Baineann sé seo freisin le `/v1/messages` agus `/v1/responses`.
+Nuair a thuairiscíonn réiteach múnla samhail anaithnid, cuireann OmniRoute ar ais HTTP `404` le `error.code` set to `model_not_found` sula dtéann sé i dteagmháil le soláthraí in aghaidh an tsrutha. Baineann sé seo le `/v1/messages` agus `/v1/responses` freisin.
 
 ### Ceanntásca Saincheaptha
 
-| Header                   | Direction | Description                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `X-OmniRoute-No-Cache`   | Iarratas  | Socraigh go `true` é chun an taisce a sheachaint                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `x-omniroute-no-memory`  | Iarratas  | Socraigh go `true` é chun instealladh cuimhne + scileanna a scipeáil don iarratas seo (léiríonn sé no-cache; seachnaíonn sé an forchostas comhartha/costais in aghaidh na nglaonna)                                                                                                                                                                                                                                                                    |
-| `x-omniroute-no-log`     | Iarratas  | Socraigh go `true` é chun pálastaí iarratais/freagartha a fhágáil ar lár ó logaí na nglaonna don iarratas tátail seo (gach bealach den teaghlach comhrá: Chat Completions, Responses, Messages, Completions, Gemini). Déantar an stampa ama, an tsamhail, an stádas, an fad agus comhaireamh na gcomharthaí a thaifeadadh fós. Comhcheangail le `x-omniroute-no-memory` agus `x-omniroute-no-cache` chun rogha iomlán an diúltaithe ó ábhar a dhéanamh |
-| `X-OmniRoute-Progress`   | Iarratas  | Socraigh go `true` é le haghaidh imeachtaí dul chun cinn                                                                                                                                                                                                                                                                                                                                                                                               |
-| `X-Session-Id`           | Iarratas  | Eochair seisiúin ghreamaitheach le haghaidh cleamhnacht sheisiúin sheachtraigh                                                                                                                                                                                                                                                                                                                                                                         |
-| `x_session_id`           | Iarratas  | Glactar leis an leagan le folíne freisin (HTTP díreach)                                                                                                                                                                                                                                                                                                                                                                                                |
-| `X-OmniRoute-Session-Id` | Iarratas  | Clib seisiúin/comhrá arna soláthar ag an nglaoiteoir (cothaíonn sé cuimhne freisin). Nuair a bhíonn sé i láthair, bíonn sé seasmhach focal ar fhocal in `call_logs.session_tag` le haghaidh sannadh costas in aghaidh an tseisiúin (#8249) — ní shintéisítear riamh é nuair a bhíonn sé as láthair                                                                                                                                                     |
-| `Idempotency-Key`        | Iarratas  | Eochair dhídhúblála (fuinneog 5s)                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `X-Request-Id`           | Iarratas  | Eochair dhídhúblála mhalartach                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `x-omniroute-connection` | Iarratas  | Ceangail iarratas aonmhúnla le nasc soláthraí amháin (cuntas) de réir a aitheantóra — féach [Pionnáil cuntais in aghaidh an iarratais](#account-pinning-per-request)                                                                                                                                                                                                                                                                                   |
-| `x-omniroute-priority`   | Iarratas  | Socraigh go `background` (cás-íogair) le haghaidh oibre is féidir a chur siar faoi bhrú acmhainní áitiúla. Úsáideann ceanntásc fágtha ar lár nó luach ar bith eile tosaíocht idirghníomhach.                                                                                                                                                                                                                                                           |
-| `X-OmniRoute-Cache`      | Freagra   | `HIT` nó `MISS` (neamhsruthaithe)                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `X-OmniRoute-Idempotent` | Freagra   | `true` má rinneadh dídhúbláil air                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `X-OmniRoute-Progress`   | Freagra   | `enabled` má tá rianú dul chun cinn cumasaithe                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `X-OmniRoute-Session-Id` | Freagra   | Aitheantas éifeachtach an tseisiúin a úsáideann OmniRoute                                                                                                                                                                                                                                                                                                                                                                                              |
-| `X-OmniRoute-Request-Id` | Freagra   | Aitheantas comhghaolaithe an iarratais (nuair is eol)                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `X-OmniRoute-Version`    | Freagra   | OmniRoute build version, ar an bhfreagra ar gach iarratas cliant API údaraithe le dintiúir bhailí, nó arna ligean isteach ar chás nach dteastaíonn eochair API. Ní fhaigheann iarratas a diúltaíodh sula sroicheann sé a bhealach é. Ní dhéantar réamheitiltí CORS, naisc WebSocket ná earráidí ón droichead API féin ach an oiread                                                                                                                    |
-| `X-OmniRoute-Cost-Saved` | Freagra   | USD a sheachain an taisce ar HIT (amas taisce amháin)                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `X-OmniRoute-Decision`   | Freagra   | Rian ródaithe: `strategy=<name>; provider=<alias>; latency_ms=<n>` (Is é `<name>` an straitéis teaglama, nó `single` le haghaidh iarratas neamh- teaglama). Freagraí seolta ar chríochnú, mura n-osclaíonn an freagra roimh na freagraí réamhtheachtacha (féach an nóta thíos)                                                                                                                                                                         |
+| Ceanntásc                | Treo     | Cur síos                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `X-OmniRoute-No-Cache`   | Iarratas | Socraigh go `true` chun an taisce a sheachbhóthar                                                                                                                                                                                                                                                                                                                                                                            |
+| `x-omniroute-no-memory`  | Iarratas | Socraigh go `true` chun instealladh scileanna + cuimhne a scipeáil don iarratas seo (scátháin gan taisce; seachnaíonn sé forchostas in aghaidh an ghlao token/cost )                                                                                                                                                                                                                                                         |
+| `x-omniroute-no-log`     | Iarratas | Socraigh mar `true` chun uaslódálacha request/response a fhágáil ar lár ó logaí glaonna don iarratas tátail seo (gach bealach comhrá-teaghlaigh: Críochnú Comhrá, Freagraí, Teachtaireachtaí, Críochnaithe, Gemini). Tá stampaí ama, samhail, stádas, fad agus comhairimh chomharthaí fós taifeadta. Comhcheangail le `x-omniroute-no-memory` agus `x-omniroute-no-cache` le haghaidh rogha an diúltaithe iomlán d’inneachar |
+| `X-OmniRoute-Progress`   | Iarratas | Socraigh go `true` le haghaidh imeachtaí dul chun cinn                                                                                                                                                                                                                                                                                                                                                                       |
+| `X-Session-Id`           | Iarratas | Eochair seisiúin ghreamaitheach le haghaidh cleamhnas seisiún seachtrach                                                                                                                                                                                                                                                                                                                                                     |
+| `x_session_id`           | Iarratas | Glacadh leis an leagan underscore freisin ( HTTP díreach )                                                                                                                                                                                                                                                                                                                                                                   |
+| `X-OmniRoute-Session-Id` | Iarratas | Clib session/conversation a chuirtear ar fáil don ghlaoiteoir (cothaíonn sé cuimhne freisin). Nuair a bhíonn sé i láthair, d'fhan sé focal ar fhocal go `call_logs.session_tag` le haghaidh sannadh costais in aghaidh an tseisiúin (#8249) ní shintéisíodh — riamh nuair a bhí sé as láthair                                                                                                                                |
+| `Idempotency-Key`        | Iarratas | Eochair dedup (fuinneog 5s)                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `X-Request-Id`           | Iarratas | Eochair dleachta eile                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `x-omniroute-connection` | Iarratas | Pionnáil iarratas aon-samhail chuig nasc soláthraí amháin (cuntas) ag a id — féach [feannadh cuntais in aghaidh an iarratais](#account-pinning-per-request)                                                                                                                                                                                                                                                                  |
+| `x-omniroute-priority`   | Iarratas | Socraigh go `background` (cás-íogair) le haghaidh oibre is féidir a chur siar faoi bhrú acmhainní áitiúla. Úsáideann ceanntásc fágtha ar lár nó luach ar bith eile tosaíocht idirghníomhach.                                                                                                                                                                                                                                 |
+| `X-OmniRoute-Cache`      | Freagra  | `HIT` nó `MISS` (neamhshruthaithe)                                                                                                                                                                                                                                                                                                                                                                                           |
+| `X-OmniRoute-Idempotent` | Freagra  | `true` má dhéantar é a dhídhúbailt                                                                                                                                                                                                                                                                                                                                                                                           |
+| `X-OmniRoute-Progress`   | Freagra  | `enabled` má tá an dul chun cinn á rianú                                                                                                                                                                                                                                                                                                                                                                                     |
+| `X-OmniRoute-Session-Id` | Freagra  | Seisiún éifeachtach ID in úsáid ag OmniRoute                                                                                                                                                                                                                                                                                                                                                                                 |
+| `X-OmniRoute-Request-Id` | Freagra  | Iarratas comhghaolaithe (nuair is eol)                                                                                                                                                                                                                                                                                                                                                                                       |
+| `X-OmniRoute-Version`    | Freagra  | OmniRoute build version, ar an bhfreagra ar gach iarratas cliant API údaraithe le dintiúir bhailí, nó arna ligean isteach ar chás nach dteastaíonn eochair API. Ní fhaigheann iarratas a diúltaíodh sula sroicheann sé a bhealach é. Ní dhéantar réamheitiltí CORS, naisc WebSocket ná earráidí ón droichead API féin ach an oiread                                                                                          |
+| `X-OmniRoute-Cost-Saved` | Freagra  | USD seachnaítear an taisce ar HIT (amas taisce amháin)                                                                                                                                                                                                                                                                                                                                                                       |
+| `X-OmniRoute-Decision`   | Freagra  | Rian ródaithe: `strategy=<name>; provider=<alias>; latency_ms=<n>` (Is é `<name>` an straitéis teaglama, nó `single` le haghaidh iarratas neamh- teaglama). Freagraí seolta ar chríochnú, mura n-osclaíonn an freagra roimh na freagraí réamhtheachtacha (féach an nóta thíos)                                                                                                                                               |
 
 > **Nuair atá `X-OmniRoute-Decision` in easnamh:** iarratas sruthaithe nach bhfuil aon fhreagra tar éis 1 s (15 s do roinnt soláthraithe níos moille, agus le haghaidh Cód Claude ar `/v1/messages`) faigheann a frámaí `200` agus keepalive roimh na freagraí in aghaidh srutha, mar sin ní féidir na ceanntásca a chuireann síos ar an mbealach a sheoladh a thuilleadh. Baineann an rud céanna le hiarratas neamhshruthaithe a fhanann níos faide ná `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, atá múchta de réir réamhshocraithe. seoltar `X-OmniRoute-Version` sa dá chás.
 
+<!-- -->
+
 > **Remap iarracht:** nuair a íslíonn OmniRoute `reasoning_effort` le haghaidh sprioc Claude (`max` nó `xhigh` go `high` ar mhúnla gan é, `minimal` go `none`, rud a chiallaíonn gan smaoineamh), iompraíonn an freagra `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Tá an ceanntásc as láthair nuair a choinnítear an iarracht mar a iarrtar.
 
-> Nóta Nginx: má bhraitheann tú ar cheanntásca ina bhfuil fo-línte (mar shampla `x_session_id`), cumasaigh `underscores_in_headers on;`.
+<!-- -->
+
+> Nóta Nginx: má tá tú ag brath ar cheannteidil béim (mar shampla `x_session_id`), cumasaigh `underscores_in_headers on;`.
 
 Faoi ardbhrú acmhainní, cuireann an tairseach isteach iarrataí cúlra agus leanann iarratais idirghníomhacha na gnáthrialacha iontrála. Faoi bhrú criticiúil, diúltaítear iarratais chúlra gan fanacht le hacmhainn. Filleann freagraí brú cúlra HTTP `503` le `error.code` socraithe go `resource_pressure`, `error.reason` socraithe go `background_shed`, agus ceanntásc `Retry-After`.
 
@@ -102,15 +105,13 @@ Faoi ardbhrú acmhainní, cuireann an tairseach isteach iarrataí cúlra agus le
 
 Chun iarratas fíordheimhnithe `POST /v1/messages` sruthú a chur go díreach chuig Gemini Web, seol `Idempotency-Key` sainráite agus `x-claude-code-session-id` cobhsaí . Oibríonn an gnáthsheisiún Cód Claude ID in `metadata.user_id` freisin. Déan an dá aitheantóir, an comhlacht iarratais céanna agus aon treoir chomhbhrú arís le haghaidh atriail. Seol eochair nua le haghaidh cas nua d'aon ghnó.
 
-Maolaíonn OmniRoute freagra críochnaithe sula scaoiltear a frámaí imeachtaí Anthropic. Is féidir le hathtriail sa bhfuinneog díláithreachta cumraithe na frámaí céanna, an uirlis IDs agus an chúis stoptha a athsheinn le `X-OmniRoute-Idempotent: true` gan giniúint samhail eile. Déantar an admháil i gcuimhne a scóipeáil chuig an eochair API fíordheimhnithe, seisiún, múnla agus iarratas, maireann sé cúig soicind de réir réamhshocraithe (suas le nóiméad amháin), agus tá teorainn 1 MiB in aghaidh an fhreagra. Taisceann gach próiseas suas le 64 freagra le déanaí. Clúdaíonn an buiséad iomlán 8 MiB freisin áirithintí gníomhacha agus fáltais atá ag freastalaithe atá ann cheana tar éis don fhuinneog dul in éag. Is féidir freagra cealaithe nó freagra neamhiomlán a fháil ar ais. Nuair a bhíonn an buiséad fála iomlán, ritheann an seal agus sruthóidh sé de ghnáth, ach ní stórálann OmniRoute aon admháil air, mar sin gineann athiarracht freagra nua. Dúntar freagra os cionn na teorann méide le hearráid sula seolfar aon aschur uirlisí. Is féidir leis an iompar a pings coimeádta féin a sheoladh.
+Maolaíonn OmniRoute freagra críochnaithe sula scaoiltear a frámaí imeachtaí Anthropic. Is féidir le hathtriail sa bhfuinneog díláithreachta cumraithe na frámaí céanna, an uirlis IDs agus an chúis stoptha le `X-OmniRoute-Idempotent: true` a athsheinn gan giniúint samhail eile. Déantar an admháil i gcuimhne a scóipeáil chuig an eochair API fíordheimhnithe, seisiún, múnla agus iarratas, maireann sé cúig soicind de réir réamhshocraithe (suas le nóiméad amháin), agus tá teorainn 1 MiB in aghaidh an fhreagra. Taisceann gach próiseas suas le 64 freagra le déanaí. Clúdaíonn an buiséad iomlán 8 MiB freisin áirithintí gníomhacha agus fáltais atá ag freastalaithe atá ann cheana tar éis don fhuinneog dul in éag. Is féidir freagra cealaithe nó freagra neamhiomlán a fháil ar ais. Nuair a bhíonn an buiséad fála iomlán, ritheann an seal agus sruthóidh sé de ghnáth, ach ní stórálann OmniRoute aon admháil air, mar sin gineann athiarracht freagra nua. Dúntar freagra os cionn na teorann méide le hearráid sula seolfar aon aschur uirlisí. Is féidir leis an iompar a pings coimeádta féin a sheoladh.
 
 Baineann an t-athimirt seo le sruthanna Gréasáin Gemini díreach incháilithe. Seachnaíonn iarratais gan logáil, gan taisce, gan stór, rianú dul chun cinn agus iarratais um chumhdach freagartha íogair an athimirt seo. Socraíonn an cliant atá ag glaoch fós cén uirlis a ghlaonn sé le feidhmiú.
 
-#### Cuntas a phinniú in aghaidh iarratais
+#### Pineáil cuntais in aghaidh an iarratais
 
-Nuair a bhíonn roinnt nasc (cuntais nó eochracha) ag soláthraí, roghnaíonn OmniRoute ceann acu
-de ghnáth trína straitéis roghnaithe cuntais. Is féidir le hiarratas nasc sonrach amháin a phinniú ina ionad sin
-leis an gceanntásc `x-omniroute-connection`:
+Nuair a bhíonn roinnt nasc ag soláthraí (cuntais nó eochracha), de ghnáth roghnaíonn OmniRoute ceann amháin trína straitéis roghnúcháin cuntas. Ina ionad sin is féidir le hiarratas nasc sonrach amháin a phionna leis an gceanntásc `x-omniroute-connection` :
 
 ```bash
 curl http://localhost:20128/v1/chat/completions \
@@ -120,22 +121,13 @@ curl http://localhost:20128/v1/chat/completions \
   -d '{"model": "codex/gpt-5.5", "messages": [{"role": "user", "content": "hi"}]}'
 ```
 
-- **Cá bhfaightear an t-aitheantas.** Oscail leathanach an tsoláthraí sa deais
-  (**Dashboard → Providers → <provider>**) agus cliceáil ar shlis an aitheantais `xxxxxxxx…` ar shraith naisc
-  — cóipeálfar aitheantas iomlán an naisc.
-- **Cad iad na hiarratais a thugann aird air.** Iarratais aon-mhúnla (`provider/model`) ar
-  `/v1/chat/completions`, `/v1/messages` agus `/v1/responses`. Déanann teaglamaí neamhaird den cheanntásc: pinn
-  cuntas in aghaidh chéim an teaglaim trí nasc na céime féin ina ionad.
-- **Tá an biorán dian, ní rogha é.** Úsáidtear an nasc pinnithe go heisiach. Má tharlaíonn
-  teip taobh istigh den iarratas, taifeadtar fuarú an chuntais ach ní rothlaítear chuig
-  cuntas deartháireach de chuid an tsoláthraí chéanna.
-- **Scaoileann fuarú agus cuóta an biorán.** Cé go bhfuil an nasc pinnithe á fhuarú,
-  nó nuair atá an cuóta ídithe nó bac curtha air ag beartas cuóta, téann iarratais níos déanaí ar ais chuig naisc eile an tsoláthraí, díreach cosúil le trácht gan phinniú.
-- **Teipeann ar aitheantais anaithnide nó dhíchumasaithe.** Má tá aitheantas as láthair ó chomhthiomsú gníomhach an tsoláthraí (scriosta,
-  díghníomhachtaithe, nó bainteach le soláthraí eile), ní fhágtar aon chuntas incháilithe, mar sin teipeann ar an iarratas seachas é a ródú go ciúin in áit eile.
+- **Cá háit a bhfaighidh tú an t-aitheantas.** Oscail leathanach an tsoláthraí sa deais (** Painéal na nIonstraimí → Soláthraithe → <provider>** ) agus cliceáil ar an tslis `xxxxxxxx…` id ar ró nasc — cóipeann sé an t-aitheantas nasc iomlán.
+- **Cé na hiarratais onóir é.** Iarratais aon mhúnla (`provider/model`) ar `/v1/chat/completions`, `/v1/messages` agus `/v1/responses`. Déanann combos neamhaird ar an gceanntásc: pin cuntas in aghaidh na céime teaglama trí nasc na céime féin ina ionad sin. Tugann `/v1/audio/transcriptions` ómós dó freisin d'iarratais aon-mhúnla, ach amháin nach scaoileann nasc pinned i fuarú an bioráin.
+- **Tá an bioráin dian, ní rogha.** Úsáidtear an nasc pinned go heisiach. Taifeadann teip laistigh den iarratas fuarú an chuntais ach déanann sé amhlaidh** nach bhfuil** rothlú chuig cuntas sibling leis an soláthraí céanna.
+- **Scaoileann fuarú agus cuóta an bioráin.** Cé go bhfuil an nasc pinned ag fuarú, ídithe cuóta nó bactha ag polasaí cuóta, tagann iarratais níos déanaí siar go dtí naisc eile an tsoláthraí, díreach cosúil le trácht gan phionnáil.
+- **Theip ar aitheantas anaithnid nó díchumasaithe.** Ní fhágann aitheantas nach bhfuil i gcomhthiomsú gníomhach an tsoláthraí (scriosta, díghníomhaithe nó ar le soláthraí eile é) aon chuntas incháilithe, mar sin ní theipeann ar an iarratas seachas é a ródú go ciúin in áit eile.
 
-Seolann Claude Code ceanntásca saincheaptha trí `ANTHROPIC_CUSTOM_HEADERS`. Cuir sa bhloc `env` de
-`~/.claude/settings.json` é, nó i `.claude/settings.json` ar leibhéal an tionscadail chun cuntas difriúil a phinniú in aghaidh an tionscadail:
+Seolann Cód Claude ceanntásca saincheaptha trí `ANTHROPIC_CUSTOM_HEADERS`. Cuir sa bhloc `env` de `~/.claude/settings.json`, nó i `.claude/settings.json` ag leibhéal an tionscadail chun cuntas eile a phionáil in aghaidh an tionscadail:
 
 ```jsonc
 {
@@ -147,14 +139,17 @@ Seolann Claude Code ceanntásca saincheaptha trí `ANTHROPIC_CUSTOM_HEADERS`. Cu
 }
 ```
 
-Foinse: `src/sse/handlers/chat.ts` (léamh an cheanntásca), `src/sse/services/auth.ts` agus
-`src/sse/services/sessionAffinityPin.ts` (scaoileadh an bhioráin agus an seiceáil go bhfuil sé ar iarraidh ón gcomhthiomsú).
+Foinse: `src/sse/handlers/chat.ts` (léamh ceanntásc), `src/sse/services/auth.ts` agus `src/sse/services/sessionAffinityPin.ts` (scaoileadh bioráin agus an seiceáil ar iarraidh ón linn).
 
 > **Réimsí iarratais tite:** nuair a dhiúltaíonn 400/422 in aghaidh an tsrutha réimsí iarratais agus nuair a dhéanann OmniRoute atriall gan iad, iompraíonn an freagra `X-OmniRoute-Dropped-Fields` leis na hainmneacha páirce tite, camóg-scartha agus sórtáilte (mar shampla `seed, service_tier`; réimsí in aghaidh na teachtaireachta léite `messages.*.<name>`). Liostaíonn sé ainmneacha amháin, ní luachanna riamh, agus tá sé as láthair nuair a thit aon rud. Tá freagairtí sruthaithe agus neamhshruthaithe araon leis.
 
-> **Ceanntásca teiliméadrachta costais:** iompraíonn freagraí ratha neamh-sruthaithe an tacar teiliméadrachta costais `X-OmniRoute-*` freisin — `X-OmniRoute-Response-Cost` (USD, 10 ndeachúlacha seasta; `0.0000000000` saor in aisce/gan phraghas), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit`, agus `X-OmniRoute-Fallback-Attempts` (nuair atá sé > 0 amháin), chomh maith le `X-OmniRoute-Request-Id` agus `X-OmniRoute-Version`. Gintear iad seo ag comhlánuithe comhrá, `/v1/responses`, `/v1/messages`, **agus ag na críochphointí meán** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations`, agus `/v1/moderations` (costas `0` i gcónaí). Ríomhtar costas meán in aghaidh na modúlachta (in aghaidh na híomhá, an tsoicind, an charachtair, nó an aonaid chuardaigh) nuair a bhíonn praghsáil ar fáil, agus `0` murach sin (teip oscailte).
+<!-- -->
 
-> **Séimeantaic chostais amas taisce:** ar HIT taisce séimeantach (`X-OmniRoute-Cache-Hit: true`) ní dhéantar aon ghlao réamhtheachtach, mar sin is é `0.0000000000` luach `X-OmniRoute-Response-Cost` (an costas **incriminteach** a bhaineann leis an amas a sheirbheáil). Tuairiscítear an costas bunaidh/a bheadh ann ar leithligh in `X-OmniRoute-Cost-Saved`. Ba cheart do thomhaltóirí billeála suim `X-OmniRoute-Response-Cost` a ríomh (ní chosnaíonn amas tada); is féidir le hanailísíocht taisce `X-OmniRoute-Cost-Saved` a chomhiomlánú.
+> **Ceanntásca teiliméadrachta costais:** iompraíonn freagraí ratha neamhshruthaithe freisin an tacar costas-teiliméadrachta `X-OmniRoute-*` — `X-OmniRoute-Response-Cost` (USD, seasta 10 deachúlacha; `0.0000000000` do free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit`, agus `X-OmniRoute-Fallback-Attempts` (ach amháin nuair > 0), móide `X-OmniRoute-Request-Id` agus `X-OmniRoute-Version`. Astaítear iad seo ag comhlánú comhrá, `/v1/responses`, `/v1/messages`,** agus críochphointí na meán** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations`, agus `/v1/moderations` (costas `0` i gcónaí). Ríomhtar costas meán in aghaidh na módúlachta (in aghaidh na híomhá, in aghaidh an tsoicind, in aghaidh an charachtair, in aghaidh an aonaid chuardaigh) nuair a bhíonn praghsáil ar fáil, nó mura mbíonn `0` (teip-oscailte).
+
+<!-- -->
+
+> **Séimeantaic costais buailte le taisce:** ar thaisce shéimeantach HIT (`X-OmniRoute-Cache-Hit: true`) ní dhéantar aon ghlao in aghaidh an tsrutha, mar sin is é `X-OmniRoute-Response-Cost` `0.0000000000` (an** incriminteach** costas freastal ar an hit). Tuairiscítear an costas original/would-have-been ar leithligh i `X-OmniRoute-Cost-Saved`. Ba cheart do thomhaltóirí billeála suim `X-OmniRoute-Response-Cost` (ní chosnaíonn amas ar bith); is féidir le hanailísíocht taisce `X-OmniRoute-Cost-Saved` a chomhiomlánú .
 
 ## Léasanna Seisiúin Bhainistithe Eisiacha
 
@@ -735,11 +730,11 @@ Conarthaí soláthraithe réamhtheachtacha: [maisíochtaí fuaime](https://eleve
 | GET  | `/api/v1/vscode/{token}/`                 | ailias catalóg OpenAI               |
 | GET  | `/api/v1/vscode/{token}/models`           | ailias samhlacha OpenAI             |
 | POST | `/api/v1/vscode/{token}/chat/completions` | OpenAI ailias tokenized             |
-| POST | `/api/v1/vscode/{token}/responses`        | OpenAI Ailias tokenized Freagraí    |
+| POST | `/api/v1/vscode/{token}/responses`        | OpenAI Freagraí ailias tokenized    |
 | POST | `/api/v1/vscode/{token}/api/chat`         | Ollama ailias tokenized             |
 | GET  | `/api/v1/vscode/{token}/api/tags`         | Ollama clibeanna ailias tokenized   |
 
-Leanann na bealaí POST go léir an cruth céanna: `Bearer your-api-key` + comhlacht JSON deimhnithe Zod (`v1RerankSchema`, `v1ModerationSchema`, `v1AudioSpeechSchema`, etc., féach `src/shared/validation/schemas.ts`). Cuirtear 4xx ar ais ar theip scéimre.
+Leanann gach bealach POST an cruth céanna: `Bearer your-api-key` + comhlacht JSON arna bhailíochtú ag Zod (`v1RerankSchema`, `v1ModerationSchema`, `v1AudioSpeechSchema`, etc., féach `src/shared/validation/schemas.ts`). Cuirtear 4xx ar ais ar theip scéimre.
 
 Maidir le cliaint nach féidir leo `Authorization: Bearer ...` a cheangal, glacann OmniRoute freisin le heochracha API sa URL trí chomhoiriúnacht an téada ceiste (`?token=...`, `?apiKey=...`, `?api_key=...`, `?key=...`) nó na críochphointí tiomnaithe `/api/v1/vscode/{token}/...` atá doiciméadaithe thíos.
 
@@ -784,43 +779,21 @@ POST /v1/videos/generations { "model": "runway/gen-3", "prompt": "..." }
 POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 ```
 
-> **Athrangaigh nóid an tsoláthraí:** `POST /v1/rerank` bealaí freisin chuig nóid soláthraithe atá comhoiriúnach le OpenAI
-> (oMLX, vLLM, Infinity, TEI taobh thiar de gheata, ...) dírithe mar `<node-prefix>/<model>`. Lúb siar
-> tá nóid (`localhost`, `127.0.0.1`, `172.16.0.0/12`) incháilithe i gcónaí, agus mar sin tá óstainmneacha an
-> liostaí oibreora i `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (m.sh. ainm seirbhíse Docker/Compose mar sin
-> `http://reranker:8080/v1`; tugtar iad seo go díreach, ní trí `HTTP(S)_PROXY` nó a
-> seachfhreastalaí pinn an cheangail). Nóid ar aon cheann eile
-> níl óstach — a LAN box nó Tailscale peer — incháilithe ach amháin nuair a chuireann an t-oibreoir ar chumas an
-> bratach gné `RERANK_REMOTE_PROVIDER_NODES`** agus** Gabhann bonn an nód URL an soláthraí
-> polasaí URL amach (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`).
-> Glaonn céim athrangú an innill chuimhne an bealach seo
-> loopback, mar sin rialaíonn an riail chéanna `rerankProviderModel` sna socruithe Cuimhne.
+> **Athrangaigh nóid an tsoláthraí:** `POST /v1/rerank` freisin bealaí chuig nóid soláthraithe OpenAI-comhoiriúnach (oMLX, vLLM, Infinity, TEI taobh thiar de gheata, ...) a ndírítear mar `<node-prefix>/<model>`. Bíonn nóid lúb droma (`localhost`, `127.0.0.1`, `172.16.0.0/12`) incháilithe i gcónaí, agus mar sin tá óstainmneacha na liostaí oibreora i `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (m.sh. ainm seirbhíse Docker/Compose mar `http://reranker:8080/v1`; tugtar iad seo go díreach, ní trí `HTTP(S)_PROXY` nó seachvótálaí pinned naisc). Níl nóid ar aon óstach eile — a LAN box nó Tailscale peer — incháilithe ach amháin nuair a chumasaíonn an t-oibreoir bratach na gné `RERANK_REMOTE_PROVIDER_NODES`** agus** Gabhann bonn an nód URL polasaí URL amach an tsoláthraí (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Glaonn céim athrangú an innill chuimhne an bealach seo thar loopback, mar sin rialaíonn an riail chéanna `rerankProviderModel` sna socruithe Cuimhne.
 >
-> **Cruthanna freastalaí áitiúil:** tugtar an nód ag `<base>/v1/rerank` agus, ar 404, ag `<base>/rerank`
-> (Infinity, TEI). Iompraíonn an corp in aghaidh srutha an dá litriú Cohere/OpenAI (`documents`,
-> `return_documents`) agus an litriú TEI (`texts`, `return_text`), agus is é an freagra in aghaidh srutha
-> normalaithe chuig an gclúdach Cohere : TEI's bare `[{index, score, text}]`, `{results: [{index, score}]}`
-> ó gheataí tanaí, agus Voyage-style `{data: [...]}` go léir teacht ar ais chuig an gcliant mar
-> `{results: [{index, relevance_score, document?}]}`, curtha in eagar de réir scór agus teorainn ag `top_n`.
+> **Cruthanna freastalaí áitiúil:** tugtar an nód ag `<base>/v1/rerank` agus, ar 404, ag `<base>/rerank` (Infinity, TEI). Tugtar `/v1/rerank` — a bhfuil cosán faoi dhó (`…/v1/reranks/v1/rerank`) arb ionann é agus 404s ar bhonn URL a chríochnaíonn cheana féin i `/rerank` nó `/reranks`. Iompraíonn an corp in aghaidh an tsrutha an litriú Cohere/OpenAI (`documents`, `return_documents`) agus an litriú TEI (`texts`, `return_text`), agus gnáthaítear an freagra in aghaidh an tsrutha chuig an gclúdach Cohere : TEI's bare `[{index, score, text}]`, `{results: [{index, score}]}` ó gheataí tanaí, agus Voyage-style `{data: [...]}` go léir a thagann ar ais chuig an gcliant mar `{results: [{index, relevance_score, document?}]}`, curtha in eagar ag zq , curtha in eagar ag `top_n`, curtha in eagar.
 
-> **Fionnachtain soláthraí-nód:** tá samhlacha ar nód soláthraithe atá comhoiriúnach le OpenAI le feiceáil in `GET /v1/models`
-> faoin réimír nód. Sraitheanna nach bhfuil meiteashonraí críochphointe ar bith acu (tipiciúil do liostaí áitiúla `/v1/models` )
-> faigh `apiType` an nód le hoidhreacht, mar sin is iad samhlacha nód `embeddings` `type: "embedding"` agus a
-> Is éard atá i múnlaí nód `rerank` ná `type: "rerank"` seachas comhrá a dhéanamh; sainráite
-> Tá tosaíocht fós ag `supportedEndpoints` ar shraith sioncronaithe nó a chuirtear leis de láimh.
+<!-- -->
+
+> **Fionnachtain soláthraí-nód:** tá samhlacha ar nód soláthraithe atá comhoiriúnach le OpenAI le feiceáil in `GET /v1/models` faoin réimír nód. Téann sraitheanna nach n-iompraíonn meiteashonraí críochphointe ar bith (tipiciúil do liostaí `/v1/models` áitiúla) le `apiType` an nód , mar sin is `type: "embedding"` iad múnlaí nód `embeddings` agus is `type: "rerank"` iad samhlacha nód `rerank` in ionad comhrá a dhéanamh; tá tosaíocht fós ag `supportedEndpoints` sainráite ar shraith shioncronaithe nó curtha leis de láimh.
 
 ### Cinntí Clóscríofa
 
-Freagraíonn samhlacha cinntí ceisteanna clóscríofa le dóchúlachtaí calabraithe in áit téacs a ghiniúint.
-Ní samhlacha comhrá iad riamh, agus ní aistrítear an dá fhormáid sreinge ina chéile riamh:
+Freagraíonn múnlaí cinntí ceisteanna clóscríofa le dóchúlachtaí calabraithe in ionad téacs a ghiniúint. Ní samhlacha comhrá riamh iad, agus ní aistrítear an dá fhormáid sreinge ar a chéile riamh:
 
 - `POST /v1/systemone` — System One `{ model, state, questions: { <id>: … } }` (TypeSafe Jev, cinntí OpenRouter, Cloudflare Oibrithe AI, Ollama áitiúil , Nace , Leacht AI, LunaRoute). Freastalaíonn Nace `nace/drex-max-v1.2` agus `nace/drex-max-finance`. Úsáideann samhlacha cinntí leachtacha AI an réimír `liquid/` (mar shampla `liquid/d1.2`), agus feidhmíonn LunaRoute `lunaroute/clef-flash` agus `lunaroute/djev` ( oibríonn `lr/` freisin). Úsáideann gach ceann acu an eochair API dá nasc féin.
-- `POST /v1/decisions` — Decisions dúchasacha OpenAI `{ model, input, questions: [...] }`, á soláthar ag
-  nasc `openai`. Is é an tsamhail `openai/gpt-6-luna` (oibríonn an `gpt-6-luna` lom freisin).
-  Tagann na freagraí ar ais in ord na gceisteanna, gan athrú.
-- `GET /v1/systemone/models` — catalóg amháin den dá chineál; ainmníonn gach sraith a `api_format`
-  (`systemone` nó `decisions`). Déanann `limit` / `after` leathanach den liosta deiridh. Léann ceanntásc
-  `X-OmniRoute-Catalog-Status` `complete`, `partial` nó `unavailable` (503).
+- `POST /v1/decisions` — dúchais OpenAI Cinntí `{ model, input, questions: [...] }`, ag freastal ar nasc `openai`. Is é an tsamhail `openai/gpt-6-luna` (oibríonn an `gpt-6-luna` lom freisin). Tagann na freagraí ar ais in ord ceisteanna, gan teagmháil.
+- `GET /v1/systemone/models` — catalóg amháin den dá chineál; ainmníonn gach sraith a `api_format` (`systemone` nó `decisions`). `limit` / `after` leathanach an liosta deiridh. Léann an ceanntásc `X-OmniRoute-Catalog-Status` `complete`, `partial` nó `unavailable` (503).
 
 ```bash
 POST /v1/decisions {
@@ -834,15 +807,7 @@ POST /v1/decisions {
 }
 ```
 
-Ar `/v1/decisions`, seiceáiltear liosta ceadaithe samhlacha eochair API, catagóir chríochphointe `decisions`, buiséad agus
-scóip an naisc sula léitear aon dintiúr. Is é an dintiúr an nasc stóráilte
-`openai` laistigh de scóip na heochrach (ní eochair timpeallachta riamh); ní thugtar aird ar bhunURL naisc ach nuair is URL
-`http(s)` é gan dintiúir, ceist ná blúire, agus nach ndíríonn sé ar an OmniRoute seo. Téann an glao amach tríd an iompar cosanta
-céanna leis an uathródóir `decision`
-([AUTO-COMBO](../routing/AUTO-COMBO.md)): garda imeachta an tsoláthraí, gan atriail, gan atreoruithe,
-teorainn ama 5 s agus teorainn freagra 64 KB (is 502 é freagra níos mó). Tá coirp iarratais teoranta do 4 MiB.
-Seolann gach glao `Idempotency-Key` nua. Ní iompraíonn earráidí ach stádas aníos, agus ní iompraíonn siad a chorp, an URL,
-an eochair ná an leid riamh.
+Ar liosta ceadaithe samhail na heochrach API `/v1/decisions` déantar catagóir críochphointe an `decisions`, an buiséad agus raon feidhme an naisc a sheiceáil sula léitear aon eolas. Is é an dintiúir an nasc `openai` stóráilte taobh istigh de raon feidhme na heochrach (ní eochair timpeallachta riamh); ní thugtar onóir do bhonn ceangail URL ach amháin nuair is `http(s)` URL é gan dintiúir, ceist nó blúire nach ndíríonn ar an OmniRoute seo. Fágann an glao tríd an iompar cosanta céanna leis an ródaire uathoibríoch `decision` ( [Uath-COMBO](../routing/AUTO-COMBO.md) ): garda amach an tsoláthraí, gan aon atriail, gan atreorú, teorainn ama 5 s agus caipín freagra 64 KB (freagra níos mó ná 502). Tá comhlachtaí iarratais teoranta do 4 MiB. Seoltar `Idempotency-Key` úr le gach glao. Earráidí a iompar an stádas in aghaidh an tsrutha amháin, ní a chorp, an URL, an eochair nó an leid.
 
 ### Cúlra agus Freagraí Marthanacha
 
@@ -861,13 +826,13 @@ Le haghaidh nasc OpenAI, casann OmniRoute `persistent_mode: true` isteach i `rea
 
 Chun freagra óna id a leanúint, cruthaigh le `background: true` agus gan sruthú é. Ar an Codex app-server éilíonn sé seo freisin mód Seasmhach. Ní rianaítear freagraí sruthaithe, mar sin tugann na bealaí seo 404 ar ais dóibh. Ar OpenAI, bain úsáid as nasc leis an mbonn réamhshocraithe URL agus múnla catalóige a thacaíonn leis na Freagraí API: iarratas a chaithfidh OmniRoute a sheoladh trí Chomhlánú Comhrá cailleann `background` agus críochnaíonn sé sa ghlao bunaidh.
 
-- Tugann `GET /v1/responses/{id}` a stádas reatha ar ais. Níl an t-aschur de sheal Codex app-freastalaí ar fáil ach amháin cé go bhfuil an próiseas OmniRoute a thosaigh sé fós ar an seal, ar feadh suas le 24 uair an chloig tar éis dó críochnú; tar éis atosú tagann an stádas ar ais le haschur folamh. Má tá logáil iarratais múchta don eochair API, bíonn `output` i gcónaí folamh.
+- Tugann `GET /v1/responses/{id}` a stádas reatha ar ais. Níl an t-aschur de sheal Codex app-freastalaí ar fáil ach amháin cé go bhfuil an próiseas OmniRoute a thosaigh sé fós ar an seal, ar feadh suas le 24 uair tar éis dó críochnú; tar éis atosú tagann an stádas ar ais le haschur folamh. Má tá logáil iarratais múchta don eochair API, bíonn `output` i gcónaí folamh.
 - chealaíonn `POST /v1/responses/{id}/cancel` é.
 - seolann `POST /v1/responses/{id}/steer` le `{ "input": "..." }` treoracha nua chuig cas Codex app-server. Filleann naisc OpenAI 400 (`persistent_steering_unsupported`).
 
 Ní féidir le heochair API ach na freagraí a chruthaigh sé a léamh, a chealú nó a stiúradh; cuireann aon id eile ar ais 404. Téann glaonna chuig an nasc a chruthaigh an freagra agus ní thagann siad chuig cuntas eile riamh. Stórálann OmniRoute meiteashonraí ródaithe do na freagraí seo, ní an leid, an t-aschur nó na dintiúir.
 
-### Bealaí Tiomnaithe Soláthraithe
+### Bealaí Soláthraí Tiomnaithe
 
 ```bash
 POST /v1/providers/{provider}/chat/completions
@@ -875,7 +840,7 @@ POST /v1/providers/{provider}/embeddings
 POST /v1/providers/{provider}/images/generations
 ```
 
-Cuirtear réimír an tsoláthraí leis go huathoibríoch má tá sé ar iarraidh. Tugann samhlacha nach bhfuil comhoiriúnach `400` ar ais.
+Cuirtear an réimír soláthraí leis go huathoibríoch má tá sé in easnamh. Tugann samhlacha mímheaitseála ar ais `400`.
 
 ---
 
@@ -1773,7 +1738,7 @@ Tá cur síos ar mhúnla na gcainéal (`latest` = v3 go dtí an GA 4.0, `next` =
 
 ---
 
-## Tras-scríobh Fuaime
+## Trascríobh Fuaime
 
 ```bash
 POST /v1/audio/transcriptions
@@ -1781,29 +1746,13 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Tras-scríobh comhaid fuaime ag úsáid aon soláthraí STT cumraithe. Roghnaíonn an chéad mhír
-den chosán an soláthraí dúchais (`openai/…`, `deepgram/…`). Úsáideann geataí a
-athonnmhairíonn samhail ó dhíoltóir eile aitheantas cáilithe
-(`openrouter/deepgram/nova-3`).
+Trascríobh comhaid fuaime le haon soláthraí STT cumraithe. Roghnaíonn an chéad mhír chosáin an soláthraí dúchais (`openai/…`, `deepgram/…`). Úsáideann geataí a ath-onnmhairítear samhail díoltóra eile aitheantas cáilithe (`openrouter/deepgram/nova-3`).
 
-Roghnaigh **Codex Transcribe (OAuth)** sa chluaisín **Urlabhra go Téacs**, nó seol
-`model=cx/transcribe` (oibríonn `codex/transcribe` freisin). Athúsáideann OmniRoute
-nasc OAuth Codex atá ann cheana agus seolann sé an taifeadadh chuig críochphointe
-inmheánach tras-scríofa ChatGPT.
+Roghnaigh**Codex (OAuth)** sna** Óráid go Téacs** tab, nó seol `model=cx/transcribe` ( oibríonn `codex/transcribe` freisin). Déanann OmniRoute nasc Codex OAuth atá ann cheana a athúsáid agus seolann sé an taifeadadh chuig críochphointe trascríobh inmheánach ChatGPT.
 
-> **Críochphointe neamhoifigiúil.** Ní API OpenAI doiciméadaithe é seo. Seoltar an fhuaim chuig
-> OpenAI faoi chuntas OAuth Codex (tríd an seachfhreastalaí cumraithe don nasc), agus
-> is féidir leis an gcríochphointe athrú nó stopadh ag obair gan fógra. Is rogha é a
-> chaithfear a chumasú de réir na samhla amháin:
-> `cx/transcribe` ní roghnaítear go huathoibríoch riamh é. Ná húsáid é ach le haghaidh
-> fuaime a bhfuil údarú agat í a sheoladh chuig OpenAI.
+> **Críochphointe neamhoifigiúil.** Ní OpenAI API doiciméadaithe é seo . Seoltar an fhuaim chuig OpenAI faoin gcuntas Codex OAuth (trí sheachfhreastalaí cumraithe an cheangail), agus is féidir leis an gcríochphointe athrú nó stop a chur ag obair gan fógra. Is rogha an diúltaithe de réir samhla amháin é: ní roghnaítear go huathoibríoch `cx/transcribe` riamh. Bain úsáid as é ach amháin le haghaidh fuaime a bhfuil tú údaraithe a sheoladh chuig OpenAI.
 
-Glacann an tsamhail seo le `file` ilpháirteach suas le 25 MiB agus 120 soicind. Is é
-`json` an `response_format` roghnach (réamhshocrú, le réimse `text`) nó `text`.
-Ní thacaítear le teanga, le leideanna, le stampaí ama ná le formáidí fotheideal.
-Tiontaíonn FFmpeg an fhuaim go háitiúil ina WAV PCM16 monai 16 kHz. Caithfidh FFmpeg
-a bheith ar `PATH`: ní chuimsíonn íomhá réamhshocraithe Docker é, mar sin tóg leis
-`--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Gan FFmpeg, teipeann ar an iarratas le 503.
+Glacann an tsamhail seo `file` multipart suas le 25 MiB agus 120 soicind. Is é an `response_format` roghnach `json` (réamhshocraithe, le réimse `text` ) nó `text`. Ní thacaítear le teanga, leideanna, stampaí ama ná formáidí fotheideal. Tiontaíonn FFmpeg an fhuaim go háitiúil go mona 16 kHz PCM16 WAV. Caithfidh FFmpeg a bheith ar `PATH`: ní chuimsíonn an íomhá Docker réamhshocraithe é, mar sin tóg le `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Gan FFmpeg theipeann ar an iarratas le 503.
 
 **Iarratas:**
 
@@ -1811,7 +1760,7 @@ a bheith ar `PATH`: ní chuimsíonn íomhá réamhshocraithe Docker é, mar sin 
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
 **Freagra:**
@@ -1819,28 +1768,17 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Samplaí d’aitheantais samhlacha:** `openai/whisper-1` (éilíonn eochair OpenAI),
-`openrouter/deepgram/nova-3` (éilíonn eochair OpenRouter),
-`deepgram/nova-3` (éilíonn eochair dhúchasach Deepgram). Ní úsáideann iarratas
-lom ar `deepgram/nova-3` OpenRouter.
+**Aitheantas samhail samplach:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Roghnaíonn an réimír an soláthraí. Nuair nach bhfuil eochair ag an soláthraí sin, téann an t-iarratas chuig an gcéad soláthraí nasctha a liostaíonn an tsamhail chéanna agus nach gcuireann d'eochair API bac ar, mar sin téann `deepgram/nova-3` trí OpenRouter mura bhfuil ach eochair ag OpenRouter. Fanann an fhuaim do sholáthraí saincheaptha leis an soláthraí sin.
 
 **Formáidí tacaithe:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** tras-scríobh i mód comhaid thar
-WebSocket Gemini Live (éilíonn eochair API Gemini). Tiontaítear an uaslódáil go PCM
-monai 16 kHz le `ffmpeg` (caithfidh sé a bheith ar `PATH`, mura bhfuil an comhad ina
-WAV PCM monai 16 kHz cheana féin), sruthaítear chuig an seisiún é agus seoltar an téacs
-críochnaithe ar ais mar `{ "text": "..." }`. Cuirtear na réimsí foirme roghnacha
-`language` agus `prompt` ar aghaidh. Teorainneacha: freagraíonn uaslódálacha os cionn
-25 MiB nó fuaim dhíchódaithe níos faide ná 10 nóiméad le `413`; maraítear tiontú a
-ritheann níos faide ná 60 s agus freagraíonn sé le `504`. Seoltar an eochair API sa
-cheanntásc `x-goog-api-key` amháin, agus ní sheoltar riamh í in URL an WebSocket.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** úsáid an fhormáid `json` le `gpt-transcribe`. Glacann sé réimsí foirm `languages[]` agus `keywords[]` arís agus arís eile; cuirtear `language` amháin ar aghaidh mar `languages[]`. Le haghaidh stampaí ama, `verbose_json`, `srt` nó `vtt`, úsáid `whisper-1`, a stopann OpenAI síos ar 2027-02-26 mar aon le `/v1/audio/translations`.
+
+**Gemini Beo (`gemini/gemini-3.5-transcribe-live`):** trascríobh modh comhaid thar an Gemini Live WebSocket (tá eochair Gemini API ag teastáil). Tiontaítear an t-uaslódáil go 16 kHz mona PCM le `ffmpeg` (ní mór é a bheith ar `PATH`, ach amháin má tá an comhad ina 16 kHz mono PCM WAV), sruthaithe chuig an seisiún agus cuirtear an téacs críochnaithe ar ais mar `{ "text": "..." }`. Cuirtear réimsí roghnacha foirm `language` agus `prompt` ar aghaidh. Teorainneacha: uaslódála os cionn 25 MiB nó fuaime díchódaithe níos faide ná 10 nóiméad freagair `413`; maraítear tiontú a ritheann níos faide ná 60 s agus freagraíonn sé `504`. Seoltar an eochair API sa cheanntásc `x-goog-api-key` amháin, ní sa WebSocket URL.
 
 ---
 
@@ -1923,10 +1861,10 @@ GET /api/telemetry/summary
 ## Buiséad
 
 ```bash
-# Faigh stádas an bhuiséid do na heochracha API go léir
+# Get budget status for all API keys
 GET /api/usage/budget
 
-# Socraigh nó nuashonraigh buiséad
+# Set or update a budget
 POST /api/usage/budget
 Content-Type: application/json
 
@@ -1940,7 +1878,9 @@ Content-Type: application/json
 }
 ```
 
-> **Nótaí faoin scéimre** (`setBudgetSchema`): tá `apiKeyId` riachtanach; caithfidh ceann amháin ar a laghad de `dailyLimitUsd`, `weeklyLimitUsd`, nó `monthlyLimitUsd` a bheith níos mó ná nialas. Réimsí roghnacha: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Seolann an cruth oidhreachta `{keyId, limit, period}` `400 Bad Request`.
+> **Nótaí scéimre** (`setBudgetSchema`): `apiKeyId` ag teastáil; caithfidh ar a laghad ceann amháin de `dailyLimitUsd`, `weeklyLimitUsd`, nó `monthlyLimitUsd` a bheith níos mó ná nialas. Réimsí roghnacha: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Filleann an oidhreacht cruth `{keyId, limit, period}` `400 Bad Request`.
+
+<!-- -->
 
 > Cuirtear gach teorainn os cionn náid i bhfeidhm thar a thréimhse féin (lá, seachtain ag tosú Dé Luain, mí féilire; UTC, arna aistriú ag `resetTime`). roghnaíonn `resetInterval` an tréimhse ar a bhfuil an achoimre agus an tuarascáil rabhaidh. Tá riail amháin níos sine fós i bhfeidhm ar an mbarr: nuair is `resetInterval` `weekly` nó `monthly` agus teorainn na tréimhse sin náid, déantar `dailyLimitUsd` a sheiceáil freisin i gcoinne chaiteachas na tréimhse iomlán. Is é `Retry-After` iarratas diúltaithe ná athshocrú na teorann a dhiúltaíonn dó; nuair a dhéanann roinnt, a dhéanaí.
 
@@ -2467,38 +2407,40 @@ Bainistigh an taisce shéimeantach agus an taisce réasúnaithe.
 
 ## Córas Cuimhne
 
-Bainistigh cuimhne bhuan (FTS5 + leabuithe veicteora).
+Bainistigh cuimhne mharthanach ( leabaithe veicteoir FTS5 + ).
 
-| Modh   | Conair             | Cur síos                                                                                          |
-| ------ | ------------------ | ------------------------------------------------------------------------------------------------- |
-| GET    | `/api/memory`      | Liostaigh iontrálacha cuimhne (scag de réir scóipe, cineáil, cheist chuardaigh)                   |
-| POST   | `/api/memory`      | Cruthaigh iontráil chuimhne nua — corp: `{scope, type, content, metadata?}`                       |
-| GET    | `/api/memory/[id]` | Faigh iontráil chuimhne ar leith                                                                  |
-| PUT    | `/api/memory/[id]` | Nuashonraigh iontráil chuimhne                                                                    |
-| DELETE | `/api/memory/[id]` | Scrios iontráil chuimhne                                                                          |
-| GET    | `/api/memory?q=`   | Cuardaigh sa chuimhne (FTS5 + veicteoir) — cuirtear na staitisticí san áireamh sa fhreagra céanna |
+| Modh   | Conair             | Cur síos                                                                          |
+| ------ | ------------------ | --------------------------------------------------------------------------------- |
+| GET    | `/api/memory`      | Liostaigh iontrálacha cuimhne (scag de réir scóip, cineál, ceist chuardaigh)      |
+| POST   | `/api/memory`      | Cruthaigh corp — iontrála cuimhne nua: `{scope, type, content, metadata?}`        |
+| GET    | `/api/memory/[id]` | Faigh iontráil chuimhne ar leith                                                  |
+| PUT    | `/api/memory/[id]` | Nuashonraigh iontráil chuimhne                                                    |
+| DELETE | `/api/memory/[id]` | Scrios iontráil chuimhne                                                          |
+| GET    | `/api/memory?q=`   | Cuimhne chuardaigh ( veicteoir FTS5 + ) Tá stats — san áireamh sa fhreagra céanna |
 
-**Fíordheimhniú:** Teastaíonn seisiún bainistíochta nó eochair API a bhfuil scóip bainistíochta aici.
+**Údar:** Teastaíonn seisiún bainistíochta nó eochair API bainistíochta-scoped.
 
 ---
 
-## Crúcaí Gréasáin
+<a id="webhooks-1"></a>
 
-Bainistigh síntiúis crúcaí gréasáin le haghaidh imeachtaí.
+## Síntiúis gréasáin agus seachadtaí
 
-| Modh   | Conair                          | Cur síos                                                                     |
-| ------ | ------------------------------- | ---------------------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | Liostaigh gach síntiús crúca gréasáin                                        |
-| POST   | `/api/webhooks`                 | Cruthaigh síntiús crúca gréasáin — corp: `{url, events[], secret?, active?}` |
-| GET    | `/api/webhooks/[id]`            | Faigh síntiús crúca gréasáin ar leith                                        |
-| PUT    | `/api/webhooks/[id]`            | Nuashonraigh síntiús crúca gréasáin                                          |
-| DELETE | `/api/webhooks/[id]`            | Scrios síntiús crúca gréasáin                                                |
-| GET    | `/api/webhooks/[id]/deliveries` | Liostaigh stair seachadta crúca gréasáin (log ratha/teipe)                   |
-| POST   | `/api/webhooks/[id]/test`       | Seol imeacht tástála chuig crúca gréasáin                                    |
+Bainistigh síntiúis cuaille gréasáin le haghaidh imeachtaí.
 
-**Fíordheimhniú:** Teastaíonn seisiún bainistíochta.
+| Modh   | Conair                          | Cur síos                                                                  |
+| ------ | ------------------------------- | ------------------------------------------------------------------------- |
+| GET    | `/api/webhooks`                 | Liostaigh gach síntiús cuaille gréasáin                                   |
+| POST   | `/api/webhooks`                 | Cruthaigh síntiús webook — comhlacht: `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | Faigh síntiús cuaille gréasáin ar leith                                   |
+| PUT    | `/api/webhooks/[id]`            | Nuashonraigh síntiús cuaille gréasáin                                     |
+| DELETE | `/api/webhooks/[id]`            | Scrios síntiús cuaille gréasáin                                           |
+| GET    | `/api/webhooks/[id]/deliveries` | Liostaigh stair seachadta do chuag gréasáin ( loga success/failure )      |
+| POST   | `/api/webhooks/[id]/test`       | Seol imeacht tástála chuig cuaille gréasáin                               |
 
-Féach ar [Creat na gCrúcaí Gréasáin](../frameworks/WEBHOOKS.md) le haghaidh na gcineálacha iomlána imeachtaí.
+**Údar:** Teastaíonn seisiún bainistíochta.
+
+Féach [Creat Webooks](../frameworks/WEBHOOKS.md) le haghaidh cineálacha iomlána imeachtaí.
 
 ---
 

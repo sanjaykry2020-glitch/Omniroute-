@@ -6,13 +6,13 @@
 
 OmniRoute jintegra ma' tliet kategoriji ta' għodod CLI mifruxa fuq tliet paġni tad-dashboard iddedikati:
 
-| Paġna          | Rotta                   | Kunċett                                                                                     | Għadd        |
-| -------------- | ----------------------- | ------------------------------------------------------------------------------------------- | ------------ |
-| **CLI Code's** | `/dashboard/cli-code`   | Għodod tal-kodifikazzjoni li tipponta lejn OmniRoute (Klijent → CLI → OmniRoute → Fornitur) | 26           |
-| **CLI Aġenti** | `/dashboard/cli-agents` | Aġenti awtonomi li inti tipponta lejn OmniRoute (l-istess fluss, ambitu usa')               | 11           |
-| **ACP Aġenti** | `/dashboard/acp-agents` | CLIs li OmniRoute ibid bħala backend permezz ta stdio/ACP (fluss invers)                    | ara reġistru |
+| Paġna          | Rotta                   | Kunċett                                                                                    | Għadd        |
+| -------------- | ----------------------- | ------------------------------------------------------------------------------------------ | ------------ |
+| **CLI Code's** | `/dashboard/cli-code`   | Għodod tal-kodifikazzjoni li tipponta lejn OmniRoute (Client → CLI → OmniRoute → Provider) | 25           |
+| **CLI Aġenti** | `/dashboard/cli-agents` | Aġenti awtonomi li inti tipponta lejn OmniRoute (l-istess fluss, ambitu usa')              | 11           |
+| **ACP Aġenti** | `/dashboard/acp-agents` | CLIs li OmniRoute ibid bħala backend permezz ta stdio/ACP (fluss invers)                   | ara reġistru |
 
-Legacy rotot redirect permezz 308: `/dashboard/cli-tools` → `/dashboard/cli-code`, `/dashboard/agents` → `/dashboard/acp-agents`.
+Legacy rotot redirect permezz ta' 308: `/dashboard/cli-tools` → `/dashboard/cli-code`, `/dashboard/agents` → `/dashboard/acp-agents`.
 
 ---
 
@@ -105,7 +105,7 @@ wiċċ wieħed mingħajr l-oħrajn twassal biex is-sett tat-testijiet ifalli min
 
 ---
 
-## 1. Il-Katalgu tal-Kodiċi CLI (28 għodda)
+## 1. Il-Katalgu tal-Kodiċi CLI (30 għodda)
 
 L-għodda kollha li jidhru fiz `/dashboard/cli-code`. Dawk `baseUrlSupport: none` huma bil-fili permezz ta' MITM jew gwida manwali minflok bażi tad-dwana URL:
 
@@ -133,6 +133,8 @@ L-għodda kollha li jidhru fiz `/dashboard/cli-code`. Dawk `baseUrlSupport: none
 | tfarrak       | Għaffeġ                               | OSS (Charm)         | sħiħa          | drawwa           | falza        |
 | qwen          | Qwen Code                             | Alibaba             | sħiħa          | gwida            | veru         |
 | openclaude    | OpenClaude                            | Gitlawb (OSS)       | sħiħa          | gwida            | falza        |
+| atomcode      | AtomCode                              | AtomGit (OSS)       | sħiħa          | gwida            | falza        |
+| mistral-vibe  | Mistral Vibe CLI                      | Mistral AI          | sħiħa          | drawwa           | veru         |
 | zed           | Zed                                   | Zed Industries      | sħiħa          | gwida            | falza        |
 | cursor        | Cursor                                | Anysphere           | xejn           | gwida            | falza        |
 | antigravità   | Antigravity                           | Google              | xejn           | mitm             | falza        |
@@ -141,6 +143,7 @@ L-għodda kollha li jidhru fiz `/dashboard/cli-code`. Dawk `baseUrlSupport: none
 | drawwa        | Custom CLI                            | —                   | sħiħa          | bennej tad-dwana | falza        |
 
 Għodod bi `baseUrlSupport: "partial"` juru badge "⚠ Base URL parcial " fil-kard tad-dashboard.
+
 ---
 
 ## 2. CLI Agents Catalog (11-il għodda)
@@ -724,7 +727,7 @@ omniroute providers edit <id|name> --default-model <model>
 omniroute providers remove <id|name> --yes
 ```
 
-`providers add/import/auth/edit/remove` huma l-ewwel API u għalhekk jaħdmu kontra l-kuntest lokali jew remot attiv. Id-dħul tal-kredenzjali għandu juża `--credential-stdin` jew `--credential-env`; `--dry-run --json` jirrapporta biss redat presence/shape. `providers available` jaqra l-katalgu OmniRoute ; `providers list/test/test-all/validate` iżommu l-imġieba SQLite lokali tagħhom u ma jeħtiġux li s-server ikun qed jaħdem.
+`providers add/import/auth/edit/remove` huma l-ewwel API u għalhekk jaħdmu kontra l-kuntest lokali jew remot attiv. Id-dħul tal-kredenzjali għandu juża `--credential-stdin` jew `--credential-env`; `--dry-run --json` jirrapporta biss redat presence/shape. `providers available` jaqra l-katalgu OmniRoute ; `providers list/test/test-all/validate` aqra d-database ta 'din il-magna u ma jeħtiġux li s-server ikun qed jaħdem. Għal server remot, ara [Kmandi li jibqgħu fuq il-magna tiegħek](../guides/REMOTE-MODE.md#commands-that-stay-on-your-machine).
 
 Għal node tad-dwana kompatibbli mal-OpenAI jew kompatibbli mal-Antropiku, waħħal il-kredenzjali man-node ID mibgħut lura minn `omniroute nodes add`, billi tuża `omniroute keys add "$NODE_ID" --stdin`. Dan jeħtieġ server li jaħdem u awtentikazzjoni tal-ġestjoni għall-kuntest attiv. L- CLI juża `POST /api/providers`, li jivvalida n-nodu u jikkopja s-settings tal-endpoint tiegħu fil-konnessjoni. Nodu nieqes, nuqqas ta' awtorizzazzjoni, jew server mhux disponibbli jirritorna żball mingħajr ma toħloq kredenzjali ta' riżerva lokali.
 

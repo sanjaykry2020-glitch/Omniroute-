@@ -54,28 +54,28 @@ _*/                      # private local-only folders (anchored /_* ignore); nev
 
 ## Root ფაილები
 
-ყველა თვალთვალის ფაილი საცავში root (`git ls-files | grep -v /`), დაჯგუფებულია ფუნქციების მიხედვით.
+ყველა თვალყურის დევნილი ფაილი საცავში root (`git ls-files | grep -v /`), დაჯგუფებული ფუნქციების მიხედვით.
 
 ### საპროექტო დოკუმენტაცია
 
-| ფაილი                    | მიზანი                                                                             |
-| ------------------------ | ---------------------------------------------------------------------------------- |
-| `README.md`              | სადესანტო გვერდი: ფუნქციების მიმოხილვა, სწრაფი დაწყება, ინსტალაციის მეთოდები       |
-| `CHANGELOG.md`           | ყოველი გამოშვების ცვლილებების ჟურნალი (ფრაგმენტები `changelog.d/` დან აქ იკეცება)  |
-| `ROADMAP.md`             | საჯარო საგზაო რუკა                                                                 |
-| `LICENSE`                | MIT ლიცენზია                                                                       |
-| `THIRD_PARTY_NOTICES.md` | შეტყობინებები შეფუთული მესამე მხარის კოდისთვის (მაგალითად, wreq-js bindings)       |
-| `CONTRIBUTING.md`        | დამხმარე სახელმძღვანელო: დაყენება, ჩვეულებრივი ჩადენები, ტესტის მატრიცა, PR ნაკადი |
-| `SECURITY.md`            | მოწყვლადობის მოხსენების პოლიტიკა                                                   |
-| `CODE_OF_CONDUCT.md`     | საზოგადოების ქცევის მოლოდინი                                                       |
-| `llm.txt`                | უბრალო ტექსტური პროექტის შეჯამება LLM მცოცავებისთვის და ასისტენტებისთვის           |
+| ფაილი                    | მიზანი                                                                                  |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| `README.md`              | სადესანტო გვერდი: ფუნქციების მიმოხილვა, სწრაფი დაწყება, ინსტალაციის მეთოდები            |
+| `CHANGELOG.md`           | ყოველი გამოშვების ცვლილებების ჟურნალი (ფრაგმენტები `changelog.d/` დან აქ არის ჩაკეცილი) |
+| `ROADMAP.md`             | საჯარო საგზაო რუკა                                                                      |
+| `LICENSE`                | MIT ლიცენზია                                                                            |
+| `THIRD_PARTY_NOTICES.md` | შეტყობინებები შეფუთული მესამე მხარის კოდისთვის (მაგალითად, wreq-js bindings)            |
+| `CONTRIBUTING.md`        | დამხმარე სახელმძღვანელო: დაყენება, ჩვეულებრივი ჩადენები, ტესტის მატრიცა, PR ნაკადი      |
+| `SECURITY.md`            | მოწყვლადობის მოხსენების პოლიტიკა                                                        |
+| `CODE_OF_CONDUCT.md`     | საზოგადოების ქცევის მოლოდინი                                                            |
+| `llm.txt`                | უბრალო ტექსტური პროექტის შეჯამება LLM მცოცავებისთვის და ასისტენტებისთვის                |
 
 ### AI-ასისტენტის ინსტრუქციები
 
 | ფაილი       | მიზანი                                                                                          |
 | ----------- | ----------------------------------------------------------------------------------------------- |
 | `AGENTS.md` | ჭეშმარიტების ერთადერთი წყარო AI ასისტენტისთვის: კონვენციები, ხარისხის კარიბჭეები, მკაცრი წესები |
-| `CLAUDE.md` | კლოდ კოდის სპეციფიკური დელტა; შემოაქვს `AGENTS.md`                                              |
+| `CLAUDE.md` | Claude კოდის სპეციფიკური დელტა; შემოაქვს `AGENTS.md`                                            |
 | `GEMINI.md` | ტყუპების სპეციფიკური დელტაები; მიუთითებს უკან `AGENTS.md` ზე                                    |
 
 ჩადგმული გიდები ასევე არსებობს მათ მიერ აღწერილი კოდის გვერდით: `open-sse/services/AGENTS.md` და `src/lib/db/AGENTS.md`.
@@ -109,15 +109,15 @@ _*/                      # private local-only folders (anchored /_* ignore); nev
 
 ### ლინტი და ფორმატირება
 
-| ფაილი                                     | მიზანი                                                                                                      |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `eslint.config.mjs`                       | მთავარი ESLint ბრტყელი კონფიგურაცია (`npm run lint`, `config/quality/eslint-suppressions.json` ით)          |
-| `eslint.complexity-ratchets.config.mjs`   | დამოუკიდებელი კონფიგურაცია, რომელიც გამოიყენება სირთულის და შემეცნებითი სირთულის ღერძებით ერთი ESLint პასით |
-| `eslint.complexity.config.mjs`            | დამოუკიდებელი კონფიგურაცია მხოლოდ ძირითადი `complexity` + `max-lines-per-function` (გამოიყენება ტესტებით)   |
-| `prettier.config.mjs` / `.prettierignore` | Prettier წესები და გამორიცხვები                                                                             |
-| `.editorconfig`                           | რედაქტორის ნაგულისხმევი პარამეტრები (2 სივრცის შეწევა)                                                      |
-| `.markdownlint.json`                      | საკონსულტაციო ნიშნის ლინტი (`npm run lint:md`)                                                              |
-| `.vale.ini`                               | საკონსულტაციო პროზაული ლინტი (`npm run lint:prose`), ლექსიკა `.vale/`                                       |
+| ფაილი                                     | მიზანი                                                                                                     |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `eslint.config.mjs`                       | მთავარი ESLint ბრტყელი კონფიგურაცია (`npm run lint`, `config/quality/eslint-suppressions.json` ით)         |
+| `eslint.complexity-ratchets.config.mjs`   | დამოუკიდებელი კონფიგურაცია, რომელიც გამოიყენება სირთულის და შემეცნებითი სირთულის ღერძებით ერთ ESLint პასში |
+| `eslint.complexity.config.mjs`            | დამოუკიდებელი კონფიგურაცია მხოლოდ ძირითადი `complexity` + `max-lines-per-function` (გამოიყენება ტესტებით)  |
+| `prettier.config.mjs` / `.prettierignore` | Prettier წესები და გამორიცხვები                                                                            |
+| `.editorconfig`                           | რედაქტორის ნაგულისხმევი პარამეტრები (2 სივრცის შეწევა)                                                     |
+| `.markdownlint.json`                      | Advisory markdown lint (`npm run lint:md`), ფაილები ის გამოტოვებს `.markdownlint-cli2.jsonc` ში            |
+| `.vale.ini`                               | საკონსულტაციო პროზაული ლინტი (`npm run lint:prose`), ლექსიკა `.vale/`                                      |
 
 ### ტესტები, შეფასება და გაშუქება
 
@@ -231,22 +231,22 @@ API მარშრუტები მიჰყვება `Route → CORS → 
 
 დაახლოებით 90 ქვესაქაღალდე პლუს დაახლოებით 90 უმაღლესი დონის მოდული. ძირითადი ჯგუფები:
 
-| ფართობი                      | საქაღალდეები / ფაილები                                                                                              | ღრმა ჩაყვინთვა                                                                                                                                 |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| მონაცემთა ბაზა               | `db/` — დომენის მოდულები, `migrations/`, `adapters/`, `repositories/`, `migrationRunner/`                           | [`src/lib/db/AGENTS.md`](../../src/lib/db/AGENTS.md), [DATABASE_GUIDE.მდ](../ops/DATABASE_GUIDE.md)                                            |
-| გამოყენება, კვოტი და ხარჯვა  | `usage/`, `quota/`, `spend/`                                                                                        | [QUOTA_SHARE.md](../routing/QUOTA_SHARE.md), [COST_TRACKING.md](../guides/COST_TRACKING.md)                                                    |
-| პროვაიდერები და მოდელები     | `providers/`, `providerModels/`, `modelValidation/`, `catalog/`, `radar/`, `freeProxyProviders/`                    | [RADAR.md](../frameworks/RADAR.md), [MODEL-VALIDATION.md](../guides/MODEL-VALIDATION.md)                                                       |
-| OAuth და რწმუნებათა სიგელები | `oauth/` (პროვაიდერები/, სერვისები/, utils/), `zed-oauth/`, `copilot/`, `cursor/`, `credentialHealth/`              | `resolvePublicCred()` (ოპერატორის დოკუმენტი, საჯაროდ არ არის მოწოდებული)                                                                       |
-| უსაფრთხოება და მმართველობა   | `guardrails/`, `compliance/`, `pii/`, `security/`                                                                   | [GUARDRAILS.md](../security/GUARDRAILS.md), [COMPLIANCE.md](../security/COMPLIANCE.md)                                                         |
-| აგენტის მახასიათებლები       | `a2a/`, `acp/`, `cloudAgent/`, `memory/`, `skills/`, `agentSkills/`                                                 | [AGENT_PROTOCOLS_GUIDE.md](../frameworks/AGENT_PROTOCOLS_GUIDE.md), [MEMORY.md](../frameworks/MEMORY.md), [SKILLS.md](../frameworks/SKILLS.md) |
-| დანამატები და სერვისები      | `plugins/`, `services/` (ჩაშენებული სერვისის ინსტალატორები და ზედამხედველი)                                         | [PLUGINS.md](../frameworks/PLUGINS.md), [EMBEDDED-SERVICES.md](../frameworks/EMBEDDED-SERVICES.md)                                             |
-| მარშრუტიზაცია და გამძლეობა   | `combos/`, `routing/`, `resilience/`, `reasoningRouting/`, `promptCache/`                                           | [RESILIENCE_GUIDE.md](RESILIENCE_GUIDE.md)                                                                                                     |
-| პროქსი და ქსელი              | `proxyHealth/`, `proxySubscription/`, `proxyRelay/`, `proxyEvents/`, გვირაბის მოდულები                              | [PROXY_GUIDE.md](../ops/PROXY_GUIDE.md), [TUNNELS_GUIDE.md](../ops/TUNNELS_GUIDE.md)                                                           |
-| სამუშაოები და დაგეგმვა       | `jobs/`, `jobRegistry/`, `warmupScheduler/`                                                                         |                                                                                                                                                |
-| დაკვირვებადობა და ექსპორტი   | `monitoring/`, `logExport/`, `webhooks/`, `audit/`, `events/`                                                       | [LOG-EXPORT.md](../frameworks/LOG-EXPORT.md), [WEBHOOKS.md](../frameworks/WEBHOOKS.md)                                                         |
-| CLI და IDE ინტეგრაცია        | `cliTools/`, `cli-helper/`, `vscode/`, `inspector/`, `versionManager/`                                              | [CLI-TOOLS.md](../reference/CLI-TOOLS.md), [VSCODE-COPILOT.md](../guides/VSCODE-COPILOT.md)                                                    |
-| კონტექსტური წყაროები         | `localCorpus/`, `notion/`, `obsidian/`                                                                              | [LOCAL_CORPUS_CONTEXT.md](../frameworks/LOCAL_CORPUS_CONTEXT.md)                                                                               |
-| სხვა მახასიათებლები          | `evals/`, `playground/`, `gamification/`, `telegram/`, `conductor/`, `batches/`, `deploy/`, `transfer/`, `sync/`, … | [EVALS.md](../frameworks/EVALS.md), [PLAYGROUND_STUDIO.მდ](../frameworks/PLAYGROUND_STUDIO.md)                                                 |
+| ფართობი                       | საქაღალდეები / ფაილები                                                                                              | ღრმა ჩაყვინთვის                                                                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| მონაცემთა ბაზა                | `db/` — დომენის მოდულები, `migrations/`, `adapters/`, `repositories/`, `migrationRunner/`                           | [`src/lib/db/AGENTS.md`](../../src/lib/db/AGENTS.md), [DATABASE_GUIDE.მდ](../ops/DATABASE_GUIDE.md)                                            |
+| გამოყენება, კვოტა და დახარჯვა | `usage/`, `quota/`, `spend/`                                                                                        | [QUOTA_SHARE.md](../routing/QUOTA_SHARE.md), [COST_TRACKING.md](../guides/COST_TRACKING.md)                                                    |
+| პროვაიდერები და მოდელები      | `providers/`, `providerModels/`, `modelValidation/`, `catalog/`, `radar/`, `freeProxyProviders/`                    | [RADAR.md](../frameworks/RADAR.md), [MODEL-VALIDATION.md](../guides/MODEL-VALIDATION.md)                                                       |
+| OAuth და რწმუნებათა სიგელები  | `oauth/` (პროვაიდერები/, სერვისები/, utils/), `zed-oauth/`, `copilot/`, `cursor/`, `credentialHealth/`              | `resolvePublicCred()` (ოპერატორის დოკუმენტი, საჯაროდ არ არის მოწოდებული)                                                                       |
+| უსაფრთხოება და მმართველობა    | `guardrails/`, `compliance/`, `pii/`, `security/`                                                                   | [GUARDRAILS.md](../security/GUARDRAILS.md), [COMPLIANCE.md](../security/COMPLIANCE.md)                                                         |
+| აგენტის მახასიათებლები        | `a2a/`, `acp/`, `cloudAgent/`, `memory/`, `skills/`, `agentSkills/`                                                 | [AGENT_PROTOCOLS_GUIDE.md](../frameworks/AGENT_PROTOCOLS_GUIDE.md), [MEMORY.md](../frameworks/MEMORY.md), [SKILLS.md](../frameworks/SKILLS.md) |
+| დანამატები და სერვისები       | `plugins/`, `services/` (ჩაშენებული სერვისის ინსტალატორები და ზედამხედველი)                                         | [PLUGINS.md](../frameworks/PLUGINS.md), [EMBEDDED-SERVICES.md](../frameworks/EMBEDDED-SERVICES.md)                                             |
+| მარშრუტიზაცია და გამძლეობა    | `combos/`, `routing/`, `resilience/`, `reasoningRouting/`, `promptCache/`                                           | [RESILIENCE_GUIDE.md](RESILIENCE_GUIDE.md)                                                                                                     |
+| პროქსი და ქსელი               | `proxyHealth/`, `proxySubscription/`, `proxyRelay/`, `proxyEvents/`, გვირაბის მოდულები                              | [PROXY_GUIDE.md](../ops/PROXY_GUIDE.md), [TUNNELS_GUIDE.md](../ops/TUNNELS_GUIDE.md)                                                           |
+| სამუშაოები და დაგეგმვა        | `jobs/`, `jobRegistry/`, `warmupScheduler/`                                                                         |                                                                                                                                                |
+| დაკვირვებადობა და ექსპორტი    | `monitoring/`, `logExport/`, `webhooks/`, `audit/`, `events/`                                                       | [LOG-EXPORT.md](../frameworks/LOG-EXPORT.md), [WEBHOOKS.md](../frameworks/WEBHOOKS.md)                                                         |
+| CLI და IDE ინტეგრაცია         | `cliTools/`, `cli-helper/`, `vscode/`, `inspector/`, `versionManager/`                                              | [CLI-TOOLS.md](../reference/CLI-TOOLS.md), [VSCODE-COPILOT.md](../guides/VSCODE-COPILOT.md)                                                    |
+| კონტექსტური წყაროები          | `localCorpus/`, `notion/`, `obsidian/`                                                                              | [LOCAL_CORPUS_CONTEXT.md](../frameworks/LOCAL_CORPUS_CONTEXT.md)                                                                               |
+| სხვა მახასიათებლები           | `evals/`, `playground/`, `gamification/`, `telegram/`, `conductor/`, `batches/`, `deploy/`, `transfer/`, `sync/`, … | [EVALS.md](../frameworks/EVALS.md), [PLAYGROUND_STUDIO.მდ](../frameworks/PLAYGROUND_STUDIO.md)                                                 |
 
 უმაღლესი დონის მოდულები, რომლებიც უნდა იცოდეთ:
 

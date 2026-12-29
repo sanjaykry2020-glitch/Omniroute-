@@ -216,17 +216,20 @@ Datoteke, ki jih označi, so osnovni deli prijavljenih odprtokodnih odvisnosti, 
 - `resources/app/.build/next/node_modules/playwright-<hash>/lib/…/agentParser.js` in `workerProcessEntry.js` — [Playwright](https://playwright.dev), knjižnica za avtomatizacijo brskalnika, ki se uporablja za prijavo ponudnika v aplikacijo in klepet v brskalniku.
 - `resources/app/.build/next/node_modules/@wreq-js/binding-win32-<arch>-msvc-<hash>/wreq-js.win32-<arch>-msvc.node` — pripeta izvorna vezava `wreq-js` ki se uporablja za HTTP s prstnim odtisom brskalnika pri ponudnikih spletnih piškotkov (`<arch>` je `x64` ali `arm64`).
 
-**Zakaj se sproži:** namestitveni program Windows je** še ni kodirano podpisano** , zato ima nepodpisani namestitveni program NSIS ničelni ugled in vedenjska hevristika deluje z največjo agresijo. V kombinaciji s priloženim izvornim DLL in stotinami datotek `.js`, napisanih pod `%LOCALAPPDATA%\Programs\OmniRoute` (vključno z imeniki paketov s končnico zgoščene vrednosti iz samostojne zgradbe Next.js ), je to dovolj, da izklopi hevristiko. Predviden je podpis kodeksa; dokler ne pristane, lahko nove izdaje to ponovijo.
+**Zakaj se sproži:** namestitveni program Windows je** še ni kodirano podpisano** , zato ima nepodpisan namestitveni program NSIS ničelni ugled in vedenjska hevristika deluje z največjo agresijo. V kombinaciji s priloženim izvornim DLL in stotinami datotek `.js`, napisanih pod `%LOCALAPPDATA%\Programs\OmniRoute` (vključno z imeniki paketov s končnico zgoščene vrednosti iz samostojne zgradbe Next.js ), je to dovolj, da izklopi hevristiko. Predviden je podpis kodeksa; dokler ne pristane, lahko nove izdaje to ponovijo.
 
 **Kaj narediti:**
 
 1. **Najprej preverite prenos** (izključuje spremenjeno datoteko). Vsaka izdaja objavi `latest.yml`, katerega polje `sha512` (base64) pokriva namestitveni program `OmniRoute.Setup.<version>.exe`. V PowerShell iz mape, ki vsebuje namestitveni program:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Izhod se mora ujemati `latest.yml` → `sha512`. Če se ne, izbrišite datoteko in jo znova prenesite samo s [strani z izdajami GitHub](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Obnovi + exclude** — obnovite povrnjene elemente iz karantene in dodajte izključitev za `%LOCALAPPDATA%\Programs\OmniRoute` (Nastavitve Kaspersky → → Grožnje in izključitve), nato znova namestite.
 3. **Prijavite lažno pozitivno** — <https://opentip.kaspersky.com/>. Poročila FP, ki jih predložijo uporabniki, resnično pospešijo uvrstitev na seznam dovoljenih.
 
@@ -249,15 +252,17 @@ Datoteke, ki jih označi, so osnovni deli prijavljenih odprtokodnih odvisnosti, 
 **Popravek:**
 
 1. Namestite podprto izdajo Node.js LTS (priporočeno: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Preverite svojo različico: `node --version` bi morala prikazati `v24.0.0` ali novejši v vrstici 24.x LTS
 3. Ponovno namestite OmniRoute: `npm install -g omniroute`
 4. Ponovni zagon: `omniroute`
 
-> **Podprte varne različice:** `>=22.22.2 <23` ali `>=24.0.0 <27`. Node.js 24.x LTS (Krypton) in Node.js 26 sta v celoti podprta.
+> **Supported secure versions:** `>=22.22.2 <23` ali `>=24.0.0 <27`. Node.js 24.x LTS (Krypton) in Node.js 26 sta v celoti podprta.
 
 ### npm v11 +: `better-sqlite3` ni nameščen (modula ni mogoče najti)
 
@@ -274,11 +279,11 @@ omniroute runtime check
 
 OmniRoute se lahko vrne na druge razpoložljive gonilnike SQLite. Glejte [SQLite Runtime Resolution](../ops/SQLITE_RUNTIME.md) za nadomestni vrstni red.
 
-### macOS: `dlopen` / "rezina ni veljavna datoteka mach-o"
+### macOS: `dlopen` / "slice is not valid mach-o file"
 
 <a name="macos-native-module-rebuild"></a>
 
-Vezava iz druge arhitekture CPU lahko spodleti z `slice is not valid mach-o file`. Za namestitev in strežbo uporabite isto arhitekturo Node.js. Na Apple Silicon preverite `process.arch` pred ponovno namestitvijo.
+Vezava iz druge arhitekture CPU lahko spodleti z `slice is not valid mach-o file`. Za namestitev in strežbo uporabite isto arhitekturo Node.js. On Apple Silicon, check `process.arch` before reinstalling.
 
 ```bash
 node -p "process.arch"
@@ -394,36 +399,38 @@ glejte [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Težave z Dockerjem
+## Težave Docker
 
 ### Docker IPv6 / Ponastavitev povezave
 
 <a name="docker-ipv6"></a>
 
-**Simptomi:** `curl http://localhost:20128/v1/models` vrne `curl: (56) Recv failure: Connection reset by peer`. Nadzorna plošča in končne točke brez preverjanja pristnosti delujejo, končne točke s preverjanjem pristnosti pa ne — videti je kot težava s preverjanjem pristnosti, vendar ni.
+**Simptomi:** `curl http://localhost:20128/v1/models` vrne `curl: (56) Recv failure: Connection reset by peer`. Nadzorna plošča in nepreverjene končne točke delujejo, vendar preverjene končne točke ne delujejo — Videti je kot težava pri preverjanju pristnosti, vendar ni.
 
-**Vzrok:** `docker run -p 20128:20128` objavi vrata tako na `0.0.0.0` (IPv4) kot na `::` (IPv6), vendar proces v vsebniku posluša samo prek IPv4. Na gostiteljih, kjer se `localhost` najprej razreši v `::1`, povezava prispe na objavljena vrata IPv6, za katerimi ni poslušalca → povezava se ponastavi.
+**vzrok:** `docker run -p 20128:20128` objavlja `0.0.0.0` (IPv4) in `::` (IPv6), vendar proces znotraj vsebnika posluša samo IPv4. Na gostiteljih, kjer se `localhost` najprej razreši na `::1`, povezava pristane na objavljenih vratih IPv6 brez poslušalca za njim. Ponastavitev povezave →.
 
 **Popravek:**
 
-1. **Hitra diagnostika:** Zaženite `curl -4 http://localhost:20128/v1/models`. Če z možnostjo `-4` deluje, brez nje pa ne, imate neujemanje vezave IPv6.
-2. **Trajni popravek:** Izrecno izvedite vezavo na IPv4 tako, da v ukazu `docker run` uporabite `-p 127.0.0.1:20128:20128`:
+1. **Hitra diagnostika:** Zaženite `curl -4 http://localhost:20128/v1/models`. Če deluje z `-4`, brez pa ne uspe, imate neujemanje povezovanja IPv6.
+2. **Trajni popravek:** Izrecno se povežite z IPv4 z uporabo `-p 127.0.0.1:20128:20128` v ukazu `docker run` :
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   To vsili vezavo IPv4 in hkrati prepreči izpostavitev posredniškega strežnika na vseh vmesnikih gostitelja.
+
+   To prisili povezovanje IPv4 in se tudi izogne izpostavljanju proxyja na vseh gostiteljskih vmesnikih.
 
 ---
 
-### Orodje CLI je prikazano kot nenameščeno
+### Orodje CLI prikazuje Ni nameščeno
 
 1. Preverite polja izvajalnega okolja: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Za prenosni način uporabite cilj slike `runner-cli` (vključena orodja CLI)
-3. Za način priklopa z gostitelja nastavite `CLI_EXTRA_PATHS` in priklopite gostiteljev imenik z izvršljivimi datotekami samo za branje
-4. Če velja `installed=true` in `runnable=false`: izvršljiva datoteka je bila najdena, vendar preverjanje stanja ni uspelo
+2. Za prenosni način: uporabite ciljno sliko `runner-cli` (v paketu CLIs)
+3. Za način vpetja gostitelja: nastavite `CLI_EXTRA_PATHS` in imenik bin gostitelja nastavite kot samo za branje
+4. Če `installed=true` in `runnable=false`: binary je bil najden, vendar ni uspel preveriti stanja
 
-### Hitro preverjanje izvajalnega okolja
+### Hitro preverjanje izvajalnega časa
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -500,18 +507,18 @@ Ko je odklopnik ponudnika v stanju OPEN, so zahteve blokirane, dokler ne poteče
 
 ---
 
-## Težave s prepisovanjem zvoka
+## Težave z zvočnim prepisom
 
-### Napaka »Nepodprt model«
+### Napaka »Nepodprt model«.
 
-- Uporabite ID modela, katerega prvi segment predstavlja ponudnika, za katerega imate poverilnice (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Samostojni `deepgram/nova-3` zahteva izvorni ključ Deepgram.
-- Preverite, ali je ponudnik povezan v razdelku **Nadzorna plošča → Ponudniki**
+- Uporabite ID modela, katerega prvi segment je ponudnik, za katerega imate poverilnice (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), ali tisti, ki ga navede tudi drug povezan ponudnik.
+- Preverite, ali je ponudnik povezan** Ponudniki nadzorne plošče →**
 
-### Prepis je prazen ali spodleti
+### Prepis se vrne prazen ali ne uspe
 
-- Preverite podprte oblike zvočnih datotek: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- Preverite podprte zvočne formate: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
 - Preverite, ali je velikost datoteke znotraj omejitev ponudnika (običajno < 25 MB)
-- Na kartici ponudnika preverite veljavnost ključa API
+- Preverite veljavnost ključa API ponudnika na kartici ponudnika
 
 ---
 

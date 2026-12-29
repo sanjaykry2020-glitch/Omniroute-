@@ -32,7 +32,7 @@ Títo poskytovatelia majú v auditovanom katalógu opakujúcu sa, bezkľúčovú
 
 ### Registračné granty a kredity špecifické pre poskytovateľa
 
-Títo poskytovatelia ponúkajú prihlasovacie granty alebo propagačné kredity v súlade s ich pravidlami oprávnenosti. Ako bolo overené dňa 2026-10-08, [ceny Cerebras](https://www.cerebras.ai/pricing) vyžadujú spôsob platby pre jednorazový kredit 5 USD, ktorý vyprší po 30 dňoch; nie je to opakujúca sa kvóta tokenov. [Limity sadzieb Gemini](https://ai.google.dev/gemini-api/docs/rate-limits) sa líšia podľa projektu, modelu a úrovne, takže nie sú prevedené na garantovaný mesačný tokenový grant.
+Títo poskytovatelia ponúkajú registračné granty alebo propagačné kredity v súlade s ich pravidlami oprávnenosti. Ako bolo overené dňa 2026-10-08, [ceny Cerebras](https://www.cerebras.ai/pricing) vyžadujú spôsob platby pre jednorazový kredit 5 $, ktorý vyprší po 30 dňoch; nie je to opakujúca sa kvóta tokenov. [Limity sadzieb Gemini](https://ai.google.dev/gemini-api/docs/rate-limits) sa líšia podľa projektu, modelu a úrovne, takže nie sú prevedené na garantovaný mesačný tokenový grant.
 
 | Poskytovateľ  | Bezplatné kredity                                                                     | Modelky                     | Ako získať                                                   |
 | ------------- | ------------------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------ |
@@ -45,12 +45,12 @@ Títo poskytovatelia ponúkajú prihlasovacie granty alebo propagačné kredity 
 
 Títo poskytovatelia majú** voľné úrovne** so špecifickými limitmi:
 
-| Poskytovateľ                    | Voľný limit                                                                                              | Modelky                                 | Najlepšie pre |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------- |
-| **GitHub modely**               | Auditovaný zdieľaný fond odhaduje ~ 18 miliónov tokens/month                                             | Široké hodnotenie modelu                |
-| **Objímajúca tvár**             | Malý opakujúci sa mesačný bazén                                                                          | Experimenty a modelová rozmanitosť      |
-| **bezplatné modely OpenRouter** | Zdieľaný fond s obmedzenými požiadavkami; voliteľné jednorazové doplnenie zvyšuje opakujúci sa príspevok | Široký záložný katalóg                  |
-| **AI Horda**                    | Bezkľúčová komunitná kapacita; dostupnosť sa líši                                                        | Oportunistická distribuovaná inferencia |
+| Poskytovateľ                    | Voľný limit                                                                                            | Najlepšie pre                           |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------- |
+| **GitHub modely**               | Auditovaný zdieľaný fond odhaduje ~ 18 miliónov tokens/month                                           | Široké hodnotenie modelu                |
+| **Objímajúca tvár**             | Malý opakujúci sa mesačný bazén                                                                        | Experimenty a modelová rozmanitosť      |
+| **bezplatné modely OpenRouter** | Zdieľaný fond s obmedzenými požiadavkami; voliteľné jednorazové dobitie zvyšuje opakujúci sa príspevok | Široký záložný katalóg                  |
+| **AI Horda**                    | Bezkľúčová komunitná kapacita; dostupnosť sa líši                                                      | Oportunistická distribuovaná inferencia |
 
 ---
 

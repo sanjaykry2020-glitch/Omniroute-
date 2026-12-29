@@ -168,19 +168,18 @@ Stacked móddal:   10K-2.5K token elküldve       (78-95%-os tartomány az arra 
 
 ## Konfiguráció
 
-### Vezérlőpult
+### Műszerfal
 
-Navigáljon ide: `Dashboard → Context & Cache`:
+Navigáljon a `Dashboard → Context & Cache` hoz:
 
-- **Caveman** — módválasztás, nyelvi csomagok, előnézet és globális alapértékek
-- **RTK** — parancsszűrő előnézete, RTK biztonsági beállításai és szűrőkatalógus
-- **Compression Combos** — útválasztási kombinációkhoz rendelt, elnevezett motorfolyamatok
-- **Auto-Trigger Threshold** — a tömörítés automatikus aktiválása, amikor a tokenek száma meghaladja a küszöbértéket
+- **Barlanglakó ősember** — mód kiválasztása, nyelvi csomagok, előnézet és globális alapértelmezett beállítások
+- **RTK** — parancsszűrő előnézet, RTK biztonsági beállítások és szűrőkatalógus
+- **Tömörítési kombók** — az útválasztási kombókhoz rendelt motorcsővezetékeket nevezte el
+- **Automatikus indítási küszöb** — automatikusan bekapcsolja a tömörítést, ha a tokenek száma meghaladja a küszöbértéket
 
-### Kombinációnkénti felülbírálás
+### Kombinált felülbírálás
 
-A `Dashboard → Context & Cache → Compression Combos` alatt rendeljen tömörítési kombinációt egy útválasztási
-kombinációhoz:
+`Dashboard → Context & Cache → Compression Combos` ban rendeljen hozzá egy tömörítési kombinációt egy útválasztási kombóhoz:
 
 ```txt
 Combo: "free-tier-fallback"
@@ -191,58 +190,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-Így a tömörítési folyamatok egymásra építését használhatja az ingyenes/kódolási szolgáltatóknál, miközben a fizetős
-előfizetéseknél a lite mód marad érvényben.
+Ez lehetővé teszi a halmozott tömörítés használatát free/coding -szolgáltatóknál, miközben megtartja az egyszerűsített módot a fizetős előfizetéseknél.
 
-Ez a „Per-Combo Override” hozzárendelés eltér a **routing-combo compression
-mode** felülbírálásától (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — a mező sémája a `rtk`, `stacked`
-és `omniglyph` értékeket is elfogadja) — ez a felülbírálás nem választ ki elnevezett
-tömörítési kombinációs folyamatot; csupán a `compressionMode` mezőt állítja be, amelyet a
-`resolveCompressionPlan` használ. Beállítható a kombináció kártyáján (`Dashboard → Combos`), illetve a #6760 óta útválasztási kombinációnként a
-`Dashboard → Context & Cache → Compression Combos` „Assign to routing” listájában, közvetlenül a fent
-dokumentált folyamat-hozzárendelési jelölőnégyzet mellett. Mindkét felület ugyanazon a
-`PUT /api/combos/{id}` végponton keresztül menti az adatokat.
+Ez a "Kombinációnkénti felülbírálás" hozzárendelés egy másik vezérlőelem, mint a** routing-combo tömörítési mód** override (Default/Off/Lite/Standard/Aggressive/Ultra/Codex válaszok — a mező sémája `rtk`, `stacked` és `omniglyph` is elfogadja ) — ez a felülírás nem választ egy megnevezett tömörítési kombinációs folyamatot; csak beállítja a `resolveCompressionPlan` által vizsgált `compressionMode` mezőt. Beállítható a kombinált kártyán (`Dashboard → Combos`), vagy mivel #6760, útvonalválasztási kombónként a `Dashboard → Context & Cache → Compression Combos`" Hozzárendelés az útválasztáshoz " listában , közvetlenül a fent dokumentált folyamat - hozzárendelés jelölőnégyzet mellett . Mindkét felület ugyanazon a `PUT /api/combos/{id}` végponton keresztül marad fenn.
 
 ### Kérésenkénti felülbírálás
 
-A tömörítési terv egyetlen kérésre történő felülbírálásához küldje el az `x-omniroute-compression` kérésfejlécet. Ennek van a legmagasabb prioritása — felülírja az útválasztási kombináció felülbírálását, az aktív profilt, az automatikus aktiválást és a panel alapértelmezését. Az ismeretlen értékeket a rendszer figyelmen kívül hagyja (a kérést soha nem utasítja el), a globális főkapcsoló pedig továbbra is mindenre hatással van: ha a tömörítés globálisan ki van kapcsolva, a fejléc nem tudja bekapcsolni. Értékek:
+Küldje el a `x-omniroute-compression` kérés fejlécét, hogy felülbírálja a tömörítési tervet egyetlen kérelemre. A legmagasabb prioritású — amely felülmúlja az útválasztási kombináció felülbírálását, az aktív profilt, az automatikus triggert és a panel alapértelmezését. Az ismeretlen értékeket figyelmen kívül hagyja (a kérést soha nem utasítja el), és a globális főkapcsoló továbbra is mindent átkap: ha a tömörítés globálisan ki van kapcsolva, a fejléc nem tudja bekapcsolni. Értékek:
 
-| Érték         | Hatás                                                                                                                          |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `off`         | Nincs tömörítés ennél a kérésnél.                                                                                              |
-| `default`     | A panelből származtatott Default-profil (figyelmen kívül hagyja az aktív profilt). A veszteséges motorok kikapcsolva maradnak. |
-| `safe`        | Ugyanaz, mint a fejléc elhagyása.                                                                                              |
-| `allow-lossy` | Megtartja a kérés operátori tervét, beleértve az összefoglalókat, relevanciaszűrőket és stílus-átírásokat.                     |
-| `engine:<id>` | Egyetlen engedélyezett motor, például `engine:rtk`. Ez az adott motor kérésenkénti engedélyezése.                              |
-| `<combo>`     | Egy elnevezett kombináció, amelyet először név (kis- és nagybetűtől függetlenül), majd azonosító alapján keres.                |
+| Érték         | Hatás                                                                                                                   |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `off`         | Nincs tömörítés ehhez a kéréshez.                                                                                       |
+| `default`     | A panelből származó Alapértelmezett profil (figyelmen kívül hagyja az aktív profilt). A veszteséges motorok kimaradnak. |
+| `safe`        | Ugyanaz, mint a fejléc elhagyása.                                                                                       |
+| `allow-lossy` | Tartsa meg a kérés operátori tervét, beleértve az összefoglalókat, a relevanciaszűrőket és a stílusátírásokat.          |
+| `engine:<id>` | Egyetlen motor, ha engedélyezve van, pl. `engine:rtk`. Ez az adott motor kérésenkénti engedélyezése.                    |
+| `<combo>`     | Egy elnevezett kombó, amely először névvel (kis- és nagybetűk megkülönböztetése nélkül), majd azonosítóval párosul.     |
 
-Ha nincs megadva az `allow-lossy`, az `engine:<id>` vagy egy elnevezett kombináció, a veszteséges motorok nem kerülnek alkalmazásra. Ha egy veszteséges Default-, automatikusaktiválási vagy útválasztási felülbírálást a rendszer alacsonyabb szintre állít, az OmniRoute megtartja a beállított, egymásra épített folyamatból felismert veszteségmentes lépéseket a konfigurált sorrendben. Csak akkor tér vissza a `session-dedup → lite` beállításhoz, ha egyetlen konfigurált veszteségmentes lépés sem marad érvényben.
+`allow-lossy`, `engine:<id>` vagy egy elnevezett kombó nélkül a veszteséges motorok nem kerülnek alkalmazásra. Ha egy veszteséges alapértelmezett, automatikus trigger vagy útválasztási felülbírálás leminősítésre kerül, OmniRoute a konfigurált sorrendben tartja a felismert veszteségmentes lépéseket a konfigurált halmozott folyamatból. Csak akkor esik vissza `session-dedup → lite`, ha egyetlen konfigurált veszteségmentes lépés sem marad fenn.
 
-A Beállítások panel **Effective pipeline** előnézete a szokásos, alapállapotban érvényes tervet mutatja. Amikor automatikus aktiválás futtatható, ugyanez az előnézet a feltételesen érvényes folyamatot is megjeleníti, így a panel és a fejléc nélküli futásidejű feloldás összhangban marad.
+A Beállítások panel** Hatékony csővezeték** az előnézet a szokásos nyugalmi tervet mutatja. Amikor egy automatikus trigger futhat, ugyanabban az előnézetben megjelenik a feltételes tényleges folyamat, így a panel és a fejléc nélküli futásidejű felbontás összhangban marad.
 
-Az alkalmazott tervet a rendszer visszaadja az `X-OmniRoute-Compression: <mode>; source=<source>` válaszfejlécben, ahol a `<source>` értéke a következők egyike: `request-header`, `routing-override`, `active-profile`,
-`auto-trigger`, `default` vagy `off`.
+Az alkalmazott terv visszhangzik a `X-OmniRoute-Compression: <mode>; source=<source>` válaszfejlécben, ahol `<source>` `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` vagy `off` egyike.
 
 ### API
 
 ```bash
-# Tömörítési beállítások lekérése
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# Tömörítési beállítások frissítése
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# Egy adott RTK/stacked hasznos adat előnézete
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# RTK-szűrőcsomagok listázása
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# RTK közvetlen tesztelése opcionális parancsmetaadatokkal
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -444,7 +434,7 @@ A Caveman fenti kimeneti módja a** örökölt egystílusú útvonal** . A 4. f�
 | Slopásgátló másolat és emberi szűrő | `antislop-copy` | Konkrét példány (nincs em kötőjel, általános CTAs, hívószavak, chatbot-lezárók, kitalált tények), plusz az emberek szabályai: WCAG AA kontraszt, látható fókusz, billentyűzet elérése, empty/loading/error állapotok, mobil újratörlés.                                       | hu, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
 | Terse CJK (文言)                    | `terse-cjk`     | `full`/`ultra` válasz klasszikus kínai nyelven (文言); `lite` csak rövid válaszokat kér funkciószavak, kedveskedések vagy díszítés nélkül.                                                                                                                                    | zh (helyfüggő, lásd lent)                     |
 
-Minden stílushoz három intenzitási szint tartozik: — `lite`, `full`, `ultra` —, és minden szint a megosztott határok záradékkal végződik (`SHARED_BOUNDARIES` `outputMode.ts`-ben), amely pontosan tartja a kódblokkokat, a fájl elérési útjait, a parancsokat, a hibákat és URLs t. A `terse-prose` és `terse-cjk` szintű szövegek azonosítókat adnak hozzá a listához.
+Minden stílushoz három intenzitási szint tartozik — `lite`, `full`, `ultra` —, és minden szint a megosztott határok záradékkal végződik (`SHARED_BOUNDARIES` `outputMode.ts`-ben), amely pontosan tartja a kódblokkokat, a fájl elérési útjait, a parancsokat, a hibákat és URLs t. A `terse-prose` és `terse-cjk` szintű szövegek azonosítókat adnak hozzá ehhez a listához.
 
 `terse-cjk` két helyen is területi besorolású `zh` -hez. A Tömörítési beállítások oldalon csak akkor jelenik meg a sora, ha az irányítópult UI nyelve kínai (`zh-CN` vagy `zh-TW`), és `applyOutputStyles()` csak akkor szúrja be, ha a kérés feloldott nyelve (lásd a Nyelvválasztást lent) `zh`. A sor elrejtése nem törli a mentett `terse-cjk` kijelölést: a API beállítások bármilyen stílusazonosítót elfogadnak, és az oldal többi stílusának mentése megtartja. Kérésre a `applyOutputStyles()` nyelvi ellenőrzés az egyetlen területi beállítási kapu.
 
@@ -456,14 +446,14 @@ Az idempotencia ellenőrzés a tartalommegkerülés előtt fut le. Ha a `[OmniRo
 
 Amikor a bypass átenged egy kanyart üzenetekkel, `placeSystemInstruction()` az első egyező helyet használja:
 
-1. Egy vezető rendszerüzenet karakterlánc tartalommal: a blokk a szövege mögé kerül.
+1. Karakterlánc tartalmú vezető rendszerüzenet: a blokk a szövege mögé kerül.
 2. A legfelső szintű `system` mező: a blokk hozzáfűződik egy karakterlánc szövege után, vagy új szövegblokkként kerül hozzáadásra egy tartalomblokk tömbhöz.
 3. Az első későbbi rendszerüzenet karakterlánc tartalommal: a blokk a szövege mögé kerül.
 4. Gyorsítótárazható Claude Messages kérés rendszerprompt nélkül, `cacheStableDecision` engedélyezésével: az új legfelső szintű `system` mező a blokkot az előtagban tartja.
 5. Gyorsítótárazható Chat Completions kérés rendszerprompt nélkül, `cacheStableDecision` engedélyezésével: a vezető rendszerüzenet ugyanazon a pozíción tartja a blokkot.
 6. Ellenkező esetben csatoljon egy záró rendszerüzenetet. Claude translation az útvonal rendszer-kanyarodási szabályzata szerint kezeli.
 
-A választörzs esetén az Auto-Clarity ellenőrzi a `input` karakterláncot, vagy az emberi felhasználó egy `input` tömbben fordul. A blokk hozzáfűződik a `instructions` karakterlánchoz, vagy `instructions` lesz, ha a törzs `input` hordoz, és nincs `instructions` karakterlánca. A `instructions` karakterláncot és `input` karakterláncot vagy tömböt nem tartalmazó törzs változatlan marad, és `no_messages` néven kimarad.
+A választörzs esetén az Auto-Clarity ellenőrzi a `input` karakterláncot, vagy az emberi felhasználó egy `input` tömbben fordul. A blokk hozzáfűződik a `instructions` karakterlánchoz, vagy `instructions` lesz, ha a törzs hordozza `input`, és nincs `instructions` karakterlánca. A `instructions` karakterláncot és `input` karakterláncot vagy tömböt nem tartalmazó törzs változatlan marad, és `no_messages` néven kimarad.
 
 #### Hogyan lehet engedélyezni
 
@@ -482,17 +472,17 @@ Back-compat: amíg `outputStyles` üres, az örökölt `cavemanOutputMode.enable
 
 Kimeneti stílusú nyelvválasztás (`resolveOutputStyleLanguage()` in `outputStyles/apply.ts`): bekapcsolt `languageConfig.enabled` mellett `autoDetect` mintát vesz az emberi felhasználói szövegből `messages` vagy a Responses `input` fájlból, és futtatja a Caveman motor nyelvdetektorát (`detectCompressionLanguage()`). Beolvassa a legújabb szöveget hordozó felhasználói promptot, vagy az elsőt egy gyorsítótárazható kérés esetén, amikor `cavemanOutputMode.cacheStableDecision` be van kapcsolva. A detektor `zh` ad vissza Han karakterekkel, kana nélkül; egyébként `it`, `pt-BR`, `es`, `de`, `fr`, `ru`, `ja`, `hu` és `id` közül azt adja vissza, amelyiknek a legtöbb tippje van, és `en`, ha egyik sem egyezik — szöveggel, amelyet nem tud besorolni, angolul kapja meg, soha nem észleli a `vi` szöveget, bár a szöveg soha nem lesz `defaultLanguage`, és `vi`. Ha a kérésben nincs emberi felhasználói szöveg, vagy ha `autoDetect` ki van kapcsolva, `defaultLanguage` érvényes, majd az angol. Ha `languageConfig.enabled` ki van kapcsolva, a nyelv az angol — kivéve, ha a kérésre tömörítési kombináció vonatkozik (a kérés útválasztási kombójához rendelt kombó, vagy a beépített halmozott csővezeték alapértelmezett tömörítési kombója chatCore ): kombó alkalmazása bekapcsolja `languageConfig.enabled` az adott kérésnél, és beállítja `defaultLanguage` a csomagból combo csomagjai, egyébként a kombó első csomagja, amely alapértelmezés szerint `en`), míg a mentett `autoDetect` (alapértelmezés szerint be) továbbra is érvényes. A Caveman beviteli motor szövegrészenként eltérően választja ki a szabálycsomag nyelvét —, és az automatikus felismerés kikapcsolásával `enabledPacks` n kapuzott.
 
-A stílus × nyelvi mátrixot `tests/unit/compression/output-styles-i18n-matrix.test.ts` rögzíti: minden katalógusstílusnak szüksége van egy bejegyzésre a teszt `BASELINE_LANGUAGES` jében; egy nem területi besorolású stílusnak pt-BR fordítást kell küldenie (a területi beállításokkal szabályozott `terse-cjk` mentesül e szabály alól), hacsak nem szerepel `KNOWN_ENGLISH_ONLY`-ben, amely csak olyan stílusokat tartalmazhat, amelyeknek nincs fordítása — egy listán szereplő stílus, amely bármilyen fordítással rendelkezik, nem felel meg a teszten; és egy stílus megbukik a teszten, ha elveszíti `BASELINE_LANGUAGES` bejegyzésében felsorolt nyelvet. Stílus hozzáadásához lásd [EXTENDING_COMPRESSION.md](./EXTENDING_COMPRESSION.md#adding-an-output-style) fájlt.
+A stílus × nyelvi mátrixot `tests/unit/compression/output-styles-i18n-matrix.test.ts` rögzíti: minden katalógusstílusnak szüksége van egy bejegyzésre a teszt `BASELINE_LANGUAGES` jében; egy nem területi besorolású stílusnak pt-BR fordítást kell küldenie (a területi beállításokkal szabályozott `terse-cjk` mentesül e szabály alól), hacsak nem szerepel `KNOWN_ENGLISH_ONLY`-ben, amely csak olyan stílusokat tartalmazhat, amelyeknek nincs fordítása — egy listán szereplő stílus, amely bármilyen fordítással rendelkezik, nem felel meg a teszten; és egy stílus megbukik a teszten, ha elveszíti `BASELINE_LANGUAGES` bejegyzésében szereplő nyelvet. Stílus hozzáadásához lásd [EXTENDING_COMPRESSION.md](./EXTENDING_COMPRESSION.md#adding-an-output-style) fájlt.
 
 ### Eszköz Eredmény tömörítés
 
 `compressToolResult()` `open-sse/services/compression/toolResultCompressor.ts` -ben tömöríti az eszköz-eredmény szövegét** 5 stratégia** . Ebben a sorrendben próbálja ki őket, és az első engedélyezett stratégia, amelynek ellenőrzése megegyezik a tartalommal, dönti el az eredményt:
 
-1. **`fileContent`** : 3 vagy több sor tartalma, amelyben legalább egy sor a bevezető behúzást figyelmen kívül hagyva a következővel kezdődik: `import `, `export `, `function `, `class `, `const `, `let `, `var ` vagy `return ` (a kulcsszó plusz egy szóköz), vagy ennek `if`, `for` vagy `(` vagy `while` utána következik ` (` utolsó 5 sor, a kihúzott középső jelzéssel.
+1. **`fileContent`** : 3 vagy több sor tartalma, amelyben legalább egy sor a bevezető behúzást figyelmen kívül hagyva a következővel kezdődik: `import`, `export`, `function`, `class`, `const`, `let`, `var` vagy `return` (a kulcsszó plusz egy szóköz), vagy `if`, `for` vagy `(` `while` és `(` után következik. 20 és az utolsó 5 sor, a kihúzott középső jelzéssel.
 2. **`grepSearch`** : legalább egy `<path>:<digits>:` formátumú sorral rendelkező tartalom, ahol az első kettőspont előtti szövegben nincs szóköz, csak azokat a sorokat tartja meg, legfeljebb 30-at, amelyet a további egyezések számlálása és az egyező fájlok listája követ; minden második sor kiesik. Egy ilyen sor elegendő a stratégia kiváltásához, így egy időbélyeggel, például `12:30:45` -vel kezdődő naplósor is számít.
 3. **`shellOutput`** : a ANSI CSI sorozatot (`ESC[` majd számjegyeket vagy pontosvesszőt, majd egy betűt, mint a színkódokban) vagy a `$` és szóközt tartalmazó kimenet a szövegben bárhol elveszti ezeket a sorozatokat (a többi kilépés, mint például `ESC[?25l` vagy a OSC ablakcímsorozat megmarad), és megtartja az utolsó 50 egymást követő sorát. Mivel ez az ellenőrzés `json` és `errorMessage` előtt fut le, az ilyen `$` tartalmazó JSON vagy hibakimenet soha nem éri el őket, amíg `shellOutput` be van kapcsolva.
 4. **`json`**: a JSON payload over 2,000 characters that starts with `{` or `[` (after optional whitespace) and parses is summarized: an array of more than 7 items keeps its first 5 and last 2 items and its total count, and an object keeps its first 20 keys, with each nested object or array value replaced by a `{…N keys}` placeholder (for an array, N is its length) and a `_remaining_<N>_keys` marker counting the keys dropped past the first 20. Scalar values are copied whole, so an object of 20 keys or fewer with no nested values is only re-indented — a minified one gains characters and stays unchanged.
-5. **`errorMessage`** : olyan kimenet, amely bárhol és tetszőleges kis- és nagybetűket tartalmaz: `error:`, `error ` (a szó, amelyet szóköz követ, mint `no error found`), `[error]`, `exception:`, `exception `, `[exception]` vagy `traceback` megtartja az első sort, a következő 10 sort és az utolsó 3 sort, a sorok között egy `… [N frames elided] …` jelölővel. A jelölő csak akkor jelenik meg, ha több mint 13 sor követi az első sort, így a 14 vagy annál kevesebb soros hibakimenet nem rövidül (12 vagy 13 sornál az utolsó 3 ismétlési sor már megmaradt).
+5. **`errorMessage`** : kimenet, amely bárhol és tetszőleges kis- és nagybetűket tartalmaz: `error:`, `error` (a szó, amelyet szóköz követ, mint `no error found` ben), `[error]`, `exception:`, `exception` és szóköz, `[exception]` vagy `traceback` megtartja első sorát, a következő 10 sort és az utolsó 3-at, közöttük a `… [N frames elided] …` sorjelölőt. A jelölő csak akkor jelenik meg, ha több mint 13 sor követi az első sort, így a 14 vagy annál kevesebb soros hibakimenet nem rövidül (12 vagy 13 sornál az utolsó 3 ismétlési sor már megmaradt).
 
 Egy stratégia meccs után, még olyan is, amelyik semmit sem ment meg, a későbbi stratégiákat nem próbálják ki. Ha az illesztési stratégia nem ment el becsült tokeneket (hossz ÷ 4, felfelé kerekítve) — például egy 25 vagy kevesebb soros kódszerű fájl, vagy egy 2000 karakter feletti JSON tömb 7 vagy kevesebb — elemmel, az agresszív motor megtartja az eredeti eszköz eredményét: mind a hívók, mind a `compressAnthropicToolResultBlock()` megtartják (`compressAggressive()` ) alatt, míg maga `compressToolResult()` továbbra is visszaadja a `saved` kimenetét. Az eszköz-eredmény lépés nem az utolsó szó: a motor tartalék összegzője továbbra is le tudja rövidíteni a `tool` vagy `function` üzenetet, amely meghaladja a 8192 karaktert (`maxTokensPerMessage`, 2048, 4-szer).
 

@@ -236,7 +236,7 @@ toko meja `quotaSnapshots`** status kuota historis** untuk analisis tren:
 | ----------- | -------------------------------- | ------ | ------- |
 | `apiKeyId` | Kuncinya sedang dilacak |
 | `window` | "hari" | "pekan" | "bulan" |
-| `used` | Biaya yang digunakan pada periode ini (sen) |
+| `used` | Biaya yang digunakan pada jendela ini (sen) |
 | `limit` | Batasnya (sen) |
 | `resetAt` | Saat jendela direset |
 | `createdAt` | Saat snapshot diambil |
@@ -382,7 +382,7 @@ Retensi riwayat penggunaan dikonfigurasi melalui Pengaturan Basis Data di UI ata
 
 Secara default, riwayat penggunaan dipertahankan** 90 hari** .
 
-Cuplikan kuota penyedia disapu secara terpisah, dengan batas waktu bawaan selama 90 hari. Nilai tersimpan menggantikannya:** Cuplikan Kuota (hari)** di Pengaturan Basis Data menerima 1 hingga 365, dan `retention.quotaSnapshots` di API menerima 1 hingga 3650. Setiap penyimpanan di halaman dasbor tersebut juga menyimpan nilai yang ditampilkan di bidang.
+Cuplikan kuota penyedia disapu secara terpisah, dengan batas waktu bawaan selama 90 hari. Nilai tersimpan menggantikannya:** Cuplikan Kuota (hari)** di Pengaturan Basis Data menerima 1 hingga 365, dan `retention.quotaSnapshots` di API menerima 1 hingga 3650. Menyimpan Pengaturan Basis Data di dasbor juga menyimpan nilai yang ditampilkan di bidang itu.
 
 ### Pembersihan
 

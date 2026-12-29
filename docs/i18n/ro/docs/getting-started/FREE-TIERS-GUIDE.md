@@ -48,8 +48,8 @@ Acești furnizori oferă granturi de înscriere sau credite promoționale, în f
 
 Acești furnizori au** niveluri gratuite** cu limite specifice:
 
-| Furnizor                       | Limită gratuită                                                                           | Modele                             | Cel mai bun pentru |
-| ------------------------------ | ----------------------------------------------------------------------------------------- | ---------------------------------- | ------------------ |
+| Furnizor                       | Limită gratuită                                                                           | Cel mai bun pentru                 |
+| ------------------------------ | ----------------------------------------------------------------------------------------- | ---------------------------------- |
 | **Modele GitHub**              | Estimările grupului comun auditat ~ 18M tokens/month                                      | Evaluare amplă a modelului         |
 | **Față îmbrățișată**           | Mic bazin lunar recurent                                                                  | Experimente și varietate de modele |
 | **OpenRouter modele gratuite** | Piscina comună limitată la cerere; reîncărcarea opțională unică crește alocația recurentă | Catalog alternativ larg            |

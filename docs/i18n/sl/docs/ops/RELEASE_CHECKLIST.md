@@ -144,7 +144,7 @@ preskočijo matriko E2E brez kakršne koli oznake.
 Husky kljuke živijo v `.husky/` in se samodejno izvajajo pri operacijah git.
 
 - **vnaprej zavezati:** `npx lint-staged + node scripts/check/check-docs-sync.mjs + npm run check:any-budget:t11`
-- **predhodni pritisk:** hitra deterministična vrata — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (aktivirana 2026-06-13). Namenoma izključuje `test:unit` (počasen; pokriva opravilo CI `test-unit` ).
+- **predhodni pritisk:** hitra deterministična vrata — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (aktivirana 2026-06-13). Namerno izključuje `test:unit` (počasen; zajet z opravilom CI `test-unit` ).
   - Zaženite `npm run test:unit` ročno, preden potisnete sprostitvene veje.
 
 Če kavelj ne uspe: odpravite osnovno težavo, ne obidite z `--no-verify`.
@@ -157,7 +157,7 @@ Vse objave, vezane na izdajo, morajo slediti formatu `type(scope): subject`.
 
 **Veljavni obsegi:** `db`, `sse`, `oauth`, `dashboard`, `api`, `cli`, `docker`, `ci`, `mcp`, `a2a`, `memory`, `skills`, `cloud-agent`, `guardrails`, `compression`, `auto-combo`, `resilience`, `providers`, `executors`, `translator`, `domain`, `authz`
 
-Ključne spremembe: dodajte nogo `BREAKING CHANGE:` ali `!` za obseg (npr. `feat(api)!: drop /v0`).
+Prelomne spremembe: dodajte nogo `BREAKING CHANGE:` ali `!` za obseg (npr. `feat(api)!: drop /v0`).
 
 ### Dokumentacija
 
@@ -241,7 +241,7 @@ Ali NOT zažene `npm run build` ki mu sledi ločen `npm run build:cli` za razmes
 - [ ] `npm run build:release` uspe in `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] `npm run check:pack-artifact` čisto — brez `app.__qa_backup`, `scripts/scratch`, `package-lock.json` ali drugih lokalnih ostankov
 - [ ] `dist/server.js` obstaja po izgradnji
-- [ ] Izbirno lokalno pakirano izvajanje: `npm run dev:candidate -- validate` za `npm run dev:candidate -- build` zažene zapakirano arhivsko datoteko na izoliranem `DATA_DIR` in preveri `/api/health` + `/v1/models` (glejte [Prispevek Zlata pot](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
+- [ ] Izbirni lokalni paketni izvajalni dim: `npm run dev:candidate -- validate` za `npm run dev:candidate -- build` zažene zapakirano arhivsko datoteko na izoliranem `DATA_DIR` in preveri `/api/health` + `/v1/models` (glejte [Prispevek Golden Path](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
 
 ### Označevanje in sprostitev
 
@@ -251,6 +251,7 @@ Ali NOT zažene `npm run build` ki mu sledi ločen `npm run build:cli` za razmes
   - Odpre izdajo GitHub s telesom dnevnika sprememb
   - Priloži namestitvene programe Electron (če so vgrajeni)
 - [ ] Ali ročno:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

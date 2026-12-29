@@ -161,7 +161,7 @@ Modificări de ruptură: adăugați `BREAKING CHANGE:` subsol sau `!` după dome
 
 ### Documentare
 
-- [ ] `npm run check:docs-sync` trece (rulat automat prin pre-comitare)
+- [ ] `npm run check:docs-sync` trece (rulat automat prin precomitare)
 - [ ] `npm run check:docs-all` trece. Avizul său `check:deprecated-versions` semnalează versiunile atribuite explicit lui OmniRoute (3.6.x și anterioare) și ignoră datele.
 - [ ] `npm run check:env-doc-sync` iese 0 cod — ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env contractul este intact
 - [ ] `npm run check:doc-links` iese din 0 — fără referințe interne de reducere defalcate după restructurare
@@ -175,7 +175,7 @@ Modificări de ruptură: adăugați `BREAKING CHANGE:` subsol sau `!` după dome
 
 ### i18n
 
-- [ ] `npm run i18n:check` iese din starea de traducere — 0 (`.i18n-state.json`) în sincronizare cu documentele sursă (fără surse deplasate în modul strict; avertismentul în modul avertisment este acceptabil pentru retușările documentelor de ultimă oră, dar ar trebui să fie 0 înainte de etichetare)
+- [ ] `npm run i18n:check` iese din starea de traducere — (`.i18n-state.json`) în sincronizare cu documentele sursă (fără surse deplasate în modul strict; avertismentul în modul avertisment este acceptabil pentru retușările de ultimă oră a documentelor, dar ar trebui să fie 0 înainte de etichetare)
 - [ ] `npm run i18n:check-ui-coverage` iese din 0 — în fiecare locație UI la sau peste pragul de acoperire de 80%
 - [ ] `npm run i18n:sync-ui:dry` raportează 0 chei lipsă în toate cele 66 de locații țintă (fiecare localitate, cu excepția sursei `en` )
 - [ ] Dacă documentele sursă în limba engleză s-au schimbat, rulați `npm run i18n:run` (necesită `OMNIROUTE_TRANSLATION_API_KEY` în `.env`) înainte de a eticheta
@@ -197,7 +197,7 @@ Modificări de ruptură: adăugați `BREAKING CHANGE:` subsol sau `!` după dome
   - [ ] Toți furnizorii au câmpuri obligatorii (`id`, `label`, `kind`, etc.)
   - [ ] `freeNote` oferit pentru noi furnizori gratuiti
   - [ ] Furnizorii OAuth au `oauthConfig` înregistrat în `src/lib/oauth/constants/oauth.ts`
-- [ ] Dacă s-a adăugat un furnizor nou: executorul corespunzător în `open-sse/executors/`
+- [ ] Dacă a fost adăugat un furnizor nou: executorul corespunzător în `open-sse/executors/`
 - [ ] Dacă nu este format OpenAI: traducător în `open-sse/translator/`
 - [ ] Modele înmatriculate în `open-sse/config/providerRegistry.ts`
 - [ ] Teste unitare în clasificarea și rutarea furnizorilor de acoperire `tests/unit/`
@@ -241,7 +241,7 @@ Rulați NOT `npm run build` urmat de un `npm run build:cli` separat pentru deplo
 - [ ] `npm run build:release` reuseste si `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] `npm run check:pack-artifact` clean — no `app.__qa_backup`, `scripts/scratch`, `package-lock.json` sau alte reziduuri locale
 - [ ] `dist/server.js` există după construcție
-- [ ] Opțional pachet de fum local de rulare: `npm run dev:candidate -- validate` după ce `npm run dev:candidate -- build` pornește tarball-ul împachetat pe un `DATA_DIR` izolat și verifică `/api/health` + `/v1/models` (consultați [Contribuția Calea de Aur](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
+- [ ] Opțional pachet de fum local: `npm run dev:candidate -- validate` după ce `npm run dev:candidate -- build` pornește tarball-ul împachetat pe un `DATA_DIR` izolat și verifică `/api/health` + `/v1/models` (consultați [Contribuția Calea de Aur](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
 
 ### Etichetare și eliberare
 
@@ -251,6 +251,7 @@ Rulați NOT `npm run build` urmat de un `npm run build:cli` separat pentru deplo
   - Deschide GitHub Release cu corpul jurnalului de modificări
   - Atașează instalatorii Electron (dacă sunt construite)
 - [ ] Sau manual:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -273,7 +274,7 @@ Abilitățile de implementare folosesc fluxul rsync light — no `npm pack`, no 
   - Verificați că `/api/monitoring/health` returnează întrerupătoarele `CLOSED`
   - Confirmați răspunsul transporturilor MCP (`/mcp` HTTP, `/mcp-sse` SSE)
 
-### După lansare
+### Post-lansare
 
 - [ ] Executați `/capture-release-evidences-cc` ( abilitate de cod Claude )
   - Captează WebP screenshots/recordings de noi funcții
@@ -282,7 +283,7 @@ Abilitățile de implementare folosesc fluxul rsync light — no `npm pack`, no 
 - [ ] Deschideți reperul pentru următoarea versiune
 - [ ] Dacă este critic: fixați discuția sau postați în `news.json` pentru bannerul în aplicație
 
-### Poartă publică de lansare radar
+### Radar public-poarta de lansare
 
 Anunțul Radar este comis în mod intenționat cu `active: false`. Activarea este o schimbare separată după ce fiecare element de mai jos este evidențiat:
 

@@ -88,7 +88,7 @@ src/
 
 ### 3.1 `src/app/` — հավելվածի երթուղիչ
 
-Հավելվածի երթուղիչը բացահայտում է ինչպես UI ի վահանակը, այնպես էլ public/management HTTP API ը: Կա** ոչ մի գլոբալ միջին ծրագիր** — ընդհատումը կատարվում է յուրաքանչյուր երթուղու համար:
+Հավելվածի երթուղիչը ցուցադրում է ինչպես UI ի վահանակը, այնպես էլ public/management HTTP API ը: Կա** ոչ մի գլոբալ միջին ծրագիր** — ընդհատումը կատարվում է յուրաքանչյուր երթուղու համար:
 
 `src/app/` ներքո վերին մակարդակի հատվածներ.
 
@@ -272,7 +272,7 @@ Route → CORS preflight → Zod body validation → optional auth
 | `jobs/`           | Նախնական աշխատանքներ (`autoUpdate.ts`,…)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `memory/`         | Մշտական հիշողություն՝ `store.ts`, `cache.ts`, `retrieval.ts`, `summarization.ts`, `extraction.ts`, `injection.ts`, `qdrant.ts`, `settings.ts`, `verify.ts`, `schemas.ts`, `types.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `monitoring/`     | `observability.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `oauth/`          | OAuth/import `github` `claude` `cline` `gitlab-duo` `devin-desktop` `cursor` `antigravity` `agy` `codex` `codebuddy-cn` `ghe-copilot` `grok-cli-oauth` `grok-cli` `kilocode` `kimi-coding` `kiro` `openference` `qoder` `trae` `xai-oauth` `zed-hosted` `zed` `services/` `utils/` `constants/oauth.ts`                                                                                                                                                                                                                                                                                                                                                                                     |
+| `oauth/`          | OAuth/import `github` `claude` `cline` `gitlab-duo` `devin-desktop` `ghe-copilot` `antigravity` `agy` `codex` `codebuddy-cn` `grok-cli-oauth` `cursor` `grok-cli` `kilocode` `kimi-coding` `kiro` `openference` `qoder` `trae` `xai-oauth` `zed-hosted` `zed` `services/` `utils/` `constants/oauth.ts`                                                                                                                                                                                                                                                                                                                                                                                     |
 | `plugins/`        | Plugin loader (`index.ts`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `promptCache/`    | `prefixAnalyzer.ts`, `index.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `providerModels/` | Կառավարվող մոդելի կյանքի ցիկլը՝ `modelDiscovery.ts`, `managedModelImport.ts`, `managedAvailableModels.ts`, `cursorAgent.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
@@ -318,13 +318,13 @@ Domain modules (each owns one or more tables): `apiKeys.ts`, `backup.ts`, `batch
 
 `migrations/` պահում է 281 տարբերակված `.sql` ֆայլ (idempotent, գործարքային) և գործարկվում է `migrationRunner.ts` կողմից boot-ում:
 
-Միգրացիաների ընթացքում ստեղծված աղյուսակներ (ընդհանուր 123).
+Միգրացիայի ստեղծած աղյուսակներից մի քանիսը.
 
-`a`, `account_key_limits`, `api_keys`, `batches`, `call_logs`, `combo_adaptation_state`, `combos`, `command_code_auth_sessions`, `compression_analytics`, `compression_cache_stats`, `compression_combo_assignments`, `compression_combos`, `context_handoffs`, `daily_usage_summary`, `db_meta`, `domain_budgets`, `domain_circuit_breakers`, `domain_cost_history`, `domain_fallback_chains`, `domain_lockout_state`, `eval_cases`, `eval_runs`, `eval_suites`, `files`, `hourly_usage_summary`, `key_value`, `mcp_tool_audit`, `memories`, `model_combo_mappings`, `provider_connections`, `provider_key_limits`, `provider_nodes`, `proxy_assignments`, `proxy_logs`, `proxy_registry`, `quota_snapshots`, `reasoning_cache`, `registered_keys`, `request_detail_logs`, `routing_decisions`, `semantic_cache`, `session_account_affinity`, `skill_executions`, `skills`, `sync_tokens`, `tier_assignments`, `tier_config`, `upstream_proxy_config`, `usage_history`, `version_manager`, `webhooks` (plus FTS5 virtual tables for memory search).
+`account_key_limits`, `api_keys`, `batches`, `call_logs`, `combo_adaptation_state`, `combos`, `command_code_auth_sessions`, `compression_analytics`, `compression_cache_stats`, `compression_combo_assignments`, `compression_combos`, `context_handoffs`, `daily_usage_summary`, `db_meta`, `domain_budgets`, `domain_circuit_breakers`, `domain_cost_history`, `domain_fallback_chains`, `domain_lockout_state`, `eval_cases`, `eval_runs`, `eval_suites`, `files` `mcp_tool_audit`, `hourly_usage_summary`, `key_value`, `memories`, `model_combo_mappings`, `provider_connections`, `provider_key_limits`, `provider_nodes`, `proxy_assignments`, `proxy_logs`, `proxy_registry`, `quota_snapshots`, `reasoning_cache`, `registered_keys`, `request_detail_logs` `routing_decisions` `semantic_cache`, `session_account_affinity`, `skill_executions`, `skills`, `sync_tokens`, `tier_assignments` `tier_config`, `upstream_proxy_config`, `usage_history`, `version_manager`, `webhooks` (գումարած FTS5 վիրտուալ աղյուսակներ հիշողության որոնման համար):
 
 ### 3.3 `src/domain/` — Դոմենի շերտ
 
-Դոմենի ծառայություններ և գնահատման պայմանագրեր: Որոշ մոդուլներ կանչվում են կենդանի հարցման ճանապարհով; մյուսները մնում են ինքնուրույն պայմանագրեր: Մի կարծեք, որ այս ամբողջ գրացուցակը զերծ է I/O ից կամ, որ յուրաքանչյուր մոդուլի փոփոխությունը ազդում է արտադրության երթուղղման վրա:
+Դոմենի ծառայություններ և գնահատման պայմանագրեր: Որոշ մոդուլներ կանչվում են կենդանի հարցման ճանապարհով; մյուսները մնում են ինքնուրույն պայմանագրեր: Մի կարծեք, որ այս ամբողջ գրացուցակը զերծ է I/O ից կամ, որ յուրաքանչյուր մոդուլի փոփոխությունը ազդում է արտադրության երթուղիների վրա:
 
 Ուղիղ քաղաքականության մակերեսներն են `src/shared/utils/apiKeyPolicy.ts` և `src/sse/handlers/chat/resolvedModelPolicy.ts`: Կենդանի համակցված մշակումը և թիրախային լուծումը օգտագործում են `open-sse/services/combo.ts`: Փորձարկված `policyEngine.ts` և `comboResolver.ts` պայմանագրերը, `src/lib/container.ts` հետ միասին, ստուգված զրույցի հարցման ուղու լարերը չեն: Պահպանեք դրանք առանձին այդ ակտիվ մակերեսներից, երբ պլանավորում եք երթուղիների փոփոխություն:
 
@@ -532,28 +532,28 @@ bin/
 
 ## 7. `tests/`
 
-| Գրացուցակ                                            | Տեսակ                                                                                                                          |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `tests/unit/`                                        | Միավորային թեստեր՝ Node-ի ներկառուցված թեստային գործարկիչով (1821 ֆայլ, ինչպես նաև `api/`, `auth/`, `authz/` ենթագրացուցակներ) |
-| `tests/integration/`                                 | Միջմոդուլային և DB վիճակի թեստեր                                                                                               |
-| `tests/e2e/`                                         | Playwright UI թեստեր                                                                                                           |
-| `tests/e2e/protocol-clients.test.ts`                 | MCP/A2A արձանագրության e2e թեստ                                                                                                |
-| `tests/translator/`                                  | Թարգմանիչին հատուկ թեստեր                                                                                                      |
-| `tests/security/`                                    | Անվտանգության հետընթացային սխալների թեստեր                                                                                     |
-| `tests/load/`                                        | Բեռնվածության / սթրես-թեստեր                                                                                                   |
-| `tests/golden-set/`                                  | Էտալոնային արդյունքներ՝ թարգմանչի հետընթացային սխալների ստուգման համար                                                         |
-| `tests/helpers/`, `tests/fixtures/`, `tests/manual/` | Օժանդակ նյութեր                                                                                                                |
+| տեղեկատու                                            | Տեսակ                                                                                                                   |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `tests/unit/`                                        | Միավորի փորձարկումներ Node-ի բնիկ թեստային վազորդի միջոցով (1821 ֆայլ, գումարած `api/`, `auth/`, `authz/` ենթաբաժիններ) |
+| `tests/integration/`                                 | Cross-module + DB-state tests                                                                                           |
+| `tests/e2e/`                                         | Playwright UI թեստեր                                                                                                    |
+| `tests/e2e/protocol-clients.test.ts`                 | MCP/A2A արձանագրություն e2e                                                                                             |
+| `tests/translator/`                                  | Թարգմանչի հատուկ թեստեր                                                                                                 |
+| `tests/security/`                                    | Անվտանգության հետընթացներ                                                                                               |
+| `tests/load/`                                        | Բեռի / սթրեսի թեստեր                                                                                                    |
+| `tests/golden-set/`                                  | Թարգմանչի ռեգրեսիաների համար հղումային արդյունքներ                                                                      |
+| `tests/helpers/`, `tests/fixtures/`, `tests/manual/` | Աջակցություն                                                                                                            |
 
-Հաճախ օգտագործվող հրամաններ՝
+Ընդհանուր հրամաններ.
 
-| Հրաման                                                   | Ինչ է գործարկում                                                                        |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `npm run test:unit`                                      | Բոլոր `tests/unit/*.test.ts` ֆայլերը՝ Node-ի թեստային գործարկիչով (զուգահեռություն՝ 10) |
-| `npm run test:vitest`                                    | Vitest թեստային հավաքածուն (MCP, autoCombo, cache)                                      |
-| `npm run test:e2e`                                       | Playwright UI թեստային հավաքածուն                                                       |
-| `npm run test:protocols:e2e`                             | MCP + A2A արձանագրությունների e2e թեստերը                                               |
-| `npm run test:coverage`                                  | Ծածկույթի շեմ (տողեր/արտահայտություններ/գործառույթներ/ճյուղեր՝ ≥60%)                    |
-| `node --import tsx/esm --test tests/unit/<file>.test.ts` | Մեկ ֆայլի գործարկում                                                                    |
+| Հրաման                                                                                                                                        | Ինչ է այն աշխատում                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `npm run test:unit`                                                                                                                           | Ամբողջ `tests/unit/*.test.ts` հանգույցի փորձարկման միջոցով (համաժամանակյա 10) |
+| `npm run test:vitest`                                                                                                                         | Vitest փաթեթ (MCP, autoCombo, քեշ)                                            |
+| `npm run test:e2e`                                                                                                                            | Playwright UI սյուիտ                                                          |
+| `npm run test:protocols:e2e`                                                                                                                  | MCP + A2A արձանագրություն e2e                                                 |
+| `npm run test:coverage`                                                                                                                       | Ծածկույթի դարպաս (≥ 60% lines/statements/functions/branches)                  |
+| `node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<file>.test.ts` | Մեկ ֆայլի գործարկում                                                          |
 
 ---
 

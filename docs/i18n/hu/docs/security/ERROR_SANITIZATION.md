@@ -118,43 +118,44 @@ const safe = String(err).split("\n")[0];
 
 ❌ **Soha** ne foglald szándékosan hibaüzenetekbe a `process.cwd()`, `__filename`, `__dirname` értékét vagy környezeti változókból származó útvonalakat. A többrétegű védelem részeként a tisztító kezeli az abszolút útvonalakat, de a hívóknak eleve tilos a rendszer topológiáját felfedő üzeneteket létrehozniuk.
 
-## Lefedettség a CI-ben
+## Lefedettség CI
 
-A `tests/unit/error-message-sanitization.test.ts` a következőket kényszeríti ki:
+`tests/unit/error-message-sanitization.test.ts` kikényszeríti:
 
-- A `/api/model-combo-mappings/*` alatti összes útvonal megtisztított törzset ad vissza 4xx/5xx válaszok esetén.
-- A `sanitizeErrorMessage` eltávolítja a többsoros veremkövetéseket.
-- A `sanitizeErrorMessage` a POSIX és Windows abszolút elérési utakat `<path>` értékre cseréli.
-- A `sanitizeErrorMessage` biztonságosan kezeli a `null`/`undefined`/`Error` példány bemeneteket.
-- A `buildErrorBody` soha nem tesz közzé veremkövetést a `message` mezőjében.
+- Minden `/api/model-combo-mappings/*` alatti útvonal fertőtlenített testeket ad vissza 4xx/5xx. n
+- `sanitizeErrorMessage` csíkok többsoros verem nyomok.
+- `sanitizeErrorMessage` POSIX és Windows abszolút útvonalakat `<path>`-re cseréli.
+- `sanitizeErrorMessage` biztonságosan kezeli `null`/`undefined`/`Error` példányok bemeneteit.
+- `buildErrorBody` soha nem tesz közzé veremnyomokat `message` mezőjében.
 
-Új útvonal vagy végrehajtó hozzáadásakor másolja a vizsgálati mintát ebből a fájlból. A lefedettségi kapu (`npm run test:coverage`) legalább 60%-os utasítás-/sor-/függvény-/áglefedettséget követel meg — a hibautakat is le kell fedni.
+Új útvonal vagy végrehajtó hozzáadásakor másolja ki az érvényesítési mintát ebből a fájlból. A lefedettségi kapu (`npm run test:coverage`) kényszeríti ≥ 60% statements/lines/functions/branches — hibaútvonalakat le kell fedni.
 
 ### A statikus kapu: `npm run check:error-helper`
 
-A `scripts/check/check-error-helper.mjs` átvizsgálja az `open-sse/executors/`, `open-sse/handlers/`, `open-sse/mcp-server/` könyvtárakat és minden `src/app/api/**/route.ts` fájlt, hogy észlelje, ha egy nyersen elfogott hiba (`err.message` / `err.stack`) vagy egy nyers upstream `body.error.message` ügyfélnek szánt törzsbe kerül.
+`scripts/check/check-error-helper.mjs` megvizsgálja `open-sse/executors/`, `open-sse/handlers/`, `open-sse/mcp-server/` és minden `src/app/api/**/route.ts`, keresve egy nyers elkapott hibát (`err.message` / `err.stack`), vagy egy nyers upstream `body.error.message` amely eléri a kliens felé irányuló testet.
 
-**A bizalom híváshoz kötött, soha nem fájlhoz kötött** (G-03, #15159). A kapu korábban egy teljes fájlt kihagyott, amint bármilyen importot talált egy `utils/error` elérési útról — így fájlszintű kivételt alkalmazott egy hívásszintű veszélyre. Egyetlen helyes `import { sanitizeErrorMessage }` végleg felmentette a fájl összes többi kimeneti pontját, ezért kerülhetett éles környezetbe egy adatszivárgás annak ellenére, hogy az ellenőrzés sikeres volt. Mostantól egy sor csak akkor megbízható, ha ténylegesen egy engedélyezett összeállítón vagy megtisztítón keresztül halad:
+**A bizalom hívási hatókörű, soha nem fájlhatókörű** (G-03, #15159). A kapu korábban egy teljes fájlt kihagyott, amint meglátta a `utils/error` elérési útból történő importálást — fájl-hatókörű mentességet alkalmaztak egy hívási hatókörű veszélyre. Egy helyes `import { sanitizeErrorMessage }` véglegesen megbocsátott minden második mosogatót a fájlban, így az élő szivárgás zölden szállított. Mostantól egy vonalban csak akkor lehet megbízni, ha ténylegesen egy engedélyezett építtetőn vagy fertőtlenítőn keresztül vezet:
 
-| Sor alakja                                                                                                                              | Megbízható?             |
-| --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| meghívja a `sanitizeErrorMessage` / `buildErrorBody` / `createErrorResult` / `toSafeMcpErrorMessage` / … egyikét                        | igen                    |
-| meghív egy kanonikus összeállítót, **amelyet ez a fájl importál** az `open-sse/utils/error` vagy a `src/lib/api/errorResponse` modulból | igen                    |
-| egy engedélyezett összeállító hívása **többsoros**, ezért a `message:` mező egy későbbi sorban található                                | igen                    |
-| meghív egy fájlon belüli `function errorResponse(...)` függvényt, amelynek saját törzse elvégzi a megtisztítást                         | igen                    |
-| bárhol máshol továbbítja az `err.message` / `err.stack` értéket                                                                         | **nem — szabálysértés** |
+| Vonal alakja                                                                                            | Megbízható?            |
+| ------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `sanitizeErrorMessage` / `buildErrorBody` / `createErrorResult` / `toSafeMcpErrorMessage` / …           | igen                   |
+| kánonépítőt hív** amit ez a fájl importál** `open-sse/utils/error` vagy `src/lib/api/errorResponse` ből | igen                   |
+| szankcionált építtetőt hívnak** többsoros** , tehát a `message:` mező egy későbbi sorban ül             | igen                   |
+| fájl-lokális `function errorResponse(...)` -t hív, amelynek a saját teste fertőtlenít                   | igen                   |
+| továbbítja `err.message` / `err.stack` bárhol máshol                                                    | **nincs — megsértése** |
 
-Két fontos következmény:
+Két következményt érdemes tudni:
 
-- Az `errorResponse` importálása _nem_ jelent általános bizalmat. Az olyan fájlokat, amelyek saját `errorResponse` függvényt definiálnak, továbbra is megjelöli a kapu a hívás helyén, mert a bizalmat szimbólumonként, nem pedig fájlonként oldja fel. Ugyanez vonatkozik a `createErrorResponse` elemre is.
-- A `const body = buildErrorBody(status, sanitizeErrorMessage(msg))`, majd az azt követő `error: body.error.message` a `*-fetch.ts` végrehajtókban általánosan használt **megtisztított** megoldás, ezért nem kerül megjelölésre.
+- `errorResponse` importálása _nem_ általános bizalom. A saját `errorResponse` definiáló fájl továbbra is megjelölésre kerül a hívás helyén, mert a kapu szimbólumonként oldja fel a bizalmat, nem fájlonként. Ugyanez vonatkozik a `createErrorResponse`.
+- `const body = buildErrorBody(status, sanitizeErrorMessage(msg))` majd `error: body.error.message` a** fertőtlenítve** `*-fetch.ts` végrehajtóiban használt idióma, és nincs megjelölve.
 
-Mindkét engedélyezett összeállítómodul számít: `open-sse/utils/error.ts` és `src/lib/api/errorResponse.ts`. A másodikat használja az `open-sse` modulon kívüli mintegy 54 útvonalkezelő, és ez mindkét exportját megtisztítja.
+Mindkét jóváhagyott builder modul számít: `open-sse/utils/error.ts` és `src/lib/api/errorResponse.ts`. A másodikat a ~ 54 útvonalkezelők használják `open-sse` kívül, és mindkét exportját fertőtleníti.
 
-Két alak, amelyek **nem** minősülnek szabálysértésnek, noha a kapu korábban mindkettőt adatszivárgásként jelentette:
+Két olyan forma** nem** szabálysértések, amelyekről a kapu egykor szivárgásként számolt be:
 
-- nyers hiba egy **auditbejegyzésben** — `saveCallLog({ error: err.message })`, `logToolCall(...)`, vagy egy olyan naplózó, amely először üzenetet fogad (`log.error("BATCHES", "sweep failed", { error: err.message })`). A következő sorokban lévő, ügyfélnek szánt válasz ettől még lehet statikus `buildErrorBody`.
-- **többsoros** engedélyezett összeállítóhívás, amelyben maga a `message:` mező egyetlen összeállítót sem nevez meg:
+- nyers hiba az an belül** ellenőrzési sor** — `saveCallLog({ error: err.message })`, `logToolCall(...)` vagy egy naplózó, amely először veszi az üzenetet (`log.error("BATCHES", "sweep failed", { error: err.message })`). A következő sorokban a kliens felé adott válasz statikus `buildErrorBody` lehet.
+- a** többsoros** szankcionált építőhívás, ahol a `message:` mező egyáltalán nem nevez meg építőt:
+
   ```ts
   return createErrorResponse({
     status: 400,
@@ -162,7 +163,7 @@ Két alak, amelyek **nem** minősülnek szabálysértésnek, noha a kapu korább
   });
   ```
 
-A `KNOWN_MISSING_ERROR_HELPER` rögzíti a már meglévő szabálysértéseket, így a kapu csak az _újakat_ blokkolja. Az `assertNoStale` automatikusan eltávolít egy bejegyzést, amint a hozzá tartozó szabálysértést kijavítják, így a rögzített lista nem merevedhet be. Regresszió elleni védelmek: `tests/unit/check-error-helper.test.ts` és `tests/unit/check-error-helper-call-scope.test.ts`.
+`KNOWN_MISSING_ERROR_HELPER` leállítja a már meglévő szabálysértéseket, így a kapu csak az _újokat_ blokkolja. `assertNoStale` automatikusan eldob egy bejegyzést, amint a szabálysértést kijavították, így a lefagyás nem tud csontosodni. Regresszióvédők: `tests/unit/check-error-helper.test.ts` és `tests/unit/check-error-helper-call-scope.test.ts`.
 
 ## Kapcsolódó vezérlők
 

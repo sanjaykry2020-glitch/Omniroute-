@@ -6,11 +6,13 @@
 
 > **TL;DR** — üç komut, bir yerel uç nokta, sıfır aylık ücret. SaaS faturalandırması yok, çok kiracılı izolasyon yok, barındırılan istem işleme atlaması yok. İstemleriniz doğrudan seçtiğiniz sağlayıcıya gider.
 
+<!-- -->
+
 > **Sürüm notu:** bu akış şu tarihten itibaren geçerlidir:** v3.8.51** Açık. Kullandığı iki dosya (`docker-compose.selfhost.yml` ve `.env.selfhost.example`) v3.8.50'de veya daha eski bir etikette değil. V3.8.50'de bunun yerine [Docker Kılavuzundaki tek kapsayıcılı `docker run` akışını](../guides/DOCKER_GUIDE.md#quick-run) kullanın.
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env      # then edit the 2 lines marked "EDIT ME"
@@ -47,28 +49,28 @@ Derleme araç zinciri yok, Düğüm yok, git klonu gerekmiyor: iki dosya indirir
 
 ## Adım 1 — Yapılandırması (1 dk)
 
-İki kendi kendine barındırılan dosyayı boş bir dizine indirin, sürüm etiketine sabitleyin ve şablondan `.env` oluşturun:
+İki kendi kendine barındırılan dosyayı boş bir dizine indirin ve şablondan `.env` oluşturun. `main` şubesi en son sürümü barındırıyor:
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env
 ```
 
-(V3.8.51 veya sonraki bir git klonuyla mı çalışıyorsunuz? Her iki dosya da repo kökündedir; sadece `cp` çalıştırın.)
+(V3.8.51 veya üzeri bir git klonuyla mı çalışıyorsunuz? Her iki dosya da repo kökündedir; sadece `cp` komutunu çalıştırın.)
 
 Oluşturma dosyası şunu okur:**`./.env` `docker-compose.selfhost.yml` yanında** (`env_file: .env`). öyle** Olumsuz** `~/.omniroute/.env` okuyun: bu dosya npm CLI kurulumuna aittir (`omniroute` komutu, bkz. [Yerel ikili yapı](#local-binary-build-optional) ) ve Docker akışı üzerinde hiçbir etkisi yoktur.
 
-Tam olarak düzenle** iki** `.env` çizgiler:
+Tam olarak düzenle** iki** `.env` satırlar:
 
 ```dotenv
 REQUIRE_API_KEY=true          # was false — lock the endpoint down
 APP_BIND_HOST=127.0.0.1       # keep loopback; see "Exposing" only if needed
 ```
 
-`REQUIRE_API_KEY=true` `/v1` isteklerinin bir API anahtarı gerektirmesini sağlar (oturum açılmış bir kontrol paneli oturumu da çalışır) ve bir parola mevcut olduğunda kontrol panelinde oturum açılması gerekir. İlk ziyaretinizde kontrol panelinin katılım sihirbazında oturum açma şifresini oluşturursunuz; bu adımı atlamak, `REQUIRE_API_KEY=true` ile bile olsa pano girişini kapatır. Docker bağlantı noktası yönlendirme, tarayıcınızın kapsayıcı için yerel olmayan görünmesini sağlar; bu nedenle, parolayı gönderdikten sonra sihirbaz, kapsayıcının o anda günlüğüne yazdırdığı tek seferlik bir önyükleme belirteci ister:
+`REQUIRE_API_KEY=true` `/v1` isteklerinin bir API anahtarı gerektirmesini sağlar (oturum açılmış bir kontrol paneli oturumu da çalışır) ve bir parola mevcut olduğunda kontrol panelinde oturum açılması gerekir. İlk ziyaretinizde kontrol panelinin katılım sihirbazında oturum açma şifresini oluşturursunuz; bu adımı atlamak, `REQUIRE_API_KEY=true` ile bile olsa kontrol paneline giriş yapmayı kapatır. Docker bağlantı noktası yönlendirme, tarayıcınızın kapsayıcı için yerel olmayan görünmesini sağlar; bu nedenle, parolayı gönderdikten sonra sihirbaz, kapsayıcının o anda günlüğüne yazdırdığı tek seferlik bir önyükleme belirteci ister:
 
 ```bash
 docker logs omniroute | grep BOOTSTRAP
@@ -84,7 +86,7 @@ Diğer değişkenler (`DASHBOARD_PORT`, `API_PORT`, `LIVE_WS_PORT`, `OMNIROUTE_M
 docker compose -f docker-compose.selfhost.yml up -d
 ```
 
-`cheaperinference/omniroute:latest` (çoklu kemer AMD64 + ARM64, ~ 530 MB sıkıştırılmış) ve `redis:8.8.5-alpine` çeker, her ikisini de başlatır ve uygulama önyüklenmeden önce Redis sağlıklı olmasını bekler.
+`cheaperinference/omniroute:latest` (çoklu kemer AMD64 + ARM64, ~ 530 MB sıkıştırılmış) ve `redis:8.8.6-alpine` çeker, her ikisini de başlatır ve uygulama önyüklenmeden önce Redis sağlıklı olmasını bekler.
 
 ### Adım 3 — Doğrulama (30 sn)
 
@@ -102,7 +104,7 @@ docker inspect --format '{{.State.Health.Status}}' omniroute
 http://127.0.0.1:20128
 ```
 
-`up -d` ~ 300 saniyesi içinde uç noktaya yerel olarak ulaşılabilir ve durum kontrolü, kendi kendine barındırma sorununun kabul çubuğu `healthy` —.
+`up -d` ~ 300 saniyesi içinde uç noktaya yerel olarak ulaşılabilir ve durum kontrolü `healthy` —, kendi kendine barındırma sorununun kabul çubuğudur.
 
 ---
 
@@ -184,15 +186,21 @@ TLS / a alan adı için, Caddy veya Traefik'i önde çalıştırın ve `APP_BIND
 
 - **Veri yöneticisi** : `./data` ( `/app/data` bağlanmıştır). Tüm SQLite DBs, geçişler, denetim takibi ve şifrelenmiş sağlayıcı anahtarları burada bulunur.
 - **Yedeklemeler** : SQLite otomatik yedekleme varsayılan olarak açıktır (`DISABLE_SQLITE_AUTO_BACKUP` ayarı kaldırılmıştır → etkindir). Manuel anlık görüntü için:
+
   ```bash
   ./bin/snapshot-data.sh
   ```
+
   `./bin/restore-data.sh` ile geri yükleyin.
+
 - **Kontrol paneli şifresini sıfırlayın** :
+
   ```bash
   docker exec -it omniroute node bin/reset-password.mjs
   ```
+
 - **Politikaları sıfırla** (routing/failover/quota fabrika varsayılanlarına):
+
   ```bash
   docker exec -it omniroute node bin/restore-policies.sh
   ```
@@ -204,7 +212,7 @@ TLS / a alan adı için, Caddy veya Traefik'i önde çalıştırın ve `APP_BIND
 <details>
 <summary><code>cp: cannot stat '.env.selfhost.example': No such file or directory</code></summary>
 
-Kendi kendine barındırılan dosyalar geçerli dizininizde değil. Önce bunları indirin (bkz. [Adım 1](#step-1--configure-1-min) ); v3.8.51'den itibaren gönderilirler, dolayısıyla etiketle sabitlenmiş URLs v3.8.50 veya öncesi için mevcut değildir. V3.8.50'de [`docker run` akışını](../guides/DOCKER_GUIDE.md#quick-run) kullanın.
+Kendi kendine barındırılan dosyalar geçerli dizininizde değil. Önce bunları indirin (bkz. [Adım 1](#step-1--configure-1-min) ). Bunlar v3.8.51 ve sonrası içindir. V3.8.50'de [`docker run` akışını](../guides/DOCKER_GUIDE.md#quick-run) kullanın.
 </details>
 
 <details>

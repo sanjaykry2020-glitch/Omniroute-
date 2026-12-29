@@ -316,11 +316,11 @@ Route → CORS preflight → Zod body validation → optional auth
 
 டொமைன் தொகுதிகள் (ஒவ்வொருவருக்கும் ஒன்று அல்லது அதற்கு மேற்பட்ட அட்டவணைகள் உள்ளன): `apiKeys.ts`, `backup.ts`, `batches.ts`, `cleanup.ts`, `cliToolState.ts`, `combos.ts`, `commandCodeAuth.ts`, `compression.ts`, `compressionAnalytics.ts`, `compressionCacheStats.ts`, `compressionCombos.ts`, `compressionScheduler.ts`, `contextHandoffs.ts`, `core.ts`, `creditBalance.ts`, `databaseSettings.ts`, `detailedLogs.ts` `files.ts` `domainState.ts` `encryption.ts` `evals.ts` `healthCheck.ts`, `jsonMigration.ts`, `migrationRunner.ts`, `modelComboMappings.ts`, `models.ts`, `oneproxy.ts`, `prompts.ts`, `providers.ts`, `providerLimits.ts` `readCache.ts` `proxies.ts` `reasoningCache.ts` `quotaSnapshots.ts`, `registeredKeys.ts`, `secrets.ts`, `sessionAccountAffinity.ts` `stateReset.ts` `settings.ts`, `stats.ts`, `syncTokens.ts`, `tierConfig.ts`, `upstreamProxy.ts`, `versionManager.ts` `webhooks.ts`
 
-`migrations/` 281 பதிப்பு `.sql` கோப்புகளை வைத்திருக்கிறது (ஐடெம்போடென்ட், பரிவர்த்தனை) மற்றும் துவக்கத்தில் `migrationRunner.ts` ஆல் செயல்படுத்தப்படுகிறது.
+`migrations/` 281 பதிப்பு செய்யப்பட்ட `.sql` கோப்புகளை (ஐடெம்போடென்ட், பரிவர்த்தனை) கொண்டுள்ளது மற்றும் துவக்கத்தில் `migrationRunner.ts` ஆல் செயல்படுத்தப்படுகிறது.
 
-இடம்பெயர்வுகள் முழுவதும் உருவாக்கப்பட்ட அட்டவணைகள் (மொத்தம் 123):
+இடம்பெயர்வுகள் உருவாக்கும் சில அட்டவணைகள்:
 
-`a`, `account_key_limits`, `api_keys`, `batches`, `call_logs`, `combo_adaptation_state`, `combos`, `command_code_auth_sessions`, `compression_analytics`, `compression_cache_stats`, `compression_combo_assignments`, `compression_combos`, `context_handoffs`, `daily_usage_summary`, `db_meta`, `domain_budgets`, `domain_circuit_breakers`, `domain_cost_history`, `domain_fallback_chains`, `domain_lockout_state`, `eval_cases`, `eval_runs`, `eval_suites`, `files`, `hourly_usage_summary`, `key_value`, `mcp_tool_audit`, `memories`, `model_combo_mappings`, `provider_connections`, `provider_key_limits`, `provider_nodes`, `proxy_assignments`, `proxy_logs`, `proxy_registry`, `quota_snapshots`, `reasoning_cache`, `registered_keys`, `request_detail_logs`, `routing_decisions`, `semantic_cache`, `session_account_affinity`, `skill_executions`, `skills`, `sync_tokens`, `tier_assignments`, `tier_config`, `upstream_proxy_config`, `usage_history`, `version_manager`, `webhooks` (plus FTS5 virtual tables for memory search).
+`account_key_limits`, `api_keys`, `batches`, `call_logs`, `combo_adaptation_state`, `combos`, `command_code_auth_sessions`, `compression_analytics`, `compression_cache_stats`, `compression_combo_assignments`, `compression_combos`, `context_handoffs`, `daily_usage_summary`, `db_meta`, `domain_budgets`, `domain_circuit_breakers`, `domain_cost_history`, `domain_fallback_chains`, `domain_lockout_state`, `eval_cases`, `eval_runs`, `eval_suites`, `files`, `hourly_usage_summary`, `key_value`, `memories`, `provider_connections`, `provider_key_limits` `webhooks` `provider_nodes`, `proxy_assignments`, `proxy_logs`, `proxy_registry`, `routing_decisions` `quota_snapshots` `reasoning_cache` `registered_keys` `request_detail_logs`, `session_account_affinity`, `skill_executions` `semantic_cache` `skills`, `sync_tokens`, `mcp_tool_audit`, `tier_config`, `upstream_proxy_config`, `usage_history`, `version_manager` `model_combo_mappings` மேலும் நினைவக தேடலுக்கான FTS5 மெய்நிகர் அட்டவணைகள்) `tier_assignments`
 
 ### 3.3 `src/domain/` — டொமைன் அடுக்கு
 
@@ -333,7 +333,7 @@ Route → CORS preflight → Zod body validation → optional auth
 | `policyEngine.ts`                          | ஒதுக்கப்பட்ட கொள்கை-மதிப்பீட்டு ஒப்பந்தம்                        |
 | `fallbackPolicy.ts`                        | வீழ்ச்சி முடிவு மரம்                                       |
 | `costRules.ts`                             | செலவு கணக்கீடு விதிகள்                                    |
-| `lockoutPolicy.ts`                         | மாதிரி பூட்டுதல் முடிவுகள்                                |
+| `lockoutPolicy.ts`                         | மாதிரி கதவடைப்பு முடிவுகள்                               |
 | `tagRouter.ts`                             | குறிச்சொல் அடிப்படையிலான ரூட்டிங்                           |
 | `comboResolver.ts`                         | முன்பதிவு செய்யப்பட்ட சேர்க்கை-தேர்வு ஒப்பந்தம்                  |
 | `connectionModelRules.ts`                  | ஒரு இணைப்பு மாதிரி வடிகட்டிகள்                            |
@@ -532,28 +532,28 @@ bin/
 
 ## 7. `tests/`
 
-| அடைவு                                                | வகை                                                                                                        |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `tests/unit/`                                        | Node-இன் சொந்த சோதனை இயக்கி வழியான அலகுச் சோதனைகள் (1821 கோப்புகள், மேலும் `api/`, `auth/`, `authz/` துணை அடைவுகள்) |
-| `tests/integration/`                                 | தொகுதிகளுக்கு இடையிலான + DB-நிலைச் சோதனைகள்                                                                   |
-| `tests/e2e/`                                         | Playwright UI சோதனைகள்                                                                                      |
-| `tests/e2e/protocol-clients.test.ts`                 | MCP/A2A நெறிமுறை e2e                                                                                       |
-| `tests/translator/`                                  | மொழிபெயர்ப்பிக்கான குறிப்பிட்ட சோதனைகள்                                                                          |
-| `tests/security/`                                    | பாதுகாப்புப் பின்னடைவு சோதனைகள்                                                                                |
-| `tests/load/`                                        | சுமை / அழுத்தச் சோதனைகள்                                                                                      |
-| `tests/golden-set/`                                  | மொழிபெயர்ப்பிப் பின்னடைவுகளுக்கான குறிப்பு வெளியீடுகள்                                                             |
-| `tests/helpers/`, `tests/fixtures/`, `tests/manual/` | ஆதரவு                                                                                                      |
+| அடைவு                                                | வகை                                                                                               |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `tests/unit/`                                        | நோட் நேட்டிவ் டெஸ்ட் ரன்னர் வழியாக யூனிட் சோதனைகள் (1821 கோப்புகள், மேலும் `api/`, `auth/`, `authz/` subdirs) |
+| `tests/integration/`                                 | குறுக்கு தொகுதி + DB-நிலை சோதனைகள்                                                                  |
+| `tests/e2e/`                                         | Playwright UI சோதனைகள்                                                                             |
+| `tests/e2e/protocol-clients.test.ts`                 | MCP/A2A நெறிமுறை e2e                                                                              |
+| `tests/translator/`                                  | மொழிபெயர்ப்பாளர் சார்ந்த சோதனைகள்                                                                       |
+| `tests/security/`                                    | பாதுகாப்பு பின்னடைவுகள்                                                                              |
+| `tests/load/`                                        | சுமை / அழுத்த சோதனைகள்                                                                              |
+| `tests/golden-set/`                                  | மொழிபெயர்ப்பாளர் பின்னடைவுகளுக்கான குறிப்பு வெளியீடுகள்                                                   |
+| `tests/helpers/`, `tests/fixtures/`, `tests/manual/` | ஆதரவு                                                                                             |
 
 பொதுவான கட்டளைகள்:
 
-| கட்டளை                                                    | இது இயக்குவது                                                                      |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `npm run test:unit`                                      | Node சோதனை இயக்கி வழியாக அனைத்து `tests/unit/*.test.ts` கோப்புகளும் (ஒருங்குநிகழ்வு 10) |
-| `npm run test:vitest`                                    | Vitest சோதனைத் தொகுப்பு (MCP, autoCombo, cache)                                     |
-| `npm run test:e2e`                                       | Playwright UI சோதனைத் தொகுப்பு                                                      |
-| `npm run test:protocols:e2e`                             | MCP + A2A நெறிமுறை e2e                                                            |
-| `npm run test:coverage`                                  | சோதனைக் கவரேஜ் வரம்பு (வரிகள்/கூற்றுகள்/செயல்பாடுகள்/கிளைகள் ≥60%)                         |
-| `node --import tsx/esm --test tests/unit/<file>.test.ts` | ஒற்றைக் கோப்பு இயக்கம்                                                                 |
+| கட்டளை                                                                                                                                         | அது என்ன ஓடுகிறது                                                 |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `npm run test:unit`                                                                                                                           | நோட் டெஸ்ட் ரன்னர் வழியாக அனைத்து `tests/unit/*.test.ts` (ஒத்திசைவு 10) |
+| `npm run test:vitest`                                                                                                                         | Vitest தொகுப்பு (MCP, autoCombo, கேச்)                             |
+| `npm run test:e2e`                                                                                                                            | Playwright UI தொகுப்பு                                            |
+| `npm run test:protocols:e2e`                                                                                                                  | MCP + A2A நெறிமுறை e2e                                           |
+| `npm run test:coverage`                                                                                                                       | கவரேஜ் கேட் (≥ 60% lines/statements/functions/branches)            |
+| `node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<file>.test.ts` | ஒற்றை கோப்பு இயக்கம்                                                 |
 
 ---
 

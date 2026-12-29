@@ -190,15 +190,14 @@ May Stacked:        10K-2.5K token ang ipinadala     (78-95% na saklaw para sa e
 
 Mag-navigate sa `Dashboard → Context & Cache`:
 
-- **Caveman** — pagpili ng mode, mga language pack, preview, at mga global default
-- **RTK** — preview ng command-filter, mga setting ng kaligtasan ng RTK, at katalogo ng mga filter
-- **Compression Combos** — mga pinangalanang pipeline ng engine na itinalaga sa mga routing combo
-- **Auto-Trigger Threshold** — awtomatikong magpatupad ng compression kapag lumampas sa threshold ang bilang ng token
+- **taong maninira sa lungga** pagpili ng — mode, mga language pack, preview, at mga pandaigdigang default
+- **RTK** — command-filter preview, RTK safety settings, at filter catalog
+- **Combos ng Compression** — na pinangalanang mga pipeline ng engine na nakatalaga sa mga routing combo
+- **Auto-Trigger Threshold** Awtomatikong nakikipag-compression — kapag lumampas ang bilang ng token sa threshold
 
-### Override sa Bawat Combo
+### Per-Combo Override
 
-Sa `Dashboard → Context & Cache → Compression Combos`, magtalaga ng compression combo sa isang routing
-combo:
+Sa `Dashboard → Context & Cache → Compression Combos`, magtalaga ng compression combo sa isang routing combo:
 
 ```txt
 Combo: "free-tier-fallback"
@@ -209,68 +208,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-Nagbibigay-daan ito sa paggamit ng stacked compression sa mga free/coding provider habang nananatili ang lite mode sa mga bayad na subscription.
+Nagbibigay-daan ito sa iyong gumamit ng stacked compression sa mga free/coding provider habang pinapanatili ang lite mode sa mga bayad na subscription.
 
-Ang pagtatalaga na ito na "Per-Combo Override" ay ibang control mula sa **routing-combo compression
-mode** override (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — tinatanggap din ng schema ng field ang
-`rtk`, `stacked` at `omniglyph`) — hindi pumipili ang override na iyon ng pinangalanang
-compression-combo pipeline; itinatakda lamang nito ang field na `compressionMode` na ginagamit ng
-`resolveCompressionPlan`. Maaari itong itakda sa combo card (`Dashboard → Combos`) o, simula sa
-#6760, para sa bawat routing combo sa listahang "Assign to routing" sa
-`Dashboard → Context & Cache → Compression Combos`, katabi mismo ng checkbox para sa pagtatalaga ng pipeline
-na nakadokumento sa itaas. Parehong sine-save ng dalawang interface ang mga pagbabago sa pamamagitan ng parehong
-`PUT /api/combos/{id}` endpoint.
+Ang pagtatalagang "Per-Combo Override" na ito ay ibang kontrol sa** routing-combo compression mode** override (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — tinatanggap din ng schema ng field `rtk`, `stacked` at `omniglyph`) — na override ay hindi pumipili ng pinangalanang compression-combo pipeline; itinatakda lang nito ang field `compressionMode` na kinonsulta ni `resolveCompressionPlan`. Maaari itong itakda alinman sa combo card (`Dashboard → Combos`) o, dahil #6760, bawat routing combo sa listahan ng "Italaga sa pagruruta" sa `Dashboard → Context & Cache → Compression Combos`, sa tabi mismo ng checkbox ng pipeline-assignment na nakadokumento sa itaas. Ang parehong mga ibabaw ay nagpapatuloy sa parehong `PUT /api/combos/{id}` endpoint.
 
-### Override sa Bawat Request
+### Pag-override sa bawat kahilingan
 
-Ipadala ang `x-omniroute-compression` request header upang i-override ang compression plan para sa isang request.
-Ito ang may pinakamataas na precedence — inuuna nito ang routing-combo override, aktibong profile,
-auto-trigger, at Default ng panel. Binabalewala ang mga hindi kilalang value (hindi kailanman tinatanggihan ang request) at
-ang global master switch ay nananatiling may kontrol sa lahat: kapag globally naka-off ang compression, hindi ito
-maaaring i-on ng header. Mga value:
+Ipadala ang `x-omniroute-compression` request header para i-override ang compression plan para sa isang kahilingan. Ito ang may pinakamataas na precedence na — na tinatalo nito ang routing-combo override, ang aktibong profile, auto-trigger, at ang panel Default. Ang mga hindi kilalang value ay binabalewala (ang kahilingan ay hindi kailanman tatanggihan) at ang pandaigdigang master switch ay nag-ga-gate pa rin ng lahat: kapag ang compression ay naka-off sa buong mundo, hindi ito ma-on ng header. Mga halaga:
 
-| Value         | Epekto                                                                                                                   |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `off`         | Walang compression para sa request na ito.                                                                               |
-| `default`     | Ang Default profile na nagmula sa panel (binabalewala ang aktibong profile). Nananatiling naka-off ang mga lossy engine. |
-| `safe`        | Kapareho ng hindi paggamit ng header.                                                                                    |
-| `allow-lossy` | Panatilihin ang operator plan ng request na ito, kabilang ang mga summary, relevance filter, at style rewrite.           |
-| `engine:<id>` | Isang engine kapag naka-enable, hal. `engine:rtk`. Ito ang per-request opt-in para sa engine na iyon.                    |
-| `<combo>`     | Isang pinangalanang combo, na unang itinutugma ayon sa pangalan (case-insensitive), pagkatapos ay ayon sa id.            |
+| Halaga        | Epekto                                                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `off`         | Walang compression para sa kahilingang ito.                                                                                     |
+| `default`     | Ang panel-derived Default na profile (binalewala ang aktibong profile). Nawawala ang mga makina.                                |
+| `safe`        | Pareho sa pag-alis sa header.                                                                                                   |
+| `allow-lossy` | Panatilihin ang operator plan ng kahilingang ito, kabilang ang mga buod, mga filter ng kaugnayan, at muling pagsulat ng istilo. |
+| `engine:<id>` | Isang engine kapag pinagana, hal `engine:rtk`. Ito ang per-request na opt-in para sa engine na iyon.                            |
+| `<combo>`     | Isang pinangalanang combo, itinugma sa pangalan (case-insensitive) muna, pagkatapos ay sa pamamagitan ng id.                    |
 
-Kung wala ang `allow-lossy`, `engine:<id>`, o isang pinangalanang combo, hindi ilalapat ang mga lossy engine. Kapag
-na-downgrade ang isang lossy Default, auto-trigger, o routing override, pinananatili ng OmniRoute ang mga kinikilalang
-lossless step mula sa naka-configure na stacked pipeline ayon sa naka-configure na pagkakasunod-sunod. Bumabagsak ito sa
-`session-dedup → lite` kapag walang naka-configure na lossless step ang natira.
+Kung walang `allow-lossy`, `engine:<id>`, o isang pinangalanang combo, hindi inilalapat ang mga lossy engine. Kapag na-downgrade ang isang lossy Default, auto-trigger, o routing override, pinapanatili ng OmniRoute ang mga kinikilalang lossless na hakbang mula sa naka-configure na stacked pipeline sa naka-configure na pagkakasunud-sunod. Bumabalik lamang ito sa `session-dedup → lite` kapag walang naka-configure na lossless na hakbang ang nananatili.
 
-Ipinapakita ng preview na **Effective pipeline** ng Settings panel ang karaniwang plan habang hindi pa ito ginagamit. Kapag
-maaaring patakbuhin ang isang auto-trigger, ipinapakita rin ng parehong preview ang conditional effective pipeline nito upang
-magkatugma ang resolution ng panel at ang runtime resolution na walang header.
+Ang panel ng Mga Setting** Epektibong pipeline** ipinapakita ng preview ang ordinaryong at-rest plan. Kapag maaaring tumakbo ang isang auto-trigger, ipinapakita rin ng parehong preview ang conditional effective na pipeline nito upang manatiling nakahanay ang panel at ang resolution ng runtime na walang header.
 
-Ibinabalik ang inilapat na plan sa `X-OmniRoute-Compression: <mode>; source=<source>` response
-header, kung saan ang `<source>` ay isa sa `request-header`, `routing-override`, `active-profile`,
-`auto-trigger`, `default`, o `off`.
+Ang inilapat na plano ay ini-echo pabalik sa `X-OmniRoute-Compression: <mode>; source=<source>` response header, kung saan `<source>` ay isa sa `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default`, o `off`.
 
 ### API
 
 ```bash
-# Kunin ang mga setting ng compression
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# I-update ang mga setting ng compression
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# I-preview ang isang partikular na RTK/stacked payload
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# Ilista ang mga RTK filter pack
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# Direktang subukan ang RTK gamit ang opsyonal na command metadata
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -343,7 +323,7 @@ Higit pa sa 7 mode na inilarawan sa itaas (tinatanggap din ng source ang mga `co
 
 Suporta ng ilang provider (tulad ng Anthropic na may prompt na pag-cache).** agarang pag-cache** , na nagbibigay-daan sa kanila na i-cache ang mga bahagi ng prompt upang mabawasan ang mga gastos at latency. Kapag pinagana ang caching, maaari talaga ang agresibong compression** nasaktan** performance dahil binabago nito ang mga naka-cache na token, na nagpapawalang-bisa sa cache.
 
-Ang `cachingAware.ts` module ay nilulutas ito sa pamamagitan ng** pag-detect ng konteksto ng pag-cache** at** pagsasaayos ng diskarte sa compression** naaayon.
+Nilulutas ito ng `cachingAware.ts` module sa pamamagitan ng** pag-detect ng konteksto ng pag-cache** at** pagsasaayos ng diskarte sa compression** naaayon.
 
 #### Paano ito gumagana
 
@@ -480,7 +460,7 @@ Ang bawat istilo ay nagpapadala ng tatlong antas ng intensity — `lite`, `full`
 
 `applyOutputStyles()` (`open-sse/services/compression/outputStyles/apply.ts`) ay nireresolba ang pagpili laban sa catalog (ang mga hindi kilalang mga id at mga lokal na hindi tugmang mga estilo ay ibinabagsak, hindi kailanman isang error; ang isang seleksyon na nalutas sa walang istilo ay nag-iiwan sa katawan na hindi nagbabago, nilaktawan bilang `no_styles`), pinagsasama-sama ang mga napiling tagubilin sa pagkakasunud-sunod ng catalog, idinadagdag ang sugnay ng mga hangganan** minsan** (kasama ang sugnay na pangkaligtasan, `SAFETY_BOUNDARIES` o pagsasalin nito, kapag `less-code` o `ponytail` ang napili), at sinimulan ang block na may isang solong idempotency marker (`[OmniRoute Output Styles]`), kaya ang muling pag-apply ay isang no-op. Kapag ang nalutas na wika (tingnan ang Pagpili ng wika sa ibaba) ay may pagsasalin, ang naisalokal na pagtuturo ay ini-inject sa halip na Ingles.
 
-Ang pagsusuri ng idempotency ay tumatakbo bago ang pag-bypass ng nilalaman. Kung lumilitaw na ang `[OmniRoute Output Styles]` marker sa top-level `system` field, isang system message na may string content, o ang Responses `instructions` field para sa kaukulang format ng kahilingan, ang katawan ay hindi nababago bilang `already_applied`. Ang** Auto-Clarity Bypass** toggle (`cavemanOutputMode.autoClarity`, naka-on bilang default) sinusuri ang text ng user ng tao para sa seguridad, hindi maibabalik na aksyon, paglilinaw o mga keyword na sensitibo sa pagkakasunud-sunod. Nilalaktawan nito ang mga tugon ng katulong, output ng tool, at ginagamit ang mga segment `<system-reminder>` sa loob ng text ng user. Ang orihinal na text ng paalala ay umaabot pa rin sa modelo. Bilang default, ang pinakabagong teksto ng tao ang nagpapasya sa bawat pagliko. Kapag naka-on `cavemanOutputMode.cacheStableDecision` (naka-off bilang default; itakda ito sa pamamagitan ng `PUT /api/settings/compression`), isang kahilingan na ang target ay sumusuporta sa prompt na pag-cache o na may dalang cache marker ay nagbibigay-daan sa unang prompt ng tao na magtakda ng pagpipilian para sa pag-uusap. Ang mga susunod na text prompt ay panatilihin ang parehong prefix ng system at ang kasalukuyang mga hangganan ng kaligtasan ng estilo. Ang pag-off sa Auto-Clarity ay lumalaktaw sa pagsusuri ng keyword. Nilaktawan pa rin ng mga kahilingang nagdadala ng media ang style injection upang mapanatili ang multimodal grounding.
+Ang pagsusuri ng idempotency ay tumatakbo bago ang pag-bypass ng nilalaman. Kung lumilitaw na ang `[OmniRoute Output Styles]` marker sa top-level `system` field, isang system message na may string content, o ang Responses `instructions` field para sa kaukulang format ng kahilingan, ang katawan ay hindi nababago bilang `already_applied`. Ang** Auto-Clarity Bypass** toggle (`cavemanOutputMode.autoClarity`, naka-on bilang default) sinusuri ang text ng user ng tao para sa seguridad, hindi maibabalik na aksyon, paglilinaw o mga keyword na sensitibo sa pagkakasunud-sunod. Nilalaktawan nito ang mga tugon ng katulong, output ng tool, at ginagamit ang mga segment `<system-reminder>` sa loob ng text ng user. Ang orihinal na text ng paalala ay umaabot pa rin sa modelo. Bilang default, ang pinakabagong teksto ng tao ang nagpapasya sa bawat pagliko. Kapag naka-on `cavemanOutputMode.cacheStableDecision` (naka-off bilang default; itakda ito sa pamamagitan ng `PUT /api/settings/compression`), isang kahilingan na ang target ay sumusuporta sa prompt na pag-cache o na may dalang cache marker ay nagbibigay-daan sa unang prompt ng tao na magtakda ng pagpipilian para sa pag-uusap. Mamaya, mag-prompt ang text pagkatapos ay panatilihin ang parehong prefix ng system at ang kasalukuyang mga hangganan ng kaligtasan ng istilo. Ang pag-off sa Auto-Clarity ay lumalaktaw sa pagsusuri ng keyword. Nilaktawan pa rin ng mga kahilingang nagdadala ng media ang style injection para mapanatili ang multimodal grounding.
 
 Kapag hinayaan ng bypass na lumipat sa mga mensahe, ginagamit `placeSystemInstruction()` ang unang tumutugmang lokasyon:
 
@@ -514,19 +494,19 @@ Ang style × language matrix ay naka-pin ng `tests/unit/compression/output-style
 
 ### Compression ng Resulta ng Tool
 
-`compressToolResult()` sa `open-sse/services/compression/toolResultCompressor.ts` ay nag-compress ng tool-resulta ng text gamit ang** 5 diskarte** . Sinusubukan nito ang mga ito sa ganitong pagkakasunud-sunod, at ang unang naka-enable na diskarte na ang tseke ay tumutugma sa nilalaman ang magpapasya sa resulta:
+`compressToolResult()` sa `open-sse/services/compression/toolResultCompressor.ts` ay nag-compress ng tool-resultang teksto gamit ang** 5 diskarte** . Sinusubukan nito ang mga ito sa ganitong pagkakasunud-sunod, at ang unang naka-enable na diskarte na ang tseke ay tumutugma sa nilalaman ang magpapasya sa resulta:
 
-1. **`fileContent`** : nilalaman ng 3 o higit pang mga linya kung saan kahit isang linya, na binabalewala ang nangunguna na indentation, ay nagsisimula sa `import `, `export `, `function `, `class `, `const `, `let `, `var ` o `return ` (ang keyword na may kasamang espasyo), o may `if`, `for` o `while` na sinusundan ng `(` o ` (` 20, na may huling markang e .
+1. **`fileContent`**: content of 3 or more lines in which at least one line, ignoring leading indentation, starts with `import`, `export`, `function`, `class`, `const`, `let`, `var` or `return` (the keyword plus a space), or with `if`, `for` or `while` followed by `(` or a space followed by `(`, keeps its first 20 and last 5 lines, with the elided middle marked.
 2. **`grepSearch`** : nilalaman na may hindi bababa sa isang linya ng form na `<path>:<digits>:`, kung saan ang teksto bago ang unang colon ay walang whitespace, pinapanatili lamang ang mga linyang iyon, hindi hihigit sa 30, na sinusundan ng isang bilang ng anumang karagdagang mga tugma at ang listahan ng mga katugmang file; ang bawat isa pang linya ay bumaba. Ang isang ganoong linya ay sapat na upang ma-trigger ang diskarte, kaya ang isang log line na nagsisimula sa isang timestamp gaya ng `12:30:45` ay binibilang din.
-3. **`shellOutput`** : output na naglalaman ng ANSI CSI sequence (`ESC[` pagkatapos ay mga digit o semicolon pagkatapos ay isang titik, tulad ng sa mga color code) o isang `$` na sinusundan ng whitespace saanman sa text ay nawawala ang mga sequence na iyon (ang iba pang mga escape, gaya ng `ESC[?25l` o isang OSC window-title sequence, ay pinapanatili) at pinapanatili ang huling 50 linya nito, na may magkakasunod na linya. Dahil ang tseke na ito ay tumatakbo bago `json` at `errorMessage`, JSON o output ng error na naglalaman ng ganoong `$` ay hindi kailanman makakarating sa kanila habang naka-on `shellOutput`.
+3. **`shellOutput`** : output na naglalaman ng ANSI CSI sequence (`ESC[` pagkatapos ay mga digit o semicolon pagkatapos ay isang titik, tulad ng sa mga color code) o isang `$` na sinusundan ng whitespace saanman sa text ay nawawala ang mga sequence na iyon (ang iba pang mga escape, gaya ng `ESC[?25l` o isang OSC window-title sequence, ay pinapanatili) at pinapanatili ang huling 50 linya nito, na may magkakasunod na linya. Dahil ang pagsusuring ito ay tumatakbo bago `json` at `errorMessage`, JSON o error na output na naglalaman ng ganoong `$` ay hindi makakarating sa kanila habang naka-on `shellOutput`.
 4. **`json`** : ang isang JSON payload na higit sa 2,000 character na nagsisimula sa `{` o `[` (pagkatapos ng opsyonal na whitespace) at mga pag-parse ay nabubuod: isang array ng higit sa 7 item ang nagpapanatili ng una nitong 5 at huling 2 item at ang kabuuang bilang nito, at ang isang object ay nagpapanatili ng unang 20 key nito, na ang bawat nested object o array value ay pinapalitan ng isang `{…N keys}` na marking, N ang haba ng placeholder ay (para sa `_remaining_<N>_keys` marking) ang mga key ay bumaba sa unang 20. Ang mga halaga ng scaler ay kinokopya nang buo, kaya ang isang bagay na may 20 key o mas kaunti na walang mga nested na halaga ay muling indented — ang isang pinaliit ay nakakakuha ng mga character at nananatiling hindi nagbabago.
-5. **`errorMessage`** : output na naglalaman ng, kahit saan at sa anumang letter case, `error:`, `error ` (ang salitang sinusundan ng isang puwang, tulad ng sa `no error found`), `[error]`, `exception:`, `exception `, `[exception]` o `traceback` ay nagpapanatili sa unang linya nito, ang susunod na 10 linya at ang huling 3, na may `… [N frames elided] …` marker sa lugar ng mga linya sa pagitan nila. Ang marker ay lilitaw lamang kapag higit sa 13 linya ang sumusunod sa unang linya, kaya ang error na output ng 14 na linya o mas kaunti ay hindi pinaikli (sa 12 o 13 linya ang huling 3 paulit-ulit na linya ay napanatili na).
+5. **`errorMessage`** : output na naglalaman ng, kahit saan at sa anumang letter case, `error:`, `error` (ang salitang sinusundan ng isang puwang, tulad ng sa `no error found`), `[error]`, `exception:`, `exception` na sinusundan ng isang puwang, `[exception]` o `traceback` ay nagpapanatili sa unang linya nito, ang susunod na 10 linya at ang huling 3, na may `… [N frames elided] …` marker sa lugar ng mga linya sa pagitan nila. Ang marker ay lilitaw lamang kapag higit sa 13 linya ang sumusunod sa unang linya, kaya ang error na output ng 14 na linya o mas kaunti ay hindi pinaikli (sa 12 o 13 linya ang huling 3 paulit-ulit na linya ay napanatili na).
 
-Pagkatapos ng isang diskarte na tumutugma, kahit na isa na walang nai-save, ang mga susunod na diskarte ay hindi sinubukan. Kapag ang diskarte sa pagtutugma ay walang na-save na mga tinantyang token (haba ÷ 4, naka-round up) — halimbawa isang code-like na file na may 25 linya o mas kaunti, o isang JSON array na mahigit sa 2,000 character na may 7 item o mas kaunting — pinapanatili ng agresibong engine ang orihinal na resulta ng tool: parehong tumatawag (`compressAggressive()` at `compressAnthropicToolResultBlock()`) habang pinapanatili ang orihinal na 0 o `saved`, habang ang orihinal ay `compressToolResult()` output ng diskarte. Ang hakbang sa resulta ng tool ay hindi ang huling salita: ang fallback summarizer ng engine ay maaari pa ring paikliin ang isang `tool` o `function` na mensahe na mas mahaba sa 8,192 character (`maxTokensPerMessage`, 2,048, beses 4).
+Pagkatapos ng isang diskarte na tumutugma, kahit isa na walang nai-save, ang mga susunod na diskarte ay hindi sinubukan. Kapag ang diskarte sa pagtutugma ay walang na-save na mga tinantyang token (haba ÷ 4, naka-round up) — halimbawa isang code-like na file na may 25 linya o mas kaunti, o isang JSON array na mahigit sa 2,000 character na may 7 item o mas kaunting — pinapanatili ng agresibong engine ang orihinal na resulta ng tool: parehong tumatawag (`compressAggressive()` at `compressAnthropicToolResultBlock()`) habang pinapanatili ang orihinal na 0 o `saved`, habang ang orihinal ay `compressToolResult()` output ng diskarte. Ang hakbang sa resulta ng tool ay hindi ang huling salita: ang fallback summarizer ng engine ay maaari pa ring paikliin ang isang `tool` o `function` na mensahe na mas mahaba sa 8,192 character (`maxTokensPerMessage`, 2,048, beses 4).
 
 #### Kailan gagamitin
 
-Ang compression ng resulta ng tool ay hakbang 1 ng agresibong makina (`compressAggressive()` sa `open-sse/services/compression/aggressive.ts`), kaya tumatakbo ito sa Aggressive mode at sa isang `aggressive` na hakbang ng isang stacked pipeline. Kino-compress nito ang OpenAI-shape `tool` at `function` na mga mensahe at ang text sa loob Anthropic `tool_result` blocks. Ang bawat diskarte ay may sariling switch sa ilalim ng `aggressive.toolStrategies`, lahat ay naka-on bilang default. Sa dashboard, ang mga switch ay nasa pahina ng Caveman** Advanced** tingnan habang naka-on ang compression at ang default na mode ay Aggressive.
+Ang compression ng resulta ng tool ay hakbang 1 ng agresibong makina (`compressAggressive()` sa `open-sse/services/compression/aggressive.ts`), kaya tumatakbo ito sa Aggressive mode at sa isang `aggressive` na hakbang ng isang stacked pipeline. Kino-compress nito ang OpenAI-shape `tool` at `function` na mga mensahe at ang teksto sa loob Anthropic `tool_result` blocks. Ang bawat diskarte ay may sariling switch sa ilalim ng `aggressive.toolStrategies`, lahat ay naka-on bilang default. Sa dashboard, ang mga switch ay nasa pahina ng Caveman** Advanced** tingnan habang naka-on ang compression at ang default na mode ay Aggressive.
 
 ### Nakasalansan na Pipeline
 

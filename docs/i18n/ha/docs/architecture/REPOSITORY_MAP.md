@@ -36,7 +36,7 @@ OmniRoute/
 └── (root files — see below)
 ```
 
-Hanyoyi na gida, da aka ƙirƙira ko masu zaman kansu (duk waɗanda ba a san su ba, ba a taɓa yin su ba, ba a fayyace su ba):
+Hanyoyi na gida, ƙirƙira ko masu zaman kansu (duk waɗanda ba a san su ba, ba a taɓa yin su ba, ba a fayyace su ba):
 
 ```
 node_modules/            # npm dependencies
@@ -66,7 +66,7 @@ Duk fayilolin da aka bibiya a tushen ma'ajiya (`git ls-files | grep -v /`), an h
 | `LICENSE`                | lasisin MIT                                                                       |
 | `THIRD_PARTY_NOTICES.md` | Sanarwa don haɗa lambar ɓangare na uku (misali wreq-js ɗaurin)                    |
 | `CONTRIBUTING.md`        | Jagorar mai ba da gudummawa: saitin, ayyuka na al'ada, matrix gwajin, kwararar PR |
-| `SECURITY.md`            | Manufar rahoton rashin lahani                                                     |
+| `SECURITY.md`            | Manufar ba da rahoton rauni                                                       |
 | `CODE_OF_CONDUCT.md`     | Halayen halayen al'umma                                                           |
 | `llm.txt`                | Takaitacciyar aikin rubutu-tallafi don masu rarrafe LLM da mataimaka              |
 
@@ -75,7 +75,7 @@ Duk fayilolin da aka bibiya a tushen ma'ajiya (`git ls-files | grep -v /`), an h
 | Fayil       | Manufar                                                                                            |
 | ----------- | -------------------------------------------------------------------------------------------------- |
 | `AGENTS.md` | Tushen gaskiya guda ɗaya ga kowane mataimaki AI : tarurruka, ƙofofi masu inganci, Dokoki masu wuya |
-| `CLAUDE.md` | Claude Code – takamaiman deltas; shigo da `AGENTS.md`                                              |
+| `CLAUDE.md` | Claude Code– takamaiman deltas; shigo da `AGENTS.md`                                               |
 | `GEMINI.md` | Gemini-takamaiman deltas; ya koma `AGENTS.md`                                                      |
 
 Jagororin jagororin kuma suna nan kusa da lambar da suka bayyana: `open-sse/services/AGENTS.md` da `src/lib/db/AGENTS.md`.
@@ -116,7 +116,7 @@ Jagororin jagororin kuma suna nan kusa da lambar da suka bayyana: `open-sse/serv
 | `eslint.complexity.config.mjs`            | Saitin tsaye tare da ainihin `complexity` + `max-lines-per-function` kawai (an yi amfani da gwaje-gwaje)  |
 | `prettier.config.mjs` / `.prettierignore` | dokokin Prettier da keɓewa                                                                                |
 | `.editorconfig`                           | Matsalolin edita (shiga cikin sarari 2)                                                                   |
-| `.markdownlint.json`                      | Shawarwari markdown lint (`npm run lint:md`)                                                              |
+| `.markdownlint.json`                      | Shawarwari markdown lint (`npm run lint:md`), fayilolin da ya tsallake cikin `.markdownlint-cli2.jsonc`   |
 | `.vale.ini`                               | Nasiha prose lint (`npm run lint:prose`), ƙamus a cikin `.vale/`                                          |
 
 ### Gwaje-gwaje, kimantawa da ɗaukar hoto
@@ -148,19 +148,19 @@ Jagororin jagororin kuma suna nan kusa da lambar da suka bayyana: `open-sse/serv
 
 ### Tsaro, sarkar samarwa da bots na ajiya
 
-| Fayil                                        | Manufar                                                                                           |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `.gitleaks.toml`                             | gitleaks dokokin binciken sirri da lissafin izini                                                 |
-| `.trivyignore`                               | Abubuwan da aka yarda da haɗarin haɗari don duba hoton ganga                                      |
-| `.zizmor.yml`                                | zizmor GitHub Ayyukan tsaro-audit config                                                          |
-| `socket.yml`                                 | Saitin app na Socket.dev (hanyar yin watsi da ita; ba ƙofar CI ba)                                |
-| `sonar-project.properties`                   | SonarQube/SonarCloud project config                                                               |
-| `knip.json`                                  | Knip tsararrun files/exports/deps da ba a yi amfani da su ba (ciyar da `npm run check:dead-code`) |
-| `.size-limit.json`                           | Kasafin kudi masu girman daure                                                                    |
-| `.mergify.yml`                               | Haɗa saitin haɗa-kuɗin-jere-jere                                                                  |
-| `.coderabbit.yaml`                           | CodeRabbit review config                                                                          |
-| `.cbmignore`                                 | Yi watsi da lissafin don codebase-memory-mcp code index                                           |
-| `.gitignore` / `.gitattributes` / `.mailmap` | Yi watsi da ƙa'idodi, ƙarshen layin LF don rubutun rubutu, ainihin marubucin canonical            |
+| Fayil                                        | Manufar                                                                                         |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `.gitleaks.toml`                             | gitleaks dokokin binciken sirri da lissafin izini                                               |
+| `.trivyignore`                               | Abubuwan da aka yarda da haɗarin haɗari don duba hoton ganga                                    |
+| `.zizmor.yml`                                | zizmor GitHub Ayyukan tsaro-audit config                                                        |
+| `socket.yml`                                 | Saitin app na Socket.dev (hanyar yin watsi da ita; ba ƙofar CI ba)                              |
+| `sonar-project.properties`                   | SonarQube/SonarCloud project config                                                             |
+| `knip.json`                                  | Knip tsarin files/exports/deps da ba a yi amfani da shi ba (ciyar da `npm run check:dead-code`) |
+| `.size-limit.json`                           | Kasafin kudi masu girman daure                                                                  |
+| `.mergify.yml`                               | Haɗa saitin haɗa-kuɗin-jere-jere                                                                |
+| `.coderabbit.yaml`                           | CodeRabbit review config                                                                        |
+| `.cbmignore`                                 | Yi watsi da lissafin don codebase-memory-mcp code index                                         |
+| `.gitignore` / `.gitattributes` / `.mailmap` | Yi watsi da ƙa'idodi, ƙarshen layin LF don rubutun rubutu, ainihin marubucin canonical          |
 
 ### Samfuran muhalli, jihohi da ciyarwa
 
@@ -236,7 +236,7 @@ Kusan manyan manyan fayiloli 90 da kusan manyan manyan kayayyaki 90. Manyan kung
 | Database                     | `db/` — module modules, `migrations/`, `adapters/`, `repositories/`, `migrationRunner/`                             | [`src/lib/db/AGENTS.md`](../../src/lib/db/AGENTS.md), [DATABASE_GUIDE.md](../ops/DATABASE_GUIDE.md)                                            |
 | Amfani, ƙididdiga da ciyarwa | `usage/`, `quota/`, `spend/`                                                                                        | [QUOTA_SHARE.md](../routing/QUOTA_SHARE.md), [COST_TRACKING.md](../guides/COST_TRACKING.md)                                                    |
 | Masu bayarwa da samfuri      | `providers/`, `providerModels/`, `modelValidation/`, `catalog/`, `radar/`, `freeProxyProviders/`                    | [RADAR.md](../frameworks/RADAR.md), [MODEL-VALIDATION.md](../guides/MODEL-VALIDATION.md)                                                       |
-| OAuth and credentials        | `oauth/` (masu bayarwa/, ayyuka/, kayan aiki/), `zed-oauth/`, `copilot/`, `cursor/`, `credentialHealth/`            | `resolvePublicCred()` (doctar mai aiki, ba a yi aiki da jama'a ba)                                                                             |
+| OAuth and credentials        | `oauth/` (masu bayarwa/, ayyuka/, kayan aiki/), `zed-oauth/`, `copilot/`, `cursor/`, `credentialHealth/`            | `resolvePublicCred()` (doc na aiki, ba a yi aiki a bainar jama'a ba)                                                                           |
 | Tsaro da mulki               | `guardrails/`, `compliance/`, `pii/`, `security/`                                                                   | [GUARDRAILS.md](../security/GUARDRAILS.md), [COMPLIANCE.md](../security/COMPLIANCE.md)                                                         |
 | Siffofin wakili              | `a2a/`, `acp/`, `cloudAgent/`, `memory/`, `skills/`, `agentSkills/`                                                 | [AGENT_PROTOCOLS_GUIDE.md](../frameworks/AGENT_PROTOCOLS_GUIDE.md), [MEMORY.md](../frameworks/MEMORY.md), [SKILLS.md](../frameworks/SKILLS.md) |
 | Plugins da ayyuka            | `plugins/`, `services/` (masu shigar da sabis da mai kulawa)                                                        | [PLUGINS.md](../frameworks/PLUGINS.md), [EMBEDDED-SERVICES.md](../frameworks/EMBEDDED-SERVICES.md)                                             |
@@ -250,26 +250,26 @@ Kusan manyan manyan fayiloli 90 da kusan manyan manyan kayayyaki 90. Manyan kung
 
 Manyan kayayyaki masu daraja da ya kamata a sani:
 
-| Fayil                                                          | Manufar                                                                          |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `cacheLayer.ts`, `idempotencyLayer.ts`, `semanticCache.ts`     | Response caching da idempotency                                                  |
-| `webhookDispatcher.ts`                                         | Isar da ƙugiya mai sa hannun HMA                                                 |
-| `cloudflaredTunnel.ts`, `ngrokTunnel.ts`, `tailscaleTunnel.ts` | Manajojin rami                                                                   |
-| `tokenHealthCheck*.ts`, `tokenRefreshCircuit.ts`               | Binciken bayanan bayanan lafiya da sabunta kewaye                                |
-| `streamingPiiTransform.ts`, `streamingCredentialTransform.ts`  | Sanitizers amsa yawo                                                             |
-| `gracefulShutdown.ts`, `serverLifecycle.ts`                    | Tsari tsarin rayuwa                                                              |
-| `*.stub.ts`                                                    | Gine-ginen bayanan martaba da aka musanya su da laƙabi a cikin `next.config.mjs` |
+| Fayil                                                          | Manufar                                                                |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `cacheLayer.ts`, `idempotencyLayer.ts`, `semanticCache.ts`     | Response caching da idempotency                                        |
+| `webhookDispatcher.ts`                                         | Isar da ƙugiya mai sa hannun HMA                                       |
+| `cloudflaredTunnel.ts`, `ngrokTunnel.ts`, `tailscaleTunnel.ts` | Manajojin rami                                                         |
+| `tokenHealthCheck*.ts`, `tokenRefreshCircuit.ts`               | Binciken bayanan bayanan lafiya da sabunta kewaye                      |
+| `streamingPiiTransform.ts`, `streamingCredentialTransform.ts`  | Sanitizers amsa yawo                                                   |
+| `gracefulShutdown.ts`, `serverLifecycle.ts`                    | Tsari tsarin rayuwa                                                    |
+| `*.stub.ts`                                                    | Gine-ginen bayanan martaba da aka musanya su a cikin `next.config.mjs` |
 
 ### `src/lib/db/` — database
 
-| Hanya                 | Manufar                                                                                                                        |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `db/core.ts`          | `getDbInstance()` singleton (WAL journaling)                                                                                   |
-| `db/migrations/`      | An ƙidaya, ƙauran `.sql` masu ƙarfi (fayilolin 281 a lokacin rubutawa; lambar masu gadin `check-migration-numbering.mjs` )     |
-| `db/migrationRunner/` | Mai gudun hijira                                                                                                               |
-| `db/adapters/`        | adaftar direban SQLite (better-sqlite3, node:sqlite, bun:sqlite, sql.js)                                                       |
-| `db/repositories/`    | aiwatar da ma'ajiyar SQLite (combos, saitattun filin wasa, saiti na hanya)                                                     |
-| `db/<domain>.ts`      | Kimanin nau'ikan yanki guda 213 (masu samarwa, combos, apiKeys, saituna, amfani,…) — koyaushe suna shigo da waɗannan kai tsaye |
+| Hanya                 | Manufar                                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `db/core.ts`          | `getDbInstance()` singleton (WAL journaling)                                                                                    |
+| `db/migrations/`      | An ƙidaya, ƙauran `.sql` masu ƙarfi (fayiloli 281 a lokacin rubutawa; lambar masu gadin `check-migration-numbering.mjs` )       |
+| `db/migrationRunner/` | Mai gudun hijira                                                                                                                |
+| `db/adapters/`        | adaftar direban SQLite (better-sqlite3, node:sqlite, bun:sqlite, sql.js)                                                        |
+| `db/repositories/`    | aiwatar da ma'ajiyar SQLite (combos, saitattun filin wasa, saiti na hanya)                                                      |
+| `db/<domain>.ts`      | Kimanin nau'ikan yanki guda 213 (masu samarwa, combos, apiKeys, saituna, amfani,…) — koyaushe suna shigo da waɗannan kai tsaye. |
 
 ### `src/domain/`, `src/server/`, `src/shared/`
 

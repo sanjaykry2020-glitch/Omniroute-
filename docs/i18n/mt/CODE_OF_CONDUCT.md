@@ -64,7 +64,7 @@ rappreżentant maħtur f’avveniment online jew offline.
 
 Każijiet ta' mġieba abbużiva, ta' fastidju, jew mod ieħor inaċċettabbli jistgħu jiġu rrappurtati lill-mexxejja tal-komunità responsabbli għall-infurzar billi jinfetaħ konsulenza tas-sigurtà privata fuq
 <https://github.com/cheaper-inference/OmniRoute/security/advisories/new>
-jew billi tibgħat email lill-mantenitur fuq diegosouza.pw@outlook.com. Għal inċidenti sensittivi għas-sigurtà, ara [`SECURITY.md`](SECURITY.md). L-ilmenti kollha se jiġu riveduti u investigati fil-pront u b'mod ġust.
+jew billi tibgħat email lill-mantenitur fuq <diegosouza.pw@outlook.com>. Għal inċidenti sensittivi għas-sigurtà, ara [`SECURITY.md`](SECURITY.md). L-ilmenti kollha se jiġu riveduti u investigati fil-pront u b'mod ġust.
 
 Il-mexxejja kollha tal-komunità huma obbligati li jirrispettaw il-privatezza u s-sigurtà tar-reporter ta’ kwalunkwe inċident.
 
@@ -116,15 +116,13 @@ il-komunità.
 
 ## Attribuzzjoni
 
-Dan il-Kodiċi ta’ Kondotta huwa adattat mill-[Contributor Covenant][homepage],
-verżjoni 2.1, disponibbli fuq
-https://www.contributor-covenant.org/version/2/1/code_of_conduct.html.
+Dan il-Kodiċi ta' Kondotta huwa adattat miż- [Contributor Covenant][homepage], verżjoni 2.1, disponibbli fuq
+<https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
 
-Il-Linji Gwida dwar l-Impatt fuq il-Komunità ġew ispirati mill-[iskala ta’ infurzar tal-kodiċi ta’ kondotta ta’
-Mozilla](https://github.com/mozilla/diversity).
+Il-Linji Gwida tal-Impatt tal-Komunità kienu ispirati mis- [sellum tal-infurzar tal-kodiċi ta' kondotta ta' Mozilla](https://github.com/mozilla/diversity).
 
 [homepage]: https://www.contributor-covenant.org
 
-Għal tweġibiet għal mistoqsijiet komuni dwar dan il-kodiċi ta’ kondotta, ara l-FAQ fuq
-https://www.contributor-covenant.org/faq. It-traduzzjonijiet huma disponibbli fuq
-https://www.contributor-covenant.org/translations.
+Għal tweġibiet għal mistoqsijiet komuni dwar dan il-kodiċi ta’ kondotta, ara ż FAQ at
+<https://www.contributor-covenant.org/faq>. It-traduzzjonijiet huma disponibbli fuq
+<https://www.contributor-covenant.org/translations>.

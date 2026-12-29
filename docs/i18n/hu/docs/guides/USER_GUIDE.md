@@ -12,22 +12,22 @@ Teljes körű útmutató a szolgáltatók konfigurálásához, a kombinációk l
 
 ## Tartalomjegyzék
 
-- [Árak röviden](#-pricing-at-a-glance)
-- [Felhasználási esetek](#-use-cases)
-- [Szolgáltatók beállítása](#-provider-setup)
-- [CLI-integráció](#-cli-integration)
+- [Árképzés egy pillantással](#-pricing-at-a-glance)
+- [Használati esetek](#-use-cases)
+- [Szolgáltató beállítása](#-provider-setup)
+- [CLI integráció](#-cli-integration)
 - [Telepítés](#-deployment)
 - [Elérhető modellek](#-available-models)
 - [Speciális funkciók](#-advanced-features)
-- [Automatikus útválasztás (konfiguráció nélkül)](#-auto-routing-zero-config)
-- [MCP- és A2A-integráció](#-mcp--a2a-integration)
-- [Készségrendszer](#-skills-system)
-- [Memóriarendszer](#-memory-system)
-- [Webhookok](#-webhooks)
-- [Felhőalapú ügynökök](#-cloud-agents)
-- [Programozott kezelés](#-programmatic-management)
+- [Automatikus útválasztás (Zero-config)](#-auto-routing-zero-config)
+- [MCP és A2A integráció](#-mcp--a2a-integration)
+- [Skills System](#-skills-system)
+- [Memória rendszer](#-memory-system)
+- [Webhooks](#-webhooks)
+- [Felhőügynökök](#️-cloud-agents)
+- [Programozott menedzsment](#️-programmatic-management)
 - [Belső CLI](#-internal-cli)
-- [Asztali alkalmazás (Electron)](#-desktop-application-electron)
+- [Asztali alkalmazás (Electron)](#️-desktop-application-electron)
 
 ---
 
@@ -533,60 +533,60 @@ export npm_config_fund=false
 export npm_config_audit=false
 
 do_build() {
-	# Determine target CPU arch for node-gyp
-	local _gyp_arch
-	case "$XBPS_TARGET_MACHINE" in
-		aarch64*) _gyp_arch=arm64 ;;
-		armv7*|armv6*) _gyp_arch=arm ;;
-		i686*) _gyp_arch=ia32 ;;
-		*) _gyp_arch=x64 ;;
-	esac
+  # Determine target CPU arch for node-gyp
+  local _gyp_arch
+  case "$XBPS_TARGET_MACHINE" in
+    aarch64*) _gyp_arch=arm64 ;;
+    armv7*|armv6*) _gyp_arch=arm ;;
+    i686*) _gyp_arch=ia32 ;;
+    *) _gyp_arch=x64 ;;
+  esac
 
-	# 1) Install all deps – skip scripts
-	NODE_ENV=development npm ci --ignore-scripts
+  # 1) Install all deps – skip scripts
+  NODE_ENV=development npm ci --ignore-scripts
 
-	# 2) Build the Next.js standalone bundle
-	npm run build
+  # 2) Build the Next.js standalone bundle
+  npm run build
 
-	# 3) Copy static assets into standalone
-	cp -r .next/static .next/standalone/.next/static
-	[ -d public ] && cp -r public .next/standalone/public || true
+  # 3) Copy static assets into standalone
+  cp -r .next/static .next/standalone/.next/static
+  [ -d public ] && cp -r public .next/standalone/public || true
 
-	# 4) Compile better-sqlite3 native binding
-	local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
-	(cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
+  # 4) Compile better-sqlite3 native binding
+  local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
+  (cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
 
-	# 5) Place the compiled binding into the standalone bundle
-	local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
-	mkdir -p "$_bs3_release"
-	cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
+  # 5) Place the compiled binding into the standalone bundle
+  local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
+  mkdir -p "$_bs3_release"
+  cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
 
-	# 6) Remove arch-specific sharp bundles
-	rm -rf .next/standalone/node_modules/@img
+  # 6) Remove arch-specific sharp bundles
+  rm -rf .next/standalone/node_modules/@img
 
-	# 7) Copy pino runtime deps omitted by Next.js static analysis:
-	for _mod in pino-abstract-transport split2 process-warning; do
-		cp -r "node_modules/$_mod" .next/standalone/node_modules/
-	done
+  # 7) Copy pino runtime deps omitted by Next.js static analysis:
+  for _mod in pino-abstract-transport split2 process-warning; do
+    cp -r "node_modules/$_mod" .next/standalone/node_modules/
+  done
 }
 
 do_check() {
-	npm run test:unit
+  npm run test:unit
 }
 
 do_install() {
-	vmkdir usr/lib/omniroute/.next
-	vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
+  vmkdir usr/lib/omniroute/.next
+  vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
 
-	# Prevent removal of empty Next.js app router dirs by the post-install hook
-	for _d in \
-		.next/standalone/.next/server/app/dashboard \
-		.next/standalone/.next/server/app/dashboard/settings \
-		.next/standalone/.next/server/app/dashboard/providers; do
-		touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
-	done
+  # Prevent removal of empty Next.js app router dirs by the post-install hook
+  for _d in \
+    .next/standalone/.next/server/app/dashboard \
+    .next/standalone/.next/server/app/dashboard/settings \
+    .next/standalone/.next/server/app/dashboard/providers; do
+    touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
+  done
 
-	cat > "${WRKDIR}/omniroute" <<'EOF'
+  cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
 export PORT="${PORT:-20128}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
@@ -594,11 +594,11 @@ export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
 exec node /usr/lib/omniroute/.next/standalone/server.js "$@"
 EOF
-	vbin "${WRKDIR}/omniroute"
+  vbin "${WRKDIR}/omniroute"
 }
 
 post_install() {
-	vlicense LICENSE
+  vlicense LICENSE
 }
 ```
 
@@ -641,7 +641,7 @@ A környezeti változók teljes hivatkozását lásd a [README](../README.md).
 
 > Az alábbi lista `open-sse/config/providerRegistry.ts` 3.8.0-s verziójához készült. A felhőkatalógusok (Gemini, OpenRouter stb.) dinamikusan szinkronizálva — a teljes élő katalógus megnyitásához** Dashboard → Szolgáltatók → [szolgáltató] → Elérhető modellek** vagy hívja `GET /api/models/catalog`.
 >
-> Ha egy szolgáltató beépített listája elcsúszott, használja** Importálás a /models-ből** azon az oldalon (vagy engedélyezze** Automatikus szinkronizálás** ) az élő upstream katalógus letöltéséhez. Ezt a v3.8.50-ben ellenőriztük LLM7.io (`gemini-3.1-flash-lite`) és UncloseAI (`solidrust/Hermes-3-Llama-3.1-8B-AWQ`) esetén; A beporzások anonim hozzáférése az áramlás irányába korlátozva maradt ugyanazon teszt során.
+> Ha egy szolgáltató beépített listája elcsúszott, használja** Import a /models** azon az oldalon (vagy engedélyezze** Automatikus szinkronizálás** ) az élő upstream katalógus letöltéséhez. Ezt a v3.8.50-ben ellenőriztük LLM7.io (`gemini-3.1-flash-lite`) és UncloseAI (`solidrust/Hermes-3-Llama-3.1-8B-AWQ`) esetén; A beporzások anonim hozzáférése az áramlás irányába korlátozva maradt ugyanazon teszt során.
 
 **Claude kód (`cc/`)** — Pro/Max OAuth: `cc/claude-opus-4-8`, `cc/claude-opus-4-7`, `cc/claude-opus-4-6`, `cc/claude-opus-4-5-20251101`, `cc/claude-sonnet-4-6`, `cc/claude-sonnet-4-5-20250929`, `cc/claude-haiku-4-5-20251001`
 
@@ -683,9 +683,9 @@ A környezeti változók teljes hivatkozását lásd a [README](../README.md).
 
 **Ollama Cloud (`ollama-cloud/`)** : `ollama-cloud/deepseek-v4-pro`, `ollama-cloud/deepseek-v4-flash`, `ollama-cloud/kimi-k2.6`, `ollama-cloud/glm-5.1`, `ollama-cloud/minimax-m2.7`, `ollama-cloud/gemma4:31b`, `ollama-cloud/qwen3.5:397b`
 
-**Gemini (Google Cloud `gemini/`)** : Élőben szinkronizálva API kulcsonként Google — ből, nincs statikus lista. Csatlakoztasson egy kulcsot** Irányítópult → szolgáltatók** majd használd** Elérhető modellek** az aktuális katalógus importálásához (pl. `gemini/gemini-3-pro`, `gemini/gemini-3-flash`).
+**Gemini (Google Cloud `gemini/`)** : Élőben szinkronizált API kulcsonként Google — ből, nincs statikus lista. Csatlakoztasson egy kulcsot** Irányítópult → szolgáltatók** majd használd** Elérhető modellek** az aktuális katalógus importálásához (pl. `gemini/gemini-3-pro`, `gemini/gemini-3-flash`).
 
-#### Vertex AI alkalmazás alapértelmezett hitelesítő adataival
+### Vertex AI alkalmazás alapértelmezett hitelesítő adataival
 
 ADC alapértelmezés szerint ki van kapcsolva. Először állítsa be `OMNIROUTE_VERTEX_ADC=true` a szerveren: ez lehetővé teszi a kulcs nélküli Vertex kapcsolat számára, hogy a OmniRoute gazdagép saját Google Cloud identitását használja.
 
@@ -696,7 +696,7 @@ gcloud auth application-default login
 export GOOGLE_CLOUD_PROJECT=my-vertex-project
 ```
 
-Indítsa el OmniRoute ezzel a környezettel. In** Irányítópult → szolgáltatók** , add hozzá a** Vertex AI** vagy** Vertex AI Partners** kapcsolat. Hagyja üresen a hitelesítő adatok mezőt, írjon be egy Google Cloud project ID ha felül szeretné írni a kiszolgáló projektjét, és válasszon egy régiót. Az alapértelmezett régió a `us-central1`. Használat** Ellenőrzés** hogy megbizonyosodjon arról, hogy a szerver a mentés előtt szerezhet jogkivonatot.
+Indítsa el OmniRoute ezzel a környezettel. In** Irányítópult → szolgáltatók** , add hozzá a** Vertex AI** vagy** Vertex AI Partners** kapcsolat. Hagyja üresen a hitelesítési adatok mezőt, írjon be egy Google Cloud project ID ha felül szeretné írni a kiszolgáló projektjét, és válasszon egy régiót. Az alapértelmezett régió a `us-central1`. Használat** Ellenőrzés** hogy megbizonyosodjon arról, hogy a szerver a mentés előtt szerezhet tokent.
 
 A mellékelt API kulcs vagy a szolgáltatásfiók hitelesítő adatai élveznek elsőbbséget. Ha a mező üres, OmniRoute ellenőrzi `GOOGLE_APPLICATION_CREDENTIALS` -ben szolgáltatásfiókot vagy jogosult felhasználói JSON fájlt, majd a gcloud által létrehozott helyi ADC fájlt, majd a csatolt szolgáltatásfiókot Google Cloudon. Futtassa a gcloud programot, ahol a OmniRoute folyamat be tudja olvasni ADC fájlját. Távoli kiszolgáló vagy tároló esetén adja meg a hitelesítési adatokat abban a környezetben.
 
@@ -768,7 +768,7 @@ Ezek a billentyűk egy kapcsolat `providerSpecificData` jába kerülnek (példá
 
 - `toolNameMaxLength` (egész szám, 1–1024) — OpenAI chat-formátummal kompatibilis kapcsolatokhoz, amelyek átjárója elutasítja a hosszú eszközneveket. A hosszabb neveket rövid álnévként küldi el a rendszer, és visszaállítja a válaszban. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go és a Muse Code már több mint 64 karakterből álló álneveket tartalmaz beállítás nélkül. A kapcsolati érték lecseréli az Azure OpenAI / Azure AI Foundry alapértelmezett értékét (szigorúbb átjáró mögötti Azure-kapcsolat), és beállítja az egyéni kompatibilis csomópontok korlátját; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go és a Muse Code megtartja a rendszerleíró adatbázis korlátját, és figyelmen kívül hagyja azt.
 - `quotaEndpoint` — az átjáró quota/credits végpontja, olvassa el az irányítópult kvótasávját és a kvóta-tudatos útválasztást. OpenAI- és Anthropic-kompatibilis kapcsolatokon egyaránt működik; a teljes alakzat `open-sse/services/usage/openaiCompatible.ts` van dokumentálva.
-- `cache.cacheControlPassthrough`: állítsa `"openai-format"` -re, hogy a kliens `cache_control` jelölői megmaradjanak az OpenAI-formátumú kérésekben, az azokat elfogadó upstreameknél, mint például LiteLLM vagy az Anthropic-kompatibilis proxyk. Alapértelmezés szerint ki van kapcsolva. Az OpenAI-kompatibilis kapcsolatoknál a műszerfalon is megtalálható, mint** Gyorsítótár-vezérlési áthaladás** a Kapcsolat hozzáadása és szerkesztése párbeszédablakban. Ez a lehetőség önmagában nem elegendő. Vel** Kliens gyorsítótár vezérlése** automatikus (alapértelmezett) esetén a jelölők csak Claude kód kéréseinél maradnak meg, és csak akkor, ha a kapcsolat `cache.supportsPromptCaching` is `true` értékre állítja, mint az alábbi példában. Ha minden ügyfél számára szeretné megtartani őket, válasszon** Mindig Tartsa meg** helyette. `PUT` lecseréli az egész `cache` objektumot, ezért mindkét kulcsot el kell küldeni.
+- `cache.cacheControlPassthrough`: állítsa `"openai-format"` -re, hogy a kliens `cache_control` jelölői megmaradjanak az OpenAI-formátumú kérésekben, az azokat elfogadó upstreameknél, mint például LiteLLM vagy az Anthropic-kompatibilis proxyk. Alapértelmezés szerint ki van kapcsolva. Az OpenAI-kompatibilis kapcsolatoknál a műszerfalon is megtalálható, mint** Gyorsítótár-vezérlési áthaladás** a Kapcsolat hozzáadása és szerkesztése párbeszédablakban. Ez a lehetőség önmagában nem elegendő. Vel** Kliens gyorsítótár vezérlése** automatikus (alapértelmezett) esetén a jelölők csak Claude kód kéréseinél maradnak meg, és csak akkor, ha a kapcsolat `cache.supportsPromptCaching` is `true` értékre állítja, mint az alábbi példában. Ha azt szeretné, hogy minden ügyfél számára megmaradjanak, hagyja bekapcsolva az áthárítót, és állítsa be** Kliens gyorsítótár vezérlése** hogy** Mindig Tartsa meg** . `PUT` lecseréli az egész `cache` objektumot, ezért mindkét kulcsot el kell küldeni.
 
 ```json
 {
@@ -1050,7 +1050,7 @@ OmniRoute szolgáltatói szintű rugalmasságot valósít meg öt összetevőbő
 
 5. **Dóziskorlát automatikus észlelése** — Amikor a upstream szolgáltatók kifejezett várakozási ablakokat adnak vissza, ezek a tippek felülírják a helyi kapcsolat lehűlését, ha a beállítás engedélyezve van.
 
-**Profi tipp:** Használja a** Egészség** oldalon ellenőrizheti és visszaállíthatja az élő szolgáltatói megszakítókat egy kimaradás után. A Rugalmasság oldal csak a konfigurációt módosítja.
+**Pro tipp:** Használja a** Egészség** oldalon ellenőrizheti és visszaállíthatja az élő szolgáltatói megszakítókat egy kimaradás után. A Rugalmasság oldal csak a konfigurációt módosítja.
 
 ---
 
@@ -1096,10 +1096,10 @@ A beállítások oldala a következőbe van rendezve** 7 lap** az egyszerű navi
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Általános**   | Rendszertároló eszközök, alapértelmezett viselkedés, végponti alagút láthatósága                                                                                                            |
 | **Megjelenés**  | Témavezérlők (light/dark/system), oldalsáv láthatóság, panelkapcsolók Cloudflare/Tailscale/ngrok alagútkártyákhoz                                                                           |
-| **AI**          | Átgondolt költségvetés (passthrough / auto-strip / egyéni / adaptív — lásd [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), globális rendszerkérdés, gyorsítótár-statisztikák                  |
+| **AI**          | Átgondolt költségvetés (passthrough / auto-strip / egyéni / adaptív — lásd [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), globális rendszerkérdés, gyorsítótár-statisztika                   |
 | **Biztonság**   | Login/Password beállítások, IP hozzáférés-vezérlés, API hitelesítés `/models` hez, szolgáltató blokkolása, azonnali befecskendezési védelem                                                 |
 | **Útválasztás** | Globális útválasztási stratégia (Fill First / Round Robin / P2C / Random / Least Used / Cost Optimized), helyettesítő karakteres modellálnevek, tartalék láncok, kombinált alapértelmezések |
-| **Rugalmasság** | Várólista kérése, kapcsolat leállása, szolgáltatói megszakító konfigurációja és várakozás a lehűlésre                                                                                       |
+| **Rugalmasság** | Várólista kérése, kapcsolat leállása, szolgáltató megszakító konfigurációja és várakozás a lehűlésre                                                                                        |
 | **Fejlett**     | Globális proxykonfiguráció (HTTP/SOCKS5), szolgáltatónkénti proxy-felülbírálások                                                                                                            |
 
 Az Általános többé nem duplikálja a csak olvasható naplózási és gyorsítótári jegyzeteket. Az adatbázis-megőrzési és -optimalizálási beállítások `/api/settings/database` keresztül megmaradnak; a gyorsítótár kézi törlése `DELETE /api/cache` használja. A kérések és a proxy naplósorok sapkáit `CALL_LOGS_TABLE_MAX_ROWS` és `PROXY_LOGS_TABLE_MAX_ROWS` vezérli.
@@ -1142,10 +1142,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` a natív Deepgram útvonal, és ehhez Deepgram API kulcsra van szüksége. Ha csak OpenRouter van beállítva, használja `openrouter/deepgram/nova-3`.
+Az előtag kiválasztja a szolgáltatót. Ha az adott szolgáltatónak nincs kulcsa, a kérés az első csatlakoztatott szolgáltatóhoz érkezik, amelyik felsorolja ugyanazt a modellt, tehát `deepgram/nova-3` átmegy OpenRouter, ha csak OpenRouter van kulcsa.
 
 **Beszédből szöveggé (átírás)** szolgáltatók:
 
@@ -1212,7 +1212,7 @@ Hozzáférés a következőn keresztül** Irányítópult → Health** . Valós 
 | **Aláírás gyorsítótár**   | Deduplikációs gyorsítótár statisztikái (aktív kulcsok, találati arány) |
 | **Latencia telemetria**   | p50/p95/p99 késleltetési összesítés szolgáltatónként                   |
 
-**Profi tipp:** Az Egészség oldal 10 másodpercenként automatikusan frissül. Használja a megszakító kártyát annak azonosítására, hogy mely szolgáltatók tapasztaltak problémákat.
+**Pro tipp:** Az Egészség oldal 10 másodpercenként automatikusan frissül. Használja a megszakító kártyát annak azonosítására, hogy mely szolgáltatók tapasztaltak problémákat.
 
 ---
 
@@ -1247,19 +1247,19 @@ Az automatikus útválasztót [AUTO-COMBO.md](../routing/AUTO-COMBO.md) — rés
 
 ---
 
-## 🔌 MCP- és A2A-integráció
+## 🔌 MCP & A2A integráció
 
-Az OmniRoute egyszerre **MCP-kiszolgáló** (Model Context Protocol) és **A2A-kiszolgáló** (Agent-to-Agent JSON-RPC 2.0). Bármely MCP-kompatibilis IDE vagy ügynökkörnyezet közvetlenül meghívhatja az OmniRoute eszközeit — nincs szükség további burkolórétegre.
+OmniRoute is egy**MCP szerver** (Model Context Protocol) és an**A2A szerver** (Agent-to-Agent JSON-RPC 2.0). Bármely MCP-kompatibilis IDE vagy ügynök gazdagép közvetlenül hívhatja OmniRoute eszközöket — nincs szükség extra burkolóra.
 
-### MCP-átvitel
+### MCP szállít
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **Adatfolyamképes HTTP**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (a stdio használatát előnyben részesítő IDE-bővítményekhez)
+- **Streamálható HTTP** : `http://localhost:20128/api/mcp/stream`
+- **stdio** : `omniroute --mcp` (az stdio-t preferáló IDE beépülő modulokhoz)
 
-### A Claude Desktop csatlakoztatása
+### Csatlakoztassa Claude Desktopot
 
-Szerkessze a `~/Library/Application Support/Claude/claude_desktop_config.json` fájlt (macOS), illetve az ennek megfelelő fájlt Windows/Linux rendszeren:
+Szerkessze `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) vagy annak megfelelőjét Windows/Linux n :
 
 ```json
 {
@@ -1272,13 +1272,13 @@ Szerkessze a `~/Library/Application Support/Claude/claude_desktop_config.json` f
 }
 ```
 
-### A Cursor / Continue / VS Code MCP csatlakoztatása
+### Csatlakoztassa Cursor / Folytatás / VS MCP kódot
 
-Használja a `http://localhost:20128/api/mcp/sse` SSE URL-t és az **Irányítópult → API-kulcsok** menüpontban létrehozott Bearer API-kulcsot.
+Használja a SSE URL `http://localhost:20128/api/mcp/sse` és a Bearer API kulcsot, amelyet generált** Műszerfal → API Keys** .
 
-### Hatókörök
+### Hatókör
 
-Az MCP jelenleg 32 elnevezett hatókört definiál. Minden Bearer-kulcs meghatározott hatókörökre korlátozható — a hiteles hatókör- és eszközleltárért tekintse meg az [MCP-SERVER.md](../frameworks/MCP-SERVER.md), a JSON-RPC-sémáért pedig az [A2A-SERVER.md](../frameworks/A2A-SERVER.md) dokumentumot.
+MCP megnevezett hatóköröket határoz meg. Minden hordozókulcs meghatározott hatókörre korlátozható. — lásd [MCP-SERVER.md](../frameworks/MCP-SERVER.md) a mérvadó hatókört és eszközleltárt, valamint [A2A-SERVER.md](../frameworks/A2A-SERVER.md) a JSON-RPC sémát.
 
 ---
 

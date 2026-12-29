@@ -4,182 +4,182 @@
 
 ---
 
-Il-fornituri Web Cookie jippermettu lil OmniRoute juża servizz tal-IA permezz tas-sessjoni eżistenti tal-brawżer tiegħek minflok API key. Huma utli meta diġà jkollok aċċess għal servizz permezz tas-sit web tiegħu u tkun trid li OmniRoute juża l-istess sessjoni awtentikata.
+Fornituri tal-Web Cookies iħallu lil OmniRoute juża servizz AI permezz tas-sessjoni eżistenti tal-browser tiegħek minflok ċavetta API. Huma utli meta diġà għandek aċċess għal servizz permezz tal-websajt tagħha u trid OmniRoute juża l-istess sessjoni awtentikata.
 
-B’differenza mill-fornituri b’API key, il-fornituri Web Cookie jawtentikaw billi jużaw il-kredenzjali li l-brawżer tiegħek jibgħat lis-sit web.
+B'differenza mill-fornituri taċ-ċavetta API, il-fornituri tal-Web Cookies jawtentikaw billi jużaw il-kredenzjali li l-browser tiegħek jibgħat lill-websajt.
 
 ---
 
-# Qabel Tibda
+## Qabel Tibda
 
-> **Importanti:** Dejjem ikkopja l-kredenzjali minn **talba attiva tan-network**, u **mhux** mill-ħażna tal-cookies tal-brawżer tiegħek.
+> **Importanti:** Dejjem ikkopja kredenzjali minn a** talba għan-netwerk live** ,** le** mill-ħażna tal-cookies tal-browser tiegħek.
 
-Ħafna problemi ta’ awtentikazzjoni jiġu kkawżati mill-ikkupjar tal-cookies mill-post żbaljat.
+Ħafna kwistjonijiet ta' awtentikazzjoni huma kkawżati mill-ikkupjar tal-cookies mill-post ħażin.
 
-## Tikkopjax mill-Ħażna tal-Cookies
+### Do NOT kopja minn Cookie Storage
 
-Il-biċċa l-kbira tal-brawżers juru l-cookies maħżuna permezz ta’:
+Ħafna mill-browsers jesponu cookies maħżuna permezz ta’:
 
 ```
 DevTools
-→ Applikazzjoni (jew Ħażna)
+→ Application (or Storage)
 → Cookies
 ```
 
 Għalkemm dawn il-cookies jidhru korretti, jistgħu jkunu:
 
-- skaduti
-- mhux kompluti
-- neqsin minn cookies li jintbagħtu biss ma’ talbiet awtentikati
+- friska
+- mhux kompluta
+- cookies neqsin mibgħuta biss fuq talbiet awtentikati
 
-L-użu ta’ dawn il-valuri jista’ jikkawża fallimenti fl-awtentikazzjoni anke jekk jidhru validi.
+L-użu ta' dawn il-valuri jista' jikkawża fallimenti ta' awtentikazzjoni anki jekk jidhru validi.
 
-## Ikkopja minn Talba Attiva
+### Kopja minn Talba Ħaj
 
-Minflok, uża l-cookies minn talba li rnexxiet:
+Minflok, uża l-cookies minn talba b'suċċess:
 
 ```
 DevTools
 → Network
-→ Aġġorna l-paġna
-→ Iftaħ talba ta’ chat jew konverżazzjoni
-→ Headers tat-Talba
+→ Refresh the page
+→ Open a chat or conversation request
+→ Request Headers
 → Cookie
 ```
 
-Il-header tat-talba `Cookie` fih l-informazzjoni eżatta tal-awtentikazzjoni li l-brawżer tiegħek uża b’suċċess.
+L-intestatura tat-talba `Cookie` fiha l-informazzjoni eżatta ta’ awtentikazzjoni li l-browser tiegħek uża b’suċċess.
 
-Għall-biċċa l-kbira tal-fornituri Web Cookie, dan huwa l-valur li għandu jitwaħħal f’OmniRoute.
+Għall-biċċa l-kbira tal-fornituri tal-Web Cookie, dan huwa l-valur li għandu jiġi pasted OmniRoute.
 
 ---
 
-# Konfigurazzjoni Ġenerali
+## Setup Ġenerali
 
-Il-proċess ta’ konfigurazzjoni huwa l-istess għall-biċċa l-kbira tal-fornituri Web Cookie.
+Il-proċess tas-setup huwa l-istess għal ħafna mill-fornituri tal-Web Cookie.
 
-1. Idħol fis-sit web tal-fornitur.
-2. Iftaħ l-Għodod tal-Iżviluppatur tal-brawżer.
-3. Iftaħ it-tab **Network**.
+1. Idħol fil-websajt tal-fornitur.
+2. Iftaħ l-Għodod tal-Iżviluppatur tal-browser.
+3. Iftaħ il-** Netwerk** tab.
 4. Aġġorna l-paġna.
-5. Iftaħ talba awtentikata ta’ chat jew konverżazzjoni.
+5. Iftaħ talba għal chat jew konverżazzjoni awtentikata.
 6. Ikkopja l-kredenzjali ta’ awtentikazzjoni meħtieġa.
-7. Iftaħ OmniRoute.
-8. Mur f’**Fornituri → Żid Fornitur**.
-9. Agħżel il-fornitur Web Cookie tiegħek.
-10. Waħħal il-kredenzjali.
-11. Ikklikkja **Ittestja l-Konnessjoni**.
-12. Issejvja l-fornitur.
+7. Open OmniRoute.
+8. Mur fuq** Providers → Żid Provider** .
+9. Agħżel il-fornitur tal-Web Cookie tiegħek.
+10. Paste l-kredenzjali.
+11. Ikklikkja** Konnessjoni tat-Test** .
+12. Salv il-fornitur.
 
-Il-kredenzjali eżatti meħtieġa jiddependu mill-fornitur.
-
----
-
-# Formati tal-Kredenzjali tal-Fornituri
-
-Siti web differenti jaħżnu l-awtentikazzjoni b’modi differenti. Xi wħud jeħtieġu biss cookies, filwaqt li oħrajn jistgħu jeħtieġu headers jew tokens addizzjonali.
-
-| Fornitur                        | Format tal-Kredenzjali        | Gwida tal-Fornitur               |
-| ------------------------------- | ----------------------------- | -------------------------------- |
-| Claude Web                      | Header sħiħ tat-talba Cookie  | `docs/providers/CLAUDE_WEB.md`   |
-| ChatGPT Web (Codex)             | Header sħiħ Cookie            | `docs/providers/CHATGPT_WEB.md`  |
-| Gemini Web                      | _(ivverifika)_                |                                  |
-| Copilot Web                     | _(ivverifika)_                | `docs/providers/COPILOT-M365.md` |
-| Microsoft 365 Copilot (BizChat) | WS access_token + chathubPath | `docs/providers/COPILOT-M365.md` |
-| Grok Web                        | _(ivverifika)_                |                                  |
-| ...                             | ...                           | ...                              |
-
-> Aġġorna din it-tabella hekk kif jiżdiedu fornituri Web Cookie ġodda jew il-fornituri eżistenti jibdlu r-rekwiżiti tal-awtentikazzjoni tagħhom.
-
-## NoTrack (notrack-web)
-
-NoTrack ([notrack.ai](https://notrack.ai)) hija pjattaforma taċ-chat bla ħlas għall-konsumaturi li ma teħtieġx reġistrazzjoni — is-sessjoni tinħoloq b’mod anonimu fl-ewwel żjara u tinżamm permezz ta’ tliet cookies: `uid`, `si_usr_id`, u `si_ses_id`. OmniRoute jipprokura l-istess endpoint `/api/dispatch` permezz ta’ ID wieħed tal-mudell (`notrack-c`, alias `ntw`).
-
-### Passi biex tikkonnettja
-
-1. Iftaħ [notrack.ai](https://notrack.ai) fil-browser tiegħek u ħalli l-cookie tas-sessjoni anonima tiġi ssettjata.
-2. Iftaħ **DevTools → Network**, aġġorna l-paġna, u kklikkja kwalunkwe talba `/api`.
-3. F’**Request Headers**, ikkopja l-valur sħiħ tal-header `Cookie`.
-4. F’OmniRoute, mur f’**Providers → Add Provider → NoTrack Web (Bla Ħlas)**.
-5. Waħħal is-sekwenza tal-cookie fil-field `apiKey` u agħfas **Save**.
-
-OmniRoute jestratta `uid`, `si_usr_id`, u `si_ses_id` mis-sekwenza mwaħħla u jerġa’ jibni header `Cookie` nadif b’dawk il-pari biss — flimkien ma’ `nt_session` (it-token `ntk_…` issettjat għall-kontijiet illoggjati) meta jkun preżenti. Jekk xi wieħed mit-tlieta jkun nieqes, is-sekwenza mhux ipproċessata li tkun twaħħlet tintbagħat mingħajr tibdil sabiex l-operaturi jkunu jistgħu jesperimentaw b’formati alternattivi.
-
-### IDs tal-mudelli
-
-| ID tal-mudell | Isem muri | Noti                                                       |
-| ------------- | --------- | ---------------------------------------------------------- |
-| `notrack-c`   | NoTrack C | Default — il-mudell tad-dispaċċ upstream `C`.              |
-| `C`           | NoTrack C | Alias għal `notrack-c` (kodiċi mhux ipproċessat upstream). |
-| `notrack`     | NoTrack C | Alias għal `notrack-c`.                                    |
-| `ntw`         | NoTrack C | Alias qasir għal `notrack-c`.                              |
-
-L-erba’ IDs tal-mudelli kollha jimmappjaw għall-istess mudell tad-dispaċċ upstream (`C`).
-
-### Għażliet tat-talba
-
-L-eżekutur jaċċetta dawn il-fields fakultattivi fil-body tat-talba:
-
-| Field tal-body        | Default | Għan                                                                            |
-| --------------------- | ------- | ------------------------------------------------------------------------------- |
-| `notrack_mode`        | `usual` | Modalità tad-dispaċċ (sekwenza b’format liberu; l-upstream jaċċetta `usual`, …) |
-| `notrack_max_turns`   | `6`     | Għadd ta’ dawriet interni li l-upstream jista’ jagħmel qabel iwieġeb.           |
-| `notrack_chat_id`     | `null`  | Kompli chat upstream eżistenti (ħallih barra għal chat ġdid).                   |
-| `notrack_attachments` | `[]`    | Array li jgħaddi direttament id-deskritturi tal-annessi upstream.               |
-| `notrack_regenerate`  | `false` | Issettja `true` biex titlob tweġiba ġġenerata mill-ġdid għad-dawra preċedenti.  |
-
-### Kapaċitajiet
-
-- **Kompletamenti taċ-chat bi streaming u mingħajru**.
-- **Sejħiet tal-għodod** — issettja `tools: [...]` fit-talba; l-eżekutur jisserjalizzahom f’kuntratt envelope għas-sejħiet tal-għodod u jipparsja t-tweġibiet tal-mudell lura f’`tool_calls` ta’ OpenAI.
-- **`response_format`** — `json_object` u `json_schema` huma appoġġjati. L-eżekutur jestratta l-ewwel oġġett JSON mit-tweġiba tal-mudell u jikkonvertih f’sekwenza qabel jirritornah.
-- **Ħjiel tar-raġunament** — l-eżekutur joħroġ delta `reasoning` meta l-upstream jibgħat event `thinking`.
-
-### Limitazzjonijiet
-
-- L-upstream jinforza kwoti għall-użu anonimu — meta dawn jinqabżu, l-eżekutur jirritorna 429 b’messaġġ ċar.
-- L-IDs kollha tal-mudelli jirriżolvu għall-istess mudell tad-dispaċċ upstream; ma hemm l-ebda swiċċ għal kull mudell.
-- L-eżekutur ma jsejjaħx l-endpoint `/api/chats` tal-upstream, għalhekk l-istorja taċ-chat / is-sessjonijiet ma jiġux ġestiti awtomatikament. Uża `notrack_chat_id` biex tkompli chat upstream eżistenti.
+Il-kredenzjali eżatti meħtieġa jiddependu fuq il-fornitur.
 
 ---
 
-# X’Jistgħu u X’Ma Jistgħux Jagħmlu l-Fornituri tal-Web Cookies
+## Formati tal-Kredenzjali tal-Fornitur
 
-Il-fornituri tal-Web Cookies jerġgħu jużaw l-interfaċċa taċ-chat ta’ sit web. Huma **ma** jipprovdux l-istess kapaċitajiet bħall-APIs uffiċjali.
+Websajts differenti jaħżnu l-awtentikazzjoni b'mod differenti. Xi wħud jeħtieġu biss cookies, filwaqt li oħrajn jistgħu jeħtieġu headers jew tokens addizzjonali.
 
-## Appoġġjat
+| Fornitur                        | Format tal-Kredenzjali             | Gwida għall-Fornitur             |
+| ------------------------------- | ---------------------------------- | -------------------------------- |
+| Claude Web                      | Header sħiħ tat-talba għall-Cookie | `docs/providers/CLAUDE_WEB.md`   |
+| ChatGPT Web (Codex)             | Header sħiħ tal-Cookie             | `docs/providers/CHATGPT_WEB.md`  |
+| Gemini Web                      | _(vverifika)_                      |                                  |
+| Copilot Web                     | _(vverifika)_                      | `docs/providers/COPILOT-M365.md` |
+| Microsoft 365 Copilot (BizChat) | WS access_token + chathubPath      | `docs/providers/COPILOT-M365.md` |
+| Grok Web                        | _(vverifika)_                      |                                  |
+| ...                             | ...                                | ...                              |
+
+> Aġġorna din it-tabella hekk kif jiżdiedu fornituri ġodda tal-Web Cookies jew fornituri eżistenti jbiddlu r-rekwiżiti tal-awtentikazzjoni tagħhom.
+
+### NoTrack (notrack-web)
+
+NoTrack ( [notrack.ai](https://notrack.ai) ) hija pjattaforma ta' chat b'xejn għall-konsumatur mingħajr ebda reġistrazzjoni meħtieġa — is-sessjoni tinħoloq b'mod anonimu fl-ewwel żjara u tippersisti permezz ta' tliet cookies: `uid`, `si_usr_id`, u `si_ses_id`. OmniRoute jipproduċi l-istess endpoint `/api/dispatch` permezz ta' id mudell wieħed (`notrack-c`, alias `ntw`).
+
+#### Passi biex tgħaqqad
+
+1. Iftaħ [notrack.ai](https://notrack.ai) fil-browser tiegħek u ħalli l-cookie tas-sessjoni anonima tiġi stabbilita.
+2. Miftuħa**DevTools → Network** , aġġorna l-paġna, u kklikkja kwalunkwe talba `/api`.
+3. Fil** Talba Headers** , ikkopja l-valur sħiħ tal-header `Cookie`.
+4. OmniRoute, mur** Fornituri → Żid Fornitur → NoTrack Web (Ħieles)** .
+5. Paste l-sekwenza tal-cookie fil-qasam `apiKey` u** Ħlief** .
+
+OmniRoute estratti `uid`, `si_usr_id`, u `si_ses_id` mis-sekwenza pasted u jibni mill-ġdid header `Cookie` nadif b'dawk il-pari biss — flimkien ma `nt_session` (it-token `ntk_…` stabbilit għal kontijiet illoggjati) meta preżenti. Jekk xi waħda mit-tlieta tkun nieqsa, is-sekwenza pasted mhux maħduma tintbagħat mhux mibdula sabiex l-operaturi jkunu jistgħu jesperimentaw b'forom alternattivi.
+
+#### Mudell ids
+
+| Mudell id   | Isem tal-wiri | Noti                                                              |
+| ----------- | ------------- | ----------------------------------------------------------------- |
+| `notrack-c` | NoTrack C     | Default — il-mudell tad-dispaċċ upstream `C`.                     |
+| `C`         | NoTrack C     | Alias għal `notrack-c` (kodiċi tad-dispaċċ upstream mhux maħdum). |
+| `notrack`   | NoTrack C     | Alias for `notrack-c`.                                            |
+| `ntw`       | NoTrack C     | Short alias for `notrack-c`.                                      |
+
+L-erba' ids tal-mudelli kollha mapep għall-istess mudell ta' dispaċċ upstream (`C`).
+
+#### Talba għażliet
+
+L-eżekutur jaċċetta dawn l-oqsma fakultattivi fuq il-korp tat-talba:
+
+| Qasam tal-ġisem       | Default | Għan                                                                        |
+| --------------------- | ------- | --------------------------------------------------------------------------- |
+| `notrack_mode`        | `usual` | Mod tad-dispaċċ (sekwenza ta' forma ħielsa; l-upstream jaċċetta `usual`, …) |
+| `notrack_max_turns`   | `6`     | Numru ta' dawriet interni li l-upstream jista' jieħu qabel ma jwieġeb.      |
+| `notrack_chat_id`     | `null`  | Ibda chat upstream eżistenti (oqgħod barra għal chat ġdid).                 |
+| `notrack_attachments` | `[]`    | Array pass-through ta' deskritturi ta' sekwestru upstream.                  |
+| `notrack_regenerate`  | `false` | Issettja `true` biex titlob risposta riġenerata għad-dawra preċedenti.      |
+
+#### Kapaċitajiet
+
+- **Streaming u non-streaming** tlestija taċ-chat.
+- **Sejħa tal-għodda** — sett `tools: [...]` fuq it-talba; l-eżekutur serjaliseshom f'kuntratt ta' pakkett ta' għodda ta' sejħa u jeżamina t-tweġibiet tal-mudell lura OpenAI `tool_calls`.
+- **`response_format`** — `json_object` u `json_schema` huma appoġġjati. L-eżekutur jiġbed l-ewwel oġġett JSON mit-tweġiba tal-mudell u jissikkah qabel ma jirritorna.
+- **Ħjiel tar-raġunament** — l-eżekutur jarmi `reasoning` delta meta l-upstream jibgħat avveniment `thinking`.
+
+#### Limitazzjonijiet
+
+- L-upstream jinforza kwoti ta 'użu anonimi — meta tħawwad, l-eżekutur joħroġ 429 b'messaġġ amikevoli.
+- L-ids tal-mudelli kollha jirrisolvu għall-istess mudell ta' dispaċċ upstream; m'hemm l-ebda swiċċ għal kull mudell.
+- L-eżekutur ma jsejjaħx l-endpoint `/api/chats` upstream, għalhekk l-istorja / is-sessjonijiet taċ-chat mhumiex ġestiti awtomatikament. Uża `notrack_chat_id` biex terġa' tibda chat upstream eżistenti.
+
+---
+
+## X'Jistgħu u X'Ma jistgħux jagħmlu l-Fornituri tal-Cookie tal-Web
+
+Fornituri tal-Web Cookies jerġgħu jużaw l-interface taċ-chat ta’ websajt. Huma jagħmlu** le** jipprovdu l-istess kapaċitajiet bħaż APIs uffiċjali.
+
+### Appoġġjati
 
 - Awtentika billi tuża s-sessjoni eżistenti tal-browser tiegħek
-- Aċċessa l-mudelli disponibbli permezz tal-kont tiegħek
-- Irċievi t-tweġibiet taċ-chat b'mod kontinwu
-- Ebda ċavetta tal-API mhi meħtieġa
+- Aċċessa mudelli disponibbli permezz tal-kont tiegħek
+- Stream tweġibiet chat
+- Ebda ċavetta API meħtieġa
 
-## Mhux Appoġġjat
+### Mhux Appoġġjata
 
-- Sejħiet ta' funzjonijiet
-- Sejħiet ta' għodod
+- Sejħa tal-funzjoni
+- Sejħa tal-għodda
 - Editjar awtomatiku tal-fajls
-- Flussi tax-xogħol aġentiċi tal-IDE
-- Karatteristiċi disponibbli biss permezz tal-API
+- Flussi tax-xogħol IDE aġenti
+- Karatteristiċi tal-API biss
 
-Din hija mġiba mistennija u **mhijiex** bug.
+Din hija mġiba mistennija u hija** le** bug.
 
-Jekk teħtieġ l-eżekuzzjoni ta' għodod, l-editjar awtomatiku tal-fajls, jew flussi tax-xogħol aġentiċi oħra, uża **fornitur b'ċavetta tal-API** minflok fornitur tal-Web Cookie.
-
----
-
-# Riżerva dwar il-Validazzjoni
-
-**Test Connection** li jirnexxi jew validazzjoni tal-cookie li tirnexxi jivverifikaw biss li l-kredenzjali pprovduti jidhru li huma fil-format mistenni.
-
-Sakemm tissolva l-Issue #7857, validazzjoni li tirnexxi **ma tiggarantix** li l-fornitur se jawtentika b'suċċess.
-
-Jekk l-awtentikazzjoni tibqa' tfalli, ivverifika li kkupjajt il-kredenzjali minn talba attiva tan-network u mhux mill-ħażna tal-cookies tal-browser.
+Jekk għandek bżonn eżekuzzjoni tal-għodda, editjar awtomatiku tal-fajls, jew flussi tax-xogħol tal-aġenti oħra, uża an** Fornitur taċ-ċavetta API** minflok fornitur tal-Web Cookie.
 
 ---
 
-# Soluzzjoni tal-Problemi
+## Avviż ta' Validazzjoni
 
-## L-Awtentikazzjoni Tfalli
+A suċċess** Konnessjoni tat-Test** jew il-validazzjoni tal-cookie tivverifika biss li l-kredenzjali forniti jidhru li huma fil-format mistenni.
+
+Sakemm il-Kwistjoni #7857 tiġi solvuta, validazzjoni b'suċċess** ma jiggarantixxix** li l-fornitur se jawtentika b'suċċess.
+
+Jekk l-awtentikazzjoni xorta tfalli, ivverifika li kkupjajt il-kredenzjali minn talba ta' netwerk dirett aktar milli ħażna ta' cookie tal-browser.
+
+---
+
+## Issolvi l-problemi
+
+### L-Awtentikazzjoni Tfalli
 
 Ivverifika li l-kredenzjali ġew ikkupjati minn:
 
@@ -189,7 +189,7 @@ Network
 → Cookie
 ```
 
-u **mhux** minn:
+u** le** minn:
 
 ```
 Application
@@ -198,57 +198,57 @@ Application
 
 ---
 
-## Il-Cookie Taħdem fil-Browser iżda Mhux f'OmniRoute
+### Il-cookie Jahdem fil-Browser imma Mhux OmniRoute
 
 Xi fornituri jinkludu cookies li jintbagħtu biss waqt talbiet awtentikati.
 
-Erġa' kkopja l-kredenzjali minn talba ġdida tan-network wara li tkun ftaħt konverżazzjoni b'suċċess.
+Ikkopja mill-ġdid il-kredenzjali minn talba ġdida tan-netwerk wara li tiftaħ konverżazzjoni b'suċċess.
 
 ---
 
-## Is-Sessjoni Skadiet
+### Sessjoni Skaduta
 
-Il-fornituri tal-Web Cookie jużaw is-sessjoni eżistenti tal-browser tiegħek.
+Fornituri tal-Web Cookies jużaw is-sessjoni eżistenti tal-browser tiegħek.
 
-Jekk is-sessjoni tal-browser tiegħek tiskadi jew toħroġ mill-kont, trid tikkopja sett ġdid ta' kredenzjali. Biex tawtomatizza t-tiġdid tal-cookie għal fornituri tal-web appoġġjati, ara l-għodda anċillari [Browser Session Sync Extension](../guides/SESSION-SYNC-EXTENSION.md).
-
----
-
-## Test Connection Jirnexxi iżda t-Talbiet Ifallu
-
-Sakemm tissolva l-Issue #7857, validazzjoni li tirnexxi ma tiggarantix li t-talba ta' awtentikazzjoni se tirnexxi.
-
-Erġa' kkopja l-kredenzjali tiegħek minn talba awtentikata ġdida qabel tkompli ssolvi l-problemi.
+Jekk is-sessjoni tal-brawżer tiegħek tiskadi jew tislet, trid tikkopja sett ġdid ta' kredenzjali. Biex awtomat it-tiġdid tal-cookies għal fornituri tal-web appoġġjati, ara l-għodda ta' kumpann ta' [Estensjoni tas-Sinkronizzazzjoni tas-Sessjoni tal-Browser](../guides/SESSION-SYNC-EXTENSION.md).
 
 ---
 
-## ChatGPT Web Ifalli B' "Unsupported ChatGPT integrity dependency"
+### Il-Konnessjoni tat-Test Għadda iżda It-Talbiet Ma Jfallu
+
+Sakemm il-Kwistjoni #7857 tiġi solvuta, il-validazzjoni li tgħaddi ma tiggarantixxix li t-talba għall-awtentikazzjoni tirnexxi.
+
+Ikkopja mill-ġdid il-kredenzjali tiegħek minn talba awtentikata ġdida qabel issolvi aktar problemi.
+
+---
+
+### ChatGPT Web Falls B'"Dipendenza tal-integrità ChatGPT mhux appoġġjata"
 
 ```
 [502] ChatGPT Web first-party bridge module failed to load:
 pageerror: Unsupported ChatGPT integrity dependency: DD
 ```
 
-Il-kredenzjali huma tajbin — dak l-iżball ġej mill-bridge, mhux mis-sessjoni. chatgpt.com jassenja l-IDs tal-moduli tiegħu għal kull deployment, u l-bridge kien jiffissa l-ID tal-helper Sentinel li joħloq, għalhekk rebuild ta' chatgpt.com li biddel l-isem tal-helper kisser kull tentattiv filwaqt li l-cookie baqgħet valida. L-awtorizzazzjoni mill-ġdid tal-konnessjoni ma tistax issolviha.
+Il-kredenzjali hija multa — dak l-iżball ġej mill-pont, mhux mis-sessjoni. chatgpt.com jassenja l-ids tal-modulu tiegħu għal kull skjerament, u l-pont użat biex jgħaqqad l-id tal-helper Sentinel li jestanzia, għalhekk chatgpt.com rebuild li semmiet mill-ġdid lill-helper kiser kull dawra waqt li l-cookie baqgħet valida. L-awtorizzazzjoni mill-ġdid tal-konnessjoni ma tistax tiffissaha.
 
-Builds li jirriżolvu l-modulu permezz tar-runtime tal-paġna stess ma jiffissaw l-ebda ID u ma jiltaqgħux ma' din il-problema. Jekk tara l-iżball, aġġorna OmniRoute u erġa' wettaq il-verifika tal-konnessjoni.
+Bini li jsolvi l-modulu permezz tal-pin runtime tal-paġna stess l-ebda id u ma jolqotx dan. Jekk tara l-iżball, aġġorna OmniRoute u erġa' wettaq il-kontroll tal-konnessjoni.
 
 ---
 
-# Eżempju ta' Fornitur
+## Eżempju tal-Fornitur
 
-Għal gwida kompluta speċifika għal fornitur, ara:
+Għal walkthrough komplut speċifiku għall-fornitur, ara:
 
 - **Claude Web** — `docs/providers/CLAUDE_WEB.md`
 
-Il-gwida ta' Claude Web turi l-proċess sħiħ tal-konfigurazzjoni għal fornitur tal-Web Cookie u sservi bħala l-implimentazzjoni ta' referenza.
+Il-gwida tal-Web Claude turi l-proċess sħiħ ta’ setup għal fornitur tal-Web Cookie u sservi bħala l-implimentazzjoni ta’ referenza.
 
 ---
 
-# L-Aħjar Prattiki
+## L-Aħjar Prattiki
 
-- Ikkopja l-kredenzjali minn talba awtentikata ġdida.
+- Ikkopja kredenzjali minn talba ġdida awtentikata.
 - Evita li terġa' tuża cookies qodma.
 - Żomm is-sessjoni tal-browser tiegħek attiva waqt li tuża fornituri tal-Web Cookie.
 - Ittratta l-cookies ikkupjati bħala kredenzjali sensittivi.
-- Uża fornituri b'ċavetta tal-API meta jkollok bżonn sejħiet ta' funzjonijiet jew flussi tax-xogħol aġentiċi.
+- Uża fornituri taċ-ċavetta API meta jkollok bżonn ta' sejħa tal-funzjonijiet jew flussi tax-xogħol tal-aġenti.

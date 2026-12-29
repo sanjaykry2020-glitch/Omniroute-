@@ -221,14 +221,17 @@ Sen merkitsemät tiedostot ovat osia ilmoitetuista avoimen lähdekoodin riippuvu
 **Mitä tehdä:**
 
 1. **Vahvista ensin lataus** (sulkee pois peukaloidun tiedoston). Jokainen julkaisu julkaisee `latest.yml`, jonka `sha512` kenttä (base64) kattaa `OmniRoute.Setup.<version>.exe` asennusohjelman. PowerShell:ssä asennusohjelman sisältävästä kansiosta:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Tulosteen on vastattava `latest.yml` → `sha512`. Jos ei, poista tiedosto ja lataa se uudelleen vain [GitHub -julkaisusivulta](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Palauta + -sulkeminen** — palauta palautetut kohteet karanteenista ja lisää `%LOCALAPPDATA%\Programs\OmniRoute` n poissulkeminen (Kaspersky → Settings → Threats and Exclusions), asenna sitten uudelleen.
-3. **Ilmoita väärästä positiivisesta** — <https://opentip.kaspersky.com/>. Käyttäjien lähettämät FP -raportit nopeuttavat todellakin sallittujen luetteloon lisäämistä.
+3. **Ilmoita väärästä positiivisesta** — <https://opentip.kaspersky.com/>. Käyttäjien lähettämät FP -raportit todella nopeuttavat sallittujen luettelon lisäämistä.
 
 ---
 
@@ -249,13 +252,15 @@ Sen merkitsemät tiedostot ovat osia ilmoitetuista avoimen lähdekoodin riippuvu
 **Korjata:**
 
 1. Asenna tuettu Node.js LTS -julkaisu (suositus: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Tarkista versiosi: `node --version` pitäisi näyttää `v24.0.0` tai uudempi 24.x LTS -rivillä
 3. Asenna uudelleen OmniRoute: `npm install -g omniroute`
-4. Käynnistä uudelleen: `omniroute`
+4. Uudelleenkäynnistys: `omniroute`
 
 > **Tuetut suojatut versiot:** `>=22.22.2 <23` tai `>=24.0.0 <27`. Node.js 24.x LTS (Krypton) ja Node.js 26 ovat täysin tuettuja.
 
@@ -394,36 +399,38 @@ ovat tiedostossa [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Docker-ongelmat
+## Docker ongelmat
 
-### Dockerin IPv6 / yhteyden nollautuminen
+### Docker IPv6 / Yhteyden nollaus
 
 <a name="docker-ipv6"></a>
 
-**Oireet:** `curl http://localhost:20128/v1/models` palauttaa virheen `curl: (56) Recv failure: Connection reset by peer`. Hallintapaneeli ja todentamattomat päätepisteet toimivat, mutta todennetut päätepisteet eivät — tämä vaikuttaa todennusongelmalta, mutta ei ole sellainen.
+**Oireet:** `curl http://localhost:20128/v1/models` palauttaa `curl: (56) Recv failure: Connection reset by peer`. Kojelauta ja todentamattomat päätepisteet toimivat, mutta todennetut päätepisteet epäonnistuvat. — näyttää todennusongelmalta, mutta ei sitä ole.
 
-**Syy:** `docker run -p 20128:20128` julkaisee portin sekä osoitteessa `0.0.0.0` (IPv4) että `::` (IPv6), mutta säilön sisällä oleva prosessi kuuntelee vain IPv4-yhteyksiä. Isännissä, joissa `localhost` selvitetään ensin osoitteeksi `::1`, yhteys päätyy julkaistuun IPv6-porttiin, jonka takana ei ole kuuntelijaa → yhteys nollautuu.
+**Aiheuttaa:** `docker run -p 20128:20128` julkaisee sekä `0.0.0.0` (IPv4) että `::` (IPv6), mutta säilön sisällä oleva prosessi kuuntelee vain IPv4. Isännissä, joissa `localhost` ratkaisee ensin `::1`, yhteys laskeutuu IPv6 julkaistuun porttiin ilman kuuntelijaa sen takana → -yhteys nollautuu.
 
-**Korjaus:**
+**Korjata:**
 
-1. **Nopea vianmääritys:** Suorita `curl -4 http://localhost:20128/v1/models`. Jos se toimii valitsimella `-4` mutta ei ilman sitä, IPv6-sidonta ei vastaa kuunteluasetusta.
-2. **Pysyvä korjaus:** Sido nimenomaisesti IPv4-osoitteeseen käyttämällä `docker run` -komennossa asetusta `-p 127.0.0.1:20128:20128`:
+1. **Nopea diagnoosi:** Aja `curl -4 http://localhost:20128/v1/models`. Jos se toimii `-4` kanssa, mutta epäonnistuu ilman, sinulla on IPv6 -sidosvirhe.
+2. **Pysyvä korjaus:** Sitoudu IPv4 eksplisiittisesti käyttämällä `-p 127.0.0.1:20128:20128` `docker run` -komennossasi:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Tämä pakottaa IPv4-sidonnan ja estää samalla välityspalvelimen paljastamisen kaikissa isännän verkkoliitännöissä.
+
+   Tämä pakottaa IPv4 -sidoksen ja välttää myös välityspalvelimen paljastamisen kaikissa isäntäliitännöissä.
 
 ---
 
-### CLI-työkalu näkyy asentamattomana
+### CLI Tool Shows Ei asennettu
 
-1. Tarkista suoritusympäristön kentät: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Kannettavassa tilassa: käytä näköistiedoston kohdetta `runner-cli` (CLI-työkalut sisältyvät siihen)
-3. Isäntäliitostilassa: aseta `CLI_EXTRA_PATHS` ja liitä isännän binäärihakemisto vain luku -tilassa
-4. Jos `installed=true` ja `runnable=false`: binääri löytyi, mutta kuntotarkistus epäonnistui
+1. Tarkista suoritusaikakentät: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Kannettava tila: käytä kuvakohdetta `runner-cli` (pakkattu CLIs)
+3. Isäntäliitostila: aseta `CLI_EXTRA_PATHS` ja mount host bin -hakemisto vain luku -muotoiseksi
+4. Jos `installed=true` ja `runnable=false`: binääri löydettiin, mutta terveystarkastus epäonnistui
 
-### Suoritusympäristön nopea validointi
+### Nopea ajonaikainen validointi
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -500,18 +507,18 @@ Jos palveluntarjoaja siirtyy toistuvasti OPEN-tilaan:
 
 ---
 
-## Äänen litterointiin liittyvät ongelmat
+## Audion transkriptioongelmat
 
-### "Unsupported model" -virhe
+### "Ei tuettu malli" -virhe
 
-- Käytä mallitunnusta, jonka ensimmäinen osa on palveluntarjoaja, jonka tunnistetiedot sinulla on (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Pelkkä `deepgram/nova-3` edellyttää alkuperäistä Deepgram-avainta.
-- Varmista kohdasta **Hallintapaneeli → Palveluntarjoajat**, että palveluntarjoaja on yhdistetty
+- Käytä mallitunnusta, jonka ensimmäinen segmentti on palveluntarjoaja, jonka tunnistetiedot sinulla on (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), tai sellaista, jonka toinen yhdistetty palveluntarjoaja myös ilmoittaa.
+- Varmista, että palveluntarjoaja on yhdistetty** Dashboard → Providers**
 
-### Litterointi palauttaa tyhjän tuloksen tai epäonnistuu
+### Transkriptio palautuu tyhjänä tai epäonnistuu
 
-- Tarkista tuetut äänitiedostomuodot: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Varmista, että tiedostokoko on palveluntarjoajan rajojen sisällä (tavallisesti < 25MB)
-- Tarkista API-avaimen kelvollisuus palveluntarjoajan kortista
+- Tarkista tuetut äänimuodot: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- Varmista, että tiedostokoko on palveluntarjoajan rajojen sisällä (yleensä < 25 Mt)
+- Tarkista palveluntarjoajan API -avaimen voimassaolo palveluntarjoajakortista
 
 ---
 

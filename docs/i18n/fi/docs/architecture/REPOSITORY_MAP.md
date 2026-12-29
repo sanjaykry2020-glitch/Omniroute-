@@ -36,7 +36,7 @@ OmniRoute/
 └── (root files — see below)
 ```
 
-Paikalliset, luodut tai yksityiset polut (kaikki gitifioidut, ei koskaan sitoutuneet, ei kuvattu tarkemmin):
+Paikalliset, luodut tai yksityiset polut (kaikki ohitetut, ei koskaan sitoutuneet, ei kuvattu tarkemmin):
 
 ```
 node_modules/            # npm dependencies
@@ -75,7 +75,7 @@ Kaikki seuratut tiedostot arkiston juuressa (`git ls-files | grep -v /`) ryhmite
 | Tiedosto    | Tarkoitus                                                                                     |
 | ----------- | --------------------------------------------------------------------------------------------- |
 | `AGENTS.md` | Yksi totuuden lähde jokaiselle AI assistentille: sopimukset, laadukkaat portit, kovat säännöt |
-| `CLAUDE.md` | Claude Code -kohtaiset deltat; tuonti `AGENTS.md`                                             |
+| `CLAUDE.md` | Claude Koodikohtaiset deltat; tuonti `AGENTS.md`                                              |
 | `GEMINI.md` | Kaksosille ominaiset deltat; osoittaa takaisin `AGENTS.md`                                    |
 
 Sisäkkäisiä oppaita on myös niiden kuvaaman koodin vieressä: `open-sse/services/AGENTS.md` ja `src/lib/db/AGENTS.md`.
@@ -116,7 +116,7 @@ Sisäkkäisiä oppaita on myös niiden kuvaaman koodin vieressä: `open-sse/serv
 | `eslint.complexity.config.mjs`            | Itsenäinen konfiguraatio, jossa on vain ydin `complexity` + `max-lines-per-function` (testeissä käytetty)                      |
 | `prettier.config.mjs` / `.prettierignore` | Prettier säännöt ja poikkeukset                                                                                                |
 | `.editorconfig`                           | Editorin oletusasetukset (2 välilyönnin sisennys)                                                                              |
-| `.markdownlint.json`                      | neuvoa-antava nukka (`npm run lint:md`)                                                                                        |
+| `.markdownlint.json`                      | Advisory markdown lint (`npm run lint:md`), tiedostot se ohittaa `.markdownlint-cli2.jsonc` ssä                                |
 | `.vale.ini`                               | Advisory proosa lint (`npm run lint:prose`), sanasto `.vale/`                                                                  |
 
 ### Testit, arviointi ja kattavuus
@@ -148,19 +148,19 @@ Sisäkkäisiä oppaita on myös niiden kuvaaman koodin vieressä: `open-sse/serv
 
 ### Turvallisuus-, toimitusketju- ja tietovarastobotit
 
-| Tiedosto                                     | Tarkoitus                                                                  |
-| -------------------------------------------- | -------------------------------------------------------------------------- |
-| `.gitleaks.toml`                             | gitleaks salaisen skannauksen säännöt ja sallitut luettelot                |
-| `.trivyignore`                               | Sallittujen kuvien skannauksen hyväksytyt riskien estykset                 |
-| `.zizmor.yml`                                | zizmor GitHub Actions security-audit config                                |
-| `socket.yml`                                 | Socket.dev-sovelluksen konfiguraatio (polku ohittaa; ei CI -porttia)       |
-| `sonar-project.properties`                   | SonarQube/SonarCloud projektin asetukset                                   |
-| `knip.json`                                  | Knip unused files/exports/deps config (syötteet `npm run check:dead-code`) |
-| `.size-limit.json`                           | Paketin kokoiset budjetit                                                  |
-| `.mergify.yml`                               | Yhdistä yhdistämisjonon kokoonpano                                         |
-| `.coderabbit.yaml`                           | CodeRabbit review config                                                   |
-| `.cbmignore`                                 | Ohita koodikanta-muisti-mcp-koodiindeksin luettelo                         |
-| `.gitignore` / `.gitattributes` / `.mailmap` | Ohita säännöt, skriptien LF -rivinpäätteet, kanoniset tekijän identiteetit |
+| Tiedosto                                     | Tarkoitus                                                                    |
+| -------------------------------------------- | ---------------------------------------------------------------------------- |
+| `.gitleaks.toml`                             | gitleaks salaisen skannauksen säännöt ja sallitut luettelot                  |
+| `.trivyignore`                               | Sallittujen kuvien skannauksen hyväksytyt riskien estykset                   |
+| `.zizmor.yml`                                | zizmor GitHub Actions security-audit config                                  |
+| `socket.yml`                                 | Socket.dev-sovelluksen konfiguraatio (polku ohittaa; ei CI -porttia)         |
+| `sonar-project.properties`                   | SonarQube/SonarCloud projektin asetukset                                     |
+| `knip.json`                                  | Knip unused files/exports/deps config (syötteet `npm run check:dead-code`)   |
+| `.size-limit.json`                           | Paketin kokoiset budjetit                                                    |
+| `.mergify.yml`                               | Yhdistä yhdistämisjonon kokoonpano                                           |
+| `.coderabbit.yaml`                           | CodeRabbit review config                                                     |
+| `.cbmignore`                                 | Ohita koodikanta-muisti-mcp-koodiindeksin luettelo                           |
+| `.gitignore` / `.gitattributes` / `.mailmap` | Ohita säännöt, LF -rivinpäätteet skripteille, kanoniset tekijän identiteetit |
 
 ### Ympäristömallit, tila ja syötteet
 
@@ -262,14 +262,14 @@ Huipputason moduulit, jotka kannattaa tietää:
 
 ### `src/lib/db/` — -tietokanta
 
-| Polku                 | Tarkoitus                                                                                                                      |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `db/core.ts`          | `getDbInstance()` singleton (WAL journaling)                                                                                   |
-| `db/migrations/`      | Numeroidut, idempotentit `.sql` -siirrot (281 tiedostoa kirjoitushetkellä; `check-migration-numbering.mjs` vartioi numerointi) |
-| `db/migrationRunner/` | Muuttoliikkeen juoksija                                                                                                        |
-| `db/adapters/`        | SQLite -ohjainsovittimet (better-sqlite3, node:sqlite, bun:sqlite, sql.js)                                                     |
-| `db/repositories/`    | SQLite arkiston toteutukset (kombot, leikkikentän esiasetukset, reititysasetukset)                                             |
-| `db/<domain>.ts`      | Noin 213 verkkotunnusmoduulia (palveluntarjoajat, yhdistelmät, apiKeys, asetukset, käyttö jne.) — tuo ne aina suoraan          |
+| Polku                 | Tarkoitus                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `db/core.ts`          | `getDbInstance()` singleton (WAL journaling)                                                                                    |
+| `db/migrations/`      | Numeroidut, idempotentit `.sql` -siirrot (281 tiedostoa kirjoitushetkellä; `check-migration-numbering.mjs` vartioi numerointia) |
+| `db/migrationRunner/` | Muuttoliikkeen juoksija                                                                                                         |
+| `db/adapters/`        | SQLite -ohjainsovittimet (better-sqlite3, node:sqlite, bun:sqlite, sql.js)                                                      |
+| `db/repositories/`    | SQLite arkiston toteutukset (kombot, leikkikentän esiasetukset, reititysasetukset)                                              |
+| `db/<domain>.ts`      | Noin 213 verkkotunnusmoduulia (palveluntarjoajat, yhdistelmät, apiKeys, asetukset, käyttö jne.) — tuo ne aina suoraan           |
 
 ### `src/domain/`, `src/server/`, `src/shared/`
 
@@ -286,7 +286,7 @@ Huipputason moduulit, jotka kannattaa tietää:
 | `shared/constants/`                                            | Palveluntarjoajan luettelo (`providers.ts`), reititysstrategiat, CLI -työkalut, kuvakekartta, ylävirran otsikon estoluettelo,…                     |
 | `shared/validation/`                                           | Zod -skeemoja ja validointiapulaisia                                                                                                               |
 | `shared/utils/`                                                | Katkaisija, API-avaimen todennus, haun aikakatkaisut, ominaisuusliput,…                                                                            |
-| `shared/middleware/`, `network/`, `services/`, `hooks/`        | Chat-pääsyn väliohjelmistot, verkkoapuohjelmat, asiakaspalvelut, React -koukut                                                                     |
+| `shared/middleware/`, `network/`, `services/`, `hooks/`        | Chat-pääsyn väliohjelmistot, verkko-apuohjelmat, asiakaspalvelut, React -koukut                                                                    |
 
 ---
 

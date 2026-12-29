@@ -216,17 +216,20 @@ Các tệp mà nó gắn cờ là các phần gốc của các phần phụ thu�
 - `resources/app/.build/next/node_modules/playwright-<hash>/lib/…/agentParser.js` và `workerProcessEntry.js` — [Playwright](https://playwright.dev), thư viện tự động hóa trình duyệt được sử dụng để đăng nhập vào nhà cung cấp trong ứng dụng và trò chuyện được trình duyệt hỗ trợ.
 - `resources/app/.build/next/node_modules/@wreq-js/binding-win32-<arch>-msvc-<hash>/wreq-js.win32-<arch>-msvc.node` — liên kết gốc `wreq-js` được ghim được sử dụng cho HTTP lấy dấu vân tay của trình duyệt trên các nhà cung cấp cookie web (`<arch>` là `x64` hoặc `arm64`).
 
-**Tại sao nó cháy:** trình cài đặt Windows là** chưa được ký mã** , do đó, trình cài đặt NSIS không dấu sẽ không có danh tiếng và phương pháp chẩn đoán hành vi chạy ở mức tối đa. Kết hợp với một DLL gốc đi kèm và hàng trăm tệp `.js` được viết bằng `%LOCALAPPDATA%\Programs\OmniRoute` (bao gồm các thư mục gói có hậu tố băm từ bản dựng độc lập Next.js ), điều đó đủ để vượt qua thử nghiệm. Việc ký mã đã được lên kế hoạch; cho đến khi nó hạ cánh, các bản phát hành mới có thể lặp lại điều này.
+**Tại sao nó cháy:** trình cài đặt Windows là** chưa được ký mã** , do đó, trình cài đặt NSIS không dấu sẽ không có danh tiếng và phương pháp phỏng đoán hành vi chạy ở mức tối đa. Kết hợp với một DLL gốc đi kèm và hàng trăm tệp `.js` được viết bằng `%LOCALAPPDATA%\Programs\OmniRoute` (bao gồm các thư mục gói có hậu tố băm từ bản dựng độc lập Next.js ), điều đó đủ để vượt qua thử nghiệm. Việc ký mã đã được lên kế hoạch; cho đến khi nó hạ cánh, các bản phát hành mới có thể lặp lại điều này.
 
 **Phải làm gì:**
 
 1. **Trước tiên hãy xác minh tải xuống của bạn** (loại trừ một tập tin giả mạo). Mọi bản phát hành đều xuất bản `latest.yml`, có trường `sha512` (base64) bao gồm trình cài đặt `OmniRoute.Setup.<version>.exe`. Trong PowerShell, từ thư mục chứa trình cài đặt:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Đầu ra phải khớp với `latest.yml` → `sha512`. Nếu không, hãy xóa tệp và chỉ tải xuống lại từ [trang phát hành GitHub](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Khôi phục + loại trừ** — khôi phục các mục được khôi phục khỏi vùng cách ly và thêm một loại trừ cho `%LOCALAPPDATA%\Programs\OmniRoute` (Kaspersky → Cài đặt → Các mối đe dọa và loại trừ), sau đó cài đặt lại.
 3. **Báo cáo dương tính giả** — <https://opentip.kaspersky.com/>. Báo cáo FP do người dùng gửi thực sự giúp tăng tốc độ đưa vào danh sách cho phép.
 
@@ -249,10 +252,12 @@ Các tệp mà nó gắn cờ là các phần gốc của các phần phụ thu�
 **Sửa chữa:**
 
 1. Cài đặt bản phát hành Node.js LTS được hỗ trợ (được khuyến nghị: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Xác minh phiên bản của bạn: `node --version` sẽ hiển thị `v24.0.0` hoặc mới hơn trên dòng 24.x LTS
 3. Cài đặt lại OmniRoute: `npm install -g omniroute`
 4. Khởi động lại: `omniroute`
@@ -270,7 +275,7 @@ npm install -g --ignore-scripts --include=optional omniroute
 omniroute runtime check
 ```
 
-Nếu gói dự kiến được cài đặt và truy vấn gốc của nó không thành công, hãy dừng máy chủ và chạy `omniroute runtime repair`. Thao tác này sẽ chạy bản dựng nguồn được đánh giá bên trong gói SQLite đã cài đặt và kiểm tra ràng buộc kết quả. Bản dựng nguồn cần có quyền ghi vào gói đó, chuỗi công cụ C ++ và các tiêu đề Node.js. Trên Termux, hãy cài đặt các công cụ xây dựng cục bộ (`pkg install python clang make`) trước khi yêu cầu sửa chữa.
+Nếu gói dự kiến được cài đặt và truy vấn gốc của gói đó không thành công, hãy dừng máy chủ và chạy `omniroute runtime repair`. Thao tác này sẽ chạy bản dựng nguồn đã được đánh giá bên trong gói SQLite đã cài đặt và kiểm tra ràng buộc kết quả. Bản dựng nguồn cần có quyền ghi vào gói đó, chuỗi công cụ C ++ và các tiêu đề Node.js. Trên Termux, cài đặt các công cụ xây dựng cục bộ (`pkg install python clang make`) trước khi yêu cầu sửa chữa.
 
 OmniRoute có thể quay trở lại các trình điều khiển SQLite có sẵn khác. Xem [Độ phân giải thời gian chạy SQLite](../ops/SQLITE_RUNTIME.md) để biết thứ tự dự phòng.
 
@@ -394,36 +399,38 @@ hãy xem [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Sự cố Docker
+## vấn đề về Docker
 
-### Docker IPv6 / Đặt lại kết nối
+### Docker IPv6 / Thiết lập lại kết nối
 
 <a name="docker-ipv6"></a>
 
-**Triệu chứng:** `curl http://localhost:20128/v1/models` trả về `curl: (56) Recv failure: Connection reset by peer`. Dashboard và các endpoint không yêu cầu xác thực vẫn hoạt động, nhưng các endpoint yêu cầu xác thực lại thất bại — trông giống như vấn đề xác thực nhưng thực tế không phải vậy.
+**Triệu chứng:** `curl http://localhost:20128/v1/models` trả về `curl: (56) Recv failure: Connection reset by peer`. Trang tổng quan và điểm cuối chưa được xác thực hoạt động nhưng điểm cuối được xác thực không thành công — Có vẻ như có sự cố xác thực nhưng thực tế không phải vậy.
 
-**Nguyên nhân:** `docker run -p 20128:20128` công khai cổng trên cả `0.0.0.0` (IPv4) và `::` (IPv6), nhưng tiến trình bên trong container chỉ lắng nghe trên IPv4. Trên các máy chủ mà `localhost` được phân giải thành `::1` trước, kết nối sẽ đi đến cổng IPv6 đã công khai nhưng không có trình lắng nghe phía sau → kết nối bị đặt lại.
+**Gây ra:** `docker run -p 20128:20128` xuất bản trên cả `0.0.0.0` (IPv4) và `::` (IPv6), nhưng quy trình bên trong vùng chứa chỉ lắng nghe trên IPv4. Trên các máy chủ nơi `localhost` phân giải thành `::1` trước tiên, kết nối sẽ đến cổng được xuất bản IPv6 mà không có trình nghe nào đằng sau nó được thiết lập lại kết nối →.
 
-**Cách khắc phục:**
+**Sửa chữa:**
 
-1. **Chẩn đoán nhanh:** Chạy `curl -4 http://localhost:20128/v1/models`. Nếu hoạt động với `-4` nhưng thất bại khi không có tùy chọn này, bạn đang gặp lỗi không khớp liên kết IPv6.
-2. **Cách khắc phục lâu dài:** Liên kết rõ ràng với IPv4 bằng cách sử dụng `-p 127.0.0.1:20128:20128` trong lệnh `docker run`:
+1. **Chẩn đoán nhanh:** Chạy `curl -4 http://localhost:20128/v1/models`. Nếu nó hoạt động với `-4` nhưng không thành công thì bạn có liên kết IPv6 khớp.
+2. **Sửa chữa vĩnh viễn:** Liên kết với IPv4 một cách rõ ràng bằng cách sử dụng `-p 127.0.0.1:20128:20128` trong lệnh `docker run` của bạn:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Điều này buộc liên kết IPv4 và cũng tránh công khai proxy trên tất cả các giao diện mạng của máy chủ.
+
+   Điều này buộc IPv4 liên kết và cũng tránh để lộ proxy trên tất cả các giao diện máy chủ.
 
 ---
 
 ### Công cụ CLI hiển thị chưa được cài đặt
 
-1. Kiểm tra các trường runtime: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Đối với chế độ di động: sử dụng image target `runner-cli` (tích hợp sẵn các CLI)
-3. Đối với chế độ mount từ máy chủ: đặt `CLI_EXTRA_PATHS` và mount thư mục bin của máy chủ ở chế độ chỉ đọc
-4. Nếu `installed=true` và `runnable=false`: tệp nhị phân đã được tìm thấy nhưng không vượt qua được kiểm tra tình trạng hoạt động
+1. Kiểm tra các trường thời gian chạy: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Đối với chế độ di động: sử dụng mục tiêu hình ảnh `runner-cli` ( CLIs đi kèm)
+3. Đối với chế độ gắn máy chủ: đặt `CLI_EXTRA_PATHS` và gắn thư mục bin máy chủ ở chế độ chỉ đọc
+4. Nếu `installed=true` và `runnable=false`: tìm thấy nhị phân nhưng kiểm tra sức khỏe không thành công
 
-### Xác thực nhanh Runtime
+### Xác thực thời gian chạy nhanh
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -500,18 +507,18 @@ Nếu một nhà cung cấp liên tục chuyển sang trạng thái OPEN:
 
 ---
 
-## Sự cố phiên âm
+## Sự cố phiên âm âm thanh
 
-### Lỗi "Unsupported model"
+### Lỗi "Mô hình không được hỗ trợ"
 
-- Sử dụng mã định danh mô hình có phân đoạn đầu tiên là một nhà cung cấp mà bạn có thông tin xác thực (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Chỉ riêng `deepgram/nova-3` yêu cầu khóa Deepgram gốc.
-- Xác minh nhà cung cấp đã được kết nối trong **Dashboard → Providers**
+- Sử dụng id mô hình có phân đoạn đầu tiên là nhà cung cấp mà bạn có thông tin xác thực (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`) hoặc một id mà nhà cung cấp được kết nối khác cũng liệt kê.
+- Xác minh nhà cung cấp được kết nối trong** Bảng điều khiển → Nhà cung cấp**
 
-### Kết quả phiên âm trống hoặc phiên âm thất bại
+### Phiên âm trả về trống hoặc không thành công
 
 - Kiểm tra các định dạng âm thanh được hỗ trợ: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Xác minh kích thước tệp nằm trong giới hạn của nhà cung cấp (thường là < 25MB)
-- Kiểm tra tính hợp lệ của khóa API nhà cung cấp trong thẻ nhà cung cấp
+- Xác minh kích thước tệp nằm trong giới hạn của nhà cung cấp (thường là < 25 MB)
+- Kiểm tra tính hợp lệ của khóa API của nhà cung cấp trong thẻ nhà cung cấp
 
 ---
 

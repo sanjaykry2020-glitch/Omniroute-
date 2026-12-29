@@ -179,19 +179,18 @@ Cu Stacked:          10K-2.5K tokeni trimiși    (interval eligibil RTK+Caveman 
 
 ## Configurare
 
-### Tablou de bord
+### Bord
 
 Navigați la `Dashboard → Context & Cache`:
 
-- **Caveman** — selectarea modului, pachete de limbă, previzualizare și valori implicite globale
-- **RTK** — previzualizarea filtrării comenzilor, setările de siguranță RTK și catalogul de filtre
-- **Compression Combos** — pipeline-uri de motor denumite, atribuite combinațiilor de rutare
-- **Auto-Trigger Threshold** — activează automat comprimarea când numărul de tokenuri depășește pragul
+- **Omul cavernelor** Selecția modului —, pachetele de limbă, previzualizarea și setările implicite globale
+- **RTK** Previzualizarea filtrului de comandă —, setările de siguranță RTK și catalogul de filtre
+- **Combo de compresie** — a numit conductele de motor alocate combo-urilor de rutare
+- **Pragul de declanșare automată** — activează automat compresia atunci când numărul de jetoane depășește pragul
 
-### Suprascriere per combinație
+### Anulare per combo
 
-În `Dashboard → Context & Cache → Compression Combos`, atribuiți o combinație de comprimare unei
-combinații de rutare:
+În `Dashboard → Context & Cache → Compression Combos`, atribuiți un combo de compresie unui combo de rutare:
 
 ```txt
 Combo: "free-tier-fallback"
@@ -202,71 +201,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-Astfel puteți utiliza comprimarea în stivă pentru furnizorii gratuiți/de programare, păstrând în
-același timp modul lite pentru abonamentele plătite.
+Acest lucru vă permite să utilizați compresia stivuită pe furnizorii free/coding păstrând în același timp modul simplificat pentru abonamentele plătite.
 
-Această atribuire de tip „Suprascriere per combinație” este un control diferit de suprascrierea
-**modului de comprimare al combinației de rutare** (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses —
-schema câmpului acceptă, de asemenea, `rtk`, `stacked` și `omniglyph`) — această suprascriere nu
-selectează un pipeline de comprimare denumit; setează doar câmpul `compressionMode`, consultat de
-`resolveCompressionPlan`. Poate fi setată fie pe cardul combinației (`Dashboard → Combos`), fie,
-începând cu #6760, per combinație de rutare în lista „Atribuire rutării” din
-`Dashboard → Context & Cache → Compression Combos`, chiar lângă caseta de selectare pentru
-atribuirea pipeline-ului documentată mai sus. Ambele interfețe persistă prin același endpoint
-`PUT /api/combos/{id}`.
+Această atribuire „Per-Combo Override” este un control diferit de** modul de comprimare combo de rutare** override (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — schema câmpului acceptă, de asemenea, `rtk`, `stacked` și `omniglyph`) — care suprascrie nu alege o conductă de compresie-combo numită; doar setează câmpul `compressionMode` consultat de `resolveCompressionPlan`. Poate fi setat fie pe cardul combo (`Dashboard → Combos`) fie, de la #6760, pe combo de rutare în lista „Assign to routing” de pe `Dashboard → Context & Cache → Compression Combos`, chiar lângă caseta de selectare a canalizării documentată mai sus. Ambele suprafețe persistă prin același punct final `PUT /api/combos/{id}`.
 
-### Suprascriere per solicitare
+### Suprascriere la cerere
 
-Trimiteți antetul de solicitare `x-omniroute-compression` pentru a suprascrie planul de comprimare
-pentru o singură solicitare. Acesta are cea mai mare prioritate — prevalează asupra suprascrierii
-combinației de rutare, profilului activ, declanșării automate și valorii implicite din panou.
-Valorile necunoscute sunt ignorate (solicitarea nu este niciodată respinsă), iar comutatorul
-principal global are în continuare prioritate: când comprimarea este dezactivată global, antetul
-nu o poate activa. Valori:
+Trimiteți antetul cererii `x-omniroute-compression` pentru a înlocui planul de compresie pentru o singură cerere. Are cea mai mare prioritate — depășește anularea combinației de rutare, profilul activ, declanșarea automată și panoul Implicit. Valorile necunoscute sunt ignorate (cererea nu este niciodată respinsă) și comutatorul global principal încă pornește totul: când compresia este oprită la nivel global, antetul nu o poate porni. Valori:
 
-| Valoare       | Efect                                                                                                                                 |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `off`         | Fără comprimare pentru această solicitare.                                                                                            |
-| `default`     | Profilul Default derivat din panou (ignoră profilul activ). Motoarele cu pierderi rămân dezactivate.                                  |
-| `safe`        | La fel ca atunci când antetul este omis.                                                                                              |
-| `allow-lossy` | Păstrează planul de operator al acestei solicitări, inclusiv rezumatele, filtrele de relevanță și rescrierile de stil.                |
-| `engine:<id>` | Un singur motor când este activat, de exemplu `engine:rtk`. Aceasta este activarea explicită per solicitare pentru motorul respectiv. |
-| `<combo>`     | O combinație denumită, identificată mai întâi după nume (fără diferențiere între litere mari și mici), apoi după id.                  |
+| Valoare       | Efect                                                                                                            |
+| ------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `off`         | Fără compresie pentru această solicitare.                                                                        |
+| `default`     | Profilul implicit derivat din panou (ignoră profilul activ). Motoarele cu pierderi sunt oprite.                  |
+| `safe`        | La fel ca omiterea antetului.                                                                                    |
+| `allow-lossy` | Păstrați planul operatorului acestei solicitări, inclusiv rezumate, filtre de relevanță și rescrieri de stil.    |
+| `engine:<id>` | Un singur motor când este activat, de exemplu `engine:rtk`. Aceasta este înscrierea la cerere pentru acel motor. |
+| `<combo>`     | O combinație numită, potrivită mai întâi după nume (insensibil la majuscule și minuscule), apoi după id.         |
 
-Fără `allow-lossy`, `engine:<id>` sau o combinație denumită, motoarele cu pierderi nu sunt aplicate.
-Când o valoare Default, o declanșare automată sau o suprascriere de rutare cu pierderi este
-retrogradată, OmniRoute păstrează pașii fără pierderi recunoscuți din pipeline-ul în stivă
-configurat, în ordinea configurată. Revine la `session-dedup → lite` numai atunci când niciun pas
-fără pierderi configurat nu rămâne disponibil.
+Fără `allow-lossy`, `engine:<id>` sau un combo numit, motoarele cu pierderi nu sunt aplicate. Atunci când o valoare implicită cu pierderi, declanșare automată sau înlocuire de rutare este retrogradată, OmniRoute păstrează pașii recunoscuți fără pierderi din conducta stivuită configurată în ordinea configurată. Se întoarce la `session-dedup → lite` numai când nu supraviețuiește niciun pas configurat fără pierderi.
 
-Previzualizarea **Effective pipeline** din panoul Settings afișează planul obișnuit în starea
-implicită. Când poate rula o declanșare automată, aceeași previzualizare afișează și pipeline-ul
-efectiv condiționat, astfel încât panoul și rezoluția runtime fără antet să rămână sincronizate.
+Panoul Setări** Conductă eficientă** previzualizare arată planul obișnuit de repaus. Când o declanșare automată poate rula, aceeași previzualizare arată, de asemenea, conducta sa efectivă condiționată, astfel încât panoul și rezoluția de rulare fără antet să rămână aliniate.
 
-Planul aplicat este returnat în antetul de răspuns
-`X-OmniRoute-Compression: <mode>; source=<source>`, unde `<source>` este una dintre valorile
-`request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` sau `off`.
+Planul aplicat este repetat în antetul răspunsului `X-OmniRoute-Compression: <mode>; source=<source>`, unde `<source>` este unul dintre `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` sau `off`.
 
 ### API
 
 ```bash
-# Obține setările de comprimare
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# Actualizează setările de comprimare
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# Previzualizează un payload RTK/stacked specific
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# Listează pachetele de filtre RTK
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# Testează direct RTK cu metadate opționale despre comandă
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -343,7 +320,7 @@ Modulul `cachingAware.ts` rezolvă acest lucru prin** detectarea contextului de 
 
 #### Cum funcționează
 
-1. **Detectează contextul de cache** — Scanează corpul cererii pentru markeri `cache_control`
+1. **Detectați contextul de cache** — Scanează corpul cererii pentru markeri `cache_control`
 2. **Identificați furnizorii de cache** — Verifică dacă furnizorul țintă acceptă stocarea în cache
 3. **Ajustați strategia** — Degradează `aggressive`/`ultra` la `standard` pentru furnizorii de cache
 4. **Omite promptul de sistem** Solicitările de sistem — sunt de obicei stocate în cache, așa că nu le comprimați
@@ -424,7 +401,7 @@ const { messages: aged, saved } = applyAging(messages, {
 
 ### Modul de ieșire Caveman
 
-Se adaugă modul de ieșire Caveman** instrucțiuni prompte de sistem** care solicită modelului însuși pentru ieșire concisă — nivelul `lite` solicită răspunsuri concise care păstrează propozițiile complete, `full` îi cere să „răspundă concis ca un om inteligent al peșterilor”, iar `ultra` cere ieșire telegrafică; instrucțiunile cer doar, nu pot garanta. Solicitările le primesc prin `applyOutputStyles()` (`open-sse/services/compression/outputStyles/apply.ts`): `open-sse/handlers/chatCore.ts` rezolvă mai întâi selecția cu shim-ul back-compat (`resolveOutputStyleSelection()` în `open-sse/services/compression/outputStyles/backCompat.ts`), care, în timp ce `outputStyles` este gol, mapează un `cavemanOutputMode` activat la stilul de ieșire `terse-prose` la `cavemanOutputMode.intensity` (vezi Back-compat mai jos); o selecție `outputStyles` nevide este utilizată așa cum este, iar `cavemanOutputMode.enabled` și `intensity` nu au nici un efect, în timp ce comutatorul său `autoClarity` încă se aplică. `outputMode.ts` deține textele de instrucțiuni (`CAVEMAN_INSTRUCTION_BY_LANGUAGE`), bypass-ul de conținut și asistentul de plasare pe care îl folosește injecția; propriul injector `applyCavemanOutputMode()` nu are apelant de producție.
+Se adaugă modul de ieșire Caveman** instrucțiuni prompte de sistem** care solicită modelului însuși pentru ieșire concisă — nivelul `lite` solicită răspunsuri concise care păstrează propozițiile complete, `full` îi cere să „răspundă concis ca un om inteligent al peșterilor”, iar `ultra` cere ieșire telegrafică; instrucțiunile cer doar, nu pot garanta. Solicitările le primesc prin `applyOutputStyles()` (`open-sse/services/compression/outputStyles/apply.ts`): `open-sse/handlers/chatCore.ts` rezolvă mai întâi selecția cu shim-ul back-compat (`resolveOutputStyleSelection()` în `open-sse/services/compression/outputStyles/backCompat.ts`), care, în timp ce `outputStyles` este gol, mapează un `cavemanOutputMode` activat la stilul de ieșire `terse-prose` la `cavemanOutputMode.intensity` (vezi Back-compat mai jos); o selecție `outputStyles` nevide este utilizată așa cum este, iar `cavemanOutputMode.enabled` și `intensity` nu au nici un efect, în timp ce comutatorul său `autoClarity` încă se aplică. `outputMode.ts` deține textele de instrucțiuni (`CAVEMAN_INSTRUCTION_BY_LANGUAGE`), bypass-ul de conținut și asistentul de plasare pe care îl folosește injectarea; propriul injector `applyCavemanOutputMode()` nu are apelant de producție.
 
 #### Cum funcționează
 
@@ -476,7 +453,7 @@ Fiecare stil include trei niveluri de intensitate — `lite`, `full`, `ultra` �
 
 `applyOutputStyles()` (`open-sse/services/compression/outputStyles/apply.ts`) rezolvă selecția în comparație cu catalogul (ID-urile necunoscute și stilurile nepotrivite în funcție de localitate sunt eliminate, niciodată o eroare; o selecție care se rezolvă la niciun stil lasă corpul neschimbat, omis ca `no_styles`), concatenează instrucțiunile selectate în ordinea catalogului, adaugă clauza limitelor** dată** (plus clauza de siguranță, `SAFETY_BOUNDARIES` sau traducerea acesteia, când este selectat `less-code` sau `ponytail` ) și începe blocul cu un singur marker de idempotitate (`[OmniRoute Output Styles]`), deci re-aplicarea este o opțiune fără opțiune. Când limba rezolvată (consultați Selectarea limbii de mai jos) are o traducere, instrucțiunea localizată este injectată în loc de engleză.
 
-Verificarea idempotității rulează înainte de ocolirea conținutului. Dacă marcatorul `[OmniRoute Output Styles]` apare deja în câmpul `system` de nivel superior, un mesaj de sistem cu conținut de șir sau câmpul Răspunsuri `instructions` pentru formatul de solicitare corespunzător, corpul rămâne neschimbat ca `already_applied`. The** Bypass auto-claritate** toggle (`cavemanOutputMode.autoClarity`, activat în mod implicit) verifică textul utilizatorului uman pentru securitate, acțiune ireversibilă, clarificare sau cuvinte cheie sensibile la ordine. Omite răspunsurile la asistenți, ieșirea instrumentului și segmentele `<system-reminder>` de cablare din textul utilizatorului. Textul de memento original ajunge în continuare la model. În mod implicit, cel mai recent text uman decide la fiecare pas. Cu `cavemanOutputMode.cacheStableDecision` activat (dezactivat în mod implicit; setați-l prin `PUT /api/settings/compression`), o solicitare a cărei țintă acceptă memorarea în cache a promptului sau care poartă un marcator de cache permite primului prompt uman să stabilească alegerea pentru conversație. Solicitările text ulterioare păstrează apoi același prefix de sistem și limitele de siguranță existente ale stilului. Dezactivarea Clarității automate omite verificarea cuvintelor cheie. Solicitările care transportă medii ignoră încă injecția de stil pentru a păstra împământarea multimodală.
+Verificarea idempotității rulează înainte de ocolirea conținutului. Dacă marcatorul `[OmniRoute Output Styles]` apare deja în câmpul `system` de nivel superior, un mesaj de sistem cu conținut de șir sau câmpul Răspunsuri `instructions` pentru formatul de solicitare corespunzător, corpul rămâne neschimbat ca `already_applied`. The** Bypass auto-claritate** toggle (`cavemanOutputMode.autoClarity`, activat în mod implicit) verifică textul utilizatorului uman pentru securitate, acțiune ireversibilă, clarificare sau cuvinte cheie sensibile la ordine. Omite răspunsurile la asistenți, ieșirea instrumentului și segmentele `<system-reminder>` de cablare din textul utilizatorului. Textul de memento original ajunge în continuare la model. În mod implicit, cel mai recent text uman decide la fiecare pas. Cu `cavemanOutputMode.cacheStableDecision` activat (dezactivat în mod implicit; setați-l prin `PUT /api/settings/compression`), o solicitare a cărei țintă acceptă memorarea în cache a promptului sau care poartă un marcator de cache permite primului prompt uman să stabilească alegerea pentru conversație. Solicitările text ulterioare păstrează apoi același prefix de sistem și limitele de siguranță existente ale stilului. Dezactivarea Clarității automate omite verificarea cuvintelor cheie. Solicitările care transportă medii omit încă injecția de stil pentru a păstra împământarea multimodală.
 
 Când ocolirea permite o viraj cu mesaje, `placeSystemInstruction()` folosește prima locație potrivită:
 
@@ -512,11 +489,11 @@ Matricea limbajului stil × este fixată de `tests/unit/compression/output-style
 
 `compressToolResult()` în `open-sse/services/compression/toolResultCompressor.ts` comprimă textul rezultat al instrumentului cu** 5 strategii** . Le încearcă în această ordine, iar prima strategie activată a cărei verificare se potrivește cu conținutul decide rezultatul:
 
-1. **`fileContent`** : conținut de 3 sau mai multe rânduri în care cel puțin o linie, ignorând indentația de început, începe cu `import `, `export `, `function `, `class `, `const `, `let `, `var ` sau `return ` (cuvântul cheie plus un spațiu), sau cu `if`, `for` sau `while`, urmat de `(`, urmat de 2 sau ultimul ` (` 2. 5 linii, cu mijlocul elidat marcat.
+1. **`fileContent`**: content of 3 or more lines in which at least one line, ignoring leading indentation, starts with `import`, `export`, `function`, `class`, `const`, `let`, `var` or `return` (the keyword plus a space), or with `if`, `for` or `while` followed by `(` or a space followed by `(`, keeps its first 20 and last 5 lines, with the elided middle marked.
 2. **`grepSearch`** : conținutul cu cel puțin o linie de forma `<path>:<digits>:`, unde textul dinaintea primelor două puncte nu are spații albe, păstrează doar acele linii, cel mult 30, urmate de un număr de potriviri ulterioare și de lista fișierelor potrivite; orice altă linie este abandonată. O astfel de linie este suficientă pentru a declanșa strategia, așa că contează și o linie de jurnal care începe cu un marcaj de timp, cum ar fi `12:30:45`.
 3. **`shellOutput`** : ieșirea care conține o secvență ANSI CSI (`ESC[` apoi cifre sau punct și virgulă apoi o literă, ca în codurile de culoare) sau un `$` urmat de spații albe oriunde în text pierde acele secvențe (alte escape, cum ar fi `ESC[?25l` sau o secvență de titlu de fereastră OSC, sunt păstrate) și își păstrează liniile repetate, cu ultimele 50 linii consecutive. Deoarece această verificare rulează înainte de `json` și `errorMessage`, JSON sau ieșirea de eroare care conține un astfel de `$` nu le ajunge niciodată când `shellOutput` este activat.
 4. **`json`** : o sarcină utilă JSON de peste 2.000 de caractere care începe cu `{` sau `[` (după spații albe opționale) și analize este rezumată: o matrice de mai mult de 7 elemente își păstrează primele 5 și ultimele 2 elemente și numărul total, iar un obiect își păstrează primele 20 de chei, cu fiecare obiect imbricat sau valoarea matricei înlocuită cu o lungime a `{…N keys}` sau un numere de matrice N (pentru valoarea matricei) un marker `_remaining_<N>_keys` care numără cheile a scăzut peste primele 20. Valorile scalare sunt copiate întregi, astfel încât un obiect de 20 de chei sau mai puține fără valori imbricate este doar reindentat — un micificat câștigă caractere și rămâne neschimbat.
-5. **`errorMessage`** : ieșire care conține, oriunde și în orice literă, `error:`, `error ` (cuvântul urmat de un spațiu, ca în `no error found`), `[error]`, `exception:`, `exception `, `[exception]` sau `traceback` își păstrează prima linie, următoarele 10 linii și ultimele 3, cu un marcator `… [N frames elided] …` în locul lui. Marcatorul apare numai atunci când mai mult de 13 linii urmează prima linie, astfel încât rezultatul de eroare de 14 linii sau mai puțin nu este scurtat (la 12 sau 13 linii, ultimele 3 linii repetate deja păstrate).
+5. **`errorMessage`** : ieșire care conține, oriunde și cu orice literă, `error:`, `error` (cuvântul urmat de un spațiu, ca în `no error found`), `[error]`, `exception:`, `exception` urmat de un spațiu, `[exception]` sau `traceback` își păstrează prima linie, următoarele 10 rânduri și ultimele 3, cu un marcaj `… [N frames elided] …` între ele. Marcatorul apare numai atunci când mai mult de 13 linii urmează prima linie, astfel încât rezultatul de eroare de 14 linii sau mai puțin nu este scurtat (la 12 sau 13 linii, ultimele 3 linii repetate deja păstrate).
 
 După ce o strategie se potrivește, chiar și una care nu salvează nimic, strategiile ulterioare nu sunt încercate. Atunci când strategia de potrivire nu salvează nici un simbol estimat (lungime ÷ 4, rotunjită în sus) — de exemplu, un fișier asemănător codului de 25 de linii sau mai puțin, sau o matrice JSON de peste 2.000 de caractere cu 7 elemente sau mai puține — motorul agresiv păstrează rezultatul instrumentului original: ambii apelanți sunt `saved` `compressAggressive()` sau `compressAnthropicToolResultBlock()`. mai jos, în timp ce `compressToolResult()` însuși încă returnează rezultatul strategiei respective. Pasul instrument-rezultat nu este ultimul cuvânt: sumarul de rezervă al motorului poate scurta în continuare un mesaj `tool` sau `function` mai lung de 8.192 de caractere (`maxTokensPerMessage`, 2.048, ori 4).
 

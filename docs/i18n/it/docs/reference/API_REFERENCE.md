@@ -74,10 +74,10 @@ Quando la risoluzione del modello segnala un modello sconosciuto, OmniRoute rest
 | `X-OmniRoute-No-Cache`   | Richiesta | Imposta su `true` per ignorare la cache                                                                                                                                                                                                                                                                                                                                                                                        |
 | `x-omniroute-no-memory`  | Richiesta | Impostato su `true` per saltare l'iniezione di competenze + in memoria per questa richiesta (mirroring no-cache; evita il sovraccarico token/cost per chiamata)                                                                                                                                                                                                                                                                |
 | `x-omniroute-no-log`     | Richiesta | Imposta su `true` per omettere i payload request/response dai registri delle chiamate per questa richiesta di inferenza (tutti i percorsi della famiglia di chat: Completamenti chat, Risposte, Messaggi, Completamenti, Gemini). Timestamp, modello, stato, durata e conteggi dei token vengono comunque registrati. Combinalo con `x-omniroute-no-memory` e `x-omniroute-no-cache` per disattivare completamente i contenuti |
-| `X-OmniRoute-Progress`   | Richiesta | Impostato su `true` per gli eventi di avanzamento                                                                                                                                                                                                                                                                                                                                                                              |
+| `X-OmniRoute-Progress`   | Richiesta | Imposta su `true` per gli eventi di avanzamento                                                                                                                                                                                                                                                                                                                                                                                |
 | `X-Session-Id`           | Richiesta | Chiave di sessione permanente per affinità di sessione esterna                                                                                                                                                                                                                                                                                                                                                                 |
 | `x_session_id`           | Richiesta | Accettata anche la variante del trattino basso (diretto HTTP)                                                                                                                                                                                                                                                                                                                                                                  |
-| `X-OmniRoute-Session-Id` | Richiesta | Tag session/conversation fornito dal chiamante (alimenta anche la memoria). Quando presente, persistito testualmente su `call_logs.session_tag` per l'attribuzione dei costi per sessione (#8249) — mai sintetizzato quando assente                                                                                                                                                                                            |
+| `X-OmniRoute-Session-Id` | Richiesta | Tag session/conversation fornito dal chiamante (alimenta anche la memoria). Quando presente, persistente testualmente su `call_logs.session_tag` per l'attribuzione dei costi per sessione (#8249) — mai sintetizzato quando assente                                                                                                                                                                                           |
 | `Idempotency-Key`        | Richiesta | Chiave di deduplicazione (finestra di 5 secondi)                                                                                                                                                                                                                                                                                                                                                                               |
 | `X-Request-Id`           | Richiesta | Chiave di deduplicazione alternativa                                                                                                                                                                                                                                                                                                                                                                                           |
 | `x-omniroute-connection` | Richiesta | Blocca una richiesta a modello singolo a una connessione del provider (account) tramite il suo ID — vedi [Blocco dell'account per richiesta](#account-pinning-per-request)                                                                                                                                                                                                                                                     |
@@ -93,7 +93,11 @@ Quando la risoluzione del modello segnala un modello sconosciuto, OmniRoute rest
 
 > **Quando manca `X-OmniRoute-Decision` :** una richiesta di streaming che non ha risposta dopo 1 s (15 s per alcuni provider più lenti e per Claude Code su `/v1/messages`) ottiene i suoi frame `200` e keepalive prima delle risposte upstream, quindi le intestazioni che descrivono il percorso non possono più essere inviate. Lo stesso vale per una richiesta non in streaming che attende più a lungo di `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, che è disattivato per impostazione predefinita. `X-OmniRoute-Version` viene inviato in entrambi i casi.
 
+<!-- -->
+
 > **Rimappatura impegno:** quando OmniRoute abbassa `reasoning_effort` per un target Claude (`max` o `xhigh` in `high` su un modello senza di esso, `minimal` in `none`, che significa non pensare), la risposta porta `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Il colpo di testa è assente quando lo sforzo viene mantenuto come richiesto.
+
+<!-- -->
 
 > Nota di Nginx: se ti affidi alle intestazioni di sottolineatura (ad esempio `x_session_id`), abilita `underscores_in_headers on;`.
 
@@ -109,7 +113,7 @@ Questa riproduzione si applica ai flussi Web Gemini diretti idonei. Le richieste
 
 #### Blocco dell'account per richiesta
 
-Quando un fornitore ha più connessioni (account o chiavi), OmniRoute normalmente ne sceglie una attraverso la sua strategia di selezione dell'account. Una richiesta può invece bloccare una connessione specifica con l'intestazione `x-omniroute-connection` :
+Quando un fornitore ha diverse connessioni (account o chiavi), OmniRoute normalmente ne sceglie una attraverso la sua strategia di selezione dell'account. Una richiesta può invece bloccare una connessione specifica con l'intestazione `x-omniroute-connection` :
 
 ```bash
 curl http://localhost:20128/v1/chat/completions \
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Dove trovare l'ID.** Apri la pagina del fornitore nella dashboard (** Dashboard → Fornitori → <provider>** ) e fai clic sul chip ID `xxxxxxxx…` su una riga di connessione — copia l'ID di connessione completo.
-- **Le quali richieste lo onorano.** Richieste a modello singolo (`provider/model`) su `/v1/chat/completions`, `/v1/messages` e `/v1/responses`. Le combo ignorano l'intestazione: fissa invece un account per ogni passaggio combinato tramite la connessione del passaggio stesso.
+- **Le quali richieste lo onorano.** Richieste a modello singolo (`provider/model`) su `/v1/chat/completions`, `/v1/messages` e `/v1/responses`. Le combo ignorano l'intestazione: fissa invece un account per ogni passaggio combinato tramite la connessione del passaggio stesso. `/v1/audio/transcriptions` lo rispetta anche per le richieste di modelli singoli, tranne per il fatto che una connessione bloccata in fase di raffreddamento non rilascia il pin.
 - **Il pin è rigoroso, non una preferenza.** Viene utilizzata esclusivamente la connessione a spina. Un errore all'interno della richiesta registra il tempo di recupero dell'account, ma lo fa** non** ruotare su un account gemello dello stesso fornitore.
 - **Cooldown e quota rilasciano il pin.** Mentre la connessione bloccata si sta raffreddando, ha esaurito la quota o è bloccata da una politica di quota, le richieste successive ricadono sulle altre connessioni del provider, esattamente come il traffico non bloccato.
 - **Gli ID sconosciuti o disabilitati falliscono.** Un ID che non è nel pool attivo del provider (eliminato, disattivato o appartenente a un altro provider) non lascia alcun account idoneo, quindi la richiesta fallisce invece di essere instradata silenziosamente altrove.
@@ -141,7 +145,11 @@ Fonte: `src/sse/handlers/chat.ts` (lettura dell'intestazione), `src/sse/services
 
 > **Campi della richiesta eliminati:** quando uno 400/422 upstream rifiuta i campi di richiesta e OmniRoute riprova senza di essi, la risposta porta `X-OmniRoute-Dropped-Fields` con i nomi dei campi eliminati, separati da virgole e ordinati (ad esempio `seed, service_tier`; campi per messaggio letti `messages.*.<name>`). Elenca solo i nomi, mai i valori, ed è assente quando non è stato eliminato nulla. Sia le risposte in streaming che quelle non in streaming lo portano.
 
+<!-- -->
+
 > **Intestazioni di telemetria dei costi:** le risposte di successo non in streaming riportano anche il set di telemetria dei costi `X-OmniRoute-*` — `X-OmniRoute-Response-Cost` (USD, fissi 10 decimali; `0.0000000000` per free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit` e `X-OmniRoute-Fallback-Attempts` (solo quando > 0), più `X-OmniRoute-Request-Id` e `X-OmniRoute-Version`. Questi vengono emessi dai completamenti della chat, `/v1/responses`, `/v1/messages`,** e gli endpoint multimediali** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` e `/v1/moderations` (costa sempre `0`). Il costo dei media viene calcolato per modalità (per immagine, per secondo, per carattere, per unità di ricerca) quando il prezzo è disponibile, altrimenti `0` (fail-open).
+
+<!-- -->
 
 > **Semantica del costo del riscontro nella cache:** su una cache semantica HIT (`X-OmniRoute-Cache-Hit: true`) non viene effettuata alcuna chiamata upstream, quindi `X-OmniRoute-Response-Cost` è `0.0000000000` (il** incrementale** costo per scontare il colpo). Il costo original/would-have-been è riportato separatamente in `X-OmniRoute-Cost-Saved`. La fatturazione ai consumatori dovrebbe sommarsi `X-OmniRoute-Response-Cost` (le visite non costano nulla); l'analisi della cache può aggregare `X-OmniRoute-Cost-Saved`.
 
@@ -724,7 +732,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Riclassifica i nodi del provider:** `POST /v1/rerank` instrada anche verso nodi provider compatibili con OpenAI (oMLX, vLLM, Infinity, TEI dietro un gateway, ...) indirizzati come `<node-prefix>/<model>`. I nodi di loopback (`localhost`, `127.0.0.1`, `172.16.0.0/12`) sono sempre idonei, così come i nomi host che l'operatore elenca in `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (ad esempio un nome di servizio Docker/Compose come `http://reranker:8080/v1`; questi vengono chiamati direttamente, mai tramite `HTTP(S)_PROXY` o il proxy bloccato di una connessione). I nodi su qualsiasi altro host —, LAN box o Tailscale peer — sono idonei solo quando l'operatore abilita il flag della funzionalità `RERANK_REMOTE_PROVIDER_NODES`** E** lo URL di base del nodo passa la politica URL in uscita del provider (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Il passaggio di riclassificazione del motore di memoria chiama questo percorso su loopback, quindi la stessa regola governa `rerankProviderModel` nelle impostazioni di memoria.
 >
-> **Forme del server locale:** il nodo si chiama `<base>/v1/rerank` e, su 404, `<base>/rerank` (Infinito, TEI). Il corpo a monte trasporta sia l'ortografia Cohere/OpenAI (`documents`, `return_documents`) che l'ortografia TEI (`texts`, `return_text`) e la risposta a monte è normalizzata all'inviluppo Cohere : TEI nudo di `[{index, score, text}]`, `{results: [{index, score}]}` da thin gateway e `{data: [...]}` in stile Voyage ritornano tutti al client come `{results: [{index, relevance_score, document?}]}`, ordinati per punteggio e limitati a `top_n`.
+> **Forme del server locale:** il nodo si chiama `<base>/v1/rerank` e, su 404, `<base>/rerank` (Infinito, TEI). Una base URL il cui percorso termina già in `/rerank` o `/reranks` è chiamata così com'è — aggiungendo `/v1/rerank` produrrebbe un percorso raddoppiato (`…/v1/reranks/v1/rerank`) che 404s. Il corpo a monte trasporta sia l'ortografia Cohere/OpenAI (`documents`, `return_documents`) che l'ortografia TEI (`texts`, `return_text`) e la risposta a monte è normalizzata all'inviluppo Cohere : TEI nudo di `[{index, score, text}]`, `{results: [{index, score}]}` da thin gateway e `{data: [...]}` in stile Voyage ritornano tutti al client come `{results: [{index, relevance_score, document?}]}`, ordinati per punteggio e limitati a `top_n`.
+
+<!-- -->
 
 > **Individuazione del nodo provider:** i modelli su un nodo provider compatibile con OpenAI vengono visualizzati in `GET /v1/models` sotto il prefisso del nodo. Le righe che non contengono metadati endpoint (tipici per gli elenchi `/v1/models` locali) ereditano lo `apiType` del nodo, quindi i modelli di un nodo `embeddings` sono `type: "embedding"` e i modelli di un nodo `rerank` sono `type: "rerank"` invece di essere predefiniti per chat; uno `supportedEndpoints` esplicito su una riga sincronizzata o aggiunta manualmente ha comunque la precedenza.
 
@@ -732,7 +742,7 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 I modelli decisionali rispondono a domande digitate con probabilità calibrate invece di generare testo. Non sono mai modelli di chat e i due formati wire non vengono mai tradotti l'uno nell'altro:
 
-- `POST /v1/systemone` — System One `{ model, state, questions: { <id>: … } }` (TypeSafe Jev, OpenRouter decision, Cloudflare Workers AI, local Ollama, Nace, Liquid AI, LunaRoute). Nace serve `nace/drex-max-v1.2` e `nace/drex-max-finance`. I modelli decisionali liquidi AI utilizzano il prefisso `liquid/` (ad esempio `liquid/d1.2`) e LunaRoute serve `lunaroute/clef-flash` e `lunaroute/djev` (funziona anche `lr/` ). Ognuno utilizza la chiave API della propria connessione.
+- `POST /v1/systemone` — System One `{ model, state, questions: { <id>: … } }` (TypeSafe Jev, OpenRouter decision, Cloudflare Workers AI, local Ollama, Nace, Liquid AI, LunaRoute). Nace serve `nace/drex-max-v1.2` e `nace/drex-max-finance`. I modelli decisionali liquidi AI utilizzano il prefisso `liquid/` (ad esempio `liquid/d1.2`) e LunaRoute serve `lunaroute/clef-flash` e `lunaroute/djev` (funziona anche `lr/` ). Ciascuno utilizza la chiave API della propria connessione.
 - `POST /v1/decisions` — nativo OpenAI Decisioni `{ model, input, questions: [...] }`, servite da una connessione `openai`. Il modello è `openai/gpt-6-luna` (funziona anche il semplice `gpt-6-luna` ). Le risposte ritornano nell'ordine delle domande, intatte.
 - `GET /v1/systemone/models` — un catalogo di entrambi i tipi; ogni riga nomina il suo `api_format` (`systemone` o `decisions`). `limit` / `after` pagina l'elenco finale. L'intestazione `X-OmniRoute-Catalog-Status` legge `complete`, `partial` o `unavailable` (503).
 
@@ -1601,28 +1611,13 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Trascrivi file audio utilizzando qualsiasi provider STT configurato. Il primo segmento
-del percorso seleziona il provider nativo (`openai/…`, `deepgram/…`). I gateway che
-riesportano il modello di un altro fornitore utilizzano un id qualificato
-(`openrouter/deepgram/nova-3`).
+Trascrivi file audio utilizzando qualsiasi provider STT configurato. Il primo segmento del percorso seleziona il provider nativo (`openai/…`, `deepgram/…`). I gateway che riesportano il modello di un altro fornitore utilizzano un ID qualificato (`openrouter/deepgram/nova-3`).
 
-Seleziona **Codex Transcribe (OAuth)** nella scheda **Da voce a testo**, oppure invia
-`model=cx/transcribe` (funziona anche `codex/transcribe`). OmniRoute riutilizza una
-connessione OAuth Codex esistente e invia la registrazione all'endpoint interno di
-trascrizione di ChatGPT.
+Selezionare**Codex Trascrivi (OAuth)** nel** Discorso al testo** tab o inviare `model=cx/transcribe` (funziona anche `codex/transcribe` ). OmniRoute riutilizza una connessione Codex OAuth esistente e invia la registrazione all'endpoint di trascrizione interno di ChatGPT.
 
-> **Endpoint non ufficiale.** Questa non è un'API OpenAI documentata. L'audio viene inviato a
-> OpenAI utilizzando l'account OAuth Codex (attraverso il proxy configurato per la connessione) e
-> l'endpoint può cambiare o smettere di funzionare senza preavviso. È un'opzione attivabile solo
-> tramite il modello: `cx/transcribe` non viene mai selezionato automaticamente. Utilizzalo solo
-> per audio che sei autorizzato a inviare a OpenAI.
+> **Endpoint non ufficiale.** Questo non è uno OpenAI API documentato. L'audio viene inviato a OpenAI con l'account Codex OAuth (tramite il proxy configurato della connessione) e l'endpoint può cambiare o smettere di funzionare senza preavviso. L'attivazione avviene solo in base al modello: `cx/transcribe` non viene mai selezionato automaticamente. Usalo solo per l'audio che sei autorizzato a inviare a OpenAI.
 
-Questo modello accetta un `file` multipart fino a 25 MiB e 120 secondi. L'opzionale
-`response_format` può essere `json` (valore predefinito, con un campo `text`) oppure `text`. Lingua,
-prompt, timestamp e formati per sottotitoli non sono supportati. FFmpeg converte
-localmente l'audio in un file WAV PCM16 mono a 16 kHz. FFmpeg deve essere presente nel
-`PATH`: l'immagine Docker predefinita non lo include, quindi esegui la build con
-`--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Senza FFmpeg la richiesta restituisce un errore 503.
+Questo modello accetta uno `file` multiparte fino a 25 MiB e 120 secondi. Lo `response_format` opzionale è `json` (predefinito, con un campo `text` ) o `text`. La lingua, i prompt, i timestamp e i formati dei sottotitoli non sono supportati. FFmpeg converte l'audio localmente in mono 16 kHz PCM16 WAV. FFmpeg deve essere su `PATH`: l'immagine Docker predefinita non lo include, quindi crea con `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Senza FFmpeg la richiesta fallisce con 503.
 
 **Richiesta:**
 
@@ -1630,7 +1625,7 @@ localmente l'audio in un file WAV PCM16 mono a 16 kHz. FFmpeg deve essere presen
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
 **Risposta:**
@@ -1638,27 +1633,17 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Esempi di id modello:** `openai/whisper-1` (richiede una chiave OpenAI),
-`openrouter/deepgram/nova-3` (richiede una chiave OpenRouter),
-`deepgram/nova-3` (richiede una chiave Deepgram nativa). Una richiesta
-`deepgram/nova-3` senza prefisso **non** utilizza OpenRouter.
+**ID modello di esempio:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Il prefisso seleziona il provider. Quando quel provider non ha una chiave, la richiesta va al primo provider connesso che elenca lo stesso modello e che la tua chiave API non blocca, quindi `deepgram/nova-3` passa attraverso OpenRouter se solo OpenRouter ha una chiave. L'audio per un fornitore personalizzato rimane con quel fornitore.
 
 **Formati supportati:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** trascrizione in modalità file tramite il
-WebSocket Gemini Live (richiede una chiave API Gemini). Il file caricato viene convertito in
-PCM mono a 16 kHz con `ffmpeg` (che deve essere presente nel `PATH`, a meno che il file non sia già
-un WAV PCM mono a 16 kHz), trasmesso alla sessione e il testo finalizzato viene restituito come
-`{ "text": "..." }`. I campi modulo opzionali `language` e `prompt` vengono inoltrati. Limiti: i
-caricamenti superiori a 25 MiB o l'audio decodificato più lungo di 10 minuti restituiscono
-`413`; una conversione che dura più di 60 s viene terminata e restituisce `504`. La chiave API viene
-inviata esclusivamente nell'header `x-goog-api-key`, mai nell'URL WebSocket.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** usa il formato `json` con `gpt-transcribe`. Richiede campi modulo `languages[]` e `keywords[]` ripetuti; un singolo `language` viene inoltrato come `languages[]`. Per i timestamp, `verbose_json`, `srt` o `vtt`, utilizzare `whisper-1`, che OpenAI si spegne il 2027-02-26 insieme a `/v1/audio/translations`.
+
+**Gemini dal vivo (`gemini/gemini-3.5-transcribe-live`):** trascrizione in modalità file su Gemini Live WebSocket (richiede una chiave Gemini API ). Il caricamento viene convertito in 16 kHz mono PCM con `ffmpeg` (deve essere su `PATH`, a meno che il file non sia già un 16 kHz mono PCM WAV), trasmesso in streaming alla sessione e il testo finalizzato viene restituito come `{ "text": "..." }`. I campi modulo `language` e `prompt` opzionali vengono inoltrati. Limiti: caricamenti superiori a 25 MiB o audio decodificato più lungo di 10 minuti risposta `413`; una conversione che dura più di 60 s viene interrotta e risponde `504`. La chiave API viene inviata solo nell'intestazione `x-goog-api-key`, mai nell'intestazione WebSocket URL.
 
 ---
 
@@ -1759,6 +1744,8 @@ Content-Type: application/json
 ```
 
 > **Note sullo schema** (`setBudgetSchema`): `apiKeyId` è obbligatorio; almeno uno tra `dailyLimitUsd`, `weeklyLimitUsd` o `monthlyLimitUsd` deve essere maggiore di zero. Campi facoltativi: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). La forma legacy `{keyId, limit, period}` restituisce `400 Bad Request`.
+
+<!-- -->
 
 > Ciascun limite superiore allo zero viene applicato nel proprio periodo (giorno, settimana a partire da lunedì, mese di calendario; UTC, spostato di `resetTime`). `resetInterval` seleziona il periodo su cui vengono riportati il riepilogo e l'avviso. Una regola più vecchia si applica ancora: quando `resetInterval` è `weekly` o `monthly` e il limite di quel periodo è zero, `dailyLimitUsd` viene confrontato anche con la spesa dell'intero periodo. Lo `Retry-After` di una richiesta rifiutata è l'azzeramento del limite che la rifiuta; quando molti lo fanno, l'ultimo.
 
@@ -2286,38 +2273,40 @@ Gestisci la cache semantica e la cache di ragionamento.
 
 ## Sistema di memoria
 
-Gestisci la memoria persistente (FTS5 + incorporamenti vettoriali).
+Gestire la memoria persistente (incorporamenti vettoriali FTS5 + ).
 
-| Metodo | Percorso           | Descrizione                                                                                 |
-| ------ | ------------------ | ------------------------------------------------------------------------------------------- |
-| GET    | `/api/memory`      | Elenca le voci di memoria (filtra per ambito, tipo e query di ricerca)                      |
-| POST   | `/api/memory`      | Crea una nuova voce di memoria — corpo: `{scope, type, content, metadata?}`                 |
-| GET    | `/api/memory/[id]` | Recupera una voce di memoria specifica                                                      |
-| PUT    | `/api/memory/[id]` | Aggiorna una voce di memoria                                                                |
-| DELETE | `/api/memory/[id]` | Elimina una voce di memoria                                                                 |
-| GET    | `/api/memory?q=`   | Cerca nella memoria (FTS5 + vettoriale) — le statistiche sono incluse nella stessa risposta |
+| Metodo | Sentiero           | Descrizione                                                                                    |
+| ------ | ------------------ | ---------------------------------------------------------------------------------------------- |
+| GET    | `/api/memory`      | Elenca le voci di memoria (filtra per ambito, tipo, query di ricerca)                          |
+| POST   | `/api/memory`      | Crea una nuova voce di memoria corpo — : `{scope, type, content, metadata?}`                   |
+| GET    | `/api/memory/[id]` | Ottieni una voce di memoria specifica                                                          |
+| PUT    | `/api/memory/[id]` | Aggiorna una voce in memoria                                                                   |
+| DELETE | `/api/memory/[id]` | Cancella una voce in memoria                                                                   |
+| GET    | `/api/memory?q=`   | Le statistiche — della memoria di ricerca (vettore FTS5 + ) sono incluse nella stessa risposta |
 
-**Autenticazione:** richiede una sessione di gestione o una chiave API con ambito di gestione.
+**Autentica:** Richiede una sessione di gestione o una chiave API con ambito di gestione.
 
 ---
 
-## Webhook
+<a id="webhooks-1"></a>
 
-Gestisci le sottoscrizioni ai webhook per gli eventi.
+## Abbonamenti e consegne ai webhook
 
-| Metodo | Percorso                        | Descrizione                                                                          |
-| ------ | ------------------------------- | ------------------------------------------------------------------------------------ |
-| GET    | `/api/webhooks`                 | Elenca tutte le sottoscrizioni ai webhook                                            |
-| POST   | `/api/webhooks`                 | Crea una sottoscrizione a un webhook — corpo: `{url, events[], secret?, active?}`    |
-| GET    | `/api/webhooks/[id]`            | Recupera una sottoscrizione a un webhook specifica                                   |
-| PUT    | `/api/webhooks/[id]`            | Aggiorna una sottoscrizione a un webhook                                             |
-| DELETE | `/api/webhooks/[id]`            | Elimina una sottoscrizione a un webhook                                              |
-| GET    | `/api/webhooks/[id]/deliveries` | Elenca la cronologia delle consegne per un webhook (registro di successi/insuccessi) |
-| POST   | `/api/webhooks/[id]/test`       | Invia un evento di test a un webhook                                                 |
+Gestisci gli abbonamenti ai webhook per gli eventi.
 
-**Autenticazione:** richiede una sessione di gestione.
+| Metodo | Sentiero                        | Descrizione                                                                  |
+| ------ | ------------------------------- | ---------------------------------------------------------------------------- |
+| GET    | `/api/webhooks`                 | Elenca tutte le sottoscrizioni webhook                                       |
+| POST   | `/api/webhooks`                 | Crea una sottoscrizione webhook — corpo: `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | Ottieni un abbonamento webhook specifico                                     |
+| PUT    | `/api/webhooks/[id]`            | Aggiorna una sottoscrizione webhook                                          |
+| DELETE | `/api/webhooks/[id]`            | Elimina una sottoscrizione webhook                                           |
+| GET    | `/api/webhooks/[id]/deliveries` | Elenca la cronologia di consegna per un webhook (success/failure log)        |
+| POST   | `/api/webhooks/[id]/test`       | Invia un evento di test a un webhook                                         |
 
-Consulta il [framework dei webhook](../frameworks/WEBHOOKS.md) per l'elenco completo dei tipi di evento.
+**Autentica:** Richiede una sessione di gestione.
+
+Vedi [Framework Webhooks](../frameworks/WEBHOOKS.md) per i tipi di eventi completi.
 
 ---
 

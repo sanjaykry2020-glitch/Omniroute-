@@ -108,40 +108,42 @@ Meta tuża OmniRoute, qatt ma jkollok bżonn proxy tat-traduzzjoni separat. **Il
 
 ### Oqsma tal-konfigurazzjoni tat-tokens
 
-| Qasam                            | Deskrizzjoni                                                                                                                                                                                                                   |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `model_context_window`           | Il-baġit totali ta’ tokens għall-mudell attiv. Issettjah għal-limitu ddikjarat tal-mudell.                                                                                                                                     |
-| `model_auto_compact_token_limit` | Il-limitu li jattiva l-kompattazzjoni awtomatika tal-istorja. **Massimu: 90% ta’ `model_context_window`** — valuri ogħla minn 90% jiġu injorati mingħajr avviż.                                                                |
-| `tool_output_token_limit`        | Limitu massimu fuq it-tokens maħżuna fl-istorja għal kull output ta’ sejħa ta’ għodda. Dan jipprevjeni li rispons wieħed kbir ta’ għodda jimla t-tieqa. **Dan mhuwiex l-output massimu** — huwa limitu għall-ħażna fl-istorja. |
-| `compact_prompt`                 | Sostituzzjoni inline għall-prompt tas-sistema użat waqt il-kompattazzjoni (v0.138+).                                                                                                                                           |
+| Qasam                            | Deskrizzjoni                                                                                                                                                                                              |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `model_context_window`           | Baġit token totali għall-mudell attiv. Issettja għal-limitu reklamat tal-mudell.                                                                                                                          |
+| `model_auto_compact_token_limit` | Limitu li jqanqal il-kompattazzjoni tal-istorja awtomatika.** Massimu: 90% ta `model_context_window`** valuri — il fuq minn 90% huma injorati skiet.                                                      |
+| `tool_output_token_limit`        | Kap fuq tokens maħżuna għal kull output tas-sejħa tal-għodda fl-istorja. Jipprevjeni rispons ta 'għodda waħda kbira milli timla t-tieqa.** Din mhix l-output massimu** — huwa tapp tal-hazna tal-istorja. |
+| `compact_prompt`                 | Inline override għas-sistema fil-pront użata waqt il-kompattazzjoni (v0.138 +).                                                                                                                           |
 
-> **Nota dwar `model_max_output_tokens`**: Dan il-qasam **mhuwiex parti mill-iskema tal-konfigurazzjoni ta’ Codex CLI** (huwa nieqes mill-codebase ta’ Codex Rust). Jiġi injorat mingħajr avviż jekk jiġi ssettjat. Tiddependix fuqu — uża `tool_output_token_limit` biex tikkontrolla kemm output tal-għodod jinħażen fl-istorja.
+> **Nota fuq `model_max_output_tokens`** : Dan il-qasam huwa** mhux parti mill-iskema tal-konfigurazzjoni Codex CLI** (assenti mill-kodiċi Codex Rust). Huwa skiet injorat jekk issettjat. Tistrieħx fuqha — uża `tool_output_token_limit` biex tikkontrolla kemm il-produzzjoni tal-għodda hija maħżuna fl-istorja.
 
-### Twieqi tal-kuntest skont il-mudell
+### Twieqi tal-kuntest skond il-mudell
 
-| Mudell                               | ID ta’ OmniRoute                     | Tieqa tal-kuntest                | `auto_compact` | `tool_output_limit` |
-| ------------------------------------ | ------------------------------------ | -------------------------------- | -------------- | ------------------- |
-| GPT-5.5                              | `cx/gpt-5.5`                         | 400k affidabbli (massimu ta’ 1M) | 350,000        | 32,768              |
-| Kimi K2.7 (raġunament)               | `kmc/kimi-k2.7`                      | 131,072                          | 112,000        | 32,768              |
-| Kimi K2.6                            | `kmc/kimi-k2.6`                      | 131,072                          | 112,000        | 32,768              |
-| GLM-5.2 / 5.2-max (raġunament)       | `glm/glm-5.2`                        | 131,072                          | 112,000        | 32,768              |
-| MiMo V2.5 Pro (raġunament)           | `opencode-go/mimo-v2.5-pro`          | 131,072                          | 112,000        | 32,768              |
-| Qwen 3.7 Plus (raġunament)           | `opencode-go/qwen3.7-plus`           | 32,768                           | 28,000         | 16,384              |
-| DeepSeek V4 Pro (OllamaCloud)        | `ollamacloud/deepseek-v4-pro`        | 131,072                          | 112,000        | 32,768              |
-| DeepSeek V4 Pro                      | `ds/deepseek-v4-pro`                 | 1,000,000                        | 900,000        | 65,536              |
-| MiMo V2.5                            | `opencode-go/mimo-v2.5`              | 131,072                          | 112,000        | 32,768              |
-| Gemma 4 31B (OllamaCloud)            | `ollamacloud/gemma4:31b`             | 32,768                           | 28,000         | 16,384              |
-| Nemotron 3 Super (OllamaCloud)       | `ollamacloud/nemotron-3-super`       | 32,768                           | 28,000         | 16,384              |
-| GPT-OSS 20B (OllamaCloud)            | `ollamacloud/gpt-oss:20b`            | 32,768                           | 28,000         | 16,384              |
-| DeepSeek V4 Flash (OllamaCloud)      | `ollamacloud/deepseek-v4-flash`      | 65,536                           | 56,000         | 16,384              |
-| Gemini 3 Flash Preview (OllamaCloud) | `ollamacloud/gemini-3-flash-preview` | 1,000,000                        | 850,000        | 32,768              |
-| GLM-5 Turbo                          | `glm/glm-5-turbo`                    | 131,072                          | 112,000        | 16,384              |
-| GLM-4.7 Flash                        | `glm/glm-4.7-flash`                  | 131,072                          | 112,000        | 16,384              |
-| Mistral Large Latest                 | `mistral/mistral-large-latest`       | 262,144                          | 220,000        | 16,384              |
+| Mudell                               | OmniRoute ID                         | Tieqa tal-kuntest        | `auto_compact` | `tool_output_limit` |
+| ------------------------------------ | ------------------------------------ | ------------------------ | -------------- | ------------------- |
+| GPT-5.5                              | `cx/gpt-5.5`                         | 400k affidabbli (1M max) | 350,000        | 32,768              |
+| Kimi K2.7 (thinking)                 | `kmc/kimi-k2.7`                      | 131,072                  | 112,000        | 32,768              |
+| Kimi K2.6                            | `kmc/kimi-k2.6`                      | 131,072                  | 112,000        | 32,768              |
+| GLM-5.2 / 5.2-max (taħseb)           | `glm/glm-5.2`                        | 131,072                  | 112,000        | 32,768              |
+| MiMo V2.5 Pro (taħseb)               | `opencode-go/mimo-v2.5-pro`          | 131,072                  | 112,000        | 32,768              |
+| Qwen 3.7 Plus (taħseb)               | `opencode-go/qwen3.7-plus`           | 32,768                   | 28,000         | 16,384              |
+| DeepSeek V4 Pro (OllamaCloud)        | `ollamacloud/deepseek-v4-pro`        | 131,072                  | 112,000        | 32,768              |
+| DeepSeek V4 Pro                      | `ds/deepseek-v4-pro`                 | 1,000,000                | 900,000        | 65,536              |
+| MiMo V2.5                            | `opencode-go/mimo-v2.5`              | 131,072                  | 112,000        | 32,768              |
+| Gemma 4 31B (OllamaCloud)            | `ollamacloud/gemma4:31b`             | 32,768                   | 28,000         | 16,384              |
+| Nemotron 3 Super (OllamaCloud)       | `ollamacloud/nemotron-3-super`       | 32,768                   | 28,000         | 16,384              |
+| GPT-OSS 20B (OllamaCloud)            | `ollamacloud/gpt-oss:20b`            | 32,768                   | 28,000         | 16,384              |
+| DeepSeek V4 Flash (OllamaCloud)      | `ollamacloud/deepseek-v4-flash`      | 65,536                   | 56,000         | 16,384              |
+| Gemini 3 Flash Preview (OllamaCloud) | `ollamacloud/gemini-3-flash-preview` | 1,000,000                | 850,000        | 32,768              |
+| GLM-5 Turbo                          | `glm/glm-5-turbo`                    | 131,072                  | 112,000        | 16,384              |
+| GLM-4.7 Flash                        | `glm/glm-4.7-flash`                  | 131,072                  | 112,000        | 16,384              |
+| Mistral Kbir Latest                  | `mistral/mistral-large-latest`       | 262,144                  | 220,000        | 16,384              |
 
-> **Formula tal-kompattazzjoni:** `effective_window = model_context_window - min(tool_output_token_limit, 20000)`. Valuri ogħla minn 20k ma jbiddlux l-attivazzjoni tal-kompattazzjoni.
+> **Formula ta' kompattazzjoni:** `effective_window = model_context_window - min(tool_output_token_limit, 20000)`. Valuri 'l fuq minn 20k ma jbiddlux il-grillu tal-kompattazzjoni.
 
-> **Regola prattika:** issettja `model_auto_compact_token_limit` għal 85–88% ta’ `model_context_window`. Qatt taqbeż id-90% — inkella jiġi injorat mingħajr avviż.
+<!-- -->
+
+> **Regola ġenerali:** issettja `model_auto_compact_token_limit` għal 85–88% ta’ `model_context_window`. Qatt ma tmur aktar minn 90% — skiet injorat.
 
 ---
 
@@ -272,47 +274,36 @@ codex -p chat     # cx/gpt-5.5, ebda sforz issettjat (valur predefinit tas-serve
 
 ---
 
-## Ġenerazzjoni awtomatika ta’ profili b’`omniroute setup-codex`
+## Tiġġenera profili awtomatikament bi `omniroute setup-codex`
 
-Jekk tħaddem OmniRoute fuq VPS, tista’ tiġġenera awtomatikament fajls tal-profili mill-katalgu attiv tal-mudelli:
+Jekk tmexxi OmniRoute fuq VPS, tista' tiġġenera awtomatikament fajls tal-profili mill-katalgu tal-mudell live:
 
 ```bash
-# Minn VPS (juża l-OmniRoute lokali fuq il-port 20128)
+# The active context, or this machine when there is none
 omniroute setup-codex
 
-# Minn kwalunkwe magna — ipponta lejn il-VPS tiegħek
+# From any machine — point at your VPS
 omniroute setup-codex --remote http://100.x.x.x:20128 --api-key sk-xxx
 
-# Uri previżjoni mingħajr ma tikteb fajls
+# Preview without writing files
 omniroute setup-codex --remote http://100.x.x.x:20128 --dry-run
 
-# Iġġenera biss il-profili GLM u Kimi
+# Only generate GLM and Kimi profiles
 omniroute setup-codex --only glm,kimi
 
-# Ikteb f’direttorju personalizzat
+# Write to a custom directory
 omniroute setup-codex --codex-home /path/to/.codex
 ```
 
-Il-kmand jikseb `/v1/models`, juża profili rfinuti għal mudelli magħrufa, jirrikorri għall-metadata tal-katalgu għal mudelli oħra kompatibbli mat-test, u jikteb `~/.codex/<name>.config.toml` għal kull wieħed. Huwa idempotenti — tista’ tħaddmu mill-ġdid mingħajr periklu.
+Il-kmand iġib `/v1/models`, juża profili sintonizzati għal mudelli magħrufa, jaqa 'lura għall-metadejta tal-katalogu għal mudelli oħra ta' test kompatibbli, u jikteb `~/.codex/<name>.config.toml` għal kull wieħed. Idempotent — sikur biex terġa' tmexxi.
 
-Jekk il-`config.toml` bażi ma jkollux definizzjoni `model_providers.omniroute`, l-użu espliċitu ta’
-`setup-codex` jinkludi dik id-definizzjoni f’kull overlay iġġenerat, billi juża l-endpoint
-lokali jew remot magħżul. Il-fajl bażi jibqa’ l-istess. Definizzjoni eżistenti tal-fornitur
-tintiret, inklużi l-endpoint u s-settings tal-awtentikazzjoni tagħha. TOML bażi invalidu
-jwaqqaf il-ġenerazzjoni qabel ma jinkitbu l-profili.
+Jekk iż- `config.toml` bażi m'għandha l-ebda definizzjoni `model_providers.omniroute`, `setup-codex` espliċitu jinkludi dik id-definizzjoni f'kull overlay iġġenerat, bl-użu tal-endpoint lokali jew remot magħżul. Hija tħalli l-fajl bażi mhux mibdul. Definizzjoni ta' fornitur eżistenti tintiret, inklużi s-settings tal-endpoint u l-awtentikazzjoni tagħha. Bażi invalida TOML twaqqaf il-ġenerazzjoni qabel ma tikteb profili.
 
-Meta tipprovdi `--api-key` jew `OMNIROUTE_API_KEY`, fornitur definit ġdid jirreferi għal
-`env_key = "OMNIROUTE_API_KEY"`; iċ-ċavetta nnifisha qatt ma tiġi ssejvjata jew stampata fil-
-previżjoni. Issettja dik il-varjabbli fl-ambjent minn fejn tħaddem Codex. Mingħajr ċavetta
-pprovduta, id-definizzjoni l-ġdida ma jkollhiex rekwiżit ta’ ċavetta, għal istanza ta’ OmniRoute
-kkonfigurata biex taċċetta talbiet mhux awtentikati.
+Meta tforni `--api-key` jew `OMNIROUTE_API_KEY`, fornitur definit ġdid jirreferi għal `env_key = "OMNIROUTE_API_KEY"`; iċ-ċavetta nnifisha qatt ma tiġi salvata jew stampata fil-preview. Issettja dik il-varjabbli fl-ambjent fejn tniedi Codex. Mingħajr ċavetta fornita, id-definizzjoni l-ġdida m'għandha l-ebda rekwiżit ewlieni, għal istanza OmniRoute kkonfigurata biex taċċetta talbiet mhux awtentikati.
 
-Is-sinkronizzazzjoni awtomatika fakultattiva tal-katalgu deskritta hawn taħt iżżomm id-definizzjonijiet tal-fornituri li diġà
-jinsabu f’overlay iżda ma toħloqx settings ġodda tal-fornitur; l-ewwel ikkonfigura l-fornitur
-permezz ta’ setup espliċitu jew mid-dashboard. Is-settings eżistenti tal-fornitur jitħallew barra
-mill-previżjonijiet dry-run għax jista’ jkun fihom kredenzjali ġestiti mill-operatur.
+Is-sinkronizzazzjoni awtomatika tal-katalgu opt-in deskritta hawn taħt tippreserva d-definizzjonijiet tal-fornitur diġà f'overlay iżda ma tibbotjax settings ġodda tal-fornitur; kkonfigura l-fornitur l-ewwel b'setup espliċitu jew id-dashboard. Is-settings tal-fornitur eżistenti jitħallew barra mill-previews ta' dry-run minħabba li jista' jkun fihom kredenzjali ġestiti mill-operatur.
 
-OmniRoute jista’ wkoll **jissinkronizza awtomatikament** dawn l-istess fajls tal-profili wara li skoperta/importazzjoni b’suċċess ta’ mudelli tal-fornitur tibdel il-katalgu attiv. Din hija **fakultattiva u diżattivata b’mod awtomatiku**: attivaha mid-**dashboard ta’ CLI Code** ("Sinkronizzazzjoni awtomatika tal-profili CLI" → Codex), jew issettja `OMNIROUTE_AUTO_SYNC_CODEX_PROFILES=true` (jirrispetta wkoll `CLI_ALLOW_CONFIG_WRITES`, attiv b’mod awtomatiku). Meta tkun attivata, tikteb biss fajls separati tal-profili `~/.codex/*.config.toml`; qatt ma tibdel il-`~/.codex/config.toml` attiv/predefinit, is-settings ta’ Codex-lb, l-awtentikazzjoni, jew l-għażla tal-fornitur.
+OmniRoute jista wkoll** awto-sinkronizzazzjoni** dawn l-istess fajls tal-profil wara li mudell ta 'fornitur ta' suċċess discovery/import jibdel il-katalgu ħaj. Dan hu** opt-in u off b'mod awtomatiku** : taqlebha mill-** Dashboard tal-kodiċi CLI** ("CLI profile auto-sync " → Codex), jew issettja `OMNIROUTE_AUTO_SYNC_CODEX_PROFILES=true` (tkun jonora wkoll `CLI_ALLOW_CONFIG_WRITES`, fuq awtomatikament). Meta tkun attivata tikteb biss fajls separati tal-profil `~/.codex/*.config.toml` ; qatt ma tbiddel is-settings active/default `~/.codex/config.toml`, Codex-lb, l-awth, jew l-għażla tal-fornitur.
 
 ---
 
@@ -476,9 +467,9 @@ codex debug models --bundled       # elenka l-katalgu ta’ mudelli inklużi bħ
 | Sintomu                                                                                        | Kawża probabbli                                                         | Pum                      |
 | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------ |
 | Is-sessjoni żżomm taqleb il-kontijiet / il-kontinwità fil-pront-cache tintilef bejn id-dawriet | L-affinità tas-sessjoni TTL hija `0` (diżattivata)                      | `sessionAffinityTtlMs`   |
-| Konnessjoni tmut nofs ir-raġunament mingħajr l-ebda pront li jiffaċċja l-klijent               | Stream idle watchdog sparat wara 10 minuti mingħajr ebda biċċa upstream | `STREAM_IDLE_TIMEOUT_MS` |
+| Konnessjoni tmut nofs ir-raġunament mingħajr ebda pront li jiffaċċja l-klijent                 | Stream idle watchdog sparat wara 10 minuti mingħajr ebda biċċa upstream | `STREAM_IDLE_TIMEOUT_MS` |
 
-Diskussjonijiet relatati: [#7126](https://github.com/cheaper-inference/OmniRoute/discussions/7126) (waqgħat twal ta' xogħol), [#5718](https://github.com/cheaper-inference/OmniRoute/discussions/5718) (għaliex l-affinità tiddiżattiva). Traċċar: [#7287](https://github.com/cheaper-inference/OmniRoute/issues/7287).
+Diskussjonijiet relatati: [#7126](https://github.com/cheaper-inference/OmniRoute/discussions/7126) (waqgħat tal-kompitu twal), [#5718](https://github.com/cheaper-inference/OmniRoute/discussions/5718) (għaliex l-affinità tiddiżattiva). Traċċar: [#7287](https://github.com/cheaper-inference/OmniRoute/issues/7287).
 
 ### 1. Sessjoni affinità — pin konverżazzjoni waħda għal kont wieħed
 
@@ -490,6 +481,8 @@ Diskussjonijiet relatati: [#7126](https://github.com/cheaper-inference/OmniRoute
 - Jew PATCH settings ma `sessionAffinityTtlMs` in** millisekondi** ( medda Zod `0`–`86_400_000`, jiġifieri sa 24 siegħa)
 
 > Ismu mill-ġdid fi #7274 mill-Codex-only `codexSessionAffinityTtlMs`. Iċ-ċavetta tal-wirt għadha aċċettata bħala alias li jinqara biss; konfigurazzjonijiet ġodda għandhom jużaw `sessionAffinityTtlMs`. L-affinità issa tapplika għal** kwalunkwe** fornitur ladarba l- TTL huwa 'l fuq minn `0`, mhux biss Codex — ara [`docs/architecture/RESILIENCE_GUIDE.md`](../architecture/RESILIENCE_GUIDE.md) → Sessjoni affinità.
+
+<!-- -->
 
 > **Qoder u fornituri ohra.** L-issettjar huwa globali u l-pin jinżamm għal kull fornitur, għalhekk TTL il fuq minn `0` iżomm ukoll kont Qoder wieħed għal sessjoni waħda. OmniRoute jieħu ċ-ċavetta tas-sessjoni minn header tas-sessjoni (`x-session-id`, `x-codex-session-id`, `x-omniroute-session`, `x-claude-code-session-id`), mill-korp (`metadata.session_id`, `conversation_id`, `session_id`, `prompt_cache_key`), jew inkella minn hash tal-ewwel messaġġ tal-utent. Bl- TTL fi `0` (l-default), combo jista 'jibgħat kull dawra lil kont Qoder differenti, u dawra li timxi għal kont ieħor titlef il-cache fil-pront tal-ewwel wieħed. Fuq it-trasport PAT OmniRoute jibda proċess `qodercli` ġdid għal kull talba, għalhekk l-affinità żżomm il-kont iżda mhux sessjoni tal-klijent Qoder. Ara [Qoder fil-Gwida tal-Fornituri](../getting-started/PROVIDERS-GUIDE.md#qoder-choose-the-credential-transport).
 
@@ -519,7 +512,7 @@ A Codex ragunament / tool turn li jibqa sieket ghal aktar minn 10 minuti ma** eb
 
 Dettall kritiku: OmniRoute's SSE sintetiku** it-taħbit tal-qalb ma jerġax jissettja** l-arloġġ idle. Biss biċċa korp upstream reali jaġġorna `lastChunkTime`. Mudell kwiet li għadu "jaħseb" jidher identiku għal upstream wieqaf mill-perspettiva tal-għassies.
 
-Inattività tal-ġisem Undici relatata: `FETCH_BODY_TIMEOUT_MS` (ukoll default għall-istess linja bażi ta' 10 minuti; `0` jiskonnettjah). Għall-istreaming, `FETCH_TIMEOUT_MS` ikopri biss is-setup tal-konnessjoni / l-ewwel headers — ladarba n-nixxiegħa tkun attiva, il-stalls huma rregolati minn `STREAM_IDLE_TIMEOUT_MS` u `FETCH_BODY_TIMEOUT_MS`.
+Inattività tal-ġisem Undici relatata: `FETCH_BODY_TIMEOUT_MS` (ukoll default għall-istess linja bażi ta' 10 minuti; `0` jiskonnettjah). Għall-istreaming, `FETCH_TIMEOUT_MS` ikopri biss is-setup tal-konnessjoni / l-ewwel headers — ladarba l-fluss ikun attiv, il-stalls huma rregolati minn `STREAM_IDLE_TIMEOUT_MS` u `FETCH_BODY_TIMEOUT_MS`.
 
 **Rakkomandat għal kompitu wieħed ta' bosta sigħat**
 

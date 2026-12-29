@@ -182,17 +182,16 @@ Stacked bilan:           10K-2.5K token yuboriladi     (mos keladigan RTK+Cavema
 
 ### Boshqaruv paneli
 
-`Dashboard → Context & Cache` bo‘limiga o‘ting:
+`Dashboard → Context & Cache` ga o'ting:
 
-- **Caveman** — rejim tanlovi, til paketlari, oldindan ko‘rish va global standartlar
-- **RTK** — buyruq filtri oldindan ko‘rishi, RTK xavfsizlik sozlamalari va filtr katalogi
-- **Compression Combos** — marshrutlash kombinatsiyalariga biriktirilgan nomlangan dvigatel konveyerlari
-- **Auto-Trigger Threshold** — tokenlar soni belgilangan chegaradan oshganda siqishni avtomatik yoqish
+- **G'or odami** — rejimini tanlash, til paketlari, oldindan ko'rish va global standart sozlamalar
+- **RTK** — buyruq-filtrni oldindan ko'rish, RTK xavfsizlik sozlamalari va filtrlar katalogi
+- **Siqish kombinatsiyalari** — nomli dvigatel quvurlari marshrutlash kombinatlariga tayinlangan
+- **Avtomatik ishga tushirish chegarasi** Tokenlar soni chegaradan oshib ketganda — avtomatik ravishda siqishni ishga tushiradi
 
-### Har bir kombinatsiya uchun qayta belgilash
+### Har bir kombinatsiyani bekor qilish
 
-`Dashboard → Context & Cache → Compression Combos` bo‘limida marshrutlash
-kombinatsiyasiga siqish kombinatsiyasini biriktiring:
+`Dashboard → Context & Cache → Compression Combos` da marshrutlash kombinatsiyasiga siqish kombinatsiyasini tayinlang:
 
 ```txt
 Combo: "free-tier-fallback"
@@ -203,73 +202,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-Bu pulli obunalarda lite rejimini saqlagan holda, bepul/kodlash provayderlarida bosqichma-bosqich
-siqishdan foydalanish imkonini beradi.
+Bu sizga free/coding provayderlarida stacked siqishdan foydalanish va pulli obunalarda oddiy rejimni saqlash imkonini beradi.
 
-Ushbu "Per-Combo Override" biriktiruvi **routing-combo compression
-mode** qayta belgilashidan (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — maydon sxemasi
-`rtk`, `stacked` va `omniglyph` qiymatlarini ham qabul qiladi) farqli boshqaruv vositasidir — bu qayta
-belgilash nomlangan siqish kombinatsiyasi konveyerini tanlamaydi; u faqat
-`resolveCompressionPlan` tomonidan foydalaniladigan `compressionMode` maydonini o‘rnatadi. Uni
-kombinatsiya kartasida (`Dashboard → Combos`) yoki #6760 versiyasidan boshlab,
-yuqorida hujjatlashtirilgan konveyerga biriktirish katagi yonidagi
-`Dashboard → Context & Cache → Compression Combos` bo‘limidagi "Assign to routing" ro‘yxatida
-har bir marshrutlash kombinatsiyasi uchun o‘rnatish mumkin. Har ikkala interfeys ham bir xil
-`PUT /api/combos/{id}` endpointi orqali saqlanadi.
+Ushbu "Har bir kombinatsiyani bekor qilish" topshirig'i boshqa boshqaruvdir** marshrutlash-kombo siqish rejimi** override (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — maydon sxemasi ham `rtk`, `stacked` va `omniglyph` ni qabul qiladi) — bu bekor qilingan siqish-kombo quvur liniyasini tanlamaydi; u faqat `resolveCompressionPlan` bilan maslahatlashgan `compressionMode` maydonini o'rnatadi. U kombinatsiyalangan kartada (`Dashboard → Combos`) yoki #6760 dan boshlab, `Dashboard → Context & Cache → Compression Combos` dagi "Marshrutlash uchun tayinlash" ro'yxatida, yuqorida hujjatlashtirilgan quvur liniyasini belgilash katagiga o'ng tomonida o'rnatilishi mumkin. Ikkala sirt ham bir xil `PUT /api/combos/{id}` so'nggi nuqtasi orqali davom etadi.
 
-### Har bir so‘rov uchun qayta belgilash
+### Har bir so'rovni bekor qilish
 
-Bitta so‘rov uchun siqish rejasini qayta belgilash uchun `x-omniroute-compression` so‘rov
-sarlavhasini yuboring. U eng yuqori ustuvorlikka ega — marshrutlash kombinatsiyasi qayta belgilanishi,
-faol profil, avtomatik ishga tushirish va paneldagi Default qiymatidan ustun turadi. Noma’lum qiymatlar
-e’tiborsiz qoldiriladi (so‘rov hech qachon rad etilmaydi) va global asosiy kalit baribir hammasini
-boshqaradi: siqish global ravishda o‘chirilganida, sarlavha uni yoqa olmaydi. Qiymatlar:
+Bitta so‘rov uchun siqish rejasini bekor qilish uchun `x-omniroute-compression` so‘rovi sarlavhasini yuboring. U eng yuqori ustunlikka ega — u marshrutlash-kombo bekor qilish, faol profil, avtomatik ishga tushirish va standart panelni yengib chiqadi. Noma'lum qiymatlar e'tiborga olinmaydi (so'rov hech qachon rad etilmaydi) va global asosiy kalit hali ham hamma narsani o'chirib qo'yadi: siqish global miqyosda o'chirilgan bo'lsa, sarlavha uni yoqa olmaydi. Qadriyatlar:
 
-| Qiymat        | Ta’siri                                                                                                                           |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `off`         | Ushbu so‘rov uchun siqish amalga oshirilmaydi.                                                                                    |
-| `default`     | Paneldan olingan Default profili (faol profil e’tiborga olinmaydi). Yo‘qotishli dvigatellar o‘chiq qoladi.                        |
-| `safe`        | Sarlavhani kiritmaslik bilan bir xil.                                                                                             |
-| `allow-lossy` | Ushbu so‘rovning operator rejasini, jumladan xulosalar, relevatlik filtrlari va uslub qayta yozishlarini saqlab qoladi.           |
-| `engine:<id>` | Yoqilganida bitta dvigatel, masalan, `engine:rtk`. Bu ushbu dvigatel uchun so‘rov darajasidagi aniq yoqishdir.                    |
-| `<combo>`     | Nomi bo‘yicha (katta-kichik harflarni farqlamasdan), keyin esa identifikatori bo‘yicha moslashtiriladigan nomlangan kombinatsiya. |
+| Qiymat        | Effekt                                                                                                      |
+| ------------- | ----------------------------------------------------------------------------------------------------------- |
+| `off`         | Bu soʻrov uchun siqilish yoʻq.                                                                              |
+| `default`     | Paneldan olingan Standart profil (faol profilni e'tiborsiz qoldiradi). Yo'qotilgan dvigatellar o'chirilgan. |
+| `safe`        | Sarlavhani o'tkazib yuborish bilan bir xil.                                                                 |
+| `allow-lossy` | Bu soʻrovning operator rejasini, jumladan, xulosalar, moslik filtrlari va uslubni qayta yozishni saqlang.   |
+| `engine:<id>` | Yoqilganda bitta dvigatel, masalan, `engine:rtk`. Bu o'sha dvigatel uchun har bir so'rov bo'yicha tanlov.   |
+| `<combo>`     | Avval nomga (katta-kichik harflar sezgir emas), keyin esa identifikatorga mos keladigan nomli kombinatsiya. |
 
-`allow-lossy`, `engine:<id>` yoki nomlangan kombinatsiyasiz yo‘qotishli dvigatellar qo‘llanmaydi. Yo‘qotishli
-Default, avtomatik ishga tushirish yoki marshrutlash qayta belgilanishi pasaytirilganda, OmniRoute
-sozlangan bosqichma-bosqich konveyerdan tanilgan yo‘qotishsiz bosqichlarni sozlangan tartibda saqlab
-qoladi. `session-dedup → lite` zaxira variantiga faqat sozlangan yo‘qotishsiz bosqichlardan hech biri
-saqlanib qolmaganda o‘tiladi.
+`allow-lossy`, `engine:<id>` yoki nomli kombinatsiyasiz, yo'qolgan dvigatellar qo'llanilmaydi. Yo'qotilgan Standart, avtomatik ishga tushirish yoki marshrutni bekor qilish darajasi pasaytirilganda, OmniRoute konfiguratsiya qilingan stacked quvur liniyasidan tan olingan yo'qotishsiz qadamlarni sozlangan tartibda saqlaydi. Faqat konfiguratsiya qilingan yo'qotishsiz qadam omon qolmasa, u `session-dedup → lite` ga qaytadi.
 
-Sozlamalar panelidagi **Effective pipeline** oldindan ko‘rishi odatiy saqlangan holatdagi rejani
-ko‘rsatadi. Avtomatik ishga tushirish bajarilishi mumkin bo‘lganda, xuddi shu oldindan ko‘rish uning
-shartli samarali konveyerini ham ko‘rsatadi, shuning uchun panel va sarlavhasiz ish vaqtidagi
-aniqlash bir-biriga mos bo‘lib qoladi.
+Sozlamalar paneli** Samarali quvur liniyasi** oldindan ko'rish oddiy dam olish rejasini ko'rsatadi. Avtomatik ishga tushirish mumkin bo'lganda, xuddi shu oldindan ko'rish uning shartli samarali quvur liniyasini ham ko'rsatadi, shuning uchun panel va sarlavhasiz ish vaqti ruxsati bir xil bo'lib qoladi.
 
-Qo‘llangan reja `X-OmniRoute-Compression: <mode>; source=<source>` javob
-sarlavhasida qaytariladi; bunda `<source>` quyidagilardan biri bo‘ladi:
-`request-header`, `routing-override`, `active-profile`,
-`auto-trigger`, `default` yoki `off`.
+Qo'llaniladigan reja `X-OmniRoute-Compression: <mode>; source=<source>` javob sarlavhasida aks ettiriladi, bu erda `<source>` `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` yoki `off` dan biri hisoblanadi.
 
 ### API
 
 ```bash
-# Siqish sozlamalarini olish
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# Siqish sozlamalarini yangilash
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# Muayyan RTK/stacked foydali yuklamasini oldindan ko‘rish
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# RTK filtr paketlarini ro‘yxatlash
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# Ixtiyoriy buyruq metama’lumotlari bilan RTK’ni bevosita sinash
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -388,11 +363,11 @@ Shuning uchun siqilish a qolishi kerak** tarkibning sof funktsiyasi** : `cache_c
 
 ### Progressiv qarish
 
-Uzoq suhbatlarda ko'plab xabarlar to'planadi, lekin eski navbatlar ahamiyatsiz bo'lib qoladi. `progressiveAging.ts` moduli** burilish masofasi bo'yicha xabarlarni yomonlashtiradi** (suhbat oxiridan o'lchangan masofa). Yuborilgan standart sozlamalar bilan (`verbatim: 2, light: 2, moderate: 3`):
+Uzoq suhbatlarda ko'plab xabarlar to'planadi, lekin eski navbatlar ahamiyatsiz bo'lib qoladi. `progressiveAging.ts` moduli** burilish masofasi bo'yicha xabarlarni yomonlashtiradi** (suhbat oxiridan o'lchanadigan masofa). Yuborilgan standart sozlamalar bilan (`verbatim: 2, light: 2, moderate: 3`):
 
 - **Oxirgi 2 burilish (masofa ≤ 2)** : So'zma-so'z saqlanadi
 - **Masofa 3** : Caveman siqish (plomba olib tashlash)
-- **Masofa 4 +** : Yordamchi xabarlari umumlashtirilgan; foydalanuvchi xabarlari birinchi qatorga qisqartirildi, 120 belgi bilan cheklandi; boshqa rollar tegmagan. Tizim ko'rsatmalari, allaqachon eskirgan xabarlar va oxirgi foydalanuvchi xabari masofadan qat'iy nazar har doim so'zma-so'z saqlanadi. Hech narsa to'g'ridan-to'g'ri tashlab qo'yilmaydi va `light` diapazoni jo'natilgan standart sozlamalar bilan bog'lanib bo'lmaydi (`light` `verbatim` teng).
+- **Masofa 4 +** : Yordamchi xabarlari umumlashtiriladi; foydalanuvchi xabarlari birinchi qatorga qisqartirildi, 120 belgi bilan cheklandi; boshqa rollar tegmagan. Tizim ko'rsatmalari, allaqachon eskirgan xabarlar va oxirgi foydalanuvchi xabari masofadan qat'iy nazar har doim so'zma-so'z saqlanadi. Hech narsa to'g'ridan-to'g'ri tashlab qo'yilmaydi va `light` diapazoni jo'natilgan standart sozlamalar bilan bog'lanib bo'lmaydi (`light` `verbatim` teng).
 
 #### Kod misoli
 
@@ -469,7 +444,7 @@ Yuqoridagi Caveman chiqish rejimi** eski yagona uslubli yo'l** . 4-bosqich uni k
 | Menda ADHD bor (birinchi harakat)           | `i-have-adhd`   | Harakat avval (nasrdan oldin command/path/snippet ), raqamlangan chegaralangan qadamlar, ONE konkret keyingi qadam, preamble/recap/closers. yo'q [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) (MIT) dan moslashtirilgan.                              | uz, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
 | Antislop UI filtri                          | `antislop-ui`   | Har bir vizual texnika maqsadli sinovdan o'tishi kerak (ierarxiya, o'ziga xoslik, o'qilishi); standart gradients/glass/glow yo'q, yopilgan palitrasi, shablon tartibi yo'q. Har ikki antislop uslublari no-o'lik-nazorat / no-fabricated-da'vo chegarasini qo'shadi. | uz, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
 | Antislop nusxasi va inson filtri            | `antislop-copy` | Maxsus nusxa (em tiresiz, umumiy CTAs, buzzwords, chatbot yopuvchilar, ixtiro qilingan faktlar) va odamlar qoidalari: WCAG AA kontrasti, ko‘rinadigan fokus, klaviatura masofasi, empty/loading/error holatlari, mobil qayta o‘tkazish.                              | uz, pt-BR, es, de, fr, it, ru, zh, ja, id, vi |
-| Terse CJK (māngī)                           | `terse-cjk`     | Klassik xitoy tilida `full`/`ultra` javobi (mángī); `lite` funktsiyali so'zlar, yoqimli narsalar yoki bezaklarsiz faqat qisqa javoblarni so'raydi.                                                                                                                   | zh (mahalliy chegaralangan, pastga qarang)    |
+| Terse CJK (māngī)                           | `terse-cjk`     | Klassik xitoy tilida `full`/`ultra` javobi (míngì); `lite` funktsiyali so'zlar, yoqimli narsalar yoki bezaklarsiz faqat qisqa javoblarni so'raydi.                                                                                                                   | zh (mahalliy chegaralangan, pastga qarang)    |
 
 Har bir uslub uchta intensivlik darajasi — `lite`, `full`, `ultra` — yuboradi va har bir daraja kod bloklarini, fayl yo'llarini, buyruqlarni, xatolarni va URLs aniq saqlaydigan umumiy chegaralar bandi ( `outputMode.ts` da `SHARED_BOUNDARIES` ) bilan tugaydi. `terse-prose` va `terse-cjk` darajasidagi matnlar ushbu ro'yxatga identifikatorlarni qo'shadi.
 
@@ -479,7 +454,7 @@ Har bir uslub uchta intensivlik darajasi — `lite`, `full`, `ultra` — yuborad
 
 `applyOutputStyles()` (`open-sse/services/compression/outputStyles/apply.ts`) katalogga qarshi tanlovni hal qiladi (noma'lum identifikatorlar va tilga mos kelmaydigan uslublar o'chiriladi, hech qachon xato bo'lmaydi; hech qanday uslubni hal qiladigan tanlov tanani o'zgarishsiz qoldiradi, `no_styles` sifatida o'tkazib yuboriladi), tanlangan ko'rsatmalarni katalog tartibida birlashtiradi, chegaralar bandini qo'shadi** bir marta** (plyus xavfsizlik bandi, `SAFETY_BOUNDARIES` yoki uning tarjimasi, `less-code` yoki `ponytail` tanlanganda) va blokni bitta idempotentlik belgisi (`[OmniRoute Output Styles]`) bilan boshlaydi, shuning uchun qayta murojaat qilish no-op hisoblanadi. Yechilgan tilda (quyida Til tanlash boʻlimiga qarang) tarjima boʻlsa, ingliz tili oʻrniga mahalliylashtirilgan yoʻriqnoma kiritiladi.
 
-Identpotency tekshiruvi kontentni chetlab o'tishdan oldin ishlaydi. Agar `[OmniRoute Output Styles]` markeri yuqori darajadagi `system` maydonida, qator mazmuniga ega tizim xabari yoki tegishli so'rov formati uchun `instructions` javoblari maydonida allaqachon paydo bo'lsa, asosiy `already_applied` sifatida o'zgarishsiz qoladi. The** Avtomatik ravshanlikni aylanib o'tish** toggle (`cavemanOutputMode.autoClarity`, sukut bo'yicha yoqilgan) foydalanuvchi matnida xavfsizlik, qaytarilmas harakat, tushuntirish yoki buyurtmaga sezgir kalit so'zlar mavjudligini tekshiradi. U yordamchi javoblarni, asboblar chiqishini va foydalanuvchi matnidagi `<system-reminder>` segmentlarini o'tkazib yuboradi. Asl eslatma matni hali ham modelga etib boradi. Odatiy bo'lib, eng so'nggi inson matni har bir burilishda qaror qiladi. `cavemanOutputMode.cacheStableDecision` yoqilgan bo'lsa (sukut bo'yicha o'chirilgan; uni `PUT /api/settings/compression` orqali o'rnating), maqsadi tezkor keshlashni qo'llab-quvvatlaydigan yoki kesh belgisini o'z ichiga olgan so'rov birinchi odam so'roviga suhbat uchun tanlovni o'rnatishga imkon beradi. Keyinchalik matnli takliflar bir xil tizim prefiksini va uslubning mavjud xavfsizlik chegaralarini saqlaydi. Avtomatik aniqlikni o'chirish kalit so'zni tekshirishni o'tkazib yuboradi. Media tashuvchi so'rovlar multimodal topraklamani saqlab qolish uchun uslubni kiritishni o'tkazib yuboradi.
+Identpotency tekshiruvi kontentni chetlab o'tishdan oldin ishlaydi. Agar `[OmniRoute Output Styles]` markeri yuqori darajadagi `system` maydonida, qator mazmuniga ega tizim xabari yoki tegishli so'rov formati uchun `instructions` javoblari maydonida allaqachon paydo bo'lsa, asosiy `already_applied` sifatida o'zgarishsiz qoladi. The** Avtomatik aniqlikni aylanib o'tish** toggle (`cavemanOutputMode.autoClarity`, sukut bo'yicha yoqilgan) foydalanuvchi matnida xavfsizlik, qaytarilmas harakat, tushuntirish yoki buyurtmaga sezgir kalit so'zlar mavjudligini tekshiradi. U yordamchi javoblarni, asboblar chiqishini va foydalanuvchi matnidagi `<system-reminder>` segmentlarini o'tkazib yuboradi. Asl eslatma matni hali ham modelga etib boradi. Odatiy bo'lib, eng so'nggi inson matni har bir burilishda qaror qiladi. `cavemanOutputMode.cacheStableDecision` yoqilgan bo'lsa (sukut bo'yicha o'chirilgan; uni `PUT /api/settings/compression` orqali o'rnating), maqsadi tezkor keshlashni qo'llab-quvvatlaydigan yoki kesh belgisini o'z ichiga olgan so'rov birinchi odam so'roviga suhbat uchun tanlovni o'rnatishga imkon beradi. Keyinchalik matnli takliflar bir xil tizim prefiksini va uslubning mavjud xavfsizlik chegaralarini saqlaydi. Avtomatik ravshanlikni o'chirish kalit so'zni tekshirishni o'tkazib yuboradi. Media tashuvchi so'rovlar multimodal topraklamani saqlab qolish uchun uslubiy in'ektsiyani o'tkazib yuboradi.
 
 Bypass xabarlar orqali burilishga imkon berganda, `placeSystemInstruction()` birinchi mos keladigan joydan foydalanadi:
 
@@ -494,7 +469,7 @@ Javoblar korpusi uchun Auto-Clarity `input` qatorini tekshiradi yoki foydalanuvc
 
 #### Qanday yoqish kerak
 
-Boshqaruv panelida:** Siqish konteksti → Siqish sozlamalari** (`/dashboard/context/settings`), Chiqish uslublari boʻlimi: on/off oʻzgartirish tugmasi va daraja selektori bilan har bir uslub uchun bitta qator. Uslublar siqishni o'zi yoqilgan paytda kiritiladi (sahifaning asosiy tugmasi, `enabled`). The** Avtomatik ravshanlikni aylanib o'tish** o'zgartirish tugmasi ustida** G'or odami** sahifa (`/dashboard/context/caveman`), uning ichida** Chiqish rejimi** karta. Dasturiy jihatdan siqish konfiguratsiyasi tanlovni quyidagicha davom ettiradi:
+Boshqaruv panelida:** Siqish konteksti → Siqish sozlamalari** (`/dashboard/context/settings`), Chiqish uslublari boʻlimi: on/off oʻzgartirish tugmasi va daraja selektori bilan har bir uslub uchun bitta qator. Uslublar siqishni o'zi yoqilgan paytda kiritiladi (sahifaning asosiy tugmasi, `enabled`). The** Avtomatik aniqlikni aylanib o'tish** o'zgartirish tugmasi ustida** G'or odami** sahifa (`/dashboard/context/caveman`), uning ichida** Chiqish rejimi** karta. Dasturiy jihatdan siqish konfiguratsiyasi tanlovni quyidagicha davom ettiradi:
 
 ```json
 {
@@ -505,7 +480,7 @@ Boshqaruv panelida:** Siqish konteksti → Siqish sozlamalari** (`/dashboard/con
 }
 ```
 
-Orqaga moslashish: `outputStyles` bo'sh bo'lsa, eski `cavemanOutputMode.enabled` sozlamasi `cavemanOutputMode.intensity` da `terse-prose` ga o'rnatiladi. Keyin blok `[OmniRoute Output Styles]` belgisi bilan boshlanadi, bu erda eski `applyCavemanOutputMode()` injektori `[OmniRoute Caveman Output Mode]` yozgan. Marker ostidagi matn en, pt-BR, es, de, fr, it, ru, id va vidagi eski inyeksiyaga mos keladi; ja va zh da chegaralar bandidan oldin bitta qo'shimcha joy oladi. `terse-prose` pt-BR, es, de, fr, it, ru, zh, ja, id va vi tillariga tarjima qilinadi, shuning uchun hal qilingan tili `hu` boʻlgan soʻrov inglizcha matnni oladi, bu yerda eski injektor oʻzining venger tilidan foydalangan.
+Orqaga moslashish: `outputStyles` bo'sh bo'lsa, eski `cavemanOutputMode.enabled` sozlamasi `cavemanOutputMode.intensity` da `terse-prose` ga o'rnatiladi. Keyin blok `[OmniRoute Output Styles]` belgisi bilan boshlanadi, bu erda eski `applyCavemanOutputMode()` injektori `[OmniRoute Caveman Output Mode]` yozgan. Marker ostidagi matn en, pt-BR, es, de, fr, it, ru, id va vidagi eski inyeksiyaga mos keladi; ja va zh da chegaralar bandidan oldin bitta qo'shimcha joy oladi. `terse-prose` pt-BR, es, de, fr, it, ru, zh, ja, id va vi ga tarjima qilinadi, shuning uchun hal qilingan tili `hu` boʻlgan soʻrov inglizcha matnni oladi, bu yerda eski injektor oʻzining venger tilidan foydalangan.
 
 Chiqish uslubidagi tilni tanlash (`resolveOutputStyleLanguage()` da `outputStyles/apply.ts`): `languageConfig.enabled` yoqilgan boʻlsa, `autoDetect` `messages` yoki Responses `input` dan inson foydalanuvchisi matnini tanlaydi va Caveman dvigatelining til detektorini (`detectCompressionLanguage()`) ishga tushiradi. U eng so'nggi matnli foydalanuvchi so'rovini yoki `cavemanOutputMode.cacheStableDecision` yoqilganda keshlangan so'rov bo'yicha birinchisini o'qiydi. Detektor Han belgilarli va kanasiz matn uchun `zh` qaytaradi; aks holda u `it`, `pt-BR`, `es`, `de`, `fr`, `ru`, `ja`, `hu` va `id` dan qaysi biri eng ko‘p ishora mos keladiganini qaytaradi va `en` — matniga mos kelmasa, u tasniflay olmaydi ingliz tilini oladi, hech qachon `defaultLanguage`, va `vi` `vi` aniqlanmaydi. Agar soʻrovda foydalanuvchi matni boʻlmasa yoki `autoDetect` oʻchirilgan boʻlsa, `defaultLanguage`, keyin ingliz tili qoʻllaniladi. `languageConfig.enabled` o'chirilgan bo'lsa, so'rovga siqish kombinatsiyasi qo'llanilmasa (so'rovning marshrutlash kombinati uchun tayinlangan kombinatsiya yoki chatCore standart siqish kombinatsiyasi o'rnatilgan stacked quvur liniyasiga qaytarilmasa) til inglizcha — bo'ladi: kombinatsiyani qo'llash ushbu so'rov uchun `languageConfig.enabled` yoqadi va `defaultLanguage` ning bitta tilda saqlansa qiymatini o'rnatadi. kombinatsiyalangan paketlar, aks holda `en` ga birlamchi bo'lgan kombinatsiyaning birinchi to'plami, saqlangan `autoDetect` esa (sukut bo'yicha yoqilgan) amal qiladi. Caveman kiritish mexanizmi har bir matn qismi uchun oʻzining qoida toʻplami tilini har xil — tanlaydi va avtomatik aniqlash oʻchirilgan holda, `enabledPacks` ga qoʻyilgan.
 
@@ -515,11 +490,11 @@ Uslub × tili matritsasi `tests/unit/compression/output-styles-i18n-matrix.test.
 
 `open-sse/services/compression/toolResultCompressor.ts` -dagi `compressToolResult()` asbob-natija matnini yordamida siqadi** 5 ta strategiya** . U ularni shu tartibda sinab ko'radi va tekshiruvi kontentga mos keladigan birinchi yoqilgan strategiya natijani hal qiladi:
 
-1. **`fileContent`** : 3 yoki undan ortiq satrdan iborat boʻlib, unda hech boʻlmaganda bitta satr bosh chekinishga eʼtibor bermay, `import `, `export `, `function `, `class `, `const `, `let `, `var ` yoki `return ` (kalit soʻz va boʻsh joy) bilan boshlanadigan yoki `if`, `for` yoki `while` `(` ` (` keyin saqlanadi va oxirgi 5 satr, qopqog'i o'rtasi belgilangan.
-2. **`grepSearch`** : `<path>:<digits>:` shaklidagi kamida bitta satrdan iborat tarkib, bunda birinchi ikki nuqta oldidagi matnda boʻsh joy yoʻq, faqat oʻsha satrlarni saqlaydi, koʻpi bilan 30 tadan soʻng keyingi mosliklar soni va mos keladigan fayllar roʻyxati; boshqa har bir qator o'chiriladi. Strategiyani ishga tushirish uchun shunday qatorlardan biri yetarli, shuning uchun `12:30:45` kabi vaqt tamg‘asi bilan boshlanadigan jurnal qatori ham hisobga olinadi.
-3. **`shellOutput`** : ANSI CSI ketma-ketligini (`ESC[` keyin raqamlar yoki nuqta-vergul, keyin harf, rang kodlarida bo‘lgani kabi) yoki matnning istalgan joyida bo‘sh joy qo‘yiladigan `$` o‘z ichiga olgan chiqish o‘sha ketma-ketlikni yo‘qotadi (boshqa qochishlar, masalan, `ESC[?25l` yoki OSC oyna sarlavhasi ketma-ketligi uning oxirgi satrlari bilan saqlanadi) va ketma-ket 50 davom etadi. qulab tushdi. Ushbu tekshirish `json` va `errorMessage` oldin bajarilganligi sababli, JSON yoki bunday `$` o'z ichiga olgan xato chiqishi `shellOutput` yoqilgan paytda ularga hech qachon etib bormaydi.
+1. **`fileContent`**: content of 3 or more lines in which at least one line, ignoring leading indentation, starts with `import`, `export`, `function`, `class`, `const`, `let`, `var` or `return` (the keyword plus a space), or with `if`, `for` or `while` followed by `(` or a space followed by `(`, keeps its first 20 and last 5 lines, with the elided middle marked.
+2. **`grepSearch`** : `<path>:<digits>:` shaklidagi kamida bitta satrdan iborat tarkib, bunda birinchi ikki nuqta oldidagi matnda boʻsh joy yoʻq, faqat oʻsha satrlarni saqlaydi, koʻpi bilan 30 tadan soʻng keyingi mosliklar soni va mos keladigan fayllar roʻyxati; boshqa har bir qator o'chiriladi. Strategiyani ishga tushirish uchun shunday qatorlardan biri kifoya qiladi, shuning uchun `12:30:45` kabi vaqt tamg'asi bilan boshlanadigan jurnal qatori ham hisobga olinadi.
+3. **`shellOutput`** : ANSI CSI ketma-ketligini (`ESC[` keyin raqamlar yoki nuqta-vergul, keyin harf, rang kodlarida bo‘lgani kabi) yoki matnning istalgan joyida bo‘sh joy qo‘yiladigan `$` o‘z ichiga olgan chiqish o‘sha ketma-ketlikni yo‘qotadi (boshqa qochishlar, masalan, `ESC[?25l` yoki OSC oyna sarlavhasi ketma-ketligi uning oxirgi satrlari bilan saqlanadi) va ketma-ket 50 davom etadi. qulab tushdi. Ushbu tekshirish `json` va `errorMessage` oldin bajarilganligi sababli, JSON yoki bunday `$` o'z ichiga olgan xato chiqishi `shellOutput` yoqilganda ularga hech qachon etib bormaydi.
 4. **`json`** : `{` yoki `[` (ixtiyoriy boʻshliqdan keyin) bilan boshlanadigan 2000 dan ortiq belgidan iborat JSON foydali yuki va tahlillar umumlashtiriladi: 7 dan ortiq elementdan iborat massiv oʻzining birinchi 5 va oxirgi 2 ta elementini va umumiy sonini saqlaydi, obʼyekt esa oʻzining dastlabki 20 ta kalitini saqlaydi, har bir ichki kiritilgan obʼyektning oʻrniga qoʻyilgan qiymat yoki `{…N keys}` bilan almashtiriladi. massiv, N - uning uzunligi) va dastlabki 20 dan keyin tushirilgan kalitlarni sanaydigan `_remaining_<N>_keys` markeri. Skalar qiymatlar to‘liq ko‘chiriladi, shuning uchun 20 yoki undan kam kalitdan iborat bo‘lgan ob’ekt ichki qiymatlari bo‘lmagan holda faqat qayta chekintiriladi — kichraytirilgani belgilar oladi va o‘zgarishsiz qoladi.
-5. **`errorMessage`** : istalgan joyda va har qanday harf holatida `error:`, `error ` ( `no error found` dagi kabi boʻshliqdan keyin boʻsh joy qoʻyiladigan soʻz), `[error]`, `exception:`, `exception `, `[exception]` yoki `traceback` oʻz ichiga olgan chiqish oʻzining birinchi qatorini, keyingi 10 qatorni va oxirgi 3 tasini oʻz ichiga oladi, ular orasida `… [N frames elided] …` belgisi qoʻyiladi. Marker faqat birinchi qatorni 13 dan ortiq satrdan keyin paydo bo'ladi, shuning uchun 14 yoki undan kam satrning xato chiqishi qisqartirilmaydi (12 yoki 13 satrda oxirgi 3 ta takroriy satr allaqachon saqlanib qolgan).
+5. **`errorMessage`** : istalgan joyda va har qanday harf holatida `error:`, `error` ( `no error found` dagi kabi boʻshliqdan keyin boʻsh joy qoʻyiladigan soʻz), `[error]`, `exception:`, `exception` undan keyin boʻsh joy, `[exception]` yoki `traceback` oʻzining birinchi qatorini, keyingi 10 qatorni va oxirgi 3 tasini oʻz ichiga olgan chiqish, ularning orasiga `… [N frames elided] …` belgisi qoʻyilgan. Marker faqat birinchi qatorni 13 dan ortiq satrdan keyin paydo bo'ladi, shuning uchun 14 yoki undan kam satrning xato chiqishi qisqartirilmaydi (12 yoki 13 satrda oxirgi 3 ta takroriy satr allaqachon saqlanib qolgan).
 
 Strategiya mos kelgandan so'ng, hatto hech narsani saqlamasa ham, keyingi strategiyalar sinab ko'rilmaydi. Mos strategiya hech qanday taxminiy tokenlarni (uzunligi ÷ 4, yaxlitlangan) — saqlamasa, masalan, 25 satr yoki undan kam kodga o‘xshash fayl yoki 7 element yoki undan kam — bo‘lgan 2000 belgidan ortiq JSON massivida agressiv vosita asl vosita natijasini saqlab qoladi: har ikkala qo‘ng‘iroq qiluvchi (`compressAggressive()`, `compressAnthropicToolResultBlock()` `saved` 0 yoki undan past bo'lsa, `compressToolResult()` o'zi hali ham ushbu strategiyaning natijasini qaytaradi. Asbob-natija bosqichi oxirgi so'z emas: dvigatelning zaxira xulosasi hali ham `tool` yoki `function` xabarini 8192 belgidan (`maxTokensPerMessage`, 2048, 4 marta) qisqartirishi mumkin.
 

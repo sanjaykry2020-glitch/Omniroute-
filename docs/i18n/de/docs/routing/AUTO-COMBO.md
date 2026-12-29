@@ -4,9 +4,11 @@
 
 ---
 
-> **Für Benutzer**: Sie suchen einen schnellen Einstieg? Einfache Erklärungen und Beispiele finden Sie im [Auto-Combo-Benutzerhandbuch](../getting-started/AUTO-COMBO-GUIDE.md).
+> **Für Benutzer** : Auf der Suche nach einem schnellen Einstieg? Einfache Erklärungen und Beispiele finden Sie im [Auto-Combo-Benutzerhandbuch](../getting-started/AUTO-COMBO-GUIDE.md).
 
-> Selbstverwaltende Modellketten mit adaptiver Bewertung und konfigurationsfreiem automatischem Routing
+<!-- -->
+
+> Selbstverwaltende Modellketten mit adaptiver Bewertung und automatischem Routing + Konfiguration
 
 ## Zero-Config Auto-Routing (`auto/` Präfix)
 
@@ -29,6 +31,8 @@ Es ist keine Combo-Erstellung erforderlich. Verwenden Sie `auto` oder eine `auto
 
 Die Gewichtsvarianten behalten LKGP Stickiness bei, sodass `fast` und `cheap` Präferenzen ausdrücken, anstatt bei jeder Anfrage die niedrigste Latenz oder den niedrigsten Preis zu garantieren. `auto/chaos` führt mehrere Upstream-Aufrufe durch. `auto/thrifty` kann kostenpflichtige Kapazitäten nutzen; Die Rückkehr zum Plankontingent hängt von der erneuten Berechtigung und der Abklingzeit der Verbindung ab, nicht nur von der Zurücksetzungszeit. Siehe [Abonnement-First-Routing](./SUBSCRIPTION_LADDER.md).
 
+Claude Code hat seine eigene Reihenfolge auf einfachem `auto`: Claude Sonnet erhält bis zu zwei Versuche, den zweiten auf einem anderen Konto, falls vorhanden, und dann wird die Anfrage in der üblichen Reihenfolge fortgesetzt, beginnend mit einem anderen Anbieter, wenn einer der Anfrage entspricht. Ein Sonnet-Modell, das für die Anfrage zu klein ist oder seine Bilder nicht lesen kann, erhält nicht den ersten Platz. Ein Gespräch behält das gleiche Sonett-Modell bei, während es antwortet. Auswahl eines** Standard-Auto-Variante** Mit Ausnahme von „Letzter bekanntermaßen guter Anbieter“ (Einstellungen → Routing) wird dies deaktiviert, aber diese Standardeinstellung gilt für einfaches `auto` von jedem Client. Andere Clients und die `auto/…` -Routen behalten ihre Reihenfolge. Wenn die Vision Bridge eine Bildanforderung an ein Vision-Modell verschiebt, steht dieses immer noch an erster Stelle.
+
 ### Kategorie × Tierzusammensetzung (`auto/<category>:<tier>`)
 
 Suffixe im OpenRouter-Stil werden getrennt** Was für eine Route** (Kategorie) von** wie man es optimiert** (Stufe), sodass Sie sie frei zusammenstellen können (#4235 Phase B, `open-sse/services/autoCombo/suffixComposition.ts`):
@@ -44,9 +48,9 @@ Suffixe im OpenRouter-Stil werden getrennt** Was für eine Route** (Kategorie) v
 | `auto/vision`          | visionäre Modelle mit qualitätsorientierten Gewichten             |
 | `auto/multimodal:free` | Multimodal-fähige Modelle, nur Free-Kontingent                    |
 
-Jeder gültige `auto/<category>[:<tier>]` wird bei Bedarf aufgelöst; Eine kuratierte Teilmenge wird in `/v1/models` und im Dashboard (`AUTO_SUFFIX_VARIANTS` in `open-sse/services/autoCombo/builtinCatalog.ts`) beworben. Category/tier Filterung ist** standardmäßig fehlgeschlagen** : Wenn keine geeigneten Modelle übereinstimmen, hat die virtuelle Combo einen leeren Pool und der Chat-Resolver gibt HTTP 503 (`src/sse/handlers/chatHelpers.ts`) zurück. Der Filter ist `narrowPoolByCategoryTier` in `open-sse/services/autoCombo/virtualFactory.ts`.
+Jeder gültige `auto/<category>[:<tier>]` wird bei Bedarf aufgelöst; Eine kuratierte Teilmenge wird in `/v1/models` und im Dashboard (`AUTO_SUFFIX_VARIANTS` in `open-sse/services/autoCombo/builtinCatalog.ts`) beworben. Category/tier Filterung ist** standardmäßig fehlgeschlagen** : Wenn keine geeigneten Modelle übereinstimmen, wird die Route [mit HTTP 503 abgelehnt](#when-an-auto-route-is-refused-http-503). Der Filter ist `narrowPoolByCategoryTier` in `open-sse/services/autoCombo/virtualFactory.ts`.
 
-`OMNIROUTE_AUTO_FREE_FALLBACK_TO_FULL_POOL=true` stellt den alten category/tier Fallback auf den vollständigen Pool wieder her, wenn der Filter mit nichts übereinstimmt; Dadurch kann die angeforderte Tier- oder Fähigkeitseinschränkung verworfen werden. Modellfamilienfilter verwenden diesen Fallback nie und für das reine Abonnement-Routing ist weiterhin eine verifizierte, im Plan enthaltene Kapazität erforderlich.
+`OMNIROUTE_AUTO_FREE_FALLBACK_TO_FULL_POOL=true` stellt den alten category/tier Fallback auf den vollständigen Pool wieder her, wenn der Filter mit nichts übereinstimmt; Dadurch kann die angeforderte Tier- oder Fähigkeitseinschränkung verworfen werden. Filter der Modellfamilie verwenden diesen Fallback nie, das reine Abonnement-Routing erfordert weiterhin eine verifizierte, im Plan enthaltene Kapazität, und eine Route, die durch eine Betreibereinstellung oder durch einen Kontoausschluss des API Schlüssels geschlossen wird, bleibt geschlossen.
 
 > **Live-Modell-Intelligenz:** Die automatische Routing-Fitness wird live mitgeteilt** Arena ELO** Rangliste +** models.dev** Tierdaten, wenn das `ARENA_ELO_SYNC_ENABLED` Flag aktiviert ist (andernfalls wird auf die statische Fitnesskarte zurückgegriffen).
 
@@ -73,6 +77,8 @@ model: "auto/cheap"           # favor lower catalog cost
 5. Baut ein** virtuelle Combo** im Speicher (nicht in DB gespeichert)
 6. Routen mit der Gewichtsprofil- + LKGP Strategie der ausgewählten Variante
 
+Bekannte Nur OpenRouter -Tool-Call-Modelle (ScaleDown Toolcall und Toolcall Fast) sind von der automatischen Erkennung von Kandidaten ausgeschlossen, einschließlich des Katalog-Fallbacks: Sie können keine endgültige Textantwort erstellen. Direkte Modellanfragen und explizit konfigurierte Kombinationsziele bleiben weiterhin verfügbar.
+
 **Haupteigenschaften:**
 
 - ✅** Immer eingeschaltet:** Kein Umschalten, keine Combo-Erstellung, keine Konfiguration erforderlich
@@ -81,15 +87,46 @@ model: "auto/cheap"           # favor lower catalog cost
 - ✅** Multi-Account-fähig:** Logische provider/model Kandidaten behalten die Zulassungslisten für berechtigte Konten bei
 - ✅** Keine gespeicherte Kombination erforderlich:** Die virtuelle Konfiguration bleibt im Speicher; Normale Routing-Metriken und der Laufzeitstatus können weiterhin bestehen bleiben
 
+### Wenn eine `auto` Route abgelehnt wird (HTTP 503)
+
+Einige `auto` Routen sind** geschlossen** : Wenn niemand sie bedienen kann, antwortet OmniRoute HTTP 503, anstatt die Route aus dem Rest des aktiven Katalogs zu füllen. Die Anfrage erreicht keinen Anbieter und das globale Fallback-Modell antwortet auch nicht darauf. Eine leere Route wird geschlossen, wenn:
+
+- es filtert nach Modellfamilie (`auto/glm`), nach Fähigkeit (`auto/vision`) oder nach der `free`/`pro` Stufe (`auto/coding:free`) oder es ist `auto/subscription`;
+- Eine Operator-Einstellung entscheidet, wer dienen darf: `freeAccessPolicy: "strict"` tut dies immer, und `hidePaidModels` eine Modellsichtbarkeitsliste und `excludeTosAvoid` tun dies, wenn sie ein Modell eines verbundenen Kontos überspringen, selbst eines, das pausiert ist oder das `auto` auslässt;
+- Der API -Schlüssel schließt ein Konto auf diesem Kanal aus (siehe nächster Abschnitt).
+
+Jede andere leere Route wird weiterhin auf die aktiven Verbindungen erweitert.
+
+Wenn nur ein fehlender Kontingentwert eine geschlossene Route leer lässt, fragt die Anfrage zunächst nach dem Kontingent und erneuert gegebenenfalls die abgelaufene Anmeldung des Kontos. Es wartet bis zu 2,5 Sekunden und überprüft dann die Route erneut, bevor sie abgelehnt wird.
+
+Eine Route, die nur durch eine Einstellung oder den Schlüssel geschlossen wird, ohne eigenen Filter, wartet ebenfalls auf die Rückkehr eines gesperrten Modells, standardmäßig bis zu 90 Sekunden, aber nur auf die Sperren [, auf die eine Combo wartet](../architecture/RESILIENCE_GUIDE.md#combo-cooldown-aware-retry). Die Sperre, die ein 429 von einem Anbieter ohne Modellbeschränkungen in OmniRoute (OpenAI oder Mistral zum Beispiel) hinterlassen hat, gehört nicht dazu. Bei einer solchen Sperre und bei einem pausierten Konto erfolgt die Ablehnung sofort und gilt für die verbleibende Zeit.
+
+Die Nachricht gibt den Grund an, ohne Konten zu nennen. Der Grund betrifft nur die Konten, die der Schlüssel verwenden kann:
+
+| Grund                                                                                  | Was hilft                                                                                                                                                   |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Das verbleibende Kontingent ist noch nicht bekannt                                     | Versuchen Sie es in Kürze noch einmal. Wenn das Problem weiterhin besteht, melden Sie sich erneut beim Konto an                                             |
+| Die übereinstimmenden Konten werden pausiert                                           | Versuchen Sie es erneut, wenn die Pause endet                                                                                                               |
+| Die übereinstimmenden Konten haben kein Kontingent mehr                                | Versuchen Sie es nach dem Zurücksetzen erneut                                                                                                               |
+| Die verbundenen Konten gehören Anbietern, die ToS mit „vermeiden“ gekennzeichnet sind. | Aktivieren Sie auf der Seite „Combos“ die Option „Anbieter mit der Markierung ToS einbeziehen: automatisch vermeiden“ oder fordern Sie das Modell direkt an |
+| Die aktuellen Routing-Einstellungen oder den Schlüssel hinterlassen niemandem          | Ändern Sie sie oder verbinden Sie ein anderes Konto                                                                                                         |
+| Keine Übereinstimmung mit dem angeschlossenen Anbieter                                 | Schließen Sie eine an oder verwenden Sie eine andere Route                                                                                                  |
+
+Wenn die Wartezeit bekannt ist, lautet die Antwort `Retry-After`. `x-should-retry: false` weist den Client an, die Anfrage nicht zu wiederholen, da die Wartezeit unbekannt oder länger als 60 Sekunden ist. Die Verbindung einer wartenden Streaming-Anfrage ist möglicherweise bereits geöffnet: Sie erhält denselben Grund wie ein Fehlerereignis, jedoch ohne diese Header.
+
+Ein Modellalias einer `auto` -Route erhält die gleiche Ablehnung, das gleiche Warten auf das Kontingent und die gleichen ausgeschlossenen Konten. Es kann sofort abgelehnt werden, wenn die Route selbst auf ein gesperrtes Modell warten würde.
+
+Ein Schritt einer gespeicherten Kombination wird nicht abgelehnt: Wenn seine Route leer ist, antwortet der nächste Schritt, und wenn kein Schritt dies kann, kann das globale Fallback-Modell dies trotzdem tun. Ein einfacher `auto` Schritt wartet zunächst auf das Kontingent; Ein `auto/…` Schritt funktioniert nicht. Die Konten, die der Schlüssel von einer Route ausgeschlossen hat, bleiben auch als Schritt und als globales Fallback-Modell davon ausgeschlossen.
+
 ### Kandidatenkontrolle pro Schlüssel (#7819, Level 1 + 2)
 
 `GET /v1/auto-combo/{channel}/candidates` (`{channel}` = das Suffix nach `auto/` oder das Literal `auto` für den Basiskanal) ist a** schreibgeschützt** Endpunkt, der den aktuellen Kandidatenpool eines `auto/*` Kanals auflistet, der mit Live-Erreichbarkeit versehen ist und die vorhandenen Resilienz-Lesevorgänge wiederverwendet (nie Raw Breaker `state`):
 
 - Leistungsschalter des Anbieters — `getCircuitBreaker(provider).getStatus()` / `.canExecute()`
-- Verbindungsabklingzeit — `rateLimitedUntil` / `testStatus` in der aufgelösten `provider_connections` Zeile
+- Verbindungsabklingzeit — `rateLimitedUntil` / `testStatus` auf der aufgelösten `provider_connections` Zeile (der `unavailable` Status kann die Pause um etwa eine Minute überdauern, während Routen das Konto bereits verwenden)
 - Modellsperre — `isModelLocked(provider, connectionId, model)`
 
-Jeder Kandidat trägt auch die `excluded` Flagge dieses API Schlüssels. Ausschlüsse werden pro API-Schlüssel gespeichert (`auto_candidate_overrides` Tabelle, Migration `128`). — OmniRoute ist Single-Tenant ohne `users` Tabelle, daher ist `apiKeyId` die nächstgelegene reale pro-Anrufer-Identität — und wird am Kandidatenpool-Chokepoint in `open-sse/services/autoCombo/virtualFactory.ts` über das reine, einheitsgetestete `filterExcludedCandidates()` (`open-sse/services/autoCombo/candidateOverrides.ts`) durchgesetzt. Der Filter ist** Fail-Open** : Ein nicht festgelegter apiKeyId/channel oder DB Suchfehler lässt den Pool ungefiltert, sodass ein Operator, für den keine Überschreibungen konfiguriert sind, das Routing Byte-identisch mit dem vor dieser Funktion sieht.
+Jeder Kandidat trägt auch die `excluded` Flagge dieses API Schlüssels. Ausschlüsse werden pro API-Schlüssel gespeichert (`auto_candidate_overrides` Tabelle, Migration `128`). — OmniRoute ist Single-Tenant ohne `users` Tabelle, daher ist `apiKeyId` die nächstgelegene reale pro-Anrufer-Identität — und wird am Kandidatenpool-Chokepoint in `open-sse/services/autoCombo/virtualFactory.ts` über das reine, einheitsgetestete `filterExcludedCandidates()` (`open-sse/services/autoCombo/candidateOverrides.ts`) durchgesetzt. Der Filter ist** Fail-Open** : Ein nicht festgelegter apiKeyId/channel oder DB Suchfehler lässt den Pool ungefiltert, sodass ein Operator, für den keine Überschreibungen konfiguriert sind, das Routing Byte-identisch mit dem vor dieser Funktion sieht. Sobald ein Schlüssel ein Konto auf einem Kanal ausschließt, bleibt dort ein leerer Pool leer: Die Anfrage wird [abgelehnt](#when-an-auto-route-is-refused-http-503), anstatt das ausgeschlossene Konto zu erreichen.
 
 **Auf ein Folgeproblem verschoben:** Pro-Kandidat gewichtet die explizite + Reihenfolge (Level 3 — speist sich in die vorhandenen weighted/priority -Strategiepfade ein) und fixiert eine bestimmte `combo.ts` Strategie pro `auto/*` Kanal (Level 4). Sehen Sie sich den #7819 Plan für die offene Frage an, ob Überschreibungen pro API-Schlüssel bleiben oder angesichts des Single-Tenant-Modells global werden sollten.
 
@@ -280,7 +317,7 @@ Die Combo-Engine von OmniRoute unterstützt** 22 Routing-Strategien** (deklarier
 | `p2c`               | Probieren Sie zwei Ziele aus und bevorzugen Sie das gesündere und schnellere                                                                                                                                                                                                                                                                                                                                                                                             |
 | `random`            | Frischer Fisher-Yates-Shuffle auf Anfrage; Aufeinanderfolgende Anfragen können auf demselben Ziel beginnen                                                                                                                                                                                                                                                                                                                                                               |
 | `least-used`        | Wählen Sie das Ziel mit den wenigsten aufgezeichneten Anfragen in dieser Kombination aus (pro Modell + -Konto).                                                                                                                                                                                                                                                                                                                                                          |
-| `cost-optimized`    | Versuchen Sie es zunächst mit dem niedrigsten Preis für den Eingabetoken im Katalog. Unbekannte Preise kommen zuletzt (nicht die endgültigen Anfragekosten)                                                                                                                                                                                                                                                                                                              |
+| `cost-optimized`    | Versuchen Sie es zunächst mit dem niedrigsten Preis für den Eingabetoken im Katalog; Unbekannte Preise kommen zuletzt (nicht die endgültigen Anfragekosten)                                                                                                                                                                                                                                                                                                              |
 | `reset-aware` ⭐    | Bewerten Sie verbleibende Sitzungen und wöchentliche Quoten sowie die Dringlichkeit des Zurücksetzens. Beinahe-Unentschieden rotieren                                                                                                                                                                                                                                                                                                                                    |
 | `reset-window`      | Bevorzugen Sie Ziele, deren Quotenfenster am schnellsten zurückgesetzt wird                                                                                                                                                                                                                                                                                                                                                                                              |
 | `expiry-first`      | Geben Sie das Konto, dessen Kontingent andernfalls ungenutzt ablaufen würde, zuerst aus — der höchste verbleibende Betrag mit der nächstgelegenen Rücksetzfrist zuerst verwendet wird                                                                                                                                                                                                                                                                                    |
@@ -297,7 +334,7 @@ Die Combo-Engine von OmniRoute unterstützt** 22 Routing-Strategien** (deklarier
 
 ⭐ = Neu in v3.8.0 · 🧬 = Neu in v3.8.36
 
-Die `jev` Strategie führt kostenpflichtige TypeSafe -Anrufe nur durch, wenn `COMBO_JEV_STRATEGY_ENABLED` aktiviert ist. Ein gespeicherter TypeSafe Schlüssel allein ermöglicht es nicht. Wenn die Flagge ausgeschaltet ist, behält die Combo den Befehl des Operators bei, ohne diesen Aufruf zu tätigen (`open-sse/services/combo/jevAsk.ts`).
+Die `jev` Strategie führt kostenpflichtige TypeSafe -Anrufe nur durch, wenn `COMBO_JEV_STRATEGY_ENABLED` aktiviert ist. Ein gespeicherter TypeSafe Schlüssel allein ermöglicht es nicht. Wenn die Flagge ausgeschaltet ist, behält die Combo den Befehl des Operators bei, ohne diesen Aufruf zu tätigen (`open-sse/services/combo/jevAsk.ts`). Wenn OmniRoute keinen zu sendenden Benutzertext findet, behält die Combo diese Reihenfolge auch ohne Aufruf bei. Es liest nur `messages`, `input` und `prompt`, daher umfasst dies eine Suche, einen Seitenabruf, eine Neubewertung, eine Einbettungsanfrage, deren `input` eine Liste ist, und ein Bild in einer Konversation ohne Text.
 
 ### Prioritätsreihenfolge und Kompatibilität anfordern
 
@@ -307,19 +344,20 @@ Beispielsweise kann eine kurze Anfrage die gespeicherte Reihenfolge beibehalten,
 
 Die standardmäßig deaktivierte Kombinationsoption `demoteZeroOutputHeadroom` ermöglicht, dass die angeforderte Ausgabe auch die Reihenfolge ändert. Wenn diese Option aktiviert ist und eine Anfrage nach einer Begründung fragt und die bekannte Ausgabeobergrenze eines Argumentationsziels gleich `max_tokens` ist, werden die späteren Ziele mit einer bekannten größeren Obergrenze zuvor ausprobiert, da die Argumentation das gesamte Budget verwenden kann, bevor die Antwort beginnt. Schalten Sie es in den erweiterten Einstellungen des Combos ein („Probieren Sie zuerst Modelle mit mehr Ausgaberaum aus“) oder stellen Sie es im `config` des Combos ein. Die globale Kombination ist standardmäßig voreingestellt und wird vom Anbieter überschrieben.
 
-Die Option ändert nur die Reihenfolge. Es erhöht nie den `max_tokens` des Clients, sondern sendet von selbst denselben Wert mit der größeren Obergrenze (`open-sse/services/reasoningTokenBuffer.ts`) an das Ziel. Die größere Decke wird in zwei Fällen verwendet:
+Die Option ändert lediglich die Reihenfolge. Es erhöht nie den `max_tokens` des Clients, sondern sendet von selbst denselben Wert mit der größeren Obergrenze (`open-sse/services/reasoningTokenBuffer.ts`) an das Ziel. Die größere Decke wird in zwei Fällen verwendet:
 
 - Eine Anfrage im OpenAI-Format geht an ein Ziel im Claude-Format mit einem Budget für numerisches Denken. Der Übersetzer addiert dieses Budget zu `max_tokens` bis zur Obergrenze des Ziels (`open-sse/translator/request/openai-to-claude/thinkingBudget.ts`).
 - `OMNIROUTE_REASONING_MIN_BUDGET` ist über dem angeforderten Wert eingestellt. OmniRoute erhöht dann `max_tokens` auf diesen Boden, bis zur Obergrenze des Ziels.
 
-Vier Dinge begrenzen die Änderung:
+Fünf Dinge begrenzen die Veränderung:
 
 - Ein Ziel, das so eingestellt ist, dass es nur bei Erschöpfung der Quote vorrückt, behält seinen Platz und kein späteres Ziel bewegt sich vor ihm vorbei.
 - Bei einer `weighted` Combo bewegt sich ein Ziel, dessen Schritt das Gewicht `0` hat, niemals vorwärts. Es bleibt ein Rückfall.
 - Ein Ziel mit einem unbekannten Kontextfenster passiert nie eines, von dem bekannt ist, dass es passt.
+- Kein Ziel wechselt von einer Kontextgruppe in eine andere. Wenn geschätzt wird, dass die Anforderung das bekannte Kontextlimit eines Ziels überschreitet, bilden die passenden Ziele mit einer gespeicherten Kontextüberschreibung eine Gruppe, die den Nur-Katalog-Zielen voraus ist, auch wenn kein Ausgaberaum mehr übrig ist. `priority` und `auto` teilen die Gruppen nur auf, wenn die Schätzung über einer manuellen Kontextüberschreibung liegt, jedoch nicht mehr als das Fünffache davon (`open-sse/services/combo/comboStructure.ts`).
 - `outputLimitAdvisory: true` behält die gespeicherte Reihenfolge bei.
 
-Die Option hat keine Auswirkung auf die Kombinationen `round-robin`, `jev`, `fusion` und `pipeline`. Außerdem werden die Einträge einer Combo, die eine verschachtelte Combo mit `nestedComboMode: "execute"` ausführt, nicht neu angeordnet; Die verschachtelte Kombination folgt ihrer eigenen Einstellung. Bei Strategien wie `cost-optimized`, `least-used` und `random` wird die Prompt-Cache-Affinität später ausgeführt und kann die Ziele erneut neu anordnen.
+Die Option hat keine Auswirkung auf die Kombinationen `round-robin`, `jev`, `fusion` und `pipeline`. Außerdem werden die Einträge einer Combo, die eine verschachtelte Combo mit `nestedComboMode: "execute"` ausführt, nicht neu angeordnet; Die verschachtelte Kombination folgt ihrer eigenen Einstellung. Bei Strategien wie `cost-optimized`, `least-used` und `random` wird die Prompt-Cache-Affinität später ausgeführt und kann die Ziele erneut neu anordnen. In `context-relay` passiert das nur, wenn der Client ein `prompt_cache_key` sendet, auf der obersten Ebene oder in `metadata` (`open-sse/services/combo/targetResolution.ts`).
 
 Wenn `evalRouting` aktiviert ist, können ausgewählte aktuelle Auswertungsergebnisse außerdem Ziele neu anordnen, bevor der Kompatibilitätsfilter ausgeführt wird.
 
@@ -518,9 +556,11 @@ Der Kandidaten-Builder verwendet dekodierte synchronisierte und benutzerdefinier
 - **Vorfallmodus**: >50 % OPEN → Exploration deaktivieren, Stabilität maximieren
 - **Wiederherstellung nach Abkühlphase**: Nach einem Ausschluss ist die erste Anfrage eine „Testanfrage“ mit reduziertem Timeout
 
-## Bandit-Exploration
+## Banditen-Erkundung
 
-5 % der Anfragen (konfigurierbar) werden zur Exploration an zufällige Provider weitergeleitet. Im Vorfallmodus deaktiviert.
+5 % der Anfragen (konfigurierbar) werden zur Erkundung an zufällige Anbieter weitergeleitet. Im Incident-Modus deaktiviert.
+
+Eine Konversation, die bereits über ein nutzbares Konto verfügt, nimmt nicht an zufälligen Ziehungen teil: Weder die Erkundung noch die Rotation zwischen engen Ergebnissen bewegt sie, da eine Verschiebung den Upstream-Prompt-Cache kostet. Es ändert das Modell, wenn die Punktzahl eines anderen Kandidaten mindestens 0,1 höher ist oder wenn sein Konto pausiert wird, das Kontingent erschöpft ist oder sich außerhalb der Liste des API -Schlüssels befindet. Es werden weiterhin neue Gespräche geführt, ebenso wie jede Anfrage, wenn `disableSessionStickiness` aktiviert ist. Dies gilt für die Router `rules` und `score`.
 
 ## API
 
@@ -552,7 +592,7 @@ curl -X POST http://localhost:20128/api/combos \
 Persistente `strategy: "auto"` Kombinationen können `config.routerStrategy` (oder Legacy- `config.auto.routerStrategy`) auf einen der folgenden Werte setzen:
 
 - Standardgewichtete Bewertung `rules` —
-- `score` — wählt die höchste konfigurierte gewichtete Punktzahl aus. Exakte Bindungen bewahren die konfigurierte Kandidatenreihenfolge; die vorhandenen `explorationRate` Stichproben aus dem vollständig bewerteten Pool.
+- `score` — wählt die höchste konfigurierte gewichtete Punktzahl aus. Exakte Bindungen bewahren die konfigurierte Kandidatenreihenfolge; die vorhandenen `explorationRate` Stichproben aus dem vollständig bewerteten Pool. Eine laufende Konversation bleibt in ihrem Modell, es sei denn, eine andere erhält mindestens 0,1 höhere Werte.
 - `cost` / `eco` — günstigster gesunder Anbieter
 - `latency` / `fast` — niedrigste p95-Latenz mit Zuverlässigkeitseinbußen
 - `sla-aware` / `sla` — bevorzugen Kandidaten, die p95-Latenz, Fehlerrate und optionale Kosten SLOs erfüllen
@@ -652,7 +692,7 @@ Bewertet jeden Kandidaten danach, wie gut er die konfigurierte SLO Richtlinie er
 | Kostenpunktzahl      | 10%     | `threshold / max(value, ε)` oder invers normalisiert |
 | Stabilitätsbewertung | 5%      | inverse normalisierte Latenz stddev                  |
 
-Bei `hardConstraints: true` werden die Kandidaten hauptsächlich nach sortiert** Verstoßpunktzahl** (wie weit sie alle SLO überschreiten), dann nach zusammengesetzter Punktzahl. Ansonsten ist es nur die zusammengesetzte Punktzahl.
+Bei `hardConstraints: true` werden die Kandidaten hauptsächlich nach sortiert** Verstoßpunktzahl** (wie weit sie alle SLO überschreiten), dann nach zusammengesetzter Punktzahl. Ansonsten handelt es sich nur um die zusammengesetzte Punktzahl.
 
 ```ts
 class SLAStrategyImpl implements RouterStrategy {
@@ -796,7 +836,7 @@ Felder (überprüft durch ein striktes Schema beim Speichern und erneut zum Zeit
 
 **Was verlässt die Box?** Nur der Text der letzten Benutzernachricht (bis zu 8000 Zeichen; chat/Claude `messages` oder Antworten `input`) und das Menü der Modell-IDs mit ihren Beschreibungen. Niemals die Systemaufforderung, Antworten `instructions`, Tools, Verlauf, Header oder Kontodaten. Netzwerkanrufe durchlaufen den ausgehenden Schutz des Anbieters ohne Wiederholungsversuche, ohne Umleitungen und mit einer Antwortobergrenze von 64 KB. Der `combo-model` -Aufruf ist kein Streaming, kein Tool, `temperature: 0`, mit einem Budget von 256 Token; Eine innerhalb eines Entscheidungsaufrufs eingeleitete Entscheidung wird abgelehnt.
 
-**Fehlerverhalten** ist Fail-Open: Jeder Fehler führt zur `rules` Entscheidung und der Grund lautet `decision(<decider>): fallback (<reason>)`, wobei `<reason>` einer von `disabled`, `not_configured`, `missing_credential`, `timeout`, `http_error`, `invalid_response`, `out_of_menu`, `refused`, `cooldown`, `network_error`, `recursion`, `low_confidence`, `single_option` oder `no_user_text` ist. Nach einem Timeout, HTTP Fehler oder Netzwerkfehler wird der Endpunkt für 30 s übersprungen. Eine erfolgreiche Auswahl lautet `decision(<decider>): selected <model> from <n>; confidence <c> (<rules reason>)`. Kein URL, Schlüssel-, Eingabeaufforderungs- oder Upstream-Body erreicht das Protokoll.
+**Fehlerverhalten** ist Fail-Open: Jeder Fehler führt zur `rules` -Entscheidung und der Grund lautet `decision(<decider>): fallback (<reason>)`, wobei `<reason>` einer von `disabled`, `not_configured`, `missing_credential`, `timeout`, `http_error`, `invalid_response`, `out_of_menu`, `refused`, `cooldown`, `network_error`, `recursion`, `low_confidence`, `single_option` oder `no_user_text` ist. Nach einem Timeout, HTTP Fehler oder Netzwerkfehler wird der Endpunkt für 30 s übersprungen. Eine erfolgreiche Auswahl lautet `decision(<decider>): selected <model> from <n>; confidence <c> (<rules reason>)`. Kein URL, Schlüssel-, Eingabeaufforderungs- oder Upstream-Body erreicht das Protokoll.
 
 Der Combo Builder zeigt diese Felder an, wenn die Router-Strategie `decision` ist, mit den generierten Beschreibungen als Platzhalter und a** Testentscheidung** Schaltfläche, die `POST /api/combos/decision-preview` einmal mit den nicht gespeicherten Einstellungen aufruft (gleiches Flag).
 

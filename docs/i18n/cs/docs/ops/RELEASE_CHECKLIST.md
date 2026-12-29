@@ -128,7 +128,7 @@ automaticky, bez jakéhokoli štítku.
 
 ### Testování
 
-- [ ] `npm run test:unit` — pass
+- [ ] `npm run test:unit` — projít
 - [ ] `npm run test:vitest` — pass (MCP server, autoCombo, cache)
 - [ ] `npm run test:coverage` — brána 60/60/60/60 splněna (statements/lines/functions/branches)
 - [ ] `npm run test:integration` — pass (pokud se změní, dotkněte se DB / handlerů)
@@ -251,6 +251,7 @@ Proveďte NOT spuštění `npm run build` následované samostatným `npm run bu
   - Otevře GitHub Release s tělem changelogu
   - Připojuje instalační programy Electron (pokud jsou vytvořeny)
 - [ ] Nebo ručně:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

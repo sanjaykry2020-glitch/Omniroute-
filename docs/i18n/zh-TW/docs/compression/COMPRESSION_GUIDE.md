@@ -175,21 +175,20 @@ Caveman 回應輸出模式是獨立的：啟用後，請使用 Caveman 自身的
 
 ---
 
-## 設定
+## 配置
 
 ### 儀表板
 
-前往 `Dashboard → Context & Cache`：
+導航到`Dashboard → Context & Cache`：
 
-- **Caveman** — 模式選取、語言套件、預覽與全域預設值
-- **RTK** — 命令篩選預覽、RTK 安全性設定與篩選器目錄
-- **Compression Combos** — 指派給路由組合的具名引擎管線
-- **Auto-Trigger Threshold** — 當 token 數量超過閾值時自動啟用壓縮
+- **穴居人**—模式選擇、語言包、預覽和全域預設值
+- **RTK** —命令過濾器預覽、 RTK安全性設定和過濾器目錄
+- **壓縮組合**—命名引擎管道分配給路由組合
+- **自動觸發閾值**當令牌計數超過閾值時， —會自動進行壓縮
 
-### 每個組合的覆寫
+### 每個組合覆蓋
 
-在 `Dashboard → Context & Cache → Compression Combos` 中，將壓縮組合指派給路由
-組合：
+在`Dashboard → Context & Cache → Compression Combos`中，將壓縮組合分配給路由組合：
 
 ```txt
 Combo: "free-tier-fallback"
@@ -200,54 +199,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-這讓您可以在免費／程式設計提供者上使用堆疊式壓縮，同時在付費訂閱上維持精簡模式。
+這使您可以在free/coding提供者上使用堆疊壓縮，同時在付費訂閱上保持精簡模式。
 
-這個「每個組合的覆寫」指派，與**路由組合壓縮模式**覆寫（Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — 欄位的結構描述也接受
-`rtk`、`stacked` 和 `omniglyph`）是不同的控制項；後者不會選取具名的壓縮組合管線，而只會設定
-`compressionMode` 欄位，由 `resolveCompressionPlan` 參照。此設定可以在組合卡片上設定（`Dashboard → Combos`），或自 #6760 起，在
-`Dashboard → Context & Cache → Compression Combos` 的「Assign to routing」清單中，針對每個路由組合設定，就在上方所述的管線指派核取方塊旁邊。兩個介面都會透過相同的
-`PUT /api/combos/{id}` 端點保存設定。
+此“Per-Combo Override”分配是與**路由組合壓縮模式**覆蓋（Default/Off/Lite/Standard/Aggressive/Ultra/Codex回應—欄位的架構也接受`rtk`、 `stacked`和`omniglyph`） —覆蓋不選擇命名壓縮組合管道；它只是設定`resolveCompressionPlan`諮詢的`compressionMode`欄位。它可以在組合卡 (`Dashboard → Combos`) 上設置，或者從#6760開始，在`Dashboard → Context & Cache → Compression Combos`上「分配到路由」列表中的每個路由組合上設置，就在上面記錄的管道分配複選框旁邊。兩個表面透過相同的`PUT /api/combos/{id}`端點持續存在。
 
-### 每個請求的覆寫
+### 每個請求覆蓋
 
-傳送 `x-omniroute-compression` 請求標頭，以覆寫單一請求的壓縮計畫。此設定具有最高優先順序 — 它優先於路由組合覆寫、使用中的設定檔、自動觸發與面板 Default。未知值會被忽略（請求永遠不會因此遭拒），而全域主開關仍會控管所有功能：當全域壓縮功能關閉時，標頭無法將其開啟。可用值：
+發送`x-omniroute-compression`請求標頭以覆蓋單一請求的壓縮計劃。它具有最高優先權—它擊敗了路由組合覆蓋、活動設定檔、自動觸發和麵板預設值。未知值將被忽略（請求永遠不會被拒絕），而全域主開關仍然控制所有內容：當全域關閉壓縮時，標頭無法將其開啟。價值觀：
 
-| Value         | Effect                                                                      |
-| ------------- | --------------------------------------------------------------------------- |
-| `off`         | 此請求不進行壓縮。                                                          |
-| `default`     | 由面板衍生的 Default 設定檔（忽略使用中的設定檔）。有損引擎維持關閉。       |
-| `safe`        | 與省略標頭相同。                                                            |
-| `allow-lossy` | 保留此請求的運算子計畫，包括摘要、相關性篩選器與樣式重寫。                  |
-| `engine:<id>` | 啟用時使用單一引擎，例如 `engine:rtk`。這是該引擎的每個請求選擇性啟用方式。 |
-| `<combo>`     | 具名組合，優先依名稱（不分大小寫）比對，接著依 id 比對。                    |
+| 價值          | 影響                                                               |
+| ------------- | ------------------------------------------------------------------ |
+| `off`         | 此請求不壓縮。                                                     |
+| `default`     | 面板派生的預設設定檔（忽略活動設定檔）。有損引擎保留。             |
+| `safe`        | 與省略標題相同。                                                   |
+| `allow-lossy` | 保留此請求的操作員計劃，包括摘要、相關性篩選器和樣式重寫。         |
+| `engine:<id>` | 啟用時為單一引擎，例如`engine:rtk`。這是該引擎的每個請求選擇加入。 |
+| `<combo>`     | 命名組合，首先按名稱（不區分大小寫）匹配，然後按 id 匹配。         |
 
-若沒有使用 `allow-lossy`、`engine:<id>` 或具名組合，則不會套用有損引擎。當有損的 Default、自動觸發或路由覆寫遭降級時，OmniRoute 會依照已設定的順序，保留已設定堆疊管線中可辨識的無損步驟。只有在沒有任何已設定的無損步驟存留時，才會退回至
-`session-dedup → lite`。
+如果沒有`allow-lossy`、 `engine:<id>`或命名組合，則不會套用有損引擎。當有損預設、自動觸發或路由覆蓋降級時， OmniRoute會依配置順序保留已配置堆疊管道中已識別的無損步驟。只有當沒有配置的無損步驟存活時，它才會回退到`session-dedup → lite` 。
 
-設定面板的**Effective pipeline**預覽會顯示一般的靜態計畫。當可執行自動觸發時，同一個預覽也會顯示其條件式有效管線，讓面板與不含標頭的執行階段解析保持一致。
+設定面板的**有效管道**預覽顯示普通的靜止計劃。當自動觸發可以運行時，相同的預覽也會顯示其條件有效管道，以便麵板和無標頭運行時解析度保持一致。
 
-套用的計畫會在 `X-OmniRoute-Compression: <mode>; source=<source>` 回應標頭中回傳，其中 `<source>` 為 `request-header`、`routing-override`、`active-profile`、`auto-trigger`、`default` 或 `off` 之一。
+應用的計劃在`X-OmniRoute-Compression: <mode>; source=<source>`回應標頭中回顯，其中`<source>`是`request-header`、 `routing-override`、 `active-profile`、 `auto-trigger`、 `default`或`off`之一。
 
 ### API
 
 ```bash
-# 取得壓縮設定
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# 更新壓縮設定
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# 預覽特定的 RTK/堆疊式 payload
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# 列出 RTK 篩選器套件
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# 直接測試 RTK，也可選擇提供命令中繼資料
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -444,7 +438,7 @@ Caveman輸出模式是**選擇加入**。開啟壓縮（`enabled: true`，壓縮
 | 簡潔的散文                   | `terse-prose`   | 刪除filler/articles/hedging；保持技術實質準確。與傳統穴居人輸出模式相同的文字（引用，未重新輸入）。                                                                        | en、pt-BR、es、de、fr、it、ru、zh、ja、id、vi |
 | 更少的程式碼                 | `less-code`     | YAGNI階梯：最小的工作變化，沒有未請求的抽象。                                                                                                                              | en、pt-BR、es、de、fr、it、ru、zh、ja、id、vi |
 | 馬尾辮（懶惰的高級開發人員） | `ponytail`      | 「最好的程式碼是從未寫過的程式碼」：重用>重寫、根本原因>症狀、最短工作差異。                                                                                               | en、pt-BR、es、de、fr、it、ru、zh、ja、id、vi |
-| 我有ADHD （行動優先）        | `i-have-adhd`   | 先行動（command/path/snippet在散文之前），編號有界步驟， ONE具體下一步，無preamble/recap/closers.改編自[ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) (MIT)。 | en、pt-BR、es、de、fr、it、ru、zh、ja、id、vi |
+| 我有ADHD （行動第一）        | `i-have-adhd`   | 先行動（command/path/snippet在散文之前），編號有界步驟， ONE具體下一步，無preamble/recap/closers.改編自[ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) (MIT)。 | en、pt-BR、es、de、fr、it、ru、zh、ja、id、vi |
 | UI防滑過濾器                 | `antislop-ui`   | 每一種視覺技術都必須通過目的測試（層次結構、同一性、可讀性）；沒有預設的gradients/glass/glow、上限調色盤、沒有模板佈局。兩種防傾斜樣式都添加了無死點控制/無製造聲明邊界。  | en、pt-BR、es、de、fr、it、ru、zh、ja、id、vi |
 | 防傾斜複製和人工過濾         | `antislop-copy` | 具體的文案（無破折號、通用CTAs、流行語、聊天機器人終結者、發明的事實）加上人員規則： WCAG AA對比、可見焦點、鍵盤範圍、 empty/loading/error狀態、移動回流。                 | en、pt-BR、es、de、fr、it、ru、zh、ja、id、vi |
 | 簡潔的CJK （文言）           | `terse-cjk`     | `full`/`ultra`用文言回答； `lite`只要求簡短的回答，不帶虛詞、寒暄或修飾。                                                                                                  | zh（區域設定門控，見下文）                    |
@@ -493,11 +487,11 @@ Output-style language selection (`resolveOutputStyleLanguage()` in `outputStyles
 
 `open-sse/services/compression/toolResultCompressor.ts`中的`compressToolResult()`壓縮工具結果文本**5個策略**。它按此順序嘗試它們，並且檢查與內容相符的第一個啟用的策略決定結果：
 
-1. **`fileContent`**: content of 3 or more lines in which at least one line, ignoring leading indentation, starts with `import `, `export `, `function `, `class `, `const `, `let `, `var ` or `return ` (the keyword plus a space), or with `if`, `for` or `while` followed by `(` or ` (`, keeps its first 20 and last 5 lines, with the elided middle marked.
+1. **`fileContent`**: content of 3 or more lines in which at least one line, ignoring leading indentation, starts with `import`, `export`, `function`, `class`, `const`, `let`, `var` or `return` (the keyword plus a space), or with `if`, `for` or `while` followed by `(` or a space followed by `(`, keeps its first 20 and last 5 lines, with the elided middle marked.
 2. **`grepSearch`** ：至少有一行`<path>:<digits>:`形式的內容，其中第一個冒號之前的文字沒有空格，僅保留這些行，最多 30 行，後跟任何進一步匹配的計數和匹配文件的列表；其他所有行都會被刪除。這樣的一行足以觸發該策略，因此以`12:30:45`等時間戳記開頭的日誌行也算在內。
 3. **`shellOutput`** ：包含ANSI CSI序列（`ESC[`然後數字或分號然後字母，如顏色代碼）或`$`後跟文本中任何位置的空格的輸出將丟失這些序列（保留其他轉義符，例如`ESC[?25l`或OSC窗口標題序列）並保留最後 50 行，連續重複的行折疊。因為此檢查在`json`和`errorMessage`之前運行，所以當`shellOutput`打開時，包含此類`$`的JSON或錯誤輸出永遠不會到達它們。
 4. **`json`** ：以`{`或`[`開頭（可選空格之後）並解析的超過 2,000 個字元的JSON負載被總結為：超過 7 個項目的數組保留其前 5 個和最後 2 個項目及其總數，對象保留其前 20 個鍵，每個嵌套對像或數組值替換為`_remaining_<N>_keys`鍵標（對於計數組，Nq 對數字） `{…N keys}`數字值被整個複製，因此 20 個或更少的鍵且沒有嵌套值的物件只會重新縮排—一個縮小的物件會獲得字元並保持不變。
-5. **`errorMessage`** ：在任何位置和任何字母大小寫下包含`error:`、 `error ` （後面跟著一個空格的單詞，如`no error found`）、 `[error]`、 `exception:`、 `exception `、 `[exception]`或`traceback`的輸出保留其第一行、接下來的 10 行和最後 3 行，並用zqj的輸出保留其第一行、接下來的 10 行和最後 3 行，並用`… [N frames elided] …`標記代替它們之間的行。只有當第一行後面有超過 13 行時，標記才會出現，因此 14 行或更少的錯誤輸出不會縮短（在 12 或 13 行時，最後 3 行重複行已經保留）。
+5. **`errorMessage`** ：輸出包含任意字母大小寫的`error:`、 `error` （後跟空格的單詞，如`no error found`）、 `[error]`、 `exception:`、 `exception`後跟空格， `[exception]`或`traceback`保留其第一行、接下來的 10 行和最後 3 行，並用`… [N frames elided] …`標記它們之間的行。只有當第一行後面有超過 13 行時，標記才會出現，因此 14 行或更少的錯誤輸出不會縮短（在 12 或 13 行時，最後 3 行重複行已經保留）。
 
 一個策略匹配後，即使是沒有保存任何內容的策略，後面的策略也不會被嘗試。當匹配策略未保存估計標記（長度÷ 4，向上舍入） — ，例如 25 行或更少的類似代碼的文件，或包含 7 個或更少—超過 2,000 個字元的JSON數組，激進引擎將保留原始`compressToolResult()`結果：當`compressAggressive()`為`saved`或`compressAnthropicToolResultBlock()`工具結果步驟並不是最終結論：引擎的後備摘要器仍然可以縮短長度超過 8,192 個字元的`tool`或`function`訊息（`maxTokensPerMessage`， 2,048，乘以 4）。
 

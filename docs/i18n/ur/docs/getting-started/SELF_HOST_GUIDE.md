@@ -6,11 +6,13 @@
 
 > **TLDR** — تین کمانڈز، ایک مقامی اختتامی نقطہ، صفر ماہانہ فیس۔ کوئی SaaS بلنگ نہیں، کوئی کثیر کرایہ دار تنہائی نہیں، کوئی میزبان پرامپٹ پروسیسنگ ہاپ نہیں۔ آپ کے اشارے سیدھے فراہم کنندہ کے پاس جاتے ہیں جسے آپ چنتے ہیں۔
 
+<!-- -->
+
 > **ورژن نوٹ:** یہ بہاؤ سے لاگو ہوتا ہے** v3.8.51** پر یہ جو دو فائلیں استعمال کرتا ہے (`docker-compose.selfhost.yml` اور `.env.selfhost.example`) وہ v3.8.50 یا اس سے پہلے کے ٹیگ میں نہیں ہیں۔ v3.8.50 پر، اس کے بجائے [Docker گائیڈ میں سنگل کنٹینر `docker run` فلو](../guides/DOCKER_GUIDE.md#quick-run) استعمال کریں۔
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env      # then edit the 2 lines marked "EDIT ME"
@@ -47,11 +49,11 @@ OmniRoute پروفائلز کے ساتھ ایک نفیس `docker-compose.yml` ب
 
 ## مرحلہ 1 — ترتیب دیں (1 منٹ)
 
-دو سیلف ہوسٹ فائلوں کو ایک خالی ڈائرکٹری میں ڈاؤن لوڈ کریں، ریلیز ٹیگ پر پن کیا گیا، اور ٹیمپلیٹ سے اپنا `.env` بنائیں:
+دو خود میزبان فائلوں کو ایک خالی ڈائرکٹری میں ڈاؤن لوڈ کریں اور ٹیمپلیٹ سے اپنا `.env` بنائیں۔ `main` برانچ میں تازہ ترین ریلیز ہے:
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env
@@ -84,7 +86,7 @@ docker logs omniroute | grep BOOTSTRAP
 docker compose -f docker-compose.selfhost.yml up -d
 ```
 
-`cheaperinference/omniroute:latest` (ملٹی آرک AMD64 + ARM64، ~ 530 MB کمپریسڈ) اور `redis:8.8.5-alpine` کو کھینچتا ہے، دونوں کو شروع کرتا ہے، اور ایپ کے بوٹ ہونے سے پہلے Redis صحت مند ہونے کا انتظار کرتا ہے۔
+`cheaperinference/omniroute:latest` (ملٹی آرک AMD64 + ARM64، ~ 530 MB کمپریسڈ) اور `redis:8.8.6-alpine` کو کھینچتا ہے، دونوں کو شروع کرتا ہے، اور ایپ کے بوٹ ہونے سے پہلے Redis صحت مند ہونے کا انتظار کرتا ہے۔
 
 ### مرحلہ 3 — تصدیق کریں (30 سیکنڈ)
 
@@ -184,15 +186,21 @@ TLS /a ڈومین کے لیے، سامنے Caddy یا Traefik چلائیں او�
 
 - **ڈیٹا ڈائریکٹر** : `./data` ( `/app/data` پر باندھا ہوا)۔ تمام SQLite DBs، ہجرت، آڈٹ ٹریل، اور مرموز فراہم کنندہ کیز یہاں رہتی ہیں۔
 - **بیک اپس** : SQLite آٹو بیک اپ بطور ڈیفالٹ آن ہے (`DISABLE_SQLITE_AUTO_BACKUP` غیر سیٹ → فعال ہے)۔ دستی اسنیپ شاٹ کے لیے:
+
   ```bash
   ./bin/snapshot-data.sh
   ```
+
   `./bin/restore-data.sh` کے ساتھ بحال کریں۔
+
 - **ڈیش بورڈ پاس ورڈ ری سیٹ کریں۔** :
+
   ```bash
   docker exec -it omniroute node bin/reset-password.mjs
   ```
+
 - **پالیسیاں دوبارہ ترتیب دیں۔** (فیکٹری ڈیفالٹس کے لیے routing/failover/quota ):
+
   ```bash
   docker exec -it omniroute node bin/restore-policies.sh
   ```
@@ -204,7 +212,7 @@ TLS /a ڈومین کے لیے، سامنے Caddy یا Traefik چلائیں او�
 <details>
 <summary><code>cp: cannot stat '.env.selfhost.example': No such file or directory</code></summary>
 
-خود میزبان فائلیں آپ کی موجودہ ڈائریکٹری میں نہیں ہیں۔ انہیں پہلے ڈاؤن لوڈ کریں ( [مرحلہ 1](#step-1--configure-1-min) دیکھیں)؛ وہ v3.8.51 سے بھیجے جاتے ہیں، لہذا ٹیگ پن والا URLs v3.8.50 یا اس سے پہلے کے لیے موجود نہیں ہے۔ v3.8.50 پر [`docker run` بہاؤ](../guides/DOCKER_GUIDE.md#quick-run) استعمال کریں۔
+خود میزبان فائلیں آپ کی موجودہ ڈائریکٹری میں نہیں ہیں۔ پہلے انہیں ڈاؤن لوڈ کریں ( [مرحلہ 1](#step-1--configure-1-min) دیکھیں)۔ وہ v3.8.51 اور بعد کے لیے ہیں۔ v3.8.50 پر [`docker run` فلو](../guides/DOCKER_GUIDE.md#quick-run) استعمال کریں۔
 </details>
 
 <details>

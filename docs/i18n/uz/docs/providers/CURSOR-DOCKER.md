@@ -118,8 +118,8 @@ Agar brauzer orqali kirishni yakunlay olmasangiz:
 Faqat kirish tokenini import qilish ham ishlaydi, ammo yangilash tokenisiz uning
 muddati tugaydi — chat autentifikatsiya xatolarini qaytarganda uni qayta import qiling.
 
-## Tegishli materiallar
+## Aloqador
 
-- Zed Docker boʻyicha qoʻllanma: [`docs/providers/ZED-DOCKER.md`](./ZED-DOCKER.md)
-- OpenCodex Cursor kirish maʼlumotnomasi (tashqi):
-  https://github.com/lidge-jun/opencodex/blob/main/src/oauth/cursor.ts
+- Zed Docker yo'riqnomasi: [`docs/providers/ZED-DOCKER.md`](./ZED-DOCKER.md)
+- OpenCodex Cursor login ma'lumotnomasi (tashqi):
+  <https://github.com/lidge-jun/opencodex/blob/main/src/oauth/cursor.ts>

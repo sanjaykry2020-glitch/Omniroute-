@@ -93,7 +93,11 @@ Wanneer de modelresolutie een onbekend model rapporteert, retourneert OmniRoute 
 
 > **Wanneer `X-OmniRoute-Decision` ontbreekt:** een streamingverzoek dat na 1 s (15 s voor sommige langzamere providers, en voor Claude Code op `/v1/messages`) geen antwoord heeft, krijgt zijn `200` en keepalive-frames vóór de upstream-antwoorden, zodat de headers die de route beschrijven niet langer kunnen worden verzonden. Hetzelfde geldt voor een niet-streamingverzoek dat langer wacht dan `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, wat standaard is uitgeschakeld. `X-OmniRoute-Version` wordt in beide gevallen verzonden.
 
+<!-- -->
+
 > **Inspanning opnieuw toewijzen:** wanneer OmniRoute een `reasoning_effort` verlaagt voor een Claude doel (`max` of `xhigh` tot `high` op een model zonder, `minimal` tot `none`, wat betekent dat er niet wordt nagedacht), draagt het antwoord `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. De kopbal ontbreekt als de inspanning wordt gehandhaafd zoals gevraagd.
+
+<!-- -->
 
 > Nginx-opmerking: als u vertrouwt op underscore-headers (bijvoorbeeld `x_session_id`), schakel dan `underscores_in_headers on;` in.
 
@@ -103,7 +107,7 @@ Onder hoge druk op de middelen werpt de gateway achtergrondverzoeken af en volge
 
 Voor een geverifieerd streaming `POST /v1/messages` -verzoek dat rechtstreeks naar Gemini Web wordt gerouteerd, verzendt u een expliciete `Idempotency-Key` en een stabiele `x-claude-code-session-id`. De gebruikelijke Claude Code-sessie ID in `metadata.user_id` werkt ook. Herhaal beide ID's, dezelfde aanvraagtekst en eventuele compressierichtlijnen voor een nieuwe poging. Stuur een nieuwe sleutel voor een bewuste nieuwe beurt.
 
-OmniRoute buffert een voltooid antwoord voordat het de Anthropic gebeurtenisframes vrijgeeft. Een nieuwe poging in het geconfigureerde idempotency-venster kan dezelfde frames, tool IDs en stop-reden met `X-OmniRoute-Idempotent: true` opnieuw afspelen zonder nog een modelgeneratie. Het ontvangstbewijs in het geheugen is afgestemd op de geverifieerde API sleutel, sessie, model en verzoek, duurt standaard vijf seconden (maximaal één minuut) en heeft een limiet van 1 MiB per antwoord. Bij elk proces worden maximaal 64 recente antwoorden in de cache opgeslagen. Het totale budget van 8 MiB dekt ook actieve reserveringen en ontvangstbewijzen die door bestaande obers worden bewaard nadat de periode is verstreken. Een geannuleerd of onvolledig antwoord kan opnieuw worden geprobeerd. Wanneer het ontvangstbudget vol is, wordt de beurt nog steeds normaal uitgevoerd en gestreamd, maar OmniRoute slaat er geen ontvangstbewijs voor op, dus een nieuwe poging genereert een nieuw antwoord. Een antwoord dat de maximale grootte overschrijdt, wordt afgesloten met een fout voordat er gereedschapuitvoer wordt verzonden. Het transport kan zijn eigen keepalive-pings verzenden.
+OmniRoute buffert een voltooid antwoord voordat het de Anthropic gebeurtenisframes vrijgeeft. Een nieuwe poging in het geconfigureerde idempotency-venster kan dezelfde frames, tool IDs en stop-reden met `X-OmniRoute-Idempotent: true` opnieuw afspelen zonder nog een modelgeneratie. Het ontvangstbewijs in het geheugen is afgestemd op de geverifieerde API sleutel, sessie, model en verzoek, duurt standaard vijf seconden (maximaal één minuut) en heeft een limiet van 1 MiB per antwoord. Bij elk proces worden maximaal 64 recente antwoorden in de cache opgeslagen. Het totale budget van 8 MiB dekt ook actieve reserveringen en ontvangstbewijzen die door bestaande obers worden bewaard nadat de periode is verstreken. Een geannuleerd of onvolledig antwoord kan opnieuw worden geprobeerd. Als het ontvangstbudget vol is, wordt de beurt nog steeds normaal uitgevoerd en gestreamd, maar OmniRoute slaat er geen ontvangstbewijs voor op, dus een nieuwe poging genereert een nieuw antwoord. Een antwoord dat de maximale grootte overschrijdt, wordt afgesloten met een fout voordat er gereedschapuitvoer wordt verzonden. Het transport kan zijn eigen keepalive-pings verzenden.
 
 Deze herhaling is van toepassing op in aanmerking komende directe Gemini webstreams. No-log, no-cache, no-store, voortgangsregistratie en maskeerverzoeken voor gevoelige reacties omzeilen deze herhaling. De oproepende client beslist nog steeds welke toolaanroepen moeten worden uitgevoerd.
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Waar vind je de id.** Open de providerpagina in het dashboard (** Dashboard → Providers → <provider>** ) en klik op de `xxxxxxxx…` id-chip op een verbindingsrij. — kopieert de volledige verbindings-id.
-- **Welke verzoeken eren het.** Verzoeken voor één model (`provider/model`) op `/v1/chat/completions`, `/v1/messages` en `/v1/responses`. Combo's negeren de header: pin een account per combostap via de eigen verbinding van de stap.
+- **Welke verzoeken eren het.** Verzoeken voor één model (`provider/model`) op `/v1/chat/completions`, `/v1/messages` en `/v1/responses`. Combo's negeren de header: pin een account per combostap via de eigen verbinding van de stap. `/v1/audio/transcriptions` respecteert het ook voor verzoeken voor één model, behalve dat een vastgezette verbinding tijdens het afkoelen de pin niet vrijgeeft.
 - **De pin is streng, geen voorkeur.** Er wordt uitsluitend gebruik gemaakt van de vastgezette verbinding. Een fout in het verzoek registreert de cooldown van het account, maar dat gebeurt wel** niet** overstappen naar een broer of zus-account van dezelfde provider.
 - **Cooldown en quota geven de pin vrij.** Terwijl de vastgezette verbinding aan het afkoelen is, de quota uitgeput is of geblokkeerd wordt door een quotabeleid, vallen latere verzoeken terug naar de andere verbindingen van de provider, net als bij niet-vastgezet verkeer.
 - **Onbekende of uitgeschakelde ID's mislukken.** Een ID die niet in de actieve pool van de provider zit (verwijderd, gedeactiveerd of bij een andere provider hoort) laat geen in aanmerking komend account achter, dus het verzoek mislukt in plaats van stilletjes ergens anders naartoe te routeren.
@@ -139,9 +143,13 @@ Claude Code verzendt aangepaste headers via `ANTHROPIC_CUSTOM_HEADERS`. Plaats h
 
 Bron: `src/sse/handlers/chat.ts` (header lezen), `src/sse/services/auth.ts` en `src/sse/services/sessionAffinityPin.ts` (pinvrijgave en de ontbrekende-van-pool-controle).
 
-> **Verwijderde verzoekvelden:** wanneer een stroomopwaartse 400/422 verzoekvelden afwijst en OmniRoute het opnieuw probeert zonder deze, draagt het antwoord `X-OmniRoute-Dropped-Fields` met de weggelaten veldnamen, door komma's gescheiden en gesorteerd (bijvoorbeeld `seed, service_tier`; velden per bericht lezen `messages.*.<name>`). Het vermeldt alleen namen, nooit waarden, en is afwezig als er niets is verwijderd. Streaming- en niet-streamingreacties dragen het beide.
+> **Verwijderde aanvraagvelden:** wanneer een stroomopwaartse 400/422 verzoekvelden afwijst en OmniRoute het opnieuw probeert zonder deze velden, bevat het antwoord `X-OmniRoute-Dropped-Fields` met de weggelaten veldnamen, door komma's gescheiden en gesorteerd (bijvoorbeeld `seed, service_tier`; velden per bericht lezen `messages.*.<name>`). Het vermeldt alleen namen, nooit waarden, en is afwezig als er niets is verwijderd. Streaming- en niet-streamingreacties dragen het beide.
+
+<!-- -->
 
 > **Kostentelemetriekopteksten:** niet-streaming succesreacties bevatten ook de `X-OmniRoute-*` -kostentelemetrieset — `X-OmniRoute-Response-Cost` (USD, vaste 10 decimalen; `0.0000000000` voor free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit` en `X-OmniRoute-Fallback-Attempts` (alleen als > 0), plus `X-OmniRoute-Request-Id` en `X-OmniRoute-Version`. Deze worden uitgezonden door chatvoltooiingen, `/v1/responses`, `/v1/messages`,** en de media-eindpunten** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` en `/v1/moderations` (kost altijd `0`). De mediakosten worden berekend per modaliteit (per afbeelding, per seconde, per teken, per zoekeenheid) wanneer prijzen beschikbaar zijn, anders `0` (fail-open).
+
+<!-- -->
 
 > **Semantiek van cache-hitkosten:** op een semantische cache HIT (`X-OmniRoute-Cache-Hit: true`) wordt er geen stroomopwaartse aanroep gedaan, dus `X-OmniRoute-Response-Cost` is `0.0000000000` (de** toenemend** kosten voor het serveren van de hit). De original/would-have-been kosten worden afzonderlijk gerapporteerd in `X-OmniRoute-Cost-Saved`. Factureringsconsumenten moeten `X-OmniRoute-Response-Cost` optellen (hits kosten niets); cache-analyses kunnen `X-OmniRoute-Cost-Saved` aggregeren.
 
@@ -702,7 +710,7 @@ Upstream-contracten: [geluidseffecten](https://elevenlabs.io/docs/api-reference/
 
 Alle POST routes volgen dezelfde vorm: `Bearer your-api-key` + Zod-gevalideerde JSON body (`v1RerankSchema`, `v1ModerationSchema`, `v1AudioSpeechSchema`, etc., zie `src/shared/validation/schemas.ts`). 4xx wordt geretourneerd bij een schemafout.
 
-Voor clients die `Authorization: Bearer ...` niet kunnen koppelen, accepteert OmniRoute ook API sleutels in de URL via query-stringcompatibiliteit (`?token=...`, `?apiKey=...`, `?api_key=...`, `?key=...`) of de speciale `/api/v1/vscode/{token}/...` eindpunten die hieronder worden gedocumenteerd.
+Voor clients die `Authorization: Bearer ...` niet kunnen koppelen, accepteert OmniRoute ook API sleutels in de URL via query-string-compatibiliteit (`?token=...`, `?apiKey=...`, `?api_key=...`, `?key=...`) of de speciale `/api/v1/vscode/{token}/...` eindpunten die hieronder worden gedocumenteerd.
 
 ```bash
 # Rerank (cloud registry provider, or an OpenAI-compatible provider node as "<prefix>/<model>")
@@ -747,7 +755,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Providerknooppunten opnieuw rangschikken:** `POST /v1/rerank` routeert ook naar OpenAI-compatibele providerknooppunten (oMLX, vLLM, Infinity, TEI achter een gateway, ...) geadresseerd als `<node-prefix>/<model>`. Loopback-knooppunten (`localhost`, `127.0.0.1`, `172.16.0.0/12`) komen altijd in aanmerking, en dat geldt ook voor hostnamen die de operator in `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` vermeldt (bijvoorbeeld een Docker/Compose -servicenaam zoals `http://reranker:8080/v1`; deze worden rechtstreeks aangeroepen, nooit via `HTTP(S)_PROXY` of de vastgezette proxy van een verbinding). Knooppunten op een andere host —, een LAN box of Tailscale peer — komen alleen in aanmerking als de operator de `RERANK_REMOTE_PROVIDER_NODES` -functievlag inschakelt** En** de basis URL van het knooppunt geeft het uitgaande URL beleid van de provider door (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). De herrangschikkingsstap van de geheugenengine roept deze route via loopback aan, dus dezelfde regel geldt voor `rerankProviderModel` in de geheugeninstellingen.
 >
-> **Lokale servervormen:** het knooppunt wordt aangeroepen op `<base>/v1/rerank` en, op 404, op `<base>/rerank` (Infinity, TEI). Het stroomopwaartse lichaam bevat zowel de Cohere/OpenAI -spelling (`documents`, `return_documents`) als de TEI spelling (`texts`, `return_text`), en de stroomopwaartse respons is genormaliseerd naar de Cohere envelop: TEI's kale `[{index, score, text}]`, `{results: [{index, score}]}` van thin gateways en `{data: [...]}` in Voyage-stijl komen allemaal terug naar de client als `{results: [{index, relevance_score, document?}]}`, gesorteerd op score en afgetopt op `top_n`.
+> **Lokale servervormen:** het knooppunt wordt aangeroepen op `<base>/v1/rerank` en, op 404, op `<base>/rerank` (Infinity, TEI). Een basis URL waarvan het pad al eindigt in `/rerank` of `/reranks` wordt as-is — genoemd. Als je `/v1/rerank` toevoegt, ontstaat er een verdubbeld pad (`…/v1/reranks/v1/rerank`) dat 404s is. Het stroomopwaartse lichaam bevat zowel de Cohere/OpenAI -spelling (`documents`, `return_documents`) als de TEI spelling (`texts`, `return_text`), en de stroomopwaartse respons is genormaliseerd naar de Cohere envelop: TEI's kale `[{index, score, text}]`, `{results: [{index, score}]}` van thin gateways en `{data: [...]}` in Voyage-stijl komen allemaal terug naar de client als `{results: [{index, relevance_score, document?}]}`, gesorteerd op score en afgetopt op `top_n`.
+
+<!-- -->
 
 > **Detectie van providerknooppunten:** modellen op een OpenAI-compatibel providerknooppunt verschijnen in `GET /v1/models` onder het knooppuntvoorvoegsel. Rijen die geen metagegevens van het eindpunt bevatten (typisch voor lokale `/v1/models` lijsten) nemen de `apiType` van het knooppunt over, dus de modellen van een `embeddings` knooppunt zijn `type: "embedding"` en de modellen van een `rerank` knooppunt zijn `type: "rerank"` in plaats van standaard te chatten; een expliciete `supportedEndpoints` op een gesynchroniseerde of handmatig toegevoegde rij heeft nog steeds voorrang.
 
@@ -1591,28 +1601,13 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Transcribeer audiobestanden met elke geconfigureerde STT-provider. Het eerste padsegment
-selecteert de native provider (`openai/…`, `deepgram/…`). Gateways die het model van
-een andere leverancier opnieuw aanbieden, gebruiken een gekwalificeerde id
-(`openrouter/deepgram/nova-3`).
+Transcribeer audiobestanden met elke geconfigureerde STT provider. Het eerste padsegment selecteert de native provider (`openai/…`, `deepgram/…`). Gateways die het model van een andere leverancier opnieuw exporteren, gebruiken een gekwalificeerde id (`openrouter/deepgram/nova-3`).
 
-Selecteer **Codex Transcribe (OAuth)** op het tabblad **Speech to Text**, of stuur
-`model=cx/transcribe` (`codex/transcribe` werkt ook). OmniRoute hergebruikt een
-bestaande Codex OAuth-verbinding en stuurt de opname naar het interne
-transcriptie-eindpunt van ChatGPT.
+Selecteer**Codex Transcriberen (OAuth)** in de** Spraak naar tekst** tab, of stuur `model=cx/transcribe` (`codex/transcribe` werkt ook). OmniRoute hergebruikt een bestaande Codex OAuth verbinding en stuurt de opname naar het interne transcriptie-eindpunt van ChatGPT.
 
-> **Niet-officieel eindpunt.** Dit is geen gedocumenteerde OpenAI API. De audio wordt naar
-> OpenAI gestuurd onder het Codex OAuth-account (via de geconfigureerde proxy van de verbinding),
-> en het eindpunt kan zonder voorafgaande kennisgeving veranderen of niet meer werken. Het is
-> alleen opt-in per model: `cx/transcribe` wordt nooit automatisch geselecteerd. Gebruik dit
-> alleen voor audio die je bevoegd bent naar OpenAI te sturen.
+> **Onofficieel eindpunt.** Dit is geen gedocumenteerde OpenAI API. De audio wordt naar OpenAI verzonden onder het Codex OAuth -account (via de geconfigureerde proxy van de verbinding) en het eindpunt kan zonder voorafgaande kennisgeving worden gewijzigd of gestopt met werken. Het is alleen opt-in per model: `cx/transcribe` wordt nooit automatisch geselecteerd. Gebruik het alleen voor audio die u naar OpenAI mag sturen.
 
-Dit model accepteert een multipart `file` van maximaal 25 MiB en 120 seconden. De optionele
-`response_format` is `json` (standaard, met een veld `text`) of `text`. Taal,
-prompts, tijdstempels en ondertitelformaten worden niet ondersteund. FFmpeg converteert de
-audio lokaal naar mono 16 kHz PCM16 WAV. FFmpeg moet op `PATH` staan: de standaard-Docker
-image bevat het niet, dus bouw met `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`.
-Zonder FFmpeg mislukt het verzoek met 503.
+Dit model accepteert een meerdelige `file` tot 25 MiB en 120 seconden. De optionele `response_format` is `json` (standaard, met een `text` veld) of `text`. Taal, prompts, tijdstempels en ondertitelformaten worden niet ondersteund. FFmpeg converteert de audio lokaal naar mono 16 kHz PCM16 WAV. FFmpeg moet op `PATH` staan: de standaard Docker image bevat dit niet, dus bouw met `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Zonder FFmpeg mislukt het verzoek met 503.
 
 **Verzoek:**
 
@@ -1620,7 +1615,7 @@ Zonder FFmpeg mislukt het verzoek met 503.
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
 **Antwoord:**
@@ -1628,27 +1623,17 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Voorbeeld-id's van modellen:** `openai/whisper-1` (vereist een OpenAI-sleutel),
-`openrouter/deepgram/nova-3` (vereist een OpenRouter-sleutel),
-`deepgram/nova-3` (vereist een native Deepgram-sleutel). Een verzoek met alleen
-`deepgram/nova-3` gebruikt **niet** OpenRouter.
+**Voorbeeldmodel-ID's:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Het voorvoegsel kiest de provider. Wanneer die provider geen sleutel heeft, gaat het verzoek naar de eerste verbonden provider die hetzelfde model vermeldt en die jouw API sleutel niet blokkeert, dus `deepgram/nova-3` gaat door OpenRouter als alleen OpenRouter een sleutel heeft. Audio voor een aangepaste provider blijft bij die provider.
 
 **Ondersteunde formaten:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** transcriptie in bestandsmodus via de Gemini Live
-WebSocket (vereist een Gemini API-sleutel). De upload wordt met `ffmpeg` geconverteerd naar
-16 kHz mono PCM (`ffmpeg` moet op `PATH` staan, tenzij het bestand al een 16 kHz mono PCM WAV is),
-naar de sessie gestreamd en de definitieve tekst wordt geretourneerd als `{ "text": "..." }`.
-Optionele formuliervelden `language` en `prompt` worden doorgestuurd. Limieten: uploads van meer
-dan 25 MiB of gedecodeerde audio die langer dan 10 minuten duurt, geven antwoord
-`413`; een conversie die langer dan 60 s duurt, wordt beëindigd en geeft antwoord `504`. De API-sleutel
-wordt alleen in de header `x-goog-api-key` verzonden, nooit in de WebSocket-URL.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** gebruik het `json` formaat met `gpt-transcribe`. Er zijn herhaalde `languages[]` en `keywords[]` -formuliervelden nodig; een enkele `language` wordt doorgestuurd als `languages[]`. Voor tijdstempels, `verbose_json`, `srt` of `vtt`, gebruik `whisper-1`, die OpenAI samen met `/v1/audio/translations` op 26-02-2027 afsluit.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** transcriptie in bestandsmodus via de Gemini Live WebSocket (vereist een Gemini API sleutel). De upload wordt geconverteerd naar 16 kHz mono PCM met `ffmpeg` (moet op `PATH` staan, tenzij het bestand al een 16 kHz mono PCM WAV is), gestreamd naar de sessie en de definitieve tekst wordt geretourneerd als `{ "text": "..." }`. Optionele `language` en `prompt` -formuliervelden worden doorgestuurd. Limieten: uploads boven 25 MiB of gedecodeerde audio langer dan 10 minuten antwoord `413`; een conversie die langer duurt dan 60 s wordt afgebroken en antwoordt `504`. De API sleutel wordt alleen in de `x-goog-api-key` header verzonden, nooit in de WebSocket URL.
 
 ---
 
@@ -1749,6 +1734,8 @@ Content-Type: application/json
 ```
 
 > **Schemanotities** (`setBudgetSchema`): `apiKeyId` is vereist; minstens één van `dailyLimitUsd`, `weeklyLimitUsd` of `monthlyLimitUsd` moet groter zijn dan nul. Optionele velden: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). De oude `{keyId, limit, period}` vorm retourneert `400 Bad Request`.
+
+<!-- -->
 
 > Elke limiet boven nul wordt gehandhaafd over zijn eigen periode (dag, week vanaf maandag, kalendermaand; UTC, verschoven met `resetTime`). `resetInterval` selecteert de periode waarover de samenvatting en de waarschuwing rapporteren. Eén oudere regel geldt daarbovenop nog steeds: als `resetInterval` `weekly` of `monthly` is en de limiet van die periode nul is, wordt `dailyLimitUsd` ook getoetst aan de uitgaven voor de hele periode. De `Retry-After` van een geweigerd verzoek is het opnieuw instellen van de limiet die het verzoek weigert; wanneer meerdere dat doen, de laatste.
 
@@ -2272,38 +2259,40 @@ Beheer de semantische cache en de redeneercache.
 
 ## Geheugensysteem
 
-Beheer persistent geheugen (FTS5 + vectorembeddings).
+Beheer persistent geheugen (FTS5 + vectorinbedding).
 
-| Methode | Pad                | Beschrijving                                                                          |
-| ------- | ------------------ | ------------------------------------------------------------------------------------- |
-| GET     | `/api/memory`      | Geheugenvermeldingen weergeven (filteren op scope, type, zoekquery)                   |
-| POST    | `/api/memory`      | Een nieuwe geheugenvermelding maken — body: `{scope, type, content, metadata?}`       |
-| GET     | `/api/memory/[id]` | Een specifieke geheugenvermelding ophalen                                             |
-| PUT     | `/api/memory/[id]` | Een geheugenvermelding bijwerken                                                      |
-| DELETE  | `/api/memory/[id]` | Een geheugenvermelding verwijderen                                                    |
-| GET     | `/api/memory?q=`   | Geheugen doorzoeken (FTS5 + vector) — statistieken zijn opgenomen in dezelfde respons |
+| Methode | Pad                | Beschrijving                                                                     |
+| ------- | ------------------ | -------------------------------------------------------------------------------- |
+| GET     | `/api/memory`      | Geheugenvermeldingen weergeven (filteren op bereik, type, zoekopdracht)          |
+| POST    | `/api/memory`      | Maak een nieuw geheugenitem — body: `{scope, type, content, metadata?}`          |
+| GET     | `/api/memory/[id]` | Haal een specifiek geheugenitem op                                               |
+| PUT     | `/api/memory/[id]` | Een geheugenvermelding bijwerken                                                 |
+| DELETE  | `/api/memory/[id]` | Een geheugenitem verwijderen                                                     |
+| GET     | `/api/memory?q=`   | Zoekgeheugen (FTS5 + vector) — statistieken zijn opgenomen in hetzelfde antwoord |
 
-**Authenticatie:** Vereist een beheersessie of een API-sleutel met beheerscope.
+**Autorisatie:** Vereist een beheersessie of API -sleutel met beheerbereik.
 
 ---
 
-## Webhooks
+<a id="webhooks-1"></a>
 
-Beheer webhookabonnementen voor gebeurtenissen.
+## Webhook-abonnementen en leveringen
 
-| Methode | Pad                             | Beschrijving                                                                                   |
-| ------- | ------------------------------- | ---------------------------------------------------------------------------------------------- |
-| GET     | `/api/webhooks`                 | Alle webhookabonnementen weergeven                                                             |
-| POST    | `/api/webhooks`                 | Een webhookabonnement maken — body: `{url, events[], secret?, active?}`                        |
-| GET     | `/api/webhooks/[id]`            | Een specifiek webhookabonnement ophalen                                                        |
-| PUT     | `/api/webhooks/[id]`            | Een webhookabonnement bijwerken                                                                |
-| DELETE  | `/api/webhooks/[id]`            | Een webhookabonnement verwijderen                                                              |
-| GET     | `/api/webhooks/[id]/deliveries` | Bezorgingsgeschiedenis voor een webhook weergeven (logboek van geslaagde/mislukte bezorgingen) |
-| POST    | `/api/webhooks/[id]/test`       | Een testgebeurtenis naar een webhook sturen                                                    |
+Beheer webhookabonnementen voor evenementen.
 
-**Authenticatie:** Vereist een beheersessie.
+| Methode | Pad                             | Beschrijving                                                              |
+| ------- | ------------------------------- | ------------------------------------------------------------------------- |
+| GET     | `/api/webhooks`                 | Geef een overzicht van alle webhookabonnementen                           |
+| POST    | `/api/webhooks`                 | Maak een webhookabonnement — body: `{url, events[], secret?, active?}`    |
+| GET     | `/api/webhooks/[id]`            | Neem een specifiek webhookabonnement                                      |
+| PUT     | `/api/webhooks/[id]`            | Een webhookabonnement bijwerken                                           |
+| DELETE  | `/api/webhooks/[id]`            | Een webhookabonnement verwijderen                                         |
+| GET     | `/api/webhooks/[id]/deliveries` | Geef de leveringsgeschiedenis weer voor een webhook (success/failure log) |
+| POST    | `/api/webhooks/[id]/test`       | Stuur een testgebeurtenis naar een webhook                                |
 
-Zie [Webhooks-framework](../frameworks/WEBHOOKS.md) voor alle gebeurtenistypen.
+**Autorisatie:** Vereist een managementsessie.
+
+Zie [Webhooks Framework](../frameworks/WEBHOOKS.md) voor volledige gebeurtenistypen.
 
 ---
 

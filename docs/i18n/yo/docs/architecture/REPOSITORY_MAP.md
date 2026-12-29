@@ -68,14 +68,14 @@ Gbogbo awọn faili ti a tọpa ni gbongbo ibi ipamọ (`git ls-files | grep -v 
 | `CONTRIBUTING.md`        | Itọsọna olùkópa: iṣeto, awọn adehun aṣa, matrix idanwo, ṣiṣan PR              |
 | `SECURITY.md`            | Ilana ijabọ ipalara                                                           |
 | `CODE_OF_CONDUCT.md`     | Awọn ireti ihuwasi agbegbe                                                    |
-| `llm.txt`                | Akopọ ise agbese ọrọ pẹtẹlẹ fun LLM crawlers ati awọn oluranlọwọ              |
+| `llm.txt`                | Akopọ ise agbese-ọrọ pẹlẹbẹ fun awọn crawlers LLM ati awọn oluranlọwọ         |
 
 ### AI-iranlọwọ awọn ilana
 
 | Faili       | Idi                                                                                           |
 | ----------- | --------------------------------------------------------------------------------------------- |
 | `AGENTS.md` | Orisun otitọ nikan fun gbogbo oluranlọwọ AI : awọn apejọ, awọn ẹnubode didara, Awọn ofin Lile |
-| `CLAUDE.md` | Claude Code – deltas kan pato; agbewọle `AGENTS.md`                                           |
+| `CLAUDE.md` | Claude Code – deltas kan pato; gbe wọle `AGENTS.md`                                           |
 | `GEMINI.md` | Gemini-pato deltas; ojuami pada si `AGENTS.md`                                                |
 
 Awọn itọsọna itẹle tun wa lẹgbẹẹ koodu ti wọn ṣapejuwe: `open-sse/services/AGENTS.md` ati `src/lib/db/AGENTS.md`.
@@ -109,15 +109,15 @@ Awọn itọsọna itẹle tun wa lẹgbẹẹ koodu ti wọn ṣapejuwe: `open-
 
 ### Lint ati kika
 
-| Faili                                     | Idi                                                                                                  |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `eslint.config.mjs`                       | Eto alapin ESLint akọkọ (`npm run lint`, pẹlu `config/quality/eslint-suppressions.json`)             |
-| `eslint.complexity-ratchets.config.mjs`   | Iṣeto imurasilẹ ti a lo nipasẹ idiju ati awọn ratchets-iṣojuuwọn ninu ESLint kọja ọkan               |
-| `eslint.complexity.config.mjs`            | Iṣeto ni imurasilẹ pẹlu `complexity` + `max-lines-per-function` mojuto nikan (lo nipasẹ awọn idanwo) |
-| `prettier.config.mjs` / `.prettierignore` | Prettier ofin ati awọn imukuro                                                                       |
-| `.editorconfig`                           | Awọn aṣiṣe olootu (iṣafihan aaye 2)                                                                  |
-| `.markdownlint.json`                      | Isamisi imọran (`npm run lint:md`)                                                                   |
-| `.vale.ini`                               | Advisory prose lint (`npm run lint:prose`), fokabulari ni `.vale/`                                   |
+| Faili                                     | Idi                                                                                                       |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `eslint.config.mjs`                       | Eto alapin ESLint akọkọ (`npm run lint`, pẹlu `config/quality/eslint-suppressions.json`)                  |
+| `eslint.complexity-ratchets.config.mjs`   | Iṣeto ni imurasilẹ ti a lo nipasẹ awọn idiju ati awọn ratchets-iṣojuuwọn ninu ESLint kọja ọkan            |
+| `eslint.complexity.config.mjs`            | Iṣeto ni imurasilẹ pẹlu `complexity` + `max-lines-per-function` mojuto nikan (ti a lo nipasẹ awọn idanwo) |
+| `prettier.config.mjs` / `.prettierignore` | Prettier ofin ati awọn imukuro                                                                            |
+| `.editorconfig`                           | Awọn aṣiṣe olootu (iṣafihan aaye 2)                                                                       |
+| `.markdownlint.json`                      | Isamisi imọran imọran lint (`npm run lint:md`), awọn faili ti o fo ni `.markdownlint-cli2.jsonc`          |
+| `.vale.ini`                               | Advisory prose lint (`npm run lint:prose`), fokabulari ni `.vale/`                                        |
 
 ### Idanwo, igbelewọn ati agbegbe
 
@@ -135,16 +135,16 @@ Awọn itọsọna itẹle tun wa lẹgbẹẹ koodu ti wọn ṣapejuwe: `open-
 
 ### Docker ati imuṣiṣẹ
 
-| Faili                             | Idi                                                                                  |
-| --------------------------------- | ------------------------------------------------------------------------------------ |
-| `Dockerfile`                      | Aworan ipele-pupọ (`builder` → `runner-base` → `runner-web` / `runner-cli*`)         |
-| `Dockerfile.bun`                  | Aworan yiyan lori akoko asiko Bun (ti a ṣe nipasẹ `docker-publish.yml`)              |
-| `docker-compose.yml`              | Ipilẹṣẹ aiyipada pẹlu awọn profaili (ipilẹ, wẹẹbu, cli, ogun, iranti, cliproxyapi,…) |
-| `docker-compose.prod.yml`         | Apẹẹrẹ igbejade ti o yatọ ni ibudo 20130                                             |
-| `docker-compose.selfhost.yml`     | Olutọju ara ẹni loopback pipaṣẹ kan (awọn orisii pẹlu `.env.selfhost.example`)       |
-| `docker-compose.ollama-local.yml` | Docker OmniRoute sọrọ si agbalejo-abinibi Ollama                                     |
-| `.dockerignore`                   | awọn iyọkuro ọrọ-ọrọ Docker                                                          |
-| `fly.toml`                        | Iṣeto ohun elo Fly.io (ibudo 20128, iwọn didun `/data` )                             |
+| Faili                             | Idi                                                                                      |
+| --------------------------------- | ---------------------------------------------------------------------------------------- |
+| `Dockerfile`                      | Aworan ipele-pupọ (`builder` → `runner-base` → `runner-web` / `runner-cli*`)             |
+| `Dockerfile.bun`                  | Aworan yiyan lori akoko asiko Bun (ti a ṣe nipasẹ `docker-publish.yml`)                  |
+| `docker-compose.yml`              | Ipilẹṣẹ aiyipada pẹlu awọn profaili (ipilẹ, wẹẹbu, cli, agbalejo, iranti, cliproxyapi,…) |
+| `docker-compose.prod.yml`         | Apẹẹrẹ igbejade ti o yatọ ni ibudo 20130                                                 |
+| `docker-compose.selfhost.yml`     | Olutọju ara ẹni loopback pipaṣẹ kan (awọn orisii pẹlu `.env.selfhost.example`)           |
+| `docker-compose.ollama-local.yml` | Docker OmniRoute sọrọ si agbalejo-abinibi Ollama                                         |
+| `.dockerignore`                   | awọn iyọkuro ọrọ-ọrọ Docker                                                              |
+| `fly.toml`                        | Iṣeto ohun elo Fly.io (ibudo 20128, iwọn didun `/data` )                                 |
 
 ### Aabo, pq ipese ati awọn bot ibi ipamọ
 
@@ -160,7 +160,7 @@ Awọn itọsọna itẹle tun wa lẹgbẹẹ koodu ti wọn ṣapejuwe: `open-
 | `.mergify.yml`                               | Ṣe atunto idapọ-ti isinyi                                                           |
 | `.coderabbit.yaml`                           | CodeRabbit atunwo atunto                                                            |
 | `.cbmignore`                                 | Foju atokọ fun atọka koodu codebase-memory-mcp                                      |
-| `.gitignore` / `.gitattributes` / `.mailmap` | Foju awọn ofin, awọn ipari ila LF fun awọn iwe afọwọkọ, awọn idamọ onkọwe alamọdaju |
+| `.gitignore` / `.gitattributes` / `.mailmap` | Foju awọn ofin, awọn ipari laini LF fun awọn iwe afọwọkọ, awọn idamọ onkọwe alakọwe |
 
 ### Awọn awoṣe ayika, ipinle ati awọn kikọ sii
 
@@ -170,7 +170,7 @@ Awọn itọsọna itẹle tun wa lẹgbẹẹ koodu ti wọn ṣapejuwe: `open-
 | `.env.selfhost.example`     | Awoṣe fun `docker-compose.selfhost.yml`                                        |
 | `.env.homolog.example`      | Àdàkọ fún olùsáré isokan (`npm run homolog`)                                   |
 | `.env.devin-bridge.example` | Apẹẹrẹ faili env fun iṣeto afara Devin                                         |
-| `.i18n-state.json`          | Ipinlẹ itumọ afikun (awọn hashes orisun fun doc ati agbegbe)                   |
+| `.i18n-state.json`          | Ipo itumọ afikun (awọn hashes orisun fun doc ati agbegbe)                      |
 | `news.json`                 | Ifunni ikede ti agbegbe (schema v2) ti a ka nipasẹ dasibodu                    |
 
 ---
@@ -229,7 +229,7 @@ Awọn iboju Radar han nipasẹ aiyipada. Imuṣiṣẹpọ kikọ sii bẹrẹ 
 
 ### `src/lib/` — server ikawe
 
-O fẹrẹ to awọn folda 90 pẹlu nipa awọn modulu ipele-oke 90. Awọn ẹgbẹ akọkọ:
+O fẹrẹ to awọn folda 90 pẹlu nipa awọn modulu ipele oke 90. Awọn ẹgbẹ akọkọ:
 
 | Agbegbe                     | Awọn folda / awọn faili                                                                                             | Jin besomi                                                                                                                                     |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -262,14 +262,14 @@ Awọn modulu ipele oke ti o yẹ lati mọ:
 
 ### `src/lib/db/` — database
 
-| Ona                   | Idi                                                                                                                          |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `db/core.ts`          | `getDbInstance()` singleton (WAL iwe iroyin)                                                                                 |
-| `db/migrations/`      | Nọmba, awọn iṣiwa `.sql` ti o lagbara (awọn faili 281 ni akoko kikọ; nọmba awọn oluso `check-migration-numbering.mjs` )      |
-| `db/migrationRunner/` | Isare ijira                                                                                                                  |
-| `db/adapters/`        | awọn oluyipada awakọ SQLite (better-sqlite3, node: sqlite, bun: sqlite, sql.js)                                              |
-| `db/repositories/`    | awọn imuse ibi ipamọ SQLite (combos, awọn tito tẹlẹ ibi-iṣere, atunto ipa-ọna)                                               |
-| `db/<domain>.ts`      | Nipa awọn modulu agbegbe 213 (awọn olupese, awọn akojọpọ, apiKeys, awọn eto, lilo,…) — nigbagbogbo gbe awọn wọnyi wọle taara |
+| Ona                   | Idi                                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `db/core.ts`          | `getDbInstance()` singleton (WAL iwe iroyin)                                                                                       |
+| `db/migrations/`      | Nọmba, awọn iṣiwa `.sql` ti o lagbara (awọn faili 281 ni akoko kikọ; nọmba awọn oluso `check-migration-numbering.mjs` )            |
+| `db/migrationRunner/` | Isare ijira                                                                                                                        |
+| `db/adapters/`        | awọn oluyipada awakọ SQLite (better-sqlite3, node: sqlite, bun: sqlite, sql.js)                                                    |
+| `db/repositories/`    | awọn imuse ibi ipamọ SQLite (combos, awọn tito tẹlẹ ibi-iṣere, atunto ipa-ọna)                                                     |
+| `db/<domain>.ts`      | Nipa awọn modulu agbegbe 213 (awọn olupese, awọn akojọpọ, apiKeys, awọn eto, lilo,…) — nigbagbogbo gbe awọn wọnyi wọle taara taara |
 
 ### `src/domain/`, `src/server/`, `src/shared/`
 

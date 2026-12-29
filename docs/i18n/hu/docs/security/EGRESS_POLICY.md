@@ -4,13 +4,15 @@
 
 ---
 
-> **Rögzítse a kimenő forgalmat egyetlen IP-családhoz — proxynként `auto`, `ipv4` vagy `ipv6` értékre —, hogy egy kizárólag IPv6-os kimenet soha ne szivárogjon vissza észrevétlenül IPv4-re.**
+> **Rögzítse a kimenő forgalmat egyetlen IP családhoz — `auto`, `ipv4` vagy `ipv6` — proxynként, így a IPv6-only kilépés soha nem szivárog vissza csendben a IPv4-ba.**
 
-> **Hiteles forrás:** `open-sse/utils/proxyFamily.ts`, `open-sse/utils/proxyDispatcher.ts`, `open-sse/utils/proxyFetch.ts`, `open-sse/utils/socksConnectorWithFamily.ts`, `open-sse/utils/proxyFamilyResolve.ts`, `src/shared/validation/schemas.ts`, `src/lib/db/proxies.ts`, `src/lib/db/upstreamProxy.ts`, `src/lib/db/migrations/099_proxy_family.sql`
+<!-- -->
 
-Az OmniRoute lehetővé teszi, hogy minden proxy rendelkezzen egy **címcsalád-alapú kimeneti direktívával**. Alapértelmezés szerint az operációs rendszer választ az IPv4 és az IPv6 közül (kettős protokollverem, „Happy Eyeballs”). Ha a direktívát `ipv4` vagy `ipv6` értékre állítja, az OmniRoute az adott proxyn keresztüli összes kapcsolatot a kiválasztott családhoz rögzíti, és **biztonságosan meghiúsul**, ahelyett, hogy visszaváltana a másik családra.
+> **Az igazság forrása:** `open-sse/utils/proxyFamily.ts`, `open-sse/utils/proxyDispatcher.ts`, `open-sse/utils/proxyFetch.ts`, `open-sse/utils/socksConnectorWithFamily.ts`, `open-sse/utils/proxyFamilyResolve.ts`, `src/shared/validation/schemas.ts`, `src/lib/db/proxies.ts`, `src/lib/db/upstreamProxy.ts`, `src/lib/db/migrations/099_proxy_family.sql`
 
-Ez az oldal bemutatja, hogy mi ez a direktíva, miért létezik, hol konfigurálható, és hogyan oldja fel a futtatókörnyezet.
+OmniRoute lehetővé teszi, hogy minden proxy hordozzon egy** cím-család kilépési direktíva** . Alapértelmezés szerint a OS IPv4 vagy IPv6 választja (kettős verem, "Happy Eyeballs"). Ha az direktívát `ipv4` vagy `ipv6` értékre állítja, OmniRoute minden kapcsolatot rögzít a proxyn keresztül a kiválasztott családhoz, és** meghiúsul zárva** ahelyett, hogy visszaesnék a másik családhoz.
+
+Ez az oldal bemutatja, hogy mi a direktíva, miért létezik, hol állíthatja be, és hogyan oldja meg a futási környezet.
 
 ---
 

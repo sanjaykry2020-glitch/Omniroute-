@@ -248,9 +248,10 @@ Esegui NOT `npm run build` seguito da uno `npm run build:cli` separato per distr
 - [ ] Esegui `/generate-release-cc` (abilità codice Claude ):
   - Crea il tag `vX.Y.Z`
   - Spinge tag e ramo
-  - Apre la versione GitHub con il corpo del registro delle modifiche
+  - Apre la versione GitHub con il corpo del log delle modifiche
   - Allega i programmi di installazione Electron (se creati)
 - [ ] Oppure manualmente:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

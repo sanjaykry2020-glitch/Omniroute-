@@ -147,7 +147,7 @@ Husky hooks jgħixu `.husky/` u jimxu awtomatikament fuq operazzjonijiet git.
 - **pre-push:** fast deterministic gates — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (attivat 2026-06-13). Teskludi intenzjonalment `test:unit` (bil-mod; kopert mill-impjieg CI `test-unit` ).
   - Mexxi `npm run test:unit` manwalment qabel timbotta fergħat ta 'rilaxx.
 
-Jekk ganċ jonqos: irranġa l-kwistjoni sottostanti, ma tevita `--no-verify`.
+Jekk ganċ jonqos: irranġa l-kwistjoni sottostanti, taqbiżx `--no-verify`.
 
 ### Kommessi Konvenzjonali
 
@@ -175,8 +175,8 @@ Breaking changes: żid `BREAKING CHANGE:` footer jew `!` wara l-ambitu (eż. `fe
 
 ### i18n
 
-- [ ] `npm run i18n:check` joħroġ mill-istat tat-traduzzjoni — 0 (`.i18n-state.json`) f'sinkronizzazzjoni mad-dokument tas-sors (l-ebda sorsi drifted fil-modalità stretta; parir tal-modalità ta' twissija huwa aċċettabbli għal touch-ups tad-dok tal-aħħar minuta, iżda għandu jkun 0 qabel it-tikkettar)
-- [ ] `npm run i18n:check-ui-coverage` joħroġ 0 — kull lokal UI fi jew 'il fuq mill-art ta' kopertura ta' 80%
+- [ ] `npm run i18n:check` joħroġ mill-istat tat-traduzzjoni — 0 (`.i18n-state.json`) f'sinkronizzazzjoni mad-dokumenti tas-sors (l-ebda sorsi drifted f'modalità stretta; parir tal-modalità ta' twissija huwa aċċettabbli għal touch-ups tad-dok tal-aħħar minuta, iżda għandu jkun 0 qabel it-tikkettar)
+- [ ] `npm run i18n:check-ui-coverage` joħroġ minn 0 — kull lokal UI fi jew 'il fuq mill-art ta' kopertura ta' 80%
 - [ ] `npm run i18n:sync-ui:dry` tirrapporta 0 ċwievet nieqsa fis-66 lokalità fil-mira kollha (kull lokalità ħlief is-sors `en` )
 - [ ] Jekk is-sors tad-dokumenti bl-Ingliż inbidel, mexxi `npm run i18n:run` (jeħtieġ `OMNIROUTE_TRANSLATION_API_KEY` `.env`) qabel ttikkettar
 - [ ] Il-kontribuzzjonijiet tat-traduzzjoni jistgħu jiġu differiti għar-rilaxx li jmiss jekk minuri (track fi CHANGELOG)
@@ -251,6 +251,7 @@ Do NOT run `npm run build` segwit minn `npm run build:cli` separat għal deploy 
   - Jiftaħ GitHub Release bil-korp changelog
   - Jwaħħal stallaturi Electron (jekk mibni)
 - [ ] Jew manwalment:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

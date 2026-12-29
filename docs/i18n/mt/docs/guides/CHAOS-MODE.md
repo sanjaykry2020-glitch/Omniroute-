@@ -4,45 +4,26 @@
 
 ---
 
-> **Dashboard:** **Chaos Mode** (fil-sidebar) → `/dashboard/chaos`  
-> **API:** `GET` / `PUT` `/api/chaos/config` · `POST /api/chaos/run` (sessjoni tad-dashboard) · `POST /api/skills/collect/chaos` (ċavetta tal-API)  
-> **Sors:** `src/lib/chaos/chaosExecutor.ts`, `src/lib/chaos/chaosConfig.ts`
+> **Dashboard:**** Modalità Kaos** (sidebar) → `/dashboard/chaos`**API:** `GET` / `PUT` `/api/chaos/config` · `POST /api/chaos/run` (sessjoni tad-dashboard) · `POST /api/skills/collect/chaos` (ċavetta API )** Sors:** `src/lib/chaos/chaosExecutor.ts`, `src/lib/chaos/chaosConfig.ts`
 
-Chaos Mode jibgħat **kompitu wieħed lil diversi fornituri f'daqqa** — kull fornitur parteċipanti
-jikkontribwixxi istanza waħda ta' mudell, u tirċievi t-tweġibiet kollha ħdejn xulxin (jew f'katina). Din hija
-interfaċċa ta' eżekuzzjoni b'diversi mudelli, mhux strateġija ta' direzzjonar: it-traffiku normali tiegħek ta'
-`/v1/chat/completions` qatt ma jiġi affettwat minnha.
+Chaos Mode jibgħat** kompitu wieħed lil diversi fornituri f'daqqa** — kull fornitur parteċipanti jikkontribwixxi eżempju wieħed mudell, u ikollok it-tweġibiet kollha ħdejn xulxin (jew b'katina). Hija wiċċ ta 'eżekuzzjoni b'ħafna mudelli, mhux strateġija ta' rotta: it-traffiku normali tiegħek `/v1/chat/completions` qatt ma jiġi affettwat minnha.
 
-**Distinzjoni — jiġu pprovduti tliet affarijiet differenti li għandhom "chaos" f'isimhom:**
+**Diżambigwazzjoni — tliet affarijiet differenti jintbagħtu b'"kaos" fl-isem:**
 
-| Ħaġa                            | X'inhi                                                                                                                                                                                     | Fejn hi ddokumentata                         |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
-| **Chaos Mode**                  | Il-paġna tad-dashboard + l-API deskritta hawnhekk: tqassam kompitu wieħed lil ħafna fornituri (b'mod parallel jew kollaborattiv).                                                          | Din il-gwida                                 |
-| `auto/chaos`                    | ID tal-mudell Auto-Combo: tqassim parallel, mudell wieħed għal kull fornitur, sejħa waħda upstream għal kull wieħed. Mhix injezzjoni ta' ħsarat ([dettalji](#autochaos-parallel-fan-out)). | [AUTO-COMBO.md](../routing/AUTO-COMBO.md)    |
-| Konfigurazzjoni tal-combo Chaos | Combo persistita b'`config.chaos.enabled` tqassam bl-istess mod (bl-API biss); `judgeModel` jagħżel biss it-tweġiba finali, mingħajr sejħa ta' sinteżi.                                    | `open-sse/services/autoCombo/chaosEngine.ts` |
+| Ħaġa                        | X'inhu                                                                                                                                                                        | Fejn iddokumentat                            |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| **Modalità Kaos**           | Il-paġna tad-dashboard + API deskritta hawn: fan kompitu wieħed lil ħafna fornituri (parallel jew kollaborattiv).                                                             | Din il-gwida                                 |
+| `auto/chaos`                | Auto-Combo mudell id: parallel fan-out, mudell wieħed għal kull fornitur, sejħa upstream waħda kull wieħed. Mhux injezzjoni tort ( [dettalji](#autochaos-parallel-fan-out) ). | [AUTO-COMBO.md](../routing/AUTO-COMBO.md)    |
+| Chaos combo konfigurazzjoni | Combo persistenti b'fannijiet `config.chaos.enabled` bl-istess mod (API biss); `judgeModel` jagħżel biss it-tweġiba finali, l-ebda sejħa ta 'sinteżi.                         | `open-sse/services/autoCombo/chaosEngine.ts` |
 
-### `auto/chaos`: tqassim parallel
+## `auto/chaos`: parallel fan-out
 
-`auto/chaos` **mhuwiex** kontroll għall-injezzjoni ta' ħsarat jew għall-ittestjar tar-reżiljenza. Meta titlob
-`model: "auto/chaos"` fuq `/v1/chat/completions`:
+`auto/chaos` is** le** pum tal-injezzjoni tal-ħsara jew tal-ittestjar tar-reżistenza. Li titlob `model: "auto/chaos"` fuq `/v1/chat/completions`:
 
-1. Jibni panel ta' **mudell wieħed għal kull fornitur**: l-ewwel kandidat ta' kull
-   fornitur konness, skont l-ordni fil-ġabra tal-kandidati, sa 5 membri
-   (`OMNIROUTE_CHAOS_MAX_PANEL`, b'limitu massimu ta' 10)
-   (`open-sse/services/autoCombo/virtualFactory.ts`). Il-pakkett tal-piżijiet `chaos-mode`
-   jistabbilixxi biss il-`weight` ta' kull membru; it-tqassim ma jaqrahx.
-2. Jibgħat l-istess talba lil kull membru tal-panel **b'mod parallel**, għalhekk talba waħda
-   tiswa sejħa upstream waħda għal kull membru tal-panel
-   (`open-sse/services/autoCombo/chaosEngine.ts`, mibgħuta minn
-   `open-sse/services/combo.ts`).
-3. Jistrimja linja waħda tal-istatus għal kull membru tal-panel hekk kif tasal: kumment SSE
-   (`: chaos <index> ok|fail <model>`) b'mod awtomatiku, flimkien ma' avveniment `omni-chaos-part`
-   (`model`, `index`, `ok`, `error`) meta t-talba tissettja
-   `stream_options.include_chaos_parts: true`. Dawn ma jinkludu ebda test tat-tweġiba.
-4. Jibgħat **tweġiba waħda** tal-panel bħala l-aħħar blokka fl-istil ta' OpenAI: dik tal-ewwel membru
-   tal-panel (`auto/chaos` jissettjah bħala `judgeModel`) meta jirnexxi, inkella
-   dik tal-aħħar membru li rnexxa. It-tweġibiet l-oħra tal-panel ma jiġux irritornati, għalhekk
-   tħallas għal N sejħiet u tirċievi tlestija waħda.
+1. Tibni panel ta** mudell wieħed għal kull fornitur** : l-ewwel kandidat ta' kull fornitur konness, f'ordni ta' grupp ta' kandidati, sa 5 membri (`OMNIROUTE_CHAOS_MAX_PANEL`, capped at 10) (`open-sse/services/autoCombo/virtualFactory.ts`). Il-pakkett tal-piż `chaos-mode` jistabbilixxi biss `weight` ta' kull membru; il-fan-out ma taqrahx.
+2. Tibgħat l-istess talba lil kull membru tal-panel** b'mod parallel** , għalhekk talba waħda tiswa sejħa upstream waħda għal kull membru tal-panel (`open-sse/services/autoCombo/chaosEngine.ts`, mibgħuta minn `open-sse/services/combo.ts`).
+3. Tismetti linja ta' status waħda għal kull membru tal-panel hekk kif tinżel: kumment SSE (`: chaos <index> ok|fail <model>`) b'mod awtomatiku, flimkien ma' avveniment `omni-chaos-part` (`model`, `index`, `ok`, `error`) meta t-talba tistabbilixxi `stream_options.include_chaos_parts: true`. Dawn ma jġorrux test ta' tweġiba.
+4. Tibgħat** wieħed** tweġiba tal-panel bħala l-biċċa finali stil OpenAI: l-ewwel membru tal-panel (`auto/chaos` jistabbilixxiha bħala `judgeModel`) meta tirnexxi, inkella l-aħħar membru ta 'suċċess. It-tweġibiet l-oħra tal-panel ma jintbagħtux lura, għalhekk tħallas għal N sejħiet u tirċievi tlestija waħda.
 
 ## Setup
 
@@ -74,7 +55,7 @@ interfaċċa ta' eżekuzzjoni b'diversi mudelli, mhux strateġija ta' direzzjona
 
 ### `POST /api/chaos/run` — dashboard session
 
-Cookie awtentikati (is-sessjoni ta' ġestjoni — ara [MANAGEMENT-AUTH.md](MANAGEMENT-AUTH.md) ); użata mill-paġna tad-dashboard.
+Awtentikati bil-cookies (is-sessjoni ta' ġestjoni — ara [MANAGEMENT-AUTH.md](MANAGEMENT-AUTH.md) ); użata mill-paġna tad-dashboard.
 
 ```jsonc
 // body
@@ -89,7 +70,7 @@ Cookie awtentikati (is-sessjoni ta' ġestjoni — ara [MANAGEMENT-AUTH.md](MANAG
 
 ### `POST /api/skills/collect/chaos` — API key
 
-Varjant tal-bearer-token għal min iċempel estern. Iċ-ċavetta għandha ġġorr il-** Permess tal-Modalità Chaos** (`chaosModeEnabled`), li hu** off awtomatikament** — jippermettulha għal kull key in** Dashboard → API Manager → edit key → permessi → Chaos Mode** . L-istess korp bħal hawn fuq.
+Varjant tal-bearer-token għal min iċempel estern. Iċ-ċavetta għandha ġġorr il-** Permess tal-Modalità Chaos** (`chaosModeEnabled`), li hu** mitfi awtomatikament** — jippermettulha għal kull key in** Dashboard → API Manager → edit key → permessi → Chaos Mode** . L-istess korp bħal hawn fuq.
 
 ```bash
 curl -X POST http://localhost:20128/api/skills/collect/chaos \

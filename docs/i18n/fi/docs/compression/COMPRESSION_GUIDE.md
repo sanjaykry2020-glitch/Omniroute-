@@ -183,20 +183,20 @@ Stacked-tilassa:       Lähetetään 10K-2.5K tokenia     (RTK+Caveman-yhdistelm
 
 ---
 
-## Määritys
+## Kokoonpano
 
-### Koontinäyttö
+### Kojelauta
 
-Siirry kohtaan `Dashboard → Context & Cache`:
+Navigoi `Dashboard → Context & Cache`:
 
-- **Caveman** — tilan valinta, kielipaketit, esikatselu ja yleiset oletukset
-- **RTK** — komentosuodattimien esikatselu, RTK:n turvallisuusasetukset ja suodatinkatalogi
-- **Compression Combos** — reititysyhdistelmille määritetyt nimetyt moottoriputket
-- **Auto-Trigger Threshold** — ottaa pakkauksen automaattisesti käyttöön, kun tunnisteiden määrä ylittää kynnyksen
+- **Luolaihminen** — -tilan valinta, kielipaketit, esikatselu ja yleiset oletusasetukset
+- **RTK** — -komentosuodattimen esikatselu, RTK turvaasetukset ja suodatinluettelo
+- **Kompressioyhdistelmät** — nimesi moottorin putkilinjat, jotka on määritetty reitityskomboihin
+- **Auto-Trigger Threshold** — ottaa automaattisesti käyttöön pakkauksen, kun merkkien määrä ylittää kynnyksen
 
 ### Yhdistelmäkohtainen ohitus
 
-Määritä pakkausyhdistelmä reititysyhdistelmälle kohdassa `Dashboard → Context & Cache → Compression Combos`:
+Määritä `Dashboard → Context & Cache → Compression Combos`:ssa pakkausyhdistelmä reititysyhdistelmälle:
 
 ```txt
 Combo: "free-tier-fallback"
@@ -207,70 +207,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-Näin voit käyttää pinottua pakkausta ilmaisten/koodauspalveluntarjoajien kanssa ja säilyttää lite-tilan maksullisissa tilauksissa.
+Tämän avulla voit käyttää pinottua pakkausta free/coding palveluntarjoajilla samalla, kun säilytät yksinkertaistetun tilan maksullisissa tilauksissa.
 
-Tämä **yhdistelmäkohtainen ohitus** on eri hallintatoiminto kuin **reititysyhdistelmän pakkaustilan**
-ohitus (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — kentän skeema hyväksyy myös
-arvot `rtk`, `stacked` ja `omniglyph`) — tämä ohitus ei valitse nimettyä
-pakkausyhdistelmäputkea, vaan määrittää `compressionMode`-kentän, jota
-`resolveCompressionPlan` käyttää. Sen voi määrittää joko yhdistelmäkortissa (`Dashboard → Combos`) tai
-julkaisusta #6760 lähtien reititysyhdistelmäkohtaisesti **Assign to routing** -luettelossa kohdassa
-`Dashboard → Context & Cache → Compression Combos`, aivan edellä dokumentoidun
-putkimäärityksen valintaruudun vieressä. Molemmat käyttöliittymät tallentavat tiedot saman
-`PUT /api/combos/{id}`-päätepisteen kautta.
+Tämä "Yhdistelmäkohtainen ohitus" on eri ohjausobjekti kuin** reititys-yhdistelmäpakkaustila** override (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — kentän skeema hyväksyy myös `rtk`, `stacked` ja `omniglyph`) — että ohitus ei valitse nimettyä pakkausyhdistelmäliukuhihnaa; se vain asettaa `compressionMode` kentän, jonka `resolveCompressionPlan` kuulee. Se voidaan asettaa joko yhdistelmäkortille (`Dashboard → Combos`) tai, koska #6760, reititysyhdistelmää kohden `Dashboard → Context & Cache → Compression Combos`"Assign to routing" -luettelossa, aivan yllä dokumentoidun liukuhihnan määrityksen valintaruudun vieressä. Molemmat pinnat jatkuvat saman `PUT /api/combos/{id}` päätepisteen läpi.
 
 ### Pyyntökohtainen ohitus
 
-Lähetä `x-omniroute-compression`-pyyntöotsake ohittaaksesi pakkaussuunnitelman yksittäisessä
-pyynnössä. Sillä on korkein etusija — se ohittaa reititysyhdistelmän ohituksen, aktiivisen profiilin,
-automaattisen käynnistyksen ja paneelin oletuksen. Tuntemattomat arvot ohitetaan (pyyntöä ei koskaan
-hylätä), ja yleinen pääkytkin rajoittaa edelleen kaikkea: kun pakkaus on yleisesti poissa käytöstä,
-otsake ei voi ottaa sitä käyttöön. Arvot:
+Lähetä `x-omniroute-compression` -pyynnön otsikko ohittaaksesi yhden pyynnön pakkaussuunnitelman. Sillä on korkein prioriteetti — joka voittaa reititysyhdistelmän ohituksen, aktiivisen profiilin, automaattisen liipaisun ja paneelin oletusarvot. Tuntemattomat arvot jätetään huomiotta (pyyntöä ei koskaan hylätä) ja globaali pääkytkin portti silti kaiken: kun pakkaus on pois päältä maailmanlaajuisesti, otsikko ei voi ottaa sitä käyttöön. Arvot:
 
-| Arvo          | Vaikutus                                                                                                                           |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `off`         | Ei pakkausta tässä pyynnössä.                                                                                                      |
-| `default`     | Paneelista johdettu Default-profiili (ohittaa aktiivisen profiilin). Häviölliset moottorit jätetään pois käytöstä.                 |
-| `safe`        | Sama kuin jos otsake jätettäisiin pois.                                                                                            |
-| `allow-lossy` | Säilyttää tämän pyynnön operaattorisuunnitelman, mukaan lukien yhteenvedot, relevanssisuodattimet ja tyylin uudelleenkirjoitukset. |
-| `engine:<id>` | Yksi käytössä oleva moottori, esimerkiksi `engine:rtk`. Tämä ottaa kyseisen moottorin käyttöön vain tässä pyynnössä.               |
-| `<combo>`     | Nimetty yhdistelmä, joka haetaan ensin nimen (kirjainkoosta riippumatta) ja sitten tunnisteen perusteella.                         |
+| Arvo          | Vaikutus                                                                                                                     |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `off`         | Ei pakkausta tälle pyynnölle.                                                                                                |
+| `default`     | Paneelista johdettu oletusprofiili (ohita aktiivisen profiilin). Häviölliset moottorit jätetään pois.                        |
+| `safe`        | Sama kuin otsikon jättäminen pois.                                                                                           |
+| `allow-lossy` | Säilytä tämän pyynnön operaattorisuunnitelma, mukaan lukien yhteenvedot, osuvuussuodattimet ja tyylin uudelleenkirjoitukset. |
+| `engine:<id>` | Yksi moottori, kun se on käytössä, esim. `engine:rtk`. Tämä on kyseisen moottorin pyyntökohtainen valinta.                   |
+| `<combo>`     | Nimetty yhdistelmä, joka yhdistetään ensin nimellä (kirjainkoolla ei ole merkitystä) ja sitten tunnuksella.                  |
 
-Ilman arvoa `allow-lossy`, `engine:<id>` tai nimettyä yhdistelmää häviöllisiä moottoreita ei käytetä.
-Kun häviöllinen Default-, automaattisen käynnistyksen tai reititysohitus alennetaan, OmniRoute säilyttää
-määritetyn pinotun putken tunnistetut häviöttömät vaiheet määritetyssä järjestyksessä.
-Se käyttää varana yhdistelmää `session-dedup → lite` vain, jos määritettyjä häviöttömiä vaiheita ei
-jää jäljelle.
+Ilman `allow-lossy`, `engine:<id>` tai nimettyä yhdistelmää häviöllisiä moottoreita ei käytetä. Kun häviöllinen oletus, automaattinen laukaisu tai reitityksen ohitus alennetaan, OmniRoute pitää määritetyn pinotun liukuhihnan tunnistetut häviöttömät vaiheet määritetyssä järjestyksessä. Se palaa takaisin `session-dedup → lite` vain, kun yhtään määritettyä häviötöntä vaihetta ei säily.
 
-Asetuspaneelin **Effective pipeline** -esikatselu näyttää tavallisen pysyvästi määritetyn
-suunnitelman. Kun automaattinen käynnistys voi suorittaa toiminnon, sama esikatselu näyttää myös sen
-ehdollisen tehokkaan putken, jotta paneelin ja ilman otsaketta toimivan ajonaikaisen määrityksen
-tulokset pysyvät yhdenmukaisina.
+Asetukset-paneeli** Tehokas putkisto** esikatselu näyttää tavallisen leposuunnitelman. Kun automaattinen laukaisu voidaan suorittaa, sama esikatselu näyttää myös sen ehdollisen tehokkaan liukuhihnan, joten paneeli ja otsikot ilman ajonaikaista resoluutiota pysyvät kohdakkain.
 
-Käytetty suunnitelma palautetaan `X-OmniRoute-Compression: <mode>; source=<source>`-vastausotsakkeessa,
-jossa `<source>` on jokin seuraavista: `request-header`, `routing-override`, `active-profile`,
-`auto-trigger`, `default` tai `off`.
+Käytetty suunnitelma toistetaan takaisin `X-OmniRoute-Compression: <mode>; source=<source>` -vastauksen otsikossa, jossa `<source>` on jokin seuraavista: `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` tai `off`.
 
-### Ohjelmointirajapinta
+### API
 
 ```bash
-# Hae pakkausasetukset
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# Päivitä pakkausasetukset
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# Esikatsele tiettyä RTK-/pinottua hyötykuormaa
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# Luettele RTK-suodatinpaketit
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# Testaa RTK:ta suoraan valinnaisten komentometatietojen kanssa
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -391,7 +370,7 @@ Kompression on siksi pysyttävä a** sisällön puhdas tehtävä** : `cache_cont
 
 Pitkiin keskusteluihin kertyy monia viestikäänteitä, mutta vanhemmista käännöksistä tulee vähemmän merkityksellisiä. `progressiveAging.ts` moduuli** heikentää viestejä käännösetäisyydellä** (etäisyys mitattuna keskustelun lopusta). Toimitetuilla oletuksilla (`verbatim: 2, light: 2, moderate: 3`):
 
-- **2 viimeistä kierrosta (etäisyys ≤ 2)** : Pidetään sanatarkasti
+- **Viimeiset 2 kierrosta (etäisyys ≤ 2)** : Pidetään sanatarkasti
 - **Etäisyys 3** : Caveman-puristus (täyteaineen poisto)
 - **Etäisyys 4 +** : Avustajaviestien yhteenveto; käyttäjäviestit on pienennetty ensimmäiselle rivilleen, enimmäispituus 120 merkkiä; muut roolit koskemattomina. Järjestelmäkehotteet, jo vanhentuneet viestit ja uusin käyttäjäviesti säilytetään aina sanatarkasti etäisyydestä riippumatta. Mitään ei pudota suoraan, eikä `light` -kaistaa voida saavuttaa toimitetuilla oletusarvoilla (`light` on `verbatim`).
 
@@ -432,7 +411,7 @@ Caveman-lähtötila lisää** järjestelmän ohjeita** jotka kysyvät mallilta i
 
 #### Miten se toimii
 
-Tämä tila ei pakkaa tuloa. Se lisää komentolohkon järjestelmäkehotteeseen (katso Kuinka injektio toimii alla), ja mikä tahansa pyynnölle valittu syötteen pakkaustila toimii edelleen sen jälkeen rungossa, joka nyt kuljettaa lohkoa. Ennen yhteisiä rajoja -lauseketta, johon jokainen taso päättyy, englanninkielinen `full` -taso kuuluu:
+Tämä tila ei pakkaa tuloa. Se lisää komentolohkon järjestelmäkehotteeseen (katso Kuinka injektio toimii alla), ja mikä tahansa pyynnölle valittu syötteen pakkaustila toimii edelleen sen jälkeen rungossa, joka nyt kuljettaa lohkoa. Ennen yhteisiä rajoja -lauseketta, johon jokainen taso päättyy, englanninkielinen `full` taso kuuluu seuraavasti:
 
 > "Vastaa ytimekkäästi kuin älykäs luolamies. Pudota artikkeleita (a/an/the), täyteaine (just/really/basically/actually/simply), miellytyksiä, suojauksia. Fragmentteja OK. Lyhyet synonyymit (iso ei laaja, korjaus ei toteuta). Pidä kaikki tekniset sisällöt, koodit, virheet, URLs, tunnisteet täsmällisinä."
 
@@ -456,7 +435,7 @@ Caveman-lähtötila on** opt-in** . Kun pakkaus on päällä (`enabled: true`, p
 }
 ```
 
-Kompressioyhdistelmä** Lähtötila** toggle (`outputMode`, taso in `outputModeIntensity`) asettaa saman kytkimen pyynnöille, joita yhdistelmä koskee, ja `omniroute_set_compression_engine` MCP -työkalu kirjoittaa sen loogisen `outputMode` argumentin kautta. Ei-tyhjä `outputStyles` -valinta on etusijalla tämän kytkimen suhteen. Ota kojelaudassa käyttöön** Tiukkaa proosaa** tulostustyyli lisää saman lohkon (katso Tulostyylit alla).
+Kompressioyhdistelmä** Lähtötila** toggle (`outputMode`, taso in `outputModeIntensity`) asettaa saman kytkimen pyynnöille, joita yhdistelmä koskee, ja `omniroute_set_compression_engine` MCP -työkalu kirjoittaa sen loogisen `outputMode` argumentin kautta. Ei-tyhjä `outputStyles` -valinta on etusijalla tähän kytkimeen nähden. Ota kojelaudassa käyttöön** Tiukkaa proosaa** tulostustyyli lisää saman lohkon (katso Tulostyylit alla).
 
 ### Tulostyylit (luettelo)
 
@@ -474,7 +453,7 @@ Luolamiesten lähtötila yllä on** vanha yksityylinen polku** . Vaihe 4 yleisti
 
 Jokaisella tyylillä on kolme intensiteettitasoa — `lite`, `full`, `ultra` — ja jokainen taso päättyy jaettuun rajalauseeseen (`SHARED_BOUNDARIES` in `outputMode.ts`), joka pitää koodilohkot, tiedostopolut, komennot, virheet ja URLs täsmällisenä. `terse-prose` ja `terse-cjk` -tason tekstit lisäävät tunnisteita tähän luetteloon.
 
-`terse-cjk` on alue-porteilla `zh` :hen kahdessa paikassa. Pakkausasetukset-sivu näyttää rivinsä vain, kun kojelaudan UI -kieli on kiina (`zh-CN` tai `zh-TW`), ja `applyOutputStyles()` lisää sen vain, kun pyynnön ratkaistu kieli (katso Kielen valinta alla) on `zh`. Rivin piilottaminen ei tyhjennä tallennettua `terse-cjk` -valintaa: asetukset API hyväksyy minkä tahansa tyylitunnuksen, ja muiden tyylien tallentaminen sivulla säilyttää sen. Pyynnön yhteydessä `applyOutputStyles()` -kielen tarkistus on ainoa alueportti.
+`terse-cjk` on alueporteilla `zh` :hen kahdessa paikassa. Pakkausasetukset-sivu näyttää rivinsä vain, kun kojelaudan UI -kieli on kiina (`zh-CN` tai `zh-TW`), ja `applyOutputStyles()` lisää sen vain, kun pyynnön ratkaistu kieli (katso Kielen valinta alla) on `zh`. Rivin piilottaminen ei tyhjennä tallennettua `terse-cjk` -valintaa: asetukset API hyväksyy minkä tahansa tyylitunnuksen, ja muiden tyylien tallentaminen sivulla säilyttää sen. Pyynnön yhteydessä `applyOutputStyles()` -kielen tarkistus on ainoa alueportti.
 
 #### Kuinka injektio toimii
 
@@ -508,19 +487,19 @@ Kojelaudassa:** Pakkauskonteksti → Pakkausasetukset** (`/dashboard/context/set
 
 Back-compat: kun `outputStyles` on tyhjä, vanha `cavemanOutputMode.enabled` -asetus liittyy `terse-prose` hen kohdassa `cavemanOutputMode.intensity`. Lohko alkaa sitten `[OmniRoute Output Styles]` -merkillä, johon vanha `applyCavemanOutputMode()` injektori kirjoitti `[OmniRoute Caveman Output Mode]`. Merkin alla oleva teksti vastaa vanhaa lisäystä en, pt-BR, es, de, fr, it, ru, id ja vi; ja ja zh sisältää yhden ylimääräisen välilyönnin ennen boundaries -lausetta. `terse-prose` kääntää kieliksi pt-BR, es, de, fr, it, ru, zh, ja, id ja vi, joten pyyntö, jonka ratkaistu kieli on `hu` saa englanninkielisen tekstin, jossa vanha injektori käytti unkarin kielen.
 
-Tulostustyylinen kielen valinta (`resolveOutputStyleLanguage()` in `outputStyles/apply.ts`): kun `languageConfig.enabled` on päällä, `autoDetect` ottaa näytteitä ihmisen käyttäjän tekstistä `messages` tai Responses `input` ja suorittaa Caveman-moottorin kielitunnistimen (`detectCompressionLanguage()`). Se lukee uusimman tekstiä sisältävän käyttäjäkehotteen tai ensimmäisen välimuistiin tallennettavan pyynnön yhteydessä, kun `cavemanOutputMode.cacheStableDecision` on päällä. Ilmaisin palauttaa `zh` tekstille, jossa on Han-merkkejä, mutta ei kanaa; muussa tapauksessa se palauttaa sen, mikä seuraavista: `it`, `pt-BR`, `es`, `de`, `fr`, `ru`, `ja`, `hu` ja `id` sisältää eniten vihjeitä, ja `en` kun mikään ei vastaa — -tekstiä, jota se ei voi luokitella, saa englanninkielistä, ei koskaan havaitse `defaultLanguage` `vi` tyyliä, vaikka tekstiä ei koskaan lähetetä `vi`. Kun pyynnössä ei ole ihmisen käyttäjätekstiä tai jos `autoDetect` on pois päältä, `defaultLanguage` on voimassa ja sitten englanti. Kun `languageConfig.enabled` on pois päältä, kieli on englanti — ellei pyyntöön sovelleta pakkausyhdistelmää (pyynnön reititysyhdistelmälle määritetty yhdistelmä tai oletuspakkausyhdistelmä chatCore palaa sisäänrakennetun pinotun liukuhihnan tapauksessa): yhdistelmän käyttäminen ottaa `languageConfig.enabled` käyttöön kyseiselle pyynnölle ja asettaa `defaultLanguage` -kielen, jos se on combo-arvo. combon paketit, muuten yhdistelmän ensimmäinen paketti, jonka oletuksena on `en`), kun taas tallennettu `autoDetect` (oletusarvoisesti päällä) on edelleen voimassa. Caveman-syöttömoottori valitsee sääntöpaketin kielen eri tavalla — tekstiosaa kohden ja, kun automaattinen tunnistus ei ole käytössä, portitettu `enabledPacks` lle.
+Tulostustyylinen kielen valinta (`resolveOutputStyleLanguage()` in `outputStyles/apply.ts`): kun `languageConfig.enabled` on päällä, `autoDetect` ottaa näytteitä ihmisen käyttäjän tekstistä `messages` tai Responses `input` ja suorittaa Caveman-moottorin kielitunnistimen (`detectCompressionLanguage()`). Se lukee uusimman tekstiä sisältävän käyttäjäkehotteen tai ensimmäisen välimuistiin tallennettavan pyynnön yhteydessä, kun `cavemanOutputMode.cacheStableDecision` on päällä. Ilmaisin palauttaa `zh` tekstille, jossa on Han-merkkejä, mutta ei kanaa; muussa tapauksessa se palauttaa sen, mikä seuraavista: `it`, `pt-BR`, `es`, `de`, `fr`, `ru`, `ja`, `hu` ja `id` sisältää eniten vihjeitä, ja `en` kun mikään ei vastaa — -tekstiä, jota se ei voi luokitella, saa englanninkielistä, ei koskaan havaitse `defaultLanguage` `vi` tyyliä, vaikka tekstiä ei koskaan lähetetä `vi`. Kun pyynnössä ei ole ihmiskäyttäjätekstiä tai `autoDetect` on pois päältä, `defaultLanguage` on voimassa ja sitten englanti. Kun `languageConfig.enabled` on pois päältä, kieli on englanti — ellei pyyntöön sovelleta pakkausyhdistelmää (pyynnön reititysyhdistelmälle määritetty yhdistelmä tai oletuspakkausyhdistelmä chatCore palaa sisäänrakennetun pinotun liukuhihnan tapauksessa): yhdistelmän käyttäminen ottaa `languageConfig.enabled` käyttöön kyseiselle pyynnölle ja asettaa `defaultLanguage` -kielen, jos se on combo-arvo. combon paketit, muuten yhdistelmän ensimmäinen paketti, jonka oletuksena on `en`), kun taas tallennettu `autoDetect` (oletuksena päällä) on edelleen voimassa. Caveman-syöttömoottori valitsee sääntöpaketin kielen eri tavalla — tekstiosaa kohden, ja automaattisen tunnistuksen ollessa pois päältä, portitettuna `enabledPacks`.
 
 Tyyli- × -kielimatriisi on kiinnitetty `tests/unit/compression/output-styles-i18n-matrix.test.ts`:llä: jokainen luettelotyyli tarvitsee merkinnän testin `BASELINE_LANGUAGES` ssä; tyylin, joka ei ole kielialueportti, on toimitettava pt-BR-käännös (alueportti `terse-cjk` on vapautettu tästä säännöstä), ellei sitä ole lueteltu kohdassa `KNOWN_ENGLISH_ONLY`, joka voi sisältää vain tyylejä, joissa ei ole käännöksiä ollenkaan. — listattu tyyli, jolla on käännös, läpäisee testin ja tyyli epäonnistuu testissä, kun se menettää kielen, jonka sen `BASELINE_LANGUAGES` -merkintä luetteloi. Jos haluat lisätä tyylin, katso [EXTENDING_COMPRESSION.md](./EXTENDING_COMPRESSION.md#adding-an-output-style).
 
-### Työkalu Tuloksen pakkaus
+### Työkalun tuloksen pakkaus
 
 `compressToolResult()` in `open-sse/services/compression/toolResultCompressor.ts` pakkaa työkalun tuloksen tekstin kanssa** 5 strategiaa** . Se kokeilee niitä tässä järjestyksessä, ja ensimmäinen käytössä oleva strategia, jonka tarkistus vastaa sisältöä, ratkaisee tuloksen:
 
-1. **`fileContent`** : 3 tai useamman rivin sisältö, jossa vähintään yksi rivi alkaa sisennystä huomioimatta `import `, `export `, `function `, `class `, `const `, `let `, `var ` tai `return ` (avainsana plus välilyönti), tai sen `if`, `for` tai `while` jälkeen `(` tai ` (` 5 viimeistä riviä, jossa välimerkki on merkitty.
+1. **`fileContent`** : 3 tai useamman rivin sisältö, jossa vähintään yksi rivi alkaa sisennystä huomioimatta `import`, `export`, `function`, `class`, `const`, `let`, `var` tai `return` (avainsana plus välilyönti) tai `if`, `for` tai `while` ja sen jälkeen `(` tai `(` 20 ja viimeiset 5 riviä, joissa keskimmäinen reuna on merkitty.
 2. **`grepSearch`** : sisältö, jossa on vähintään yksi rivi muotoa `<path>:<digits>:`, jossa ensimmäistä kaksoispistettä edeltävässä tekstissä ei ole välilyöntejä, säilytetään vain ne rivit, enintään 30, minkä jälkeen seuraa mahdollisten lisäosumien määrä ja vastaavien tiedostojen luettelo; joka toinen rivi pudotetaan. Yksi tällainen rivi riittää käynnistämään strategian, joten aikaleimalla, kuten `12:30:45` alkava lokirivi myös lasketaan.
 3. **`shellOutput`** : tulos, joka sisältää ANSI CSI -sekvenssin (`ESC[` sitten numerot tai puolipisteet ja sitten kirjain, kuten värikoodeissa) tai `$` ja välilyönti missä tahansa tekstissä, menettää nämä sekvenssit (muut poistot, kuten `ESC[?25l` tai OSC ikkunan otsikkosekvenssi, säilytetään) ja säilyttää sen viimeiset 50 peräkkäistä riviä. Koska tämä tarkistus suoritetaan ennen `json` ja `errorMessage`, JSON tai virhetuloste, joka sisältää tällaisen `$`, ei koskaan saavuta niitä, kun `shellOutput` on päällä.
 4. **`json`** : yli 2 000 merkin JSON hyötykuorma, joka alkaa kirjaimella `{` tai `[` (valinnaisen välilyönnin jälkeen) ja jäsentää, on yhteenveto: yli 7 alkion taulukko säilyttää ensimmäiset 5 ja 2 viimeistä alkiotaan ja kokonaismääränsä, ja objekti säilyttää 20 ensimmäistä avaimensa, ja kunkin taulukon pituus on korvattu sisäkkäisellä objektilla tai taulukolla. ja `{…N keys}` `_remaining_<N>_keys` merkki, joka laskee ensimmäisen 20:n jälkeen pudonneet avaimet. Skalaariarvot kopioidaan kokonaisina, joten enintään 20 avaimen objekti, jossa ei ole sisäkkäisiä arvoja, sisennetään vain uudelleen. — pienennetty yksi lisää merkkejä ja pysyy muuttumattomana.
-5. **`errorMessage`** : tulos, joka sisältää missä tahansa ja missä tahansa kirjaimessa `error:`, `error ` (sana, jota seuraa välilyönti, kuten `no error found`), `[error]`, `exception:`, `exception `, `[exception]` tai `traceback` säilyttää ensimmäisen rivinsä, seuraavat 10 riviä ja viimeiset 3, ja niiden välissä on `… [N frames elided] …` merkki. Merkki tulee näkyviin vain, kun yli 13 riviä seuraa ensimmäistä riviä, joten enintään 14 rivin virhetulostusta ei lyhennetä (12 tai 13 rivillä viimeiset 3 riviä on jo säilytetty).
+5. **`errorMessage`** : tulos, joka sisältää missä tahansa ja missä tahansa kirjaimessa `error:`, `error` (sana, jota seuraa välilyönti, kuten `no error found`), `[error]`, `exception:`, `exception` ja välilyönti, `[exception]` tai `traceback` säilyttää ensimmäisen rivinsä, seuraavat 10 riviä ja viimeiset 3, ja niiden välissä on `… [N frames elided] …` merkki. Merkki tulee näkyviin vain, kun yli 13 riviä seuraa ensimmäistä riviä, joten enintään 14 rivin virhetulostusta ei lyhennetä (12 tai 13 rivillä viimeiset 3 riviä on jo säilytetty).
 
 Strategian osumisen jälkeen, vaikka se ei säästä mitään, myöhempiä strategioita ei kokeilla. Kun täsmäytysstrategia ei tallenna arvioituja tunnuksia (pituus ÷ 4 pyöristettynä ylöspäin) — esimerkiksi koodin kaltainen tiedosto, jossa on enintään 25 riviä tai JSON taulukko, jossa on yli 2 000 merkkiä ja jossa on enintään 7 kohdetta — aggressiivinen moottori säilyttää alkuperäisen työkalutuloksen: sekä `compressAggressive()` että `compressAnthropicToolResultBlock()` kun `saved` alla, kun taas `compressToolResult()` itse palauttaa silti kyseisen strategian tuotoksen. Työkalu-tulos -vaihe ei ole viimeinen sana: moottorin varayhteenveto voi silti lyhentää `tool` tai `function` sanomia, jotka ovat yli 8 192 merkkiä (`maxTokensPerMessage`, 2 048, kertaa 4).
 

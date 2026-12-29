@@ -114,11 +114,11 @@ activedefrag yes                     # auto‑defragment when fragmentation >10%
 
 ### 3. Docker Compose Settings
 
-Prod compose (`docker-compose.prod.yml`) `redis:8.8.5-alpine` dan foydalanadi. Qo'shish:
+Prod compose (`docker-compose.prod.yml`) `redis:8.8.6-alpine` dan foydalanadi. Qo'shish:
 
 ```yaml
 redis:
-  image: redis:8.8.5-alpine
+  image: redis:8.8.6-alpine
   command:
     [
       "redis-server",
@@ -143,7 +143,7 @@ redis:
 
 **Barcha nusxalar uchun yagona Redis** — tezligini cheklovchi Lua skripti bitta vakolatli kalit maydoniga bog'liq. Replikatsiyalar ortidagi bir nechta Redis misollari atomiklikni yo'qotadi va byudjetni ikki baravar oshiradi. Barcha ilova replikalari uchun bitta Redis (yoki uzilishli Redis Sentinel klasteri) dan foydalaning.
 
-**Ulanish soni:** Har bir ilova nusxasi ochiladi** 2 TCP ulanish** Redis ga (stavkani cheklovchi mijoz + kvota do‘kon mijozi). 10 nusxada → 20 ta ulanish, birlamchi Redis misolining 10k ulanish shipi ichida.
+**Ulanish soni:** Har bir ilova nusxasi ochiladi** 2 TCP ulanish** Redis (stavkani cheklovchi mijoz + kvota do‘koni mijozi). 10 nusxada → 20 ta ulanish, birlamchi Redis misolining 10k ulanish shipi ichida.
 
 ### 5. Monitoring
 
@@ -197,7 +197,7 @@ flowchart LR
 | `src/lib/db/apiKeys.ts`            | Auth kesh — Redis→SQLite zaxira                                                |
 | `src/lib/quota/redisQuotaStore.ts` | Ixtiyoriy kvota doʻkoni uchun alohida Redis mijozi                             |
 | `src/lib/quota/storeFactory.ts`    | `sqlite` va `redis` kvota drayverlari o'rtasida almashinadi                    |
-| `docker-compose.prod.yml`          | Prod Redis konteyneri (rasm `redis:8.8.5-alpine`)                              |
+| `docker-compose.prod.yml`          | Prod Redis konteyneri (rasm `redis:8.8.6-alpine`)                              |
 | `.env.example`                     | Redis env vars hujjatlari                                                      |
 | `src/app/api/local/redis/`         | dev konteyner orkestratsiyasi uchun API marshrutlari                           |
 | `bin/cli/commands/redis.mjs`       | dev konteyner orkestratsiyasi uchun CLI buyruqlari                             |

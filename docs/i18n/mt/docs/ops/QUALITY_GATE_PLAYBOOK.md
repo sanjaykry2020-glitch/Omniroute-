@@ -303,15 +303,15 @@ mument.
 
 ---
 
-## Sorsi (l-aħjar prattiki fl-industrija)
+## Sorsi (l-aħjar prattiki tal-industrija)
 
-- Mudell tal-Maturità DevSecOps tal-OWASP (DSOMM) — https://dsomm.owasp.org/about
-- OpenSSF Scorecard / SLSA — https://openssf.org · https://slsa.dev
-- SonarQube "Clean as You Code" — https://docs.sonarsource.com/sonarqube-server/latest/user-guide/clean-as-you-code
-- Quality Ratchets (LeadDev) — https://leaddev.com/software-quality/introducing-quality-ratchets-tool-managing-complex-systems
-- Titjib Kontinwu tal-Kodiċi Permezz tar-Ratcheting (Greiner) — https://robertgreiner.com/continuous-code-improvement-using-ratcheting/
-- DORA 2024 State of DevOps — https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report
-- L-aħjar prattiki għall-ittestjar tal-mutazzjonijiet (Stryker) — https://stryker-mutator.io
-- Il-kopertura bħala anti-mudell (Goodhart) — https://www.industriallogic.com/blog/code-coverage-complications/
-- L-Aqwa 10 tal-OWASP għall-Applikazzjonijiet LLM (2025) — https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- Ittestjar tal-kuntratti (oasdiff/schemathesis) — https://www.oasdiff.com · https://schemathesis.readthedocs.io
+- OWASP DevSecOps Maturity Model (DSOMM) — <https://dsomm.owasp.org/about>
+- OpenSSF Scorecard / SLSA — <https://openssf.org> · <https://slsa.dev>
+- SonarQube "Clean as You Code" — <https://docs.sonarsource.com/sonarqube-server/latest/user-guide/clean-as-you-code>
+- Quality Ratchets (LeadDev) — <https://leaddev.com/software-quality/introducing-quality-ratchets-tool-managing-complex-systems>
+- Titjib Kontinwu tal-Kodiċi Bl-użu Ratcheting (Greiner) — <https://robertgreiner.com/continuous-code-improvement-using-ratcheting/>
+- DORA 2024 Stat taz- DevOps — <https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report>
+- Mutation testing best practices (Stryker) — <https://stryker-mutator.io>
+- Coverage as anti-pattern (Goodhart) — <https://www.industriallogic.com/blog/code-coverage-complications/>
+- OWASP Top 10 għall-applikazzjonijiet LLM (2025) — <https://owasp.org/www-project-top-10-for-large-language-model-applications/>
+- Ittestjar tal-kuntratt (oasdiff/schemathesis) — <https://www.oasdiff.com> · <https://schemathesis.readthedocs.io>

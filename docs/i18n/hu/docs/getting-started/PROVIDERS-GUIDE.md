@@ -10,20 +10,21 @@
 
 ## Mi az a szolgáltató?
 
-Gondoljon a szolgáltatóra úgy, mint egy **mobilszolgáltatóra**. Ahogyan a telefonáláshoz mobilszolgáltatóra van szüksége, úgy az AI-modellek használatához AI-szolgáltatóra van szüksége. Az OmniRoute olyan, mint egy **minden szolgáltatóval** működő telefon — automatikusan válthat közöttük.
+Gondolj egy olyan szolgáltatóra, mint a** telefonszolgáltató** . Ahogy telefonszolgáltatóra van szüksége a hívások kezdeményezéséhez, úgy a AI szolgáltatóra is szüksége van AI modellek használatához. OmniRoute olyan, mint egy telefon, amivel működik** minden fuvarozó** — automatikusan válthat közöttük.
 
-### Szolgáltatótípusok
+### Szolgáltatók típusai
 
-| Típus          | Mit jelent                        | Példák                          | Költség                      |
-| -------------- | --------------------------------- | ------------------------------- | ---------------------------- |
-| **Ingyenes**   | Nem szükséges fizetés             | Kiro, Pollinations              | $0                           |
-| **API-kulcs**  | API-kulcsra van szüksége          | OpenAI, Anthropic, Google       | Használat alapján fizetendő  |
-| **OAuth**      | Bejelentkezés saját fiókkal       | Claude Code, GitHub Copilot     | Előfizetés                   |
-| **Webes süti** | A böngésző munkamenetét használja | ChatGPT Web (Codex), Gemini Web | $0 (az Ön fiókját használja) |
+| Írja be        | Mi az                             | Példák                          | Költség                         |
+| -------------- | --------------------------------- | ------------------------------- | ------------------------------- |
+| **Ingyenes**   | Nem kell fizetni                  | Kiro, Beporzások                | $0                              |
+| **API kulcs**  | Kell egy API kulcs                | OpenAI, Anthropic, Google       | Fizetés használatonként         |
+| **OAuth**      | Jelentkezzen be fiókjával         | Claude kód, GitHub Copilot      | Előfizetés                      |
+| **Web Cookie** | A böngésző munkamenetét használja | ChatGPT Web (Codex), Gemini Web | 0 USD (az Ön fiókját használja) |
 
-### Webes sütit használó szolgáltatók
+### Webes cookie-szolgáltatók
 
-Az általános beállítási utasításokat, korlátozásokat, hibaelhárítási lépéseket és szolgáltatóspecifikus hitelesítési útmutatást lásd a **[WEB-COOKIE-GUIDE.md](./WEB-COOKIE-GUIDE.md)** dokumentumban.
+Lásd** [WEB-COOKIE-GUIDE.md](./WEB-COOKIE-GUIDE.md)** általános beállítási utasításokért, korlátozásokért, hibaelhárításért és szolgáltató-specifikus hitelesítési útmutatásért.
+
 ---
 
 ## Kimi API kompatibilitás
@@ -43,124 +44,119 @@ Ezek a szolgáltatók API kulcsos kapcsolatot használnak, és csevegési modell
 - **LunaRoute** (`lunaroute/` vagy `lr/`) magában foglalja a csevegést, a válaszokat, az üzeneteket, a beágyazásokat, az átsorolást, a hang átírását, a képgenerálást és a képszerkesztést egy gombbal. Például `lunaroute/glm-5.3-flash` a `/v1/chat/completions`-n működik. A képszerkesztés legfeljebb 4 referenciaképet fogad el. Döntési modelljei [a Typed Decisions (Típusolt döntések)](../reference/API_REFERENCE.md#typed-decisions) alatt találhatók.
 - **ScaleDown** (`scaledown/`) `scaledown/summarize` és `scaledown/extract` kínálja `/v1/chat/completions`.
 
-## Gyors kezdés: Az első szolgáltató csatlakoztatása
+## Gyors kezdés: Csatlakoztassa első szolgáltatóját
 
-### Opcionális kezdeti beállítás ingyenes szolgáltatókhoz
+### Opcionális első futtatási ingyenes szolgáltatói beállítás
 
-Az első indításkor megjelenő varázsló egy külön **Ingyenes szolgáltatók beállítása** kártyát kínál. Az aktuálisan
-jogosult szolgáltatók listáját az OmniRoute hitelesítést nem igénylő szolgáltatói nyilvántartásából állítja össze, majd lehetővé teszi az egyes
-szolgáltatók áttekintését és kijelölésük megszüntetését a megerősítés előtt. Az OmniRoute megjeleníti a szolgáltató figyelmeztetését és a webhelyére mutató hivatkozást,
-így előzetesen áttekintheti a harmadik fél feltételeit, adatvédelmi szabályzatát, rendelkezésre állását és használati korlátait.
+Az első futtatású varázsló egy explicit lehetőséget kínál** Ingyenes szolgáltatók beállítása** kártya. Az aktuális jogosult listát OmniRoute hitelesítés nélküli szolgáltató-nyilvántartásából származtatja, majd lehetővé teszi az egyes szolgáltatók áttekintését és kijelölésének megszüntetését a megerősítés előtt. OmniRoute megjeleníti a szolgáltató figyelmeztető jelzését és a webhelyére mutató hivatkozást, így először áttekintheti a harmadik felek feltételeit, az adatvédelmet, a rendelkezésre állást és a díjkorlátokat.
 
-Ez a művelet opcionális: a varázsló befejezése soha nem hoz létre észrevétlenül kapcsolatokat ingyenes szolgáltatókhoz.
-Csak a még hiányzó szolgáltatókat hozza létre, a már meglévő, testreszabott kapcsolatokat
-érintetlenül hagyja, és külön-külön jelzi a létrehozott, már konfigurált és sikertelen szolgáltatókat. Részleges eredmény után
-biztonságosan újrapróbálhatja csak a sikertelen műveleteket.
+Ez a művelet nem kötelező: a varázsló befejezése soha nem hoz létre csendben ingyenes szolgáltatói kapcsolatokat. Csak a még hiányzó szolgáltatókat hozza létre, érintetlenül hagyja a meglévő testreszabott kapcsolatokat, és külön-külön készít jelentéseket, már konfigurált és meghibásodott szolgáltatókat. Csak a részleges eredmény után próbálkozhat újra biztonságosan.
 
-### A lehetőség: Ingyenes szolgáltató (bankkártya nélkül)
+### A lehetőség: Ingyenes szolgáltató (hitelkártya nélkül)
 
-1. Nyissa meg az irányítópultot a `http://localhost:20128` címen
-2. Lépjen a **Szolgáltatók** → **Szolgáltató hozzáadása** menüpontra
+1. Nyissa ki a műszerfalat a `http://localhost:20128` nál
+2. Menj ide** Szolgáltatók** →** Szolgáltató hozzáadása**
 3. Válasszon egyet az alábbi ingyenes szolgáltatók közül:
-   - **Kiro AI** — Ingyenes Claude-modellek (nincs szükség hitelesítésre)
-   - **Pollinations** — Ingyenes GPT-5, Claude és Gemini (nincs szükség kulcsra)
-   - **LongCat** — 10M ingyenes token (egyszeri keret, fiók és KYC szükséges)
-   - **Cloudflare AI** — Több mint 50 modell, napi 10K neuron
-   - **MLX Gemma 26B** — Helyi Apple Silicon-modell (~38.5 tok/s, ~15.9GB RAM)
-   - **MLX Qwen 3.8 27B** — Helyi Apple Silicon-modell (~9.1 tok/s, ~13.1GB RAM)
-4. Kattintson a **Csatlakozás** gombra
-5. Kész! Mostantól ingyenes AI-hozzáféréssel rendelkezik.
+   - **Kiro AI** — Ingyenes Claude modellek (nem szükséges hitelesítés)
+   - **Beporzások** — Ingyenes GPT-5, Claude, Gemini (kulcs nem szükséges)
+   - **LongCat** — 10M token ingyenes (egyszeri támogatás, + KYC fiók szükséges)
+   - **Cloudflare AI** — 50 + modellek, 10K neurons/day
+   - **MLX Gemma 26B** — helyi Apple Silicon modell (~ 38.5 tok/s, ~ 15.9GB RAM)
+   - **MLX Qwen 3.8 27B** — helyi Apple Silicon modell (~ 9.1 tok/s, ~ 13.1 GB RAM)
+4. Kattintson** Csatlakozás**
+5. Kész! Mostantól ingyenes AI hozzáférésed van.
 
-### B lehetőség: API-kulcsot használó szolgáltató (fizetős)
+### B lehetőség: API kulcsszolgáltató (fizetős)
 
-1. Szerezzen be egy API-kulcsot a szolgáltató webhelyéről:
-   - **OpenAI**: https://platform.openai.com/api-keys
-   - **Anthropic**: https://console.anthropic.com/
-   - **Google**: https://aistudio.google.com/apikey
-   - **DeepSeek**: https://platform.deepseek.com/
-   - **Groq**: https://console.groq.com/
-2. Nyissa meg az irányítópultot a `http://localhost:20128` címen
-3. Lépjen a **Szolgáltatók** → **Szolgáltató hozzáadása** menüpontra
-4. Válassza ki a szolgáltatót
-5. Illessze be az API-kulcsát
-6. Kattintson a **Csatlakozás** gombra
-7. Kész! Mostantól hozzáfér a szolgáltató modelljeihez.
+1. Szerezzen be egy API kulcsot a szolgáltató webhelyéről:
+   - **OpenAI**: <https://platform.openai.com/api-keys>
+   - **Anthropic**: <https://console.anthropic.com/>
+   - **Google**: <https://aistudio.google.com/apikey>
+   - **DeepSeek**: <https://platform.deepseek.com/>
+   - **Groq**: <https://console.groq.com/>
+2. Nyissa ki a műszerfalat a `http://localhost:20128` nál
+3. Menj ide** Szolgáltatók** →** Szolgáltató hozzáadása**
+4. Válassza ki szolgáltatóját
+5. Illessze be API kulcsot
+6. Kattintson** Csatlakozás**
+7. Kész! Mostantól hozzáférhet a szolgáltató modelljeihez.
 
-### C lehetőség: OAuth-szolgáltató (előfizetés)
+### C lehetőség: OAuth szolgáltató (előfizetés)
 
-1. Nyissa meg az irányítópultot a `http://localhost:20128` címen
-2. Lépjen a **Szolgáltatók** → **Szolgáltató hozzáadása** menüpontra
-3. Válassza ki a szolgáltatót (például Claude Code, GitHub Copilot)
-4. Kattintson a **Csatlakozás OAuth használatával** gombra
-5. Jelentkezzen be a fiókjával
-6. Kész! Mostantól hozzáfér az előfizetésében szereplő modellekhez.
+1. Nyissa ki a műszerfalat a `http://localhost:20128` nál
+2. Menj ide** Szolgáltatók** →** Szolgáltató hozzáadása**
+3. Válassza ki a szolgáltatót (pl. Claude kód, GitHub Copilot)
+4. Kattintson** Kapcsolódjon a OAuth**
+5. Jelentkezzen be fiókjával
+6. Kész! Mostantól hozzáférhet előfizetéses modelljeihez.
 
-### D lehetőség: Helyi MLX-modellek (Apple Silicon)
+### D lehetőség: Helyi MLX modellek (Apple Silicon)
 
-Az egyesített memóriával rendelkező Apple Silicon Mac gépeken az OmniRoute támogatja a `mlx-lm.server` használatával futtatott helyi MLX-modellek normál, OpenAI-kompatibilis helyi szolgáltatóként való csatlakoztatását.
+Az egyesített memóriával rendelkező Apple Silicon Mac gépeknél OmniRoute támogatja `mlx-lm.server` keresztül futó helyi MLX modellekhez való csatlakozást, mint szokásos OpenAI-kompatibilis helyi szolgáltatókat.
 
 #### Előfeltételek
 
-- **Apple Silicon Mac** (M1/M2/M3/M4), ajánlott legalább 24GB egyesített memóriával
+- **Apple Silicon Mac** (M1/M2/M3/M4) 24 GB + egyesített memóriával ajánlott
 - **uv** csomagkezelő: `curl -LsSf https://astral.sh/uv/install.sh | sh`
-- **mlx-lm**: `uv pip install mlx-lm`
+- **mlx-lm** : `uv pip install mlx-lm`
 
 #### Gyors kezdés
 
-1. **Telepítse a függőségeket**:
+1. **Függőségek telepítése** :
 
    ```bash
-   # Az uv telepítése, ha még nincs telepítve
+   # Install uv if not already installed
    curl -LsSf https://astral.sh/uv/install.sh | sh
 
-   # Az mlx-lm telepítése
+   # Install mlx-lm
    uv pip install mlx-lm
    ```
 
-2. **Indítsa el kézzel az MLX-kiszolgálókat** (külön terminálokban):
+2. **Indítsa el manuálisan MLX szervereket** (külön terminálokban):
 
    ```bash
-   # 1. terminál: Gemma 4 26B A4B IT-QAT (11435-ös port)
+   # Terminal 1: Gemma 4 26B A4B IT-QAT (port 11435)
    uv run mlx_lm.server --model mlx-community/gemma-4-26B-A4B-it-qat-q4_0-mlx-aligned --port 11435 --host 127.0.0.1
 
-   # 2. terminál: Qwen 3.8 27B MLX Mixed (11436-os port)
+   # Terminal 2: Qwen 3.8 27B MLX Mixed (port 11436)
    uv run mlx_lm.server --model maglun/Qwen3.8-27B-MLX-Mixed-3.80bpw --port 11436 --host 127.0.0.1
    ```
 
-3. **Csatlakoztatás az OmniRoute irányítópultján**:
-   - Lépjen a **Szolgáltatók** → **Szolgáltató hozzáadása** menüpontra
-   - Válassza az **MLX Gemma 26B** vagy az **MLX Qwen 3.8 27B** lehetőséget
-   - Kattintson a **Csatlakozás** gombra (nincs szükség API-kulcsra)
+3. **Csatlakozás a OmniRoute Dashboardban** :
+   - Menj ide** Szolgáltatók** →** Szolgáltató hozzáadása**
+   - Válassza ki**MLX Gemma 26B** vagy**MLX Qwen 3.8 27B**
+   - Kattintson** Csatlakozás** (nincs szükség API kulcsra)
 
-4. **Használat az OpenCode-dal**:
+4. **Használja a OpenCode** :
+
    ```bash
-   # Az OpenCode beállítása az OmniRoute használatára
+   # Configure OpenCode to use OmniRoute
    opencode config set api.base_url http://localhost:20128/v1
    opencode config set api.key <your-omniroute-api-key>
 
-   # MLX-modellek használata
+   # Use MLX models
    opencode run --model mlx-gemma/gemma-4-26b
    opencode run --model mlx-qwen/qwen3.8-27b
    ```
 
 #### Memóriakezelés
 
-**Fontos**: 24GB egyesített memória esetén egyszerre csak **egy nagy MLX-modell futhat**.
+**Fontos** : Csak 24 GB egyesített memóriával** egy nagy MLX modell futhat egyszerre** .
 
-- Gemma 26B: ~15.9GB memóriahasználati csúcs
-- Qwen 3.8 27B: ~13.1GB memóriahasználati csúcs
+- Gemma 26B: ~ 15,9 GB csúcs memória
+- Qwen 3.8 27B: ~ 13.1GB csúcsmemória
 
-Ezt kézzel kell kezelnie:
+Ezt manuálisan kell kezelnie:
 
-- Egyszerre csak egy MLX-kiszolgálót futtasson, vagy
-- Futtassa őket külön gépeken, vagy
-- Állítsa le az egyiket, mielőtt elindítja a másikat
+- Egyszerre csak egy MLX szervert futtasson, ill
+- Futtassa mindkettőt külön gépen, ill
+- Állítsa le az egyiket, mielőtt elkezdi a másikat
 
-Az OmniRoute nem kezeli automatikusan az MLX-kiszolgálófolyamatokat — csak a beállított OpenAI-kompatibilis végpontokra irányítja a kéréseket.
+OmniRoute does not automatically manage MLX server processes — it only routes requests to the OpenAI-compatible endpoints you configure.
 
-#### Eszközhívások támogatása
+#### Szerszámhívási támogatás
 
-Mindkét modell támogatja az OpenAI-kompatibilis eszközhívásokat. Tesztelje a következővel:
+Mindkét modell támogatja az OpenAI-kompatibilis eszközhívást. Tesztelje:
 
 ```bash
 curl -X POST http://localhost:20128/v1/chat/completions \
@@ -175,13 +171,13 @@ curl -X POST http://localhost:20128/v1/chat/completions \
 
 #### Hibaelhárítás
 
-| Probléma                  | Megoldás                                                                                                                 |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| A kiszolgáló nem indul el | Ellenőrizze az `uv run mlx_lm.server --help` kimenetét és a modellazonosítókat                                           |
-| Nincs elegendő memória    | Győződjön meg arról, hogy csak egy modell fut; zárja be a többi alkalmazást; ellenőrizze az Activity Monitor alkalmazást |
-| A kapcsolat elutasítva    | Ellenőrizze, hogy a kiszolgáló a megfelelő porton (11435/11436) fut-e                                                    |
-| Lassú válaszok            | Az első kérés betölti a modellt a memóriába (~30-60s); a további kérések gyorsak                                         |
-| Az eszközhívás sikertelen | Győződjön meg arról, hogy a modell támogatja az eszközöket; ellenőrizze az OmniRoute naplóit fordítási hibákért          |
+| probléma                  | Megoldás                                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| A szerver nem indul el    | Ellenőrizze `uv run mlx_lm.server --help` és IDs modellt                                                      |
+| Elfogyott a memória       | Győződjön meg arról, hogy csak egy modell fut; zárja be a többi alkalmazást; ellenőrizze az Activity Monitort |
+| A csatlakozás elutasítva  | Ellenőrizze, hogy a szerver a megfelelő porton fut-e (11435/11436)                                            |
+| Lassú válaszok            | Az első kérés betölti a modellt a memóriába (~ 30-60s); a későbbi kérések gyorsak                             |
+| Az eszközhívás sikertelen | Győződjön meg arról, hogy a modell támogatja az eszközöket; ellenőrizze OmniRoute naplóit fordítási hibákért  |
 
 ---
 
@@ -272,59 +268,56 @@ Ezután használja a `model: "auto"` beállítást, és az OmniRoute automatikus
 
 ---
 
-## Szolgáltatóspecifikus beállítás
+## Szolgáltató-specifikus beállítás
 
 ### OpenAI
 
-1. API-kulcs beszerzése: https://platform.openai.com/api-keys
-2. Az OmniRoute-ban: Szolgáltatók → Szolgáltató hozzáadása → OpenAI
-3. Illessze be az API-kulcsot → Csatlakozás
+1. Szerezze be API kulcsot: <https://platform.openai.com/api-keys>
+2. OmniRoute nyelven: Szolgáltatók → Szolgáltató hozzáadása → OpenAI
+3. Illessze be API kulcsot → Connect
 
 ### Anthropic
 
-1. API-kulcs beszerzése: https://console.anthropic.com/
-2. Az OmniRoute-ban: Szolgáltatók → Szolgáltató hozzáadása → Anthropic
-3. Illessze be az API-kulcsot → Csatlakozás
+1. Szerezze be API kulcsot: <https://console.anthropic.com/>
+2. OmniRoute nyelven: Szolgáltatók → Szolgáltató hozzáadása → Anthropic
+3. Illessze be API kulcsot → Connect
 
 ### Google (Gemini)
 
-1. API-kulcs beszerzése: https://aistudio.google.com/apikey
-2. Az OmniRoute-ban: Szolgáltatók → Szolgáltató hozzáadása → Gemini
-3. Illessze be az API-kulcsot → Csatlakozás
+1. Szerezze be API kulcsot: <https://aistudio.google.com/apikey>
+2. OmniRoute nyelven: Szolgáltatók → Szolgáltató hozzáadása → Gemini
+3. Illessze be API kulcsot → Connect
 
 ### DeepSeek
 
-1. API-kulcs beszerzése: https://platform.deepseek.com/
-2. Az OmniRoute-ban: Szolgáltatók → Szolgáltató hozzáadása → DeepSeek
-3. Illessze be az API-kulcsot → Csatlakozás
+1. Szerezze be API kulcsot: <https://platform.deepseek.com/>
+2. OmniRoute nyelven: Szolgáltatók → Szolgáltató hozzáadása → DeepSeek
+3. Illessze be API kulcsot → Connect
 
-### Qoder: válassza ki a hitelesítő adatok továbbítási módját
+### Qoder: válassza ki a hitelesítő adatátvitelt
 
-A Qoder hitelesítő adatokat igényel. A két továbbítási mód eltérő képességekkel rendelkezik; önmagában a modell neve nem határozza meg, hogy egy adott kapcsolat mire képes.
+Qoder hitelesítő adatokat igényel. Két szállítóeszköze eltérő képességekkel rendelkezik; a modellnév önmagában nem azonosítja, hogy egy adott kapcsolat mire képes.
 
-| Hitelesítő adat                                 | OmniRoute-továbbítási mód                         | A hívó eszközhívásai                                    | Streamelés                                                                               |
-| ----------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `pt-` kezdetű PAT                               | Helyi `qodercli` folyamat az OmniRoute-gazdagépen | Nem támogatott                                          | Pufferelt: az SSE csak azután kerül kibocsátásra, hogy a CLI visszaadta a teljes választ |
-| Nem PAT típusú hozzáférési token vagy API-kulcs | DashScope OpenAI-kompatibilis HTTP-végpont        | Továbbítva, a felsőbb szintű modelltől/kulcstól függően | Felsőbb szintű HTTP/SSE-útvonal                                                          |
+| Hitelesítési adat                        | OmniRoute szállítás                              | Hívó eszköz hívása                            | Folyó                                                                        |
+| ---------------------------------------- | ------------------------------------------------ | --------------------------------------------- | ---------------------------------------------------------------------------- |
+| PAT `pt-` vel kezdődően                  | Helyi `qodercli` folyamat a OmniRoute gazdagépen | Nem támogatott                                | Pufferelt: SSE csak akkor jelenik meg, ha a CLI a teljes választ visszaküldi |
+| Nem PAT hozzáférési token vagy API kulcs | DashScope OpenAI-kompatibilis HTTP végpont       | Áthaladva, az upstream model/key függvényében | Upstream HTTP/SSE útvonal                                                    |
 
-PAT használata esetén telepítse a Qoder CLI-t ugyanarra a gazdagépre vagy konténerbe, amelyen az OmniRoute fut. A végrehajtható fájlnak `qodercli` néven elérhetőnek kell lennie, vagy állítsa a `CLI_QODER_BIN` értékét a végrehajtható fájl elérési útjára. A csak a Docker-gazdagépre telepített CLI nem lesz automatikusan elérhető a konténerben. A hiányzó bináris fájlok egyértelmű hibaüzenetet eredményeznek, amely a telepítésre vagy az elérési út beállítására irányítja.
+PAT esetén telepítse a Qoder CLI ugyanarra a gazdagépre vagy tárolóra, mint OmniRoute. A végrehajtható fájlnak felfedezhetőnek kell lennie `qodercli` néven, vagy be kell állítania `CLI_QODER_BIN` a végrehajtható fájl elérési útjára. A csak a Docker gazdagépre telepített CLI nem található automatikusan a tárolóban. A hiányzó binárisok kifejezett hibát okoznak, amely a telepítéshez vagy az elérési út beállításához irányítja Önt.
 
-A PAT-alapú csevegési útvonal folyamat-időtúllépése 45 másodperc. A beszélgetést egyetlen prompttá alakítja, és nem streamelő nyomtatási módban hívja meg a CLI-t. A `stream: true` kérése SSE-re módosítja a válasz burkolóformátumát; nem biztosítja a felsőbb szintű tokenek fokozatos továbbítását. A CLI-ellenőrzés és a modelllista lekérése különálló, 20 másodperces időtúllépést használ. Ezek a kód jelenlegi alapértelmezései, nem konfigurálható irányítópult-beállítások.
+A PAT chat elérési útja 45 másodperces folyamatidőtúllépéssel rendelkezik. A beszélgetést prompttá simítja, és nem adatfolyamos nyomtatási módban meghívja a CLI. `stream: true` kérése SSE-re módosítja a válaszborítékot; nem biztosít növekményes upstream token kézbesítést. CLI validation/model lista külön 20 másodperces időtúllépést használ. Ezek az aktuális kód alapértelmezett beállításai, nem konfigurálható irányítópult-beállítások.
 
-Egyszerű csevegéshez használjon PAT-kapcsolatokat. A `tools` vagy a régi `functions` mezőt tartalmazó ügynökkérések kizárják a PAT-fiókokat a hitelesítő adatok kiválasztásakor, beleértve a rögzített kombinált célokat is. Egy vegyes Qoder-készlet továbbra is kiválaszthatja a HTTP-fiókját. A PAT-végrehajtó közvetlen hívásai szintén egyértelmű hibával meghiúsulnak a CLI elindítása előtt, ahelyett, hogy észrevétlenül elhagynák az eszközdefiníciókat. Ez a korlátozás az API hívója által megadott eszközökre vonatkozik, nem pedig a Qoder CLI által esetlegesen használt belső eszközökre. Egy HTTP-kulcs nem garantálja, hogy minden modell támogatja az eszközöket; a szokásos modellképesség-ellenőrzések továbbra is érvényesek.
+Használja PAT kapcsolatokat az egyszerű chathez. `tools` vagy az örökölt `functions` hordozó ügynökkérések kizárják PAT fiókokat a hitelesítő adatok kiválasztása során, beleértve a rögzített kombinált célokat is. A vegyes Qoder készlet továbbra is kiválaszthatja HTTP fiókját. A PAT végrehajtó közvetlen hívása szintén meghiúsul a CLI elindítása előtt, az eszközdefiníciók csendes eldobása helyett. Ez a korlátozás a API hívó által biztosított eszközökre vonatkozik, nem pedig a Qoder CLI által használt belső eszközökre. A HTTP kulcs nem garantálja, hogy minden modell támogatja az eszközöket; a normál modellképesség-ellenőrzések továbbra is érvényesek.
 
-A böngészős OAuth csak akkor érhető el, ha a rendszergazda mind az öt beállítást konfigurálja: `QODER_OAUTH_AUTHORIZE_URL`, `QODER_OAUTH_TOKEN_URL`, `QODER_OAUTH_USERINFO_URL`, `QODER_OAUTH_CLIENT_ID` és `QODER_OAUTH_CLIENT_SECRET`. Ezek alapértelmezés szerint üresek; egy nem konfigurált telepítésnél támogatott hitelesítőadat-importot kell használni ahelyett, hogy késznek feltételezné a böngészős bejelentkezési folyamatot.
+OAuth böngésző csak akkor érhető el, ha a rendszergazda mind az öt beállítást konfigurálja: `QODER_OAUTH_AUTHORIZE_URL`, `QODER_OAUTH_TOKEN_URL`, `QODER_OAUTH_USERINFO_URL`, `QODER_OAUTH_CLIENT_ID` és `QODER_OAUTH_CLIENT_SECRET`. Alapértelmezés szerint üres; a konfigurálatlan telepítésnek támogatott hitelesítő adatok importálását kell használnia ahelyett, hogy feltételezné, hogy a böngésző bejelentkezési folyamata készen áll.
 
-Megvalósítási hivatkozások: [Qoder-végrehajtó](../../open-sse/executors/qoder.ts),
-[CLI-futtatókörnyezet](../../open-sse/services/qoderCli.ts) és
-[OAuth-konfiguráció](../../src/lib/oauth/constants/oauth.ts). A fokozatos PAT-streamelés
-és a konfigurálható időtúllépés különálló továbbfejlesztések; ez a működés nem ígéri ezek elérhetőségét.
+Megvalósítási hivatkozások: [Qoder végrehajtó](../../open-sse/executors/qoder.ts), [CLI futtatókörnyezet](../../open-sse/services/qoderCli.ts) és [OAuth konfiguráció](../../src/lib/oauth/constants/oauth.ts). A növekményes PAT streaming és a konfigurálható időtúllépés külön fejlesztések; ez a viselkedés nem ígér nekik.
 
 ### Groq
 
-1. API-kulcs beszerzése: https://console.groq.com/
-2. Az OmniRoute-ban: Szolgáltatók → Szolgáltató hozzáadása → Groq
-3. Illessze be az API-kulcsot → Csatlakozás
+1. Szerezze be API kulcsot: <https://console.groq.com/>
+2. OmniRoute nyelven: Szolgáltatók → Szolgáltató hozzáadása → Groq
+3. Illessze be API kulcsot → Connect
 
 ---
 

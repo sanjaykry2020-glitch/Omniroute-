@@ -272,7 +272,7 @@ Anzisha 9Router. Husajili msimamizi ikiwa bado hajasajiliwa, kisha piga simu `su
 
 #### `POST /api/services/9router/stop`
 
-Acha kwa neema 9Router. Hutuma SIGTERM, subiri sekunde 15, kisha SIGKILL ikiwa bado hai. Kutokuwa na uwezo wakati tayari kumesimamishwa.
+Acha kwa neema 9Router. Inatuma SIGTERM, subiri sekunde 15, kisha SIGKILL ikiwa bado hai. Kutokuwa na uwezo wakati tayari kumesimamishwa.
 
 **Mwili wa ombi:** hakuna
 
@@ -469,6 +469,16 @@ Bifrost ni njia ya nyuma ya upeanaji wa lango la Go AI (`@maximhq/bifrost`). Ina
 | `GET`  | `/api/services/bifrost/logs`       | SSE log tail (kupitia njia inayobadilika ya `[name]/logs` iliyoshirikiwa) |
 
 **Uunganisho wa waya:** Wakati `BIFROST_BASE_URL` haijawekwa na mfano wa Bifrost unaosimamiwa unaendelea, `getBifrostRoutingConfig()` (in `routingBackend.ts`) hutumia `http://127.0.0.1:{port}` kiotomatiki kama msingi wa relay URL. `BIFROST_BASE_URL` env wazi daima huchukua nafasi ya kwanza.
+
+**Maombi ambayo yanakaa kwenye bomba asilia:** Bifrost huchagua akaunti yake ya mtoa huduma. Maombi ambayo yanahitaji akaunti au kumbukumbu za OmniRoute huhudumiwa na OmniRoute yenyewe. Kwenye `/v1/chat/completions` na `/v1/messages` hubeba kichwa `X-Routing-Fallback: bifrost-ineligible`, pia wakati `OMNIROUTE_RELAY_BACKEND=bifrost`:
+
+- swichi ya urekebishaji imewashwa (ombi PII, jibu PII au stakabadhi);
+- ndoano ya ombi la awali la kimataifa au programu-jalizi inatumika;
+- ufunguo umezima, au ombi hubeba `x-omniroute-no-log`;
+- mfano ni combo au njia `auto`, au ufunguo au ombi hurekebisha mfano mwingine;
+- ufunguo wa API umeruhusu au unapendelea akaunti, seva mbadala inayotoka nje, hifadhi za kiasi, kikomo cha vikao vya wakati mmoja, bajeti (yake, ya kikundi chake au ya timu yake), kikomo cha tokeni, au mgao muhimu wa kila dakika au mwezi.
+
+Ombi kama hilo linahitaji akaunti ya mtoa huduma katika OmniRoute; akaunti ambayo ipo tu katika usanidi wa Bifrost haitumiki. Miundo, sehemu za mwisho, ratiba na vikomo vya ombi vya ufunguo huangaliwa kabla ya gari la kando kuitwa.
 
 ---
 

@@ -12,22 +12,22 @@ Ghid complet pentru configurarea furnizorilor, crearea combinațiilor, integrare
 
 ## Cuprins
 
-- [Prețuri pe scurt](#-pricing-at-a-glance)
+- [Prețurile dintr-o privire](#-pricing-at-a-glance)
 - [Cazuri de utilizare](#-use-cases)
-- [Configurarea furnizorilor](#-provider-setup)
-- [Integrarea CLI](#-cli-integration)
-- [Implementare](#-deployment)
+- [Configurarea furnizorului](#-provider-setup)
+- [CLI Integrare](#-cli-integration)
+- [Desfăşurare](#-deployment)
 - [Modele disponibile](#-available-models)
-- [Funcții avansate](#-advanced-features)
-- [Rutare automată (fără configurare)](#-auto-routing-zero-config)
-- [Integrarea MCP și A2A](#-mcp--a2a-integration)
-- [Sistemul de abilități](#-skills-system)
-- [Sistemul de memorie](#-memory-system)
+- [Caracteristici avansate](#-advanced-features)
+- [Auto-Routing (Zero-config)](#-auto-routing-zero-config)
+- [Integrare MCP și A2A](#-mcp--a2a-integration)
+- [Sistemul de aptitudini](#-skills-system)
+- [Sistem de memorie](#-memory-system)
 - [Webhook-uri](#-webhooks)
-- [Agenți cloud](#-cloud-agents)
-- [Gestionare programatică](#-programmatic-management)
-- [CLI intern](#-internal-cli)
-- [Aplicație desktop (Electron)](#-desktop-application-electron)
+- [Agenți cloud](#️-cloud-agents)
+- [Management programatic](#️-programmatic-management)
+- [CLI internă](#-internal-cli)
+- [Aplicație desktop (Electron)](#️-desktop-application-electron)
 
 ---
 
@@ -534,60 +534,60 @@ export npm_config_fund=false
 export npm_config_audit=false
 
 do_build() {
-	# Determine target CPU arch for node-gyp
-	local _gyp_arch
-	case "$XBPS_TARGET_MACHINE" in
-		aarch64*) _gyp_arch=arm64 ;;
-		armv7*|armv6*) _gyp_arch=arm ;;
-		i686*) _gyp_arch=ia32 ;;
-		*) _gyp_arch=x64 ;;
-	esac
+  # Determine target CPU arch for node-gyp
+  local _gyp_arch
+  case "$XBPS_TARGET_MACHINE" in
+    aarch64*) _gyp_arch=arm64 ;;
+    armv7*|armv6*) _gyp_arch=arm ;;
+    i686*) _gyp_arch=ia32 ;;
+    *) _gyp_arch=x64 ;;
+  esac
 
-	# 1) Install all deps – skip scripts
-	NODE_ENV=development npm ci --ignore-scripts
+  # 1) Install all deps – skip scripts
+  NODE_ENV=development npm ci --ignore-scripts
 
-	# 2) Build the Next.js standalone bundle
-	npm run build
+  # 2) Build the Next.js standalone bundle
+  npm run build
 
-	# 3) Copy static assets into standalone
-	cp -r .next/static .next/standalone/.next/static
-	[ -d public ] && cp -r public .next/standalone/public || true
+  # 3) Copy static assets into standalone
+  cp -r .next/static .next/standalone/.next/static
+  [ -d public ] && cp -r public .next/standalone/public || true
 
-	# 4) Compile better-sqlite3 native binding
-	local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
-	(cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
+  # 4) Compile better-sqlite3 native binding
+  local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
+  (cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
 
-	# 5) Place the compiled binding into the standalone bundle
-	local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
-	mkdir -p "$_bs3_release"
-	cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
+  # 5) Place the compiled binding into the standalone bundle
+  local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
+  mkdir -p "$_bs3_release"
+  cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
 
-	# 6) Remove arch-specific sharp bundles
-	rm -rf .next/standalone/node_modules/@img
+  # 6) Remove arch-specific sharp bundles
+  rm -rf .next/standalone/node_modules/@img
 
-	# 7) Copy pino runtime deps omitted by Next.js static analysis:
-	for _mod in pino-abstract-transport split2 process-warning; do
-		cp -r "node_modules/$_mod" .next/standalone/node_modules/
-	done
+  # 7) Copy pino runtime deps omitted by Next.js static analysis:
+  for _mod in pino-abstract-transport split2 process-warning; do
+    cp -r "node_modules/$_mod" .next/standalone/node_modules/
+  done
 }
 
 do_check() {
-	npm run test:unit
+  npm run test:unit
 }
 
 do_install() {
-	vmkdir usr/lib/omniroute/.next
-	vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
+  vmkdir usr/lib/omniroute/.next
+  vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
 
-	# Prevent removal of empty Next.js app router dirs by the post-install hook
-	for _d in \
-		.next/standalone/.next/server/app/dashboard \
-		.next/standalone/.next/server/app/dashboard/settings \
-		.next/standalone/.next/server/app/dashboard/providers; do
-		touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
-	done
+  # Prevent removal of empty Next.js app router dirs by the post-install hook
+  for _d in \
+    .next/standalone/.next/server/app/dashboard \
+    .next/standalone/.next/server/app/dashboard/settings \
+    .next/standalone/.next/server/app/dashboard/providers; do
+    touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
+  done
 
-	cat > "${WRKDIR}/omniroute" <<'EOF'
+  cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
 export PORT="${PORT:-20128}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
@@ -595,11 +595,11 @@ export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
 exec node /usr/lib/omniroute/.next/standalone/server.js "$@"
 EOF
-	vbin "${WRKDIR}/omniroute"
+  vbin "${WRKDIR}/omniroute"
 }
 
 post_install() {
-	vlicense LICENSE
+  vlicense LICENSE
 }
 ```
 
@@ -625,7 +625,7 @@ post_install() {
 | `DISABLE_SQLITE_AUTO_BACKUP`                   | `false`                                             | Dezactivați instantaneele automate SQLite înainte de writes/import/restore; backup-urile manuale încă funcționează                                                                  |
 | `APP_LOG_TO_FILE`                              | `true`                                              | Activează înregistrarea aplicației și a jurnalului de audit pe disc                                                                                                                 |
 | `AUTH_COOKIE_SECURE`                           | `false`                                             | Forțați cookie-ul de autentificare `Secure` (în spatele proxy-ului invers HTTPS )                                                                                                   |
-| `CLOUDFLARED_BIN`                              | dezinstalat                                         | Utilizați un binar `cloudflared` existent în loc de descărcare gestionată                                                                                                           |
+| `CLOUDFLARED_BIN`                              | neasezat                                            | Utilizați un binar `cloudflared` existent în loc de descărcare gestionată                                                                                                           |
 | `CLOUDFLARED_PROTOCOL`                         | `http2`                                             | Transport pentru tuneluri rapide gestionate (`http2`, `quic` sau `auto`)                                                                                                            |
 | `OMNIROUTE_MEMORY_MB`                          | `512`                                               | limita heap Node.js în MB                                                                                                                                                           |
 | `PROMPT_CACHE_MAX_SIZE`                        | `50`                                                | Numărul maxim de intrări în cache prompte                                                                                                                                           |
@@ -642,7 +642,7 @@ Pentru referința completă a variabilei de mediu, consultați [README](../READM
 
 > Lista de mai jos este realizată din `open-sse/config/providerRegistry.ts` pentru v3.8.0. Cataloagele cloud (Gemini, OpenRouter, etc.) sunt sincronizate dinamic — pentru deschiderea întregului catalog live** Tabloul de bord → Furnizori → [furnizor] → Modele disponibile** sau sunați la `GET /api/models/catalog`.
 >
-> Dacă lista încorporată a unui furnizor s-a deplasat, utilizați** Import din /modele** pe pagina respectivă (sau activați** Sincronizare automată** ) pentru a extrage catalogul live în amonte. Acest lucru a fost verificat în v3.8.50 pentru LLM7.io (`gemini-3.1-flash-lite`) și UncloseAI (`solidrust/Hermes-3-Llama-3.1-8B-AWQ`); Accesul anonim la polenizări a rămas limitat în amonte în timpul aceleiași treceri de test.
+> Dacă lista încorporată a unui furnizor s-a deplasat, utilizați** Import din /models** pe pagina respectivă (sau activați** Sincronizare automată** ) pentru a extrage catalogul live în amonte. Acest lucru a fost verificat în v3.8.50 pentru LLM7.io (`gemini-3.1-flash-lite`) și UncloseAI (`solidrust/Hermes-3-Llama-3.1-8B-AWQ`); Accesul anonim la polenizări a rămas limitat în amonte în timpul aceleiași treceri de test.
 
 **Cod Claude (`cc/`)** — Pro/Max OAuth: `cc/claude-opus-4-8`, `cc/claude-opus-4-7`, `cc/claude-opus-4-6`, `cc/claude-opus-4-5-20251101`, `cc/claude-sonnet-4-6`, `cc/claude-sonnet-4-5-20250929`, `cc/claude-haiku-4-5-20251001`
 
@@ -686,7 +686,7 @@ Pentru referința completă a variabilei de mediu, consultați [README](../READM
 
 **Gemini (Google Cloud `gemini/`)** : Sincronizat live pe cheie API din Google — fără listă statică. Conectați o cheie** Furnizori de tablouri de bord →** apoi folosiți** Modele disponibile** pentru a importa catalogul curent (de ex. `gemini/gemini-3-pro`, `gemini/gemini-3-flash`).
 
-#### Vertex AI cu acreditările implicite ale aplicației
+### Vertex AI cu acreditările implicite ale aplicației
 
 ADC este dezactivat în mod implicit. Setați mai întâi `OMNIROUTE_VERTEX_ADC=true` pe server: permite unei conexiuni Vertex fără cheie să utilizeze propria identitate Google Cloud a gazdei OmniRoute.
 
@@ -769,7 +769,7 @@ Aceste chei merg în `providerSpecificData` a unei conexiuni (de exemplu, prin `
 
 - `toolNameMaxLength` (întreg, 1–1024) — pentru conexiuni compatibile cu formatul chat OpenAI al căror gateway respinge numele lungi de instrumente. Numele mai lungi sunt trimise ca aliasuri scurte și restaurate în răspuns. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go și Muse Code numesc deja alias de peste 64 de caractere fără nicio setare. O valoare de conexiune înlocuiește valoarea implicită Azure OpenAI / Azure AI Foundry (o conexiune Azure în spatele unui gateway mai strict) și stabilește limita pentru un nod compatibil personalizat; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go și Muse Code își păstrează limita de registry și o ignoră.
 - `quotaEndpoint` — punctul final quota/credits al gateway-ului, citiți pentru banda de cote din tabloul de bord și rutare în funcție de cotă. Funcționează atât pe conexiuni compatibile cu OpenAI, cât și cu Anthropic; forma completă este documentată în `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: setați-l la `"openai-format"` pentru a păstra marcatorii `cache_control` de client în cererile în format OpenAI, pentru upstream-uri care le acceptă, cum ar fi LiteLLM sau proxy-uri compatibile cu Anthropic. Este dezactivat implicit. Conexiunile compatibile cu OpenAI îl au și în tabloul de bord, așa cum** Cache control passthrough** în casetele de dialog Adăugați și Editați conexiunea. Această opțiune nu este suficientă singură. Cu** Client Cache Control** pe automat (implicit), marcatorii sunt păstrați numai pentru solicitările de cod Claude și numai atunci când conexiunea setează și `cache.supportsPromptCaching` la `true`, ca în exemplul de mai jos. Pentru a le păstra pentru fiecare client, alegeți** Păstrează întotdeauna** în schimb. `PUT` înlocuiește întregul obiect `cache`, deci trimiteți ambele chei.
+- `cache.cacheControlPassthrough`: setați-l la `"openai-format"` pentru a păstra marcatorii `cache_control` de client în cererile în format OpenAI, pentru upstream-uri care le acceptă, cum ar fi LiteLLM sau proxy-uri compatibile cu Anthropic. Este dezactivat implicit. Conexiunile compatibile cu OpenAI îl au și în tabloul de bord, așa cum** Cache control passthrough** în casetele de dialog Adăugați și Editați conexiunea. Această opțiune nu este suficientă singură. Cu** Client Cache Control** pe automat (implicit), marcatorii sunt păstrați numai pentru solicitările de cod Claude și numai atunci când conexiunea setează și `cache.supportsPromptCaching` la `true`, ca în exemplul de mai jos. Pentru a le păstra pentru fiecare client, lăsați accesul activat și setați** Client Cache Control** la** Păstrează întotdeauna** . `PUT` înlocuiește întregul obiect `cache`, deci trimiteți ambele chei.
 
 ```json
 {
@@ -811,7 +811,7 @@ Doar cererile trimise către un peer URL listat în mod explicit primesc antetul
 
 ### Rute de furnizori dedicate
 
-Dirijați cererile direct către un anumit furnizor cu validarea modelului:
+Direcționați cererile direct către un anumit furnizor cu validarea modelului:
 
 ```bash
 POST http://localhost:20128/v1/providers/openai/chat/completions
@@ -837,7 +837,7 @@ curl -X POST http://localhost:20128/api/settings/proxy/test \
   -d '{"proxy":{"type":"socks5","host":"proxy.example.com","port":"1080"}}'
 ```
 
-**Prioritate:** → specifice combo → specifică furnizorului → Mediu → global.
+**Prioritate:** Specific cheie → Combo specific → Specific furnizor → Mediu → global.
 
 ### Catalog de modele API
 
@@ -1031,7 +1031,7 @@ OmniRoute implementează rezistența la nivel de furnizor cu cinci componente:
    - **Max solicitări simultane** — Numărul maxim de solicitări simultane per cont
 
 2. **Răcirea conexiunii** — Configurație de tip per-auth pentru o singură conexiune după eșecuri care pot fi reîncercate:
-   - **Răcire de bază** — Fereastra de răcire implicită pentru eșecurile din amonte care pot fi reîncercate
+   - **Cooldown de bază** — Fereastra de răcire implicită pentru eșecurile din amonte care pot fi reîncercate
    - **Utilizați sfaturi de reîncercare în amonte** — Onorează `Retry-After` autorizat sau resetează sugestiile atunci când sunt furnizate
    - **Pași de retragere maximă** — Nivel maxim de retragere exponențială pentru defecțiuni repetate
 3. **Furnizor Circuit Breaker** — Urmărește eșecurile furnizorului de la capăt la capăt, marchează un furnizor degradat la pragul de avertizare configurat și deschide întrerupătorul atunci când este atins pragul de eșec configurat:
@@ -1143,10 +1143,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` este ruta nativă Deepgram și are nevoie de o cheie Deepgram API. Dacă este configurat numai OpenRouter, utilizați `openrouter/deepgram/nova-3`.
+Prefixul alege furnizorul. Când furnizorul respectiv nu are cheie, cererea se duce la primul furnizor conectat care listează același model, așa că `deepgram/nova-3` trece prin OpenRouter dacă numai OpenRouter are o cheie.
 
 **Speech-to-Text (transcriere)** furnizori:
 
@@ -1248,19 +1248,19 @@ Routerul automat este descris pe deplin în [AUTO-COMBO.md](../routing/AUTO-COMB
 
 ---
 
-## 🔌 Integrare MCP și A2A
+## Integrare 🔌 MCP și A2A
 
-OmniRoute este atât un **server MCP** (Model Context Protocol), cât și un **server A2A** (JSON-RPC 2.0 între agenți). Orice IDE sau gazdă de agenți compatibilă cu MCP poate apela direct instrumentele OmniRoute — fără a necesita un wrapper suplimentar.
+OmniRoute este atât un** server MCP** (Model Context Protocol) și an** server A2A** (JSON-RPC 2.0 de la agent la agent). Orice gazdă IDE sau agent compatibilă cu MCP poate apela instrumentele OmniRoute direct — nu este nevoie de un wrapper suplimentar.
 
-### Transporturi MCP
+### MCP transporturi
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **HTTP cu streaming**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (pentru pluginurile IDE care preferă stdio)
+- **HTTP care poate fi transmisă în flux** : `http://localhost:20128/api/mcp/stream`
+- **stdio** : `omniroute --mcp` (pentru pluginurile IDE care preferă stdio)
 
-### Conectarea Claude Desktop
+### Conectați Claude Desktop
 
-Editați `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) sau fișierul echivalent pe Windows/Linux:
+Editați `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) sau echivalentul pe Windows/Linux:
 
 ```json
 {
@@ -1273,13 +1273,13 @@ Editați `~/Library/Application Support/Claude/claude_desktop_config.json` (macO
 }
 ```
 
-### Conectarea Cursor / Continue / VS Code MCP
+### Conectați Cursor / Continuați / VS Cod MCP
 
-Utilizați URL-ul SSE `http://localhost:20128/api/mcp/sse` și o cheie API Bearer generată în **Panou de control → Chei API**.
+Utilizați SSE URL `http://localhost:20128/api/mcp/sse` și o cheie Bearer API generată în** Tabloul de bord → API Keys** .
 
-### Domenii de acces
+### Domenii de aplicare
 
-MCP definește în prezent 32 de domenii de acces denumite. Fiecare cheie Bearer poate fi limitată la anumite domenii de acces — consultați [MCP-SERVER.md](../frameworks/MCP-SERVER.md) pentru lista oficială a domeniilor de acces și a instrumentelor și [A2A-SERVER.md](../frameworks/A2A-SERVER.md) pentru schema JSON-RPC.
+MCP definește domenii numite. Fiecare cheie purtător poate fi limitată la domenii specifice — consultați [MCP-SERVER.md](../frameworks/MCP-SERVER.md) pentru domeniul de aplicare și inventarul de instrumente autorizate și [A2A-SERVER.md](../frameworks/A2A-SERVER.md) pentru schema JSON-RPC.
 
 ---
 

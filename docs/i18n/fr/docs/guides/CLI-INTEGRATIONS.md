@@ -10,13 +10,12 @@ OmniRoute fournit une famille de commandes `setup-*` qui configurent un CLI de c
 
 Le catalogue et les commandes d'automatisation couvrent différents ensembles d'outils :
 
-| Surface                        | Compter           | Ce que cela signifie                                                                                                                       |
-| ------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Catalogue d'outils             | 39                | Outils et agents de codage documentés, y compris les intégrations manuelles et IDE                                                         |
-| `omniroute setup-omp`          | Oh mon Pi (`omp`) | `~/.omp/agent/models.yml` (`providers.omniroute`, clé via env-var NAME) + facultatif `modelRoles` fusionner dans `~/.omp/agent/config.yml` | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup` | Les deux |
-| `omniroute run <target>`       | 8                 | Lancez des adaptateurs qui fournissent le point de terminaison, les informations d'identification et le modèle de la cible                 |
-| `omniroute configure <target>` | 12                | Recettes de configuration interactives soutenues par les commandes `setup-*`                                                               |
-| commandes `setup-*`            | 16                | Commandes de configuration enregistrées, y compris la configuration de l'éditeur guided/manual                                             |
+| Surface                        | Compter | Ce que cela signifie                                                                                                       |
+| ------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Catalogue d'outils             | 39      | Outils et agents de codage documentés, y compris les intégrations manuelles et IDE                                         |
+| `omniroute run <target>`       | 8       | Lancez des adaptateurs qui fournissent le point de terminaison, les informations d'identification et le modèle de la cible |
+| `omniroute configure <target>` | 12      | Recettes de configuration interactives soutenues par les commandes `setup-*`                                               |
+| commandes `setup-*`            | 16      | Commandes de configuration enregistrées, y compris la configuration de l'éditeur guided/manual                             |
 
 Les décomptes reflètent le [manifeste de l’outil](../../config/cli-tools-manifest.json) et [le registre des commandes](../../bin/cli/commands/registry.mjs) du 17/11/2026. Une entrée de catalogue n’implique pas un adaptateur de lancement. Consultez le [catalogue d'outils CLI](../reference/CLI-TOOLS.md) pour l'inventaire complet.
 
@@ -34,7 +33,7 @@ omniroute providers remove <connection-id> --yes
 
 Pour les scripts, préférez `--credential-stdin` ou `--credential-env`; `--credential` est conservé pour une utilisation locale contrôlée. `providers remove` nécessite `--yes` sur un terminal non interactif, et les cinq commandes respectent le contexte actif ou les options globales `--base-url`/`--api-key`.
 
-Les sélecteurs de fournisseurs rejettent les préfixes, noms ou noms de fournisseurs ID ambigus ; utilisez une connexion complète ID lorsque plusieurs connexions correspondent. Les commandes de création et de modification lisent la connexion enregistrée et la suppression vérifie qu'elle n'est plus lisible. Une importation ignore une paire provider/name existante. Les entrées importées ne peuvent pas remplacer le point de terminaison de gestion, le contexte ou les informations d'identification de gestion fournies au CLI.
+Les sélecteurs de fournisseurs rejettent les préfixes, noms ou noms de fournisseurs ID ambigus ; utilisez une connexion complète ID lorsque plusieurs connexions correspondent. Les commandes de création et de modification relisent la connexion enregistrée et la suppression vérifie qu'elle n'est plus lisible. Une importation ignore une paire provider/name existante. Les entrées importées ne peuvent pas remplacer le point de terminaison de gestion, le contexte ou les informations d'identification de gestion fournies au CLI.
 
 Pour la configuration de base unique et écrite à la main des deux intégrations les plus riches, consultez les analyses approfondies par outil :
 
@@ -47,7 +46,7 @@ Pour la configuration de base unique et écrite à la main des deux intégration
 
 ## Tableau maître
 
-Chaque commandement honore le** contexte actif** (défini avec `omniroute connect`, voir [Remote Mode](./REMOTE-MODE.md) ) ou des indicateurs `--remote <url> --api-key <key>` explicites. "Local vs distant" ci-dessous signifie : sans aucun indicateur, il cible `http://localhost:20128`; avec `--remote` (ou un contexte distant actif), il configure ce serveur comme backend et écrit la configuration localement. Les recettes basées sur un catalogue récupèrent également des modèles à partir de ce serveur.
+Chaque commandement honore le** contexte actif** (défini avec `omniroute connect`, voir [Remote Mode](./REMOTE-MODE.md) ) ou des indicateurs `--remote <url> --api-key <key>` explicites. "Local vs distant" ci-dessous signifie : sans indicateurs, il cible `http://localhost:20128`; avec `--remote` (ou un contexte distant actif), il configure ce serveur comme backend et écrit la configuration localement. Les recettes basées sur un catalogue récupèrent également des modèles à partir de ce serveur.
 
 | Commande                   | Outil                            | Ce qu'il écrit                                                                                                                                                                                   | Indicateurs clés                                                                                                                           | Local ou distant |
 | -------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
@@ -67,6 +66,7 @@ Chaque commandement honore le** contexte actif** (défini avec `omniroute connec
 | `omniroute setup-gemini`   | Gemini CLI ( APIGemini natif)    | sélection et modèle d'authentification `~/.gemini/settings.json` — ; Clé `~/.gemini/.env` —, racine du serveur et environnement Gemini                                                           | `--remote` `--context` `--api-key` `--model` `--yes` `--dry-run` `--port` `--gemini-home` `--settings-path` `--env-path`                   | Les deux         |
 | `omniroute setup-5dive`    | 5dive (flotte d'agents)          | Rien sous `$HOME` — écrit un 5dive** profil d'authentification** (`/var/lib/5dive/auth-profiles/<name>/`) via `5dive agent auth set`; root uniquement, s'exécute sur l'hôte de la flotte         | `--remote` `--api-key` `--model` `--auth-profile` `--agent` `--byo-provider` `--fivedive-bin` `--no-sudo` `--yes` `--dry-run` `--port`     | Les deux         |
 | `omniroute setup-whycodes` | WhyCodes                         | WhyCodes `config.toml` (`[providers.omniroute]` + `[default_model]`); le chemin est `$WHYCODES_HOME/config.toml` ou `~/.whycodes/config.toml`                                                    | `--remote` `--api-key` `--model` `--yes` `--dry-run` `--port` `--config-path`                                                              | Les deux         |
+| `omniroute setup-omp`      | Oh mon Pi (`omp`)                | `~/.omp/agent/models.yml` (`providers.omniroute`, clé via env-var NAME) + facultatif `modelRoles` fusionner dans `~/.omp/agent/config.yml`                                                       | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup`          | Les deux         |
 | `omniroute run <target>`   | Lancement du runtime (générique) | Rien — n'engendre `claude`/`codex`/`aider`/`goose`/`opencode`/`qwen`/`gemini`/`whycodes` avec le bon environnement et les bons arguments ; Qwen et Gemini utilisent une maison isolée temporaire | `--remote` `--base-url` `--context` `--provider` `--model` `--api-key` `--api-key-env` `--dry-run` `--json` `--port` `--profile` `--token` | Les deux         |
 | `omniroute launch`         | Code Claude                      | Rien — ne génère `claude` avec `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` injecté                                                                                                               | `--remote` `--api-key` `--token` `--profile` `--port`                                                                                      | Les deux         |
 | `omniroute launch <tool>`  | Tout outil pouvant être lancé    | Rien dans votre propre configuration : configuration par lancement dans un répertoire temporaire privé, un jeton de session                                                                      | `--model` `--all-models` `--list` `--remote` `--port` `--api-key` `--profile` `--dry-run` `--json`                                         | Les deux         |
@@ -95,7 +95,7 @@ omniroute configure whycodes
 omniroute configure omp          # per-role model picker, then delegates to setup-omp
 ```
 
-`configure` délègue actuellement aux recettes testées `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes` et `omp`. Les entrées de catalogue IDE uniquement, MITM et guide uniquement restent des flux `setup-*`/manuels explicites et ne sont pas présentées comme des cibles pouvant être lancées.
+`configure` délègue actuellement aux recettes testées `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes` et `omp`. Les entrées de catalogue IDE uniquement, MITM et guide uniquement restent des flux `setup-*` /manual explicites et ne sont pas présentées comme des cibles pouvant être lancées.
 
 > `setup-opencode` est le** léger compatible openai** intégration OpenCode. Il existe également une intégration de plugin plus riche — `omniroute setup opencode` — qui installe `@omniroute/opencode-plugin`. Ce sont des commandes différentes ; le tableau ci-dessus documente `setup-opencode`.
 >

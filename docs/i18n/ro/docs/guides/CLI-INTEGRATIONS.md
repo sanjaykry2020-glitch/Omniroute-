@@ -10,13 +10,12 @@ OmniRoute furnizează o familie de comenzi `setup-*` care configurează o codare
 
 Catalogul și comenzile de automatizare acoperă diferite seturi de instrumente:
 
-| Suprafaţă                      | Conta            | Ce înseamnă                                                                                                                           |
-| ------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Catalog de scule               | 39               | Instrumente și agenți de codificare documentați, inclusiv integrări manuale și IDE                                                    |
-| `omniroute setup-omp`          | Oh My Pi (`omp`) | `~/.omp/agent/models.yml` (`providers.omniroute`, cheie prin env-var NAME) + opțional `modelRoles` merge în `~/.omp/agent/config.yml` | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup` | ambele |
-| `omniroute run <target>`       | 8                | Lansați adaptoare care furnizează punctul final, acreditările și modelul țintei                                                       |
-| `omniroute configure <target>` | 12               | Rețete de configurare interactivă susținute de comenzi `setup-*`                                                                      |
-| comenzile `setup-*`            | 16               | Comenzi de configurare înregistrate, inclusiv configurarea editorului guided/manual                                                   |
+| Suprafaţă                      | Conta | Ce înseamnă                                                                         |
+| ------------------------------ | ----- | ----------------------------------------------------------------------------------- |
+| Catalog de scule               | 39    | Instrumente și agenți de codificare documentați, inclusiv integrări manuale și IDE  |
+| `omniroute run <target>`       | 8     | Lansați adaptoare care furnizează punctul final, acreditările și modelul țintei     |
+| `omniroute configure <target>` | 12    | Rețete de configurare interactivă susținute de comenzi `setup-*`                    |
+| comenzile `setup-*`            | 16    | Comenzi de configurare înregistrate, inclusiv configurarea editorului guided/manual |
 
 Numărările reflectă [manifestul instrumentului](../../config/cli-tools-manifest.json) și [registrul de comenzi](../../bin/cli/commands/registry.mjs) pe 2026-11-17. O intrare în catalog nu implică un adaptor de lansare. Consultați [catalogul de instrumente CLI](../reference/CLI-TOOLS.md) pentru inventarul complet.
 
@@ -39,7 +38,7 @@ Selectorii de furnizori resping prefixele, numele sau numele furnizorilor ambigu
 Pentru configurarea de bază unică, scrisă de mână, a celor mai bogate două integrări, consultați scufundările profunde per instrument:
 
 - [Configurarea codului Claude](./CLAUDE-CODE-CONFIGURATION.md)
-- [configurație Codex CLI](./CODEX-CLI-CONFIGURATION.md)
+- [configurația Codex CLI](./CODEX-CLI-CONFIGURATION.md)
 - [Remote Mode](./REMOTE-MODE.md) — conduce o telecomandă OmniRoute (VPS / Tailnet) de pe laptop
 - [Cod VS Copilot Chat](./VSCODE-COPILOT.md) — extensia OmniCopilot ; de asemenea, poate rula aceste comenzi `setup-*` pentru tine din interiorul editorului
 
@@ -67,6 +66,7 @@ Fiecare comandă onorează** context activ** (setat cu `omniroute connect`, vezi
 | `omniroute setup-gemini`   | Gemini CLI ( API nativ Gemini )       | `~/.gemini/settings.json` — auth selecție și model; cheia `~/.gemini/.env` —, rădăcina serverului și mediul Gemini                                                         | `--remote` `--context` `--api-key` `--model` `--yes` `--dry-run` `--port` `--gemini-home` `--settings-path` `--env-path`                   | ambele               |
 | `omniroute setup-5dive`    | 5 dive (flotă de agenți)              | Nimic sub `$HOME` — nu scrie un 5dive** profil de autentificare** (`/var/lib/5dive/auth-profiles/<name>/`) prin `5dive agent auth set`; root-only, rulează pe gazda flotei | `--remote` `--api-key` `--model` `--auth-profile` `--agent` `--byo-provider` `--fivedive-bin` `--no-sudo` `--yes` `--dry-run` `--port`     | ambele               |
 | `omniroute setup-whycodes` | WhyCodes                              | WhyCodes `config.toml` (`[providers.omniroute]` + `[default_model]`); calea este `$WHYCODES_HOME/config.toml` sau `~/.whycodes/config.toml`                                | `--remote` `--api-key` `--model` `--yes` `--dry-run` `--port` `--config-path`                                                              | ambele               |
+| `omniroute setup-omp`      | Oh My Pi (`omp`)                      | `~/.omp/agent/models.yml` (`providers.omniroute`, cheie prin env-var NAME) + opțional `modelRoles` merge în `~/.omp/agent/config.yml`                                      | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup`          | ambele               |
 | `omniroute run <target>`   | Lansare în timp de execuție (generic) | Nimic — spawn `claude`/`codex`/`aider`/`goose`/`opencode`/`qwen`/`gemini`/`whycodes` cu env și args potrivite; Qwen și Gemini folosesc o casă temporară izolată            | `--remote` `--base-url` `--context` `--provider` `--model` `--api-key` `--api-key-env` `--dry-run` `--json` `--port` `--profile` `--token` | ambele               |
 | `omniroute launch`         | Codul Claude                          | Nimic — generează `claude` cu `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` injectat                                                                                         | `--remote` `--api-key` `--token` `--profile` `--port`                                                                                      | ambele               |
 | `omniroute launch <tool>`  | Orice instrument care poate fi lansat | Nimic în propria ta configurație: configurație per lansare într-un director temporar privat, un token de sesiune                                                           | `--model` `--all-models` `--list` `--remote` `--port` `--api-key` `--profile` `--dry-run` `--json`                                         | ambele               |
@@ -80,7 +80,7 @@ Note despre steaguri (verificate în sursa comenzii):
 - `--model <id>` — necesar (sau ales interactiv) pentru instrumentele care nu au model de auto-descoperire: Cline, Kilo, Roo, Goose, Qwen, Gemini, Aider, 5dive, WhyCodes. Aceste instrumente acceptă și `--yes` pentru rulări non-interactive (care apoi necesită `--model`). `setup-opencode` ia `--model` pentru a seta modelul implicit de nivel superior. `setup-omp` are auto-descoperire a modelului, deci nu este necesar niciun semnal: `--model` fixează rolul `default` și `--role <name>=<id[:thinking]>` (repetabil sau `--roles-all`) îmbină pinii pentru fiecare rol în `modelRoles`; valorile `@alias` sunt cotate în YAML scris.
 - `--model <id>` pe `omniroute run` urmează cablarea per-țintă a manifestului (`bin/cli/cli-manifest.mjs`):** ajutator** primește `--model openai/<id>`, și** cod deschis** şi** omp** primiți `--model omniroute/<id>` (prefixul este adăugat doar atunci când id-ul nu îl poartă deja);** qwen** şi** Gemenii** primiți id-ul textual;** claude** îl primește prin `ANTHROPIC_MODEL`,** gâscă** prin `GOOSE_MODEL`,** de ce coduri** prin `-P omniroute -m <id>` și** codex** via `-c model_providers.omniroute.*` args.**Qwen este singura țintă de rulare care necesită greu `--model`** — `omniroute run qwen` fără acesta iese din `2` cu o eroare explicită.
 - `--port <port>` — portul OmniRoute local (implicit `20128`, ignorat când `--remote` este setat). Prezent pe toate `setup-*` și ambele lansatoare.
-- coduri de ieșire `omniroute run` : codul de ieșire al copilului CLI este propagat literal; `2` = argumente nevalide (țintă neacceptată, `--model` obligatoriu lipsă, protectie container); `127` = binarul țintă nu este în `PATH`; `130`/`143`/`129` când lansarea este încheiată de `SIGINT`/`SIGTERM`/`SIGHUP`; `1` = alt eșec de lansare la timp de execuție.
+- coduri de ieșire `omniroute run` : codul de ieșire al copilului CLI este propagat literal; `2` = argumente nevalide (țintă neacceptată, `--model` obligatoriu lipsă, protecție container); `127` = binarul țintă nu este în `PATH`; `130`/`143`/`129` când lansarea este încheiată de `SIGINT`/`SIGTERM`/`SIGHUP`; `1` = alt eșec de lansare la timp de execuție.
 - Cele două lansatoare (`launch`, `launch-codex`) acceptă `--profile <name>` pentru a selecta un profil scris de `setup-claude` / `setup-codex`, plus argumente de trecere pentru binarul `claude` / `codex` subiacent.
 
 Selectorul interactiv este partajat și de rețetele de configurare:
@@ -95,11 +95,11 @@ omniroute configure whycodes
 omniroute configure omp          # per-role model picker, then delegates to setup-omp
 ```
 
-`configure` delegă în prezent la rețetele testate pentru `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes` și `omp`. Intrările de catalog numai IDE, MITM și numai ghid rămân fluxuri `setup-*`/manual explicite și nu sunt prezentate ca ținte care pot fi lansate.
+`configure` delegă în prezent la rețetele testate pentru `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes` și `omp`. Intrările de catalog numai IDE, MITM și numai ghid rămân fluxuri `setup-*` /manual explicite și nu sunt prezentate ca ținte care pot fi lansate.
 
 > `setup-opencode` este** compatibil openai ușor** integrarea OpenCode. Există, de asemenea, o integrare mai bogată a pluginului — `omniroute setup opencode` — care instalează `@omniroute/opencode-plugin`. Sunt comenzi diferite; tabelul de mai sus documentează `setup-opencode`.
 >
-> Pluginul vine în două pachete, unul pe OpenCode major, deoarece cele două încărcătoare se așteaptă la puncte de intrare diferite: `@omniroute/opencode-plugin` pentru OpenCode v1 și `@omniroute/opencode-plugin-v2` pentru OpenCode v2. Pachetul v2 este nou (`0.1.0`) și urmează un contract gazdă care este încă în mișcare, așa că citește forma OpenCode seeds în schița de catalog, mai degrabă decât să presupună una. Instalați-l adăugând o intrare `plugins` la `opencode.json`; `omniroute setup opencode` încă instalează pachetul v1. Opțiunile și ordinea de căutare a acreditărilor sunt în pachetul README.
+> Pluginul vine în două pachete, unul pe OpenCode major, deoarece cele două încărcătoare se așteaptă la puncte de intrare diferite: `@omniroute/opencode-plugin` pentru OpenCode v1 și `@omniroute/opencode-plugin-v2` pentru OpenCode v2. Pachetul v2 este nou (`0.1.0`) și urmează un contract gazdă care este încă în mișcare, deci citește forma OpenCode seeds în schița de catalog, mai degrabă decât să presupună una. Instalați-l adăugând o intrare `plugins` la `opencode.json`; `omniroute setup opencode` încă instalează pachetul v1. Opțiunile și ordinea de căutare a acreditărilor sunt în pachetul README.
 
 ---
 
@@ -143,7 +143,7 @@ Utilizați ID-urile modelului de la `/v1/models`. Selectați unul cu `opencode -
 
 ## Utilizare locală
 
-Cu OmniRoute care rulează pe `localhost:20128`, trebuie doar să rulați comanda de configurare pentru instrumentul dvs. Catalogul este preluat de pe serverul local.
+Cu OmniRoute rulând pe `localhost:20128`, trebuie doar să rulați comanda de configurare pentru instrumentul dvs. Catalogul este preluat de pe serverul local.
 
 ```bash
 # Codex: write a profile per matched model into ~/.codex/
