@@ -113,7 +113,7 @@ E2E automáticamente, sin ninguna etiqueta.
   - Actualiza insignias README.md
 - [ ] Revise manualmente CHANGELOG.md y limpie los mensajes de confirmación si es necesario
 - [ ] Asegúrese de que la última sección semver en `CHANGELOG.md` sea igual a la versión `package.json`
-- [ ] Mantenga `## [Unreleased]` como la primera sección del registro de cambios para el próximo trabajo.
+- [ ] Mantenga `## [Unreleased]` como la primera sección del registro de cambios para próximos trabajos.
 - [ ] La actualización `docs/openapi.yaml` → `info.version` debe ser igual a la versión `package.json`
 
 ### Calidad del código
@@ -241,7 +241,7 @@ Haga NOT ejecute `npm run build` seguido de un `npm run build:cli` separado para
 - [ ] `npm run build:release` tiene éxito y `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] `npm run check:pack-artifact` clean — no `app.__qa_backup`, `scripts/scratch`, `package-lock.json` u otros residuos locales
 - [ ] `dist/server.js` existe después de la compilación
-- [ ] Humo de tiempo de ejecución empaquetado local opcional: `npm run dev:candidate -- validate` después de que `npm run dev:candidate -- build` inicie el tarball empaquetado en un `DATA_DIR` aislado y verifique `/api/health` + `/v1/models` (consulte [Contribution Golden Path](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) ).
+- [ ] Humo de tiempo de ejecución empaquetado local opcional: `npm run dev:candidate -- validate` después de que `npm run dev:candidate -- build` inicie el tarball empaquetado en un `DATA_DIR` aislado y verifique `/api/health` + `/v1/models` (consulte [Contribution Golden Path](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
 
 ### Etiquetado y liberación
 
@@ -251,6 +251,7 @@ Haga NOT ejecute `npm run build` seguido de un `npm run build:cli` separado para
   - Abre la versión GitHub con el cuerpo del registro de cambios.
   - Adjunta instaladores Electron (si están construidos)
 - [ ] O manualmente:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

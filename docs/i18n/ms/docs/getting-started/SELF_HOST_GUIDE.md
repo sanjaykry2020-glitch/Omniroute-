@@ -6,11 +6,13 @@
 
 > **TL;DR** — tiga arahan, satu titik akhir tempatan, sifar yuran bulanan. Tiada pengebilan SaaS, tiada pengasingan berbilang penyewa, tiada lompat pemprosesan segera yang dihoskan. Gesaan anda terus kepada pembekal yang anda pilih.
 
+<!-- -->
+
 > **Nota versi:** aliran ini terpakai dari** v3.8.51** pada. Dua fail yang digunakannya (`docker-compose.selfhost.yml` dan `.env.selfhost.example`) tiada dalam v3.8.50 atau mana-mana teg terdahulu. Pada v3.8.50, gunakan [aliran `docker run` bekas tunggal dalam Panduan Docker](../guides/DOCKER_GUIDE.md#quick-run).
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env      # then edit the 2 lines marked "EDIT ME"
@@ -47,11 +49,11 @@ Tiada binaan alat binaan, tiada Nod, tiada klon git diperlukan: anda memuat turu
 
 ## Langkah 1 — Konfigurasikan (1 min)
 
-Muat turun dua fail hos sendiri ke dalam direktori kosong, disematkan pada teg keluaran dan buat `.env` anda daripada templat:
+Muat turun dua fail hos sendiri ke dalam direktori kosong dan buat `.env` anda daripada templat. Cawangan `main` memegang keluaran terkini:
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env
@@ -84,7 +86,7 @@ Pembolehubah lain (`DASHBOARD_PORT`, `API_PORT`, `LIVE_WS_PORT`, `OMNIROUTE_MEMO
 docker compose -f docker-compose.selfhost.yml up -d
 ```
 
-Tarik `cheaperinference/omniroute:latest` ( AMD64 + ARM64 berbilang lengkungan, ~ 530 MB dimampatkan) dan `redis:8.8.5-alpine`, mulakan kedua-duanya dan tunggu Redis sihat sebelum apl but.
+Tarik `cheaperinference/omniroute:latest` ( AMD64 + ARM64 berbilang lengkungan, ~ 530 MB dimampatkan) dan `redis:8.8.6-alpine`, mulakan kedua-duanya dan tunggu Redis sihat sebelum apl but.
 
 ### Langkah 3 — Sahkan (30 s)
 
@@ -183,16 +185,22 @@ Untuk TLS / domain, jalankan Caddy atau Traefik di hadapan dan tinggalkan `APP_B
 ## Data, sandaran dan tetapan semula
 
 - **Dir** : `./data` (dilekapkan pada `/app/data`). Semua SQLite DBs, migrasi, jejak audit dan kunci pembekal yang disulitkan tinggal di sini.
-- **Sandaran** : sandaran automatik SQLite dihidupkan secara lalai (`DISABLE_SQLITE_AUTO_BACKUP` dinyahsetkan → didayakan). Untuk syot kilat manual:
+- **Sandaran** : sandaran automatik SQLite dihidupkan secara lalai (`DISABLE_SQLITE_AUTO_BACKUP` tidak ditetapkan → didayakan). Untuk syot kilat manual:
+
   ```bash
   ./bin/snapshot-data.sh
   ```
+
   Pulihkan dengan `./bin/restore-data.sh`.
+
 - **Tetapkan semula kata laluan papan pemuka** :
+
   ```bash
   docker exec -it omniroute node bin/reset-password.mjs
   ```
+
 - **Tetapkan semula dasar** (routing/failover/quota kepada lalai kilang):
+
   ```bash
   docker exec -it omniroute node bin/restore-policies.sh
   ```
@@ -204,7 +212,7 @@ Untuk TLS / domain, jalankan Caddy atau Traefik di hadapan dan tinggalkan `APP_B
 <details>
 <summary><code>cp: cannot stat '.env.selfhost.example': No such file or directory</code></summary>
 
-Fail hos sendiri tiada dalam direktori semasa anda. Muat turunnya dahulu (lihat [Langkah 1](#step-1--configure-1-min) ); ia dihantar dari v3.8.51 pada, jadi URLs yang disematkan tag tidak wujud untuk v3.8.50 atau lebih awal. Pada v3.8.50 gunakan [aliran `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
+Fail hos sendiri tiada dalam direktori semasa anda. Muat turunnya dahulu (lihat [Langkah 1](#step-1--configure-1-min) ). Ia adalah untuk v3.8.51 dan lebih baru. Pada v3.8.50 gunakan [aliran `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
 </details>
 
 <details>
@@ -216,7 +224,7 @@ Fail itu dibaca oleh pemasangan npm CLI sahaja. Aliran Docker membaca `.env` di 
 <details>
 <summary><code>docker compose up</code> hanya bermula Redis</summary>
 
-Anda menjalankan** penuh** `docker-compose.yml`, yang perkhidmatan aplnya berpagar profil. Untuk laluan satu arahan gunakan fail hos kendiri:
+Anda menjalankan** penuh** `docker-compose.yml`, yang perkhidmatan aplikasinya berpagar profil. Untuk laluan satu arahan gunakan fail hos kendiri:
 
 ```bash
 docker compose -f docker-compose.selfhost.yml up -d

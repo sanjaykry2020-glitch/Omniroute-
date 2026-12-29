@@ -157,7 +157,7 @@ Husky hooks อยู่ใน `.husky/` และทำงานโดยอั
 
 **ขอบเขตที่ถูกต้อง:** `db`, `sse`, `oauth`, `dashboard`, `api`, `cli`, `docker`, `ci`, `mcp`, `a2a`, `memory`, `skills`, `cloud-agent`, `guardrails`, `compression`, `auto-combo`, `resilience`, `providers`, `executors`, `translator`, `domain`, `authz`
 
-การเปลี่ยนแปลงที่ไม่สมบูรณ์: เพิ่มส่วนท้ายของ `BREAKING CHANGE:` หรือ `!` หลังขอบเขต (เช่น `feat(api)!: drop /v0`)
+การเปลี่ยนแปลงที่ไม่สมบูรณ์: เพิ่มส่วนท้าย `BREAKING CHANGE:` หรือ `!` หลังขอบเขต (เช่น `feat(api)!: drop /v0`)
 
 ### เอกสารประกอบ
 
@@ -168,7 +168,7 @@ Husky hooks อยู่ใน `.husky/` และทำงานโดยอั
 - [ ] `docs/architecture/ARCHITECTURE.md` ตรวจสอบแล้วสำหรับการดริฟท์ storage/runtime
 - [ ] `docs/guides/TROUBLESHOOTING.md` ได้รับการตรวจสอบสำหรับ env var และดริฟท์การปฏิบัติงาน
 - [ ] หาก `.env.example` เปลี่ยนไป: อัปเดต `docs/reference/ENVIRONMENT.md` แล้ว
-- [ ] หากคุณสมบัติใหม่มี UI: `docs/guides/USER_GUIDE.md` กล่าวถึง
+- [ ] หากฟีเจอร์ใหม่มี UI: `docs/guides/USER_GUIDE.md` กล่าวถึง
 - [ ] หากฟีเจอร์ใหม่มี API: `docs/reference/API_REFERENCE.md` + `docs/openapi.yaml` อัปเดตแล้ว
 - [ ] หากคุณลักษณะใหม่เป็นโมดูล: มี `docs/<MODULE>.md` เฉพาะอยู่
 - [ ] หากทำลายการเปลี่ยนแปลง: `docs/guides/TROUBLESHOOTING.md` มีบันทึกการย้ายข้อมูล
@@ -197,7 +197,7 @@ Husky hooks อยู่ใน `.husky/` และทำงานโดยอั
   - [ ] ผู้ให้บริการทั้งหมดมีช่องที่ต้องกรอก (`id`, `label`, `kind` ฯลฯ)
   - [ ] `freeNote` มีไว้สำหรับผู้ให้บริการฟรีรายใหม่
   - [ ] ผู้ให้บริการ OAuth ได้ลงทะเบียน `oauthConfig` ใน `src/lib/oauth/constants/oauth.ts` แล้ว
-- [ ] หากมีการเพิ่มผู้ให้บริการใหม่: ผู้ดำเนินการที่เกี่ยวข้องใน `open-sse/executors/`
+- [ ] หากเพิ่มผู้ให้บริการใหม่: ผู้ดำเนินการที่เกี่ยวข้องใน `open-sse/executors/`
 - [ ] หากไม่ใช่รูปแบบ OpenAI: ตัวแปลใน `open-sse/translator/`
 - [ ] รุ่นที่ลงทะเบียนใน `open-sse/config/providerRegistry.ts`
 - [ ] การทดสอบหน่วยใน `tests/unit/` ครอบคลุมการจำแนกประเภทและการกำหนดเส้นทางของผู้ให้บริการ
@@ -216,15 +216,15 @@ Husky hooks อยู่ใน `.husky/` และทำงานโดยอั
 
 พื้นที่เก็บข้อมูลใช้ไดเร็กทอรีเอาต์พุตที่แตกต่างกันสามไดเร็กทอรี — ไม่เคยปะปนกัน:
 
-| ไดเรกทอรี | วัตถุประสงค์                                          | ติดตาม?          |
-| --------- | ----------------------------------------------------- | ---------------- |
-| `src/`    | แหล่งที่มาของแอปพลิเคชัน (TypeScript / TSX)           | ใช่              |
-| `.build/` | สร้างตัวกลาง — เอาต์พุต `next build` (`distDir`)      | ไม่ (gitignored) |
+| ไดเรกทอรี  | วัตถุประสงค์                                       | ติดตาม?          |
+| --------- | ----------------------------------------------- | --------------- |
+| `src/`    | แหล่งที่มาของแอปพลิเคชัน (TypeScript / TSX)          | ใช่              |
+| `.build/` | สร้างตัวกลาง — เอาต์พุต `next build` (`distDir`)    | ไม่ (gitignored) |
 | `dist/`   | มัด npm ที่จัดส่งได้ — ประกอบโดย `assembleStandalone` | ไม่ (gitignored) |
 
 > **หมายเหตุผู้ประกอบการ:** ไดเร็กทอรีรูปภาพ VPS ระยะไกลยังคงอยู่ `/usr/lib/node_modules/omniroute/app/` เท่านั้น** ใน repo** ย้ายเอาต์พุตบิลด์แล้ว (`app/` → `dist/`) การปรับใช้ทักษะ rsync เนื้อหา `dist/` ใน `app/` dir — ระยะไกล ไม่จำเป็นต้องเปลี่ยนเส้นทาง VPS
 
-**โฟลว์บิวด์เดียว:**
+**โฟลว์บิวด์เดี่ยว:**
 
 ```
 npm run build:release
@@ -251,6 +251,7 @@ npm run build:release
   - เปิด GitHub Release พร้อมเนื้อหาการเปลี่ยนแปลง
   - แนบตัวติดตั้ง Electron (ถ้าสร้าง)
 - [ ] หรือด้วยตนเอง:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

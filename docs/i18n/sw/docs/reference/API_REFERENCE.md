@@ -93,7 +93,11 @@ Ubora wa muundo unaporipoti muundo usiojulikana, OmniRoute hurejesha HTTP `404` 
 
 > **Wakati `X-OmniRoute-Decision` inakosekana:** ombi la kutiririsha ambalo halina jibu baada ya sekunde 1 (sek 15 kwa watoa huduma wengine wa polepole, na kwa Msimbo wa Claude kwenye `/v1/messages`) hupata fremu zake `200` na keepalive kabla ya majibu ya mkondo wa juu, kwa hivyo vichwa vinavyoelezea njia haviwezi kutumwa tena. Hali hiyo hiyo inatumika kwa ombi lisilo la kutiririsha ambalo linasubiri kwa muda mrefu zaidi ya `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, ambalo limezimwa kwa chaguo-msingi. `X-OmniRoute-Version` inatumwa katika visa vyote viwili.
 
+<!-- -->
+
 > **Jaribio la kurekebisha:** OmniRoute inaposhusha `reasoning_effort` kwa shabaha ya Claude (`max` au `xhigh` hadi `high` kwenye kielelezo bila hiyo, `minimal` hadi `none`, kumaanisha kutofikiri), jibu hubeba `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Kijajuu hakipo wakati juhudi zinawekwa kama ilivyoulizwa.
+
+<!-- -->
 
 > Kumbuka ya Nginx: ikiwa unategemea vichwa vya chini (kwa mfano `x_session_id`), wezesha `underscores_in_headers on;`.
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Mahali pa kupata kitambulisho.** Fungua ukurasa wa mtoa huduma kwenye dashibodi (** Dashibodi → Watoa huduma → <provider>** ) na ubofye chipu ya kitambulisho cha `xxxxxxxx…` kwenye safu ya unganisho — inakili kitambulisho kamili cha unganisho.
-- **Ambayo maombi yaheshimu.** Maombi ya muundo mmoja (`provider/model`) kwenye `/v1/chat/completions`, `/v1/messages` na `/v1/responses`. Mchanganyiko hupuuza kichwa: bandika akaunti kwa kila hatua ya mseto kupitia muunganisho wa hatua yenyewe badala yake.
+- **Ambayo maombi yaheshimu.** Maombi ya muundo mmoja (`provider/model`) kwenye `/v1/chat/completions`, `/v1/messages` na `/v1/responses`. Mchanganyiko hupuuza kichwa: bandika akaunti kwa kila hatua ya mseto kupitia muunganisho wa hatua yenyewe badala yake. `/v1/audio/transcriptions` pia inaiheshimu kwa maombi ya muundo mmoja, isipokuwa kwamba muunganisho uliobandikwa kwenye ubaridi hautoi pini.
 - **Pini ni kali, sio upendeleo.** Muunganisho uliobandikwa hutumiwa pekee. Kutofaulu ndani ya ombi hurekodi hali ya kupoa kwa akaunti lakini kunafanya hivyo** sivyo** zungusha hadi akaunti ya ndugu ya mtoa huduma sawa.
 - **Cooldown na upendeleo kutolewa pin.** Wakati muunganisho uliobandikwa unapunguza kasi, umeisha kiasi au umezuiwa na sera ya kiasi, maombi ya baadaye yanarejeshwa kwa miunganisho mingine ya mtoa huduma, kama vile trafiki ambayo haijabandikwa.
 - **Vitambulisho visivyojulikana au vilivyozimwa havikufaulu.** Kitambulisho ambacho hakipo kwenye hifadhi inayotumika ya mtoa huduma (kilichofutwa, kimezimwa, au mali ya mtoa huduma mwingine) hakiachi akaunti yoyote inayostahiki, kwa hivyo ombi litashindikana badala ya kuelekeza kimyakimya mahali pengine.
@@ -141,7 +145,11 @@ Chanzo: `src/sse/handlers/chat.ts` (kichwa kilisomwa), `src/sse/services/auth.ts
 
 > **Sehemu za ombi zimeacha:** 400/422 ya juu inapokataa sehemu za ombi na OmniRoute kujaribu tena bila hizo, jibu hubeba `X-OmniRoute-Dropped-Fields` na majina ya sehemu yaliyodondoshwa, yaliyotenganishwa kwa koma na kupangwa (kwa mfano `seed, service_tier`; sehemu za kila ujumbe soma `messages.*.<name>`). Inaorodhesha majina pekee, haijawahi kuthamini, na haipo wakati hakuna kitu kilichoangushwa. Majibu ya kutiririsha na yasiyo ya kutiririsha yote yanabeba.
 
+<!-- -->
+
 > **Gharama ya vichwa vya telemetry:** majibu ya mafanikio yasiyo ya kutiririsha pia yana seti ya `X-OmniRoute-*` ya gharama ya telemetry — `X-OmniRoute-Response-Cost` (USD, desimali 10 zisizohamishika; `0.0000000000` kwa free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit`, na `X-OmniRoute-Fallback-Attempts` ( > 0) `X-OmniRoute-Version` `X-OmniRoute-Request-Id` Haya yanatolewa na kukamilika kwa mazungumzo, `/v1/responses`, `/v1/messages`,** na miisho ya vyombo vya habari** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations`, na `/v1/moderations` ( kila mara hugharimu `0`). Gharama ya media inakokotolewa kwa kila mtindo (kwa kila picha, kwa sekunde, kwa kila herufi, kwa kitengo cha utafutaji) wakati bei inapatikana, vinginevyo `0` (kushindwa kufunguliwa).
+
+<!-- -->
 
 > **Semantiki za gharama zilizopigwa kache:** kwenye kache ya semantic HIT (`X-OmniRoute-Cache-Hit: true`) hakuna simu ya juu ya mkondo inayopigwa, kwa hivyo `X-OmniRoute-Response-Cost` ni `0.0000000000` (** ya kuongezeka** gharama ya kutumikia hit). Gharama ya original/would-have-been imeripotiwa tofauti katika `X-OmniRoute-Cost-Saved`. Watumiaji wa bili wanapaswa kujumlisha `X-OmniRoute-Response-Cost` (vipigo havigharimu chochote); uchanganuzi wa akiba unaweza kujumlisha `X-OmniRoute-Cost-Saved`.
 
@@ -708,7 +716,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Weka upya nodi za watoa huduma:** `POST /v1/rerank` pia huelekeza kwa nodi za watoa huduma zinazolingana na OpenAI (oMLX, vLLM, Infinity, TEI nyuma ya lango, ...) zinazoshughulikiwa kama `<node-prefix>/<model>`. Nodi za Loopback (`localhost`, `127.0.0.1`, `172.16.0.0/12`) hustahiki kila wakati, na vile vile majina ya wapangishi ambayo opereta huorodhesha katika `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (km jina la huduma Docker/Compose kama vile `http://reranker:8080/v1`; haya huitwa moja kwa moja, kamwe kupitia `HTTP(S)_PROXY` au seva mbadala ya muunganisho iliyobandikwa). Nodi kwenye seva pangishi nyingine yoyote — a LAN box au Tailscale peer — zinastahiki tu wakati opereta atawasha kipengele cha bendera `RERANK_REMOTE_PROVIDER_NODES`** na** msingi wa nodi URL hupitisha sera ya URL zinazotoka kwa mtoaji (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Hatua ya kurekebisha injini ya kumbukumbu huita njia hii juu ya kurudi nyuma, kwa hivyo sheria hiyo hiyo inatawala `rerankProviderModel` katika mipangilio ya Kumbukumbu.
 >
-> **Maumbo ya seva ya ndani:** nodi inaitwa `<base>/v1/rerank` na, mnamo 404, kwa `<base>/rerank` (Infinity, TEI). Sehemu ya juu ya mkondo hubeba tahajia Cohere/OpenAI (`documents`, `return_documents`) na tahajia TEI (`texts`, `return_text`), na jibu la juu la mkondo linarekebishwa kwa bahasha Cohere : TEI's bare `[{index, score, text}]`, `{results: [{index, score}]}` kutoka lango nyembamba, na Voyage-style back to `{data: [...]}` na mpangilio wa `{results: [{index, relevance_score, document?}]}` kwa mteja. `top_n`.
+> **Local server shapes:** the node is called at `<base>/v1/rerank` and, on 404, at `<base>/rerank` (Infinity, TEI). A base URL whose path already ends in `/rerank` or `/reranks` is called as-is — appending `/v1/rerank` there would produce a doubled path (`…/v1/reranks/v1/rerank`) that 404s. The upstream body carries both the Cohere/OpenAI spelling (`documents`, `return_documents`) and the TEI spelling (`texts`, `return_text`), and the upstream response is normalized to the Cohere envelope: TEI's bare `[{index, score, text}]`, `{results: [{index, score}]}` from thin gateways, and Voyage-style `{data: [...]}` all come back to the client as `{results: [{index, relevance_score, document?}]}`, sorted by score and capped at `top_n`.
+
+<!-- -->
 
 > **Ugunduzi wa nodi za mtoaji:** mifano kwenye nodi ya mtoaji inayoendana na OpenAI inaonekana katika `GET /v1/models` chini ya kiambishi awali cha nodi. Safu mlalo ambazo hazina metadata ya mwisho (kawaida kwa uorodheshaji wa `/v1/models` wa ndani) hurithi nodi ya `apiType`, kwa hivyo miundo ya nodi `embeddings` ni `type: "embedding"` na miundo ya nodi ya `rerank` ni `type: "rerank"` badala ya kughairi kupiga gumzo; `supportedEndpoints` dhahiri kwenye safu mlalo iliyosawazishwa au iliyoongezwa kwa mikono bado inachukua nafasi ya kwanza.
 
@@ -1533,27 +1543,13 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Nakili faili za sauti kwa kutumia mtoa huduma yeyote wa STT aliyesanidiwa. Sehemu ya kwanza ya njia
-huchagua mtoa huduma asilia (`openai/…`, `deepgram/…`). Milango inayotoa tena modeli ya
-muuzaji mwingine hutumia kitambulisho kilichohitimu
-(`openrouter/deepgram/nova-3`).
+Nakili faili za sauti kwa kutumia mtoa huduma yeyote wa STT aliyesanidiwa. Sehemu ya njia ya kwanza huchagua mtoaji asili (`openai/…`, `deepgram/…`). Lango ambalo husafirisha tena mfano wa muuzaji mwingine hutumia kitambulisho kilichohitimu (`openrouter/deepgram/nova-3`).
 
-Chagua **Codex Transcribe (OAuth)** katika kichupo cha **Hotuba hadi Maandishi**, au tuma
-`model=cx/transcribe` (`codex/transcribe` pia hufanya kazi). OmniRoute hutumia tena muunganisho
-uliopo wa Codex OAuth na kutuma rekodi kwenye endpoint ya ndani ya unukuzi ya ChatGPT.
+Chagua**Codex Nakili (OAuth)** katika** Hotuba kwa Maandishi** tab, au tuma `model=cx/transcribe` (`codex/transcribe` pia inafanya kazi). OmniRoute hutumia tena muunganisho uliopo Codex OAuth na kutuma rekodi kwenye sehemu ya mwisho ya unukuzi wa ChatGPT.
 
-> **Endpoint isiyo rasmi.** Hii si API ya OpenAI iliyoandikwa kwenye nyaraka. Sauti hutumwa kwa
-> OpenAI chini ya akaunti ya Codex OAuth (kupitia proksi iliyosanidiwa ya muunganisho), na
-> endpoint inaweza kubadilika au kuacha kufanya kazi bila taarifa. Hutumika kwa hiari kupitia modeli pekee:
-> `cx/transcribe` haichaguliwi kiotomatiki kamwe. Itumie tu kwa sauti ambayo umeidhinishwa
-> kuituma kwa OpenAI.
+> **Mwisho usio rasmi.** Hii sio OpenAI API iliyoandikwa. Sauti hutumwa kwa OpenAI chini ya akaunti ya Codex OAuth (kupitia seva mbadala iliyosanidiwa ya muunganisho), na sehemu ya mwisho inaweza kubadilika au kuacha kufanya kazi bila taarifa. Ni kuchagua kuingia kwa mtindo pekee: `cx/transcribe` haichaguliwi kiotomatiki. Itumie tu kwa sauti uliyoidhinishwa kutuma kwa OpenAI.
 
-Modeli hii inakubali `file` ya multipart yenye ukubwa wa hadi MiB 25 na muda wa sekunde 120. `response_format`
-ya hiari ni `json` (chaguomsingi, ikiwa na sehemu ya `text`) au `text`. Lugha,
-vidokezo, mihuri ya muda na miundo ya manukuu havitumiki. FFmpeg hubadilisha
-sauti ndani ya mashine kuwa WAV ya mono 16 kHz PCM16. FFmpeg lazima iwe kwenye `PATH`: picha chaguomsingi ya Docker
-haiijumuishi, kwa hivyo jenga kwa `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`.
-Bila FFmpeg ombi litashindikana kwa 503.
+Muundo huu unakubali `file` za sehemu nyingi hadi MiB 25 na sekunde 120. `response_format` ya hiari ni `json` (chaguo-msingi, yenye sehemu ya `text` ) au `text`. Lugha, vidokezo, mihuri ya muda na umbizo la manukuu hayatumiki. FFmpeg hubadilisha sauti ndani ya nchi hadi mono 16 kHz PCM16 WAV. FFmpeg lazima iwe kwenye `PATH`: picha chaguo-msingi Docker haijumuishi, kwa hivyo jenga na `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Bila FFmpeg ombi linashindwa na 503.
 
 **Ombi:**
 
@@ -1561,7 +1557,7 @@ Bila FFmpeg ombi litashindikana kwa 503.
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
 **Jibu:**
@@ -1569,26 +1565,17 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Mifano ya vitambulisho vya modeli:** `openai/whisper-1` (inahitaji ufunguo wa OpenAI),
-`openrouter/deepgram/nova-3` (inahitaji ufunguo wa OpenRouter),
-`deepgram/nova-3` (inahitaji ufunguo asilia wa Deepgram). Ombi la
-`deepgram/nova-3` lisilo na kiambishi halitumii OpenRouter.
+**Vitambulisho vya mfano:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Kiambishi awali huchagua mtoaji. Wakati mtoaji huyo hana ufunguo, ombi huenda kwa mtoa huduma wa kwanza aliyeunganishwa ambaye anaorodhesha modeli sawa na kwamba ufunguo wako API hauzui, kwa hivyo `deepgram/nova-3` hupitia OpenRouter ikiwa ni OpenRouter pekee inayo ufunguo. Sauti ya mtoa huduma maalum hukaa na mtoa huduma huyo.
 
 **Miundo inayotumika:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** unukuzi wa hali ya faili kupitia WebSocket ya Gemini Live
-(inahitaji ufunguo wa API wa Gemini). Upakiaji hubadilishwa kuwa PCM ya mono 16 kHz kwa `ffmpeg`
-(lazima iwe kwenye `PATH`, isipokuwa faili tayari ni WAV ya PCM ya mono 16 kHz), hutumwa kwa mtiririko kwenye kipindi na
-maandishi yaliyokamilishwa hurudishwa kama `{ "text": "..." }`. Sehemu za fomu za `language` na `prompt` za hiari
-hutumwa mbele. Vikomo: upakiaji unaozidi MiB 25 au sauti iliyotambuliwa yenye muda unaozidi dakika 10 hujibu
-`413`; ubadilishaji unaochukua zaidi ya sekunde 60 hukatishwa na kujibu `504`. Ufunguo wa API hutumwa
-kwenye kichwa cha `x-goog-api-key` pekee, kamwe si kwenye URL ya WebSocket.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** tumia umbizo la `json` na `gpt-transcribe`. Inachukua mashamba ya fomu ya `languages[]` na `keywords[]` mara kwa mara; `language` moja inatumwa kama `languages[]`. Kwa mihuri ya muda, `verbose_json`, `srt` au `vtt`, tumia `whisper-1`, ambayo OpenAI huzima mnamo 2027-02-26 pamoja na `/v1/audio/translations`.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** unukuzi wa hali ya faili juu ya Gemini Live WebSocket (inahitaji kitufe cha Gemini API ). Upakiaji unabadilishwa hadi 16 kHz mono PCM kwa `ffmpeg` (lazima iwe kwenye `PATH`, isipokuwa faili tayari ni 16 kHz mono PCM WAV), inayotiririshwa hadi kwenye kipindi na maandishi yaliyokamilishwa yanarudishwa kama `{ "text": "..." }`. Sehemu za hiari za `language` na `prompt` hutumwa mbele. Vikomo: upakiaji zaidi ya MiB 25 au sauti iliyosimbuliwa yenye urefu wa zaidi ya dakika 10 hujibu `413`; ubadilishaji unaochukua muda mrefu zaidi ya s60 huuawa na hujibu `504`. Kitufe API kinatumwa kwa kichwa cha `x-goog-api-key` pekee, kamwe katika WebSocket URL.
 
 ---
 
@@ -1688,7 +1675,9 @@ Content-Type: application/json
 }
 ```
 
-> **Vidokezo vya schema** (`setBudgetSchema`): `apiKeyId` inahitajika; angalau moja ya `dailyLimitUsd`, `weeklyLimitUsd`, au `monthlyLimitUsd` lazima iwe kubwa kuliko sufuri. Sehemu za hiari: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Umbo la `{keyId, limit, period}` urithi hurejesha `400 Bad Request`.
+> **Vidokezo vya Schema** (`setBudgetSchema`): `apiKeyId` inahitajika; angalau moja ya `dailyLimitUsd`, `weeklyLimitUsd`, au `monthlyLimitUsd` lazima iwe kubwa kuliko sufuri. Sehemu za hiari: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Umbo la `{keyId, limit, period}` urithi hurejesha `400 Bad Request`.
+
+<!-- -->
 
 > Kila kikomo kilicho juu ya sufuri hutekelezwa kwa kipindi chake (siku, wiki kuanzia Jumatatu, mwezi wa kalenda; UTC, hubadilishwa na `resetTime`). `resetInterval` huchagua kipindi ambacho muhtasari na ripoti ya onyo. Sheria moja ya zamani bado inatumika juu: wakati `resetInterval` ni `weekly` au `monthly` na kikomo cha kipindi hicho ni sifuri, `dailyLimitUsd` pia inaangaliwa dhidi ya matumizi ya kipindi chote. `Retry-After` ya ombi lililokataliwa ni kuweka upya kikomo kinachokataa; wakati kadhaa kufanya, karibuni.
 
@@ -2215,38 +2204,40 @@ Dhibiti akiba ya kisemantiki na akiba ya kufikiri.
 
 ## Mfumo wa Kumbukumbu
 
-Dhibiti kumbukumbu endelevu (FTS5 + embeddings za vekta).
+Dhibiti kumbukumbu inayoendelea ( upachikaji wa vekta FTS5 + ).
 
-| Method | Path               | Description                                                                    |
-| ------ | ------------------ | ------------------------------------------------------------------------------ |
-| GET    | `/api/memory`      | Orodhesha maingizo ya kumbukumbu (chuja kwa upeo, aina, query ya utafutaji)    |
-| POST   | `/api/memory`      | Unda ingizo jipya la kumbukumbu — mwili: `{scope, type, content, metadata?}`   |
-| GET    | `/api/memory/[id]` | Pata ingizo mahususi la kumbukumbu                                             |
-| PUT    | `/api/memory/[id]` | Sasisha ingizo la kumbukumbu                                                   |
-| DELETE | `/api/memory/[id]` | Futa ingizo la kumbukumbu                                                      |
-| GET    | `/api/memory?q=`   | Tafuta kumbukumbu (FTS5 + vekta) — takwimu zinajumuishwa katika jibu hilo hilo |
+| Mbinu  | Njia               | Maelezo                                                                            |
+| ------ | ------------------ | ---------------------------------------------------------------------------------- |
+| GET    | `/api/memory`      | Orodhesha maingizo ya kumbukumbu (chuja kwa upeo, aina, hoja ya utafutaji)         |
+| POST   | `/api/memory`      | Unda ingizo jipya — body: `{scope, type, content, metadata?}`                      |
+| GET    | `/api/memory/[id]` | Pata ingizo maalum la kumbukumbu                                                   |
+| PUT    | `/api/memory/[id]` | Sasisha ingizo la kumbukumbu                                                       |
+| DELETE | `/api/memory/[id]` | Futa ingizo la kumbukumbu                                                          |
+| GET    | `/api/memory?q=`   | Kumbukumbu ya utafutaji (FTS5 + vekta) takwimu za — zimejumuishwa katika jibu sawa |
 
-**Uthibitishaji:** Inahitaji kipindi cha usimamizi au ufunguo wa API wenye upeo wa usimamizi.
+**Uthibitishaji:** Inahitaji kipindi cha usimamizi au ufunguo API wenye upeo wa usimamizi.
 
 ---
 
-## Webhooks
+<a id="webhooks-1"></a>
 
-Dhibiti usajili wa Webhooks kwa matukio.
+## Usajili na usafirishaji wa Webhook
 
-| Method | Path                            | Description                                                                     |
-| ------ | ------------------------------- | ------------------------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | Orodhesha usajili wote wa Webhooks                                              |
-| POST   | `/api/webhooks`                 | Unda usajili wa Webhook — mwili: `{url, events[], secret?, active?}`            |
-| GET    | `/api/webhooks/[id]`            | Pata usajili mahususi wa Webhook                                                |
-| PUT    | `/api/webhooks/[id]`            | Sasisha usajili wa Webhook                                                      |
-| DELETE | `/api/webhooks/[id]`            | Futa usajili wa Webhook                                                         |
-| GET    | `/api/webhooks/[id]/deliveries` | Orodhesha historia ya uwasilishaji kwa Webhook (kumbukumbu ya mafanikio/makosa) |
-| POST   | `/api/webhooks/[id]/test`       | Tuma tukio la majaribio kwa Webhook                                             |
+Dhibiti usajili wa webhook kwa matukio.
 
-**Uthibitishaji:** Inahitaji kipindi cha usimamizi.
+| Mbinu  | Njia                            | Maelezo                                                                 |
+| ------ | ------------------------------- | ----------------------------------------------------------------------- |
+| GET    | `/api/webhooks`                 | Orodhesha usajili wote wa mtandao                                       |
+| POST   | `/api/webhooks`                 | Unda muundo — wa usajili wa wavuti: `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | Pata usajili maalum wa mtandao                                          |
+| PUT    | `/api/webhooks/[id]`            | Sasisha usajili wa wavuti                                               |
+| DELETE | `/api/webhooks/[id]`            | Futa usajili wa mtandao                                                 |
+| GET    | `/api/webhooks/[id]/deliveries` | Orodhesha historia ya uwasilishaji kwa webhook ( logi success/failure ) |
+| POST   | `/api/webhooks/[id]/test`       | Tuma tukio la jaribio kwa mtandao                                       |
 
-Tazama [Mfumo wa Webhooks](../frameworks/WEBHOOKS.md) kwa aina kamili za matukio.
+**Uthibitishaji:** Inahitaji kikao cha usimamizi.
+
+Tazama [Mfumo wa Webhooks](../frameworks/WEBHOOKS.md) kwa aina kamili za hafla.
 
 ---
 

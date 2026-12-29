@@ -4,184 +4,184 @@
 
 ---
 
-Furnizorii Web Cookie permit OmniRoute să utilizeze un serviciu AI prin sesiunea existentă din browser, în locul unei chei API. Aceștia sunt utili atunci când aveți deja acces la un serviciu prin site-ul său web și doriți ca OmniRoute să utilizeze aceeași sesiune autentificată.
+Furnizorii de cookie-uri web permit OmniRoute să utilizeze un serviciu AI prin sesiunea de browser existentă în loc de o cheie API. Sunt utile atunci când aveți deja acces la un serviciu prin intermediul site-ului său web și doriți ca OmniRoute să folosească aceeași sesiune autentificată.
 
-Spre deosebire de furnizorii bazați pe chei API, furnizorii Web Cookie se autentifică folosind datele de autentificare pe care browserul le trimite site-ului web.
+Spre deosebire de furnizorii de chei API, furnizorii de cookie-uri web se autentifică folosind acreditările pe care browserul dvs. le trimite către site-ul web.
 
 ---
 
-# Înainte de a începe
+## Înainte de a începe
 
-> **Important:** Copiați întotdeauna datele de autentificare dintr-o **solicitare de rețea activă**, **nu** din spațiul de stocare pentru cookie-uri al browserului.
+> **Important:** Copiați întotdeauna acreditările de la a** cerere de rețea live** ,** nu** din stocarea cookie-urilor browserului dvs.
 
 Multe probleme de autentificare sunt cauzate de copierea cookie-urilor din locul greșit.
 
-## NU copiați din spațiul de stocare pentru cookie-uri
+### Faceți o copie NOT din Cookie Storage
 
-Majoritatea browserelor afișează cookie-urile stocate prin:
+Majoritatea browserelor expun cookie-urile stocate prin:
 
 ```
-Instrumente pentru dezvoltatori
-→ Aplicație (sau Stocare)
-→ Cookie-uri
+DevTools
+→ Application (or Storage)
+→ Cookies
 ```
 
 Deși aceste cookie-uri par corecte, ele pot fi:
 
-- învechite
-- incomplete
-- lipsite de cookie-uri trimise numai în solicitările autentificate
+- stătut
+- incomplet
+- cookie-uri lipsă trimise numai la solicitări autentificate
 
-Utilizarea acestor valori poate cauza erori de autentificare, chiar dacă ele par valide.
+Utilizarea acestor valori poate cauza erori de autentificare chiar dacă par valide.
 
-## Copiați dintr-o solicitare activă
+### Copiere dintr-o solicitare live
 
-În schimb, utilizați cookie-urile dintr-o solicitare efectuată cu succes:
+În schimb, utilizați cookie-urile dintr-o solicitare reușită:
 
 ```
-Instrumente pentru dezvoltatori
-→ Rețea
-→ Reîmprospătați pagina
-→ Deschideți o solicitare de chat sau de conversație
-→ Antetele solicitării
+DevTools
+→ Network
+→ Refresh the page
+→ Open a chat or conversation request
+→ Request Headers
 → Cookie
 ```
 
-Antetul de solicitare `Cookie` conține informațiile exacte de autentificare pe care browserul le-a utilizat cu succes.
+Antetul cererii `Cookie` conține informațiile exacte de autentificare pe care browserul dvs. le-a folosit cu succes.
 
-Pentru majoritatea furnizorilor Web Cookie, aceasta este valoarea care trebuie lipită în OmniRoute.
+Pentru majoritatea furnizorilor de cookie-uri web, aceasta este valoarea care ar trebui inserată în OmniRoute.
 
 ---
 
-# Configurare generală
+## Configurare generală
 
-Procesul de configurare este același pentru majoritatea furnizorilor Web Cookie.
+Procesul de configurare este același pentru majoritatea furnizorilor de cookie-uri web.
 
-1. Autentificați-vă pe site-ul web al furnizorului.
+1. Conectați-vă la site-ul web al furnizorului.
 2. Deschideți Instrumentele pentru dezvoltatori ale browserului.
-3. Deschideți fila **Rețea**.
+3. Deschideți** Reţea** fila.
 4. Reîmprospătați pagina.
-5. Deschideți o solicitare autentificată de chat sau de conversație.
-6. Copiați datele de autentificare necesare.
-7. Deschideți OmniRoute.
-8. Accesați **Furnizori → Adăugați un furnizor**.
-9. Selectați furnizorul Web Cookie.
-10. Lipiți datele de autentificare.
-11. Faceți clic pe **Testați conexiunea**.
+5. Deschideți o solicitare de chat sau conversație autentificată.
+6. Copiați acreditările de autentificare necesare.
+7. Deschide OmniRoute.
+8. Du-te la** Furnizori → Adaugă furnizor** .
+9. Selectați furnizorul dvs. de cookie-uri web.
+10. Lipiți acreditările.
+11. Clic** Testează conexiunea** .
 12. Salvați furnizorul.
 
-Datele de autentificare exacte necesare depind de furnizor.
+Acreditările exacte necesare depind de furnizor.
 
 ---
 
-# Formatele datelor de autentificare ale furnizorilor
+## Formate de acreditări ale furnizorului
 
-Diferite site-uri web stochează autentificarea în moduri diferite. Unele necesită numai cookie-uri, în timp ce altele pot necesita antete sau tokenuri suplimentare.
+Site-uri web diferite stochează autentificarea diferit. Unele necesită doar cookie-uri, în timp ce altele pot necesita antete sau simboluri suplimentare.
 
-| Furnizor                        | Formatul datelor de autentificare     | Ghidul furnizorului              |
-| ------------------------------- | ------------------------------------- | -------------------------------- |
-| Claude Web                      | Antetul complet Cookie al solicitării | `docs/providers/CLAUDE_WEB.md`   |
-| ChatGPT Web (Codex)             | Antetul Cookie complet                | `docs/providers/CHATGPT_WEB.md`  |
-| Gemini Web                      | _(de verificat)_                      |                                  |
-| Copilot Web                     | _(de verificat)_                      | `docs/providers/COPILOT-M365.md` |
-| Microsoft 365 Copilot (BizChat) | WS access_token + chathubPath         | `docs/providers/COPILOT-M365.md` |
-| Grok Web                        | _(de verificat)_                      |                                  |
-| ...                             | ...                                   | ...                              |
+| Furnizor                        | Format de acreditare              | Ghidul furnizorului              |
+| ------------------------------- | --------------------------------- | -------------------------------- |
+| Claude Web                      | Antetul complet al cererii cookie | `docs/providers/CLAUDE_WEB.md`   |
+| ChatGPT Web (Codex)             | Antet complet Cookie              | `docs/providers/CHATGPT_WEB.md`  |
+| Gemini Web                      | _(verifica)_                      |                                  |
+| Copilot Web                     | _(verifica)_                      | `docs/providers/COPILOT-M365.md` |
+| Microsoft 365 Copilot (BizChat) | WS access_token + chathubPath     | `docs/providers/COPILOT-M365.md` |
+| Grok Web                        | _(verifica)_                      |                                  |
+| ...                             | ...                               | ...                              |
 
-> Actualizați acest tabel pe măsură ce sunt adăugați noi furnizori Web Cookie sau furnizorii existenți își modifică cerințele de autentificare.
+> Actualizați acest tabel pe măsură ce sunt adăugați noi furnizori de cookie-uri web sau furnizorii existenți își modifică cerințele de autentificare.
 
-## NoTrack (notrack-web)
+### NoTrack (notrack-web)
 
-NoTrack ([notrack.ai](https://notrack.ai)) este o platformă gratuită de chat pentru consumatori, care nu necesită înregistrare — sesiunea este creată anonim la prima vizită și persistă prin intermediul a trei cookie-uri: `uid`, `si_usr_id` și `si_ses_id`. OmniRoute intermediază același endpoint `/api/dispatch` printr-un singur ID de model (`notrack-c`, alias `ntw`).
+NoTrack ( [notrack.ai](https://notrack.ai) ) este o platformă de chat gratuită pentru consumatori, fără a fi necesară înregistrarea — sesiunea este creată anonim la prima vizită și persistă prin intermediul a trei module cookie: `uid`, `si_usr_id` și `si_ses_id`. OmniRoute proxy același punct final `/api/dispatch` printr-un singur id de model (`notrack-c`, alias `ntw`).
 
-### Pași pentru conectare
+#### Pași de conectare
 
-1. Deschideți [notrack.ai](https://notrack.ai) în browser și permiteți setarea cookie-ului pentru sesiunea anonimă.
-2. Deschideți **Instrumente pentru dezvoltatori → Rețea**, reîmprospătați pagina și faceți clic pe orice solicitare `/api`.
-3. În **Antetele solicitării**, copiați valoarea completă a antetului `Cookie`.
-4. În OmniRoute, accesați **Furnizori → Adăugați un furnizor → NoTrack Web (Gratuit)**.
-5. Lipiți șirul cookie în câmpul `apiKey` și apăsați **Salvați**.
+1. Deschideți [notrack.ai](https://notrack.ai) în browser și lăsați cookie-ul de sesiune anonim să fie setat.
+2. Deschide**DevTools → Network** , reîmprospătați pagina și faceți clic pe orice solicitare `/api`.
+3. În** Antete de solicitare** , copiați valoarea completă a antetului `Cookie`.
+4. În OmniRoute, accesați** Furnizori → Adăugați furnizor → NoTrack Web (gratuit)** .
+5. Lipiți șirul cookie în câmpul `apiKey` și** Salva** .
 
-OmniRoute extrage `uid`, `si_usr_id` și `si_ses_id` din șirul lipit și reconstruiește un antet `Cookie` curat, care conține doar acele perechi — plus `nt_session` (tokenul `ntk_…` setat pentru conturile autentificate), atunci când este prezent. Dacă lipsește oricare dintre cele trei, șirul brut lipit este transmis fără modificări, astfel încât operatorii să poată experimenta cu formate alternative.
+OmniRoute extrage `uid`, `si_usr_id` și `si_ses_id` din șirul lipit și reconstruiește un antet `Cookie` curat cu doar acele perechi — plus `nt_session` (jetonul `ntk_…` setat pentru conturile conectate) atunci când este prezent. Dacă lipsește oricare dintre cele trei, șirul brut lipit este transmis neschimbat, astfel încât operatorii să poată experimenta forme alternative.
 
-### ID-uri de model
+#### Id-uri de model
 
-| ID model    | Nume afișat | Note                                                           |
-| ----------- | ----------- | -------------------------------------------------------------- |
-| `notrack-c` | NoTrack C   | Implicit — modelul de distribuire din amonte `C`.              |
-| `C`         | NoTrack C   | Alias pentru `notrack-c` (cod brut de distribuire din amonte). |
-| `notrack`   | NoTrack C   | Alias pentru `notrack-c`.                                      |
-| `ntw`       | NoTrack C   | Alias scurt pentru `notrack-c`.                                |
+| ID model    | Numele de afișare | Note                                                        |
+| ----------- | ----------------- | ----------------------------------------------------------- |
+| `notrack-c` | NoTrack C         | Implicit — modelul de expediere în amonte `C`.              |
+| `C`         | NoTrack C         | Alias pentru `notrack-c` (cod brut de expediere în amonte). |
+| `notrack`   | NoTrack C         | Alias pentru `notrack-c`.                                   |
+| `ntw`       | NoTrack C         | Alias scurt pentru `notrack-c`.                             |
 
-Toate cele patru ID-uri de model sunt mapate la același model de distribuire din amonte (`C`).
+Toate cele patru ID-uri de model sunt asociate cu același model de expediere în amonte (`C`).
 
-### Opțiuni pentru solicitare
+#### Opțiuni de solicitare
 
-Executorul acceptă următoarele câmpuri opționale în corpul solicitării:
+Executorul acceptă aceste câmpuri opționale pe corpul cererii:
 
-| Câmp din corp         | Valoare implicită | Scop                                                                                         |
-| --------------------- | ----------------- | -------------------------------------------------------------------------------------------- |
-| `notrack_mode`        | `usual`           | Mod de distribuire (șir în format liber; serviciul din amonte acceptă `usual`, …)            |
-| `notrack_max_turns`   | `6`               | Numărul de pași interni pe care serviciul din amonte îi poate efectua înainte de a răspunde. |
-| `notrack_chat_id`     | `null`            | Reluați un chat existent din amonte (omiteți pentru un chat nou).                            |
-| `notrack_attachments` | `[]`              | Matrice transmisă direct, cu descriptorii atașamentelor din amonte.                          |
-| `notrack_regenerate`  | `false`           | Setați la `true` pentru a solicita regenerarea răspunsului pentru pasul anterior.            |
+| Câmpul corporal       | Implicit | Scop                                                                              |
+| --------------------- | -------- | --------------------------------------------------------------------------------- |
+| `notrack_mode`        | `usual`  | Modul de expediere (șir de formă liberă; în amonte acceptă `usual`, …)            |
+| `notrack_max_turns`   | `6`      | Numărul de rotații interne pe care le poate face în amonte înainte de a răspunde. |
+| `notrack_chat_id`     | `null`   | Reluați un chat existent în amonte (omiteți pentru un chat nou).                  |
+| `notrack_attachments` | `[]`     | Matrice de trecere de descriptori de atașament în amonte.                         |
+| `notrack_regenerate`  | `false`  | Setați `true` să solicite un răspuns regenerat pentru rândul precedent.           |
 
-### Capabilități
+#### Capabilități
 
-- Completări de chat **cu streaming și fără streaming**.
-- **Apelarea instrumentelor** — setați `tools: [...]` în solicitare; executorul le serializează într-un contract de tip plic pentru apelarea instrumentelor și parsează răspunsurile modelului înapoi în formatul OpenAI `tool_calls`.
-- **`response_format`** — sunt acceptate `json_object` și `json_schema`. Executorul extrage primul obiect JSON din răspunsul modelului și îl convertește într-un șir înainte de a-l returna.
-- **Indiciu de raționament** — executorul emite un delta `reasoning` atunci când serviciul din amonte trimite un eveniment `thinking`.
+- **Streaming și non-streaming** finalizari de chat.
+- **Apelarea instrumentului** — set `tools: [...]` la cerere; executantul le serializează într-un contract plic de apel de instrumente și analizează răspunsurile modelului înapoi în OpenAI `tool_calls`.
+- **`response_format`** — `json_object` și `json_schema` sunt acceptate. Executorul extrage primul obiect JSON din răspunsul modelului și îl stringe înainte de a reveni.
+- **Sugestie de raționament** — executorul emite un `reasoning` delta atunci când upstream trimite un eveniment `thinking`.
 
-### Limitări
+#### Limitări
 
-- Serviciul din amonte impune cote de utilizare anonimă — atunci când acestea sunt depășite, executorul returnează o eroare 429 cu un mesaj ușor de înțeles.
-- Toate ID-urile de model sunt rezolvate la același model de distribuire din amonte; nu există posibilitatea de comutare între modele.
-- Executorul nu apelează endpointul `/api/chats` al serviciului din amonte, astfel încât istoricul chatului/sesiunile nu sunt gestionate automat. Utilizați `notrack_chat_id` pentru a relua un chat existent din amonte.
-
----
-
-# Ce pot și ce nu pot face furnizorii bazați pe cookie-uri web
-
-Furnizorii bazați pe cookie-uri web reutilizează interfața de chat a unui site web. Aceștia **nu** oferă aceleași capabilități ca API-urile oficiale.
-
-## Funcționalități acceptate
-
-- Autentificarea folosind sesiunea existentă din browser
-- Accesarea modelelor disponibile prin contul dvs.
-- Redarea în flux a răspunsurilor conversației
-- Nu este necesară nicio cheie API
-
-## Funcționalități neacceptate
-
-- Apelarea funcțiilor
-- Apelarea instrumentelor
-- Editarea automată a fișierelor
-- Fluxurile de lucru IDE bazate pe agenți
-- Funcționalitățile disponibile exclusiv prin API
-
-Acesta este comportamentul așteptat și **nu** este o eroare.
-
-Dacă aveți nevoie de executarea instrumentelor, editarea automată a fișierelor sau alte fluxuri de lucru bazate pe agenți, utilizați un **furnizor cu cheie API** în locul unui furnizor Web Cookie.
+- În amonte impune cote de utilizare anonime — atunci când este declanșat, executorul afișează un 429 cu un mesaj prietenos.
+- Toate codurile de model se rezolvă la același model de expediere în amonte; nu există un comutator pentru fiecare model.
+- Executorul nu apelează punctul final `/api/chats` din amonte, astfel încât istoricul / sesiunile de chat nu sunt gestionate automat. Utilizați `notrack_chat_id` pentru a relua un chat existent în amonte.
 
 ---
 
-# Limitarea validării
+## Ce pot și ce nu pot face furnizorii de cookie-uri web
 
-O **Testare a conexiunii** reușită sau validarea cu succes a cookie-urilor verifică doar dacă datele de autentificare furnizate par să aibă formatul așteptat.
+Furnizorii de cookie-uri web reutilizează interfața de chat a unui site web. Ei fac** nu** oferă aceleași capacități ca și APIs oficial.
 
-Până la rezolvarea problemei #7857, o validare reușită **nu garantează** că furnizorul se va autentifica cu succes.
+### Sprijinit
 
-Dacă autentificarea eșuează în continuare, verificați dacă ați copiat datele de autentificare dintr-o solicitare de rețea activă, nu din spațiul de stocare a cookie-urilor din browser.
+- Autentificați-vă folosind sesiunea de browser existentă
+- Accesați modele disponibile prin contul dvs
+- Transmiteți răspunsuri la chat
+- Nu este necesară cheia API
+
+### Nu este acceptat
+
+- Apelarea funcției
+- Apelarea instrumentului
+- Editare automată a fișierelor
+- Fluxuri de lucru Agentic IDE
+- Caracteristici numai API
+
+Acesta este comportamentul așteptat și este** nu** un bug.
+
+Dacă aveți nevoie de execuția instrumentului, editarea automată a fișierelor sau alte fluxuri de lucru ale agenților, utilizați un** Furnizor de chei API** în locul unui furnizor de cookie-uri web.
 
 ---
 
-# Depanare
+## Avertisment de validare
 
-## Autentificarea eșuează
+Un succes** Testează conexiunea** sau validarea cookie-urilor verifică doar dacă acreditările furnizate par să fie în formatul așteptat.
 
-Verificați dacă datele de autentificare au fost copiate din:
+Până când problema #7857 este rezolvată, o validare reușită** nu garanteaza** pe care furnizorul se va autentifica cu succes.
+
+Dacă autentificarea eșuează în continuare, verificați dacă ați copiat acreditările dintr-o solicitare de rețea live, mai degrabă decât stocarea cookie-urilor din browser.
+
+---
+
+## Depanare
+
+### Autentificarea eșuează
+
+Verificați dacă acreditările au fost copiate din:
 
 ```
 Network
@@ -189,7 +189,7 @@ Network
 → Cookie
 ```
 
-și **nu** din:
+şi** nu** din:
 
 ```
 Application
@@ -198,61 +198,57 @@ Application
 
 ---
 
-## Cookie-ul funcționează în browser, dar nu și în OmniRoute
+### Cookie-ul funcționează în browser, dar nu în OmniRoute
 
 Unii furnizori includ cookie-uri care sunt trimise numai în timpul solicitărilor autentificate.
 
-Copiați din nou datele de autentificare dintr-o solicitare de rețea nouă, după ce ați deschis cu succes o conversație.
+Copiați acreditările dintr-o nouă solicitare de rețea după deschiderea cu succes a unei conversații.
 
 ---
 
-## Sesiunea a expirat
+### Sesiunea a expirat
 
-Furnizorii Web Cookie utilizează sesiunea existentă din browser.
+Furnizorii de cookie-uri web utilizează sesiunea dvs. de browser existentă.
 
-Dacă sesiunea din browser expiră sau vă deconectați, trebuie să copiați un nou set de date de autentificare. Pentru a automatiza reînnoirea cookie-urilor pentru furnizorii web acceptați, consultați instrumentul complementar [Browser Session Sync Extension](../guides/SESSION-SYNC-EXTENSION.md).
-
----
-
-## Testarea conexiunii reușește, dar solicitările eșuează
-
-Până la rezolvarea problemei #7857, trecerea validării nu garantează că solicitarea de autentificare va reuși.
-
-Copiați din nou datele de autentificare dintr-o solicitare autentificată nouă înainte de a continua depanarea.
+Dacă sesiunea de browser expiră sau vă deconectați, trebuie să copiați un nou set de acreditări. Pentru a automatiza reînnoirea cookie-urilor pentru furnizorii de web acceptați, consultați instrumentul însoțitor [al extensiei de sincronizare a sesiunii de browser](../guides/SESSION-SYNC-EXTENSION.md).
 
 ---
 
-## ChatGPT Web eșuează cu „Unsupported ChatGPT integrity dependency”
+### Testarea conexiunii a reușit, dar cererile eșuează
+
+Până când problema #7857 este rezolvată, trecerea validării nu garantează că cererea de autentificare va reuși.
+
+Copiați-vă acreditările dintr-o nouă solicitare autentificată înainte de a depana în continuare.
+
+---
+
+### ChatGPT Web eșuează cu „dependență de integritate ChatGPT neacceptată”
 
 ```
 [502] ChatGPT Web first-party bridge module failed to load:
 pageerror: Unsupported ChatGPT integrity dependency: DD
 ```
 
-Datele de autentificare sunt corecte — eroarea provine de la punte, nu de la sesiune. chatgpt.com atribuie
-ID-urile modulelor la fiecare implementare, iar puntea fixa anterior ID-ul componentei auxiliare Sentinel pe care o instanțiază, astfel încât o
-recompilare a chatgpt.com care a redenumit componenta auxiliară a întrerupt fiecare interacțiune, deși cookie-ul a rămas valid. Reautorizarea
-conexiunii nu poate remedia problema.
+Credenţialul este bine — că eroarea vine de la punte, nu de la sesiune. chatgpt.com își atribuie ID-urile modulelor pentru fiecare implementare, iar puntea folosită pentru a fixa id-ul asistentului Sentinel pe care îl instanțiază, astfel încât o reconstrucție chatgpt.com care a redenumit helperul s-a rupt la fiecare pas în timp ce cookie-ul a rămas valid. Reautorizarea conexiunii nu o poate remedia.
 
-Versiunile care rezolvă modulul prin propriul runtime al paginii nu fixează niciun ID și nu întâmpină această problemă. Dacă vedeți
-eroarea, actualizați OmniRoute și executați din nou verificarea conexiunii.
+Build-uri care rezolvă modulul prin intermediul codului de rulare al paginii, fără ID și nu lovesc acest lucru. Dacă vedeți eroarea, actualizați OmniRoute și executați din nou verificarea conexiunii.
 
 ---
 
-# Exemplu de furnizor
+## Exemplu de furnizor
 
-Pentru un ghid complet dedicat unui anumit furnizor, consultați:
+Pentru o prezentare completă specifică furnizorului, consultați:
 
 - **Claude Web** — `docs/providers/CLAUDE_WEB.md`
 
-Ghidul Claude Web prezintă procesul complet de configurare pentru un furnizor Web Cookie și servește drept implementare de referință.
+Ghidul web Claude demonstrează procesul complet de configurare pentru un furnizor de cookie-uri web și servește ca implementare de referință.
 
 ---
 
-# Bune practici
+## Cele mai bune practici
 
-- Copiați datele de autentificare dintr-o solicitare autentificată nouă.
+- Copiați acreditările dintr-o nouă solicitare autentificată.
 - Evitați reutilizarea cookie-urilor vechi.
-- Mențineți activă sesiunea din browser în timp ce utilizați furnizori Web Cookie.
-- Tratați cookie-urile copiate ca date de autentificare sensibile.
-- Utilizați furnizori cu cheie API atunci când aveți nevoie de apelarea funcțiilor sau de fluxuri de lucru bazate pe agenți.
+- Păstrați sesiunea de browser activă în timp ce utilizați furnizorii de cookie-uri web.
+- Tratați cookie-urile copiate ca acreditări sensibile.
+- Utilizați furnizorii de chei API atunci când aveți nevoie de apeluri de funcții sau fluxuri de lucru ale agenților.

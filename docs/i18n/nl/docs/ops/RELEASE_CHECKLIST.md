@@ -171,7 +171,7 @@ Belangrijke wijzigingen: voeg `BREAKING CHANGE:` voettekst of `!` toe na het ber
 - [ ] Als de nieuwe functie een UI heeft: `docs/guides/USER_GUIDE.md` vermeldt dit
 - [ ] Als de nieuwe functie API heeft: `docs/reference/API_REFERENCE.md` + `docs/openapi.yaml` bijgewerkt
 - [ ] Als de nieuwe functie een module is: er bestaat een speciale `docs/<MODULE>.md`
-- [ ] Als de verandering wordt verbroken: `docs/guides/TROUBLESHOOTING.md` heeft een migratienota
+- [ ] Als de verandering wordt verbroken: `docs/guides/TROUBLESHOOTING.md` heeft een migratienotitie
 
 ### ik18n
 
@@ -216,11 +216,11 @@ Als `electron/` is gewijzigd:
 
 De repository gebruikt drie verschillende uitvoermappen — verwissel ze nooit:
 
-| Directory | Doel                                                            | Bijgehouden?        |
-| --------- | --------------------------------------------------------------- | ------------------- |
-| `src/`    | Applicatiebron (TypeScript / TSX)                               | Ja                  |
-| `.build/` | Bouw tussenproducten — `next build` uitvoer (`distDir`)         | Nee (git genegeerd) |
-| `dist/`   | Verzendbare npm-bundel — samengesteld door `assembleStandalone` | Nee (git genegeerd) |
+| Directory | Doel                                                            | Bijgehouden?    |
+| --------- | --------------------------------------------------------------- | --------------- |
+| `src/`    | Applicatiebron (TypeScript / TSX)                               | Ja              |
+| `.build/` | Bouw tussenproducten — `next build` uitvoer (`distDir`)         | Nee (genegeerd) |
+| `dist/`   | Verzendbare npm-bundel — samengesteld door `assembleStandalone` | Nee (genegeerd) |
 
 > **Opmerking van de operator:** de externe VPS -imagemap blijft `/usr/lib/node_modules/omniroute/app/`. Alleen de** in repository** build-uitvoer verplaatst (`app/` → `dist/`). De implementatievaardigheden rsync `dist/` inhoud naar de externe `app/` dir — er zijn geen VPS padwijzigingen vereist.
 
@@ -241,7 +241,7 @@ Voer NOT voer `npm run build` uit, gevolgd door een afzonderlijke `npm run build
 - [ ] `npm run build:release` slaagt en `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] `npm run check:pack-artifact` clean — geen `app.__qa_backup`, `scripts/scratch`, `package-lock.json` of ander lokaal residu
 - [ ] `dist/server.js` bestaat na de build
-- [ ] Optionele lokale rook tijdens verpakte runtime: `npm run dev:candidate -- validate` nadat `npm run dev:candidate -- build` de ingepakte tarball opstart op een geïsoleerde `DATA_DIR` en `/api/health` + `/v1/models` controleert (zie [Bijdrage Golden Path](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
+- [ ] Optioneel lokaal verpakte runtime smoke: `npm run dev:candidate -- validate` nadat `npm run dev:candidate -- build` de verpakte tarball opstart op een geïsoleerde `DATA_DIR` en `/api/health` + `/v1/models` controleert (zie [Bijdrage Golden Path](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
 
 ### Taggen en vrijgeven
 
@@ -251,6 +251,7 @@ Voer NOT voer `npm run build` uit, gevolgd door een afzonderlijke `npm run build
   - Opent GitHub -release met changelog-tekst
   - Bevestigt Electron -installatieprogramma's (indien gebouwd)
 - [ ] Of handmatig:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

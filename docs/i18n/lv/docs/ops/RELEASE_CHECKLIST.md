@@ -207,7 +207,7 @@ Pārtraucošas izmaiņas: pievienojiet `BREAKING CHANGE:` kājeni vai `!` aiz tv
 Ja `electron/` mainīts:
 
 - [ ] `npm run electron:smoke:packaged` piespēlē
-- [ ] Būvēs ir pārbaudītas vismaz vienam no `:win`, `:mac`, `:linux`
+- [ ] Būvējums ir pārbaudīts vismaz vienam no `:win`, `:mac`, `:linux`
 - [ ] Koda parakstīšanas sertifikātu derīguma termiņš nav beidzies (ja paraksta)
 - [ ] `electron/package.json` versija atbilst saknes `package.json`
 - [ ] Automātiskās atjaunināšanas kanāla rādītājs ir atjaunināts, ja tiek atbrīvots `stable`
@@ -216,13 +216,13 @@ Ja `electron/` mainīts:
 
 Repozitorijs izmanto trīs atšķirīgus izvades direktorijus — nekad tos nesajaukt:
 
-| Direktorija | Mērķis                                                    | Izsekots?     |
-| ----------- | --------------------------------------------------------- | ------------- |
-| `src/`      | Lietojumprogrammas avots (TypeScript / TSX)               | Jā            |
-| `.build/`   | Veidot starpproduktu — `next build` izvadi (`distDir`)    | Nē (ignorēts) |
-| `dist/`     | Nosūtāms npm komplekts — ko montējis `assembleStandalone` | Nē (ignorēts) |
+| Katalogs  | Mērķis                                                    | Izsekots?     |
+| --------- | --------------------------------------------------------- | ------------- |
+| `src/`    | Lietojumprogrammas avots (TypeScript / TSX)               | Jā            |
+| `.build/` | Veidot starpproduktu — `next build` izvadi (`distDir`)    | Nē (ignorēts) |
+| `dist/`   | Nosūtāms npm komplekts — ko montējis `assembleStandalone` | Nē (ignorēts) |
 
-> **Operatora piezīme:** attālais VPS attēlu direktorijs paliek `/usr/lib/node_modules/omniroute/app/`. Tikai** in-repo** uzbūves izvade pārvietota (`app/` → `dist/`). Iemaņu izvietošana rsync `dist/` saturs attālajā `app/` dir — nav nepieciešamas VPS ceļa izmaiņas.
+> **Operatora piezīme:** attālais VPS attēlu direktorijs paliek `/usr/lib/node_modules/omniroute/app/`. Tikai** repo** uzbūves izvade pārvietota (`app/` → `dist/`). Iemaņu izvietošana rsync `dist/` saturs attālajā `app/` dir — nav nepieciešamas VPS ceļa izmaiņas.
 
 **Viena korpusa plūsma:**
 
@@ -251,6 +251,7 @@ Vai NOT palaist `npm run build` kam seko atsevišķs `npm run build:cli` — izv
   - Atver GitHub laidienu ar izmaiņu žurnāla pamattekstu
   - Pievieno Electron uzstādītājus (ja ir iebūvēti)
 - [ ] Vai manuāli:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -273,7 +274,7 @@ Izvērst prasmes izmantot vieglo rsync plūsmu — no `npm pack`, no `npm i -g`:
   - Pārbaudiet `/api/monitoring/health` atgriež `CLOSED` slēdžus
   - Apstipriniet MCP transports atbildi (`/mcp` HTTP, `/mcp-sse` SSE)
 
-### Pēc izlaišanas
+### Pēcizlaide
 
 - [ ] Palaist `/capture-release-evidences-cc` (Claude koda prasme)
   - Tver jaunas funkcijas WebP screenshots/recordings
@@ -286,7 +287,7 @@ Izvērst prasmes izmantot vieglo rsync plūsmu — no `npm pack`, no `npm i -g`:
 
 Radara paziņojums ir apzināti saistīts ar `active: false`. Aktivizācija ir atsevišķa izmaiņa pēc tam, kad ir apstiprināts katrs tālāk norādītais vienums:
 
-- [ ] Visas saliktās radara PRs ir apvienotas, un atlaišanas uzgaļa CI ir zaļā krāsā
+- [ ] Visi stacked Radar PRs ir apvienoti, un atlaišanas uzgaļa CI ir zaļā krāsā
 - [ ] Izvietojiet un apstipriniet, ka radara ekrāni ir redzami pēc noklusējuma un plūsmas sinhronizācija paliek dīkstāvē līdz pieteikšanās brīdim
 - [ ] Dūmu `GET /planos`, `/termos`, `/privacidade` un `/reembolso` nosauktajā radara resursdatorā
 - [ ] Ierakstu operatora identity/contact/address un īpašnieka apstiprināta juridiskā pārbaude privātajā pakalpojumā

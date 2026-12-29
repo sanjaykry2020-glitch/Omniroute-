@@ -75,7 +75,7 @@ _*/                      # private local-only folders (anchored /_* ignore); nev
 | ਫਾਈਲ        | ਮਕਸਦ                                                          |
 | ----------- | ------------------------------------------------------------- |
 | `AGENTS.md` | ਹਰੇਕ AI ਸਹਾਇਕ ਲਈ ਸੱਚਾਈ ਦਾ ਇੱਕ ਸਰੋਤ: ਸੰਮੇਲਨ, ਗੁਣਵੱਤਾ ਦੇ ਦਰਵਾਜ਼ੇ, ਸਖ਼ਤ ਨਿਯਮ |
-| `CLAUDE.md` | ਕਲਾਉਡ ਕੋਡ-ਵਿਸ਼ੇਸ਼ ਡੈਲਟਾ; `AGENTS.md` ਆਯਾਤ ਕਰਦਾ ਹੈ                   |
+| `CLAUDE.md` | Claude ਕੋਡ-ਵਿਸ਼ੇਸ਼ ਡੈਲਟਾ; `AGENTS.md` ਆਯਾਤ ਕਰਦਾ ਹੈ                  |
 | `GEMINI.md` | ਜੈਮਿਨੀ-ਵਿਸ਼ੇਸ਼ ਡੈਲਟਾ; `AGENTS.md` ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ                  |
 
 ਨੇਸਟਡ ਗਾਈਡ ਉਹਨਾਂ ਦੁਆਰਾ ਵਰਣਨ ਕੀਤੇ ਗਏ ਕੋਡ ਦੇ ਅੱਗੇ ਵੀ ਮੌਜੂਦ ਹਨ: `open-sse/services/AGENTS.md` ਅਤੇ `src/lib/db/AGENTS.md`।
@@ -109,15 +109,15 @@ _*/                      # private local-only folders (anchored /_* ignore); nev
 
 ### ਲਿੰਟ ਅਤੇ ਫਾਰਮੈਟਿੰਗ
 
-| ਫਾਈਲ                                      | ਮਕਸਦ                                                                                    |
-| ----------------------------------------- | --------------------------------------------------------------------------------------- |
-| `eslint.config.mjs`                       | ਮੁੱਖ ESLint ਫਲੈਟ ਸੰਰਚਨਾ (`npm run lint`, `config/quality/eslint-suppressions.json` ਨਾਲ )    |
-| `eslint.complexity-ratchets.config.mjs`   | ਇੱਕ ESLint ਪਾਸ ਵਿੱਚ ਜਟਿਲਤਾ ਅਤੇ ਬੋਧਾਤਮਕ-ਗੁੰਝਲਤਾ ਰੈਚੇਟ ਦੁਆਰਾ ਵਰਤੀ ਗਈ ਸਟੈਂਡਅਲੋਨ ਸੰਰਚਨਾ                  |
-| `eslint.complexity.config.mjs`            | ਸਿਰਫ਼ ਕੋਰ `complexity` + `max-lines-per-function` ਨਾਲ ਸਟੈਂਡਅਲੋਨ ਕੌਂਫਿਗ (ਟੈਸਟਾਂ ਦੁਆਰਾ ਵਰਤੀ ਜਾਂਦੀ ਹੈ) |
-| `prettier.config.mjs` / `.prettierignore` | Prettier ਨਿਯਮ ਅਤੇ ਬੇਦਖਲੀ                                                                  |
-| `.editorconfig`                           | ਐਡੀਟਰ ਡਿਫੌਲਟ (2-ਸਪੇਸ ਇੰਡੈਂਟੇਸ਼ਨ)                                                               |
-| `.markdownlint.json`                      | ਸਲਾਹਕਾਰੀ ਮਾਰਕਡਾਊਨ ਲਿੰਟ (`npm run lint:md`)                                               |
-| `.vale.ini`                               | ਸਲਾਹਕਾਰੀ ਗੱਦ ਲਿੰਟ (`npm run lint:prose`), `.vale/` ਵਿੱਚ ਸ਼ਬਦਾਵਲੀ                            |
+| ਫਾਈਲ                                      | ਮਕਸਦ                                                                                             |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `eslint.config.mjs`                       | ਮੁੱਖ ESLint ਫਲੈਟ ਸੰਰਚਨਾ (`npm run lint`, `config/quality/eslint-suppressions.json` ਨਾਲ )             |
+| `eslint.complexity-ratchets.config.mjs`   | ਇੱਕ ESLint ਪਾਸ ਵਿੱਚ ਜਟਿਲਤਾ ਅਤੇ ਬੋਧਾਤਮਕ-ਗੁੰਝਲਤਾ ਰੈਚੇਟ ਦੁਆਰਾ ਵਰਤੀ ਗਈ ਸਟੈਂਡਅਲੋਨ ਸੰਰਚਨਾ                           |
+| `eslint.complexity.config.mjs`            | ਸਿਰਫ਼ ਕੋਰ `complexity` + `max-lines-per-function` ਨਾਲ ਸਟੈਂਡਅਲੋਨ ਕੌਂਫਿਗ (ਟੈਸਟਾਂ ਦੁਆਰਾ ਵਰਤੀ ਜਾਂਦੀ ਹੈ)          |
+| `prettier.config.mjs` / `.prettierignore` | Prettier ਨਿਯਮ ਅਤੇ ਬੇਦਖਲੀ                                                                           |
+| `.editorconfig`                           | ਐਡੀਟਰ ਡਿਫੌਲਟ (2-ਸਪੇਸ ਇੰਡੈਂਟੇਸ਼ਨ)                                                                        |
+| `.markdownlint.json`                      | ਐਡਵਾਈਜ਼ਰੀ ਮਾਰਕਡਾਊਨ ਲਿੰਟ (`npm run lint:md`), ਫਾਈਲਾਂ ਇਸ ਨੂੰ `.markdownlint-cli2.jsonc` ਵਿੱਚ ਛੱਡ ਦਿੰਦੀਆਂ ਹਨ |
+| `.vale.ini`                               | ਸਲਾਹਕਾਰੀ ਗੱਦ ਲਿੰਟ (`npm run lint:prose`), `.vale/` ਵਿੱਚ ਸ਼ਬਦਾਵਲੀ                                     |
 
 ### ਟੈਸਟ, ਮੁਲਾਂਕਣ ਅਤੇ ਕਵਰੇਜ
 
@@ -265,7 +265,7 @@ API ਰੂਟ `Route → CORS → Zod validation → optional auth → policy �
 | ਮਾਰਗ                  | ਮਕਸਦ                                                                                          |
 | --------------------- | --------------------------------------------------------------------------------------------- |
 | `db/core.ts`          | `getDbInstance()` ਸਿੰਗਲਟਨ (WAL ਜਰਨਲਿੰਗ)                                                         |
-| `db/migrations/`      | ਸੰਖਿਆਬੱਧ, ਅਯੋਗ `.sql` ਮਾਈਗ੍ਰੇਸ਼ਨ (ਲਿਖਣ ਦੇ ਸਮੇਂ 281 ਫਾਈਲਾਂ; `check-migration-numbering.mjs` ਗਾਰਡਸ ਨੰਬਰਿੰਗ) |
+| `db/migrations/`      | ਨੰਬਰਦਾਰ, ਅਯੋਗ `.sql` ਮਾਈਗ੍ਰੇਸ਼ਨ (ਲਿਖਣ ਦੇ ਸਮੇਂ 281 ਫਾਈਲਾਂ; `check-migration-numbering.mjs` ਗਾਰਡਸ ਨੰਬਰਿੰਗ) |
 | `db/migrationRunner/` | ਮਾਈਗ੍ਰੇਸ਼ਨ ਦੌੜਾਕ                                                                                  |
 | `db/adapters/`        | SQLite ਡਰਾਈਵਰ ਅਡਾਪਟਰ (better-sqlite3, ਨੋਡ: sqlite, bun: sqlite, sql.js)                        |
 | `db/repositories/`    | SQLite ਰਿਪੋਜ਼ਟਰੀ ਲਾਗੂਕਰਨ (ਕੰਬੋਜ਼, ਖੇਡ ਦੇ ਮੈਦਾਨ ਪ੍ਰੀਸੈੱਟ, ਰੂਟਿੰਗ ਸੰਰਚਨਾ)                                      |

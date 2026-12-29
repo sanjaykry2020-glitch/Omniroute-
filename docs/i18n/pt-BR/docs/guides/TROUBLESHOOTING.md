@@ -221,12 +221,15 @@ Os arquivos sinalizados são partes de estoque de dependências de código abert
 **O que fazer:**
 
 1. **Verifique seu download primeiro** (descarta arquivo adulterado). Cada versão publica `latest.yml`, cujo campo `sha512` (base64) cobre o instalador `OmniRoute.Setup.<version>.exe`. Em PowerShell, na pasta que contém o instalador:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    A saída deve corresponder `latest.yml` → `sha512`. Caso contrário, exclua o arquivo e baixe novamente apenas na [página de lançamentos GitHub](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Restaurar exclusão +** — restaura os itens revertidos da quarentena e adiciona uma exclusão para `%LOCALAPPDATA%\Programs\OmniRoute` (Kaspersky → Configurações → Ameaças e Exclusões) e, em seguida, reinstale.
 3. **Reportar o falso positivo** — <https://opentip.kaspersky.com/>. Os relatórios FP enviados pelo usuário aceleram genuinamente a inclusão na lista de permissões.
 
@@ -238,7 +241,7 @@ Os arquivos sinalizados são partes de estoque de dependências de código abert
 
 ### A página de login falha ou mostra o erro "Auto-registro do módulo"
 
-**Causa:** Você está executando uma versão Node.js fora do tempo de execução seguro aprovado pelo OmniRoute. O caso mais comum é executar um nível de patch do Node 22 ou 24 mais antigo que fica abaixo do nível de segurança corrigido que OmniRoute exige.
+**Causa:** Você está executando uma versão Node.js fora do limite de tempo de execução seguro aprovado pelo OmniRoute. O caso mais comum é executar um nível de patch do Nó 22 ou 24 mais antigo que fica abaixo do nível de segurança corrigido que OmniRoute exige.
 
 **Sintomas:**
 
@@ -249,10 +252,12 @@ Os arquivos sinalizados são partes de estoque de dependências de código abert
 **Consertar:**
 
 1. Instale uma versão Node.js LTS compatível (recomendado: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Verifique sua versão: `node --version` deve mostrar `v24.0.0` ou mais recente na linha 24.x LTS
 3. Reinstale OmniRoute: `npm install -g omniroute`
 4. Reinicie: `omniroute`
@@ -394,36 +399,38 @@ consulte [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Problemas com Docker
+## Problemas Docker
 
-### IPv6 do Docker / Redefinição de conexão
+### Docker IPv6 / Redefinição de conexão
 
 <a name="docker-ipv6"></a>
 
-**Sintomas:** `curl http://localhost:20128/v1/models` retorna `curl: (56) Recv failure: Connection reset by peer`. O dashboard e os endpoints não autenticados funcionam, mas os endpoints autenticados falham — parece um problema de autenticação, mas não é.
+**Sintomas:** `curl http://localhost:20128/v1/models` retorna `curl: (56) Recv failure: Connection reset by peer`. O painel e os endpoints não autenticados funcionam, mas os endpoints autenticados falham — parece um problema de autenticação, mas não é.
 
-**Causa:** `docker run -p 20128:20128` publica tanto em `0.0.0.0` (IPv4) quanto em `::` (IPv6), mas o processo dentro do contêiner escuta apenas em IPv4. Em hosts nos quais `localhost` é resolvido primeiro como `::1`, a conexão chega à porta IPv6 publicada sem haver um listener por trás dela → redefinição da conexão.
+**Causa:** `docker run -p 20128:20128` publica em `0.0.0.0` (IPv4) e `::` (IPv6), mas o processo dentro do contêiner escuta apenas em IPv4. Em hosts onde `localhost` resolve para `::1` primeiro, a conexão chega à porta publicada do IPv6 sem nenhum ouvinte por trás da redefinição da conexão →.
 
-**Correção:**
+**Consertar:**
 
-1. **Diagnóstico rápido:** Execute `curl -4 http://localhost:20128/v1/models`. Se funcionar com `-4`, mas falhar sem essa opção, há uma incompatibilidade de bind IPv6.
-2. **Correção permanente:** Faça o bind explicitamente ao IPv4 usando `-p 127.0.0.1:20128:20128` no comando `docker run`:
+1. **Diagnóstico rápido:** Execute `curl -4 http://localhost:20128/v1/models`. Se funcionar com `-4`, mas falhar sem, você terá uma incompatibilidade de ligação IPv6.
+2. **Correção permanente:** Vincule-se explicitamente ao IPv4 usando `-p 127.0.0.1:20128:20128` no comando `docker run` :
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Isso força o bind IPv4 e também evita expor o proxy em todas as interfaces do host.
+
+   Isso força a ligação IPv4 e também evita a exposição do proxy em todas as interfaces do host.
 
 ---
 
-### A ferramenta de CLI aparece como não instalada
+### A ferramenta CLI mostra não instalada
 
-1. Verifique os campos do runtime: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Para o modo portátil: use o target de imagem `runner-cli` (CLIs incluídas)
-3. Para o modo de montagem do host: defina `CLI_EXTRA_PATHS` e monte o diretório de binários do host como somente leitura
-4. Se `installed=true` e `runnable=false`: o binário foi encontrado, mas falhou na verificação de integridade
+1. Verifique os campos de tempo de execução: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Para modo portátil: use o destino de imagem `runner-cli` (pacote CLIs)
+3. Para modo de montagem de host: defina `CLI_EXTRA_PATHS` e monte o diretório bin do host como somente leitura
+4. Se `installed=true` e `runnable=false`: binário foi encontrado, mas falhou na verificação de integridade
 
-### Validação rápida do runtime
+### Validação Rápida de Tempo de Execução
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -500,18 +507,18 @@ Se um provedor entrar repetidamente no estado OPEN:
 
 ---
 
-## Problemas de Transcrição de Áudio
+## Problemas de transcrição de áudio
 
-### Erro "Unsupported model"
+### Erro "Modelo não suportado"
 
-- Use um ID de modelo cujo primeiro segmento seja um provedor para o qual você tenha credenciais (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Usar apenas `deepgram/nova-3` exige uma chave nativa da Deepgram.
-- Verifique se o provedor está conectado em **Dashboard → Providers**
+- Use um ID de modelo cujo primeiro segmento seja um provedor para o qual você tenha credenciais (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`) ou um que outro provedor conectado também liste.
+- Verifique se o provedor está conectado em** Provedores de painel →**
 
 ### A transcrição retorna vazia ou falha
 
-- Verifique os formatos de áudio compatíveis: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Confirme se o tamanho do arquivo está dentro dos limites do provedor (normalmente < 25 MB)
-- Verifique a validade da chave de API no cartão do provedor
+- Verifique os formatos de áudio suportados: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- Verifique se o tamanho do arquivo está dentro dos limites do provedor (normalmente < 25 MB)
+- Verifique a validade da chave API do provedor no cartão do provedor
 
 ---
 

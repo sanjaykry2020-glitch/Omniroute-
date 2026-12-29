@@ -6,17 +6,16 @@
 
 Umumiy bajariladigan manifest, cheklangan bolalar muhitlari va doimiy Gemini sozlamalari uchun [CLI ishga tushirish shartnomalariga](./CLI-LAUNCH-CONTRACTS.md) qarang.
 
-OmniRoute OmniRoute dan — sifatida foydalanish uchun kodlash CLI (Codex, Claude Code, OpenCode, Cline, …) ni sozlaydigan `setup-*` buyruqlar oilasini jo‘natadi, shuning uchun asbob gaplashadi.** bitta** so'nggi nuqta va OmniRoute marshrutlarini avtomatik qayta tiklash bilan to'g'ri provayderga. O'rnatish buyruqlari faol mahalliy yoki masofaviy OmniRoute kontekstingizdan foydalanadi va asbobni sozlaydi** sizning** mashina. Katalogga asoslangan retseptlar serverdan modellarni oladi; bitta modelli retseptlar `--model` yoki ID modeli uchun taklifni qabul qiladi. Asbob uni qo'llab-quvvatlasa, API kalitiga muhit o'zgaruvchisi havola qilinadi. Asbob-mahalliy muhit faylida davom etadigan buyruqlar quyida qayd etilgan.
+OmniRoute OmniRoute dan — sifatida foydalanish uchun kodlash CLI (Codex, Claude Code, OpenCode, Cline, …) ni sozlaydigan `setup-*` buyruqlar oilasini jo‘natadi, shuning uchun asbob gaplashadi.** bitta** so'nggi nuqta va OmniRoute marshrutlarini to'g'ri provayderga avtomatik qayta tiklash. O'rnatish buyruqlari faol mahalliy yoki masofaviy OmniRoute kontekstingizdan foydalanadi va asbobni sozlaydi** sizning** mashina. Katalogga asoslangan retseptlar serverdan modellarni oladi; bitta modelli retseptlar `--model` yoki ID modeli uchun taklifni qabul qiladi. Asbob uni qo'llab-quvvatlasa, API kalitiga muhit o'zgaruvchisi havola qilinadi. Asbob-mahalliy muhit faylida davom etadigan buyruqlar quyida qayd etilgan.
 
-Katalog va avtomatlashtirish buyruqlari turli xil vositalar to'plamini qamrab oladi:
+Katalog va avtomatlashtirish buyruqlari turli xil asboblar to'plamini qamrab oladi:
 
-| Yuzaki                         | Hisoblash        | Bu nimani anglatadi                                                                                                                               |
-| ------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Asboblar katalogi              | 39               | Hujjatlangan kodlash vositalari va agentlari, shu jumladan qo'lda va IDE integratsiyasi                                                           |
-| `omniroute setup-omp`          | Oh My Pi (`omp`) | `~/.omp/agent/models.yml` (`providers.omniroute`, env-var NAME orqali kalit ) + ixtiyoriy `modelRoles` `~/.omp/agent/config.yml` ga birlashtirish | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup` | Ikkalasi ham |
-| `omniroute run <target>`       | 8                | Maqsadning so'nggi nuqtasi, hisob ma'lumotlari va modelini ta'minlovchi adapterlarni ishga tushiring                                              |
-| `omniroute configure <target>` | 12               | `setup-*` buyruqlari bilan quvvatlangan interaktiv konfiguratsiya retseptlari                                                                     |
-| `setup-*` buyruqlari           | 16               | Roʻyxatdan oʻtgan sozlash buyruqlari, jumladan guided/manual muharririni sozlash                                                                  |
+| Yuzaki                         | Hisoblash | Bu nimani anglatadi                                                                                  |
+| ------------------------------ | --------- | ---------------------------------------------------------------------------------------------------- |
+| Asboblar katalogi              | 39        | Hujjatli kodlash vositalari va agentlari, shu jumladan qo'lda va IDE integratsiyasi                  |
+| `omniroute run <target>`       | 8         | Maqsadning so'nggi nuqtasi, hisob ma'lumotlari va modelini ta'minlovchi adapterlarni ishga tushiring |
+| `omniroute configure <target>` | 12        | `setup-*` buyruqlari bilan quvvatlangan interaktiv konfiguratsiya retseptlari                        |
+| `setup-*` buyruqlari           | 16        | Roʻyxatdan oʻtgan sozlash buyruqlari, jumladan guided/manual muharririni sozlash                     |
 
 Hisoblar 2026-11-17 da [vosita manifestini](../../config/cli-tools-manifest.json) va [buyruqlar registrini](../../bin/cli/commands/registry.mjs) aks ettiradi. Katalogdagi yozuv ishga tushirish adapterini anglatmaydi. To'liq inventar uchun [CLI asboblar katalogiga](../reference/CLI-TOOLS.md) qarang.
 
@@ -32,9 +31,9 @@ omniroute providers edit <connection-id> --default-model glm/glm-5.2
 omniroute providers remove <connection-id> --yes
 ```
 
-Skriptlar uchun `--credential-stdin` yoki `--credential-env` ni afzal ko'ring; `--credential` boshqariladigan mahalliy foydalanish uchun saqlanadi. `providers remove` interaktiv bo'lmagan terminalda `--yes` talab qiladi va barcha beshta buyruq faol kontekstni yoki global `--base-url`/`--api-key` parametrlarini hurmat qiladi.
+Skriptlar uchun `--credential-stdin` yoki `--credential-env` ni afzal ko'ring; `--credential` boshqariladigan mahalliy foydalanish uchun saqlanadi. `providers remove` interaktiv bo'lmagan terminalda `--yes` talab qiladi va barcha besh buyruq faol kontekstni yoki global `--base-url`/`--api-key` parametrlarini hurmat qiladi.
 
-Provayder selektorlari noaniq ID prefikslarini, nomlarini yoki provayder nomlarini rad etadi; bir nechta ulanishlar mos kelganda to'liq ulanish ID foydalaning. Yaratish va tahrirlash buyruqlari saqlangan ulanishni qayta o'qiydi va o'chirish uni endi o'qib bo'lmasligini tasdiqlaydi. Import mavjud provider/name juftligini o'tkazib yuboradi. Import qilingan yozuvlar CLI ga taqdim etilgan boshqaruv so‘nggi nuqtasi, kontekst yoki boshqaruv hisob ma’lumotlarini bekor qila olmaydi.
+Provayder selektorlari noaniq ID prefikslari, nomlari yoki provayder nomlarini rad etadi; bir nechta ulanishlar mos kelganda to'liq ulanish ID foydalaning. Yaratish va tahrirlash buyruqlari saqlangan ulanishni qayta o'qiydi va o'chirish uni endi o'qib bo'lmasligini tasdiqlaydi. Import mavjud provider/name juftligini o'tkazib yuboradi. Import qilingan yozuvlar CLI ga taqdim etilgan boshqaruv so‘nggi nuqtasi, kontekst yoki boshqaruv hisob ma’lumotlarini bekor qila olmaydi.
 
 Ikkita eng boy integratsiyaning bir martalik qo'lda yozilgan asosini sozlash uchun har bir asbob uchun chuqur sho'ng'inlarga qarang:
 
@@ -67,6 +66,7 @@ Har bir buyruq hurmat qiladi** faol kontekst** ( `omniroute connect` bilan o'rna
 | `omniroute setup-gemini`   | Gemini CLI (mahalliy Gemini API)       | `~/.gemini/settings.json` — auth tanlovi va modeli; `~/.gemini/.env` — kaliti, server ildizi va Gemini muhiti                                                                        | `--remote` `--context` `--api-key` `--model` `--yes` `--dry-run` `--port` `--gemini-home` `--settings-path` `--env-path`                   | Ikkalasi ham          |
 | `omniroute setup-5dive`    | 5 sho'ng'in (agent floti)              | `$HOME` — ostida hech narsa 5dive yozmaydi** avtorizatsiya profili** (`/var/lib/5dive/auth-profiles/<name>/`) `5dive agent auth set` orqali; faqat root uchun, flot xostida ishlaydi | `--remote` `--api-key` `--model` `--auth-profile` `--agent` `--byo-provider` `--fivedive-bin` `--no-sudo` `--yes` `--dry-run` `--port`     | Ikkalasi ham          |
 | `omniroute setup-whycodes` | WhyCodes                               | WhyCodes `config.toml` (`[providers.omniroute]` + `[default_model]`); yo'l `$WHYCODES_HOME/config.toml` yoki `~/.whycodes/config.toml`                                               | `--remote` `--api-key` `--model` `--yes` `--dry-run` `--port` `--config-path`                                                              | Ikkalasi ham          |
+| `omniroute setup-omp`      | Oh My Pi (`omp`)                       | `~/.omp/agent/models.yml` (`providers.omniroute`, env-var NAME orqali kalit ) + ixtiyoriy `modelRoles` `~/.omp/agent/config.yml` ga birlashtiriladi                                  | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup`          | Ikkalasi ham          |
 | `omniroute run <target>`   | Ish vaqtini ishga tushirish (umumiy)   | Hech narsa — spawn `claude`/`codex`/`aider`/`goose`/`opencode`/`qwen`/`gemini`/`whycodes` o'ng env va args bilan; Qwen va Gemini vaqtincha izolyatsiya qilingan uydan foydalanadi    | `--remote` `--base-url` `--context` `--provider` `--model` `--api-key` `--api-key-env` `--dry-run` `--json` `--port` `--profile` `--token` | Ikkalasi ham          |
 | `omniroute launch`         | Claude kodi                            | Hech narsa — `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` in'ektsiyasi bilan `claude` hosil qilmaydi                                                                                  | `--remote` `--api-key` `--token` `--profile` `--port`                                                                                      | Ikkalasi ham          |
 | `omniroute launch <tool>`  | Har qanday ishga tushiriladigan vosita | O'zingizning konfiguratsiyangizda hech narsa yo'q: shaxsiy vaqtinchalik katalogda ishga tushirish uchun konfiguratsiya, seans tokeni                                                 | `--model` `--all-models` `--list` `--remote` `--port` `--api-key` `--profile` `--dry-run` `--json`                                         | Ikkalasi ham          |
@@ -78,9 +78,9 @@ Bayroqlar bo'yicha eslatmalar (buyruqlar manbasida tasdiqlangan):
 - `--only <patterns>` — vergul bilan ajratilgan pastki qatorlar; faqat mos keladigan IDs modelini saqlang (masalan, `--only glm,kimi`). `setup-codex`, `setup-claude`, `setup-opencode`, `setup-continue`, `setup-cursor`, `setup-crush`, `setup-zed` da mavjud.
 - `--dry-run` — fayl tizimiga tegmasdan aynan nima yozilishini chop eting. Har bir `setup-*` buyrug'ida mavjud** bundan mustasno** `setup-cursor` (hech qachon fayl yozmaydi).
 - Modeli avtomatik topilmaydigan asboblar uchun `--model <id>` — talab qilinadi (yoki interaktiv tarzda tanlanadi): Cline, Kilo, Roo, Goose, Qwen, Gemini, Aider, 5dive, WhyCodes. Ushbu vositalar interaktiv bo'lmagan ishga tushirish uchun `--yes` ham qabul qiladi (buning uchun `--model` kerak). `setup-opencode` standart yuqori darajadagi modelni o'rnatish uchun `--model` oladi. `setup-omp` modelni avtomatik aniqlashga ega, shuning uchun hech qanday bayroq shart emas: `--model` `default` rolini mahkamlaydi va `--role <name>=<id[:thinking]>` (takrorlanadigan yoki `--roles-all`) har bir rol uchun pinlarni `modelRoles` ga birlashtiradi; `@alias` qiymatlari yozma YAML keltirilgan.
-- `--model <id>` on `omniroute run` manifestning har bir maqsadli ulanishiga (`bin/cli/cli-manifest.mjs`) amal qiladi:** yordamchi** `--model openai/<id>` oladi va** ochiq kod** va** om** `--model omniroute/<id>` qabul qilish (prefiks faqat identifikator uni olib yurmaganda qo'shiladi);** qwen** va** gemini** identifikatorni so'zma-so'z qabul qilish;** Klod** `ANTHROPIC_MODEL` orqali oladi,** g'oz** `GOOSE_MODEL` orqali,** nima uchun kodlari** `-P omniroute -m <id>` orqali va** kodeks** `-c model_providers.omniroute.*` args orqali.**Qwen `--model` ni talab qiladigan yagona maqsaddir** — `omniroute run qwen` usiz aniq xato bilan `2` dan chiqadi.
+- `--model <id>` on `omniroute run` manifestning har bir maqsadli ulanishiga (`bin/cli/cli-manifest.mjs`) amal qiladi:** yordamchi** `--model openai/<id>` oladi va** ochiq kod** va** om** `--model omniroute/<id>` qabul qilish (prefiks faqat identifikator uni olib yurmaganda qo'shiladi);** qwen** va** gemini** idni so'zma-so'z qabul qilish;** Klod** `ANTHROPIC_MODEL` orqali oladi,** g'oz** `GOOSE_MODEL` orqali,** nima uchun kodlari** `-P omniroute -m <id>` orqali va** kodeks** `-c model_providers.omniroute.*` args orqali.**Qwen `--model` ni talab qiladigan yagona maqsaddir** usiz — `omniroute run qwen` aniq xato bilan `2` dan chiqadi.
 - `--port <port>` — mahalliy OmniRoute port (standart `20128`, `--remote` o'rnatilganda e'tiborga olinmaydi). Barcha `setup-*` va ikkala ishga tushirgichda taqdim eting.
-- `omniroute run` chiqish kodlari: bola CLI o'z chiqish kodi so'zma-so'z tarqaladi; `2` = noto'g'ri argumentlar (qo'llab-quvvatlanmaydi maqsad, etishmayotgan zarur `--model`, konteyner himoyasi); `127` = maqsadli ikkilik `PATH` emas; ishga tushirish `SIGINT`/`SIGTERM`/`SIGHUP` bilan tugaganda `130`/`143`/`129` ; `1` = boshqa ishga tushirish vaqtida xatolik.
+- `omniroute run` chiqish kodlari: bola CLI o'z chiqish kodi so'zma-so'z tarqaladi; `2` = noto‘g‘ri argumentlar (qo‘llab-quvvatlanmaydigan maqsad, zarur `--model` yo‘q, konteyner himoyasi); `127` = maqsadli ikkilik `PATH` emas; ishga tushirish `SIGINT`/`SIGTERM`/`SIGHUP` bilan tugaganda `130`/`143`/`129` ; `1` = boshqa ishga tushirish vaqtida xatolik.
 - Ikki ishga tushirish moslamasi (`launch`, `launch-codex`) `setup-claude` / `setup-codex` tomonidan yozilgan profilni tanlash uchun `--profile <name>` va asosiy `claude` / `codex` ikkilik uchun o‘tish arglarini qabul qiladi.
 
 Interaktiv tanlovchi o'rnatish retseptlari tomonidan ham baham ko'riladi:
@@ -95,11 +95,11 @@ omniroute configure whycodes
 omniroute configure omp          # per-role model picker, then delegates to setup-omp
 ```
 
-`configure` hozirda `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes` va `omp` uchun sinovdan o'tgan retseptlarga vakillik qilmoqda . Faqat IDE, MITM va faqat qoʻllanma uchun katalog yozuvlari aniq `setup-*`/manual oqimlari boʻlib qoladi va ishga tushirilishi mumkin boʻlgan maqsadlar sifatida taqdim etilmaydi.
+`configure` hozirda `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes` va `omp` uchun sinovdan o'tgan retseptlarga vakillik qilmoqda . Faqat IDE, MITM va faqat qoʻllanma uchun katalog yozuvlari aniq `setup-*` /manual oqimlari boʻlib qoladi va ishga tushiriladigan maqsadlar sifatida taqdim etilmaydi.
 
-> `setup-opencode` bu** lightweight openai-compatible** OpenCode integratsiyasi. Bundan tashqari, `@omniroute/opencode-plugin` o'rnatadigan yanada boy plagin integratsiyasi — `omniroute setup opencode` — mavjud. They are different commands; the table above documents `setup-opencode`.
+> `setup-opencode` bu** engil ochiq-oydin mos keladi** OpenCode integratsiyasi. Bundan tashqari, `@omniroute/opencode-plugin` o'rnatadigan yanada boy plagin integratsiyasi — `omniroute setup opencode` — mavjud. Ular turli xil buyruqlardir; yuqoridagi jadval hujjatlar `setup-opencode`.
 >
-> Plagin ikkita paketda keladi, har bir OpenCode major uchun bitta, chunki ikkita yuklovchi turli xil kirish nuqtalarini kutadi: OpenCode v1 uchun `@omniroute/opencode-plugin` va OpenCode v2 uchun `@omniroute/opencode-plugin-v2`. v2 to'plami yangi (`0.1.0`) va hali ham harakatda bo'lgan asosiy shartnomaga amal qiladi, shuning uchun u OpenCode urug'lari shaklini taxmin qilish o'rniga katalog loyihasida o'qiydi. Install it by adding a `plugins` entry to `opencode.json`; `omniroute setup opencode` still installs the v1 package. Variantlar va hisob ma'lumotlarini qidirish tartibi README paketida.
+> Plagin ikkita paketda keladi, har bir OpenCode major uchun bitta, chunki ikkita yuklovchi turli xil kirish nuqtalarini kutadi: OpenCode v1 uchun `@omniroute/opencode-plugin` va OpenCode v2 uchun `@omniroute/opencode-plugin-v2`. v2 to'plami yangi (`0.1.0`) va hali ham harakatda bo'lgan asosiy shartnomaga amal qiladi, shuning uchun u OpenCode urug'lari shaklini taxmin qilish o'rniga katalog loyihasida o'qiydi. `opencode.json` ga `plugins` yozuvini qo'shish orqali uni o'rnating; `omniroute setup opencode` hali ham v1 paketini o'rnatadi. Variantlar va hisob ma'lumotlarini qidirish tartibi README paketida.
 
 ---
 
@@ -173,7 +173,7 @@ omniroute setup-qwen --model qwen/qwen3.8-max-preview
 omniroute setup-continue --dry-run
 ```
 
-Hech qanday konfiguratsiya yozmasdan ishga tushiring (faqat env-injection):
+Hech qanday konfiguratsiyani yozmasdan ishga tushiring (faqat env-injection):
 
 ```bash
 omniroute launch                 # Claude Code → local OmniRoute

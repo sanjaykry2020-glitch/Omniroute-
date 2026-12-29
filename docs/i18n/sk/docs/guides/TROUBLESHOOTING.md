@@ -216,17 +216,20 @@ Súbory, ktoré označí, sú súčasťou deklarovaných závislostí s otvoren�
 - `resources/app/.build/next/node_modules/playwright-<hash>/lib/…/agentParser.js` a `workerProcessEntry.js` — [Playwright](https://playwright.dev), knižnica na automatizáciu prehliadača používaná na prihlásenie poskytovateľa v aplikácii a chat podporovaný prehliadačom.
 - `resources/app/.build/next/node_modules/@wreq-js/binding-win32-<arch>-msvc-<hash>/wreq-js.win32-<arch>-msvc.node` — pripnutá natívna väzba `wreq-js` používaná pre HTTP s odtlačkami prstov prehliadača u poskytovateľov webových súborov cookie (`<arch>` je `x64` alebo `arm64`).
 
-**Prečo to strieľa:** inštalačný program Windows je** ešte nie je podpísaný kódom** , takže nepodpísaný inštalátor NSIS má nulovú reputáciu a behaviorálna heuristika beží pri maximálnej agresivite. V kombinácii s pribaleným natívnym DLL a stovkami súborov `.js` napísanými pod `%LOCALAPPDATA%\Programs\OmniRoute` (vrátane adresárov balíkov s príponou hash zo samostatnej zostavy Next.js ) to stačí na spustenie heuristiky. Plánuje sa podpisovanie kódu; kým nepristane, nové vydania to môžu opakovať.
+**Prečo strieľa:** inštalačný program Windows je** ešte nie je podpísaný kódom** , takže nepodpísaný inštalátor NSIS má nulovú reputáciu a behaviorálna heuristika beží pri maximálnej agresivite. V kombinácii s pribaleným natívnym DLL a stovkami súborov `.js` napísanými pod `%LOCALAPPDATA%\Programs\OmniRoute` (vrátane adresárov balíkov s príponou hash zo samostatnej zostavy Next.js ) to stačí na spustenie heuristiky. Plánuje sa podpisovanie kódu; kým nepristane, nové vydania to môžu opakovať.
 
 **Čo robiť:**
 
 1. **Najprv overte stiahnutie** (vylučuje sfalšovaný súbor). Každé vydanie publikuje `latest.yml`, ktorého pole `sha512` (base64) pokrýva inštalačný program `OmniRoute.Setup.<version>.exe`. V PowerShell z priečinka obsahujúceho inštalačný program:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Výstup musí zodpovedať `latest.yml` → `sha512`. Ak sa tak nestane, odstráňte súbor a znova ho stiahnite iba zo [stránky vydaní GitHub](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Obnoviť + vylúčiť** — obnoví vrátené položky z karantény a pridá vylúčenie pre `%LOCALAPPDATA%\Programs\OmniRoute` (Nastavenia Kaspersky → → Hrozby a vylúčenia), potom preinštalujte.
 3. **Nahláste falošne pozitívny výsledok** — <https://opentip.kaspersky.com/>. Hlásenia FP odoslané používateľmi skutočne zrýchľujú zaradenie do zoznamu povolených.
 
@@ -249,10 +252,12 @@ Súbory, ktoré označí, sú súčasťou deklarovaných závislostí s otvoren�
 **Oprava:**
 
 1. Nainštalujte podporované vydanie Node.js LTS (odporúčané: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Overte svoju verziu: `node --version` by mal zobrazovať `v24.0.0` alebo novší v riadku 24.x LTS
 3. Preinštalujte OmniRoute: `npm install -g omniroute`
 4. Reštart: `omniroute`
@@ -394,36 +399,38 @@ nájdete v súbore [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Problémy s Dockerom
+## Problémy Docker
 
-### Docker IPv6 / resetovanie pripojenia
+### Docker IPv6 / Reset pripojenia
 
 <a name="docker-ipv6"></a>
 
-**Príznaky:** `curl http://localhost:20128/v1/models` vráti `curl: (56) Recv failure: Connection reset by peer`. Ovládací panel a koncové body bez autentifikácie fungujú, ale autentifikované koncové body zlyhávajú — vyzerá to ako problém s autentifikáciou, no nie je to tak.
+**Symptómy:** `curl http://localhost:20128/v1/models` vráti `curl: (56) Recv failure: Connection reset by peer`. Dashboard a neoverené koncové body fungujú, ale overené koncové body zlyhajú — to vyzerá ako problém s autentifikáciou, ale nie je.
 
-**Príčina:** `docker run -p 20128:20128` publikuje port na `0.0.0.0` (IPv4) aj `::` (IPv6), ale proces v kontajneri počúva iba na IPv4. Na hostiteľoch, kde sa `localhost` najprv preloží na `::1`, sa pripojenie presmeruje na publikovaný port IPv6, za ktorým nič nepočúva → pripojenie sa resetuje.
+**príčina:** `docker run -p 20128:20128` publikuje na `0.0.0.0` (IPv4) aj `::` (IPv6), ale proces vo vnútri kontajnera počúva iba na IPv4. Na hostiteľoch, kde sa `localhost` najskôr vyhodnotí ako `::1`, pripojenie pristane na publikovanom porte IPv6 bez toho, aby za ním → bol resetovaný žiadny poslucháč.
 
 **Oprava:**
 
-1. **Rýchla diagnostika:** Spustite `curl -4 http://localhost:20128/v1/models`. Ak príkaz s `-4` funguje, ale bez neho zlyhá, ide o nesúlad väzby IPv6.
-2. **Trvalá oprava:** Explicitne nastavte väzbu na IPv4 použitím `-p 127.0.0.1:20128:20128` v príkaze `docker run`:
+1. **Rýchla diagnostika:** Spustite `curl -4 http://localhost:20128/v1/models`. Ak funguje so `-4`, ale zlyhá bez neho, máte nesúlad väzby IPv6.
+2. **Trvalá oprava:** Naviazanie na IPv4 explicitne pomocou `-p 127.0.0.1:20128:20128` v príkaze `docker run` :
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Tým sa vynúti väzba IPv4 a zároveň sa zabráni sprístupneniu proxy na všetkých rozhraniach hostiteľa.
+
+   Toto vynúti väzbu IPv4 a tiež zabráni odhaleniu proxy na všetkých hostiteľských rozhraniach.
 
 ---
 
-### Nástroj CLI sa zobrazuje ako nenainštalovaný
+### Nástroj CLI zobrazuje, že nie je nainštalovaný
 
-1. Skontrolujte polia runtime prostredia: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Pre prenosný režim použite cieľ obrazu `runner-cli` (obsahuje nástroje CLI)
-3. Pre režim pripojenia hostiteľa nastavte `CLI_EXTRA_PATHS` a pripojte adresár binárnych súborov hostiteľa iba na čítanie
-4. Ak je `installed=true` a `runnable=false`: binárny súbor bol nájdený, ale kontrola stavu zlyhala
+1. Skontrolujte polia runtime: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Pre prenosný režim: použite cieľový obrázok `runner-cli` (pribalený CLIs)
+3. Pre režim pripojenia hostiteľa: nastavte `CLI_EXTRA_PATHS` a adresár mount hostiteľa bin ako len na čítanie
+4. Ak sa `installed=true` a `runnable=false`: našiel binárny súbor, ale zlyhala kontrola stavu
 
-### Rýchle overenie runtime prostredia
+### Rýchla prevádzková validácia
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -502,15 +509,15 @@ Ak poskytovateľ opakovane prechádza do stavu OPEN:
 
 ## Problémy s prepisom zvuku
 
-### Chyba „Unsupported model“
+### Chyba „Nepodporovaný model“.
 
-- Použite ID modelu, ktorého prvý segment predstavuje poskytovateľa, pre ktorého máte prihlasovacie údaje (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Samostatné `deepgram/nova-3` vyžaduje natívny kľúč Deepgram.
-- Overte, či je poskytovateľ pripojený v časti **Dashboard → Providers**
+- Použite ID modelu, ktorého prvý segment je poskytovateľ, pre ktorého máte poverenia (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), alebo taký, ktorého uvádza aj iný pripojený poskytovateľ.
+- Skontrolujte, či je poskytovateľ pripojený** Poskytovatelia palubnej dosky →**
 
-### Prepis je prázdny alebo zlyhá
+### Prepis sa vráti prázdny alebo zlyhá
 
 - Skontrolujte podporované zvukové formáty: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Overte, či je veľkosť súboru v rámci limitov poskytovateľa (zvyčajne < 25MB)
+- Overte, či je veľkosť súboru v rámci limitov poskytovateľa (zvyčajne < 25 MB)
 - Skontrolujte platnosť kľúča API poskytovateľa na karte poskytovateľa
 
 ---

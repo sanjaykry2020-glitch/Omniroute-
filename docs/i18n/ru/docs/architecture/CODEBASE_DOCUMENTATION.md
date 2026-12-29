@@ -202,7 +202,7 @@ src/app/api/services/
     └── logs/route.ts       GET  — SSE log tail (shared by all services)
 ```
 
-Соответствующая панель управления UI: страница `src/app/(dashboard)/dashboard/providers/services/` — с двумя вкладками (CLIProxyAPI + 9Router). Обратный прокси для встроенного UI 9Router: `src/app/(dashboard)/dashboard/providers/services/[name]/embed/[[...path]]/route.ts`
+Соответствующая панель мониторинга UI: страница `src/app/(dashboard)/dashboard/providers/services/` — двумя вкладками (CLIProxyAPI + 9Router). Обратный прокси для встроенного UI 9Router: `src/app/(dashboard)/dashboard/providers/services/[name]/embed/[[...path]]/route.ts`
 
 Подробное описание: `docs/frameworks/EMBEDDED-SERVICES.md`
 
@@ -253,7 +253,7 @@ Route → CORS preflight → Zod body validation → optional auth
 
 | Модуль            | Цель                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `a2a/`            | сервер протокола A2A : `taskManager.ts`, `streaming.ts`, `taskExecution.ts`, `routingLogger.ts`, `skills/` (6 навыков: анализ затрат, отчет о состоянии, обнаружение поставщиков, управление квотами, интеллектуальная маршрутизация, возможности списка)                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `a2a/`            | Сервер протокола A2A : `taskManager.ts`, `streaming.ts`, `taskExecution.ts`, `routingLogger.ts`, `skills/` (6 навыков: анализ затрат, отчет о состоянии, обнаружение поставщиков, управление квотами, интеллектуальная маршрутизация, возможности списка)                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `acp/`            | Протокол управления агентом: `index.ts`, `manager.ts`, `registry.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `api/`            | Внутренние помощники API : `requireManagementAuth.ts`, `requireCliToolsAuth.ts`, `errorResponse.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `auth/`           | `managementPassword.ts` (сброс пароля/хеширование)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -316,11 +316,11 @@ Route → CORS preflight → Zod body validation → optional auth
 
 Модули домена (каждый владеет одной или несколькими таблицами): `apiKeys.ts`, `backup.ts`, `batches.ts`, `cleanup.ts`, `cliToolState.ts`, `combos.ts`, `commandCodeAuth.ts`, `compression.ts`, `compressionAnalytics.ts`, `compressionCacheStats.ts`, `compressionCombos.ts`, `compressionScheduler.ts`, `contextHandoffs.ts`, `core.ts`, `creditBalance.ts`, `databaseSettings.ts`, `detailedLogs.ts`, `domainState.ts`, `encryption.ts`, `evals.ts`, `files.ts`, `healthCheck.ts`, `jsonMigration.ts`, `migrationRunner.ts`, `modelComboMappings.ts`, `models.ts`, `oneproxy.ts`, `prompts.ts`, `providers.ts`, `providerLimits.ts`, `proxies.ts`, `quotaSnapshots.ts`, `readCache.ts`, `reasoningCache.ts`, `registeredKeys.ts`, `secrets.ts`, `sessionAccountAffinity.ts`, `settings.ts`, `stateReset.ts`, `stats.ts`, `syncTokens.ts`, `tierConfig.ts`, `upstreamProxy.ts`, `versionManager.ts`, `webhooks.ts`.
 
-`migrations/` содержит 281 версий `.sql` файлов (идемпотентных, транзакционных) и выполняется `migrationRunner.ts` при загрузке.
+`migrations/` содержит 281 версионный файл `.sql` (идемпотентный, транзакционный) и выполняется `migrationRunner.ts` при загрузке.
 
-Таблицы, созданные в ходе миграций (всего 123):
+Некоторые таблицы, создаваемые миграциями:
 
-`a`, `account_key_limits`, `api_keys`, `batches`, `call_logs`, `combo_adaptation_state`, `combos`, `command_code_auth_sessions`, `compression_analytics`, `compression_cache_stats`, `compression_combo_assignments`, `compression_combos`, `context_handoffs`, `daily_usage_summary`, `db_meta`, `domain_budgets`, `domain_circuit_breakers`, `domain_cost_history`, `domain_fallback_chains`, `domain_lockout_state`, `eval_cases`, `eval_runs`, `eval_suites`, `files`, `hourly_usage_summary`, `key_value`, `mcp_tool_audit`, `memories`, `model_combo_mappings`, `provider_connections`, `provider_key_limits`, `provider_nodes`, `proxy_assignments`, `proxy_logs`, `proxy_registry`, `quota_snapshots`, `reasoning_cache`, `registered_keys`, `request_detail_logs`, `routing_decisions`, `semantic_cache`, `session_account_affinity`, `skill_executions`, `skills`, `sync_tokens`, `tier_assignments`, `tier_config`, `upstream_proxy_config`, `usage_history`, `version_manager`, `webhooks` (plus FTS5 virtual tables for memory search).
+`account_key_limits`, `api_keys`, `batches`, `call_logs`, `combo_adaptation_state`, `combos`, `command_code_auth_sessions`, `compression_analytics`, `compression_cache_stats`, `compression_combo_assignments`, `compression_combos`, `context_handoffs`, `daily_usage_summary`, `db_meta`, `domain_budgets`, `domain_circuit_breakers`, `domain_cost_history`, `domain_fallback_chains`, `domain_lockout_state`, `eval_cases`, `eval_runs`, `eval_suites`, `files`, `hourly_usage_summary`, `key_value`, `mcp_tool_audit`, `memories`, `model_combo_mappings`, `provider_connections`, `provider_key_limits`, `provider_nodes`, `proxy_assignments`, `proxy_logs`, `proxy_registry`, `quota_snapshots`, `reasoning_cache`, `registered_keys`, `request_detail_logs`, `routing_decisions`, `semantic_cache`, `session_account_affinity`, `skill_executions`, `skills`, `sync_tokens`, `tier_assignments`, `tier_config`, `upstream_proxy_config`, `usage_history`, `version_manager`, `webhooks` (plus FTS5 virtual tables for memory search).
 
 ### 3.3 Доменный уровень `src/domain/` —
 
@@ -532,28 +532,28 @@ bin/
 
 ## 7. `tests/`
 
-| Каталог                                              | Тип                                                                                                              |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `tests/unit/`                                        | Модульные тесты через встроенный тестовый раннер Node (1821 файл, а также подкаталоги `api/`, `auth/`, `authz/`) |
-| `tests/integration/`                                 | Межмодульные тесты и тесты состояния БД                                                                          |
-| `tests/e2e/`                                         | UI-тесты Playwright                                                                                              |
-| `tests/e2e/protocol-clients.test.ts`                 | Сквозные тесты протоколов MCP/A2A                                                                                |
-| `tests/translator/`                                  | Тесты, относящиеся к транслятору                                                                                 |
-| `tests/security/`                                    | Регрессионные тесты безопасности                                                                                 |
-| `tests/load/`                                        | Нагрузочные тесты / стресс-тесты                                                                                 |
-| `tests/golden-set/`                                  | Эталонные результаты для регрессионных тестов транслятора                                                        |
-| `tests/helpers/`, `tests/fixtures/`, `tests/manual/` | Вспомогательные материалы                                                                                        |
+| Каталог                                              | Тип                                                                                                                            |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/unit/`                                        | Модульные тесты с помощью встроенного средства запуска тестов Node (1821 файл, а также подкаталоги `api/`, `auth/`, `authz/` ) |
+| `tests/integration/`                                 | Межмодульные тесты состояния БД +                                                                                              |
+| `tests/e2e/`                                         | Playwright UI тесты                                                                                                            |
+| `tests/e2e/protocol-clients.test.ts`                 | протокол MCP/A2A e2e                                                                                                           |
+| `tests/translator/`                                  | Тесты, специфичные для переводчика                                                                                             |
+| `tests/security/`                                    | Регрессия безопасности                                                                                                         |
+| `tests/load/`                                        | Нагрузочные/стресс-тесты                                                                                                       |
+| `tests/golden-set/`                                  | Эталонные выходные данные для регрессий транслятора                                                                            |
+| `tests/helpers/`, `tests/fixtures/`, `tests/manual/` | Поддерживать                                                                                                                   |
 
-Основные команды:
+Общие команды:
 
-| Команда                                                  | Что запускается                                                           |
-| -------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `npm run test:unit`                                      | Все `tests/unit/*.test.ts` через тестовый раннер Node (параллельность 10) |
-| `npm run test:vitest`                                    | Набор тестов Vitest (MCP, autoCombo, кэш)                                 |
-| `npm run test:e2e`                                       | Набор UI-тестов Playwright                                                |
-| `npm run test:protocols:e2e`                             | Сквозные тесты протоколов MCP + A2A                                       |
-| `npm run test:coverage`                                  | Порог покрытия (≥60% строк/инструкций/функций/ветвей)                     |
-| `node --import tsx/esm --test tests/unit/<file>.test.ts` | Запуск одного файла                                                       |
+| Команда                                                                                                                                       | Что он запускает                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `npm run test:unit`                                                                                                                           | Все `tests/unit/*.test.ts` через средство запуска тестов Node (параллелизм 10) |
+| `npm run test:vitest`                                                                                                                         | пакет Vitest (MCP, autoCombo, кеш)                                             |
+| `npm run test:e2e`                                                                                                                            | Playwright UI люкс                                                             |
+| `npm run test:protocols:e2e`                                                                                                                  | протокол MCP + A2A e2e                                                         |
+| `npm run test:coverage`                                                                                                                       | Гарантия покрытия (≥ 60% lines/statements/functions/branches)                  |
+| `node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<file>.test.ts` | Запуск одного файла                                                            |
 
 ---
 

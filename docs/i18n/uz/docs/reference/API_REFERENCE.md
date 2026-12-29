@@ -72,13 +72,13 @@ Model ruxsati noma'lum model haqida xabar berganda, yuqori oqim provayderiga mur
 | Sarlavha                 | Yo'nalish | Tavsif                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------------ | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `X-OmniRoute-No-Cache`   | So'rov    | Keshni chetlab o'tish uchun `true` ga sozlang                                                                                                                                                                                                                                                                                                                                                                          |
-| `x-omniroute-no-memory`  | So'rov    | Ushbu so‘rov uchun xotira + ko‘nikmalarini kiritishni o‘tkazib yuborish uchun `true` parametrini o‘rnating (keshsiz oynani aks ettiradi; har bir qo‘ng‘iroq uchun token/cost qo‘shimcha xarajatlaridan saqlaydi)                                                                                                                                                                                                       |
-| `x-omniroute-no-log`     | So'rov    | Ushbu xulosa soʻrovi (barcha chat-oilaviy yoʻnalishlar: Chatni yakunlash, javoblar, xabarlar, tugallanishlar, Gemini) uchun qoʻngʻiroqlar jurnallaridan request/response yuklamalarini oʻtkazib yuborish uchun `true` ni sozlang. Vaqt tamg'asi, model, holat, davomiylik va tokenlar hali ham qayd etiladi. Toʻliq kontentdan voz kechish uchun `x-omniroute-no-memory` va `x-omniroute-no-cache` bilan birlashtiring |
+| `x-omniroute-no-memory`  | So'rov    | Ushbu soʻrov uchun xotira + koʻnikmalarini kiritishni oʻtkazib yuborish uchun `true` parametrini oʻrnating (keshsiz oynani aks ettiradi; har bir qoʻngʻiroq uchun token/cost qoʻshimcha xarajatlaridan saqlaydi)                                                                                                                                                                                                       |
+| `x-omniroute-no-log`     | So'rov    | Ushbu xulosa soʻrovi (barcha chat-oilaviy yoʻnalishlar: Chatni yakunlash, javoblar, xabarlar, tugallanishlar, Gemini) uchun qoʻngʻiroqlar jurnallaridan request/response yuklamalarini oʻtkazib yuborish uchun `true` ni sozlang. Vaqt tamg'asi, model, holat, davomiylik va tokenlar hali ham qayd etiladi. To'liq kontentdan voz kechish uchun `x-omniroute-no-memory` va `x-omniroute-no-cache` bilan birlashtiring |
 | `X-OmniRoute-Progress`   | So'rov    | Voqealar rivoji uchun `true` ga sozlang                                                                                                                                                                                                                                                                                                                                                                                |
 | `X-Session-Id`           | So'rov    | Tashqi seansga yaqinlik uchun yopishqoq seans kaliti                                                                                                                                                                                                                                                                                                                                                                   |
 | `x_session_id`           | So'rov    | Pastki chiziq varianti ham qabul qilinadi (to'g'ridan-to'g'ri HTTP)                                                                                                                                                                                                                                                                                                                                                    |
 | `X-OmniRoute-Session-Id` | So'rov    | Qo'ng'iroq qiluvchi tomonidan taqdim etilgan session/conversation yorlig'i (shuningdek, xotirani oziqlantiradi). Mavjud bo'lganda, har bir sessiya narxini belgilash (#8249) uchun so'zma-so'z `call_logs.session_tag` ga so'zma-so'z davom etuvchi — mavjud bo'lmaganda hech qachon sintez qilinmaydi                                                                                                                 |
-| `Idempotency-Key`        | So'rov    | Nosozlik kaliti (5 soniyali oyna)                                                                                                                                                                                                                                                                                                                                                                                      |
+| `Idempotency-Key`        | So'rov    | Nosozlik kaliti (5s oynasi)                                                                                                                                                                                                                                                                                                                                                                                            |
 | `X-Request-Id`           | So'rov    | Muqobil deup kaliti                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `x-omniroute-connection` | So'rov    | Bitta modelli soʻrovni bitta provayder ulanishiga (hisobiga) uning identifikatori — boʻyicha mahkamlang. [Har bir soʻrov uchun hisobni mahkamlash.](#account-pinning-per-request)                                                                                                                                                                                                                                      |
 | `x-omniroute-priority`   | So'rov    | Mahalliy resurs bosimi ostida kechiktirilishi mumkin bo'lgan ish uchun `background` (harf-kichik harflarni sezmaydi) ga o'rnating. O'tkazib yuborilgan sarlavha yoki boshqa qiymat interaktiv ustuvorlikdan foydalanadi.                                                                                                                                                                                               |
@@ -93,7 +93,11 @@ Model ruxsati noma'lum model haqida xabar berganda, yuqori oqim provayderiga mur
 
 > **`X-OmniRoute-Decision` yo'qolganda:** 1 soniyadan so‘ng javobi bo‘lmagan oqim so‘rovi (ba’zi sekinroq provayderlar uchun 15 s va `/v1/messages` dagi Claude Code uchun) yuqori oqim javoblaridan oldin o‘zining `200` va saqlash kadrlarini oladi, shuning uchun marshrutni tavsiflovchi sarlavhalar endi yuborilmaydi. Xuddi shu narsa sukut bo'yicha o'chirilgan `OMNIROUTE_NONSTREAM_KEEPALIVE_MS` dan ko'proq vaqtni kutadigan oqimsiz so'rov uchun ham amal qiladi. `X-OmniRoute-Version` ikkala holatda ham yuboriladi.
 
+<!-- -->
+
 > **Qayta ishlash:** OmniRoute Claude nishon uchun `reasoning_effort` tushirganda (`max` yoki `xhigh` dan `high` ga unsiz modelda, `minimal` dan `none` ga, fikrlash yo‘q degan ma’noni bildiradi), javob `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>` olib boradi. Harakat so'ralganidek saqlanganida sarlavha yo'q.
+
+<!-- -->
 
 > Nginx eslatmasi: agar siz pastki chiziq sarlavhalariga tayansangiz (masalan `x_session_id`), `underscores_in_headers on;` yoqing.
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Identifikatorni qayerdan topish mumkin.** Boshqaruv panelida provayder sahifasini oching (** Boshqaruv paneli → Provayderlari → <provider>** ) va ulanish qatoridagi `xxxxxxxx…` id chipini bosing — u to'liq ulanish identifikatorini ko'chiradi.
-- **Qaysi talablar buni hurmat qiladi.** `/v1/chat/completions`, `/v1/messages` va `/v1/responses` bo'yicha yagona modelli so'rovlar (`provider/model`). Kombolar sarlavhani e'tiborsiz qoldiradi: o'rniga qadamning o'z ulanishi orqali har bir kombinatsiyalangan qadam uchun hisob qaydnomasini qo'ying.
+- **Qaysi talablar buni hurmat qiladi.** `/v1/chat/completions`, `/v1/messages` va `/v1/responses` bo'yicha yagona modelli so'rovlar (`provider/model`). Kombolar sarlavhani e'tiborsiz qoldiradi: o'rniga qadamning o'z ulanishi orqali har bir kombinatsiyalangan qadam uchun hisob qaydnomasini qo'ying. `/v1/audio/transcriptions` uni bir modelli so‘rovlar uchun ham hurmat qiladi, bundan tashqari, sovutish vaqtidagi mahkamlangan ulanish pinni bo‘shatib yubormaydi.
 - **PIN qat'iy, afzallik emas.** Qattiqlashtirilgan ulanish faqat ishlatiladi. So'rov ichidagi xatolik hisobning sovishini qayd qiladi, lekin buni amalga oshiradi** emas** bir xil provayderning birodar hisobiga aylantiring.
 - **Sovutish va kvota pinni bo'shatadi.** Qattiqlangan ulanish sovib ketayotgan, kvota tugagan yoki kvota siyosati bilan bloklangan bo'lsa, keyingi so'rovlar provayderning boshqa ulanishlariga qaytariladi, xuddi mahkamlanmagan trafik kabi.
 - **Noma'lum yoki o'chirilgan identifikatorlar muvaffaqiyatsiz tugadi.** Provayderning faol hovuzida bo'lmagan identifikator (o'chirilgan, o'chirilgan yoki boshqa provayderga tegishli) tegishli hisobni qoldirmaydi, shuning uchun so'rov boshqa joyga jimgina yo'naltirish o'rniga bajarilmaydi.
@@ -141,7 +145,11 @@ Manba: `src/sse/handlers/chat.ts` (sarlavhani o'qish), `src/sse/services/auth.ts
 
 > **O'chirilgan so'rov maydonlari:** Yuqori oqim 400/422 so‘rov maydonlarini rad etsa va ularsiz OmniRoute qayta urinsa, javob vergul bilan ajratilgan va tartiblangan tushirilgan maydon nomlari bilan `X-OmniRoute-Dropped-Fields` olib boradi (masalan `seed, service_tier`; har bir xabar maydonlari `messages.*.<name>` o‘qiydi). U faqat nomlarni sanab o'tadi, hech qachon qiymat bermaydi va hech narsa tushirilmaganda yo'q. Oqimli va oqimsiz javoblar uni olib yuradi.
 
+<!-- -->
+
 > **Cost telemetry headers:** non-streaming success responses also carry the `X-OmniRoute-*` cost-telemetry set — `X-OmniRoute-Response-Cost` (USD, fixed 10 decimals; `0.0000000000` for free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit`, and `X-OmniRoute-Fallback-Attempts` (only when > 0), plus `X-OmniRoute-Request-Id` and `X-OmniRoute-Version`. These are emitted by chat completions, `/v1/responses`, `/v1/messages`, **and the media endpoints** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations`, and `/v1/moderations` (always cost `0`). Media cost is computed per modality (per-image, per-second, per-character, per search-unit) when pricing is available, otherwise `0` (fail-open).
+
+<!-- -->
 
 > **Kesh-hit xarajat semantikasi:** semantik keshda HIT (`X-OmniRoute-Cache-Hit: true`) yuqori oqim chaqiruvi amalga oshirilmaydi, shuning uchun `X-OmniRoute-Response-Cost` `0.0000000000` (** ortib boruvchi** hitga xizmat qilish narxi). original/would-have-been xarajati `X-OmniRoute-Cost-Saved` da alohida xabar qilinadi. Billing iste'molchilari `X-OmniRoute-Response-Cost` summasini olishlari kerak (xitlar hech qanday xarajat qilmaydi); kesh tahlili `X-OmniRoute-Cost-Saved` jamlashi mumkin.
 
@@ -695,7 +703,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Provayder tugunlarini qayta tartiblash:** `POST /v1/rerank` shuningdek, `<node-prefix>/<model>` sifatida manzillangan OpenAI-ga mos keladigan provayder tugunlariga (oMLX, vLLM, Infinity, shlyuz orqasidagi TEI,…) yo‘naltiradi. Orqaga aylanish tugunlari (`localhost`, `127.0.0.1`, `172.16.0.0/12`) har doim mos keladi va operator `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` da roʻyxatlaydigan xost nomlari (masalan Docker/Compose xizmat nomi, masalan `http://reranker:8080/v1`; ular toʻgʻridan-toʻgʻri chaqiriladi, hech qachon `HTTP(S)_PROXY` yoki ulanishning mahkamlangan proksi-serveri orqali chaqirilmaydi). Boshqa har qanday xost — a LAN box yoki Tailscale peer — tugunlari operator `RERANK_REMOTE_PROVIDER_NODES` funksiyasi bayrog‘ini yoqsagina mos keladi.** va** tugunning URL bazasi provayderning chiqish URL siyosatidan o'tadi (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Xotira mexanizmining qayta tartiblash bosqichi bu marshrutni orqaga aylanish orqali chaqiradi, shuning uchun Xotira sozlamalarida `rerankProviderModel` xuddi shu qoida boshqaradi.
 >
-> **Mahalliy server shakllari:** tugun `<base>/v1/rerank` va 404 da `<base>/rerank` (Infinity, TEI) da chaqiriladi. Yuqori oqim tanasi Cohere/OpenAI imlosini (`documents`, `return_documents`) va TEI imlosini (`texts`, `return_text`) o'z ichiga oladi va yuqori oqim javobi Cohere konvertiga normallashtiriladi: TEI ning yalang'och `[{index, score, text}]`, `{results: [{index, score}]}` dan yupqa shlyuzlar va barcha uslublar qaytib keladi `{results: [{index, relevance_score, document?}]}` `{data: [...]}` ball bo'yicha tartiblangan va `top_n` bilan chegaralangan.
+> **Mahalliy server shakllari:** tugun `<base>/v1/rerank` va 404 da `<base>/rerank` (Infinity, TEI) da chaqiriladi. Yo'li allaqachon `/rerank` yoki `/reranks` bilan tugaydigan URL asosi as-is — deb ataladi, u erga `/v1/rerank` qo'shilsa, 404s bo'lgan ikkilangan yo'l (`…/v1/reranks/v1/rerank`) hosil bo'ladi. Yuqori oqim tanasi Cohere/OpenAI imlosini (`documents`, `return_documents`) va TEI imlosini (`texts`, `return_text`) o‘z ichiga oladi va yuqori oqim javobi Cohere konvertiga normallashtiriladi: TEI ning yalang‘och `[{index, score, text}]`, `{results: [{index, score}]}` `{data: [...]}` all backquz gateways `{results: [{index, relevance_score, document?}]}`, ball bo'yicha tartiblangan va `top_n` da chegaralangan.
+
+<!-- -->
 
 > **Provayder tugunini aniqlash:** OpenAI-ga mos keladigan provayder tugunidagi modellar tugun prefiksi ostida `GET /v1/models` da paydo bo'ladi. Oxirgi nuqta metamaʼlumotlariga ega boʻlmagan satrlar (mahalliy `/v1/models` roʻyxatlari uchun odatiy) tugunning `apiType` meros qilib oladi, shuning uchun `embeddings` tugunining modellari `type: "embedding"` va `rerank` tugunining modellari chat uchun sukut boʻyicha oʻrniga `type: "rerank"` boʻladi; sinxronlangan yoki qo'lda qo'shilgan qatordagi aniq `supportedEndpoints` hali ham ustunlik qiladi.
 
@@ -1549,7 +1559,7 @@ Kanal modeli (`latest` = v3 gacha 4.0 GA, `next` = rc, `nightly` = `develop` Bui
 
 ---
 
-## Audio transkripsiyasi
+## Audio transkripsiya
 
 ```bash
 POST /v1/audio/transcriptions
@@ -1557,35 +1567,21 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Har qanday sozlangan STT provayderidan foydalanib audio fayllarni transkripsiya qiling. Birinchi yo‘l
-segmenti native provayderni tanlaydi (`openai/…`, `deepgram/…`). Boshqa vendor modelini
-qayta eksport qiladigan gateway'lar kvalifikatsiyalangan id'dan foydalanadi
-(`openrouter/deepgram/nova-3`).
+Har qanday sozlangan STT provayderi yordamida audio fayllarni transkripsiya qiling. Birinchi yo'l segmenti mahalliy provayderni tanlaydi (`openai/…`, `deepgram/…`). Boshqa sotuvchining modelini qayta eksport qiluvchi shlyuzlar malakali identifikatordan (`openrouter/deepgram/nova-3`) foydalanadi.
 
-**Codex Transcribe (OAuth)** ni **Nutqdan matnga** bo‘limida tanlang yoki
-`model=cx/transcribe` yuboring (`codex/transcribe` ham ishlaydi). OmniRoute mavjud Codex OAuth
-ulanishidan qayta foydalanadi va yozuvni ChatGPT'ning ichki transkripsiya endpoint'iga yuboradi.
+Tanlang**Codex Transkripsiya (OAuth)** ichida** Nutqdan matnga** tab yoki `model=cx/transcribe` yuboring (`codex/transcribe` ham ishlaydi). OmniRoute mavjud Codex OAuth ulanishidan qayta foydalanadi va yozuvni ChatGPT ning ichki transkripsiya so‘nggi nuqtasiga yuboradi.
 
-> **Norasmiy endpoint.** Bu OpenAI tomonidan hujjatlashtirilgan API emas. Audio
-> Codex OAuth hisobidan OpenAI'ga (ulanishda sozlangan proksi orqali) yuboriladi va
-> endpoint ogohlantirishsiz o‘zgarishi yoki ishlamay qolishi mumkin. U faqat model orqali
-> ixtiyoriy ravishda yoqiladi: `cx/transcribe` hech qachon avtomatik tanlanmaydi. Undan faqat
-> OpenAI'ga yuborishga vakolatingiz bo‘lgan audio uchun foydalaning.
+> **Norasmiy yakuniy nuqta.** Bu hujjatlashtirilgan OpenAI API emas. Audio Codex OAuth hisobi ostida (ulanishning sozlangan proksi-serveri orqali) OpenAI ga yuboriladi va oxirgi nuqta ogohlantirishsiz o'zgarishi yoki ishlamay qolishi mumkin. U faqat model bo'yicha qo'shiladi: `cx/transcribe` hech qachon avtomatik tanlanmaydi. Uni faqat OpenAI ga yuborishga ruxsat berilgan audio uchun foydalaning.
 
-Bu model hajmi 25 MiB gacha va davomiyligi 120 soniyagacha bo‘lgan multipart `file`ni qabul qiladi. Ixtiyoriy
-`response_format` qiymati `json` (standart, `text` maydoni bilan) yoki `text` bo‘lishi mumkin. Til,
-promptlar, vaqt belgilari va subtitr formatlari qo‘llab-quvvatlanmaydi. FFmpeg audioni mahalliy
-ravishda mono 16 kHz PCM16 WAV formatiga o‘giradi. FFmpeg `PATH`da bo‘lishi shart: standart Docker
-image uni o‘z ichiga olmaydi, shuning uchun `--build-arg OMNIROUTE_INSTALL_FFMPEG=1` bilan build qiling.
-FFmpeg bo‘lmasa, so‘rov 503 xatosi bilan yakunlanadi.
+Ushbu model 25 MiB va 120 soniyagacha bo'lgan ko'p qismli `file` qabul qiladi. Ixtiyoriy `response_format` `json` (standart, `text` maydoni bilan) yoki `text`. Til, takliflar, vaqt belgilari va subtitr formatlari qo‘llab-quvvatlanmaydi. FFmpeg audioni lokal ravishda mono 16 kHz PCM16 WAV ga o'zgartiradi. FFmpeg `PATH` da bo'lishi kerak: standart Docker tasviri uni o'z ichiga olmaydi, shuning uchun `--build-arg OMNIROUTE_INSTALL_FFMPEG=1` bilan tuzing. FFmpeg bo'lmasa, so'rov 503 bilan bajarilmaydi.
 
-**So‘rov:**
+**Talab:**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
 **Javob:**
@@ -1593,28 +1589,17 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Model id'lariga misollar:** `openai/whisper-1` (OpenAI kalitini talab qiladi),
-`openrouter/deepgram/nova-3` (OpenRouter kalitini talab qiladi),
-`deepgram/nova-3` (native Deepgram kalitini talab qiladi). Oddiy
-`deepgram/nova-3` so‘rovi **OpenRouter**dan foydalanmaydi.
+**Misol identifikatorlari:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Prefiks provayderni tanlaydi. Ushbu provayderda kalit bo'lmasa, so'rov xuddi shu model ro'yxatini ko'rsatadigan va sizning API kalitingiz bloklanmagan birinchi ulangan provayderga yuboriladi, shuning uchun `deepgram/nova-3` faqat OpenRouter kalitiga ega bo'lsa, OpenRouter orqali o'tadi. Maxsus provayder uchun audio provayderda qoladi.
 
-**Qo‘llab-quvvatlanadigan formatlar:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
+**Qo'llab-quvvatlanadigan formatlar:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** Gemini Live
-WebSocket orqali fayl rejimida transkripsiya (Gemini API kalitini talab qiladi). Yuklangan fayl
-`ffmpeg` yordamida 16 kHz mono PCM formatiga o‘giriladi
-(fayl allaqachon 16 kHz mono PCM WAV bo‘lmasa, `PATH`da bo‘lishi shart), sessiyaga oqim orqali
-uzatiladi va yakuniy matn `{ "text": "..." }` ko‘rinishida qaytariladi. Ixtiyoriy `language` va
-`prompt` form maydonlari uzatiladi. Cheklovlar: 25 MiB dan katta yuklamalar yoki dekodlangan audio
-10 daqiqadan uzun bo‘lsa, `413` javobi qaytariladi; konvertatsiya 60 soniyadan uzoq davom etsa,
-jarayon to‘xtatiladi va `504` javobi qaytariladi. API kaliti faqat `x-goog-api-key` sarlavhasida
-yuboriladi, WebSocket URL'ida hech qachon yuborilmaydi.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** `json` formatini `gpt-transcribe` bilan ishlating. U takroriy `languages[]` va `keywords[]` forma maydonlarini oladi; bitta `language` `languages[]` sifatida uzatiladi. Vaqt belgilari, `verbose_json`, `srt` yoki `vtt` uchun `whisper-1` foydalaning, OpenAI 2027-02-26 da `/v1/audio/translations` bilan birga oʻchadi.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** Gemini Live WebSocket orqali fayl rejimi transkripsiyasi ( Gemini API kaliti talab qilinadi). Yuklash `ffmpeg` bilan 16 kHz mono PCM ga oʻzgartiriladi (fayl allaqachon 16 kHz mono PCM WAV boʻlmasa, `PATH` da boʻlishi kerak), sessiyaga uzatiladi va yakuniy matn `{ "text": "..." }` sifatida qaytariladi. Ixtiyoriy `language` va `prompt` forma maydonlari uzatiladi. Cheklovlar: 25 MiB dan yuqori yuklangan yoki 10 daqiqadan ko'proq vaqt dekodlangan audio javob `413`; 60 s dan ortiq davom etadigan konvertatsiya o'ldiriladi va `504` javob beradi. API kaliti faqat `x-goog-api-key` sarlavhasida yuboriladi, hech qachon WebSocket URL da yuborilmaydi.
 
 ---
 
@@ -1715,6 +1700,8 @@ Content-Type: application/json
 ```
 
 > **Sxema eslatmalari** (`setBudgetSchema`): `apiKeyId` talab qilinadi; `dailyLimitUsd`, `weeklyLimitUsd` yoki `monthlyLimitUsd` dan kamida bittasi noldan katta bo‘lishi kerak. Ixtiyoriy maydonlar: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Eski `{keyId, limit, period}` shakli `400 Bad Request` qaytaradi.
+
+<!-- -->
 
 > Noldan yuqori boʻlgan har bir cheklov oʻz davri (dushanbadan boshlanadigan kun, hafta, kalendar oyi; UTC, `resetTime` ga oʻzgartirilgan) davomida qoʻllaniladi. `resetInterval` xulosa va ogohlantirish hisoboti yozilgan davrni tanlaydi. Yuqorida yana bitta eski qoida amal qiladi: `resetInterval` `weekly` yoki `monthly` bo'lsa va bu davr chegarasi nolga teng bo'lsa, `dailyLimitUsd` butun davr sarfiga nisbatan ham tekshiriladi. Rad etilgan so'rovning `Retry-After` - uni rad etuvchi chegaraning qayta o'rnatilishi; bir necha marta qilsa, eng oxirgisi.
 
@@ -2239,38 +2226,40 @@ Semantik kesh va mulohaza yuritish keshini boshqaring.
 
 ## Xotira tizimi
 
-Doimiy xotirani boshqaring (FTS5 + vektorli embeddinglar).
+Doimiy xotirani boshqarish (FTS5 + vektor o'rnatish).
 
-| Metod  | Yo‘l               | Tavsif                                                                           |
-| ------ | ------------------ | -------------------------------------------------------------------------------- |
-| GET    | `/api/memory`      | Xotira yozuvlarini ro‘yxatlash (qamrov, tur, qidiruv so‘rovi bo‘yicha filtrlash) |
-| POST   | `/api/memory`      | Yangi xotira yozuvini yaratish — tana: `{scope, type, content, metadata?}`       |
-| GET    | `/api/memory/[id]` | Muayyan xotira yozuvini olish                                                    |
-| PUT    | `/api/memory/[id]` | Xotira yozuvini yangilash                                                        |
-| DELETE | `/api/memory/[id]` | Xotira yozuvini o‘chirish                                                        |
-| GET    | `/api/memory?q=`   | Xotiradan qidirish (FTS5 + vektor) — statistika ayni javobga kiritiladi          |
+| Usul   | Yo'l               | Tavsif                                                                        |
+| ------ | ------------------ | ----------------------------------------------------------------------------- |
+| GET    | `/api/memory`      | Xotira yozuvlari ro'yxati (ko'lami, turi, qidiruv so'rovi bo'yicha filtrlash) |
+| POST   | `/api/memory`      | Yangi xotira yozuvini yarating — body: `{scope, type, content, metadata?}`    |
+| GET    | `/api/memory/[id]` | Muayyan xotira yozuvini oling                                                 |
+| PUT    | `/api/memory/[id]` | Xotira yozuvini yangilang                                                     |
+| DELETE | `/api/memory/[id]` | Xotira yozuvini o'chirish                                                     |
+| GET    | `/api/memory?q=`   | Qidiruv xotirasi (FTS5 + vektor) — statistikasi bir xil javobga kiritilgan    |
 
-**Autentifikatsiya:** Boshqaruv sessiyasi yoki boshqaruv qamroviga ega API kalitini talab qiladi.
+**Muallif:** Boshqaruv seansi yoki boshqaruv doirasidagi API kalitini talab qiladi.
 
 ---
 
-## Vebhuklar
+<a id="webhooks-1"></a>
 
-Hodisalar uchun vebhuk obunalarini boshqaring.
+## Webhook obunalari va yetkazib berish
 
-| Metod  | Yo‘l                            | Tavsif                                                                           |
-| ------ | ------------------------------- | -------------------------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | Barcha vebhuk obunalarini ro‘yxatlash                                            |
-| POST   | `/api/webhooks`                 | Vebhuk obunasini yaratish — tana: `{url, events[], secret?, active?}`            |
-| GET    | `/api/webhooks/[id]`            | Muayyan vebhuk obunasini olish                                                   |
-| PUT    | `/api/webhooks/[id]`            | Vebhuk obunasini yangilash                                                       |
-| DELETE | `/api/webhooks/[id]`            | Vebhuk obunasini o‘chirish                                                       |
-| GET    | `/api/webhooks/[id]/deliveries` | Vebhuk uchun yetkazib berish tarixini ro‘yxatlash (muvaffaqiyat/xatolik jurnali) |
-| POST   | `/api/webhooks/[id]/test`       | Vebhukka test hodisasini yuborish                                                |
+Voqealar uchun webhook obunalarini boshqaring.
 
-**Autentifikatsiya:** Boshqaruv sessiyasini talab qiladi.
+| Usul   | Yo'l                            | Tavsif                                                                   |
+| ------ | ------------------------------- | ------------------------------------------------------------------------ |
+| GET    | `/api/webhooks`                 | Barcha webhook obunalarini ro'yxatlang                                   |
+| POST   | `/api/webhooks`                 | Webhook obunasini yarating — body: `{url, events[], secret?, active?}`   |
+| GET    | `/api/webhooks/[id]`            | Muayyan webhook obunasini oling                                          |
+| PUT    | `/api/webhooks/[id]`            | Webhook obunasini yangilang                                              |
+| DELETE | `/api/webhooks/[id]`            | Webhook obunasini o'chirish                                              |
+| GET    | `/api/webhooks/[id]/deliveries` | Webhook uchun yetkazib berish tarixini roʻyxatlash (success/failure log) |
+| POST   | `/api/webhooks/[id]/test`       | Sinov hodisasini vebhukga yuboring                                       |
 
-To‘liq hodisa turlari uchun [Vebhuklar freymvorki](../frameworks/WEBHOOKS.md) ga qarang.
+**Muallif:** Boshqaruv seansini talab qiladi.
+
+To'liq hodisa turlari uchun [Webhooks Framework-ga](../frameworks/WEBHOOKS.md) qarang.
 
 ---
 

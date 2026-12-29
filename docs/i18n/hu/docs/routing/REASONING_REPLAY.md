@@ -79,7 +79,7 @@ Indexek: `expires_at`, `provider`, `model`, `created_at`. `expires_at` Unix epoc
 
 ## Szolgáltató/modellészlelés
 
-A visszajátszás engedélyezve van, ha `requiresReasoningReplay(provider, model)` visszaadja `true`. A függvény két listát ellenőriz `open-sse/services/reasoningCache.ts` ben.
+A visszajátszás engedélyezve van, ha `requiresReasoningReplay(provider, model)` `true` adja vissza. A függvény két listát ellenőriz `open-sse/services/reasoningCache.ts` ben.
 
 **Szolgáltató IDs (pontos egyezés, nem különbözik a kis- és nagybetűktől):**
 
@@ -104,11 +104,12 @@ A visszajátszás engedélyezve van, ha `requiresReasoningReplay(provider, model
 - `/(deepseek|zen\/deepseek)-v4/i`
 - `/kimi[-/]k\d/i`
 - `/qwq/i`
-- `/qwen.*think/i`
+- `/qwen(?!.*nothink).*think/i`
+- `/(?:^|\/)qwen[-/]?4(?=$|[-./])(?!.*nothink)/i` (Qwen4megőrzés_gondolkodás; `-nothink` változatok kizárva maradnak)
 - `/glm.*think/i`
 - `/^mimo[-.]?v\d/i`
 
-Új szigorú provider/model hozzáadása azt jelenti, hogy hozzá kell fűzni az egyik listát, és meg kell írni egy egységtesztet, amely megerősíti a visszajátszást. A PR leírásának pontosan meg kell említenie azt az upstream 400-as karakterláncot, amely a változtatást motiválta.
+Új szigorú provider/model hozzáadása azt jelenti, hogy hozzá kell fűzni az egyik listát, és meg kell írni egy egységtesztet, amely megerősíti a visszajátszást. A PR leírásában pontosan azt a 400-as upstream karakterláncot kell idézni, amely a változtatást motiválta.
 
 ## REST API
 
@@ -162,6 +163,7 @@ A gyorsítótár két végpontot tesz közzé `src/app/api/cache/reasoning/route
 - **Nincs érvelés, nincs gyorsítótár:** `cacheReasoningFromAssistantMessage` `0` értéket ad vissza, ha az asszisztens üzenetben nincs `reasoning_content` / `reasoning` mező, így a nem gondolkodó válaszok nem kerülnek semmibe.
 - **Az írás is zárt:** mindkét hívási hely `chatCore.ts` ban (nem streaming és streaming) csak akkor hívja meg `cacheReasoningFromAssistantMessage()`, ha `requiresReasoningReplay(provider, model)` `true` — ugyanaz a predikátum, mint az olvasási oldal ellenőrzése. Azok a telepítések, amelyek soha nem érintenek visszajátszási szolgáltatót, nem fizetnek az írásért, az indexfrissítésért és a try/catch ért minden érvelést hordozó válasz esetén.
 - **Nem szigorú szolgáltatók:** Ha `requiresReasoningReplay` `false` és a célformátum OpenAI, a fordító** csíkok** A kimenő üzenetekből származó `reasoning_content` mezők — OpenAI Chat Completions nem fogadja el.
+- **Qwen4 opportunista megőrzés:** A Qwen4 `preserve_thinking` alapbeállítása be van kapcsolva, és NVIDIA/Inferway accept `reasoning_content` visszhangzik a nyomon követési eszköz fordulásakor. Ezek a modellek megtartják a valódi client/translated vagy a rögzített érvelést az OpenAI-formátumú eszköztörténeten, és visszajátszják a gyorsítótárazott gondolkodást a Claude-céleszköz-előzményeken, míg `-nothink` változatok kimaradnak, és a nem szigorú gazdagépek egyik célformátumnál sem kapnak szintetikus helyőrzőt a gyorsítótár hiányában.
 
 ## Muse átláthatatlan-okoskodó tulajdonjog
 

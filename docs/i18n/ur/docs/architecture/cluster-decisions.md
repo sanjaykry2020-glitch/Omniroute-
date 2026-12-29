@@ -35,7 +35,7 @@ OmniRoute کی موجودہ تعیناتی ساخت پہلے ہی ہلکی پھ�
 
 | سروس     | تصویر                   | بندرگاہیں   | نوٹس                                           |
 | -------- | ----------------------- | ----------- | ---------------------------------------------- |
-| `qdrant` | `qdrant/qdrant:v1.17.1` | `6333` HTTP | HNSW انڈیکس؛ مستقل حجم `omniroute_qdrant_data` |
+| `qdrant` | `qdrant/qdrant:v1.20.4` | `6333` HTTP | HNSW انڈیکس؛ مستقل حجم `omniroute-qdrant-data` |
 
 **چالو کرنا:** UI کی ترتیبات میں `qdrantEnabled = true` پلٹائیں۔** یا** سیٹ `QDRANT_HOST=qdrant` env. ترجیحی قواعد کے لیے [`src/lib/memory/qdrant.ts:60`](../../src/lib/memory/qdrant.ts) دیکھیں (ترتیبات ٹیبل → env var → ڈیفالٹ)۔
 

@@ -269,13 +269,13 @@ v3.8.27 arată că acest lucru se aplică și **stratului de teste deterministe*
 
 ## Surse (cele mai bune practici din industrie)
 
-- Modelul de maturitate OWASP DevSecOps (DSOMM) — https://dsomm.owasp.org/about
-- OpenSSF Scorecard / SLSA — https://openssf.org · https://slsa.dev
-- SonarQube „Clean as You Code” — https://docs.sonarsource.com/sonarqube-server/latest/user-guide/clean-as-you-code
-- Clichete de calitate (LeadDev) — https://leaddev.com/software-quality/introducing-quality-ratchets-tool-managing-complex-systems
-- Îmbunătățirea continuă a codului prin folosirea clichetelor (Greiner) — https://robertgreiner.com/continuous-code-improvement-using-ratcheting/
-- Raportul DORA 2024 privind starea DevOps — https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report
-- Cele mai bune practici pentru testarea prin mutații (Stryker) — https://stryker-mutator.io
-- Acoperirea codului ca antipattern (Goodhart) — https://www.industriallogic.com/blog/code-coverage-complications/
-- OWASP Top 10 pentru aplicații LLM (2025) — https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- Testarea contractelor (oasdiff/schemathesis) — https://www.oasdiff.com · https://schemathesis.readthedocs.io
+- OWASP DevSecOps Model de maturitate (DSOMM) — <https://dsomm.owasp.org/about>
+- OpenSSF Scorecard / SLSA — <https://openssf.org> · <https://slsa.dev>
+- SonarQube „Curățați pe măsură ce codați” — <https://docs.sonarsource.com/sonarqube-server/latest/user-guide/clean-as-you-code>
+- Clichet de calitate (LeadDev) — <https://leaddev.com/software-quality/introducing-quality-ratchets-tool-managing-complex-systems>
+- Îmbunătățirea continuă a codului cu clichet (Greiner) — <https://robertgreiner.com/continuous-code-improvement-using-ratcheting/>
+- DORA 2024 Starea DevOps — <https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report>
+- Cele mai bune practici de testare a mutațiilor (Stryker) — <https://stryker-mutator.io>
+- Acoperire ca anti-model (Goodhart) — <https://www.industriallogic.com/blog/code-coverage-complications/>
+- OWASP Top 10 pentru aplicații LLM (2025) — <https://owasp.org/www-project-top-10-for-large-language-model-applications/>
+- Testarea contractelor (oasdiff/schemathesis) — <https://www.oasdiff.com> · <https://schemathesis.readthedocs.io>

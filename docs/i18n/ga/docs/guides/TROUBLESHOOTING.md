@@ -220,12 +220,15 @@ Is codanna stoic iad na comhaid a luann sé de spleáchas foinse oscailte dearbh
 **Cad atá le déanamh:**
 
 1. **Fíoraigh do íoslódáil ar dtús** (rialaíonn amach comhad a bhfuil cur isteach air). Foilsíonn gach scaoileadh `latest.yml`, a chlúdaíonn a réimse `sha512` (base64) an suiteálaí `OmniRoute.Setup.<version>.exe`. In PowerShell, ón bhfillteán ina bhfuil an suiteálaí:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Caithfidh an t-aschur a bheith ag teacht le `latest.yml` → `sha512`. Mura ndéanann sé, scrios an comhad agus ath-íoslódáil ó [leathanach eisiúintí GitHub](https://github.com/cheaper-inference/OmniRoute/releases) amháin .
+
 2. **Athchóirigh + eisiamh** — na hítimí ais-rollta ó coraintín a chur ar ais agus cuir eisiamh le haghaidh `%LOCALAPPDATA%\Programs\OmniRoute` (Socruithe Kaspersky → → Bagairtí agus Eisiaimh), ansin athshuiteáil.
 3. **Tuairiscigh an dearfach bréagach** — <https://opentip.kaspersky.com/> Cuireann tuairiscí FP arna gcur isteach ag an úsáideoir dlús leis an liostú ceadaithe i ndáiríre.
 
@@ -248,10 +251,12 @@ Is codanna stoic iad na comhaid a luann sé de spleáchas foinse oscailte dearbh
 **Deisigh:**
 
 1. Suiteáil scaoileadh Node.js LTS tacaithe (molta: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Fíoraigh do leagan: ba cheart `node --version` `v24.0.0` nó níos nuaí a thaispeáint ar an líne 24.x LTS
 3. Athshuiteáil OmniRoute: `npm install -g omniroute`
 4. Atosaigh: `omniroute`
@@ -277,7 +282,7 @@ Is féidir le OmniRoute titim ar ais go dtí na tiománaithe SQLite eile atá ar
 
 <a name="macos-native-module-rebuild"></a>
 
-Is féidir le ceangal ó ailtireacht CPU eile teip le `slice is not valid mach-o file`. Bain úsáid as an ailtireacht Node.js céanna le haghaidh a shuiteáil agus a sheirbheáil. Ar Apple Silicon, seiceáil `process.arch` roimh athshuiteáil.
+Is féidir le ceangal ó ailtireacht CPU eile teip le `slice is not valid mach-o file`. Bain úsáid as an ailtireacht Node.js céanna le suiteáil agus riar. Ar Apple Silicon, seiceáil `process.arch` roimh athshuiteáil.
 
 ```bash
 node -p "process.arch"
@@ -393,36 +398,38 @@ féach [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Fadhbanna Docker
+## Docker Saincheisteanna
 
-### IPv6 Docker / Athshocrú Ceangail
+### Docker IPv6 / Athshocraigh Ceangal
 
 <a name="docker-ipv6"></a>
 
-**Siomptóim:** Tugann `curl http://localhost:20128/v1/models` an toradh `curl: (56) Recv failure: Connection reset by peer`. Oibríonn an deais agus na críochphointí gan fhíordheimhniú, ach teipeann ar na críochphointí fíordheimhnithe — is cosúil gur fadhb fíordheimhnithe í ach ní hea.
+**Comharthaí:** Filleann `curl http://localhost:20128/v1/models` `curl: (56) Recv failure: Connection reset by peer`. Oibríonn painéal agus críochphointí neamhfhíordheimhnithe, ach teipeann ar chríochphointí fíordheimhnithe — is cosúil gur fadhb an údair é ach níl.
 
-**Cúis:** Foilsíonn `docker run -p 20128:20128` ar `0.0.0.0` (IPv4) agus `::` (IPv6) araon, ach ní éisteann an próiseas laistigh den choimeádán ach ar IPv4. Ar óstaigh ina réitítear `localhost` go `::1` ar dtús, sroicheann an ceangal an port foilsithe IPv6 gan aon éisteoir taobh thiar de → athshocraítear an ceangal.
+**Cúis:** Foilsíonn `docker run -p 20128:20128` ar `0.0.0.0` (IPv4) agus `::` (IPv6) araon, ach éisteann an próiseas taobh istigh den choimeádán ar IPv4 amháin. Ar óstach nuair a shocraíonn `localhost` `::1` ar dtús, tagann an nasc i dtír ar an gcalafort foilsithe IPv6 gan éisteoir ar bith taobh thiar de athshocrú nasc →.
 
-**Réiteach:**
+**Deisigh:**
 
-1. **Diagnóis thapa:** Rith `curl -4 http://localhost:20128/v1/models`. Má oibríonn sé le `-4` ach má theipeann air gan é, tá neamhréir cheangailte IPv6 agat.
-2. **Réiteach buan:** Ceangail le IPv4 go sainráite trí `-p 127.0.0.1:20128:20128` a úsáid i do ordú `docker run`:
+1. **Diagnóiseach tapa:** Rith `curl -4 http://localhost:20128/v1/models`. Má oibríonn sé le `-4` ach má theipeann air sin, tá neamhréir ceangal IPv6 agat.
+2. **Socrú buan:** Ceangail le IPv4 go sainráite trí úsáid a bhaint as `-p 127.0.0.1:20128:20128` i d'ordú `docker run` :
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Cuireann sé seo an ceangal IPv4 i bhfeidhm agus seachnaíonn sé freisin an seachfhreastalaí a nochtadh ar chomhéadain uile an óstaigh.
+
+   Cothaíonn sé seo an ceangal IPv4 agus seachnaíonn sé an seachfhreastalaí a nochtadh ar gach comhéadain óstaigh.
 
 ---
 
-### Taispeánann an Uirlis CLI Nach bhfuil Sí Suiteáilte
+### CLI Taispeáin Uirlisí Gan Suiteáil
 
-1. Seiceáil réimsí na timpeallachta rite: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Don mhód iniompartha: úsáid sprioc na híomhá `runner-cli` (CLIanna cuachta)
-3. Don mhód gléasta óstaigh: socraigh `CLI_EXTRA_PATHS` agus gléas eolaire dénártha an óstaigh mar inléite amháin
-4. Má tá `installed=true` agus `runnable=false`: aimsíodh an comhad dénártha ach theip air sa tseiceáil sláinte
+1. Seiceáil réimsí ama rite: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Le haghaidh mód iniompartha: bain úsáid as sprioc íomhá `runner-cli` ( CLIs cuachta)
+3. Maidir le modh mount óstach: socraigh `CLI_EXTRA_PATHS` agus mount eolaire araid an óstaigh mar inléite amháin
+4. Má aimsíodh `installed=true` agus `runnable=false`: dénártha ach níor éirigh leis an seiceáil sláinte
 
-### Bailíochtú Tapa na Timpeallachta Rite
+### Bailíochtú Thapa Am Rite
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -499,18 +506,18 @@ Má théann soláthraí isteach sa staid OPEN arís agus arís eile:
 
 ---
 
-## Fadhbanna le Tras-scríobh Fuaime
+## Saincheisteanna Trascríobh Fuaime
 
-### Earráid "Samhail nach dtacaítear léi"
+### Earráid "samhail gan tacaíocht".
 
-- Úsáid aitheantas samhla arb é an chéad mhír de ná soláthraí a bhfuil dintiúir agat dó (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Teastaíonn eochair dhúchasach Deepgram le haghaidh `deepgram/nova-3` gan réimír.
-- Deimhnigh go bhfuil an soláthraí nasctha in **Painéal → Soláthraithe**
+- Úsáid samhail aitheantais a bhfuil a chéad mhír ina soláthraí a bhfuil dintiúir agat dó (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), nó ceann a liostaíonn soláthraí nasctha eile freisin.
+- Fíoraigh go bhfuil an soláthraí ceangailte** Soláthraithe → na nIonstraimí**
 
-### Tá an tras-scríobh folamh nó teipeann air
+### Filleann an trascríobh folamh nó teipeann air
 
-- Seiceáil na formáidí fuaime a dtacaítear leo: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Deimhnigh go bhfuil méid an chomhaid laistigh de theorainneacha an tsoláthraí (< 25MB de ghnáth)
-- Seiceáil bailíocht eochair API an tsoláthraí i gcárta an tsoláthraí
+- Seiceáil formáidí fuaime a dtacaítear leo: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- Fíoraigh go bhfuil méid comhaid laistigh de theorainneacha an tsoláthraí (go hiondúil < 25MB)
+- Seiceáil bailíocht eochrach an tsoláthraí API i gcárta an tsoláthraí
 
 ---
 

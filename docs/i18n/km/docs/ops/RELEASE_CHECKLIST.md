@@ -100,7 +100,7 @@ Diff ដែលមានតែ test (ឯកសារទាំងអស់ស្�
 ### ការចេញផ្សាយជាមុន
 
 - [ ] PRs ទាំងអស់ដែលបានកំណត់គោលដៅក្នុងការចេញផ្សាយនេះត្រូវបានបញ្ចូលទៅក្នុង `release/vX.Y.0`
-- [ ] ធាតុ Linear/issue បើកទាំងអស់សម្រាប់កំណែនេះត្រូវបានបិទ ឬរុញទៅចំណុចសំខាន់បន្ទាប់
+- [ ] ធាតុ Linear/issue ទាំងអស់ដែលបើកសម្រាប់កំណែនេះត្រូវបានបិទ ឬត្រូវបានរុញទៅដំណាក់កាលបន្ទាប់
 - [ ] CI ពណ៌បៃតងនៅលើសាខា `release/vX.Y.0`
 - [ ] មិនមានសញ្ញាសម្គាល់ `TODO(release)` នៅក្នុងលេខកូដ៖ `grep -r "TODO(release)" src/ open-sse/`
 - [ ] រូបភាពមូលដ្ឋាន Docker `runtime-os` ទាន់សម័យ (បច្ចុប្បន្ន `cgr.dev/chainguard/wolfi-base:latest@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd`)
@@ -111,7 +111,7 @@ Diff ដែលមានតែ test (ឯកសារទាំងអស់ស្�
   - បុក `package.json`, `electron/package.json`
   - បង្កើត `CHANGELOG.md` ឡើងវិញពី git commits ចាប់តាំងពីស្លាកចុងក្រោយ
   - ធ្វើបច្ចុប្បន្នភាពផ្លាកសញ្ញា README.md
-- [ ] ពិនិត្យ CHANGELOG.md ដោយដៃ និងសម្អាតសារដែលប្រព្រឹត្តប្រសិនបើចាំបាច់
+- [ ] ពិនិត្យមើល CHANGELOG.md ដោយដៃ ហើយសម្អាតសារដែលផ្ញើចេញប្រសិនបើចាំបាច់
 - [ ] ត្រូវប្រាកដថាផ្នែក semver ចុងក្រោយបំផុតនៅក្នុង `CHANGELOG.md` ស្មើនឹងកំណែ `package.json`
 - [ ] រក្សា `## [Unreleased]` ជាផ្នែក changelog ដំបូងសម្រាប់ការងារនាពេលខាងមុខ
 - [ ] ធ្វើបច្ចុប្បន្នភាព `docs/openapi.yaml` → `info.version` ត្រូវតែស្មើនឹងកំណែ `package.json`
@@ -121,10 +121,10 @@ Diff ដែលមានតែ test (ឯកសារទាំងអស់ស្�
 - [ ] `npm run lint` — 0 កំហុស (ការព្រមានមានស្រាប់)
 - [ ] `npm run typecheck:core` — ស្អាត
 - [ ] `npm run typecheck:noimplicit:core` — ស្អាត (តឹងរ៉ឹង)
-- [ ] `npm run check:cycles:ratchet` — នៅក្នុងពិដាន `metrics.cycles` ដែលកក ( `check:cycles` ទទេចេញលេខ 1 នៅលើវដ្តណាមួយ #15281)
+- [ ] `npm run check:cycles:ratchet` — នៅក្នុងពិដាន `metrics.cycles` ដែលកក ( `check:cycles` ទទេចេញ 1 នៅលើវដ្តណាមួយ #15281)
 - [ ] `npm run check:any-budget:t11` — ក្នុងថវិកា
 - [ ] `npm run check:route-validation:t06` — ស្អាត
-- [ ] `npm run check:node-runtime` — បានគាំទ្រម៉ោងរត់ជាន់បានជួប (`>=22.22.2 <23`, `>=24.0.0 <27`, ក្នុងមួយ `SUPPORTED_NODE_RANGE` ក្នុង `src/shared/utils/nodeRuntimeSupport.ts`; តម្រឹមជាមួយ `package.json` `engines`)
+- [ ] `npm run check:node-runtime` — បានគាំទ្រពេលវេលារត់ជាន់បានជួប (`>=22.22.2 <23`, `>=24.0.0 <27`, ក្នុងមួយ `SUPPORTED_NODE_RANGE` ក្នុង `src/shared/utils/nodeRuntimeSupport.ts`; តម្រឹមជាមួយ `package.json` `engines`)
 
 ### ការធ្វើតេស្ត
 
@@ -145,7 +145,7 @@ Husky hooks រស់នៅក្នុង `.husky/` ហើយដំណើរក
 
 - **ការប្តេជ្ញាចិត្តជាមុន៖** `npx lint-staged + node scripts/check/check-docs-sync.mjs + npm run check:any-budget:t11`
 - **ការជំរុញជាមុន៖** ច្រកទ្វារកំណត់រហ័ស — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (ធ្វើឱ្យសកម្ម 2026-06-13) ។ ដោយចេតនាមិនរាប់បញ្ចូល `test:unit` (យឺត; គ្របដណ្តប់ដោយការងារ CI `test-unit` ) ។
-  - ដំណើរការ `npm run test:unit` ដោយដៃ មុនពេលរុញសាខាចេញ។
+  - ដំណើរការ `npm run test:unit` ដោយដៃមុនពេលរុញសាខាចេញ។
 
 ប្រសិនបើទំពក់បរាជ័យ៖ ដោះស្រាយបញ្ហាមូលដ្ឋាន កុំរំលងជាមួយ `--no-verify`។
 
@@ -164,7 +164,7 @@ Husky hooks រស់នៅក្នុង `.husky/` ហើយដំណើរក
 - [ ] `npm run check:docs-sync` ឆ្លងកាត់ (ដំណើរការដោយស្វ័យប្រវត្តិដោយការប្តេជ្ញាចិត្តជាមុន)
 - [ ] `npm run check:docs-all` ឆ្លងកាត់។ ការប្រឹក្សា `check:deprecated-versions` flags កំណែដែលបានកំណត់យ៉ាងច្បាស់ថា OmniRoute (3.6.x និងមុន) ហើយមិនអើពើកាលបរិច្ឆេទ។
 - [ ] `npm run check:env-doc-sync` ចេញ 0 — កូដ ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env កិច្ចសន្យានៅដដែល
-- [ ] `npm run check:doc-links` ចេញ 0 — មិនមានសេចក្តីយោង markdown ខាងក្នុងដែលខូចបន្ទាប់ពីរៀបចំរចនាសម្ព័ន្ធឡើងវិញ
+- [ ] `npm run check:doc-links` ចេញ 0 — គ្មានសេចក្តីយោង markdown ខាងក្នុងដែលខូចបន្ទាប់ពីការរៀបចំរចនាសម្ព័ន្ធឡើងវិញ
 - [ ] `docs/architecture/ARCHITECTURE.md` បានពិនិត្យឡើងវិញសម្រាប់ storage/runtime drift
 - [ ] `docs/guides/TROUBLESHOOTING.md` បានពិនិត្យឡើងវិញសម្រាប់ env var និង drift ប្រតិបត្តិការ
 - [ ] ប្រសិនបើ `.env.example` បានផ្លាស់ប្តូរ៖ `docs/reference/ENVIRONMENT.md` បានធ្វើបច្ចុប្បន្នភាព
@@ -176,7 +176,7 @@ Husky hooks រស់នៅក្នុង `.husky/` ហើយដំណើរក
 ### i18n
 
 - [ ] `npm run i18n:check` ចេញពីស្ថានភាពបកប្រែ 0 — (`.i18n-state.json`) ក្នុងសមកាលកម្មជាមួយឯកសារប្រភព (មិនមានប្រភពរសាត់ក្នុងរបៀបតឹងរ៉ឹងទេ ការណែនាំអំពីរបៀបព្រមានគឺអាចទទួលយកបានសម្រាប់ការប៉ះឯកសារនៅនាទីចុងក្រោយ ប៉ុន្តែគួរតែជា 0 មុនពេលដាក់ស្លាក)
-- [ ] `npm run i18n:check-ui-coverage` ចេញ 0 — រាល់មូលដ្ឋាន UI នៅ ឬលើសពីជាន់គ្របដណ្តប់ 80%
+- [ ] `npm run i18n:check-ui-coverage` ចេញពី 0 — រាល់ទីតាំង UI នៅ ឬលើសពីជាន់គ្របដណ្តប់ 80%
 - [ ] `npm run i18n:sync-ui:dry` រាយការណ៍ 0 កូនសោដែលបាត់នៅទូទាំងមូលដ្ឋានគោលដៅ 66 (គ្រប់មូលដ្ឋានលើកលែងតែប្រភព `en` )
 - [ ] ប្រសិនបើឯកសារប្រភពភាសាអង់គ្លេសបានផ្លាស់ប្តូរ សូមដំណើរការ `npm run i18n:run` (ទាមទារ `OMNIROUTE_TRANSLATION_API_KEY` ក្នុង `.env`) មុនពេលដាក់ស្លាក
 - [ ] ការរួមចំណែកក្នុងការបកប្រែអាចត្រូវបានពន្យាពេលទៅការចេញផ្សាយបន្ទាប់ ប្រសិនបើអនីតិជន (បទនៅក្នុង CHANGELOG)
@@ -216,10 +216,10 @@ Husky hooks រស់នៅក្នុង `.husky/` ហើយដំណើរក
 
 ឃ្លាំងប្រើថតលទ្ធផលបីផ្សេងគ្នា — មិនដែលលាយពួកវាឡើង៖
 
-| ថតឯកសារ   | គោលបំណង                                                             | តាមដាន?      |
-| --------- | ------------------------------------------------------------------- | ------------ |
-| `src/`    | ប្រភពកម្មវិធី (TypeScript / TSX)                                    | បាទ          |
-| `.build/` | បង្កើតទិន្នផលមធ្យម — `next build` (`distDir`)                       | ទេ (មិនអើពើ) |
+| ថតឯកសារ   | គោលបំណង                                                    | តាមដាន?     |
+| --------- | --------------------------------------------------------- | ----------- |
+| `src/`    | ប្រភពកម្មវិធី (TypeScript / TSX)                              | បាទ         |
+| `.build/` | បង្កើតទិន្នផលមធ្យម — `next build` (`distDir`)                 | ទេ (មិនអើពើ) |
 | `dist/`   | កញ្ចប់ npm ដែលអាចដឹកជញ្ជូនបាន — ប្រមូលផ្តុំដោយ `assembleStandalone` | ទេ (មិនអើពើ) |
 
 > **កំណត់សម្គាល់ប្រតិបត្តិករ៖** ថតរូបភាព VPS ពីចម្ងាយនៅតែ `/usr/lib/node_modules/omniroute/app/`។ មានតែ** នៅក្នុង repo** បង្កើតលទ្ធផលបានផ្លាស់ទី (`app/` → `dist/`) ។ ការដាក់ពង្រាយជំនាញ rsync `dist/` មាតិកាចូលទៅក្នុង `app/` dir — ពីចម្ងាយដែលទាមទារការផ្លាស់ប្តូរផ្លូវ VPS ។
@@ -251,6 +251,7 @@ npm run build:release
   - បើកការចេញផ្សាយ GitHub ជាមួយនឹងតួការផ្លាស់ប្តូរ
   - ភ្ជាប់ឧបករណ៍ដំឡើង Electron (ប្រសិនបើបានសាងសង់)
 - [ ] ឬដោយដៃ៖
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -266,7 +267,7 @@ npm run build:release
   - `/deploy-vps-akamai-cc` — Akamai VPS (69.164.221.35)
   - `/deploy-vps-both-cc` — ទាំងពីរ
 - [ ] មុនពេលដាក់ពង្រាយ សូមបញ្ជាក់ `dist/BUILD_SHA` == `git rev-parse --short HEAD`
-- [ ] Build ត្រូវតែដំណើរការកន្លែងដែល `node_modules` គឺពិតប្រាកដ (ការពិនិត្យមើលចម្បង ឬ `npm ci`'d worktree — NOT a symlinked worktree)
+- [ ] Build ត្រូវតែដំណើរការកន្លែងដែល `node_modules` គឺពិតប្រាកដ (ការឆែកឆេរចម្បង ឬ `npm ci`'d worktree — NOT a symlinked worktree)
 - [ ] តេស្តផ្សែងដែលបានដាក់ឱ្យប្រើប្រាស់៖
   - បើក `/dashboard/health` → ពិនិត្យមើលកំណែខ្សែអក្សរដែលត្រូវគ្នានឹងការចេញផ្សាយ
   - ដំណើរការសំណើ `/v1/chat/completions` ប្រឆាំងនឹងអ្នកផ្តល់សេវាដែលគេស្គាល់

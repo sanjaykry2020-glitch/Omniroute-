@@ -221,13 +221,16 @@ Il-fajls li jimmarka huma partijiet tal-istokk tad-dipendenzi dikjarati ta' sors
 **X'għandek tagħmel:**
 
 1. **Ivverifika t-tniżżil tiegħek l-ewwel** (eskludi fajl imbagħbas). Kull rilaxx jippubblika `latest.yml`, li l-qasam `sha512` tiegħu (base64) ikopri l-installatur `OmniRoute.Setup.<version>.exe`. PowerShell, mill-folder li fih l-installatur:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    L-output għandu jaqbel ma `latest.yml` → `sha512`. Jekk ma jagħmilx hekk, ħassar il-fajl u tniżżel mill-ġdid biss mill- [paġna tar-rilaxxi GitHub](https://github.com/cheaper-inference/OmniRoute/releases).
-2. **Restore + jeskludi** — jirrestawra l-oġġetti rrumblati mill-kwarantina u żid esklużjoni għal `%LOCALAPPDATA%\Programs\OmniRoute` (Kaspersky → Settings → Theddid u Esklużjonijiet), imbagħad installa mill-ġdid.
+
+2. **Restore + eskludi** — jirrestawra l-oġġetti rrumblati mill-kwarantina u żid esklużjoni għal `%LOCALAPPDATA%\Programs\OmniRoute` (Kaspersky → Settings → Theddid u Esklużjonijiet), imbagħad installa mill-ġdid.
 3. **Irrapporta l-pożittiv falz** — <https://opentip.kaspersky.com/>. Ir-rapporti FP sottomessi mill-utent ġenwinament iħaffu l-listing tal-permessi.
 
 ---
@@ -249,10 +252,12 @@ Il-fajls li jimmarka huma partijiet tal-istokk tad-dipendenzi dikjarati ta' sors
 **Waħħal:**
 
 1. Installa rilaxx Node.js LTS appoġġjat (rakkomandat: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Ivverifika l-verżjoni tiegħek: `node --version` għandu juri `v24.0.0` jew aktar ġdid fuq il-linja 24.x LTS
 3. Erġa' installa OmniRoute: `npm install -g omniroute`
 4. Ibda mill-ġdid: `omniroute`
@@ -263,7 +268,7 @@ Il-fajls li jimmarka huma partijiet tal-istokk tad-dipendenzi dikjarati ta' sors
 
 <a name="npm-v11-better-sqlite3-not-installed-cannot-find-module"></a>
 
-Il-pakkett fakultattiv jista 'jkun nieqes jekk l-installazzjoni tħalli barra dipendenzi fakultattivi. Prebuild li jista' jintuża jiġi fil-pakkett `better-sqlite3` għall-pjattaforma u l-arkitettura appoġġjati.
+Il-pakkett fakultattiv jista 'jkun nieqes jekk l-installazzjoni tħalli barra dipendenzi fakultattivi. Prebuild użabbli jiġi fil-pakkett `better-sqlite3` għall-pjattaforma u l-arkitettura appoġġjati.
 
 ```bash
 npm install -g --ignore-scripts --include=optional omniroute
@@ -394,36 +399,38 @@ ara [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Problemi ta' Docker
+## Docker Kwistjonijiet
 
-### IPv6 ta' Docker / Konnessjoni Risettjata
+### Docker IPv6 / Irrisettja l-Konnessjoni
 
 <a name="docker-ipv6"></a>
 
-**Sintomi:** `curl http://localhost:20128/v1/models` jirritorna `curl: (56) Recv failure: Connection reset by peer`. Id-dashboard u l-endpoints mhux awtentikati jaħdmu, iżda l-endpoints awtentikati jfallu — jidher qisu problema ta' awtentikazzjoni iżda mhuwiex hekk.
+**Sintomi:** `curl http://localhost:20128/v1/models` jirritorna `curl: (56) Recv failure: Connection reset by peer`. Dashboard u endpoints mhux awtentikati jaħdmu, iżda endpoints awtentikati jonqsu — tidher qisha problema ta' awth imma mhix.
 
-**Kawża:** `docker run -p 20128:20128` jippubblika kemm fuq `0.0.0.0` (IPv4) kif ukoll fuq `::` (IPv6), iżda l-proċess ġewwa l-container jisma' fuq IPv4 biss. Fuq hosts fejn `localhost` jiġi riżolt għal `::1` l-ewwel, il-konnessjoni tasal fil-port ippubblikat tal-IPv6 mingħajr listener warajh → il-konnessjoni tiġi risettjata.
+**Kawża:** `docker run -p 20128:20128` jippubblika kemm fuq `0.0.0.0` (IPv4) kif ukoll `::` (IPv6), iżda l-proċess ġewwa l-kontenitur jisma fuq IPv4 biss. Fuq hosts fejn `localhost` jirrisolvi għal `::1` l-ewwel, il-konnessjoni tinżel fuq il-port ippubblikat IPv6 mingħajr ebda semmiegħ warajha → konnessjoni reset.
 
-**Soluzzjoni:**
+**Waħħal:**
 
-1. **Dijanjożi ta' malajr:** Ħaddem `curl -4 http://localhost:20128/v1/models`. Jekk jaħdem b'`-4` iżda jfalli mingħajru, għandek nuqqas ta' qbil fil-bind tal-IPv6.
-2. **Soluzzjoni permanenti:** Agħmel bind espliċitu ma' IPv4 billi tuża `-p 127.0.0.1:20128:20128` fil-kmand `docker run` tiegħek:
+1. **Dijanjostiku malajr:** Run `curl -4 http://localhost:20128/v1/models`. Jekk taħdem ma `-4` iżda tfalli mingħajr, għandek IPv6 bind diskrepanza.
+2. **Fix permanenti:** Orbot ma' IPv4 b'mod espliċitu billi tuża `-p 127.0.0.1:20128:20128` fil-kmand `docker run` tiegħek:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Dan jisforza l-bind tal-IPv4 u jevita wkoll li jesponi l-proxy fuq l-interfaces kollha tal-host.
+
+   Dan iġġiegħel liż- IPv4 bind u jevita wkoll li jesponi l-prokura fuq l-interfaces ospitanti kollha.
 
 ---
 
-### L-Għodda CLI Turi li Mhijiex Installata
+### CLI Tool Shows Mhux Installat
 
-1. Iċċekkja l-fields tar-runtime: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Għall-modalità portabbli: uża l-image target `runner-cli` (CLIs inklużi)
-3. Għall-modalità ta' host mount: issettja `CLI_EXTRA_PATHS` u mmonta d-direttorju bin tal-host bħala read-only
-4. Jekk `installed=true` u `runnable=false`: il-binary instab iżda falla l-healthcheck
+1. Iċċekkja l-oqsma tar-runtime: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Għall-modalità portabbli: uża immaġini mira `runner-cli` (magħqud CLIs)
+3. Għall-modalità tal-muntaġġ tal-host: issettja `CLI_EXTRA_PATHS` u mmunta d-direttorju tal-bin tal-host bħala qari biss
+4. Jekk `installed=true` u `runnable=false`: instab binarju iżda falla l-kontroll tas-saħħa
 
-### Validazzjoni Rapida tar-Runtime
+### Validazzjoni Quick Runtime
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -500,18 +507,18 @@ Jekk fornitur jidħol ripetutament fl-istat OPEN:
 
 ---
 
-## Problemi fit-Traskrizzjoni tal-Awdjo
+## Kwistjonijiet ta' Traskrizzjoni Awdjo
 
-### Żball "Unsupported model"
+### Żball "Mudell mhux appoġġjat".
 
-- Uża ID ta' mudell li l-ewwel segment tiegħu jkun fornitur li għandek il-kredenzjali għalih (`openai/whisper-1`, `openrouter/deepgram/nova-3`). `deepgram/nova-3` waħdu jeħtieġ ċavetta nattiva ta' Deepgram.
-- Ivverifika li l-fornitur huwa konness f'**Dashboard → Providers**
+- Uża mudell id li l-ewwel segment tiegħu huwa fornitur li għandek kredenzjali għalih (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), jew wieħed li jelenka wkoll fornitur ieħor konness.
+- Ivverifika li l-fornitur huwa konness** Dashboard → Providers**
 
-### It-traskrizzjoni tirritorna vojta jew tfalli
+### It-traskrizzjoni tirritorna vojta jew tonqos
 
 - Iċċekkja l-formati tal-awdjo appoġġjati: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Ivverifika li d-daqs tal-fajl jinsab fil-limiti tal-fornitur (tipikament < 25MB)
-- Iċċekkja l-validità taċ-ċavetta tal-API tal-fornitur fil-kard tal-fornitur
+- Ivverifika li d-daqs tal-fajl ikun fil-limiti tal-fornitur (tipikament < 25MB)
+- Iċċekkja l-validità taċ-ċavetta tal-fornitur API fil-karta tal-fornitur
 
 ---
 

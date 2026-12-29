@@ -78,7 +78,7 @@ Ja modeļa izšķirtspēja ziņo par nezināmu modeli, OmniRoute atgriež HTTP `
 | `X-Session-Id`           | Pieprasīt | Lipīga sesijas atslēga ārējai sesijas radniecībai                                                                                                                                                                                                                                                                                                                                                             |
 | `x_session_id`           | Pieprasīt | Pasvītras variants arī pieņemts (tiešais HTTP)                                                                                                                                                                                                                                                                                                                                                                |
 | `X-OmniRoute-Session-Id` | Pieprasīt | Zvanītāja nodrošināts session/conversation tags (arī baro atmiņu). Ja ir, saglabājās burtiski uz `call_logs.session_tag` sesijas izmaksu attiecinājumam (#8249) — nekad netika sintezēts prombūtnes laikā                                                                                                                                                                                                     |
-| `Idempotency-Key`        | Pieprasīt | Atkopšanas atslēga (5 s logs)                                                                                                                                                                                                                                                                                                                                                                                 |
+| `Idempotency-Key`        | Pieprasīt | Atcelšanas atslēga (5 s logs)                                                                                                                                                                                                                                                                                                                                                                                 |
 | `X-Request-Id`           | Pieprasīt | Alternatīva dedup atslēga                                                                                                                                                                                                                                                                                                                                                                                     |
 | `x-omniroute-connection` | Pieprasīt | Viena modeļa pieprasījumu piespraust vienam pakalpojumu sniedzēja savienojumam (kontam) pēc tā id — skatiet [sadaļu Konta piespraušana katram pieprasījumam](#account-pinning-per-request)                                                                                                                                                                                                                    |
 | `x-omniroute-priority`   | Pieprasīt | Iestatiet uz `background` (neatkarīgs no reģistriem) darbam, ko var atlikt vietējā resursu spiediena apstākļos. Izlaista galvene vai jebkura cita vērtība izmanto interaktīvu prioritāti.                                                                                                                                                                                                                     |
@@ -93,7 +93,11 @@ Ja modeļa izšķirtspēja ziņo par nezināmu modeli, OmniRoute atgriež HTTP `
 
 > **Ja trūkst `X-OmniRoute-Decision` :** straumēšanas pieprasījums, uz kuru nav atbildes pēc 1 s (15 s dažiem lēnākiem pakalpojumu sniedzējiem un Claude kodam uz `/v1/messages`), saņem `200` un Keepalive kadrus pirms atbildes straumēm, tāpēc virsrakstus, kas apraksta maršrutu, vairs nevar nosūtīt. Tas pats attiecas uz pieprasījumu, kas nav straumēts un kas gaida ilgāk nekā `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, kas pēc noklusējuma ir izslēgts. `X-OmniRoute-Version` tiek nosūtīts abos gadījumos.
 
+<!-- -->
+
 > **Centienu pārskats:** kad OmniRoute pazemina `reasoning_effort` Claude mērķim (`max` vai `xhigh` uz `high` modelī bez tā, `minimal` uz `none`, kas nozīmē nedomāšanu), atbilde pārraida `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Virsraksta nav, ja tiek veiktas prasības.
+
+<!-- -->
 
 > Nginx piezīme: ja paļaujaties uz pasvītrojuma galvenēm (piemēram `x_session_id`), iespējojiet `underscores_in_headers on;`.
 
@@ -105,7 +109,7 @@ Autentificētam straumēšanas `POST /v1/messages` pieprasījumam, kas novirzīt
 
 OmniRoute buferē pabeigto atbildi pirms Anthropic notikumu kadru izlaišanas. Atkārtots mēģinājums konfigurētajā idempotences logā var atkārtoti atskaņot tos pašus kadrus, rīku IDs un apturēt iemeslu ar `X-OmniRoute-Idempotent: true` bez citas modeļa paaudzes. Atmiņā esošā kvīts attiecas uz autentificēto API atslēgu, sesiju, modeli un pieprasījumu, pēc noklusējuma ilgst piecas sekundes (līdz vienai minūtei), un vienai atbildei ir 1 MiB ierobežojums. Katrs process kešatmiņā saglabā līdz 64 jaunākajām atbildēm. Kopējais budžets 8 MiB sedz arī aktīvās rezervācijas un kvītis, kuras esošie viesmīļi glabā pēc loga termiņa beigām. Atceltu vai nepilnīgu atbildi var mēģināt vēlreiz. Kad kvīts budžets ir pilns, gājiens joprojām darbojas un straumē kā parasti, bet OmniRoute nesaglabā kvīti par to, tāpēc atkārtots mēģinājums ģenerē jaunu atbildi. Atbilde, kas pārsniedz lieluma ierobežojumu, tiek aizvērta ar kļūdu, pirms tiek nosūtīta jebkura instrumenta izvade. Transports var nosūtīt pats savus uzturēšanas ping.
 
-Šī atkārtošana attiecas uz piemērotām tiešajām Gemini tīmekļa straumēm. Pieprasījumi bez reģistrēšanās, bez kešatmiņas, bez veikala, progresa izsekošana un sensitīvas atbildes maskēšanas pieprasījumi apiet šo atkārtojumu. Izsaucošais klients joprojām izlemj, kuru rīka izsaukumu izpildīt.
+Šī atkārtošana attiecas uz piemērotām tiešajām Gemini tīmekļa straumēm. Pieprasījumi bez reģistrācijas, bez kešatmiņas, bez glabāšanas, progresa izsekošana un sensitīvas atbildes maskēšanas pieprasījumi apiet šo atkārtojumu. Izsaucošais klients joprojām izlemj, kuru rīka izsaukumu izpildīt.
 
 #### Konta piespraušana pēc pieprasījuma
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Kur atrast ID.** Informācijas panelī atveriet pakalpojumu sniedzēja lapu (** Informācijas panelis → Providers → <provider>** ) un savienojuma rindā noklikšķiniet uz `xxxxxxxx…` id mikroshēmas, — tas kopē pilnu savienojuma ID.
-- **Kuri pieprasījumi to ievēro.** Viena modeļa pieprasījumi (`provider/model`) `/v1/chat/completions`, `/v1/messages` un `/v1/responses`. Kombinācijas ignorē galveni: tā vietā piespraudiet kontu katrai kombinētajai darbībai, izmantojot pašas darbības savienojumu.
+- **Kuri pieprasījumi to ievēro.** Viena modeļa pieprasījumi (`provider/model`) `/v1/chat/completions`, `/v1/messages` un `/v1/responses`. Kombinācijas ignorē galveni: tā vietā piespraudiet kontu katrai kombinētajai darbībai, izmantojot pašas darbības savienojumu. `/v1/audio/transcriptions` to ievēro arī viena modeļa pieprasījumiem, izņemot to, ka piesprausts savienojums dzesēšanas laikā neatbrīvo tapu.
 - **Piespraude ir stingra, nevis priekšroka.** Piespraustais savienojums tiek izmantots tikai. Pieprasījuma kļūme reģistrē konta atdzišanu, taču tā notiek** nē** pāriet uz tā paša pakalpojumu sniedzēja brāļa un māsas kontu.
 - **Atdzesēšana un kvota atlaidiet spraudīti.** Kamēr piespraustais savienojums atdziest, ir izsmelts vai bloķēts kvotu politikas dēļ, vēlāki pieprasījumi tiek nosūtīti citiem pakalpojumu sniedzēja savienojumiem, tieši tāpat kā nepiespraustā datplūsma.
 - **Nezināmi vai atspējoti ID neizdodas.** ID, kas nav pakalpojumu sniedzēja aktīvajā pūlā (izdzēsts, deaktivizēts vai pieder citam pakalpojumu sniedzējam), neatstāj piemērotu kontu, tāpēc pieprasījums neizdodas, tā vietā, lai klusi novirzītu citur.
@@ -141,7 +145,11 @@ Avots: `src/sse/handlers/chat.ts` (galvenes nolasīšana), `src/sse/services/aut
 
 > **Atmestie pieprasījuma lauki:** kad augšupējais 400/422 noraida pieprasījuma laukus un OmniRoute mēģina atkārtoti bez tiem, atbilde nes `X-OmniRoute-Dropped-Fields` ar atmesto lauku nosaukumiem, kas ir atdalīti ar komatu un sakārtoti (piemēram `seed, service_tier`; katra ziņojuma lauki tiek lasīti `messages.*.<name>`). Tajā ir uzskaitīti tikai vārdi, nekad nav vērtības, un tas nav pieejams, ja nekas netika nomests. To nodrošina gan straumēšanas, gan nestraumēšanas atbildes.
 
+<!-- -->
+
 > **Izmaksu telemetrijas galvenes:** nestraumēšanas veiksmīgās atbildes ietver arī `X-OmniRoute-*` izmaksu un telemetrijas kopu — `X-OmniRoute-Response-Cost` (USD, fiksētas 10 zīmes aiz komata; `0.0000000000` — free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit` un > ), `X-OmniRoute-Request-Id` `X-OmniRoute-Fallback-Attempts` `X-OmniRoute-Version` Tos izstaro tērzēšanas pabeigšana, `/v1/responses`, `/v1/messages`,** un mediju galapunktiem** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` un `/v1/moderations` (vienmēr maksā `0`). Multivides izmaksas tiek aprēķinātas atkarībā no modalitātes (par attēlu, sekundē, par rakstzīmi, par vienu meklēšanas vienību), ja ir pieejama cena, pretējā gadījumā `0` (neatteices).
+
+<!-- -->
 
 > **Kešatmiņas trāpījumu izmaksu semantika:** semantiskajā kešatmiņā HIT (`X-OmniRoute-Cache-Hit: true`) netiek veikts augšējais izsaukums, tāpēc `X-OmniRoute-Response-Cost` ir `0.0000000000` (** pakāpeniski** trāpījuma apkalpošanas izmaksas). original/would-have-been izmaksas tiek norādītas atsevišķi `X-OmniRoute-Cost-Saved`. Norēķinu patērētājiem ir jāaprēķina `X-OmniRoute-Response-Cost` (trāpījumi neko nemaksā); kešatmiņas analītika var apkopot `X-OmniRoute-Cost-Saved`.
 
@@ -671,9 +679,9 @@ Augšupējā pakalpojuma līgumi: [skaņas efekti](https://elevenlabs.io/docs/ap
 | POST   | `/v1/api/chat`                            | Ollama                                        |
 | GET    | `/api/v1/vscode/{token}/`                 | OpenAI kataloga aizstājvārds                  |
 | GET    | `/api/v1/vscode/{token}/models`           | OpenAI modeļu aizstājvārds                    |
-| POST   | `/api/v1/vscode/{token}/chat/completions` | OpenAI marķierizēts aizstājvārds              |
+| POST   | `/api/v1/vscode/{token}/chat/completions` | OpenAI tokenizētais aizstājvārds              |
 | POST   | `/api/v1/vscode/{token}/responses`        | OpenAI atbildes marķierizēts aizstājvārds     |
-| POST   | `/api/v1/vscode/{token}/api/chat`         | Ollama marķierizēts aizstājvārds              |
+| POST   | `/api/v1/vscode/{token}/api/chat`         | Ollama tokenizētais aizstājvārds              |
 | GET    | `/api/v1/vscode/{token}/api/tags`         | Ollama tagu marķierizēts aizstājvārds         |
 
 Visiem POST maršrutiem ir tāda pati forma: `Bearer your-api-key` + Zod apstiprināts JSON korpuss (`v1RerankSchema`, `v1ModerationSchema`, `v1AudioSpeechSchema` utt., skatiet `src/shared/validation/schemas.ts`). 4xx tiek atgriezts shēmas kļūmes gadījumā.
@@ -721,9 +729,11 @@ POST /v1/videos/generations { "model": "runway/gen-3", "prompt": "..." }
 POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 ```
 
-> **Pārkārtot nodrošinātāja mezglus:** `POST /v1/rerank` arī novirza uz ar OpenAI saderīgiem pakalpojumu sniedzēju mezgliem (oMLX, vLLM, Infinity, TEI aiz vārtejas,…), kas ir adresēti kā `<node-prefix>/<model>`. Atpakaļcilpas mezgli (`localhost`, `127.0.0.1`, `172.16.0.0/12`) vienmēr ir piemēroti, tāpat arī saimniekdatoru nosaukumi, kurus operators uzskaita `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (piemēram Docker/Compose pakalpojuma nosaukums, piemēram, `http://reranker:8080/v1`; tie tiek izsaukti tieši, nekad caur `HTTP(S)_PROXY` vai savienojuma piesprausto starpniekserveri). Jebkura cita resursdatora — LAN lodziņā vai Tailscale vienādranga — mezgli ir piemēroti tikai tad, ja operators iespējo `RERANK_REMOTE_PROVIDER_NODES` līdzekļa karogu.** un** mezgla bāzes URL iztur pakalpojumu sniedzēja izejošo URL politiku (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Atmiņas programmas pārkārtošanas darbība izsauc šo maršrutu, izmantojot atpakaļcilpu, tāpēc tas pats noteikums regulē `rerankProviderModel` atmiņas iestatījumos.
+> **Pārkārtot nodrošinātāja mezglu rangu:** `POST /v1/rerank` arī novirza uz ar OpenAI saderīgiem pakalpojumu sniedzēju mezgliem (oMLX, vLLM, Infinity, TEI aiz vārtejas,…), kas ir adresēti kā `<node-prefix>/<model>`. Atpakaļcilpas mezgli (`localhost`, `127.0.0.1`, `172.16.0.0/12`) vienmēr ir piemēroti, tāpat arī saimniekdatoru nosaukumi, kurus operators uzskaita `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (piemēram Docker/Compose pakalpojuma nosaukums, piemēram, `http://reranker:8080/v1`; tie tiek izsaukti tieši, nekad caur `HTTP(S)_PROXY` vai savienojuma piesprausto starpniekserveri). Jebkura cita resursdatora — LAN lodziņā vai Tailscale vienādranga — mezgli ir piemēroti tikai tad, ja operators iespējo `RERANK_REMOTE_PROVIDER_NODES` līdzekļa karogu.** un** mezgla bāzes URL iztur pakalpojumu sniedzēja izejošo URL politiku (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Atmiņas programmas pārkārtošanas darbība izsauc šo maršrutu, izmantojot atpakaļcilpu, tāpēc tas pats noteikums regulē `rerankProviderModel` atmiņas iestatījumos.
 >
-> **Vietējā servera formas:** mezgls tiek izsaukts `<base>/v1/rerank` un 404. punktā `<base>/rerank` (Infinity, TEI). Augšpuses pamattekstā ir gan Cohere/OpenAI pareizrakstība (`documents`, `return_documents`), gan TEI pareizrakstība (`texts`, `return_text`), un augšupējā atbilde tiek normalizēta atbilstoši Cohere aploksnei: TEI tukšais `[{index, score, text}]`, `{results: [{index, score}]}` no plānas Vozqn-sty, un back to klienta vārteja `{results: [{index, relevance_score, document?}]}` `{data: [...]}` sakārtots pēc rezultāta un ierobežots ar `top_n`.
+> **Vietējā servera formas:** mezgls tiek izsaukts `<base>/v1/rerank` un 404. punktā `<base>/rerank` (Infinity, TEI). Bāzes URL kuras ceļš jau beidzas ar `/rerank` vai `/reranks` sauc par —, pievienojot tur `/v1/rerank` radītu dubultu ceļu (`…/v1/reranks/v1/rerank`), kas ir 404s. Augšējā daļā ir gan Cohere/OpenAI pareizrakstība (`documents`, `return_documents`), gan TEI pareizrakstība (`texts`, `return_text` `{results: [{index, relevance_score, document?}]}`, un augšupējā atbilde tiek normalizēta atbilstoši Cohere aploksnei: TEI tukšais `[{index, score, text}]`, `{results: [{index, score}]}` no plānas klienta vārtejas un atpakaļgaitas vārtejas. `{data: [...]}`, sakārtots pēc rezultāta un ierobežots ar `top_n`.
+
+<!-- -->
 
 > **Pakalpojumu sniedzēja mezgla atklāšana:** modeļi ar OpenAI saderīgā nodrošinātāja mezglā tiek parādīti `GET /v1/models` zem mezgla prefiksa. Rindas, kurās nav galapunkta metadatu (parasti vietējiem `/v1/models` ierakstiem), manto mezgla `apiType`, tāpēc `embeddings` mezgla modeļi ir `type: "embedding"` un `rerank` mezgla modeļi ir `type: "rerank"` nevis pēc noklusējuma tērzēšanai; nepārprotama `supportedEndpoints` sinhronizētā vai manuāli pievienotā rindā joprojām ir prioritāte.
 
@@ -1593,36 +1603,21 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Transkribējiet audio failus, izmantojot jebkuru konfigurētu STT nodrošinātāju. Pirmais ceļa
-segments atlasa vietējo nodrošinātāju (`openai/…`, `deepgram/…`). Vārtejas, kas
-atkārtoti eksportē cita piegādātāja modeli, izmanto kvalificētu ID
-(`openrouter/deepgram/nova-3`).
+Transkribējiet audio failus, izmantojot jebkuru konfigurētu STT pakalpojumu sniedzēju. Pirmajā ceļa segmentā tiek atlasīts vietējais nodrošinātājs (`openai/…`, `deepgram/…`). Vārtejas, kas atkārtoti eksportē cita pārdevēja modeli, izmanto kvalificētu ID (`openrouter/deepgram/nova-3`).
 
-Cilnē **Runa tekstā** atlasiet **Codex Transcribe (OAuth)** vai nosūtiet
-`model=cx/transcribe` (`codex/transcribe` arī darbojas). OmniRoute atkārtoti izmanto
-esošu Codex OAuth savienojumu un nosūta ierakstu uz ChatGPT iekšējo transkripcijas
-galapunktu.
+Izvēlieties**Codex transkribēt (OAuth)** sadaļā** Runa uz tekstu** cilni vai nosūtiet `model=cx/transcribe` (darbojas arī `codex/transcribe` ). OmniRoute atkārtoti izmanto esošu Codex OAuth savienojumu un nosūta ierakstu uz ChatGPT iekšējo transkripcijas galapunktu.
 
-> **Neoficiāls galapunkts.** Šī nav dokumentēta OpenAI API. Audio tiek nosūtīts uz
-> OpenAI, izmantojot Codex OAuth kontu (caur savienojumā konfigurēto starpniekserveri), un
-> galapunkts var mainīties vai pārstāt darboties bez iepriekšēja brīdinājuma. Tas tiek
-> iespējots tikai pēc modeļa izvēles: `cx/transcribe` nekad netiek atlasīts automātiski.
-> Izmantojiet to tikai audio nosūtīšanai uz OpenAI, ko esat pilnvarots nosūtīt.
+> **Neoficiāls galapunkts.** Tas nav dokumentēts OpenAI API. Audio tiek nosūtīts uz OpenAI, izmantojot Codex OAuth kontu (izmantojot savienojuma konfigurēto starpniekserveri), un galapunkts var mainīties vai pārtraukt darbību bez brīdinājuma. To var izvēlēties tikai pēc modeļa: `cx/transcribe` nekad netiek atlasīts automātiski. Izmantojiet to tikai audio, kuru esat pilnvarots nosūtīt uz OpenAI.
 
-Šis modelis pieņem multipart `file`, kura lielums nepārsniedz 25 MiB un ilgums — 120 sekundes. Neobligātais
-`response_format` var būt `json` (noklusējums, ar `text` lauku) vai `text`. Valoda,
-uzvednes, laika zīmogi un subtitru formāti netiek atbalstīti. FFmpeg lokāli pārveido
-audio par mono 16 kHz PCM16 WAV. FFmpeg jābūt pieejamam sistēmas `PATH`: noklusējuma Docker
-attēls to neietver, tāpēc izveidojiet attēlu ar `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`.
-Bez FFmpeg pieprasījums neizdodas ar 503.
+Šis modelis pieņem vairāku daļu `file` līdz 25 MiB un 120 sekundēm. Izvēles `response_format` ir `json` (noklusējums, ar `text` lauku) vai `text`. Valoda, uzvednes, laikspiedoli un subtitru formāti netiek atbalstīti. FFmpeg pārvērš audio lokāli mono 16 kHz PCM16 WAV. FFmpeg jābūt uz `PATH`: noklusējuma Docker attēlā tas nav iekļauts, tāpēc veidojiet ar `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Bez FFmpeg pieprasījums neizdodas ar 503.
 
-**Pieprasījums:**
+**Pieprasīt:**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
 **Atbilde:**
@@ -1630,27 +1625,19 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Modeļu ID piemēri:** `openai/whisper-1` (nepieciešama OpenAI atslēga),
-`openrouter/deepgram/nova-3` (nepieciešama OpenRouter atslēga),
-`deepgram/nova-3` (nepieciešama vietējā Deepgram atslēga). Vienkāršs
-`deepgram/nova-3` pieprasījums **neizmanto** OpenRouter.
+**Modeļu ID piemēri:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Prefikss izvēlas pakalpojumu sniedzēju. Ja šim pakalpojumu sniedzējam nav atslēgas, pieprasījums tiek nosūtīts pirmajam pievienotajam pakalpojumu sniedzējam, kurš norāda to pašu modeli un kuru jūsu API atslēga nebloķē, tāpēc `deepgram/nova-3` iet caur OpenRouter, ja tikai OpenRouter ir atslēga. Pielāgota pakalpojumu sniedzēja audio paliek šim pakalpojumu sniedzējam.
 
 **Atbalstītie formāti:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** failu režīma transkripcija, izmantojot Gemini Live
-WebSocket (nepieciešama Gemini API atslēga). Augšupielādētais fails tiek pārveidots par
-16 kHz mono PCM, izmantojot `ffmpeg` (tam jābūt pieejamam sistēmas `PATH`, izņemot gadījumu,
-ja fails jau ir 16 kHz mono PCM WAV), nosūtīts sesijai straumēšanas režīmā, un pabeigtais teksts tiek
-atgriezts kā `{ "text": "..." }`. Neobligātie `language` un `prompt` veidlapas lauki tiek
-pārsūtīti tālāk. Ierobežojumi: augšupielādes, kas pārsniedz 25 MiB, vai dekodētais audio, kura ilgums pārsniedz 10 minūtes, atgriež
-`413`; ja pārveidošana ilgst vairāk nekā 60 s, tā tiek pārtraukta un tiek atgriezts `504`. API atslēga tiek nosūtīta tikai
-`x-goog-api-key` galvenē, nekad WebSocket URL.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** izmantojiet `json` formātu ar `gpt-transcribe`. Tas aizņem atkārtotus `languages[]` un `keywords[]` formas laukus; viens `language` tiek pārsūtīts kā `languages[]`. Laikspiedoliem `verbose_json`, `srt` vai `vtt` izmantojiet `whisper-1`, ko OpenAI izslēdz 2027.02.26. kopā ar `/v1/audio/translations`.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** faila režīma transkripcija, izmantojot Gemini Live WebSocket (nepieciešama Gemini API atslēga). Augšupielāde tiek pārveidota par 16 kHz mono PCM ar `ffmpeg` (jābūt ieslēgtai `PATH`, ja vien fails jau nav 16 kHz mono PCM WAV), tiek straumēts sesijā, un pabeigtais teksts tiek atgriezts kā `{ "text": "..." }`. Tiek pārsūtīti neobligātie `language` un `prompt` veidlapas lauki. Ierobežojumi: augšupielādes virs 25 MiB vai dekodēts audio, kas ilgāks par 10 minūtēm, atbilde `413`; reklāmguvums, kas ilgst ilgāk par 60 s, tiek nogalināts un atbild `504`. API taustiņš tiek nosūtīts tikai `x-goog-api-key` galvenē, nekad WebSocket URL.
+
+---
 
 ## Ollama saderība
 
@@ -1749,6 +1736,8 @@ Content-Type: application/json
 ```
 
 > **Shēmas piezīmes** (`setBudgetSchema`): `apiKeyId` ir nepieciešams; vismaz vienam no `dailyLimitUsd`, `weeklyLimitUsd` vai `monthlyLimitUsd` ir jābūt lielākam par nulli. Neobligātie lauki: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Mantotā `{keyId, limit, period}` forma atgriež `400 Bad Request`.
+
+<!-- -->
 
 > Katrs ierobežojums, kas pārsniedz nulli, tiek piemērots savā laika posmā (diena, nedēļa, kas sākas pirmdienā, kalendārais mēnesis; UTC, nobīdīts par `resetTime`). `resetInterval` atlasa periodu, par kuru tiek rādīts kopsavilkums un brīdinājuma ziņojums. Joprojām ir spēkā viens vecāks noteikums: ja `resetInterval` ir `weekly` vai `monthly` un šī perioda ierobežojums ir nulle, `dailyLimitUsd` tiek pārbaudīts arī pret visa perioda tēriņiem. Noraidīta pieprasījuma `Retry-After` ir ierobežojuma atiestatīšana, kas to atsaka; kad to dara vairāki, tad jaunākais.
 
@@ -2275,38 +2264,40 @@ Pārvaldiet semantisko kešatmiņu un argumentācijas kešatmiņu.
 
 ## Atmiņas sistēma
 
-Pārvaldiet pastāvīgo atmiņu (FTS5 + vektoru iegulumi).
+Pārvaldiet pastāvīgo atmiņu (FTS5 + vektoru iegulšanas).
 
-| Metode | Ceļš               | Apraksts                                                                           |
-| ------ | ------------------ | ---------------------------------------------------------------------------------- |
-| GET    | `/api/memory`      | Uzskaitīt atmiņas ierakstus (filtrēt pēc tvēruma, tipa, meklēšanas vaicājuma)      |
-| POST   | `/api/memory`      | Izveidot jaunu atmiņas ierakstu — pamatteksts: `{scope, type, content, metadata?}` |
-| GET    | `/api/memory/[id]` | Iegūt konkrētu atmiņas ierakstu                                                    |
-| PUT    | `/api/memory/[id]` | Atjaunināt atmiņas ierakstu                                                        |
-| DELETE | `/api/memory/[id]` | Dzēst atmiņas ierakstu                                                             |
-| GET    | `/api/memory?q=`   | Meklēt atmiņā (FTS5 + vektori) — statistika ir iekļauta tajā pašā atbildē          |
+| Metode | Ceļš               | Apraksts                                                                       |
+| ------ | ------------------ | ------------------------------------------------------------------------------ |
+| GET    | `/api/memory`      | Atmiņas ierakstu saraksts (filtrs pēc tvēruma, veida, meklēšanas vaicājuma)    |
+| POST   | `/api/memory`      | Izveidojiet jaunu atmiņas ierakstu — body: `{scope, type, content, metadata?}` |
+| GET    | `/api/memory/[id]` | Iegūstiet īpašu atmiņas ierakstu                                               |
+| PUT    | `/api/memory/[id]` | Atjauniniet atmiņas ierakstu                                                   |
+| DELETE | `/api/memory/[id]` | Dzēst atmiņas ierakstu                                                         |
+| GET    | `/api/memory?q=`   | Meklēšanas atmiņas (FTS5 + vektora) — statistika ir iekļauta tajā pašā atbildē |
 
-**Autentifikācija:** nepieciešama pārvaldības sesija vai pārvaldības tvēruma API atslēga.
+**Auth:** Nepieciešama pārvaldības sesija vai pārvaldības tvēruma API atslēga.
 
 ---
 
-## Tīmekļa āķi
+<a id="webhooks-1"></a>
 
-Pārvaldiet notikumu tīmekļa āķu abonementus.
+## Web aizķeres abonēšana un piegādes
 
-| Metode | Ceļš                            | Apraksts                                                                           |
-| ------ | ------------------------------- | ---------------------------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | Uzskaitīt visus tīmekļa āķu abonementus                                            |
-| POST   | `/api/webhooks`                 | Izveidot tīmekļa āķa abonementu — pamatteksts: `{url, events[], secret?, active?}` |
-| GET    | `/api/webhooks/[id]`            | Iegūt konkrētu tīmekļa āķa abonementu                                              |
-| PUT    | `/api/webhooks/[id]`            | Atjaunināt tīmekļa āķa abonementu                                                  |
-| DELETE | `/api/webhooks/[id]`            | Dzēst tīmekļa āķa abonementu                                                       |
-| GET    | `/api/webhooks/[id]/deliveries` | Uzskaitīt tīmekļa āķa piegāžu vēsturi (veiksmju/kļūmju žurnāls)                    |
-| POST   | `/api/webhooks/[id]/test`       | Nosūtīt tīmekļa āķim testa notikumu                                                |
+Pārvaldiet tīmekļa aizķeres abonementus pasākumiem.
 
-**Autentifikācija:** nepieciešama pārvaldības sesija.
+| Metode | Ceļš                            | Apraksts                                                                            |
+| ------ | ------------------------------- | ----------------------------------------------------------------------------------- |
+| GET    | `/api/webhooks`                 | Norādiet visus tīmekļa aizķeres abonementus                                         |
+| POST   | `/api/webhooks`                 | Izveidojiet tīmekļa aizķeres abonementu — body: `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | Iegūstiet īpašu tīmekļa aizķeres abonementu                                         |
+| PUT    | `/api/webhooks/[id]`            | Atjauniniet tīmekļa aizķeres abonementu                                             |
+| DELETE | `/api/webhooks/[id]`            | Dzēsiet tīmekļa aizķeres abonementu                                                 |
+| GET    | `/api/webhooks/[id]/deliveries` | Tīmekļa aizķeres piegādes vēstures saraksts (success/failure log)                   |
+| POST   | `/api/webhooks/[id]/test`       | Nosūtiet testa notikumu uz tīmekļa aizķeri                                          |
 
-Pilnus notikumu tipus skatiet sadaļā [Tīmekļa āķu ietvars](../frameworks/WEBHOOKS.md).
+**Auth:** Nepieciešama vadības sesija.
+
+Pilnus notikumu veidus skatiet [Webhooks Framework](../frameworks/WEBHOOKS.md).
 
 ---
 

@@ -49,7 +49,7 @@ Kukin käyttöönotto tarjoaa oman kopionsa määrityksestä osoitteessa `/opena
 
 ---
 
-## Chat Completion -kutsut
+## Chatin valmistuminen
 
 ```bash
 POST /v1/chat/completions
@@ -65,39 +65,41 @@ Content-Type: application/json
 }
 ```
 
-Kun mallin selvitys ilmoittaa tuntemattomasta mallista, OmniRoute palauttaa HTTP-virheen `404`, jonka
-`error.code`-arvoksi on määritetty `model_not_found`, ennen yhteydenottoa ylemmän tason palveluntarjoajaan.
-Tämä koskee myös päätepisteitä `/v1/messages` ja `/v1/responses`.
+Kun mallin resoluutio ilmoittaa tuntemattoman mallin, OmniRoute palauttaa HTTP `404` `error.code` n ollessa `model_not_found` ennen yhteydenottoa ylävirran toimittajaan. Tämä koskee myös `/v1/messages` ja `/v1/responses`.
 
-### Mukautetut otsakkeet
+### Mukautetut otsikot
 
-| Header                   | Suunta   | Kuvaus                                                                                                                                                                                                                                                                                                                                                                               |
-| ------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `X-OmniRoute-No-Cache`   | Pyyntö   | Aseta arvoksi `true` ohittaaksesi välimuistin                                                                                                                                                                                                                                                                                                                                        |
-| `x-omniroute-no-memory`  | Pyyntö   | Aseta arvoksi `true` ohittaaksesi muistin ja taitojen injektoinnin tässä pyynnössä (vastaa no-cache-asetusta; välttää kutsukohtaiset tokeni- ja kustannuslisät)                                                                                                                                                                                                                      |
-| `x-omniroute-no-log`     | Pyyntö   | Aseta arvoksi `true` jättääksesi pyyntö-/vastauskuormat pois tämän päättelypyynnön kutsulokeista (kaikki chat-perheen reitit: Chat Completions, Responses, Messages, Completions, Gemini). Aikaleima, malli, tila, kesto ja tokenimäärät tallennetaan edelleen. Yhdistä asetuksiin `x-omniroute-no-memory` ja `x-omniroute-no-cache`, jos haluat estää kaiken sisällön tallentamisen |
-| `X-OmniRoute-Progress`   | Pyyntö   | Aseta arvoksi `true` edistymistapahtumia varten                                                                                                                                                                                                                                                                                                                                      |
-| `X-Session-Id`           | Pyyntö   | Kiinteän istunnon avain ulkoista istuntoaffiniteettia varten                                                                                                                                                                                                                                                                                                                         |
-| `x_session_id`           | Pyyntö   | Alaviivemuoto hyväksytään myös (suora HTTP)                                                                                                                                                                                                                                                                                                                                          |
-| `X-OmniRoute-Session-Id` | Pyyntö   | Kutsujan toimittama istunto-/keskustelutunniste (syötetään myös muistiin). Kun tunniste on annettu, se tallennetaan muuttamattomana kenttään `call_logs.session_tag` istuntokohtaista kustannusten kohdistamista varten (#8249) — sitä ei koskaan muodosteta automaattisesti, jos sitä ei ole annettu                                                                                |
-| `Idempotency-Key`        | Pyyntö   | Kaksoiskappaleiden eston avain (5 sekunnin aikaikkuna)                                                                                                                                                                                                                                                                                                                               |
-| `X-Request-Id`           | Pyyntö   | Vaihtoehtoinen kaksoiskappaleiden eston avain                                                                                                                                                                                                                                                                                                                                        |
-| `x-omniroute-connection` | Pyyntö   | Kiinnitä yhden mallin pyyntö yhteen palveluntarjoajan yhteyteen (tiliin) sen tunnuksen perusteella — katso [Tilin kiinnittäminen pyyntökohtaisesti](#account-pinning-per-request)                                                                                                                                                                                                    |
-| `x-omniroute-priority`   | Pyytää   | Aseta arvoksi `background` (kirjainkoolla ei väliä) työlle, jota voidaan lykätä paikallisten resurssien paineessa. Pois jätetty otsikko tai mikä tahansa muu arvo käyttää interaktiivista prioriteettia.                                                                                                                                                                             |
-| `X-OmniRoute-Cache`      | Vastaus  | `HIT` tai `MISS` (ei-suoratoistossa)                                                                                                                                                                                                                                                                                                                                                 |
-| `X-OmniRoute-Idempotent` | Vastaus  | `true`, jos kaksoiskappaleiden esto on tehty                                                                                                                                                                                                                                                                                                                                         |
-| `X-OmniRoute-Progress`   | Vastaus  | `enabled`, jos edistymisen seuranta on käytössä                                                                                                                                                                                                                                                                                                                                      |
-| `X-OmniRoute-Session-Id` | Response | OmniRouten käyttämä voimassa oleva istuntotunnus                                                                                                                                                                                                                                                                                                                                     |
-| `X-OmniRoute-Request-Id` | Response | Pyynnön korrelaatiotunnus (kun tiedossa)                                                                                                                                                                                                                                                                                                                                             |
-| `X-OmniRoute-Version`    | Vastaus  | OmniRoute -koontiversio, joka vastaa jokaiseen asiakkaan API pyyntöön, joka on valtuutettu kelvollisilla valtuustiedoilla tai joka on hyväksytty ilmentymässä, joka ei vaadi API -avainta. Pyyntö, joka hylätään ennen kuin se saapuu reitilleen, ei saa sitä. Eivät myöskään CORS -esitarkastukset, WebSocket -yhteydet tai virheet itse API -sillasta                              |
-| `X-OmniRoute-Cost-Saved` | Response | Välimuistin HIT-osuman ansiosta säästetty USD-määrä (vain välimuistiosumat)                                                                                                                                                                                                                                                                                                          |
-| `X-OmniRoute-Decision`   | Vastaus  | Reititysjälki: `strategy=<name>; provider=<alias>; latency_ms=<n>` (`<name>` on yhdistelmästrategia tai `single` ei-yhdistelmäpyynnölle). Lähetetään vastausten valmistuttua, ellei vastaus avaudu ennen alkupään vastauksia (katso alla oleva huomautus)                                                                                                                            |
+| Otsikko                  | Suunta  | Kuvaus                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `X-OmniRoute-No-Cache`   | Pyytää  | Aseta `true` ohittaaksesi välimuistin                                                                                                                                                                                                                                                                                                                                                       |
+| `x-omniroute-no-memory`  | Pyytää  | Aseta arvoksi `true` jos haluat ohittaa muistin + -taitojen lisäämisen tälle pyynnölle (peilaa ilman välimuistia; välttää puhelukohtaisen token/cost ylimäärän)                                                                                                                                                                                                                             |
+| `x-omniroute-no-log`     | Pyytää  | Aseta arvoksi `true` jos haluat jättää request/response -hyötykuormat pois tämän päättelypyynnön puhelulokeista (kaikki chat-perhereitit: Chat Completions, Responses, Messages, Completions, Gemini). Aikaleima, malli, tila, kesto ja merkkimäärät tallennetaan edelleen. Yhdistä `x-omniroute-no-memory` ja `x-omniroute-no-cache` kanssa, jos haluat poistaa sisällön kokonaan käytöstä |
+| `X-OmniRoute-Progress`   | Pyytää  | Aseta `true` edistymistapahtumia varten                                                                                                                                                                                                                                                                                                                                                     |
+| `X-Session-Id`           | Pyytää  | Kiinnittyvä istuntoavain ulkoisen istunnon affiniteettiin                                                                                                                                                                                                                                                                                                                                   |
+| `x_session_id`           | Pyytää  | Myös alaviivamuunnos hyväksytään (suora HTTP)                                                                                                                                                                                                                                                                                                                                               |
+| `X-OmniRoute-Session-Id` | Pyytää  | Soittajan toimittama session/conversation -tunniste (syöttää myös muistia). Kun se on olemassa, säilyi sanatarkasti `call_logs.session_tag` hen istuntokohtaisten kustannusten määrittämistä varten (#8249) — ei koskaan syntetisoitu poissa ollessa                                                                                                                                        |
+| `Idempotency-Key`        | Pyytää  | Dedup-avain (5 sekunnin ikkuna)                                                                                                                                                                                                                                                                                                                                                             |
+| `X-Request-Id`           | Pyytää  | Vaihtoehtoinen dedup-avain                                                                                                                                                                                                                                                                                                                                                                  |
+| `x-omniroute-connection` | Pyytää  | Kiinnitä yhden mallin pyyntö yhden palveluntarjoajan yhteyteen (tiliin) sen tunnuksella — katso [Tilin kiinnitys pyyntöä kohti](#account-pinning-per-request)                                                                                                                                                                                                                               |
+| `x-omniroute-priority`   | Pyytää  | Aseta arvoksi `background` (kirjainkoolla ei väliä) työlle, jota voidaan lykätä paikallisten resurssien paineessa. Pois jätetty otsikko tai mikä tahansa muu arvo käyttää interaktiivista prioriteettia.                                                                                                                                                                                    |
+| `X-OmniRoute-Cache`      | Vastaus | `HIT` tai `MISS` (ei suoratoistoa)                                                                                                                                                                                                                                                                                                                                                          |
+| `X-OmniRoute-Idempotent` | Vastaus | `true`, jos kopioidaan                                                                                                                                                                                                                                                                                                                                                                      |
+| `X-OmniRoute-Progress`   | Vastaus | `enabled` jos edistymisen seuranta päällä                                                                                                                                                                                                                                                                                                                                                   |
+| `X-OmniRoute-Session-Id` | Vastaus | OmniRoute:n käyttämä tehokas istunto ID                                                                                                                                                                                                                                                                                                                                                     |
+| `X-OmniRoute-Request-Id` | Vastaus | Pyydä korrelaatiotunnusta (jos tiedossa)                                                                                                                                                                                                                                                                                                                                                    |
+| `X-OmniRoute-Version`    | Vastaus | OmniRoute -koontiversio, joka vastaa jokaiseen asiakkaan API pyyntöön, joka on valtuutettu kelvollisilla valtuustiedoilla tai joka on hyväksytty ilmentymässä, joka ei vaadi API -avainta. Pyyntö, joka hylätään ennen kuin se saapuu reitilleen, ei saa sitä. Eivät myöskään CORS -esitarkastukset, WebSocket -yhteydet tai virheet itse API -sillasta                                     |
+| `X-OmniRoute-Cost-Saved` | Vastaus | USD vältetty välimuisti HIT ssä (vain välimuistin osumat)                                                                                                                                                                                                                                                                                                                                   |
+| `X-OmniRoute-Decision`   | Vastaus | Reititysjälki: `strategy=<name>; provider=<alias>; latency_ms=<n>` (`<name>` on yhdistelmästrategia tai `single` ei-yhdistelmäpyynnölle). Lähetetään vastausten valmistuttua, ellei vastaus avaudu ennen alkupään vastauksia (katso alla oleva huomautus)                                                                                                                                   |
 
 > **Kun `X-OmniRoute-Decision` puuttuu:** suoratoistopyyntö, johon ei ole vastausta 1 sekunnin kuluttua (15 s joillekin hitaammille palveluntarjoajille ja Claude koodille `/v1/messages`:ssä), saa `200` ja keepalive-kehyksensä ennen ylävirran vastauksia, joten reittiä kuvaavia otsikoita ei voida enää lähettää. Sama koskee ei-suoratoistopyyntöä, joka odottaa kauemmin kuin `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, joka on oletuksena pois päältä. `X-OmniRoute-Version` lähetetään molemmissa tapauksissa.
 
+<!-- -->
+
 > **Pyrkimysten uudelleenkartoitus:** kun OmniRoute alentaa `reasoning_effort` arvoa Claude -kohteessa (`max` tai `xhigh` arvoon `high` mallissa ilman sitä, `minimal` :stä `none`:iin, mikä tarkoittaa, ettei ajattele), vastaus kuljettaa `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Otsikko puuttuu, kun vaivaa pidetään pyydettynä.
 
-> Nginx-huomautus: jos käytät alaviivallisia otsakkeita (esimerkiksi `x_session_id`), ota käyttöön `underscores_in_headers on;`.
+<!-- -->
+
+> Nginx-huomautus: jos luotat alaviiva-otsikoihin (esimerkiksi `x_session_id`), ota `underscores_in_headers on;` käyttöön.
 
 Suuren resurssipaineen alaisena yhdyskäytävä luopuu taustapyynnöistä ja interaktiiviset pyynnöt noudattavat tavallisia pääsysääntöjä. Kriittisen paineen alaisena taustapyynnöt hylätään odottamatta kapasiteettia. Taustapainevasteet palauttavat HTTP `503`, kun `error.code` on `resource_pressure`, `error.reason` on `background_shed` ja `Retry-After` otsikko.
 
@@ -107,13 +109,11 @@ Jos todennettu suoratoisto- `POST /v1/messages` -pyyntö reititetään suoraan G
 
 OmniRoute puskuroi valmiin vastauksen ennen Anthropic tapahtumakehysten vapauttamista. Uudelleenyritys määritetyssä idempotenssiikkunassa voi toistaa samat kehykset, työkalun IDs ja pysäytyssyyn `X-OmniRoute-Idempotent: true` llä ilman toista mallisukupolvea. Muistissa oleva kuitti on rajattu todennettuun API -avaimeen, istuntoon, malliin ja pyyntöön, se kestää oletusarvoisesti viisi sekuntia (enintään yksi minuutti), ja siinä on 1 MiB raja vastausta kohden. Jokainen prosessi tallentaa välimuistiin jopa 64 viimeisintä vastausta. 8 MiB n kokonaisbudjetti kattaa myös nykyisten tarjoilijoiden aktiiviset varaukset ja kuitit ikkunan umpeutumisen jälkeen. Peruutettua tai puutteellista vastausta voidaan yrittää uudelleen. Kun kuittibudjetti on täynnä, vuoro kulkee edelleen ja virtaa normaalisti, mutta OmniRoute ei tallenna siitä kuittia, joten uudelleenyritys luo uuden vastauksen. Kokorajoituksen ylittävä vastaus sulkeutuu virheeseen ennen kuin työkalutuloste lähetetään. Kuljetus voi lähettää omat ylläpitopingit.
 
-Tämä toisto koskee kelvollisia suoria Gemini -verkkostreameja. Ei kirjaa, ei välimuistia, ei tallentaa, edistymisen seuranta ja herkän vastauksen peittopyynnöt ohittavat tämän toiston. Kutsuva asiakas päättää silti, mitkä työkalukutsut suorittaa.
+Tämä toisto koskee kelvollisia suoria Gemini -verkkostreameja. Ei kirjaa, ei välimuistia, ei tallentaa, edistymisen seuranta ja herkät vastaukset peittävät pyynnöt ohittavat tämän toiston. Kutsuva asiakas päättää silti, mitkä työkalukutsut suorittaa.
 
-#### Tilin kiinnittäminen pyyntökohtaisesti
+#### Tilin kiinnitys pyynnön mukaan
 
-Kun palveluntarjoajalla on useita yhteyksiä (tilejä tai avaimia), OmniRoute valitsee tavallisesti yhden
-tilinvalintastrategiansa avulla. Pyynnössä voidaan sen sijaan kiinnittää tietty yhteys
-`x-omniroute-connection`-otsakkeella:
+Kun palveluntarjoajalla on useita yhteyksiä (tilejä tai avaimia), OmniRoute valitsee tavallisesti yhden tilinvalintastrategiallaan. Pyyntö voi sen sijaan kiinnittää yhden tietyn yhteyden `x-omniroute-connection` otsikon kanssa:
 
 ```bash
 curl http://localhost:20128/v1/chat/completions \
@@ -123,26 +123,13 @@ curl http://localhost:20128/v1/chat/completions \
   -d '{"model": "codex/gpt-5.5", "messages": [{"role": "user", "content": "hi"}]}'
 ```
 
-- **Mistä tunnus löytyy.** Avaa palveluntarjoajan sivu hallintapaneelissa
-  (**Hallintapaneeli → Palveluntarjoajat → <provider>**) ja napsauta yhteysrivin `xxxxxxxx…`-tunnuspainiketta
-  — se kopioi koko yhteystunnuksen.
-- **Mitkä pyynnöt noudattavat sitä.** Yhden mallin pyynnöt (`provider/model`) osoitteissa
-  `/v1/chat/completions`, `/v1/messages` ja `/v1/responses`. Yhdistelmät ohittavat otsakkeen: kiinnitä
-  tili kutakin yhdistelmän vaihetta varten erikseen vaiheen omaan yhteyteen.
-- **Kiinnitys on ehdoton, ei suositus.** Kiinnitettyä yhteyttä käytetään yksinomaan. Jos
-  pyynnön aikana ilmenee virhe, tilille kirjataan jäähdytys, mutta pyyntöä **ei** siirretä
-  saman palveluntarjoajan toiselle tilille.
-- **Jäähdytys ja kiintiö vapauttavat kiinnityksen.** Kun kiinnitetty yhteys on jäähdytystilassa,
-  kiintiö on käytetty tai kiintiökäytäntö estää sen käytön, myöhemmät pyynnöt siirtyvät palveluntarjoajan
-  muille yhteyksille täsmälleen kuten kiinnittämättömässä liikenteessä.
-- **Tuntemattomat tai käytöstä poistetut tunnukset aiheuttavat virheen.** Tunnus, joka ei kuulu
-  palveluntarjoajan aktiiviseen joukkoon (poistettu, deaktivoitu tai toiselle palveluntarjoajalle kuuluva),
-  ei jätä yhtään kelvollista tiliä, joten pyyntö epäonnistuu sen sijaan, että se reititettäisiin
-  huomaamatta muualle.
+- **Mistä tunnuksen löytää.** Avaa palveluntarjoajasivu kojelaudassa (** Kojelauta → Providers → <provider>** ) ja napsauta `xxxxxxxx…` id -sirua yhteysrivillä — se kopioi koko yhteystunnuksen.
+- **Mitkä pyynnöt kunnioittavat sitä.** Yhden mallin pyynnöt (`provider/model`) `/v1/chat/completions` ssä, `/v1/messages` ja `/v1/responses`. Yhdistelmät ohittavat otsikon: kiinnitä tili yhdistelmävaihetta kohti sen sijaan vaiheen oman yhteyden kautta. `/v1/audio/transcriptions` kunnioittaa sitä myös yhden mallin pyynnöissä, paitsi että kiinnitetty yhteys jäähtymisen aikana ei vapauta nastaa.
+- **Pinta on tiukka, ei mieltymys.** Kiinnitettyä yhteyttä käytetään yksinomaan. Pyynnön sisällä oleva virhe tallentaa tilin jäähtymisen, mutta tekee sen** ei** vaihtaa saman palveluntarjoajan sisarustilille.
+- **Jäähdytys ja kiintiö vapauta merkki.** Kun kiinnitetty yhteys on jäähtymässä, kiintiö loppunut tai kiintiökäytännön estänyt, myöhemmät pyynnöt palautuvat palveluntarjoajan muille yhteyksille aivan kuten kiinnittämätön liikenne.
+- **Tuntemattomat tai käytöstä poistetut tunnukset epäonnistuvat.** Tunnus, joka ei ole palveluntarjoajan aktiivisessa poolissa (poistettu, poistettu käytöstä tai kuuluu toiselle palveluntarjoajalle), ei jätä kelvollista tiliä, joten pyyntö epäonnistuu sen sijaan, että se reitittäisi hiljaa muualle.
 
-Claude Code lähettää mukautetut otsakkeet `ANTHROPIC_CUSTOM_HEADERS`-muuttujan kautta. Lisää se
-tiedoston `~/.claude/settings.json` `env`-lohkoon tai projektikohtaiseen
-`.claude/settings.json`-tiedostoon, jos haluat kiinnittää eri tilin projektikohtaisesti:
+Claude Code lähettää mukautetut otsikot `ANTHROPIC_CUSTOM_HEADERS` kautta. Aseta se `env` n `~/.claude/settings.json`-lohkoon tai projektitason `.claude/settings.json` kiinnittääksesi eri tilin projektia kohti:
 
 ```jsonc
 {
@@ -154,14 +141,17 @@ tiedoston `~/.claude/settings.json` `env`-lohkoon tai projektikohtaiseen
 }
 ```
 
-Lähde: `src/sse/handlers/chat.ts` (otsakkeen luku), `src/sse/services/auth.ts` ja
-`src/sse/services/sessionAffinityPin.ts` (kiinnityksen vapautus ja joukosta puuttumisen tarkistus).
+Lähde: `src/sse/handlers/chat.ts` (otsikon lukeminen), `src/sse/services/auth.ts` ja `src/sse/services/sessionAffinityPin.ts` (nastan vapautus ja puuttuvan altaan tarkistus).
 
 > **Poistetut pyyntökentät:** kun ylävirran 400/422 hylkää pyyntökentät ja OmniRoute yrittää uudelleen ilman niitä, vastaus sisältää `X-OmniRoute-Dropped-Fields` hylätyillä kentillä, pilkuilla erotettuina ja lajiteltuina (esimerkiksi `seed, service_tier`; viestikohtaiset kentät ovat `messages.*.<name>`). Siinä luetellaan vain nimet, ei koskaan arvoja, ja se puuttuu, kun mitään ei pudonnut. Sekä suoratoisto- että muut vastaukset kantavat sen.
 
-> **Kustannustelemetrian otsakkeet:** suoratoistamattomat onnistuneet vastaukset sisältävät myös `X-OmniRoute-*`-kustannustelemetrian otsakkeet — `X-OmniRoute-Response-Cost` (USD, kiinteä 10 desimaalin tarkkuus; `0.0000000000` ilmaiselle tai hinnoittelemattomalle), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit` ja `X-OmniRoute-Fallback-Attempts` (vain kun arvo on > 0), sekä `X-OmniRoute-Request-Id` ja `X-OmniRoute-Version`. Nämä tuotetaan chat completion -pyynnöissä, osoitteessa `/v1/responses`, osoitteessa `/v1/messages` **sekä mediaosoitteissa** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` ja `/v1/moderations` (aina kustannuksella `0`). Median kustannus lasketaan modaliteettikohtaisesti (kuvaa, sekuntia, merkkiä tai hakuyksikköä kohti), kun hinnoittelu on saatavilla; muussa tapauksessa arvo on `0` (toiminta sallitaan virhetilanteessa).
+<!-- -->
 
-> **Välimuistiosuman kustannussemantiikka:** semanttisen välimuistin HIT-osuman yhteydessä (`X-OmniRoute-Cache-Hit: true`) upstream-kutsua ei tehdä, joten `X-OmniRoute-Response-Cost` on `0.0000000000` (osuman tarjoamisen **lisäkustannus**). Alkuperäinen / toteutumatta jäänyt kustannus ilmoitetaan erikseen otsakkeessa `X-OmniRoute-Cost-Saved`. Laskutuksen käsittelijöiden tulee laskea yhteen `X-OmniRoute-Response-Cost` (osumat eivät maksa mitään); välimuistianalytiikka voi laskea yhteen `X-OmniRoute-Cost-Saved`-arvot.
+> **Kustannustelemetrian otsikot:** Ei-suoratoiston onnistumisvastaukset sisältävät myös `X-OmniRoute-*` kustannustelemetriajoukon — `X-OmniRoute-Response-Cost` (USD, kiinteä 10 desimaaleja; `0.0000000000` free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit`, ja `X-OmniRoute-Fallback-Attempts` 0 ja > ), `X-OmniRoute-Version` `X-OmniRoute-Request-Id` Näitä lähettävät keskustelun päättymiset, `/v1/responses`, `/v1/messages`,** ja median päätepisteet** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` ja `/v1/moderations` (maksaa aina `0`). Mediakustannukset lasketaan modaliteettikohtaisesti (kuva, sekunti, merkki, hakuyksikköä kohti), kun hinnoittelu on saatavilla, muussa tapauksessa `0` (fail-open).
+
+<!-- -->
+
+> **Välimuistin osuman kustannussemantiikka:** semanttisessa välimuistissa HIT (`X-OmniRoute-Cache-Hit: true`) ylävirran puhelua ei tehdä, joten `X-OmniRoute-Response-Cost` on `0.0000000000` (** inkrementaalinen** osuman toimituskulut). original/would-have-been kustannus ilmoitetaan erikseen `X-OmniRoute-Cost-Saved` ssä. Laskutuskuluttajien tulisi summa `X-OmniRoute-Response-Cost` (osumat eivät maksa mitään); välimuistin analytiikka voi yhdistää `X-OmniRoute-Cost-Saved`.
 
 ## Eksklusiiviset hallitut istuntovaraukset
 
@@ -723,46 +713,46 @@ Ylemmän palvelun sopimukset: [äänitehosteet](https://elevenlabs.io/docs/api-r
 
 ---
 
-## Yhteensopivuuspäätepisteet
+## Yhteensopivuuden päätepisteet
 
-| Menetelmä | Polku                                     | Muoto                                     |
-| --------- | ----------------------------------------- | ----------------------------------------- |
-| POST      | `/v1/chat/completions`                    | OpenAI                                    |
-| POST      | `/v1/messages`                            | Anthropic                                 |
-| POST      | `/v1/responses`                           | OpenAI Responses                          |
-| GET       | `/v1/responses/{id}`                      | Taustavastauksen tila                     |
-| POST      | `/v1/responses/{id}/cancel`               | Peruuta taustavastaus                     |
-| POST      | `/v1/responses/{id}/steer`                | Ohjaa Codex -sovellus-palvelin vuoro      |
-| POST      | `/v1/embeddings`                          | OpenAI                                    |
-| POST      | `/v1/images/generations`                  | OpenAI Images                             |
-| POST      | `/v1/images/edits`                        | OpenAI Images (muokkaus/inpaint)          |
-| POST      | `/v1/videos/generations`                  | OpenAI-tyylinen videon luonti             |
-| POST      | `/v1/music/generations`                   | OpenAI-tyylinen musiikin luonti           |
-| POST      | `/v1/audio/transcriptions`                | OpenAI Audio (STT)                        |
-| POST      | `/v1/audio/speech`                        | OpenAI TTS (palauttaa äänisisällön)       |
-| POST      | `/v1/rerank`                              | Cohere/Voyage-tyylinen uudelleenjärjestys |
-| POST      | `/v1/classify`                            | Jina-luokittelu (`api.jina.ai`)           |
-| POST      | `/v1/segment`                             | Jina-segmentoija (`segment.jina.ai`)      |
-| POST      | `/v1/moderations`                         | OpenAI Moderations                        |
-| POST      | `/v1/systemone`                           | System One -tyypitetyt päätökset          |
-| POST      | `/v1/decisions`                           | OpenAI Decisions (natiivi)                |
-| GET       | `/v1/systemone/models`                    | Päätösmallien luettelo                    |
-| GET       | `/v1/models`                              | OpenAI                                    |
-| POST      | `/v1/models/query`                        | Suodatettu mallien esivalinta             |
-| POST      | `/v1/messages/count_tokens`               | Anthropic                                 |
-| GET       | `/v1beta/models`                          | Gemini                                    |
-| POST      | `/v1beta/models/{...path}`                | Gemini generateContent                    |
-| POST      | `/v1/api/chat`                            | Ollama                                    |
-| GET       | `/api/v1/vscode/{token}/`                 | OpenAI-luettelon alias                    |
-| GET       | `/api/v1/vscode/{token}/models`           | OpenAI-mallien alias                      |
-| POST      | `/api/v1/vscode/{token}/chat/completions` | OpenAI-tunnisteistettu alias              |
-| POST      | `/api/v1/vscode/{token}/responses`        | OpenAI Responses -tunnisteistettu alias   |
-| POST      | `/api/v1/vscode/{token}/api/chat`         | Ollama-tunnisteistettu alias              |
-| GET       | `/api/v1/vscode/{token}/api/tags`         | Ollama-tunnisteistetut tunnisteet         |
+| Menetelmä | Polku                                     | Muoto                                |
+| --------- | ----------------------------------------- | ------------------------------------ |
+| POST      | `/v1/chat/completions`                    | OpenAI                               |
+| POST      | `/v1/messages`                            | Anthropic                            |
+| POST      | `/v1/responses`                           | OpenAI vastaukset                    |
+| GET       | `/v1/responses/{id}`                      | Taustavastauksen tila                |
+| POST      | `/v1/responses/{id}/cancel`               | Peruuta taustavastaus                |
+| POST      | `/v1/responses/{id}/steer`                | Ohjaa Codex -sovellus-palvelin vuoro |
+| POST      | `/v1/embeddings`                          | OpenAI                               |
+| POST      | `/v1/images/generations`                  | OpenAI kuvat                         |
+| POST      | `/v1/images/edits`                        | OpenAI kuvat (edit/inpaint)          |
+| POST      | `/v1/videos/generations`                  | OpenAI-tyylinen videosukupolvi       |
+| POST      | `/v1/music/generations`                   | OpenAI-tyylisen musiikin sukupolvi   |
+| POST      | `/v1/audio/transcriptions`                | OpenAI Audio (STT)                   |
+| POST      | `/v1/audio/speech`                        | OpenAI TTS (palauttaa äänirungon)    |
+| POST      | `/v1/rerank`                              | Cohere/Voyage-style rerank           |
+| POST      | `/v1/classify`                            | Jina luokittele (`api.jina.ai`)      |
+| POST      | `/v1/segment`                             | Jina segmentoija (`segment.jina.ai`) |
+| POST      | `/v1/moderations`                         | OpenAI Moderations                   |
+| POST      | `/v1/systemone`                           | System One -tyyppiset päätökset      |
+| POST      | `/v1/decisions`                           | OpenAI -päätökset (natiivi)          |
+| GET       | `/v1/systemone/models`                    | Päätösmalliluettelo                  |
+| GET       | `/v1/models`                              | OpenAI                               |
+| POST      | `/v1/models/query`                        | Suodatettu malliluettelo             |
+| POST      | `/v1/messages/count_tokens`               | Anthropic                            |
+| GET       | `/v1beta/models`                          | Gemini                               |
+| POST      | `/v1beta/models/{...path}`                | Gemini generateContent               |
+| POST      | `/v1/api/chat`                            | Ollama                               |
+| GET       | `/api/v1/vscode/{token}/`                 | OpenAI katalogin alias               |
+| GET       | `/api/v1/vscode/{token}/models`           | OpenAI mallien alias                 |
+| POST      | `/api/v1/vscode/{token}/chat/completions` | OpenAI tokenoitu alias               |
+| POST      | `/api/v1/vscode/{token}/responses`        | OpenAI Responses tokenized alias     |
+| POST      | `/api/v1/vscode/{token}/api/chat`         | Ollama tokenoitu alias               |
+| GET       | `/api/v1/vscode/{token}/api/tags`         | Ollama tags tokenized alias          |
 
-Kaikki POST-reitit noudattavat samaa rakennetta: `Bearer your-api-key` + Zodilla validoitu JSON-runko (`v1RerankSchema`, `v1ModerationSchema`, `v1AudioSpeechSchema` jne.; katso `src/shared/validation/schemas.ts`). Kaavion tarkistuksen epäonnistuessa palautetaan 4xx.
+Kaikki POST reitit noudattavat samaa muotoa: `Bearer your-api-key` + Zod-validoitu JSON runko (`v1RerankSchema`, `v1ModerationSchema`, `v1AudioSpeechSchema` jne., katso `src/shared/validation/schemas.ts`). 4xx palautetaan skeeman epäonnistuessa.
 
-Asiakkaille, jotka eivät voi liittää `Authorization: Bearer ...` -otsaketta, OmniRoute hyväksyy API-avaimet URL-osoitteessa joko kyselymerkkijonon yhteensopivuuden kautta (`?token=...`, `?apiKey=...`, `?api_key=...`, `?key=...`) tai alla dokumentoitujen omien `/api/v1/vscode/{token}/...`-päätepisteiden kautta.
+Asiakkaille, jotka eivät voi liittää `Authorization: Bearer ...`, OmniRoute hyväksyy myös API avaimet URL ssä joko kyselymerkkijonoyhteensopivuuden (`?token=...`, `?apiKey=...`, `?api_key=...`, `?key=...`) tai alla dokumentoitujen `/api/v1/vscode/{token}/...` päätepisteiden kautta.
 
 ```bash
 # Rerank (cloud registry provider, or an OpenAI-compatible provider node as "<prefix>/<model>")
@@ -805,44 +795,21 @@ POST /v1/videos/generations { "model": "runway/gen-3", "prompt": "..." }
 POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 ```
 
-> **Uudelleenjärjestelyn tarjoajasolmut:** `POST /v1/rerank` reititetään myös OpenAI-yhteensopiviin tarjoajasolmuihin
-> (oMLX, vLLM, Infinity, yhdyskäytävän takana oleva TEI, …), joiden osoite on `<node-prefix>/<model>`. Loopback-solmut
-> (`localhost`, `127.0.0.1`, `172.16.0.0/12`) ovat aina kelvollisia, samoin kuin isännännimet, jotka operaattori
-> luettelee muuttujassa `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (esimerkiksi Docker/Compose-palvelun nimi, kuten
-> `http://reranker:8080/v1`; näihin otetaan yhteys suoraan, ei koskaan `HTTP(S)_PROXY`-muuttujan tai
-> yhteyden määritetyn välityspalvelimen kautta). Solmut millä tahansa muulla
-> isännällä — lähiverkon koneella tai Tailscale-vertaisella — ovat kelvollisia vain, kun operaattori ottaa
-> `RERANK_REMOTE_PROVIDER_NODES`-ominaisuuslipun käyttöön **ja** solmun perus-URL läpäisee tarjoajien
-> lähtevien URL-osoitteiden käytännön (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`).
-> Muistimoottorin uudelleenjärjestelyvaihe kutsuu tätä reittiä loopbackin kautta, joten sama sääntö koskee
-> Memory-asetusten `rerankProviderModel`-arvoa.
+> **Järjestä palveluntarjoajan solmut uudelleen:** `POST /v1/rerank` reitittää myös OpenAI-yhteensopiviin palveluntarjoajan solmuihin (oMLX, vLLM, Infinity, TEI yhdyskäytävän takana jne.), jotka on osoitettu nimellä `<node-prefix>/<model>`. Loopback-solmut (`localhost`, `127.0.0.1`, `172.16.0.0/12`) ovat aina kelvollisia, samoin kuin isäntänimet, jotka operaattori listaa `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` ssä (esim Docker/Compose -palvelun nimi, kuten `http://reranker:8080/v1`; niitä kutsutaan suoraan, ei koskaan `HTTP(S)_PROXY` tai yhteyden kiinnitetyn välityspalvelimen kautta). Minkä tahansa muun isäntäkoneen — LAN box tai Tailscale peer — ovat kelvollisia vain, kun operaattori ottaa käyttöön `RERANK_REMOTE_PROVIDER_NODES` -ominaisuuslipun** ja** solmun perus- URL läpäisee toimittajan lähtevän URL -käytännön (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Muistimoottorin uudelleensijoitusvaihe kutsuu tätä reittiä silmukan kautta, joten sama sääntö koskee `rerankProviderModel` muistiasetuksissa.
 >
-> **Paikallisen palvelimen muodot:** solmua kutsutaan osoitteessa `<base>/v1/rerank` ja 404-virheen jälkeen osoitteessa `<base>/rerank`
-> (Infinity, TEI). Ylöspäin lähetettävä runko sisältää sekä Cohere/OpenAI-muodon (`documents`,
-> `return_documents`) että TEI-muodon (`texts`, `return_text`), ja ylöspäin tuleva vastaus
-> normalisoidaan Cohere-kuoreksi: TEI:n paljas `[{index, score, text}]`, ohuilta yhdyskäytäviltä tuleva `{results: [{index, score}]}`
-> ja Voyage-tyylinen `{data: [...]}` palautuvat kaikki asiakkaalle muodossa
-> `{results: [{index, relevance_score, document?}]}`, pisteiden mukaan järjestettyinä ja `top_n`-määrään rajattuina.
+> **Paikallisten palvelinten muodot:** solmua kutsutaan kohdassa `<base>/v1/rerank` ja 404:ssä `<base>/rerank` ssä (Infinity, TEI). Kanta URL jonka polku jo päättyy `/rerank` tai `/reranks` kutsutaan sellaisenaan — liittämällä sinne `/v1/rerank` tuottaisi kaksinkertaisen polun (`…/v1/reranks/v1/rerank`), joka 404s. Ylävirran rungossa on sekä Cohere/OpenAI -oikeinkirjoitus (`documents`, `return_documents`) että TEI -oikeinkirjoitus (`texts`, `return_text`), ja ylävirran vastaus normalisoidaan Cohere kirjekuoreen: TEI: `{results: [{index, relevance_score, document?}]}` paljas `[{index, score, text}]`, `{results: [{index, score}]}` from thin client-tyyli, ja takaisin Vozqt-tyyliltä `{data: [...]}`, lajiteltu pistemäärän mukaan ja jonka yläraja on `top_n`.
 
-> **Tarjoajasolmujen etsintä:** OpenAI-yhteensopivan tarjoajasolmun mallit näkyvät osoitteessa `GET /v1/models`
-> solmun etuliitteen alla. Rivit, joilla ei ole päätepistemetadataa (tyypillistä paikallisissa `/v1/models`-luetteloissa),
-> perivät solmun `apiType`-arvon, joten `embeddings`-solmun mallit ovat `type: "embedding"` ja
-> `rerank`-solmun mallit `type: "rerank"` sen sijaan, että niiden oletustyypiksi asetettaisiin chat; synkronoidun
-> tai manuaalisesti lisätyn rivin eksplisiittinen `supportedEndpoints` on silti etusijalla.
+<!-- -->
 
-### Tyypitetyt päätökset
+> **Palveluntarjoajan solmuhaku:** OpenAI-yhteensopivan toimittajasolmun mallit näkyvät `GET /v1/models` kirjaimella solmun etuliitteellä. Rivit, jotka eivät sisällä päätepisteen metatietoja (tyypillistä paikallisille `/v1/models` -listauksille), perivät solmun `apiType`:n, joten `embeddings` solmun mallit ovat `type: "embedding"` ja `rerank` -solmun mallit ovat `type: "rerank"` sen sijaan, että ne jättäisivät oletuksena keskusteluun. täsmällinen `supportedEndpoints` synkronoidulla tai manuaalisesti lisätyllä rivillä on edelleen etusijalla.
 
-Päätösmallit vastaavat tyypitettyihin kysymyksiin kalibroiduilla todennäköisyyksillä tekstin
-luomisen sijaan. Ne eivät koskaan ole chat-malleja, eikä näitä kahta siirtomuotoa koskaan käännetä
-toisikseen:
+### Kirjoitetut päätökset
+
+Päätösmallit vastaavat kirjoitettuihin kysymyksiin kalibroiduilla todennäköisyyksillä tekstin luomisen sijaan. Ne eivät koskaan ole chat-malleja, eikä kahta lankamuotoa koskaan käännetä toisilleen:
 
 - `POST /v1/systemone` — System One `{ model, state, questions: { <id>: … } }` (TypeSafe Jev, OpenRouter päätökset, Cloudflare Workers AI, paikallinen Ollama, Nace, Liquid AI, LunaRoute). Nace palvelee `nace/drex-max-v1.2` ja `nace/drex-max-finance`. Nestemäiset AI -päätösmallit käyttävät `liquid/` etuliitettä (esim. `liquid/d1.2`), ja LunaRoute palvelee `lunaroute/clef-flash` ja `lunaroute/djev` (`lr/` toimii myös). Jokainen käyttää oman yhteyden API -näppäintä.
-- `POST /v1/decisions` — natiivimuotoinen OpenAI Decisions `{ model, input, questions: [...] }`, jota palvelee
-  `openai`-yhteys. Malli on `openai/gpt-6-luna` (myös pelkkä `gpt-6-luna` toimii).
-  Vastaukset palautetaan kysymysten järjestyksessä muuttamattomina.
-- `GET /v1/systemone/models` — yksi luettelo molemmista tyypeistä; jokainen rivi ilmoittaa
-  `api_format`-arvonsa (`systemone` tai `decisions`). `limit` / `after` sivuttavat lopullista luetteloa.
-  `X-OmniRoute-Catalog-Status`-otsakkeen arvo on `complete`, `partial` tai `unavailable` (503).
+- `POST /v1/decisions` — natiivi OpenAI Päätökset `{ model, input, questions: [...] }`, palvelee `openai` yhteys. Malli on `openai/gpt-6-luna` (paljas `gpt-6-luna` toimii myös). Vastaukset tulevat takaisin kysymysjärjestyksessä, koskemattomina.
+- `GET /v1/systemone/models` — yksi luettelo molemmista; jokainen rivi nimeää sen `api_format` (`systemone` tai `decisions`). `limit` / `after` sivu lopullinen luettelo. `X-OmniRoute-Catalog-Status` otsikko lukee `complete`, `partial` tai `unavailable` (503).
 
 ```bash
 POST /v1/decisions {
@@ -856,15 +823,7 @@ POST /v1/decisions {
 }
 ```
 
-Osoitteessa `/v1/decisions` API-avaimen mallien sallittujen luettelon, `decisions`-päätepistekategorian, budjetin ja
-yhteyden laajuuden tarkistus tehdään ennen tunnistetietojen lukemista. Tunnistetieto on avaimen laajuuden
-sisällä oleva tallennettu `openai`-yhteys (ei koskaan ympäristömuuttujan avain); yhteyden perus-URL:ia
-käytetään vain, kun se on `http(s)`-URL ilman tunnistetietoja, kyselyä tai fragmenttia eikä osoita tähän
-OmniRouteen. Kutsu kulkee saman suojatun siirtokanavan kautta kuin `decision`-automaattireititin
-([AUTO-COMBO](../routing/AUTO-COMBO.md)): tarjoajien lähtevän liikenteen suojaus, ei uudelleenyrityksiä,
-ei uudelleenohjauksia, 5 sekunnin aikakatkaisu ja 64 KiB:n vastausrajoitus (suurempi vastaus aiheuttaa 502-virheen).
-Pyyntörunkojen koko on rajoitettu 4 MiB:iin. Jokainen kutsu lähettää uuden `Idempotency-Key`-avaimen.
-Virheet sisältävät vain ylöspäin tulevan vastauksen tilan, eivät koskaan sen runkoa, URL-osoitetta, avainta tai kehotetta.
+`/v1/decisions` ssa API -avaimen mallin sallittujen luettelossa `decisions` -päätepisteluokka, budjetti ja yhteyden laajuus tarkistetaan ennen valtuustietojen lukemista. Tunniste on tallennettu `openai` yhteys avaimen soveltamisalaan (ei koskaan ympäristöavain); yhteyspohjaa URL kunnioitetaan vain, kun se on `http(s)` URL ilman valtuustietoja, kyselyä tai fragmenttia, joka ei osoita tähän OmniRoute. Puhelu lähtee saman suojatun liikenteen kautta kuin `decision` -automaattireititin ( [AUTO-COMBO](../routing/AUTO-COMBO.md) ): palveluntarjoajan lähtevä vartija, ei uudelleenyrityksiä, ei uudelleenohjauksia, 5 sekunnin aikakatkaisu ja 64 KB vastausraja (suurempi vastaus on 502). Pyyntöjen enimmäismäärä on 4 MiB. Jokainen puhelu lähettää uuden `Idempotency-Key`. Virheillä on vain ylävirran tila, ei koskaan sen runko, URL, avain tai kehote.
 
 ### Tausta ja jatkuvat vastaukset
 
@@ -889,7 +848,7 @@ Jos haluat seurata vastausta sen tunnuksella, luo se `background: true` ja ilman
 
 API -näppäin voi vain lukea, peruuttaa tai ohjata sen luomia vastauksia; mikä tahansa muu tunnus palauttaa 404. Puhelut menevät yhteyteen, joka loi vastauksen, eivätkä koskaan siirry toiselle tilille. OmniRoute tallentaa näiden vastausten reititysmetatiedot, ei kehotetta, tulostetta tai valtuustietoja.
 
-### Omistetut tarjoajareitit
+### Palveluntarjoajan reitit
 
 ```bash
 POST /v1/providers/{provider}/chat/completions
@@ -897,7 +856,7 @@ POST /v1/providers/{provider}/embeddings
 POST /v1/providers/{provider}/images/generations
 ```
 
-Tarjoajan etuliite lisätään automaattisesti, jos se puuttuu. Yhteensopimattomat mallit palauttavat `400`-virheen.
+Palveluntarjoajan etuliite lisätään automaattisesti, jos se puuttuu. Yhteensopimattomat mallit palauttavat `400`.
 
 ---
 
@@ -1863,37 +1822,21 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Transkriboi äänitiedostoja millä tahansa määritetyllä STT-palveluntarjoajalla. Polun
-ensimmäinen osa valitsee natiivin palveluntarjoajan (`openai/…`, `deepgram/…`). Gatewayt, jotka
-julkaisevat uudelleen toisen toimittajan mallin, käyttävät määritettyä tunnistetta
-(`openrouter/deepgram/nova-3`).
+Literoi äänitiedostot millä tahansa määritetyllä STT palveluntarjoajalla. Ensimmäinen polkusegmentti valitsee alkuperäisen tarjoajan (`openai/…`, `deepgram/…`). Yhdyskäytävät, jotka vievät uudelleen toisen toimittajan mallin, käyttävät hyväksyttyä tunnusta (`openrouter/deepgram/nova-3`).
 
-Valitse **Codex Transcribe (OAuth)** **Puheesta tekstiksi** -välilehdellä tai lähetä
-`model=cx/transcribe` (`codex/transcribe` toimii myös). OmniRoute käyttää uudelleen
-olemassa olevaa Codex OAuth -yhteyttä ja lähettää tallenteen ChatGPT:n sisäiseen
-transkriptio-endpointiin.
+Valitse**Codex Transcribe (OAuth)** in** Puhe tekstiksi** -välilehti tai lähetä `model=cx/transcribe` (`codex/transcribe` toimii myös). OmniRoute käyttää uudelleen olemassa olevaa Codex OAuth -yhteyttä ja lähettää tallenteen ChatGPT:n sisäiseen transkription päätepisteeseen.
 
-> **Epävirallinen endpoint.** Tämä ei ole dokumentoitu OpenAI API. Ääni lähetetään
-> OpenAI:lle Codex OAuth -tilin kautta (yhteyden määritetyn välityspalvelimen kautta), ja
-> endpoint voi muuttua tai lakata toimimasta ilman erillistä ilmoitusta. Se otetaan käyttöön
-> vain mallin perusteella: `cx/transcribe`-mallia ei koskaan valita automaattisesti. Käytä sitä
-> vain sellaiseen ääneen, jonka lähettämiseen OpenAI:lle sinulla on oikeus.
+> **Epävirallinen päätepiste.** Tämä ei ole dokumentoitu OpenAI API. Ääni lähetetään OpenAI hen Codex OAuth -tilin alla (yhteyden määritetyn välityspalvelimen kautta), ja päätepiste voi muuttua tai lakata toimimasta ilman erillistä ilmoitusta. Se on valittavissa vain mallin mukaan: `cx/transcribe` ei ole koskaan valittu automaattisesti. Käytä sitä vain äänelle, jonka olet valtuutettu lähettämään OpenAI.
 
-Tämä malli hyväksyy enintään 25 MiB:n ja 120 sekunnin pituisen multipart-`file`-tiedoston. Valinnainen
-`response_format` on joko `json` (oletus, sisältää `text`-kentän) tai `text`. Kieltä,
-kehotteita, aikaleimoja ja tekstitysmuotoja ei tueta. FFmpeg muuntaa äänen paikallisesti mono-
-muotoon ja 16 kHz:n PCM16 WAV -muotoon. FFmpeg-ohjelman on oltava `PATH`-muuttujassa: Dockerin
-oletuslevykuva ei sisällä sitä, joten rakenna levykuva komennolla
-`--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Ilman FFmpeg-ohjelmaa pyyntö epäonnistuu
-vastauksella 503.
+Tämä malli hyväksyy moniosaisen `file` jopa 25 MiB ja 120 sekuntia. Valinnainen `response_format` on `json` (oletus, `text` kentällä) tai `text`. Kieltä, kehotteita, aikaleimoja ja tekstitysmuotoja ei tueta. FFmpeg muuntaa äänen paikallisesti monoksi 16 kHz PCM16 WAV. FFmpeg on oltava `PATH`: oletusarvoinen Docker kuva ei sisällä sitä, joten rakenna komennolla `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Ilman FFmpeg ta pyyntö epäonnistuu 503:lla.
 
-**Pyyntö:**
+**Pyytää:**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
 **Vastaus:**
@@ -1901,26 +1844,17 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Esimerkkejä mallitunnisteista:** `openai/whisper-1` (edellyttää OpenAI-avainta),
-`openrouter/deepgram/nova-3` (edellyttää OpenRouter-avainta),
-`deepgram/nova-3` (edellyttää natiivia Deepgram-avainta). Pelkkä
-`deepgram/nova-3`-pyyntö **ei** käytä OpenRouteria.
+**Esimerkki mallin tunnuksista:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Etuliite valitsee palveluntarjoajan. Kun kyseisellä palveluntarjoajalla ei ole avainta, pyyntö menee ensimmäiselle yhdistetylle tarjoajalle, joka listaa saman mallin ja jota API avaimesi ei estä, joten `deepgram/nova-3` kulkee OpenRouter kautta, jos vain OpenRouter on avain. Mukautetun palveluntarjoajan ääni jää kyseiselle palveluntarjoajalle.
 
 **Tuetut muodot:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** tiedostomuotoinen transkriptio Gemini Liven
-WebSocket-yhteyden kautta (edellyttää Gemini API -avainta). Lähetys muunnetaan 16 kHz:n mono-PCM-muotoon
-`ffmpeg`-ohjelmalla (ohjelman on oltava `PATH`-muuttujassa, paitsi jos tiedosto on jo 16 kHz:n mono-PCM-WAV),
-striimataan istuntoon ja viimeistelty teksti palautetaan muodossa `{ "text": "..." }`. Valinnaiset
-`language`- ja `prompt`-lomakekentät välitetään edelleen. Rajat: yli 25 MiB:n lähetykset tai yli 10 minuuttia
-pitkät dekoodatut äänitiedostot palauttavat vastauksen `413`; yli 60 sekuntia kestävä muunnos lopetetaan ja
-palautetaan vastaus `504`. API-avain lähetetään vain `x-goog-api-key`-otsakkeessa, ei koskaan WebSocket-URL-osoitteessa.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** käytä `json` -muotoa `gpt-transcribe` kanssa. Se vaatii toistuvia `languages[]` ja `keywords[]` -muotokenttiä; yksi `language` välitetään edelleen nimellä `languages[]`. Käytä aikaleimoille `verbose_json`, `srt` tai `vtt` `whisper-1`, joka OpenAI sammuu 2027-02-26 yhdessä `/v1/audio/translations` kanssa.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** tiedostomuotoinen transkriptio Gemini Live WebSocket kautta (vaatii Gemini API -näppäimen). Lataus muunnetaan 16 kHz mono PCM ksi `ffmpeg` llä (täytyy olla päällä `PATH`, ellei tiedosto ole jo 16 kHz mono PCM WAV), suoratoistetaan istuntoon ja viimeistelty teksti palautetaan muodossa `{ "text": "..." }`. Valinnaiset `language` ja `prompt` -lomakekentät välitetään edelleen. Rajoitukset: lataukset yli 25 MiB tai dekoodattu ääni yli 10 minuuttia vastaus `413`; yli 60 sekuntia kestävä muunnos lopetetaan ja vastaa `504`. API -avain lähetetään vain `x-goog-api-key` otsikossa, ei koskaan WebSocket URL-kentässä.
 
 ---
 
@@ -2003,10 +1937,10 @@ GET /api/telemetry/summary
 ## Budjetti
 
 ```bash
-# Hae kaikkien API-avainten budjettitila
+# Get budget status for all API keys
 GET /api/usage/budget
 
-# Aseta budjetti tai päivitä sitä
+# Set or update a budget
 POST /api/usage/budget
 Content-Type: application/json
 
@@ -2020,7 +1954,9 @@ Content-Type: application/json
 }
 ```
 
-> **Skeemahuomautukset** (`setBudgetSchema`): `apiKeyId` on pakollinen; vähintään yhden kentistä `dailyLimitUsd`, `weeklyLimitUsd` tai `monthlyLimitUsd` on oltava suurempi kuin nolla. Valinnaiset kentät: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Vanhan muodon `{keyId, limit, period}` käyttö palauttaa virheen `400 Bad Request`.
+> **Kaavion muistiinpanot** (`setBudgetSchema`): `apiKeyId` vaaditaan; vähintään yhden arvoista `dailyLimitUsd`, `weeklyLimitUsd` tai `monthlyLimitUsd` on oltava suurempi kuin nolla. Valinnaiset kentät: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Vanha `{keyId, limit, period}` muoto palauttaa `400 Bad Request`.
+
+<!-- -->
 
 > Jokainen nollan yläpuolella oleva raja on voimassa oman ajanjaksonsa aikana (päivä, maanantaista alkava viikko, kalenterikuukausi; UTC, siirretty `resetTime`:llä). `resetInterval` valitsee ajanjakson, jota yhteenveto ja varoitusraportti koskevat. Päälle pätee edelleen yksi vanhempi sääntö: kun `resetInterval` on `weekly` tai `monthly` ja kyseisen jakson raja on nolla, `dailyLimitUsd` tarkistetaan myös koko jakson kulutukseen. Hylätyn pyynnön `Retry-After` on sen hylkäävän rajan nollaus; kun useat tekevät, uusin.
 
@@ -2547,38 +2483,40 @@ Hallitse semanttista välimuistia ja päättelyvälimuistia.
 
 ## Muistijärjestelmä
 
-Hallitse pysyvää muistia (FTS5 + vektoriupotukset).
+Hallitse pysyvää muistia (FTS5 + vektori upotukset).
 
-| Menetelmä | Polku              | Kuvaus                                                                          |
-| --------- | ------------------ | ------------------------------------------------------------------------------- |
-| GET       | `/api/memory`      | Luettele muistimerkinnät (suodata laajuuden, tyypin ja hakukyselyn perusteella) |
-| POST      | `/api/memory`      | Luo uusi muistimerkintä — runko: `{scope, type, content, metadata?}`            |
-| GET       | `/api/memory/[id]` | Hae tietty muistimerkintä                                                       |
-| PUT       | `/api/memory/[id]` | Päivitä muistimerkintä                                                          |
-| DELETE    | `/api/memory/[id]` | Poista muistimerkintä                                                           |
-| GET       | `/api/memory?q=`   | Hae muistista (FTS5 + vektori) — tilastot sisältyvät samaan vastaukseen         |
+| Menetelmä | Polku              | Kuvaus                                                                 |
+| --------- | ------------------ | ---------------------------------------------------------------------- |
+| GET       | `/api/memory`      | Listaa muistimerkinnät (suodata laajuuden, tyypin, hakukyselyn mukaan) |
+| POST      | `/api/memory`      | Luo uusi muistimerkintä — body: `{scope, type, content, metadata?}`    |
+| GET       | `/api/memory/[id]` | Hanki tietty muistipaikka                                              |
+| PUT       | `/api/memory/[id]` | Päivitä muistimerkintä                                                 |
+| DELETE    | `/api/memory/[id]` | Poista muistimerkintä                                                  |
+| GET       | `/api/memory?q=`   | Hakumuistin (FTS5 + vector) — tilastot sisältyvät samaan vastaukseen   |
 
-**Todennus:** Edellyttää hallintaistuntoa tai hallinnan laajuista API-avainta.
+**Todennus:** Edellyttää hallintaistuntoa tai hallintalaajuista API avainta.
 
 ---
 
-## Webhookit
+<a id="webhooks-1"></a>
 
-Hallitse tapahtumien webhook-tilauksia.
+## Webhook-tilaukset ja -toimitukset
 
-| Menetelmä | Polku                           | Kuvaus                                                                       |
-| --------- | ------------------------------- | ---------------------------------------------------------------------------- |
-| GET       | `/api/webhooks`                 | Luettele kaikki webhook-tilaukset                                            |
-| POST      | `/api/webhooks`                 | Luo webhook-tilaus — runko: `{url, events[], secret?, active?}`              |
-| GET       | `/api/webhooks/[id]`            | Hae tietty webhook-tilaus                                                    |
-| PUT       | `/api/webhooks/[id]`            | Päivitä webhook-tilaus                                                       |
-| DELETE    | `/api/webhooks/[id]`            | Poista webhook-tilaus                                                        |
-| GET       | `/api/webhooks/[id]/deliveries` | Luettele webhookin toimitushistoria (onnistumisten ja epäonnistumisten loki) |
-| POST      | `/api/webhooks/[id]/test`       | Lähetä testitapahtuma webhookiin                                             |
+Hallinnoi tapahtumien webhook-tilauksia.
 
-**Todennus:** Edellyttää hallintaistuntoa.
+| Menetelmä | Polku                           | Kuvaus                                                         |
+| --------- | ------------------------------- | -------------------------------------------------------------- |
+| GET       | `/api/webhooks`                 | Luettele kaikki webhook-tilaukset                              |
+| POST      | `/api/webhooks`                 | Luo webhook-tilaus — body: `{url, events[], secret?, active?}` |
+| GET       | `/api/webhooks/[id]`            | Hanki tietty webhook-tilaus                                    |
+| PUT       | `/api/webhooks/[id]`            | Päivitä webhook-tilaus                                         |
+| DELETE    | `/api/webhooks/[id]`            | Webhook-tilauksen poistaminen                                  |
+| GET       | `/api/webhooks/[id]/deliveries` | Luettelo webhookin toimitushistoriasta (success/failure log)   |
+| POST      | `/api/webhooks/[id]/test`       | Lähetä testitapahtuma webhookiin                               |
 
-Katso [Webhook-kehys](../frameworks/WEBHOOKS.md) täydellistä tapahtumatyyppien luetteloa varten.
+**Todennus:** Vaatii hallintaistunnon.
+
+Katso [Webhooks Framework](../frameworks/WEBHOOKS.md) kaikista tapahtumatyypeistä.
 
 ---
 

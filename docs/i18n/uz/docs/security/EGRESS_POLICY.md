@@ -4,13 +4,15 @@
 
 ---
 
-> **Chiquvchi trafikni har bir proksi uchun bitta IP oilasiga — `auto`, `ipv4` yoki `ipv6` — biriktiring, shunda faqat IPv6 orqali chiqish hech qachon sezdirmasdan IPv4’ga qaytib ketmaydi.**
+> **Chiquvchi trafikni bitta IP oilasiga — `auto`, `ipv4` yoki `ipv6` — proksi-serverga mahkamlang, shuning uchun IPv6-only chiqish hech qachon IPv4 ga oqib chiqmaydi.**
 
-> **Haqiqiy manba:** `open-sse/utils/proxyFamily.ts`, `open-sse/utils/proxyDispatcher.ts`, `open-sse/utils/proxyFetch.ts`, `open-sse/utils/socksConnectorWithFamily.ts`, `open-sse/utils/proxyFamilyResolve.ts`, `src/shared/validation/schemas.ts`, `src/lib/db/proxies.ts`, `src/lib/db/upstreamProxy.ts`, `src/lib/db/migrations/099_proxy_family.sql`
+<!-- -->
 
-OmniRoute har bir proksiga **manzillar oilasi bo‘yicha chiqish direktivasi**ni biriktirish imkonini beradi. Standart holatda operatsion tizim IPv4 yoki IPv6’ni tanlaydi (ikki stekli, "Happy Eyeballs"). Direktivani `ipv4` yoki `ipv6` qilib belgilaganingizda, OmniRoute ushbu proksi orqali o‘tadigan har bir ulanishni tanlangan oilaga biriktiradi va boshqa oilaga qaytish o‘rniga **yopiq holatda xatoga uchraydi**.
+> **Haqiqat manbai:** `open-sse/utils/proxyFamily.ts`, `open-sse/utils/proxyDispatcher.ts`, `open-sse/utils/proxyFetch.ts`, `open-sse/utils/socksConnectorWithFamily.ts`, `open-sse/utils/proxyFamilyResolve.ts`, `src/shared/validation/schemas.ts`, `src/lib/db/proxies.ts`, `src/lib/db/upstreamProxy.ts`, `src/lib/db/migrations/099_proxy_family.sql`
 
-Ushbu sahifada direktiva nima ekani, u nima uchun mavjudligi, uni qayerda sozlash va bajarilish vaqtida u qanday aniqlanishi bayon etiladi.
+OmniRoute har bir proksi-serverga anni ko'chirish imkonini beradi** manzil-oilaviy chiqish direktivasi** . Odatiy bo'lib OS IPv4 yoki IPv6 ni tanlaydi (ikki qavatli, "Happy Eyeballs"). Direktivni `ipv4` yoki `ipv6` ga o'rnatganingizda, OmniRoute har bir ulanishni ushbu proksi-server orqali tanlangan oilaga bog'laydi va** muvaffaqiyatsiz yopiladi** boshqa oilaga qaytishdan ko'ra.
+
+Ushbu sahifa direktivaning nima ekanligini, nima uchun mavjudligini, uni qayerda sozlaganingizni va ish vaqti uni qanday hal qilishini hujjatlashtiradi.
 
 ---
 

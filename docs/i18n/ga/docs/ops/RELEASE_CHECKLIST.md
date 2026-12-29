@@ -176,8 +176,8 @@ Athruithe briste: cuir buntásc `BREAKING CHANGE:` nó `!` tar éis an scóip (m
 
 ### i18n
 
-- [ ] scoireann `npm run i18n:check` 0 staid aistriúcháin — (`.i18n-state.json`) i gcomhshioncronú leis na doiciméid foinseacha (gan aon fhoinsí sruthaithe sa mhód dian; tá comhairle ar an modh rabhaidh inghlactha le haghaidh teagmhálaithe doc an nóiméad deireanach, ach ba cheart go mbeadh sé 0 roimh chlibeáil)
-- [ ] Fágann `npm run i18n:check-ui-coverage` amach 0 — gach locale UI ag an urlár clúdaigh 80% nó os a chionn
+- [ ] scoireann `npm run i18n:check` 0 staid aistriúcháin — (`.i18n-state.json`) i gcomhshioncronú leis na doiciméid foinseacha (gan aon fhoinsí sruthaithe i mód dian; tá comhairle ar mhodh rabhaidh inghlactha le haghaidh teagmhálaithe doc an nóiméad deireanach, ach ba cheart go mbeadh sé 0 roimh chlibeáil)
+- [ ] Téann `npm run i18n:check-ui-coverage` amach 0 — gach locale UI ag an urlár clúdaigh 80% nó os a chionn
 - [ ] Tuairiscíonn `npm run i18n:sync-ui:dry` 0 eochair in easnamh ar fud na 66 sprioc-ionad (gach logán seachas an fhoinse `en` )
 - [ ] Má d’athraigh foinse na ndoiciméad Béarla, rith `npm run i18n:run` (gá `OMNIROUTE_TRANSLATION_API_KEY` in `.env`) roimh chlibeáil
 - [ ] Is féidir ranníocaíochtaí aistriúcháin a chur siar go dtí an chéad eisiúint eile más beag é ( rian in CHANGELOG)
@@ -252,6 +252,7 @@ Déan NOT rith `npm run build` agus `npm run build:cli` ar leith ina dhiaidh sin
   - Osclaíonn GitHub Release le comhlacht changelog
   - Ceangail suiteálaithe Electron (má tógadh é)
 - [ ] Nó de láimh:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

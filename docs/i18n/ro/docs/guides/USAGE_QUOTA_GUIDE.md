@@ -169,15 +169,15 @@ Modulul `usageAnalytics.ts` calculează widget-urile tabloului de bord din datel
 
 Pentru orice interval de date, stratul de analiză calculează:
 
-| Widget                           | Descriere                                                                |
-| -------------------------------- | ------------------------------------------------------------------------ |
-| **Carduri rezumative**           | Solicitări totale, cost total, jetoane totale, rata de succes            |
-| **Diagrama tendințelor zilnice** | Costă jetoane + pe zi, stivuite în funcție de model                      |
-| **Harta termică a activității**  | Grilă de oră din zi × zi din săptămână, număr de solicitări de culoare = |
-| **Defalcarea modelului**         | Diagramă circulară a costurilor după model                               |
-| **Defalcarea furnizorului**      | Diagrama cu bare a cererilor de la furnizor                              |
-| **Top API**                      | Tabel cu primele 10 chei după cost                                       |
-| **Analiza erorilor**             | Rata de eroare în timp, clase de eroare de top                           |
+| Widget                           | Descriere                                                            |
+| -------------------------------- | -------------------------------------------------------------------- |
+| **Carduri rezumative**           | Solicitări totale, cost total, jetoane totale, rata de succes        |
+| **Diagrama tendințelor zilnice** | Costă jetoane + pe zi, stivuite în funcție de model                  |
+| **Harta termică a activității**  | Grilă de oră din zi × zi din săptămână, număr de cereri de culoare = |
+| **Defalcarea modelului**         | Diagramă circulară a costurilor după model                           |
+| **Defalcarea furnizorului**      | Diagrama cu bare a cererilor de la furnizor                          |
+| **Top API**                      | Tabel cu primele 10 chei după cost                                   |
+| **Analiza erorilor**             | Rata de eroare în timp, clase de eroare de top                       |
 
 ### Acces programatic
 
@@ -378,11 +378,11 @@ Datele de utilizare cresc ~ 1-10 KB per solicitare. La scară, acest lucru poate
 
 ### Setări de păstrare
 
-Reținerea istoricului utilizării este configurată prin Setările bazei de date din UI sau prin `/api/settings/database`.
+Reținerea istoricului de utilizare este configurată prin Setările bazei de date din UI sau prin `/api/settings/database`.
 
 În mod implicit, istoricul utilizării este păstrat pentru** 90 de zile** .
 
-Instantaneele cotei furnizorilor sunt analizate separat, cu o limită încorporată de 90 de zile. O valoare salvată o înlocuiește:** Instantanee de cotă (zile)** în Setările bazei de date acceptă de la 1 la 365, iar `retention.quotaSnapshots` în API acceptă de la 1 la 3650. Orice salvare pe pagina respectivă de tablou de bord stochează și valoarea afișată în câmp.
+Instantaneele cotei furnizorilor sunt analizate separat, cu o limită încorporată de 90 de zile. O valoare salvată o înlocuiește:** Instantanee de cotă (zile)** în Setările bazei de date acceptă de la 1 la 365, iar `retention.quotaSnapshots` în API acceptă de la 1 la 3650. Salvarea setărilor bazei de date în tabloul de bord stochează și valoarea afișată în acel câmp.
 
 ### Curăță
 

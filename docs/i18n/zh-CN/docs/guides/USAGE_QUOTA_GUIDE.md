@@ -169,7 +169,7 @@ curl -X POST http://localhost:20128/api/pricing/sync
 
 对于任何日期范围，分析层都会计算：
 
-| 小工具         | 描述                                         |
+| 小部件         | 描述                                         |
 | -------------- | -------------------------------------------- |
 | **摘要卡**     | 总请求数、总成本、总代币数、成功率           |
 | **每日趋势图** | 每天花费+代币，按模型堆叠                    |
@@ -382,7 +382,7 @@ GET /api/usage/analytics?range=7d&groupBy=model
 
 默认情况下，使用历史记录会保留**90天**。
 
-Provider quota snapshots are swept separately, with a built-in cutoff of 90 days. A saved value replaces it: **Quota Snapshots (days)** in the Database Settings accepts 1 to 365, and `retention.quotaSnapshots` in the API accepts 1 to 3650. Any save on that dashboard page also stores the value shown in the field.
+Provider quota snapshots are swept separately, with a built-in cutoff of 90 days. A saved value replaces it: **Quota Snapshots (days)** in the Database Settings accepts 1 to 365, and `retention.quotaSnapshots` in the API accepts 1 to 3650. Saving the Database Settings in the dashboard also stores the value shown in that field.
 
 ### 清理
 

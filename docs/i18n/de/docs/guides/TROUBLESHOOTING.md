@@ -221,12 +221,15 @@ Die markierten Dateien sind Standardbestandteile deklarierter Open-Source-Abhän
 **Was zu tun:**
 
 1. **Überprüfen Sie zuerst Ihren Download** (schließt eine manipulierte Datei aus). Jede Veröffentlichung veröffentlicht `latest.yml`, dessen `sha512` Feld (base64) das `OmniRoute.Setup.<version>.exe` Installationsprogramm abdeckt. In PowerShell aus dem Ordner, der das Installationsprogramm enthält:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Die Ausgabe muss `latest.yml` → `sha512` übereinstimmen. Wenn dies nicht der Fall ist, löschen Sie die Datei und laden Sie sie erneut herunter, nur von der [GitHub -Releases-Seite](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **+ Ausschluss wiederherstellen** — stellt die zurückgesetzten Elemente aus der Quarantäne wieder her und fügt einen Ausschluss für `%LOCALAPPDATA%\Programs\OmniRoute` hinzu (Kaspersky → Settings → Threats and Exclusions), dann neu installieren.
 3. **Melden Sie das falsch positive Ergebnis** — <https://opentip.kaspersky.com/>. Von Benutzern eingereichte FP -Berichte beschleunigen die Zulassungsliste erheblich.
 
@@ -238,7 +241,7 @@ Die markierten Dateien sind Standardbestandteile deklarierter Open-Source-Abhän
 
 ### Die Anmeldeseite stürzt ab oder zeigt den Fehler „Modul-Selbstregistrierung“ an
 
-**Ursache:** Sie führen eine Node.js Version außerhalb der genehmigten sicheren Laufzeitebene von OmniRoute aus. Der häufigste Fall ist die Ausführung eines älteren Patch-Levels von Node 22 oder 24, das unter die gepatchte Sicherheitsuntergrenze fällt, OmniRoute erfordert.
+**Ursache:** Sie führen eine Node.js Version außerhalb der genehmigten sicheren Laufzeitebene von OmniRoute aus. Der häufigste Fall ist die Ausführung eines älteren Patch-Levels von Node 22 oder 24, das unter die OmniRoute geforderte gepatchte Sicherheitsuntergrenze fällt.
 
 **Symptome:**
 
@@ -249,10 +252,12 @@ Die markierten Dateien sind Standardbestandteile deklarierter Open-Source-Abhän
 **Fix:**
 
 1. Installieren Sie eine unterstützte Node.js LTS Version (empfohlen: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Überprüfen Sie Ihre Version: `node --version` sollte `v24.0.0` oder neuer in der 24.x- LTS Zeile anzeigen
 3. Installieren Sie OmniRoute: `npm install -g omniroute`
 4. Neustart: `omniroute`
@@ -270,7 +275,7 @@ npm install -g --ignore-scripts --include=optional omniroute
 omniroute runtime check
 ```
 
-Wenn das erwartete Paket installiert ist und seine native Abfrage fehlschlägt, stoppen Sie den Server und führen Sie `omniroute runtime repair` aus. Dadurch wird der überprüfte Quell-Build im installierten SQLite Paket ausgeführt und die resultierende Bindung überprüft. Ein Quellbuild benötigt Schreibzugriff auf dieses Paket, eine C-++ -Toolchain und Node.js Header. Installieren Sie auf Termux die lokalen Build-Tools (`pkg install python clang make`), bevor Sie eine Reparatur anfordern.
+Wenn das erwartete Paket installiert ist und seine native Abfrage fehlschlägt, stoppen Sie den Server und führen Sie `omniroute runtime repair` aus. Dadurch wird der überprüfte Quell-Build im installierten SQLite Paket ausgeführt und die resultierende Bindung überprüft. Ein Quell-Build benötigt Schreibzugriff auf dieses Paket, eine C-++ -Toolchain und Node.js Header. Installieren Sie auf Termux die lokalen Build-Tools (`pkg install python clang make`), bevor Sie eine Reparatur anfordern.
 
 OmniRoute kann auf die anderen verfügbaren SQLite -Treiber zurückgreifen. Informationen zur Fallback-Reihenfolge finden Sie [SQLite Laufzeitauflösung](../ops/SQLITE_RUNTIME.md).
 
@@ -394,34 +399,36 @@ finden Sie unter [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Docker-Probleme
+## Docker Probleme
 
-### Docker-IPv6-/Verbindungsabbruch
+### Docker IPv6 / Verbindung zurücksetzen
 
 <a name="docker-ipv6"></a>
 
-**Symptome:** `curl http://localhost:20128/v1/models` gibt `curl: (56) Recv failure: Connection reset by peer` zurück. Das Dashboard und nicht authentifizierte Endpunkte funktionieren, authentifizierte Endpunkte schlagen jedoch fehl – es sieht wie ein Authentifizierungsproblem aus, ist aber keines.
+**Symptome:** `curl http://localhost:20128/v1/models` gibt `curl: (56) Recv failure: Connection reset by peer` zurück. Dashboard und nicht authentifizierte Endpunkte funktionieren, aber authentifizierte Endpunkte schlagen fehl — Es sieht aus wie ein Authentifizierungsproblem, ist es aber nicht.
 
-**Ursache:** `docker run -p 20128:20128` veröffentlicht sowohl auf `0.0.0.0` (IPv4) als auch auf `::` (IPv6), aber der Prozess im Container lauscht nur auf IPv4. Auf Hosts, auf denen `localhost` zuerst zu `::1` aufgelöst wird, erreicht die Verbindung den veröffentlichten IPv6-Port, hinter dem kein Listener aktiv ist → Verbindungsabbruch.
+**Ursache:** `docker run -p 20128:20128` veröffentlicht sowohl auf `0.0.0.0` (IPv4) als auch `::` (IPv6), aber der Prozess im Container lauscht nur auf IPv4. Auf Hosts, auf denen `localhost` zuerst in `::1` aufgelöst wird, landet die Verbindung auf dem IPv6 veröffentlichten Port, ohne dass sich ein Listener dahinter befindet. → -Verbindung zurückgesetzt.
 
-**Behebung:**
+**Fix:**
 
-1. **Schnelldiagnose:** Führen Sie `curl -4 http://localhost:20128/v1/models` aus. Wenn es mit `-4` funktioniert, ohne diese Option jedoch fehlschlägt, liegt eine IPv6-Bindungsabweichung vor.
-2. **Dauerhafte Behebung:** Binden Sie explizit an IPv4, indem Sie `-p 127.0.0.1:20128:20128` in Ihrem `docker run`-Befehl verwenden:
+1. **Quick diagnostic:** Run `curl -4 http://localhost:20128/v1/models`. If it works with `-4` but fails without, you have an IPv6 bind mismatch.
+2. **Permanente Lösung:** Binden Sie explizit an IPv4, indem Sie `-p 127.0.0.1:20128:20128` in Ihrem `docker run` -Befehl verwenden:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Dadurch wird die IPv4-Bindung erzwungen und zugleich vermieden, dass der Proxy auf allen Host-Schnittstellen erreichbar ist.
+
+   Dies erzwingt die IPv4 -Bindung und vermeidet außerdem, dass der Proxy auf allen Hostschnittstellen verfügbar gemacht wird.
 
 ---
 
-### CLI-Tool wird als nicht installiert angezeigt
+### CLI Tool zeigt an, dass es nicht installiert ist
 
-1. Prüfen Sie die Laufzeitfelder: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Verwenden Sie für den portablen Modus das Image-Ziel `runner-cli` (CLIs enthalten)
-3. Legen Sie für den Host-Einbindungsmodus `CLI_EXTRA_PATHS` fest und binden Sie das Binärdateiverzeichnis des Hosts schreibgeschützt ein
-4. Wenn `installed=true` und `runnable=false`: Die Binärdatei wurde gefunden, die Integritätsprüfung ist jedoch fehlgeschlagen
+1. Laufzeitfelder prüfen: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Für den tragbaren Modus: Bildziel `runner-cli` verwenden (gebündelt CLIs)
+3. Für den Host-Mount-Modus: Stellen Sie `CLI_EXTRA_PATHS` ein und mounten Sie das Host-Bin-Verzeichnis als schreibgeschützt
+4. Wenn `installed=true` und `runnable=false`: Binärdatei gefunden wurden, die Integritätsprüfung jedoch fehlgeschlagen ist
 
 ### Schnelle Laufzeitvalidierung
 
@@ -500,18 +507,18 @@ Wenn ein Anbieter wiederholt in den Zustand OPEN wechselt:
 
 ---
 
-## Probleme bei der Audiotranskription
+## Probleme mit der Audiotranskription
 
-### Fehler „Nicht unterstütztes Modell“
+### Fehler „Nicht unterstütztes Modell“.
 
-- Verwenden Sie eine Modell-ID, deren erstes Segment einem Anbieter entspricht, für den Sie Anmeldedaten besitzen (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Für `deepgram/nova-3` ohne Präfix ist ein nativer Deepgram-Schlüssel erforderlich.
-- Stellen Sie unter **Dashboard → Providers** sicher, dass der Anbieter verbunden ist
+- Verwenden Sie eine Modell-ID, deren erstes Segment ein Anbieter ist, für den Sie Anmeldeinformationen haben (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), oder einer, den ein anderer verbundener Anbieter ebenfalls auflistet.
+- Stellen Sie sicher, dass der Anbieter verbunden ist** Dashboard- → Anbieter**
 
-### Transkription ist leer oder schlägt fehl
+### Die Transkription ist leer oder schlägt fehl
 
 - Überprüfen Sie die unterstützten Audioformate: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Stellen Sie sicher, dass die Dateigröße innerhalb der Anbieterlimits liegt (üblicherweise < 25MB)
-- Überprüfen Sie auf der Anbieterkarte die Gültigkeit des API-Schlüssels
+- Stellen Sie sicher, dass die Dateigröße innerhalb der Anbietergrenzen liegt (normalerweise < 25 MB).
+- Überprüfen Sie die Gültigkeit API -Schlüssels des Anbieters auf der Anbieterkarte
 
 ---
 

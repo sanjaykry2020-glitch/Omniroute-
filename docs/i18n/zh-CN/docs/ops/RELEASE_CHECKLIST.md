@@ -99,7 +99,7 @@ npm-publish 工作流程不再直接发布：它启动打包的 tarball (`check:
 
 ### 预发布
 
-- [ ] 所有针对此版本的PRs都合并到`release/vX.Y.0`
+- [ ] 所有针对此版本的PRs均合并到`release/vX.Y.0`
 - [ ] 此版本的所有开放Linear/issue项目均已关闭或推送到下一个里程碑
 - [ ] `release/vX.Y.0`分支上的CI绿色
 - [ ] 代码中没有`TODO(release)`标记： `grep -r "TODO(release)" src/ open-sse/`
@@ -175,7 +175,7 @@ Husky hooks 存在于`.husky/`中并在 git 操作上自动运行。
 
 ### 国际化
 
-- [ ] `npm run i18n:check`退出 0 —翻译状态（`.i18n-state.json`），与源文档同步（严格模式下没有漂移源；警告模式建议对于最后一刻的文档修饰是可以接受的，但在标记之前应该为 0）
+- [ ] `npm run i18n:check`退出 0 —翻译状态 (`.i18n-state.json`) 与源文档同步（严格模式下没有漂移源；警告模式建议对于最后一刻的文档修饰是可以接受的，但在标记之前应该为 0）
 - [ ] `npm run i18n:check-ui-coverage`在每个UI区域设置等于或高于 80% 覆盖下限时退出 0 —
 - [ ] `npm run i18n:sync-ui:dry`在所有 66 个目标语言环境中报告 0 个缺失键（除`en`源之外的每个语言环境）
 - [ ] 如果源英文文档发生更改，请在标记之前运行`npm run i18n:run` （需要`.env`中的`OMNIROUTE_TRANSLATION_API_KEY` ）
@@ -251,6 +251,7 @@ NOT运行`npm run build` ，然后运行一个单独的`npm run build:cli`来部
   - 打开GitHub Release 并包含变更日志正文
   - 附加Electron安装程序（如果已构建）
 - [ ] 或者手动：
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

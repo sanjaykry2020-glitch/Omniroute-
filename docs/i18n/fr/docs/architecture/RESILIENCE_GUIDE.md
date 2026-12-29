@@ -10,6 +10,8 @@ OmniRoute a trois mécanismes de résilience distincts mais liés. Chacun a une 
 
 > Source : [diagrams/resilience-3layers.mmd](../diagrams/resilience-3layers.mmd)
 
+<!-- -->
+
 > **Priorité Env-vs-dashboard pour les bascules de résilience.** Les bascules de résilience opt-in issues de l'environnement — `QUOTA_PREFLIGHT_CUTOFF_ENABLED`, `PROVIDER_COOLDOWN_ENABLED`, `STREAM_RECOVERY_ENABLED`, `STREAM_RECOVERY_MIDSTREAM_ENABLED`, `STREAM_THROUGHPUT_WATCHDOG_ENABLED` — ne fournissent que le _default_ (`DEFAULT_RESILIENCE_SETTINGS`, `src/lib/resilience/settings.ts`). Un booléen persistait dans `resilienceSettings` (Dashboard →** Paramètres de résilience →** / `PATCH /api/resilience`, stocké dans `key_value`) l'emporte sur la valeur env : la normalisation (`toBoolean`, `src/lib/resilience/settings/normalize.ts`) conserve le booléen stocké chaque fois qu'il en existe un. Définir une telle variable d'environnement sur `true` sur un déploiement où le tableau de bord a déjà enregistré `false` ne change donc rien — activez la bascule** Paramètres de résilience →** (ou effacez le champ stocké) à la place.
 
 ## 1. Disjoncteur du fournisseur
@@ -84,7 +86,7 @@ En dessous du seuil, le fournisseur est** pas** considéré comme un refroidisse
 
 - base OAuth : 5s
 - Base de clé API : 3 s
-- Clé API 429 : préfère le texte de réinitialisation `Retry-After`/reset headers/parseable en amont
+- Clé API 429 : préfère le texte de réinitialisation `Retry-After` /reset headers/parseable en amont
 - Retrait : `baseCooldownMs * 2 ** failureIndex`
 
 **Délai de nouvelle tentative par fournisseur.** La page de détails du fournisseur comporte un** Délai de nouvelle tentative** sélectionner (Auto, 15s jusqu'à 1h). Il enregistre `resilienceSettings.providerQuotaOverrides[<providerId>].rateLimitCooldownSeconds` (1–21600, via `PATCH /api/resilience`). Lorsqu'une erreur de limite de débit ne comporte aucun indice de nouvelle tentative en amont, cette valeur remplace l'intervalle d'attente mis à l'échelle pour le fournisseur et réinitialise `backoffLevel` à 0 (`open-sse/services/rotationConfig.ts::overrideFor`). Priorité pour une erreur à débit limité, la plus élevée en premier : indice de nouvelle tentative en amont, puis par connexion `providerSpecificData.rotationOverrides.rateLimitResetSeconds`, puis le délai de nouvelle tentative par fournisseur, puis env `OMNIROUTE_ROTATION_RATE_LIMIT_RESET_SECONDS`, puis l'intervalle d'attente mis à l'échelle. Auto supprime le champ. Cela n'affecte que la raison de la limite de débit, jamais les états terminaux.
@@ -99,7 +101,7 @@ En dessous du seuil, le fournisseur est** pas** considéré comme un refroidisse
 
 **Garde-troupeau anti-tonnerre :** empêche les échecs simultanés de prolonger trop longtemps le temps de recharge ou de doubler incrémenter `backoffLevel`.
 
-**Les 429 à limite de concurrence ne gravissent pas l’échelle de recul.** Un `429` dont le corps signale une limite de concurrence ("trop de requêtes simultanées", "limite de concurrence", "limite de requêtes parallèles", GLM `并发数过高`) signifie que le compte est sain mais occupé. `checkFallbackError()` renvoie la raison `concurrency_limited`: basculez vers la connexion suivante maintenant, refroidissez celle-ci pour un `CONCURRENCY_LIMIT_COOLDOWN_MS` fixe (1s) ou l'indice de nouvelle tentative en amont, gardez `backoffLevel` inchangé et définissez `skipProviderBreaker`. Un organisme de quotas explicites gagne toujours, donc un organisme qui correspond également à un modèle de quota reste un verdict de quota. Détection : `looksLikeConcurrencyLimit()` dans `src/shared/utils/classify429.ts`; Verdict : `open-sse/services/accountFallback/concurrencyLimit429.ts`. `classify429()` (le `FailureKind` du disjoncteur) est inchangé et lit toujours `rate_limit` pour ces corps.
+**Les 429 à limite de concurrence ne gravissent pas l’échelle de recul.** Un `429` dont le corps signale une limite de concurrence ("trop de demandes simultanées", "limite de concurrence", "limite de demandes parallèles", GLM `并发数过高`) signifie que le compte est sain mais occupé. `checkFallbackError()` renvoie la raison `concurrency_limited`: basculez vers la connexion suivante maintenant, refroidissez celle-ci pour un `CONCURRENCY_LIMIT_COOLDOWN_MS` fixe (1s) ou l'indice de nouvelle tentative en amont, gardez `backoffLevel` inchangé et définissez `skipProviderBreaker`. Un organisme de quotas explicites gagne toujours, donc un organisme qui correspond également à un modèle de quota reste un verdict de quota. Détection : `looksLikeConcurrencyLimit()` dans `src/shared/utils/classify429.ts`; Verdict : `open-sse/services/accountFallback/concurrencyLimit429.ts`. `classify429()` (le `FailureKind` du disjoncteur) est inchangé et lit toujours `rate_limit` pour ces corps.
 
 **Les blocages de contenu en streaming ne refroidissent pas le compte.** Lorsque le chien de garde du décrochage du contenu (`open-sse/utils/streamHandler.ts`) abandonne un flux qui n'a envoyé aucune sortie de modèle à temps, `markAccountUnavailable()` enregistre l'erreur sur la connexion mais ne définit aucun temps de recharge : le décrochage appartient à cette requête, le plus souvent un long tour de raisonnement sans encore de sortie. Les opérateurs peuvent se réinscrire avec `resilienceSettings.streamStallCooldown.enabled` (par défaut `false`).
 
@@ -111,7 +113,7 @@ Les trames binaires `reasoningContentEvent` de Kiro avec une signature non vide 
 
 **États terminaux (temps de recharge NOT ) :**
 
-- `banned` — défini par détection de mot-clé banni / bannissement de compte (voir [BAN_DETECTION](../security/BAN_DETECTION.md) ). Les refus par requête en amont (`request_rejected`, par exemple Anthropic OAuth 403 "Demande non autorisée") ne le règlent jamais : ils sont comptés par connexion et par modèle et sortent ce modèle de la rotation avec un temps de recharge croissant plafonné à `REQUEST_REJECTED_MAX_COOLDOWN_MS` (1 h), ou refroidissent la connexion lorsqu'aucun modèle n'est connu — `open-sse/services/requestRejectedStreak.ts`
+- `banned` — défini par la détection de mot-clé banni / bannissement de compte (voir [BAN_DETECTION](../security/BAN_DETECTION.md) ). Les refus par requête en amont (`request_rejected`, par exemple Anthropic OAuth 403 "Demande non autorisée") ne le règlent jamais : ils sont comptés par connexion et par modèle et sortent ce modèle de la rotation avec un temps de recharge croissant plafonné à `REQUEST_REJECTED_MAX_COOLDOWN_MS` (1 h), ou refroidissent la connexion lorsqu'aucun modèle n'est connu — `open-sse/services/requestRejectedStreak.ts`
 - `expired` (transitions vers le terminal après des tentatives limitées — `EXPIRED_RETRY_MAX = 3` avec interruption exponentielle — afin que les erreurs OAuth transitoires puissent s'auto-réparer avant que le compte ne soit définitivement désactivé)
 - `credits_exhausted`
 
@@ -123,7 +125,7 @@ Ceux-ci persistent jusqu'à ce que les informations d'identification changent ou
 
 `providerSpecificData.disableCooling === true` maintient une connexion routable à chaque panne transitoire. L'erreur est toujours enregistrée (`lastError`, `errorCode`), mais :
 
-- le refroidissement persistant ne colle jamais : `buildMergedConnectionUpdate()` dans `src/lib/db/providers.ts` laisse tomber un futur `rateLimitedUntil`, un `testStatus` transitoire (`unavailable` / `rate_limited`) et `backoffLevel` via `stripTransientCoolingForOptOut()` (`src/lib/db/providers/coolingOptOut.ts`), quel que soit l'auteur qui les a produits ; `setConnectionRateLimitUntil()` est un non-opération ;
+- le refroidissement persistant ne colle jamais : `buildMergedConnectionUpdate()` dans `src/lib/db/providers.ts` laisse tomber un futur `rateLimitedUntil`, un `testStatus` transitoire (`unavailable` / `rate_limited`) et `backoffLevel` via `stripTransientCoolingForOptOut()` (`src/lib/db/providers/coolingOptOut.ts`), quel que soit l'auteur qui les a produits ; `setConnectionRateLimitUntil()` est un non-op ;
 - l'activation de l'indicateur efface ce qui était déjà persistant et `clearCoolingForOptedOutConnections()` balaie ces lignes au démarrage ;
 - les verrouillages de modèle (`lockModel`, `lockExactModel`, `recordModelLockoutFailure`, `isModelLocked`), les temps de recharge Codex child (codex/spark), le disjoncteur limité à la connexion, le suivi du temps de recharge combo par connexion, le bloc sémaphore de compte et les pauses en amont du gestionnaire de limite de débit lisent tous `isConnectionCoolingDisabled()` (`src/lib/db/providers/rateLimit.ts`, cache 2s).
 
@@ -206,7 +208,7 @@ Gardes de régression : `tests/unit/banked-reset-policy.test.ts`, `tests/unit/b
 
 - résolution TTL : `src/sse/services/sessionAffinityPin.ts::resolveSessionAffinityTtlMs()`
 - Épingle selection/creation: `src/sse/services/sessionAffinityPin.ts::selectSessionAffinityConnection()`
-- Nouvelles épingles : `fill-first`, `priority` et `cost-optimized` épinglent une nouvelle session sur le premier compte éligible dans l'ordre de priorité (en sautant les comptes à leur plafond de concurrence), de sorte que les priorités inférieures restent uniquement en cas de basculement. Les autres stratégies de compte l'épinglent sur le compte le moins récemment utilisé (`startsNewSessionsOnLru()`).
+- Nouvelles épingles : `fill-first`, `priority` et `cost-optimized` épinglent une nouvelle session sur le premier compte éligible dans l'ordre de priorité (en sautant les comptes à leur plafond de concurrence), de sorte que les priorités inférieures restent uniquement en cas de basculement. `expiry-first` avec `expiryFirstOrder: "deadline"` l'épingle sur le compte dont le quota est réinitialisé en premier. Les autres stratégies de compte, et `expiry-first` dans son ordre `rate` par défaut, l'épinglent sur le compte le moins récemment utilisé (`startsNewSessionsOnLru()`).
 - Extraction d'en-tête (générique, n'importe quel fournisseur) : `src/sse/services/auth.ts::extractSessionAffinityKey()`
 - Table de broches persistantes : `sessionAccountAffinity` (`src/lib/db/sessionAccountAffinity.ts`)
 - Paramètre : `sessionAffinityTtlMs` ( TTL global en ms, `0` désactivé) — `src/lib/db/settings.ts`. Renommé à partir du `codexSessionAffinityTtlMs` réservé au Codex uniquement par migration `124_generic_session_affinity_ttl.sql`, qui reprend tout Codex TTL précédemment configuré comme nouvelle valeur par défaut.

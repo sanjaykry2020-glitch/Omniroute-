@@ -149,9 +149,9 @@ Awọn kio Husky n gbe ni `.husky/` ati ṣiṣe laifọwọyi lori awọn iṣ�
 
 Ti kio kan ba kuna: ṣatunṣe ọran ti o wa labẹ, maṣe fori pẹlu `--no-verify`.
 
-### Awọn adehun ti aṣa
+### Awọn igbimọ ti aṣa
 
-Gbogbo awọn adehun ti o ni idasilẹ gbọdọ tẹle ọna kika `type(scope): subject`.
+Gbogbo awọn ifasilẹ-itumọ gbọdọ tẹle ọna kika `type(scope): subject`.
 
 **Awọn iru to wulo:** `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `style`, `ci`
 
@@ -251,6 +251,7 @@ npm run build:release
   - Ṣiisilẹ GitHub pẹlu ara changelog
   - So awọn fifi sori ẹrọ Electron (ti o ba kọ)
 - [ ] Tabi pẹlu ọwọ:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -273,7 +274,7 @@ npm run build:release
   - Daju `/api/monitoring/health` pada `CLOSED` Circuit breakers
   - Jẹrisi idahun awọn gbigbe MCP (`/mcp` HTTP, `/mcp-sse` SSE)
 
-### Ifiweranṣẹ lẹhin
+### Itusilẹ lẹhin
 
 - [ ] Ṣiṣe `/capture-release-evidences-cc` ( olorijori koodu Claude )
   - Mu WebP screenshots/recordings ti awọn ẹya tuntun

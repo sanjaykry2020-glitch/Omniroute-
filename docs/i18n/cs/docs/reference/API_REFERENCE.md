@@ -93,7 +93,11 @@ Když rozlišení modelu hlásí neznámý model, OmniRoute vrátí HTTP `404` s
 
 > **Když chybí `X-OmniRoute-Decision` :** požadavek na streamování, který nemá žádnou odpověď po 1 s (15 s pro některé pomalejší poskytovatele a pro Claude Code na `/v1/messages`), dostane své snímky `200` a keepalive předtím, než odpoví upstream, takže záhlaví, která popisují cestu, již nelze odeslat. Totéž platí pro požadavek bez streamování, který čeká déle než `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, který je ve výchozím nastavení vypnutý. `X-OmniRoute-Version` se odesílá v obou případech.
 
+<!-- -->
+
 > **Přemapování úsilí:** když OmniRoute sníží `reasoning_effort` pro cíl Claude (`max` nebo `xhigh` na `high` na modelu bez něj, `minimal` na `none`, což znamená žádné myšlení), odezva nese `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Záhlaví chybí, když je úsilí zachováno podle požadavku.
+
+<!-- -->
 
 > Poznámka Nginx: pokud se spoléháte na podtržítka (například `x_session_id`), povolte `underscores_in_headers on;`.
 
@@ -103,9 +107,9 @@ Při vysokém tlaku na zdroje se brána zbavuje požadavků na pozadí a interak
 
 Pro autentizovaný streamovaný požadavek `POST /v1/messages` směrovaný přímo na Gemini Web pošlete explicitní `Idempotency-Key` a stabilní `x-claude-code-session-id`. Obvyklá Claude Code session ID v `metadata.user_id` také funguje. Opakujte oba identifikátory, stejné tělo požadavku a libovolnou kompresní direktivu pro opakování. Pošlete nový klíč pro záměrné nové kolo.
 
-OmniRoute ukládá do vyrovnávací paměti dokončenou odpověď před uvolněním svých rámců událostí Anthropic. Opakování v konfigurovaném okně idempotency může znovu přehrát stejné snímky, použít nástroj IDs a zastavit důvod pomocí `X-OmniRoute-Idempotent: true` bez další generace modelu. Potvrzení v paměti je omezeno na ověřený klíč API, relaci, model a požadavek, ve výchozím nastavení trvá pět sekund (až jednu minutu) a má limit 1 MiB na odpověď. Každý proces ukládá do mezipaměti až 64 posledních odpovědí. Celkový rozpočet 8 MiB také pokrývá aktivní rezervace a účtenky držené stávajícími číšníky po vypršení okna. Zrušenou nebo neúplnou odpověď lze zkusit znovu. Když je rozpočet účtenky plný, kolo stále běží a streamuje normálně, ale OmniRoute pro něj neukládá žádnou účtenku, takže opakovaný pokus vygeneruje novou odpověď. Odpověď nad limit velikosti se před odesláním jakéhokoli výstupu nástroje zavře s chybou. Transport může posílat své vlastní udržovací pingy.
+OmniRoute ukládá do vyrovnávací paměti dokončenou odpověď před uvolněním svých rámců událostí Anthropic. Opakovaný pokus v nakonfigurovaném okně idempotency může znovu přehrát stejné snímky, použít nástroj IDs a zastavit důvod pomocí `X-OmniRoute-Idempotent: true` bez další generace modelu. Potvrzení v paměti je omezeno na ověřený klíč API, relaci, model a požadavek, ve výchozím nastavení trvá pět sekund (až jednu minutu) a má limit 1 MiB na odpověď. Každý proces ukládá do mezipaměti až 64 posledních odpovědí. Celkový rozpočet 8 MiB také pokrývá aktivní rezervace a účtenky držené stávajícími číšníky po vypršení okna. Zrušenou nebo neúplnou odpověď lze zkusit znovu. Když je rozpočet účtenky plný, kolo stále běží a proudí normálně, ale OmniRoute pro něj neukládá žádnou účtenku, takže opakovaný pokus vygeneruje novou odpověď. Odpověď nad limit velikosti se před odesláním jakéhokoli výstupu nástroje zavře s chybou. Transport může posílat své vlastní udržovací pingy.
 
-Toto přehrání se vztahuje na způsobilé přímé webové streamy Gemini. Bez protokolování, bez mezipaměti, bez ukládání, sledování průběhu a požadavky na maskování citlivé odezvy toto přehrání obcházejí. Volající klient stále rozhoduje o tom, která volání nástroje se mají provést.
+Toto přehrávání se vztahuje na způsobilé přímé webové streamy Gemini. Bez protokolování, bez mezipaměti, bez ukládání, sledování průběhu a požadavky na maskování citlivé odezvy toto přehrání obcházejí. Volající klient stále rozhoduje, která volání nástroje se mají provést.
 
 #### Připnutí účtu na žádost
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Kde najít id.** Otevřete stránku poskytovatele na hlavním panelu (** Dashboard → Providers → <provider>** ) a klikněte na čip ID `xxxxxxxx…` na řádku připojení — zkopíruje celé ID připojení.
-- **Která žádá ctít to.** Požadavky na jeden model (`provider/model`) na `/v1/chat/completions`, `/v1/messages` a `/v1/responses`. Kombinace ignorují hlavičku: místo toho připněte účet na kombinovaný krok přes vlastní připojení kroku.
+- **Která žádá ctít to.** Požadavky na jeden model (`provider/model`) na `/v1/chat/completions`, `/v1/messages` a `/v1/responses`. Kombinace ignorují hlavičku: místo toho připněte účet na kombinovaný krok přes vlastní připojení kroku. `/v1/audio/transcriptions` to také respektuje pro požadavky na jeden model, kromě toho, že připojené připojení v cooldownu neuvolní pin.
 - **Špendlík je přísný, není preferován.** Používá se výhradně kolíkové spojení. Selhání uvnitř požadavku zaznamená cooldown účtu, ale ano** ne** otočit na sourozenecký účet stejného poskytovatele.
 - **Cooldown a kvóta uvolní špendlík.** Zatímco se připnuté připojení ochlazuje, kvóta je vyčerpána nebo je blokována zásadou kvót, pozdější požadavky se vrátí k ostatním připojením poskytovatele, stejně jako nepřipnutý provoz.
 - **Neznámá nebo deaktivovaná ID selžou.** ID, které není v aktivním fondu poskytovatele (smazané, deaktivované nebo patřící jinému poskytovateli), nezanechá žádný způsobilý účet, takže požadavek selže namísto tichého směrování jinam.
@@ -141,9 +145,13 @@ Zdroj: `src/sse/handlers/chat.ts` (čtení záhlaví), `src/sse/services/auth.ts
 
 > **Vynechaná pole požadavku:** když upstream 400/422 odmítne pole požadavku a OmniRoute se pokusí bez nich, odezva nese `X-OmniRoute-Dropped-Fields` s vynechanými názvy polí, oddělených čárkami a seřazených (například `seed, service_tier`; pole pro jednotlivé zprávy čtou `messages.*.<name>`). Uvádí pouze názvy, nikdy hodnoty a chybí, když nebylo nic vynecháno. Streamování i nestreamingové odpovědi jej nesou.
 
+<!-- -->
+
 > **Nákladové telemetrické hlavičky:** non-streaming úspěšné odpovědi také nesou `X-OmniRoute-*` sadu nákladů-telemetrie — `X-OmniRoute-Response-Cost` (USD, pevných 10 desetinných míst; `0.0000000000` pro free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit` a `X-OmniRoute-Fallback-Attempts` (pouze když > 0), plus `X-OmniRoute-Request-Id` a `X-OmniRoute-Version` Ty jsou vydávány dokončením chatu, `/v1/responses`, `/v1/messages`,** a mediální koncové body** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` a `/v1/moderations` (vždy stojí `0`). Mediální náklady se počítají podle modality (na obrázek, za sekundu, na znak, na vyhledávací jednotku), pokud je cena k dispozici, jinak `0` (neúspěšné otevření).
 
-> **Sémantika nákladů na přístup do mezipaměti:** na sémantické mezipaměti HIT (`X-OmniRoute-Cache-Hit: true`) není provedeno žádné upstream volání, takže `X-OmniRoute-Response-Cost` je `0.0000000000` (** přírůstkové** náklady na obsluhu hitu). Náklady original/would-have-been se vykazují samostatně v `X-OmniRoute-Cost-Saved`. Fakturující spotřebitelé by měli sčítat `X-OmniRoute-Response-Cost` (nálezy nestojí nic); Analýza mezipaměti může agregovat `X-OmniRoute-Cost-Saved`.
+<!-- -->
+
+> **Sémantika nákladů na přístup do mezipaměti:** na sémantické mezipaměti HIT (`X-OmniRoute-Cache-Hit: true`) není provedeno žádné upstream volání, takže `X-OmniRoute-Response-Cost` je `0.0000000000` (** přírůstkové** náklady na obsluhu hitu). Náklady original/would-have-been se vykazují samostatně v `X-OmniRoute-Cost-Saved`. Fakturující spotřebitelé by měli sčítat `X-OmniRoute-Response-Cost` (hledání nestojí nic); Analýza mezipaměti může agregovat `X-OmniRoute-Cost-Saved`.
 
 ## Exkluzivní spravované zapůjčení relací
 
@@ -725,7 +733,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Přehodnotit uzly poskytovatele:** `POST /v1/rerank` také směruje do uzlů poskytovatelů kompatibilních s OpenAI (oMLX, vLLM, Infinity, TEI za bránou, …) adresovaných jako `<node-prefix>/<model>`. Uzly zpětné smyčky (`localhost`, `127.0.0.1`, `172.16.0.0/12`) jsou vždy vhodné, stejně jako názvy hostitelů, které operátor uvádí v `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (např. název služby Docker/Compose jako je `http://reranker:8080/v1`; volají se přímo, nikdy přes `HTTP(S)_PROXY` nebo připojený proxy server). Uzly na jakémkoli jiném hostiteli — a LAN box nebo Tailscale peer — jsou způsobilé pouze v případě, že operátor povolí příznak funkce `RERANK_REMOTE_PROVIDER_NODES`** a** základní URL uzlu předává odchozí zásadu URL poskytovatele (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Krok změny pořadí paměťového enginu volá tuto cestu přes zpětnou smyčku, takže stejné pravidlo řídí `rerankProviderModel` v nastavení paměti.
 >
-> **Tvary místního serveru:** uzel je volán v `<base>/v1/rerank` a na 404 v `<base>/rerank` (nekonečno, TEI). Tělo proti proudu nese pravopis Cohere/OpenAI (`documents`, `return_documents`) i pravopis TEI (`texts`, `return_text`) a odezva proti proudu je normalizována na obálku Cohere : holé TEI `[{index, score, text}]`, `{results: [{index, score}]}` z tenkých bran a `{data: [...]}` ve stylu Voyage se všechny vrátí klientovi `{results: [{index, relevance_score, document?}]}` podle skóre a `top_n`.
+> **Tvary místního serveru:** uzel je volán v `<base>/v1/rerank` a na 404 v `<base>/rerank` (nekonečno, TEI). Základ URL jehož cesta již končí na `/rerank` nebo `/reranks` se nazývá as-is — s připojením `/v1/rerank` tam vytvoří zdvojenou cestu (`…/v1/reranks/v1/rerank`), která je 404s. Upstream tělo nese pravopis Cohere/OpenAI (`documents`, `return_documents`) i pravopis TEI (`texts`, `return_text`) a odezva proti proudu je normalizována na obálku Cohere : holé `[{index, score, text}]` TEI `{results: [{index, score}]}` z tenkých bran a `{data: [...]}` ve stylu Voyage se vrátí klientovi seřazené podle skóre `{results: [{index, relevance_score, document?}]}` a `top_n`.
+
+<!-- -->
 
 > **Zjištění uzlu poskytovatele:** modely na uzlu poskytovatele kompatibilního s OpenAI se objeví v `GET /v1/models` pod předponou uzlu. Řádky, které nenesou žádná metadata koncového bodu (typické pro místní výpisy `/v1/models` ), dědí uzlu `apiType`, takže modely uzlu `embeddings` jsou `type: "embedding"` a modely uzlu `rerank` jsou `type: "rerank"` namísto výchozího nastavení pro chat; explicitní `supportedEndpoints` na synchronizovaném nebo ručně přidaném řádku má stále přednost.
 
@@ -749,7 +759,7 @@ POST /v1/decisions {
 }
 ```
 
-Na seznamu povolených modelů klíče API `/v1/decisions` se před přečtením jakéhokoli pověření zkontroluje kategorie koncového bodu `decisions`, rozpočet a rozsah připojení. Pověření je uložené připojení `openai` v rozsahu klíče (nikdy klíč prostředí); připojovací základna URL je respektována pouze v případě, že se jedná o `http(s)` URL bez pověření, dotazu nebo fragmentu, který neukazuje na toto OmniRoute. Hovor odchází stejným střeženým přenosem jako automatický směrovač `decision` ( [AUTO-COMBO](../routing/AUTO-COMBO.md) ): odchozí stráž poskytovatele, žádné opakování, žádná přesměrování, časový limit 5 s a limit odpovědi 64 KB (větší odpověď je 502). Těla požadavků jsou omezena na 4 MiB. Každý hovor odešle nový `Idempotency-Key`. Chyby nesou pouze stav upstream, nikdy jeho tělo, URL, klíč nebo výzvu.
+Na seznamu povolených modelů klíče API `/v1/decisions` se před přečtením jakýchkoli pověření zkontroluje kategorie koncového bodu `decisions`, rozpočet a rozsah připojení. Pověření je uložené připojení `openai` v rozsahu klíče (nikdy klíč prostředí); připojovací základna URL je respektována pouze v případě, že se jedná o `http(s)` URL bez pověření, dotazu nebo fragmentu, který neukazuje na toto OmniRoute. Hovor odchází stejným střeženým přenosem jako automatický směrovač `decision` ( [AUTO-COMBO](../routing/AUTO-COMBO.md) ): odchozí stráž poskytovatele, žádné opakování, žádná přesměrování, časový limit 5 s a limit odpovědi 64 KB (větší odpověď je 502). Těla požadavků jsou omezena na 4 MiB. Každý hovor odešle nový `Idempotency-Key`. Chyby nesou pouze stav upstream, nikdy jeho tělo, URL, klíč nebo výzvu.
 
 ### Pozadí a trvalé odezvy
 
@@ -764,7 +774,7 @@ POST /v1/responses {
 }
 ```
 
-Pro připojení OpenAI OmniRoute změní `persistent_mode: true` na `reasoning.experimental.persistent.deadline: "24h"` a přidá nástroj `clock` když chybí. Můžete také poslat `reasoning.experimental.persistent` sami. `"24h"` je jediný přijatý termín. `reasoning.effort: "persistent"` funguje pouze na aplikačním serveru Codex. Pevné `reasoning.effort`, `truncation` nebo `conversation` ve stejném požadavku vrátí 400, stejně jako poskytovatel, který režim nepodporuje.
+Pro připojení OpenAI OmniRoute změní `persistent_mode: true` na `reasoning.experimental.persistent.deadline: "24h"` a přidá nástroj `clock`, pokud chybí. Můžete také poslat `reasoning.experimental.persistent` sami. `"24h"` je jediný přijatý termín. `reasoning.effort: "persistent"` funguje pouze na aplikačním serveru Codex. Pevné `reasoning.effort`, `truncation` nebo `conversation` ve stejném požadavku vrátí 400, stejně jako poskytovatel, který režim nepodporuje.
 
 Chcete-li sledovat odpověď podle jejího id, vytvořte ji pomocí `background: true` a bez streamování. Na aplikačním serveru Codex to také vyžaduje trvalý režim. Streamované odpovědi nejsou sledovány, takže tyto trasy pro ně vrátí 404. Na OpenAI použijte připojení s výchozím základním URL a katalogovým modelem, který podporuje Responses API: požadavek, který musí OmniRoute odeslat prostřednictvím Dokončení chatu, ztratí `background` a dokončí se v původním volání.
 
@@ -1577,36 +1587,21 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Přepisujte zvukové soubory pomocí libovolného nakonfigurovaného poskytovatele STT. První segment
-cesty určuje nativního poskytovatele (`openai/…`, `deepgram/…`). Brány, které
-znovu poskytují model jiného dodavatele, používají kvalifikované ID
-(`openrouter/deepgram/nova-3`).
+Přepisujte zvukové soubory pomocí libovolného nakonfigurovaného poskytovatele STT. První segment cesty vybírá nativního poskytovatele (`openai/…`, `deepgram/…`). Brány, které reexportují model jiného dodavatele, používají kvalifikované id (`openrouter/deepgram/nova-3`).
 
-Na kartě **Převod řeči na text** vyberte **Codex Transcribe (OAuth)** nebo odešlete
-`model=cx/transcribe` (`codex/transcribe` také funguje). OmniRoute znovu použije
-existující připojení Codex OAuth a odešle nahrávku do interního koncového bodu
-pro přepis ChatGPT.
+Vybrat**Codex přepis (OAuth)** v** Řeč na text** tab nebo odeslat `model=cx/transcribe` (`codex/transcribe` také funguje). OmniRoute znovu použije existující připojení Codex OAuth a odešle záznam do vnitřního koncového bodu přepisu ChatGPT.
 
-> **Neoficiální koncový bod.** Toto není zdokumentované rozhraní OpenAI API. Zvuk se odesílá
-> do OpenAI pod účtem Codex OAuth (prostřednictvím nakonfigurované proxy připojení)
-> a koncový bod se může bez upozornění změnit nebo přestat fungovat. Je aktivován pouze
-> podle modelu: `cx/transcribe` se nikdy nevybírá automaticky. Používejte jej pouze pro
-> zvuk, k jehož odeslání do OpenAI máte oprávnění.
+> **Neoficiální koncový bod.** Toto není zdokumentovaný OpenAI API. Zvuk je odeslán do OpenAI pod účtem Codex OAuth (prostřednictvím nakonfigurovaného proxy připojení) a koncový bod se může změnit nebo přestat fungovat bez upozornění. Přihlašuje se pouze podle modelu: `cx/transcribe` není nikdy automaticky vybráno. Použijte jej pouze pro zvuk, který jste oprávněni odeslat do OpenAI.
 
-Tento model přijímá multipart `file` o velikosti až 25 MiB a délce až 120 sekund. Volitelný
-`response_format` může být `json` (výchozí, s polem `text`) nebo `text`. Jazyk,
-prompty, časové značky a formáty titulků nejsou podporovány. FFmpeg převádí
-zvuk lokálně na mono 16kHz PCM16 WAV. FFmpeg musí být v `PATH`: výchozí Docker
-image jej neobsahuje, proto jej sestavte pomocí `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`.
-Bez FFmpeg požadavek selže s kódem 503.
+Tento model přijímá vícedílné `file` až 25 MiB a 120 sekund. Volitelné `response_format` je `json` (výchozí, s polem `text` ) nebo `text`. Jazyk, výzvy, časová razítka a formáty titulků nejsou podporovány. FFmpeg převede zvuk lokálně na mono 16 kHz PCM16 WAV. FFmpeg musí být na `PATH`: výchozí obrázek Docker jej nezahrnuje, takže sestavte pomocí `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Bez FFmpeg požadavek selže s 503.
 
-**Požadavek:**
+**Žádost:**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
 **Odpověď:**
@@ -1614,26 +1609,17 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Příklad ID modelů:** `openai/whisper-1` (vyžaduje klíč OpenAI),
-`openrouter/deepgram/nova-3` (vyžaduje klíč OpenRouter),
-`deepgram/nova-3` (vyžaduje nativní klíč Deepgram). Samostatný
-požadavek `deepgram/nova-3` **nepoužívá OpenRouter**.
+**Příklad ID modelů:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Předpona vybere poskytovatele. Když tento poskytovatel nemá žádný klíč, požadavek jde prvnímu připojenému poskytovateli, který uvádí stejný model a který váš klíč API neblokuje, takže `deepgram/nova-3` prochází OpenRouter pokud má klíč pouze OpenRouter. Zvuk pro vlastního poskytovatele zůstává u tohoto poskytovatele.
 
 **Podporované formáty:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** přepis v režimu souboru přes WebSocket
-Gemini Live (vyžaduje klíč API Gemini). Nahrávka se pomocí `ffmpeg` převede na
-16kHz mono PCM (musí být v `PATH`, pokud soubor již není 16kHz mono PCM WAV), streamuje se do
-relace a dokončený text se vrátí jako `{ "text": "..." }`. Volitelná pole formuláře
-`language` a `prompt` se předávají dál. Omezení: nahrávky větší než 25 MiB nebo dekódovaný zvuk
-delší než 10 minut vracejí `413`; převod, který trvá déle než 60 s, se ukončí a vrátí
-`504`. Klíč API se odesílá pouze v hlavičce `x-goog-api-key`, nikdy v URL WebSocketu.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** použijte formát `json` s `gpt-transcribe`. Trvá opakovaná pole formuláře `languages[]` a `keywords[]` ; jeden `language` je předán jako `languages[]`. Pro časová razítka `verbose_json`, `srt` nebo `vtt` použijte `whisper-1`, které se OpenAI vypne 2027-02-26 společně s `/v1/audio/translations`.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** přepis v režimu souboru přes Gemini Live WebSocket (vyžaduje klíč Gemini API ). Nahrání je převedeno na 16 kHz mono PCM s `ffmpeg` (musí být na `PATH`, pokud soubor již není 16 kHz mono PCM WAV), streamováno do relace a dokončený text je vrácen jako `{ "text": "..." }`. Volitelná pole formuláře `language` a `prompt` jsou předávána dál. Limity: uploady nad 25 MiB nebo dekódovaný zvuk delší než 10 minut odpověď `413`; konverze, která běží déle než 60 s, je ukončena a odpovídá `504`. Klíč API se posílá pouze v hlavičce `x-goog-api-key`, nikdy v WebSocket URL.
 
 ---
 
@@ -1734,6 +1720,8 @@ Content-Type: application/json
 ```
 
 > **Poznámky ke schématu** (`setBudgetSchema`): `apiKeyId` je vyžadováno; alespoň jeden z `dailyLimitUsd`, `weeklyLimitUsd` nebo `monthlyLimitUsd` musí být větší než nula. Nepovinná pole: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Původní tvar `{keyId, limit, period}` vrátí `400 Bad Request`.
+
+<!-- -->
 
 > Každý limit nad nulou je uplatňován po své vlastní období (den, týden počínaje pondělím, kalendářní měsíc; UTC, posunuto o `resetTime`). `resetInterval` vybere období, za které se souhrn a upozornění hlásí. Ještě platí jedno starší pravidlo: když je `resetInterval` `weekly` nebo `monthly` a limit tohoto období je nula, `dailyLimitUsd` se také kontroluje proti útratě za celé období. `Retry-After` odmítnutého požadavku je resetem limitu, který jej odmítá; když to udělá několik, nejnovější.
 
@@ -2253,40 +2241,42 @@ Spravujte sémantickou mezipaměť a mezipaměť uvažování.
 
 ---
 
-## Systém paměti
+## Paměťový systém
 
-Spravujte trvalou paměť (FTS5 + vektorová vložení).
+Správa trvalé paměti (vektorová vložení FTS5 + ).
 
-| Metoda | Cesta              | Popis                                                                              |
-| ------ | ------------------ | ---------------------------------------------------------------------------------- |
-| GET    | `/api/memory`      | Seznam položek paměti (filtrování podle oboru, typu a vyhledávacího dotazu)        |
-| POST   | `/api/memory`      | Vytvoření nové položky paměti — tělo: `{scope, type, content, metadata?}`          |
-| GET    | `/api/memory/[id]` | Načtení konkrétní položky paměti                                                   |
-| PUT    | `/api/memory/[id]` | Aktualizace položky paměti                                                         |
-| DELETE | `/api/memory/[id]` | Odstranění položky paměti                                                          |
-| GET    | `/api/memory?q=`   | Vyhledávání v paměti (FTS5 + vektorové) — statistiky jsou součástí stejné odpovědi |
+| Metoda | Cesta              | Popis                                                                             |
+| ------ | ------------------ | --------------------------------------------------------------------------------- |
+| GET    | `/api/memory`      | Seznam položek paměti (filtrování podle rozsahu, typu, vyhledávacího dotazu)      |
+| POST   | `/api/memory`      | Vytvořte nový paměťový záznam — body: `{scope, type, content, metadata?}`         |
+| GET    | `/api/memory/[id]` | Získejte konkrétní položku paměti                                                 |
+| PUT    | `/api/memory/[id]` | Aktualizujte položku paměti                                                       |
+| DELETE | `/api/memory/[id]` | Smazání položky paměti                                                            |
+| GET    | `/api/memory?q=`   | Ve stejné odpovědi jsou zahrnuty statistiky — vyhledávací paměti (FTS5 + vector). |
 
-**Ověření:** Vyžaduje relaci správy nebo klíč API s rozsahem správy.
+**Auth:** Vyžaduje relaci správy nebo klíč API v rozsahu správy.
 
 ---
 
-## Webhooky
+<a id="webhooks-1"></a>
 
-Spravujte odběry webhooků pro události.
+## Webhookové předplatné a dodávky
 
-| Metoda | Cesta                           | Popis                                                                 |
-| ------ | ------------------------------- | --------------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | Seznam všech odběrů webhooků                                          |
-| POST   | `/api/webhooks`                 | Vytvoření odběru webhooku — tělo: `{url, events[], secret?, active?}` |
-| GET    | `/api/webhooks/[id]`            | Načtení konkrétního odběru webhooku                                   |
-| PUT    | `/api/webhooks/[id]`            | Aktualizace odběru webhooku                                           |
-| DELETE | `/api/webhooks/[id]`            | Odstranění odběru webhooku                                            |
-| GET    | `/api/webhooks/[id]/deliveries` | Seznam historie doručení webhooku (protokol úspěchů a selhání)        |
-| POST   | `/api/webhooks/[id]/test`       | Odeslání testovací události webhooku                                  |
+Správa předplatného webhooku pro události.
 
-**Ověření:** Vyžaduje relaci správy.
+| Metoda | Cesta                           | Popis                                                                    |
+| ------ | ------------------------------- | ------------------------------------------------------------------------ |
+| GET    | `/api/webhooks`                 | Seznam všech předplatných webhooku                                       |
+| POST   | `/api/webhooks`                 | Vytvořte předplatné webhooku — body: `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | Získejte konkrétní předplatné webhooku                                   |
+| PUT    | `/api/webhooks/[id]`            | Aktualizujte předplatné webhooku                                         |
+| DELETE | `/api/webhooks/[id]`            | Smazat předplatné webhooku                                               |
+| GET    | `/api/webhooks/[id]/deliveries` | Vypsat historii doručení pro webhook (success/failure log)               |
+| POST   | `/api/webhooks/[id]/test`       | Odeslat testovací událost do webhooku                                    |
 
-Úplný seznam typů událostí najdete v části [Framework webhooků](../frameworks/WEBHOOKS.md).
+**Auth:** Vyžaduje relaci správy.
+
+Úplné typy událostí naleznete v [části Webhooks Framework](../frameworks/WEBHOOKS.md).
 
 ---
 

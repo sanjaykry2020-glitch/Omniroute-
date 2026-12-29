@@ -129,43 +129,44 @@ const safe = String(err).split("\n")[0];
 în mesajele de eroare. Igienizatorul acoperă căile absolute ca măsură de apărare în profunzime, dar apelanții nu trebuie
 să construiască de la bun început mesaje care dezvăluie topologia.
 
-## Acoperirea în CI
+## Acoperire în CI
 
 `tests/unit/error-message-sanitization.test.ts` impune:
 
-- Fiecare rută din `/api/model-combo-mappings/*` returnează corpuri sanitizate pentru răspunsurile 4xx/5xx.
-- `sanitizeErrorMessage` elimină urmele de stivă pe mai multe linii.
+- Fiecare traseu sub `/api/model-combo-mappings/*` returnează corpurile igienizate pe 4xx/5xx.
+- `sanitizeErrorMessage` îndepărtează urmele de stivă cu mai multe linii.
 - `sanitizeErrorMessage` înlocuiește căile absolute POSIX și Windows cu `<path>`.
-- `sanitizeErrorMessage` gestionează în siguranță intrările `null`/`undefined`/instanțe `Error`.
-- `buildErrorBody` nu expune niciodată urme de stivă în câmpul său `message`.
+- `sanitizeErrorMessage` gestionează în siguranță intrările de instanță `null`/`undefined`/`Error`.
+- `buildErrorBody` nu expune niciodată urmele stivei în câmpul său `message`.
 
-Când adăugați o rută sau un executor nou, copiați modelul de aserțiuni din acest fișier. Pragul de acoperire (`npm run test:coverage`) impune ≥60% pentru instrucțiuni/linii/funcții/ramuri — căile de eroare trebuie acoperite.
+Când adăugați un nou traseu sau executor, copiați modelul de afirmare din acest fișier. Poarta de acoperire (`npm run test:coverage`) impune ≥ 60% statements/lines/functions/branches — căile de eroare trebuie acoperite.
 
-### Verificarea statică: `npm run check:error-helper`
+### Poarta statică: `npm run check:error-helper`
 
-`scripts/check/check-error-helper.mjs` scanează `open-sse/executors/`, `open-sse/handlers/`, `open-sse/mcp-server/` și fiecare `src/app/api/**/route.ts` pentru o eroare capturată brută (`err.message` / `err.stack`) sau un `body.error.message` brut din amonte care ajunge într-un corp destinat clientului.
+`scripts/check/check-error-helper.mjs` scanează `open-sse/executors/`, `open-sse/handlers/`, `open-sse/mcp-server/` și fiecare `src/app/api/**/route.ts` pentru o eroare raw capturată (`err.message` / `err.stack`) sau un `body.error.message` brut în amonte care ajunge la un corp orientat către client.
 
-**Încrederea este limitată la apel, niciodată la fișier** (G-03, #15159). Verificarea omitea anterior un fișier întreg în momentul în care detecta orice import dintr-o cale `utils/error` — o excepție la nivel de fișier aplicată unui pericol la nivel de apel. Un singur `import { sanitizeErrorMessage }` corect excepta permanent orice alt punct de ieșire din fișier, ceea ce a permis ca o scurgere reală să ajungă în producție în ciuda verificărilor reușite. Acum, o linie este considerată de încredere numai atunci când trece efectiv printr-un constructor sau sanitizator aprobat:
+**Încrederea se limitează la apel, nu la fișier** (G-03, #15159). Poarta obișnuia să omite un întreg fișier în momentul în care a văzut orice import dintr-o cale `utils/error` — o scutire în domeniul fișierului aplicată unui pericol în domeniul apelului. Un `import { sanitizeErrorMessage }` corect a scuzat permanent fiecare altă chiuvetă din fișier, așa cum o scurgere live a fost expediată în verde. Acum o linie este de încredere numai atunci când trece efectiv printr-un constructor sau un dezinfectant sancționat:
 
-| Forma liniei                                                                                                                   | De încredere?      |
-| ------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
-| apelează `sanitizeErrorMessage` / `buildErrorBody` / `createErrorResult` / `toSafeMcpErrorMessage` / …                         | da                 |
-| apelează un constructor canonic **pe care acest fișier îl importă** din `open-sse/utils/error` sau `src/lib/api/errorResponse` | da                 |
-| un constructor aprobat este apelat **pe mai multe linii**, astfel încât câmpul `message:` apare pe o linie ulterioară          | da                 |
-| apelează o funcție locală fișierului `function errorResponse(...)` al cărei corp efectuează sanitizarea                        | da                 |
-| transmite `err.message` / `err.stack` oriunde altundeva                                                                        | **nu — încălcare** |
+| Forma liniei                                                                                                                 | De încredere?         |
+| ---------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| apelează `sanitizeErrorMessage` / `buildErrorBody` / `createErrorResult` / `toSafeMcpErrorMessage` / …                       | Da                    |
+| cheamă un constructor canonic** pe care acest fișier îl importă** din `open-sse/utils/error` sau `src/lib/api/errorResponse` | Da                    |
+| se cheama un constructor sanctionat** multi-linie** , deci câmpul `message:` se află pe o linie ulterioară                   | Da                    |
+| apelează un fișier-local `function errorResponse(...)` al cărui corp se igienizează                                          | Da                    |
+| înaintează `err.message` / `err.stack` oriunde altundeva                                                                     | **nicio încălcare —** |
 
-Două consecințe care merită cunoscute:
+Două consecințe demne de știut:
 
-- Importarea `errorResponse` _nu_ acordă încredere generală. Un fișier care își definește propriul `errorResponse` este semnalat în continuare la locul apelului, deoarece verificarea determină încrederea per simbol, nu per fișier. Același lucru este valabil pentru `createErrorResponse`.
-- `const body = buildErrorBody(status, sanitizeErrorMessage(msg))` urmat de `error: body.error.message` este idiomul **sanitizat** utilizat în executorii `*-fetch.ts` și nu este semnalat.
+- Importarea `errorResponse` este _nu_ o încredere generală. Un fișier care își definește propriul `errorResponse` este încă semnalat pe site-ul de apel, deoarece poarta rezolvă încrederea pe simbol, nu pe fișier. Același lucru este valabil și pentru `createErrorResponse`.
+- `const body = buildErrorBody(status, sanitizeErrorMessage(msg))` urmat de `error: body.error.message` este** igienizat** limbajul folosit în executanții `*-fetch.ts` și nu este marcat.
 
-Ambele module de constructori aprobați sunt luate în considerare: `open-sse/utils/error.ts` și `src/lib/api/errorResponse.ts`. Al doilea este utilizat de cele aproximativ 54 de rutine de gestionare a rutelor din afara `open-sse` și își sanitizează ambele exporturi.
+Ambele module de constructor sancționate contează: `open-sse/utils/error.ts` și `src/lib/api/errorResponse.ts`. Al doilea este ceea ce folosesc ~ 54 route handler-uri din afara `open-sse` și igienizează ambele exporturi.
 
-Două forme care **nu** reprezintă încălcări, deși verificarea le-a raportat cândva drept scurgeri:
+Două forme care sunt** nu** încălcări, ambele raportate odată de poarta ca scurgeri:
 
-- o eroare brută într-un **rând de audit** — `saveCallLog({ error: err.message })`, `logToolCall(...)` sau un logger care primește mai întâi un mesaj (`log.error("BATCHES", "sweep failed", { error: err.message })`). Răspunsul destinat clientului de pe liniile următoare poate fi foarte bine un `buildErrorBody` static.
-- un apel către un constructor aprobat scris **pe mai multe linii**, unde câmpul `message:` nu numește deloc constructorul:
+- o eroare brută în interiorul unui** rând de audit** — `saveCallLog({ error: err.message })`, `logToolCall(...)` sau un logger care primește mai întâi un mesaj (`log.error("BATCHES", "sweep failed", { error: err.message })`). Răspunsul cu care se confruntă cu clientul pe rândurile următoare poate fi un `buildErrorBody` static.
+- o** multi-linie** apel de constructor sancționat, unde câmpul `message:` nu numește niciun constructor:
+
   ```ts
   return createErrorResponse({
     status: 400,
@@ -173,7 +174,7 @@ Două forme care **nu** reprezintă încălcări, deși verificarea le-a raporta
   });
   ```
 
-`KNOWN_MISSING_ERROR_HELPER` îngheață încălcările preexistente, astfel încât verificarea să blocheze numai încălcările _noi_. `assertNoStale` elimină automat o intrare după remedierea încălcării sale, astfel încât lista înghețată nu se poate rigidiza. Protecții împotriva regresiilor: `tests/unit/check-error-helper.test.ts` și `tests/unit/check-error-helper-call-scope.test.ts`.
+`KNOWN_MISSING_ERROR_HELPER` îngheață încălcările preexistente, astfel încât poarta le blochează doar pe cele _noi_. `assertNoStale` elimină automat o intrare odată ce încălcarea acesteia este remediată, astfel încât înghețarea nu se poate osifica. Gărzi de regresie: `tests/unit/check-error-helper.test.ts` și `tests/unit/check-error-helper-call-scope.test.ts`.
 
 ## Controale asociate
 

@@ -60,6 +60,8 @@ PORT=20128 DASHBOARD_PORT=20129 NEXT_PUBLIC_BASE_URL=http://localhost:20129 npm 
 
 > **Windows nota:** B'mod awtomatiku, OmniRoute juża `%APPDATA%\omniroute` meta d-direttorju `%USERPROFILE%\.omniroute` tal-legat ma jkunx preżenti. Issettja `DATA_DIR` biex tagħżel post tad-direttorju tad-dejta differenti.
 
+<!-- -->
+
 > **Nota:** `npm install` tiġġenera awtomatikament `.env` minn `.env.example` fl-ewwel ġirja. Installazzjonijiet sussegwenti mhux se jissostitwixxu `.env` eżistenti, għalhekk il-personalizzazzjonijiet huma ppreservati. Biex terġa 'żerriegħa, ħassar `.env` qabel ma terġa' tħaddem.
 
 ### Docker
@@ -140,47 +142,48 @@ omniroute providers validate
 
 ---
 
-## Konfigurazzjoni tal-Għodda CLI
+## CLI Tool Konfigurazzjoni
 
-### 1) Qabbad il-Fornituri u Oħloq Ċavetta API
+### 1) Qabbad Fornituri u Oħloq API Key
 
-1. Iftaħ Dashboard → `Providers` u qabbad mill-inqas fornitur wieħed (OAuth jew ċavetta API).
+1. Iftaħ Dashboard → `Providers` u qabbad mill-inqas fornitur wieħed (ċavetta OAuth jew API ).
 2. Iftaħ Dashboard → `Endpoints` u oħloq ċavetta API.
-3. (Fakultattiv) Iftaħ Dashboard → `Combos` u ssettja l-katina alternattiva tiegħek.
+3. (Mhux obbligatorju) Iftaħ Dashboard → `Combos` u waqqaf il-katina ta' riżerva tiegħek.
 
-### 2) Ikkonfigura l-Għodda tal-Ikkowdjar Tiegħek
-
-```txt
-URL Bażi: http://localhost:20128/v1
-Ċavetta API:  [ikkopjaha mill-paġna tal-Endpoint]
-Mudell:    if/qwen3.8-max-preview (jew kwalunkwe prefiss fornitur/mudell)
-```
-
-Jekk l-editur tiegħek ma jistax jibgħat `Authorization: Bearer ...`, uża minflok il-bażi ta’ kompatibbiltà bit-token:
+### 2) Ippunta l-Għodda tal-Kodifikazzjoni Tiegħek
 
 ```txt
-URL Bażi: http://localhost:20128/api/v1/vscode/YOUR_KEY/
-URL tal-Mudelli: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
-URL taċ-Chat: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
-URL tat-Tags ta’ Ollama: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
+Base URL: http://localhost:20128/v1
+API Key:  [copy from Endpoint page]
+Model:    if/qwen3.8-max-preview (or any provider/model prefix)
 ```
 
-Jaħdem ma’ Claude Code, Codex CLI, Cursor, Cline, OpenClaw, OpenCode, u SDKs kompatibbli ma’ OpenAI.
+Jekk l-editur tiegħek ma jistax jibgħat `Authorization: Bearer ...`, uża l-bażi ta' kompatibilità tokenizzata minflok:
 
-#### Ikkonfigura awtomatikament b’`setup-*`
+```txt
+Base URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
+Models URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
+Chat URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
+Ollama Tags URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
+```
 
-Minflok twaħħal il-URL bażi u ċ-ċavetta manwalment, ħalli lil OmniRoute jikteb il-konfigurazzjoni
-ta’ kull għodda mill-katalgu attiv tal-mudelli. Kmand wieħed għal kull għodda:
+Ir-reġistru tat-talbiet u l-istorja tal-użu jaħżnu dawn il-mogħdijiet bi `[redacted]` minflok iċ-ċavetta. Reverse proxy jew log ta 'aċċess quddiem OmniRoute xorta jara URL sħiħ , għalhekk jippreferi l-header `Authorization` kull meta l-editur jista' jibgħatha.
+
+Jaħdem ma' Claude Code, Codex CLI, Cursor, Cline, OpenClaw, OpenCode, u SDKs kompatibbli ma' OpenAI .
+
+#### Awto-konfigura ma `setup-*`
+
+Minflok twaħħal il-bażi URL u ċ-ċavetta bl-idejn, ħalli OmniRoute jikteb il-konfigurazzjoni ta 'kull għodda stess mill-katalgu tal-mudell ħaj. Kmand wieħed għal kull għodda:
 
 ```bash
-omniroute setup-codex        # profili ~/.codex/<name>.config.toml
+omniroute setup-codex        # ~/.codex/<name>.config.toml profiles
 omniroute setup-claude       # ~/.claude/profiles/<name>/settings.json
-omniroute setup-opencode     # ~/.config/opencode/opencode.json (kompatibbli ma’ OpenAI)
-omniroute setup-cline        # settings tas-CLI ta’ Cline + l-estensjoni ta’ VS Code
+omniroute setup-opencode     # ~/.config/opencode/opencode.json (openai-compatible)
+omniroute setup-cline        # Cline CLI + VS Code extension settings
 omniroute setup-kilo         # Kilo Code
 omniroute setup-continue     # ~/.continue/config.yaml (Continue / cn)
-omniroute setup-cursor       # jistampa l-passi ta’ Cursor fl-app
-omniroute setup-roo          # importazzjoni ta’ Roo Code + pointer autoImport
+omniroute setup-cursor       # prints Cursor's in-app steps
+omniroute setup-roo          # Roo Code import + autoImport pointer
 omniroute setup-crush        # ~/.config/crush/crush.json
 omniroute setup-zed          # ~/.config/zed/settings.json (openai_compatible)
 omniroute setup-goose        # ~/.config/goose/config.yaml
@@ -188,17 +191,11 @@ omniroute setup-aider        # ~/.aider.conf.yml
 omniroute setup-qwen         # ~/.qwen/settings.json + ~/.qwen/.env
 ```
 
-Kull wieħed jaċċetta `--remote <url> --api-key <key>` biex jikkonfigura għodda lokali ma’
-OmniRoute **remot**, kif ukoll `--dry-run` għal previżjoni. Biex tniedi CLI bl-env
-korrett injettat mingħajr ma tinkiteb l-ebda konfigurazzjoni, uża l-launcher ġeneriku
-`omniroute run <target>` (claude, codex, aider, goose, opencode, qwen, gemini);
-il-launchers preċedenti għal kull għodda `omniroute launch` (Claude Code) u
-`omniroute launch-codex` (Codex) jibqgħu disponibbli.
+Kull jaċċetta `--remote <url> --api-key <key>` biex jiġi kkonfigurat għodda lokali kontra a** remot** OmniRoute, flimkien `--dry-run` biex tipprevedi. Biex tniedi CLI bl-env dritt injettat u l-ebda konfigurazzjoni miktuba, uża l-lanċjar ġeneriku `omniroute run <target>` (claude, codex, aider, goose, opencode, qwen, gemini); il-legat launchers għal kull għodda `omniroute launch` (Claude Code ) u `omniroute launch-codex` (Codex) jibqgħu disponibbli.
 
-Għat-tabella sħiħa (x’jikteb kull kmand, kull flag, lokali kontra remot, il-konvenzjonijiet tal-URL
-bażi `/v1`), ara **[Integrazzjonijiet tas-CLI](./CLI-INTEGRATIONS.md)**.
+Għat-tabella sħiħa (dak li jikteb kull kmand, kull bandiera, konvenzjonijiet lokali vs remoti, URL bażi `/v1` ), ara** [CLI Integrazzjonijiet](./CLI-INTEGRATIONS.md)** .
 
-Għal konfigurazzjoni dettaljata għal kull għodda (Claude Code, Codex CLI, Cursor, Cline, OpenClaw, Kilo Code, Copilot, u oħrajn), ara l-**[Gwida għall-Għodod CLI](../reference/CLI-TOOLS.md)** apposta.
+Għal konfigurazzjoni dettaljata għal kull għodda (Claude Code, Codex CLI, Cursor, Cline, OpenClaw, Kilo Code, Copilot, u aktar), ara ddedikata** [Gwida tal-Għodda CLI](../reference/CLI-TOOLS.md)** .
 
 ---
 
@@ -261,7 +258,7 @@ Jew, meta `mcpTransport` huwa `streamable-http` (issettjah fuq `/dashboard/mcp` 
 
 Iċ-ċavetta tivvjaġġa bħala `Authorization: Bearer <api-key>` (ara [MCP Server → Aċċess mill-bogħod](../frameworks/MCP-SERVER.md#remote-access-manage-scope-bypass) għal hosts remoti; ċavetta remota teħtieġ `mcp:connect` flimkien mal-ambiti read/write tagħha).
 
-**Dokumentazzjoni sħiħa MCP :** [MCP Server README](../../open-sse/mcp-server/README.md) — 110 għodda, konfigurazzjonijiet IDE, klijenti Python/TS/Go. Referenza tal-operatur għall-għodod tal-kompressjoni CCR/dedup (markaturi, prerekwiżiti, ambiti għal kull għodda, paginazzjoni ta 'rkupru, dijanjostika): [Magni ta' Kompressjoni → Prerekwiżiti / gwida tal-operatur](../compression/COMPRESSION_ENGINES.md#prerequisites--operator-guide-ccr--session-dedup).
+**Dokumentazzjoni sħiħa MCP :** [MCP Server README](../../open-sse/mcp-server/README.md) — tools, IDE configs, Python/TS/Go clients. Referenza tal-operatur għall-għodod tal-kompressjoni CCR/dedup (markaturi, prerekwiżiti, ambiti għal kull għodda, paginazzjoni ta 'rkupru, dijanjostika): [Magni ta' Kompressjoni → Prerekwiżiti / gwida tal-operatur](../compression/COMPRESSION_ENGINES.md#prerequisites--operator-guide-ccr--session-dedup).
 
 ### A2A Setup (Protokoll minn aġent għal aġent)
 
@@ -366,49 +363,49 @@ export npm_config_fund=false
 export npm_config_audit=false
 
 do_build() {
-	local _gyp_arch
-	case "$XBPS_TARGET_MACHINE" in
-		aarch64*) _gyp_arch=arm64 ;;
-		armv7*|armv6*) _gyp_arch=arm ;;
-		i686*) _gyp_arch=ia32 ;;
-		*) _gyp_arch=x64 ;;
-	esac
+  local _gyp_arch
+  case "$XBPS_TARGET_MACHINE" in
+    aarch64*) _gyp_arch=arm64 ;;
+    armv7*|armv6*) _gyp_arch=arm ;;
+    i686*) _gyp_arch=ia32 ;;
+    *) _gyp_arch=x64 ;;
+  esac
 
-	NODE_ENV=development npm ci --ignore-scripts
-	npm run build
-	cp -r .next/static .next/standalone/.next/static
-	[ -d public ] && cp -r public .next/standalone/public || true
+  NODE_ENV=development npm ci --ignore-scripts
+  npm run build
+  cp -r .next/static .next/standalone/.next/static
+  [ -d public ] && cp -r public .next/standalone/public || true
 
-	local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
-	(cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
+  local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
+  (cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
 
-	local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
-	mkdir -p "$_bs3_release"
-	cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
+  local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
+  mkdir -p "$_bs3_release"
+  cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
 
-	rm -rf .next/standalone/node_modules/@img
+  rm -rf .next/standalone/node_modules/@img
 
-	for _mod in pino-abstract-transport split2 process-warning; do
-		cp -r "node_modules/$_mod" .next/standalone/node_modules/
-	done
+  for _mod in pino-abstract-transport split2 process-warning; do
+    cp -r "node_modules/$_mod" .next/standalone/node_modules/
+  done
 }
 
 do_check() {
-	npm run test:unit
+  npm run test:unit
 }
 
 do_install() {
-	vmkdir usr/lib/omniroute/.next
-	vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
+  vmkdir usr/lib/omniroute/.next
+  vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
 
-	for _d in \
-		.next/standalone/.next/server/app/dashboard \
-		.next/standalone/.next/server/app/dashboard/settings \
-		.next/standalone/.next/server/app/dashboard/providers; do
-		touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
-	done
+  for _d in \
+    .next/standalone/.next/server/app/dashboard \
+    .next/standalone/.next/server/app/dashboard/settings \
+    .next/standalone/.next/server/app/dashboard/providers; do
+    touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
+  done
 
-	cat > "${WRKDIR}/omniroute" <<'EOF'
+  cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
 export PORT="${PORT:-20128}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
@@ -416,11 +413,11 @@ export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
 exec node /usr/lib/omniroute/.next/standalone/server.js "$@"
 EOF
-	vbin "${WRKDIR}/omniroute"
+  vbin "${WRKDIR}/omniroute"
 }
 
 post_install() {
-	vlicense LICENSE
+  vlicense LICENSE
 }
 ```
 

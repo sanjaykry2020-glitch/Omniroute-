@@ -209,24 +209,27 @@ Fails ir inerta dokumentācija ar nulli izpildāmā satura. Jūs varat to droši
 
 ### Kaspersky atzīmē darbvirsmas lietotni kā `PDM:Trojan.Win32.Generic`
 
-**Tas ir kļūdaini pozitīvs no uzvedības heiristikas. Nekas nav inficēts.** Kaspersky `PDM:` prefikss nozīmē, ka spriedums nāk no tā proaktīvās aizsardzības moduļa (System Watcher), kas vērtē, ko instalēšanas programma _dara_, nevis salīdzina to ar zināmu ļaunprātīgu programmatūru. Kad tā tiek aktivizēta, Kaspersky "atgriež" visu instalāciju —, dzēšot failus, kas jau bija ierakstīti — tāpēc lietotne tiek sabojāta vai trūkst.
+**Tas ir kļūdaini pozitīvs no uzvedības heiristikas. Nekas nav inficēts.** Kaspersky `PDM:` prefikss nozīmē, ka spriedums nāk no tā proaktīvās aizsardzības moduļa (System Watcher), kas vērtē, ko instalēšanas programma _dara_, nevis salīdzina to ar zināmu ļaunprātīgu programmatūru. Kad tā tiek aktivizēta, Kaspersky "atgriež" visu instalāciju —, dzēšot failus, kurus tas jau bija uzrakstījis — tāpēc lietotne tiek sabojāta vai trūkst.
 
-Faili, kurus tas atzīmē, ir deklarēto atvērtā koda atkarību krājumi, kas ir komplektēti ar darbvirsmas lietotni, piemēram:
+Faili, kurus tas atzīmē, ir deklarēto atvērtā koda atkarību rezerves daļas, kas ir komplektētas ar darbvirsmas lietotni, piemēram:
 
 - `resources/app/.build/next/node_modules/playwright-<hash>/lib/…/agentParser.js` un `workerProcessEntry.js` — [Playwright](https://playwright.dev) — pārlūkprogrammas automatizācijas bibliotēka, ko izmanto pakalpojumu sniedzēja pieteikšanās lietotnē un pārlūkprogrammas atbalstīta tērzēšana.
 - `resources/app/.build/next/node_modules/@wreq-js/binding-win32-<arch>-msvc-<hash>/wreq-js.win32-<arch>-msvc.node` — piespraustā `wreq-js` sākotnējā saite, ko izmanto pārlūkprogrammas pirkstu nospiedumu HTTP tīmekļa sīkfailu nodrošinātājos (`<arch>` ir `x64` vai `arm64`).
 
-**Kāpēc tas aizdegas:** Windows uzstādītājs ir** vēl nav parakstīts kods** , tāpēc neparakstītam NSIS instalētājam ir nulle reputācija, un uzvedības heiristika darbojas ar maksimālu agresiju. Apvienojumā ar komplektā iekļauto DLL un simtiem `.js` failu, kas rakstīti zem `%LOCALAPPDATA%\Programs\OmniRoute` (tostarp pakešu direktorijus ar hash sufiksu no Next.js atsevišķas versijas), ar to pietiek, lai izjauktu heiristiku. Plānota koda parakstīšana; līdz tas nokļūst, jaunie izlaidumi to var atkārtot.
+**Kāpēc tas aizdegas:** Windows uzstādītājs ir** vēl nav parakstīts kods** , tāpēc neparakstītam NSIS instalētājam ir nulle reputācija, un uzvedības heiristika darbojas ar maksimālu agresiju. Apvienojumā ar komplektā iekļauto DLL un simtiem `.js` failu, kas rakstīti zem `%LOCALAPPDATA%\Programs\OmniRoute` (tostarp pakešu direktorijus ar hash sufiksu no Next.js atsevišķas versijas), ar to pietiek, lai izjauktu heiristiku. Tiek plānota koda parakstīšana; līdz tas nokļūst, jaunie izlaidumi to var atkārtot.
 
 **Kā rīkoties:**
 
 1. **Vispirms pārbaudiet savu lejupielādi** (izslēdz bojātu failu). Katrā laidienā tiek publicēts `latest.yml`, kura lauks `sha512` (base64) aptver `OmniRoute.Setup.<version>.exe` instalētāju. Programmā PowerShell no mapes, kurā ir instalētājs:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Izvadei ir jāatbilst `latest.yml` → `sha512`. Ja tā nav, izdzēsiet failu un atkārtoti lejupielādējiet tikai no [GitHub izlaidumu lapas](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Atjaunot + izslēgt** — atjaunojiet atsauktos vienumus no karantīnas un pievienojiet `%LOCALAPPDATA%\Programs\OmniRoute` izņēmumu (Kaspersky → Settings → Threats and Exclusions), pēc tam instalējiet atkārtoti.
 3. **Ziņojiet par viltus pozitīvu rezultātu** — <https://opentip.kaspersky.com/>. Lietotāju iesniegtie FP pārskati patiesi paātrina iekļaušanu atļauto sarakstā.
 
@@ -238,7 +241,7 @@ Faili, kurus tas atzīmē, ir deklarēto atvērtā koda atkarību krājumi, kas 
 
 ### Pieteikšanās lapa avarē vai parāda kļūdu “Moduļa pašreģistrācija”.
 
-**Iemesls:** Jūs izmantojat Node.js versiju ārpus OmniRoute apstiprinātās drošā izpildlaika līmeņa. Visizplatītākais gadījums ir vecāka 22. vai 24. Node 24 ielāpu līmeņa palaišana, kas ir zemāka par OmniRoute noteikto drošības līmeni.
+**Iemesls:** Jūs izmantojat Node.js versiju ārpus OmniRoute apstiprinātās drošā izpildlaika līmeņa. Visizplatītākais gadījums ir vecāka 22. vai 24. Node 24 ielāpa līmeņa darbība, kas ir zemāka par OmniRoute noteikto drošības līmeni.
 
 **Simptomi:**
 
@@ -249,10 +252,12 @@ Faili, kurus tas atzīmē, ir deklarēto atvērtā koda atkarību krājumi, kas 
 **Labot:**
 
 1. Instalējiet atbalstītu Node.js LTS laidienu (ieteicams: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Pārbaudiet savu versiju: `node --version` ir jāparāda `v24.0.0` vai jaunāka versija 24.x LTS rindā
 3. Pārinstalējiet OmniRoute: `npm install -g omniroute`
 4. Restartēt: `omniroute`
@@ -400,30 +405,32 @@ skatiet failā [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 <a name="docker-ipv6"></a>
 
-**Simptomi:** `curl http://localhost:20128/v1/models` atgriež `curl: (56) Recv failure: Connection reset by peer`. Informācijas panelis un galapunkti, kuriem nav nepieciešama autentifikācija, darbojas, bet autentificētie galapunkti nedarbojas — šķiet, ka tā ir autentifikācijas problēma, taču tā nav.
+**Simptomi:** `curl http://localhost:20128/v1/models` atgriež `curl: (56) Recv failure: Connection reset by peer`. Informācijas panelis un neautentificēti galapunkti darbojas, taču autentificētie galapunkti neizdodas — šķiet, ka ir autentifikācijas problēma, bet tā nav.
 
-**Cēlonis:** `docker run -p 20128:20128` publicē portu gan `0.0.0.0` (IPv4), gan `::` (IPv6), bet process konteinerā klausās tikai IPv4. Resursdatoros, kuros `localhost` vispirms tiek atrisināts kā `::1`, savienojums nonāk publicētajā IPv6 portā, aiz kura nav klausītāja → savienojums tiek atiestatīts.
+**Iemesls:** `docker run -p 20128:20128` publicē gan `0.0.0.0` (IPv4), gan `::` (IPv6), bet process konteinerā klausās tikai IPv4. Uz resursdatoriem, kur `localhost` vispirms tiek atiestatīts uz `::1`, savienojums nonāk IPv6 publicētajā portā, aiz kura nav neviena klausītāja, → savienojums tiek atiestatīts.
 
-**Risinājums:**
+**Labot:**
 
-1. **Ātrā diagnostika:** Palaidiet `curl -4 http://localhost:20128/v1/models`. Ja tas darbojas ar `-4`, bet nedarbojas bez tā, pastāv IPv6 piesaistes neatbilstība.
-2. **Pastāvīgs risinājums:** Veiciet tiešu piesaisti IPv4, savā `docker run` komandā izmantojot `-p 127.0.0.1:20128:20128`:
+1. **Ātrā diagnostika:** Palaidiet `curl -4 http://localhost:20128/v1/models`. Ja tas darbojas ar `-4`, bet neizdodas bez tā, jums ir IPv6 saistīšanas neatbilstība.
+2. **Pastāvīgs labojums:** Saistieties ar IPv4, izmantojot `-p 127.0.0.1:20128:20128` savā `docker run` komandā:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Tas piespiedu kārtā izmanto IPv4 piesaisti un arī novērš starpniekservera pieejamību visās resursdatora saskarnēs.
+
+   Tas liek IPv4 saistīt, kā arī novērš starpniekservera pakļaušanu visās resursdatora saskarnēs.
 
 ---
 
-### CLI rīks tiek rādīts kā neinstalēts
+### CLI rīks parāda, ka nav instalēts
 
-1. Pārbaudiet izpildvides laukus: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Portatīvajam režīmam: izmantojiet attēla mērķi `runner-cli` (CLI rīki ir iekļauti)
-3. Resursdatora montēšanas režīmam: iestatiet `CLI_EXTRA_PATHS` un montējiet resursdatora bināro failu direktoriju tikai lasīšanas režīmā
-4. Ja `installed=true` un `runnable=false`: binārais fails tika atrasts, bet darbspējas pārbaude neizdevās
+1. Pārbaudiet izpildlaika laukus: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Pārnēsājamam režīmam: izmantojiet attēla mērķi `runner-cli` (komplektā CLIs)
+3. Saimniekdatora pievienošanas režīmam: iestatiet `CLI_EXTRA_PATHS` un mount host bin direktoriju kā tikai lasāmu
+4. Ja `installed=true` un `runnable=false`: tika atrasts binārs, bet neizdevās veselības pārbaude
 
-### Ātra izpildvides validācija
+### Ātra izpildlaika validācija
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -502,16 +509,16 @@ Ja pakalpojumu sniedzējs atkārtoti pāriet stāvoklī OPEN:
 
 ## Audio transkripcijas problēmas
 
-### Kļūda "Neatbalstīts modelis"
+### Kļūda "Neatbalstīts modelis".
 
-- Izmantojiet modeļa ID, kura pirmais segments ir pakalpojumu sniedzējs, kuram jums ir akreditācijas dati (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Vienkāršam `deepgram/nova-3` ir nepieciešama vietējā Deepgram atslēga.
-- Pārliecinieties, ka pakalpojumu sniedzējs ir savienots sadaļā **Informācijas panelis → Pakalpojumu sniedzēji**
+- Izmantojiet modeļa ID, kura pirmais segments ir nodrošinātājs, kuram jums ir akreditācijas dati (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), vai tādu, kuru uzskaita arī cits saistītais pakalpojumu sniedzējs.
+- Pārbaudiet, vai pakalpojumu sniedzējs ir pievienots** Informācijas paneļa → pakalpojumu sniedzēji**
 
-### Transkripcija ir tukša vai neizdodas
+### Transkripcija tiek rādīta tukša vai neizdodas
 
 - Pārbaudiet atbalstītos audio formātus: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Pārliecinieties, ka faila izmērs nepārsniedz pakalpojumu sniedzēja ierobežojumus (parasti < 25MB)
-- Pakalpojumu sniedzēja kartītē pārbaudiet pakalpojumu sniedzēja API atslēgas derīgumu
+- Pārbaudiet, vai faila lielums nepārsniedz nodrošinātāja ierobežojumus (parasti < 25 MB)
+- Pārbaudiet pakalpojumu sniedzēja API atslēgas derīgumu pakalpojumu sniedzēja kartē
 
 ---
 

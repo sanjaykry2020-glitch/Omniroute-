@@ -176,7 +176,7 @@ Bryta ändringar: lägg till `BREAKING CHANGE:` sidfot eller `!` efter omfånget
 ### i18n
 
 - [ ] `npm run i18n:check` avslutar 0 — -översättningstillstånd (`.i18n-state.json`) synkroniserat med källdokument (inga avvikande källor i strikt läge; varningslägesrådgivning är acceptabelt för uppdateringar i sista minuten, men bör vara 0 innan taggning)
-- [ ] `npm run i18n:check-ui-coverage` lämnar 0 — varje UI lokal vid eller över 80 % täckningsgolv
+- [ ] `npm run i18n:check-ui-coverage` går ut 0 — varje UI lokal vid eller över 80 % täckningsgolv
 - [ ] `npm run i18n:sync-ui:dry` rapporterar 0 saknade nycklar över alla 66 mållokaler (varje språk utom `en` källan)
 - [ ] Om engelska källdokument har ändrats, kör `npm run i18n:run` (kräver `OMNIROUTE_TRANSLATION_API_KEY` i `.env`) innan taggning
 - [ ] Översättningsbidrag kan skjutas upp till nästa utgåva om mindre (spår i CHANGELOG)
@@ -246,11 +246,12 @@ Kör NOT `npm run build` följt av en separat `npm run build:cli` för att distr
 ### Taggning & Release
 
 - [ ] Kör `/generate-release-cc` (Claude Code skicklighet):
-  - Skapar tagg `vX.Y.Z`
+  - Skapar taggen `vX.Y.Z`
   - Trycker tag och gren
   - Öppnar GitHub Release med ändringsloggkropp
   - Bifogar Electron installatörer (om byggda)
 - [ ] Eller manuellt:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -273,7 +274,7 @@ Distribuera färdigheter använd det lätta rsync-flödet — no `npm pack`, no 
   - Verifiera att `/api/monitoring/health` returnerar `CLOSED` -kretsbrytare
   - Bekräfta att MCP transports svarar (`/mcp` HTTP, `/mcp-sse` SSE)
 
-### Post-release
+### Efter release
 
 - [ ] Kör `/capture-release-evidences-cc` (Claude -kodfärdighet)
   - Fångar WebP screenshots/recordings av nya funktioner
@@ -282,7 +283,7 @@ Distribuera färdigheter använd det lätta rsync-flödet — no `npm pack`, no 
 - [ ] Öppna milstolpe för nästa version
 - [ ] Om det är kritiskt: fäst diskussion eller inlägg i `news.json` för banner i appen
 
-### Radar offentlig uppskjutning grind
+### Radar offentlig lanseringsport
 
 Radarmeddelandet är avsiktligt begått med `active: false`. Aktivering är en separat ändring efter att varje objekt nedan har bevisats:
 

@@ -4,13 +4,15 @@
 
 ---
 
-> **Orbot it-traffiku ħiereġ ma' familja IP waħda — `auto`, `ipv4`, jew `ipv6` — għal kull proxy, sabiex ħruġ IPv6-only qatt ma jerġa' jgħaddi b'mod sieket minn IPv4.**
+> **Pin traffiku 'l barra għal familja waħda IP — `auto`, `ipv4`, jew `ipv6` — għal kull prokura, sabiex ħruġ IPv6-only qatt ma joħroġ siekta lura għal IPv4.**
 
-> **Sors awtorevoli:** `open-sse/utils/proxyFamily.ts`, `open-sse/utils/proxyDispatcher.ts`, `open-sse/utils/proxyFetch.ts`, `open-sse/utils/socksConnectorWithFamily.ts`, `open-sse/utils/proxyFamilyResolve.ts`, `src/shared/validation/schemas.ts`, `src/lib/db/proxies.ts`, `src/lib/db/upstreamProxy.ts`, `src/lib/db/migrations/099_proxy_family.sql`
+<!-- -->
 
-OmniRoute jippermetti li kull proxy jkollu **direttiva tal-familja tal-indirizz għall-ħruġ**. B'mod awtomatiku, is-sistema operattiva tagħżel IPv4 jew IPv6 (dual-stack, "Happy Eyeballs"). Meta tissettja d-direttiva għal `ipv4` jew `ipv6`, OmniRoute jorbot kull konnessjoni minn dak il-proxy mal-familja magħżula u **jfalli b'mod magħluq** minflok ma jaqleb lura għall-familja l-oħra.
+> **Sors tal-verità:** `open-sse/utils/proxyFamily.ts`, `open-sse/utils/proxyDispatcher.ts`, `open-sse/utils/proxyFetch.ts`, `open-sse/utils/socksConnectorWithFamily.ts`, `open-sse/utils/proxyFamilyResolve.ts`, `src/shared/validation/schemas.ts`, `src/lib/db/proxies.ts`, `src/lib/db/upstreamProxy.ts`, `src/lib/db/migrations/099_proxy_family.sql`
 
-Din il-paġna tiddokumenta x'inhi d-direttiva, għaliex teżisti, fejn tikkonfiguraha, u kif tiġi riżolta waqt l-eżekuzzjoni.
+OmniRoute tħalli kull prokura ġġorr an** indirizz-direttiva tal-ħruġ tal-familja** . B'mod awtomatiku l OS jiġbor IPv4 jew IPv6 (dual-stack, "Happy Eyeballs"). Meta tissettja d-direttiva għal `ipv4` jew `ipv6`, OmniRoute ipinn kull konnessjoni permezz ta' dik il-prokura lill-familja magħżula u** tonqos magħluqa** aktar milli taqa’ lura għand il-familja l-oħra.
+
+Din il-paġna tiddokumenta x'inhi d-direttiva, għaliex teżisti, fejn tikkonfiguraha, u kif issolviha r-runtime.
 
 ---
 

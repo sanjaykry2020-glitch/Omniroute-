@@ -221,12 +221,15 @@ Fișierele pe care le semnalează sunt părți stoc ale dependențelor declarate
 **Ce să fac:**
 
 1. **Verificați mai întâi descărcarea** (exclude un fișier falsificat). Fiecare versiune publică `latest.yml`, al cărui câmp `sha512` (base64) acoperă programul de instalare `OmniRoute.Setup.<version>.exe`. În PowerShell, din folderul care conține programul de instalare:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Ieșirea trebuie să se potrivească `latest.yml` → `sha512`. Dacă nu, ștergeți fișierul și re-descărcați numai de pe [pagina versiuni GitHub](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Restaurare + exclude** — restabilește elementele anulate din carantină și adaugă o excludere pentru `%LOCALAPPDATA%\Programs\OmniRoute` (Setări Kaspersky → → Amenințări și excluderi), apoi reinstalează.
 3. **Raportați fals pozitiv** — <https://opentip.kaspersky.com/>. Rapoartele FP trimise de utilizatori accelerează cu adevărat listarea permisă.
 
@@ -249,11 +252,13 @@ Fișierele pe care le semnalează sunt părți stoc ale dependențelor declarate
 **Remediere:**
 
 1. Instalați o versiune Node.js LTS acceptată (recomandat: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
-2. Verificați-vă versiunea: `node --version` ar trebui să arate `v24.0.0` sau mai recent pe linia 24.x LTS
+
+2. Verificați-vă versiunea: `node --version` ar trebui să arate `v24.0.0` sau mai nou pe linia 24.x LTS
 3. Reinstalați OmniRoute: `npm install -g omniroute`
 4. Reporniți: `omniroute`
 
@@ -394,36 +399,38 @@ consultați [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Probleme cu Docker
+## Docker Probleme
 
-### IPv6 Docker / Resetarea conexiunii
+### Docker IPv6 / Resetare conexiune
 
 <a name="docker-ipv6"></a>
 
-**Simptome:** `curl http://localhost:20128/v1/models` returnează `curl: (56) Recv failure: Connection reset by peer`. Panoul de control și endpointurile neautentificate funcționează, dar endpointurile autentificate eșuează — pare a fi o problemă de autentificare, dar nu este.
+**Simptome:** `curl http://localhost:20128/v1/models` returnează `curl: (56) Recv failure: Connection reset by peer`. Tabloul de bord și punctele finale neautentificate funcționează, dar punctele finale autentificate nu reușesc — pare o problemă de autentificare, dar nu este.
 
-**Cauză:** `docker run -p 20128:20128` publică atât pe `0.0.0.0` (IPv4), cât și pe `::` (IPv6), dar procesul din container ascultă numai pe IPv4. Pe gazdele unde `localhost` se rezolvă mai întâi la `::1`, conexiunea ajunge la portul IPv6 publicat, fără un serviciu care să asculte în spatele acestuia → conexiunea este resetată.
+**Cauza:** `docker run -p 20128:20128` publică atât pe `0.0.0.0` (IPv4) cât și `::` (IPv6), dar procesul din interiorul containerului ascultă numai pe IPv4. Pe gazdele în care `localhost` se rezolvă mai întâi la `::1`, conexiunea aterizează pe portul publicat IPv6 fără niciun ascultător în spatele acestuia, resetarea conexiunii →.
 
 **Remediere:**
 
-1. **Diagnostic rapid:** Rulați `curl -4 http://localhost:20128/v1/models`. Dacă funcționează cu `-4`, dar eșuează fără acesta, există o nepotrivire de asociere IPv6.
-2. **Remediere permanentă:** Asociați explicit adresa IPv4 utilizând `-p 127.0.0.1:20128:20128` în comanda `docker run`:
+1. **Diagnosticare rapida:** Rulați `curl -4 http://localhost:20128/v1/models`. Dacă funcționează cu `-4`, dar nu reușește fără, aveți o nepotrivire IPv6 bind.
+2. **Remediere permanentă:** Leagă la IPv4 în mod explicit folosind `-p 127.0.0.1:20128:20128` în comanda ta `docker run` :
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Aceasta forțează asocierea IPv4 și evită, de asemenea, expunerea proxy-ului pe toate interfețele gazdei.
+
+   Acest lucru forțează legarea IPv4 și, de asemenea, evită expunerea proxy-ului pe toate interfețele gazdă.
 
 ---
 
-### Instrumentul CLI apare ca neinstalat
+### Instrumentul CLI arată că nu este instalat
 
-1. Verificați câmpurile mediului de execuție: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Pentru modul portabil: utilizați ținta de imagine `runner-cli` (CLI-uri incluse)
-3. Pentru modul de montare de pe gazdă: setați `CLI_EXTRA_PATHS` și montați directorul binar al gazdei doar pentru citire
-4. Dacă `installed=true` și `runnable=false`: binarul a fost găsit, dar verificarea stării de funcționare a eșuat
+1. Verificați câmpurile de rulare: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Pentru modul portabil: utilizați imaginea țintă `runner-cli` ( CLIs inclus)
+3. Pentru modul de montare gazdă: setați `CLI_EXTRA_PATHS` și montați directorul bin gazdă ca doar pentru citire
+4. Dacă `installed=true` și `runnable=false`: binar a fost găsit, dar nu a reușit verificarea sănătății
 
-### Validare rapidă a mediului de execuție
+### Validare rapidă a timpului de rulare
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -502,16 +509,16 @@ Dacă un furnizor intră în mod repetat în starea OPEN:
 
 ## Probleme cu transcrierea audio
 
-### Eroarea „Model neacceptat”
+### Eroare „Model neacceptat”.
 
-- Utilizați un ID de model al cărui prim segment este un furnizor pentru care aveți date de autentificare (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Valoarea simplă `deepgram/nova-3` necesită o cheie Deepgram nativă.
-- Verificați dacă furnizorul este conectat în **Tablou de bord → Furnizori**
+- Utilizați un ID de model al cărui prim segment este un furnizor pentru care aveți acreditări (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`) sau unul pe care îl listează și un alt furnizor conectat.
+- Verificați că furnizorul este conectat** Tabloul de bord → Furnizori**
 
-### Transcrierea este goală sau eșuează
+### Transcrierea revine goală sau eșuează
 
 - Verificați formatele audio acceptate: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Verificați dacă dimensiunea fișierului se încadrează în limitele furnizorului (de obicei < 25MB)
-- Verificați validitatea cheii API a furnizorului în cardul acestuia
+- Verificați că dimensiunea fișierului este în limitele furnizorului (de obicei < 25 MB)
+- Verificați valabilitatea cheii API furnizorului în cardul furnizorului
 
 ---
 

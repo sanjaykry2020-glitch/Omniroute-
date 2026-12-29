@@ -52,7 +52,7 @@ reprezentant desemnat la un eveniment online sau offline.
 
 Instanțe de comportament abuziv, hărțuitor sau inacceptabil în alt mod pot fi raportate liderilor comunității responsabili de aplicarea legii prin deschiderea unui aviz de securitate privată la
 <https://github.com/cheaper-inference/OmniRoute/security/advisories/new>
-sau prin e-mail întreținătorul la diegosouza.pw@outlook.com. Pentru incidente sensibile la securitate, consultați [`SECURITY.md`](SECURITY.md). Toate plângerile vor fi examinate și investigate prompt și echitabil.
+sau prin e-mail întreținătorul la <diegosouza.pw@outlook.com>. Pentru incidente sensibile la securitate, consultați [`SECURITY.md`](SECURITY.md). Toate plângerile vor fi examinate și investigate prompt și echitabil.
 
 Toți liderii comunității sunt obligați să respecte confidențialitatea și securitatea raportorului oricărui incident.
 
@@ -84,17 +84,15 @@ Liderii comunității vor urma aceste linii directoare privind impactul asupra c
 
 **Consecință**: Interzicerea permanentă a oricărei forme de interacțiune publică în cadrul comunității.
 
-## Attribution
+## Atribuire
 
-This Code of Conduct is adapted from the [Contributor Covenant][homepage],
-version 2.0, available at
-https://www.contributor-covenant.org/version/2/0/code_of_conduct.html.
+Acest Cod de conduită este adaptat de la [Contributor Covenant][homepage], versiunea 2.1, disponibil la
+<https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
 
-Community Impact Guidelines were inspired by [Mozilla's code of conduct
-enforcement ladder](https://github.com/mozilla/diversity).
+Orientările privind impactul comunității au fost inspirate de [scara de aplicare a codului de conduită al Mozilla](https://github.com/mozilla/diversity).
 
-[homepage]: https://www.contributor-covenant.org
+[pagina principală]: https://www.contributor-covenant.org
 
-For answers to common questions about this code of conduct, see the FAQ at
-https://www.contributor-covenant.org/faq. Translations are available at
-https://www.contributor-covenant.org/translations.
+Pentru răspunsuri la întrebările frecvente despre acest cod de conduită, consultați FAQ la
+<https://www.contributor-covenant.org/faq>. Traducerile sunt disponibile la
+<https://www.contributor-covenant.org/translations>.

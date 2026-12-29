@@ -4,10 +4,11 @@
 
 ---
 
-> **給使用者**：正在尋找簡單的指南嗎？請參閱 [免費方案指南](../getting-started/FREE-TIERS-GUIDE.md)，瞭解取得免費 AI 的逐步操作說明。
+> **對於用戶**：正在尋找簡單的指南？請參閱[免費套餐指南](../getting-started/FREE-TIERS-GUIDE.md)，以了解有關獲取免費AI逐步說明。
 
-> **最後稽核時間：** 2026-11-23。每一列的配額、每個已停止提供的方案，以及每個卡片閘門，均已於當日對照提供者自己的頁面重新檢查（`config/quality/free-catalog-evidence.json`）。較早的檢查包括：2026-06-17 的每家提供者研究，以及 2026-09-02 的部分重新稽核。
-> **目錄的真實來源：** `open-sse/config/freeModelCatalog.ts`（依模型計算預算，並去除重複的池）。以下的 token 預算數字來自即時網路研究，屬於**近似值**——請參閱 [方法與注意事項](#methodology--caveats)。
+<!-- -->
+
+> **上次審核：** 2026年11月23日。當天，每一行都有配額，每個退休的報價和每個卡門都在提供者自己的頁面（`config/quality/free-catalog-evidence.json`）上重新打開。早期通過：2026-06-17 按提供者研究和 2026-09-02 部分重新審核。**事實來源（目錄）：** `open-sse/config/freeModelCatalog.ts` （每個模型的預算，池重複資料刪除）。下面的代幣預算數字來自即時網路研究，是一個**近似**—請參閱[方法和注意事項](#methodology--caveats)。
 
 ## TL;DR — OmniRoute實際上聚合了多少自由推理？
 
@@ -218,7 +219,9 @@ OmniRoute 透過兩種刻意讀取
 
 ## ToS關注表
 
-> **ToS標誌是建議性的，而不是路由門。**預設情況下，標記為`tos`提供者仍包含在路由和combo/fallback中；該標誌僅出現在`/dashboard/free-tiers`和`/api/free-tier/summary`上。 `excludeTosAvoid`查詢參數僅影響摘要視圖，不影響全域路由。判決存在於`open-sse/config/freeTierCatalog.ts` （資訊性的，不被路由引擎讀取）。
+> **`avoid`也使提供者遠離`auto`路由。**預設情況下 (`excludeTosAvoid`)，自動路由會跳過標記為`avoid`提供者，即使已連接帳戶；直接請求模型仍然有效。若要包含它們，請在組合頁面上啟用「包含標記為ToS提供者：在自動中避免」。其他判決是建議性的，僅在`/dashboard/free-tiers`和`/api/free-tier/summary`上出現。此端點的`excludeTosAvoid`查詢參數僅過濾摘要，而不過濾路由。判決書存在`open-sse/config/freeTierCatalog.ts`中。
+
+<!-- -->
 
 > 快速閱讀每個提供者關於自託管、單一使用者個人代理的條款。 `caution` =值得檢查的個人使用或代理條款； `ambiguous` =不清楚； `ok` =明確允許。僅供參考，而非法律建議—由您決定。
 
@@ -253,7 +256,7 @@ OmniRoute 透過兩種刻意讀取
 | `bluesminds`     | 模糊的 | 沒有發現有關自託管代理商或轉售的明確ToS條款；定價頁面重點關注feature/rate限制…                            |
 | `bytez`          | 模糊的 | 無法存取明確的ToS頁面（404）；文件中沒有發現僅公開評估或無代理條款，但平台...                             |
 | `doubao`         | 模糊的 | 在公開要求的文件中沒有發現明確的proxy/resale禁令； Volcengine 是一個面向開發者的雲端…                     |
-| `gitlawb-gmi`    | 模糊的 | 沒有發現明確的ToS條款禁止使用自託管個人代理；免費的 Nemotron 型號帶有NVIDIA光碟…                          |
+| `gitlawb-gmi`    | 模糊的 | 沒有發現明確的ToS條款禁止使用自託管個人代理；免費的 Nemotron 模型帶有NVIDIA光碟...                        |
 | `monsterapi`     | 模糊的 | MonsterAPI的ToS頁面 (monsterapi.ai/terms-of-service) 在研究期間無法存取；沒有特定的proxy/resale/person... |
 | `nous-research`  | 模糊的 | Nous Portal 本身就是一個aggregator/proxy服務；使用它作為另一個自託管代理的後端創建一個代理......          |
 | `stepfun`        | 模糊的 | 沒有明確禁止自託管個人代理，但 Step Plan ToS針對使用特定 co 的開發人員...                                 |
@@ -278,10 +281,10 @@ OmniRoute 透過兩種刻意讀取
 | `huggingface`    | 警告   | ToS授予access/use服務的有限許可；該文件沒有明確允許或禁止單一使用者...                                    |
 | `hyperbolic`     | 警告   | ToS授予API存取權限“僅用於您自己的個人或內部業務目的”，並明確禁止許可，…                                   |
 | `inference-net`  | 警告   | ToS明確禁止未經書面同意「再授權、轉售、散佈」和轉讓API金鑰；一個單人…                                     |
-| `jina-ai`        | 警告   | 免費的 10M 代幣明確是非商業性的（CC-BY-NC 4.0 模型授權）；個人 L 的單一使用者個人代理...                  |
+| `jina-ai`        | 警告   | 免費的 10M 代幣明確是非商業性的（CC-BY-NC 4.0 模型授權）；個人L的單一使用者個人代理...                    |
 | `jina-reader`    | 警告   | ToS禁止使用輸出來建立競爭服務，並禁止「透過抓取來提取資訊的自動化方法...                                  |
 | `llm7`           | 警告   | ToS將服務定位為「實驗、開發和研究」；沒有明確禁止自託管個人…                                              |
-| `longcat`        | 警告   | API平台服務協定 (longcat.chat/platform/private/) 允許商業整合和自託管應用程式...                          |
+| `longcat`        | 警告   | API平台服務協議 (longcat.chat/platform/private/) 允許商業整合和自託管應用程式...                          |
 | `mistral`        | 警告   | 消費者ToS明確指出APIs只能用於“個人需求”，並禁止將API鑰提供給…                                             |
 | `morph`          | 警告   | ToS一般允許商業用途；自架代理部署需要與銷售人員明確安排。第 18 節。 …                                     |
 | `nebius`         | 警告   | ToS （第 5f 條）明確禁止轉售、再分發或「獨立」提供服務—一個自我…                                          |
@@ -298,7 +301,7 @@ OmniRoute 透過兩種刻意讀取
 | `sambanova`      | 警告   | ToS第 1.5(c) 條明確禁止轉售、再授權或向第三方提供服務；一…                                                |
 | `sensenova`      | 警告   | 在審查的ToS中沒有發現明確的代理或轉售禁令，但免費層是促銷測試版，沒有SLA、Sen…                            |
 | `serper-search`  | 警告   | ToS明確禁止「在任何其他伺服器上按原樣鏡像材料，不增加任何價值」 —一個簡單的傳遞過程…                      |
-| `siliconflow`    | 警告   | ToS （第 3.4(e)(f)(p) 條）明確禁止向任何第三方提供服務， reselling/sublicensing，...                      |
+| `siliconflow`    | 警告   | ToS （第 3.4(e)(f)(p) 條）明確禁止向任何第三方提供服務， reselling/sublicensing，…                        |
 | `sparkdesk`      | 警告   | SparkDesk使用者協議僅授予個人、非商業使用權利； API介面策略禁止自動資料…                                  |
 | `tavily-search`  | 警告   | ToS明確規定API 「不得轉讓、分配、共享或以其他方式提供給任何第三方...                                      |
 | `tencent`        | 警告   | Tencent Cloud ToS明確禁止再授權或轉售API存取權限；一個自託管的個人代理，用於個人…                         |
@@ -306,7 +309,7 @@ OmniRoute 透過兩種刻意讀取
 | `uncloseai`      | 警告   | 使用個人代理是合理的，但沒有明確允許； ToS禁止構建“與…競爭的機器學習服務”                                 |
 | `veoaifree-web`  | 警告   | ToS明確禁止以「不人道的速度」運行的自動化機器人或腳本，並禁止複製平台來創建…                              |
 | `vertex`         | 警告   | Google雲端服務條款僅限向授權經銷商轉售（第 14 條要求經銷商協議）；作為…                                   |
-| `voyage-ai`      | 警告   | ToS授予網站內容“個人、非商業用途”，並禁止credential/account與第三方分享；...                              |
+| `voyage-ai`      | 警告   | ToS授予網站內容“個人、非商業用途”，並禁止credential/account與第三方分享；…                                |
 | `xkiro`          | 警告   | ToS (2026-07-30) 禁止reselling/redistributing提供服務並違反上游提供者條款；個人專業…                      |
 | `360ai`          | 未知   | ToS用於開發者API未經註冊不可公開訪問；訪問需要申請批准，這意味著…                                         |
 | `chutes`         | 未知   | ToS頁面存在於chutes.ai/terms ，但無法透過 fetch 存取內容；在…中沒有發現明確的proxy/resale條款             |
@@ -437,7 +440,7 @@ OmniRoute 透過兩種刻意讀取
 - **`byteplus`** —我們的目錄發布了“（無）”，但BytePlus ModelArk確實有一個免費套餐：每個LLM模型為新帳戶提供 500k 代幣的一次性試用積分。目錄低估了這一點。
 - **`cerebras`** —無卡1M tokens/day試用沒了。 Live cerebras.ai/pricing (2026-09-03) 是一次性 5 美元註冊積分，需要付款方式，有效期為 30 天。重新分類為`one-time-initial` （長貓型）；從`LEGACY_FREE_PROVIDERS`和經常性預算中刪除。
 - **`chutes`** —發貨的freeNote上寫著“可用免費套餐”，但截至 2026 年 3 月 15 日，免費套餐已正式停止。目錄說明已過時，應更新以反映沒有…
-- **`coze`** —附帶的說明「免費ByteDance代理平台」方向準確，但忽略了免費層現在嚴格信用上限（10 credits/day ≈ 5-100 條訊息，取決於型號），這是一個約束…
+- **`coze`** —附帶的註釋「免費ByteDance代理平台」方向準確，但忽略了免費層現在嚴格信用上限（10 credits/day ≈ 5-100 條訊息，取決於型號），這是一個約束…
 - **`deepinfra`** —我們出貨的freeNote說「免費註冊積分用於API測試」 —這看起來已經過時了。官方定價頁面現在需要card/prepayment ，但沒有記錄的一般免費註冊信用。免費提…
 - **`deepseek`** —我們發貨的說明上寫著“註冊時免費獲得 500 萬代幣 - 無需信用卡” —對於一次性授予而言，這仍然是準確的，但重要的是，積分將在 30 天后過期（發貨中未提及…
 - **`dify`** —附帶的freeNote （「免費開源AI應用程式建構器+ RAG」）方向準確但不完整。雲端免費層比暗示的更受限制：200 個訊息積分似乎是一次性的…
@@ -445,7 +448,7 @@ OmniRoute 透過兩種刻意讀取
 - **`duckduckgo-web`** —核心的「免費匿名存取」描述仍然有效，但該服務已經顯著成熟：它現在具有明確的付費等級（Plus/Pro），具有更高的限制，這意味著免費等級是費率構建的...
 - **`exa-search`** — Catalog 附帶freeNote “（無）”，但 Exa 有記錄的 1,000 個重複免費套餐requests/month.這是一個重大差距—免費套餐存在並且是永久的。
 - **`featherless-ai`** —我們發貨的freeNote寫著“可用免費套餐”，但沒有通用的免費套餐。唯一的免費訪問是透過invitation/application-based Builder 系列程序，這不是標準的免費...
-- **`firecrawl`** —我們的目錄提供freeNote “（無）”，這意味著沒有免費套餐。事實上，Firecrawl 有一個記錄在案的定期免費計劃，其中包含 1,000 credits/month —但目錄條目不正確。
+- **`firecrawl`** —我們的目錄出貨freeNote “（無）”，意味著沒有免費套餐。事實上，Firecrawl 有一個記錄在案的定期免費計劃，其中包含 1,000 credits/month —但目錄條目不正確。
 - **`freemodel-dev`** —我們出貨的freeNote是「（無）」 —這可能是個佔位符，表示提供者尚未編目。事實上，提供者確實提供 300 美元的一次性試用信用優惠。然而，這就是…
 - **`friendliai`** —附帶的freeNote （「無伺服器推理的免費層」）部分準確，但具有誤導性。透過 Tier 0 和免費指定模型可以免費訪問，但速率限制未定義，並且 ada...
 - **`gemini`** —出貨的freeNote表示「 Gemini 2.5 Flash 為 1,500 req/day 」 —這在 2025 年 12 月之前是準確的Google在 2025 年 12 月將免費套餐限制減少了 50-80%，將Gemini 2.5 Flash 從 1,500 R 減少了…
@@ -467,10 +470,10 @@ OmniRoute 透過兩種刻意讀取
 - **`morph`** —發貨的freeNote提到“250K credits/month”，與當前的信用分配相匹配；然而，更重要的約束是 200 requests/month ，它沒有在原始 c 中捕獲......
 - **`muse-spark-web`** —附帶的freeNote （「免費登入— Meta AI平台與Llama模型」）在登入要求和Llama模型存取方面大致準確。未偵測到自由層收緊；它…
 - **`nlpcloud`** —發貨的freeNote上寫著“新帳戶的試用積分”，這意味著一次性試用。實際上， NLP Cloud 的免費套餐是每月定期免費計劃（10,000 requests/month），而不是試用信用證…
-- **`nomic`** —我們發貨的freeNote寫著“Free Nomic Embed API”，沒有任何限定，意味著持續免費訪問。現實是一次性 1M 代幣試用積分只有—代幣預算用完後，付費訂閱…
+- **`nomic`** —我們發貨的freeNote上寫著“Free Nomic Embed API”，沒有任何限制條件，意味著持續免費訪問。現實是一次性 1M 代幣試用積分只有—代幣預算用完後，付費訂閱…
 - **`nous-research`** —於 2026 年 10 月 15 日重新檢查： [Nous Portal 免費方案](https://portal.nousresearch.com/)提供每月 0 美元積分的免費模型，但不為Hermes-4-405B或Hermes-4-70B建立免費存取。兩個未經驗證的條目均不包含在免費出貨目錄中。這並不表示 Nous 沒有免費模型。由於#19562僅限免費導入以與SiliconFlow(#17028) 相同的方式讀取 Nous 的實時模型列表：實時 id 以`:free`結尾的模型作為免費導入，並且同一條目中的顯式付費標誌或正價格會否決它。只有當 Nous 自己的型號清單標記為免費時， Hermes-4才是免費的。
 - **`nvidia`** —兩個活動的免費目錄端點（Gemma 4 31B 和 Nemotron 3.5 Super VL）被歸類為`recurring-uncapped`： [NVIDIA的FAQ](https://docs.api.nvidia.com/nim/docs/product)向開發人員計劃成員授予用於原型設計的免費API訪問權限，並且它們的模型頁面免費宣傳端點。需要一個帳戶和API密鑰。[目錄限速通知](https://build.nvidia.com/search)發布最多40個RPM和10,000個requests/day，受型號和流量限制；它不發布任何數位代幣限額。零token/credit金額意味著不量化的訪問，而不是無限的吞吐量或計費保證。試用限制仍然存在（`tos: caution`）；試用條款可能允許積分。退役的`openai/gpt-oss-120b`遺留行在[#18443](https://github.com/cheaper-inference/OmniRoute/pull/18443)中單獨處理，並從上面的兩個活動模型中排除。
-- **`ollama-cloud`** —於 2026 年 11 月 9 日重新審核 (#19334)： Ollama結束了其免費套餐，並將所有雲端模型轉變為按代幣按需付費 (https://ollama.com/pricing)。從免費目錄中刪除。
+- **`ollama-cloud`** —於 2026 年 11 月 9 日重新審核 (#19334)： Ollama結束了其免費套餐，並將所有雲端模型轉變為按代幣按需付費 (<https://ollama.com/pricing>)。從免費目錄中刪除。
 - **`openrouter`** — RPD對於零信用帳戶從 200 收緊至 50（RPM不變為 20）。目錄註釋在RPM上是準確的，但對於無學分基線層，將RPD誇大了 4 倍。**運行時追蹤（#6842）** ：這不再只是一個靜態註釋— `open-sse/services/openrouterQuotaFetcher.ts`輪詢`/api/v1/key` + `/api/v1/credits`獲取每鍵信用cap/remaining/reset和daily/weekly/monthly USD支出，並且`open-sse/services/openrouterFreeWindow.ts`在本地追蹤上述`:free` -model 50 或 1000 每天+ 20 RPM視窗（根據 429 上的`X-RateLimit-*` →回應標頭。
 - **`phind`** — Phind 於 2026 年 1 月 16 日關閉。該提供者現已被**完全移除**從目錄（登錄、執行程式以及 web-cookie 和 API 金鑰目錄項目） —匹配死服務刪除先例 (#5246 Gemini CLI)。
 - **`pollinations`** —部分匹配— “不需要API密鑰”聲明對於匿名訪問仍然成立，但目錄freeNote忽略了：(1) 速率限制確實適用（匿名訪問的間隔節流為~ 1 req/6-15s...
@@ -483,7 +486,7 @@ OmniRoute 透過兩種刻意讀取
 - **`serper-search`** —發貨的freeNote說“（無）”，這部分準確—沒有定期免費計劃—但 Serper 確實在註冊時提供 2,500 個一次性試用積分。目錄註解可以更準確......
 - **`siliconflow`** —於 2026 年 10 月 18 日更新 (#17028)：註冊積分是一次性試用，而不是定期免費計劃。十個收費旗艦 ID 已從靜態免費目錄中刪除。某些型號可能仍被SiliconFlow的實時每個型號目錄標記為免費；進口和免費徽章需要該證據（任何積極的價格都會否決它）。沒有申領靜態無上限免費配額。
 - **`sparkdesk`** —部分匹配—附帶的freeNote “免費iFlytek Spark 模型”是準確的，因為 Spark Lite 是永久免費的，但低估了約束（每個 App ID 2 個QPS ）並誇大了範圍（僅 S…
-- **`stepfun`** —提供的freeNote “免費Step-2模型”已過時。 Step-2 LLM不再提供免費存取；該平台已過渡到按代幣付費的 Step 3.x 模型，沒有免費的LLM層級。僅有的…
+- **`stepfun`** —提供的freeNote “免費Step-2模型”已過時。 Step-2 LLM不再提供免費存取；該平台已過渡到按代幣付費的 Step 3.x 模型，沒有免費的LLM層。僅有的…
 - **`t3-web`** —附帶的freeNote大致準確（有限的模型訪問，Pro 以 $8/month解鎖 50 個+模型），但錯過了兩個關鍵更新：（1）免費層現在每天重置，而不是每月重置（大約改變......
 - **`tavily-search`** — Catalog 附帶的freeNote 「（無）」暗示沒有免費套餐，但 Tavily 事實上提供了記錄在案的 1,000 credits/month的定期免費套餐，無需信用卡。這是一個重大差異…
 - **`tencent`** —很大程度上—匹配，發貨的freeNote （“免費混元精簡版模型”）是準確的。 Hunyuan-lite 自 2024 年 5 月起永久免費，並於 2026 年保持免費。目錄說明低估了詳細資訊…

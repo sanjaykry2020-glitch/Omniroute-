@@ -216,17 +216,20 @@ De filer, den markerer, er lagerdele af erklærede open source-afhængigheder, d
 - `resources/app/.build/next/node_modules/playwright-<hash>/lib/…/agentParser.js` og `workerProcessEntry.js` — [Playwright](https://playwright.dev), browser-automatiseringsbiblioteket, der bruges til login fra udbydere i appen og browserstøttet chat.
 - `resources/app/.build/next/node_modules/@wreq-js/binding-win32-<arch>-msvc-<hash>/wreq-js.win32-<arch>-msvc.node` — den fastgjorte `wreq-js` native binding, der bruges til browser-fingeraftryks- HTTP på web-cookie-udbydere (`<arch>` er `x64` eller `arm64`).
 
-**Hvorfor det brænder:** Windows installationsprogrammet er** endnu ikke kodesigneret** , så et usigneret NSIS installatør har nul omdømme og adfærdsmæssige heuristika kører med maksimal aggression. Kombineret med en bundtet native DLL og hundredvis af `.js` -filer skrevet under `%LOCALAPPDATA%\Programs\OmniRoute` (inklusive hash-suffiksede pakkemapper fra Next.js standalone build), er det nok til at udløse heuristikken. Kodesignering er planlagt; indtil den lander, kan nye udgivelser gentage dette.
+**Hvorfor det fyrer:** Windows installationsprogrammet er** endnu ikke kodesigneret** , så et usigneret NSIS installatør har nul omdømme, og adfærdsmæssige heuristika kører med maksimal aggression. Kombineret med en bundtet native DLL og hundredvis af `.js` -filer skrevet under `%LOCALAPPDATA%\Programs\OmniRoute` (inklusive hash-suffiksede pakkemapper fra Next.js standalone build), er det nok til at udløse heuristikken. Kodesignering er planlagt; indtil den lander, kan nye udgivelser gentage dette.
 
 **Hvad skal man gøre:**
 
 1. **Bekræft din download først** (udelukker en manipuleret fil). Hver udgivelse udgiver `latest.yml`, hvis `sha512` felt (base64) dækker `OmniRoute.Setup.<version>.exe` installationsprogrammet. I PowerShell, fra mappen, der indeholder installationsprogrammet:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Outputtet skal matche `latest.yml` → `sha512`. Hvis den ikke gør det, skal du slette filen og kun downloade den igen fra [GitHub -udgivelsessiden](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Gendan + exclude** — gendan de tilbagerullede elementer fra karantæne og tilføj en ekskludering for `%LOCALAPPDATA%\Programs\OmniRoute` (Kaspersky → Settings → Threats and Exclusions), og geninstaller derefter.
 3. **Rapporter den falske positive** — <https://opentip.kaspersky.com/>. Brugerindsendte FP -rapporter fremskynder virkelig tilladelseslisten.
 
@@ -249,10 +252,12 @@ De filer, den markerer, er lagerdele af erklærede open source-afhængigheder, d
 **Lave:**
 
 1. Installer en understøttet Node.js LTS -udgivelse (anbefalet: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Bekræft din version: `node --version` skal vise `v24.0.0` eller nyere på 24.x LTS linjen
 3. Geninstaller OmniRoute: `npm install -g omniroute`
 4. Genstart: `omniroute`
@@ -270,7 +275,7 @@ npm install -g --ignore-scripts --include=optional omniroute
 omniroute runtime check
 ```
 
-Hvis den forventede pakke er installeret, og dens oprindelige forespørgsel mislykkes, skal du stoppe serveren og køre `omniroute runtime repair`. Dette kører den gennemgåede kildeopbygning inde i den installerede SQLite pakke og tjekker den resulterende binding. En kildeopbygning skal have skriveadgang til den pakke, en C ++ værktøjskæde og Node.js headere. På Termux skal du installere de lokale byggeværktøjer (`pkg install python clang make`), før du anmoder om reparation.
+Hvis den forventede pakke er installeret, og dens oprindelige forespørgsel mislykkes, skal du stoppe serveren og køre `omniroute runtime repair`. Dette kører den gennemgåede kildeopbygning inde i den installerede SQLite pakke og kontrollerer den resulterende binding. En kildeopbygning skal have skriveadgang til den pakke, en C ++ værktøjskæde og Node.js headere. På Termux skal du installere de lokale byggeværktøjer (`pkg install python clang make`), før du anmoder om reparation.
 
 OmniRoute kan falde tilbage til de andre tilgængelige SQLite drivere. Se [SQLite Runtime Resolution](../ops/SQLITE_RUNTIME.md) for reserveordren.
 
@@ -394,36 +399,38 @@ i [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Docker-problemer
+## Docker problemer
 
-### Docker IPv6/nulstilling af forbindelse
+### Docker IPv6 / Forbindelsesnulstilling
 
 <a name="docker-ipv6"></a>
 
-**Symptomer:** `curl http://localhost:20128/v1/models` returnerer `curl: (56) Recv failure: Connection reset by peer`. Dashboardet og slutpunkter uden godkendelse virker, men godkendte slutpunkter fejler — det ligner et godkendelsesproblem, men er det ikke.
+**Symptomer:** `curl http://localhost:20128/v1/models` returnerer `curl: (56) Recv failure: Connection reset by peer`. Dashboard og ikke-godkendte endepunkter fungerer, men godkendte endepunkter fejler — det ligner et godkendelsesproblem, men er det ikke.
 
-**Årsag:** `docker run -p 20128:20128` eksponerer på både `0.0.0.0` (IPv4) og `::` (IPv6), men processen inde i containeren lytter kun på IPv4. På værter, hvor `localhost` først fortolkes som `::1`, lander forbindelsen på den eksponerede IPv6-port uden en bagvedliggende lytter → forbindelsen nulstilles.
+**Årsag:** `docker run -p 20128:20128` udgiver på både `0.0.0.0` (IPv4) og `::` (IPv6), men processen inde i containeren lytter kun på IPv4. På værter, hvor `localhost` løses til `::1` først, lander forbindelsen på den publicerede IPv6 port uden en lytter bagved. → forbindelsen nulstilles.
 
-**Løsning:**
+**Lave:**
 
-1. **Hurtig diagnosticering:** Kør `curl -4 http://localhost:20128/v1/models`. Hvis det virker med `-4`, men fejler uden, har du en uoverensstemmelse i IPv6-bindingen.
-2. **Permanent løsning:** Bind eksplicit til IPv4 ved at bruge `-p 127.0.0.1:20128:20128` i din `docker run`-kommando:
+1. **Hurtig diagnostik:** Kør `curl -4 http://localhost:20128/v1/models`. Hvis det virker med `-4`, men fejler uden, har du en IPv6 bindingsmismatch.
+2. **Permanent rettelse:** Bind til IPv4 eksplicit ved at bruge `-p 127.0.0.1:20128:20128` i din `docker run` kommando:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Dette gennemtvinger IPv4-bindingen og undgår samtidig at eksponere proxyen på alle værtens netværksgrænseflader.
+
+   Dette tvinger IPv4 bindingen og undgår også at udsætte proxyen på alle værtsgrænseflader.
 
 ---
 
-### CLI-værktøjet vises som ikke installeret
+### CLI -værktøjet viser ikke installeret
 
-1. Kontrollér runtime-felterne: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Til portabel tilstand: Brug image-målet `runner-cli` (med medfølgende CLI'er)
-3. Til værtsmonteringstilstand: Angiv `CLI_EXTRA_PATHS`, og montér værtens binære mappe som skrivebeskyttet
-4. Hvis `installed=true` og `runnable=false`: Den binære fil blev fundet, men bestod ikke helbredskontrollen
+1. Tjek runtime-felter: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Til bærbar tilstand: brug billedmål `runner-cli` (bundtet CLIs)
+3. For værtsmonteringstilstand: Indstil `CLI_EXTRA_PATHS` og monter værtsbin-mappen som skrivebeskyttet
+4. Hvis `installed=true` og `runnable=false`: binær blev fundet, men sundhedstjekket mislykkedes
 
-### Hurtig validering af runtime
+### Hurtig runtime validering
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -502,16 +509,16 @@ Hvis en udbyder gentagne gange går i tilstanden OPEN:
 
 ## Problemer med lydtransskription
 
-### Fejlen "Unsupported model"
+### "Ikke-understøttet model" fejl
 
-- Brug et model-id, hvor det første segment er en udbyder, som du har legitimationsoplysninger til (`openai/whisper-1`, `openrouter/deepgram/nova-3`). `deepgram/nova-3` alene kræver en separat Deepgram-nøgle.
-- Kontrollér, at udbyderen er tilsluttet under **Dashboard → Providers**
+- Brug et model-id, hvis første segment er en udbyder, du har legitimationsoplysninger til (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), eller en, som en anden tilsluttet udbyder også angiver.
+- Bekræft, at udbyderen er tilsluttet** Dashboard → Udbydere**
 
-### Transskriptionen er tom eller mislykkes
+### Transskription returnerer tom eller mislykkes
 
-- Kontrollér de understøttede lydformater: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Kontrollér, at filstørrelsen er inden for udbyderens grænser (typisk < 25MB)
-- Kontrollér gyldigheden af udbyderens API-nøgle på udbyderkortet
+- Tjek understøttede lydformater: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- Bekræft filstørrelsen er inden for udbyderens grænser (typisk < 25MB)
+- Tjek udbyderens API nøglegyldighed på udbyderkortet
 
 ---
 

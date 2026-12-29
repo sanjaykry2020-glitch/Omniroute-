@@ -113,7 +113,7 @@ automaticky bez akéhokoľvek štítku.
   - Aktualizuje odznaky README.md
 - [ ] Manuálne skontrolujte CHANGELOG.md a v prípade potreby vyčistite správy odovzdania
 - [ ] Uistite sa, že najnovšia sekcia semver v `CHANGELOG.md` sa rovná verzii `package.json`
-- [ ] Ponechajte `## [Unreleased]` ako prvú sekciu changelogu pre nadchádzajúcu prácu
+- [ ] Ponechajte si `## [Unreleased]` ako prvú sekciu changelogu pre nadchádzajúcu prácu
 - [ ] Aktualizácia `docs/openapi.yaml` → `info.version` sa musí rovnať verzii `package.json`
 
 ### Kvalita kódu
@@ -147,7 +147,7 @@ Husky hooks žijú v `.husky/` a spúšťajú sa automaticky pri operáciách gi
 - **predtlačenie:** rýchle deterministické brány — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (aktivované 2026-06-13). Zámerne vylučuje `test:unit` (pomalé; pokryté úlohou CI `test-unit` ).
   - Pred stlačením uvoľňovacích vetiev spustite `npm run test:unit` manuálne.
 
-Ak háčik zlyhá: opravte základný problém, neobíďte ho pomocou `--no-verify`.
+Ak hák zlyhá: opravte základný problém, neobíďte ho pomocou `--no-verify`.
 
 ### Konvenčné záväzky
 
@@ -241,7 +241,7 @@ Spustite NOT `npm run build` nasledované samostatným `npm run build:cli` na na
 - [ ] `npm run build:release` uspeje a `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] `npm run check:pack-artifact` clean — no `app.__qa_backup`, `scripts/scratch`, `package-lock.json`, alebo iné lokálne zvyšky
 - [ ] `dist/server.js` existuje po zostavení
-- [ ] Voliteľné miestne zabalené-runtime dym: `npm run dev:candidate -- validate` potom, čo `npm run dev:candidate -- build` spustí zbalený tarball na izolovanom `DATA_DIR` a skontroluje `/api/health` + `/v1/models` (pozri [Príspevok Golden Path](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
+- [ ] Voliteľné miestne zabalené-runtime dym: `npm run dev:candidate -- validate` potom, čo `npm run dev:candidate -- build` spustí zbalený tarball na izolovanom `DATA_DIR` a skontroluje `/api/health` + `/v1/models` (pozri [Príspevok Zlatá cesta](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
 
 ### Označenie a uvoľnenie
 
@@ -251,6 +251,7 @@ Spustite NOT `npm run build` nasledované samostatným `npm run build:cli` na na
   - Otvorí GitHub Release s telom changelogu
   - Pripája inštalačné programy Electron (ak sú vytvorené)
 - [ ] Alebo ručne:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

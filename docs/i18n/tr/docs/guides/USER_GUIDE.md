@@ -13,21 +13,21 @@ Sağlayıcıları yapılandırma, kombinasyonlar oluşturma, CLI araçlarını e
 ## İçindekiler
 
 - [Bir Bakışta Fiyatlandırma](#-pricing-at-a-glance)
-- [Kullanım Senaryoları](#-use-cases)
+- [Kullanım Durumları](#-use-cases)
 - [Sağlayıcı Kurulumu](#-provider-setup)
 - [CLI Entegrasyonu](#-cli-integration)
 - [Dağıtım](#-deployment)
-- [Kullanılabilir Modeller](#-available-models)
+- [Mevcut Modeller](#-available-models)
 - [Gelişmiş Özellikler](#-advanced-features)
 - [Otomatik Yönlendirme (Sıfır Yapılandırma)](#-auto-routing-zero-config)
 - [MCP ve A2A Entegrasyonu](#-mcp--a2a-integration)
-- [Yetenek Sistemi](#-skills-system)
+- [Beceri Sistemi](#-skills-system)
 - [Bellek Sistemi](#-memory-system)
-- [Webhook'lar](#-webhooks)
-- [Bulut Aracıları](#-cloud-agents)
-- [Programatik Yönetim](#-programmatic-management)
+- [Web kancaları](#-webhooks)
+- [Bulut Aracıları](#️-cloud-agents)
+- [Programatik Yönetim](#️-programmatic-management)
 - [Dahili CLI](#-internal-cli)
-- [Masaüstü Uygulaması (Electron)](#-desktop-application-electron)
+- [Masaüstü Uygulaması (Electron)](#️-desktop-application-electron)
 
 ---
 
@@ -520,60 +520,60 @@ export npm_config_fund=false
 export npm_config_audit=false
 
 do_build() {
-	# Determine target CPU arch for node-gyp
-	local _gyp_arch
-	case "$XBPS_TARGET_MACHINE" in
-		aarch64*) _gyp_arch=arm64 ;;
-		armv7*|armv6*) _gyp_arch=arm ;;
-		i686*) _gyp_arch=ia32 ;;
-		*) _gyp_arch=x64 ;;
-	esac
+  # Determine target CPU arch for node-gyp
+  local _gyp_arch
+  case "$XBPS_TARGET_MACHINE" in
+    aarch64*) _gyp_arch=arm64 ;;
+    armv7*|armv6*) _gyp_arch=arm ;;
+    i686*) _gyp_arch=ia32 ;;
+    *) _gyp_arch=x64 ;;
+  esac
 
-	# 1) Install all deps – skip scripts
-	NODE_ENV=development npm ci --ignore-scripts
+  # 1) Install all deps – skip scripts
+  NODE_ENV=development npm ci --ignore-scripts
 
-	# 2) Build the Next.js standalone bundle
-	npm run build
+  # 2) Build the Next.js standalone bundle
+  npm run build
 
-	# 3) Copy static assets into standalone
-	cp -r .next/static .next/standalone/.next/static
-	[ -d public ] && cp -r public .next/standalone/public || true
+  # 3) Copy static assets into standalone
+  cp -r .next/static .next/standalone/.next/static
+  [ -d public ] && cp -r public .next/standalone/public || true
 
-	# 4) Compile better-sqlite3 native binding
-	local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
-	(cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
+  # 4) Compile better-sqlite3 native binding
+  local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
+  (cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
 
-	# 5) Place the compiled binding into the standalone bundle
-	local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
-	mkdir -p "$_bs3_release"
-	cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
+  # 5) Place the compiled binding into the standalone bundle
+  local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
+  mkdir -p "$_bs3_release"
+  cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
 
-	# 6) Remove arch-specific sharp bundles
-	rm -rf .next/standalone/node_modules/@img
+  # 6) Remove arch-specific sharp bundles
+  rm -rf .next/standalone/node_modules/@img
 
-	# 7) Copy pino runtime deps omitted by Next.js static analysis:
-	for _mod in pino-abstract-transport split2 process-warning; do
-		cp -r "node_modules/$_mod" .next/standalone/node_modules/
-	done
+  # 7) Copy pino runtime deps omitted by Next.js static analysis:
+  for _mod in pino-abstract-transport split2 process-warning; do
+    cp -r "node_modules/$_mod" .next/standalone/node_modules/
+  done
 }
 
 do_check() {
-	npm run test:unit
+  npm run test:unit
 }
 
 do_install() {
-	vmkdir usr/lib/omniroute/.next
-	vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
+  vmkdir usr/lib/omniroute/.next
+  vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
 
-	# Prevent removal of empty Next.js app router dirs by the post-install hook
-	for _d in \
-		.next/standalone/.next/server/app/dashboard \
-		.next/standalone/.next/server/app/dashboard/settings \
-		.next/standalone/.next/server/app/dashboard/providers; do
-		touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
-	done
+  # Prevent removal of empty Next.js app router dirs by the post-install hook
+  for _d in \
+    .next/standalone/.next/server/app/dashboard \
+    .next/standalone/.next/server/app/dashboard/settings \
+    .next/standalone/.next/server/app/dashboard/providers; do
+    touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
+  done
 
-	cat > "${WRKDIR}/omniroute" <<'EOF'
+  cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
 export PORT="${PORT:-20128}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
@@ -581,11 +581,11 @@ export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
 exec node /usr/lib/omniroute/.next/standalone/server.js "$@"
 EOF
-	vbin "${WRKDIR}/omniroute"
+  vbin "${WRKDIR}/omniroute"
 }
 
 post_install() {
-	vlicense LICENSE
+  vlicense LICENSE
 }
 ```
 
@@ -606,12 +606,12 @@ post_install() {
 | `API_KEY_SECRET`                               | _(otomatik olarak oluşturulan)_                         | oluşturulan API anahtarları için HMAC sırrı — ilk çalıştırmada otomatik olarak oluşturulur ve `server.env` kalıcı olur                                        |
 | `REQUIRE_API_KEY`                              | `false`                                                 | `/v1/*` Taşıyıcı API anahtarını zorunlu kıl                                                                                                                   |
 | `ALLOW_API_KEY_REVEAL`                         | `false`                                                 | Kimliği doğrulanmış kontrol paneli kullanıcılarının talep üzerine depolanan API anahtar değerlerinin tamamını ortaya çıkarmasına izin ver                     |
-| `PROVIDER_LIMITS_SYNC_INTERVAL_MINUTES`        | `70`                                                    | Önbelleğe alınmış Sağlayıcı Sınırları verileri için sunucu tarafı yenileme temposu; UI yenileme düğmeleri hala manuel senkronizasyonu tetikliyor              |
+| `PROVIDER_LIMITS_SYNC_INTERVAL_MINUTES`        | `70`                                                    | Önbelleğe alınan Sağlayıcı Sınırları verileri için sunucu tarafı yenileme temposu; UI yenileme düğmeleri hala manuel senkronizasyonu tetikliyor               |
 | `PROVIDER_LIMITS_APIKEY_SYNC_INTERVAL_MINUTES` | _( `PROVIDER_LIMITS_SYNC_INTERVAL_MINUTES` takip eder)_ | API anahtarı (OAuth olmayan) bağlantılarda önbelleğe alınmış Sağlayıcı Sınırları verileri için sunucu tarafı yenileme ritmi; unset OAuth aralığını takip eder |
 | `DISABLE_SQLITE_AUTO_BACKUP`                   | `false`                                                 | writes/import/restore önce otomatik SQLite anlık görüntülerini devre dışı bırakın; manuel yedeklemeler hala çalışıyor                                         |
 | `APP_LOG_TO_FILE`                              | `true`                                                  | Diske uygulama ve denetim günlüğü çıktısını etkinleştirir                                                                                                     |
 | `AUTH_COOKIE_SECURE`                           | `false`                                                 | `Secure` kimlik doğrulama çerezini zorla ( HTTPS ters proxy'nin arkasında)                                                                                    |
-| `CLOUDFLARED_BIN`                              | ayarlanmamış                                            | Yönetilen indirme yerine mevcut `cloudflared` ikili programını kullanın                                                                                       |
+| `CLOUDFLARED_BIN`                              | ayarsız                                                 | Yönetilen indirme yerine mevcut `cloudflared` ikili programını kullanın                                                                                       |
 | `CLOUDFLARED_PROTOCOL`                         | `http2`                                                 | Yönetilen Hızlı Tüneller için aktarım (`http2`, `quic` veya `auto`)                                                                                           |
 | `OMNIROUTE_MEMORY_MB`                          | `512`                                                   | MBNode.js yığın sınırı                                                                                                                                        |
 | `PROMPT_CACHE_MAX_SIZE`                        | `50`                                                    | Maksimum istem önbellek girişleri                                                                                                                             |
@@ -628,7 +628,7 @@ Ortam değişkeni referansının tamamı için [README](../README.md) bakın.
 
 > Aşağıdaki liste v3.8.0 için `open-sse/config/providerRegistry.ts` derlenmiştir. Bulut katalogları (Gemini, OpenRouter, vb.), tam canlı kataloğun açık olması için — dinamik olarak senkronize edilir** Kontrol Paneli → Sağlayıcıları → [sağlayıcı] → Mevcut Modeller** veya `GET /api/models/catalog` arayın.
 >
-> Bir sağlayıcının yerleşik listesi kaymışsa şunu kullanın:** /models'ten içe aktar** o sayfada (veya etkinleştirin)** Otomatik Senkronizasyon** ) canlı yukarı akış kataloğunu çekmek için. Bu, LLM7.io (`gemini-3.1-flash-lite`) ve UncloseAI (`solidrust/Hermes-3-Llama-3.1-8B-AWQ`) için v3.8.50'de doğrulandı; Tozlaşmanın anonim erişimi aynı test geçişi sırasında yukarı akışla sınırlı kaldı.
+> Bir sağlayıcının yerleşik listesi kaymışsa şunu kullanın:** /models içe aktar** o sayfada (veya etkinleştirin)** Otomatik Senkronizasyon** ) canlı yukarı akış kataloğunu çekmek için. Bu, LLM7.io (`gemini-3.1-flash-lite`) ve UncloseAI (`solidrust/Hermes-3-Llama-3.1-8B-AWQ`) için v3.8.50'de doğrulandı; Tozlaşmanın anonim erişimi aynı test geçişi sırasında yukarı akışla sınırlı kaldı.
 
 **Claude Kodu (`cc/`)** — Pro/Max OAuth: `cc/claude-opus-4-8`, `cc/claude-opus-4-7`, `cc/claude-opus-4-6`, `cc/claude-opus-4-5-20251101`, `cc/claude-sonnet-4-6`, `cc/claude-sonnet-4-5-20250929`, `cc/claude-haiku-4-5-20251001`
 
@@ -652,7 +652,7 @@ Ortam değişkeni referansının tamamı için [README](../README.md) bakın.
 
 **xAI (`xai/`)** — Grok yerel: `xai/grok-4.3`, `xai/grok-4.20-multi-agent-0309`, `xai/grok-4.20-0309-reasoning`, `xai/grok-4.20-0309-non-reasoning`
 
-**Mistral (`mistral/`)** — AB tarafından barındırılan: `mistral/mistral-large-latest`, `mistral/mistral-medium-3-5` (2027-04-30'da kullanımdan kaldırılır; `mistral/mistral-large-4` kullanın), `mistral/mistral-small-latest`, `mistral/codestral-latest` (Mistral Codestral'ı 2026-12-31'de kullanımdan kaldırır; OmniRoute bu tarihten itibaren 410 ile reddeder)
+**Mistral (`mistral/`)** — AB tarafından barındırılan: `mistral/mistral-large-latest`, `mistral/mistral-medium-3-5` (30.04.2027'de emekli olur; `mistral/mistral-large-4` kullanın), `mistral/mistral-small-latest`, `mistral/codestral-latest` (Mistral Codestral'ı 31.02.2026'da emekli eder; OmniRoute bunu o tarihten itibaren 410 ile reddeder)
 
 **Şaşkınlık (`pplx/`)** — Aramayla zenginleştirilmiş: `pplx/sonar-deep-research`, `pplx/sonar-reasoning-pro`, `pplx/sonar-pro`, `pplx/sonar`
 
@@ -672,7 +672,7 @@ Ortam değişkeni referansının tamamı için [README](../README.md) bakın.
 
 **Gemini (Google Bulut `gemini/`)** : Statik liste olmadan Google — API anahtarı başına canlı olarak senkronize edildi. Bir anahtar bağlayın** Kontrol Paneli → Sağlayıcıları** sonra kullan** Mevcut Modeller** geçerli kataloğu içe aktarmak için (örneğin `gemini/gemini-3-pro`, `gemini/gemini-3-flash`).
 
-#### Uygulama Varsayılan Kimlik Bilgilerine sahip Vertex AI
+### Uygulama Varsayılan Kimlik Bilgilerine sahip Vertex AI
 
 ADC varsayılan olarak kapalıdır. Önce sunucuda `OMNIROUTE_VERTEX_ADC=true` ayarlayın: anahtarsız Vertex bağlantısının OmniRoute ana bilgisayarının kendi Google Cloud kimliğini kullanmasına olanak tanır.
 
@@ -755,7 +755,7 @@ Bu anahtarlar bir bağlantının `providerSpecificData` gider (örneğin `PUT /a
 
 - `toolNameMaxLength` (tamsayı, 1–1024) —, ağ geçidinin uzun araç adlarını reddettiği OpenAI sohbet formatı uyumlu bağlantılar için. Daha uzun adlar kısa takma adlar olarak gönderilir ve yanıtta geri yüklenir. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go ve Muse Code zaten ayar olmadan 64 karakterin üzerinde takma adlara sahiptir. Bir bağlantı değeri, Azure OpenAI / Azure AI Foundry varsayılanının (daha katı bir ağ geçidinin arkasındaki bir Azure bağlantısı) yerini alır ve özel uyumlu bir düğüm için sınırı belirler; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go ve Muse Code kayıt defteri sınırlarını korur ve bunu yok sayar.
 - `quotaEndpoint` — ağ geçidinin quota/credits uç noktası, kontrol paneli kota şeridi ve kotaya duyarlı yönlendirme için okunur. Hem OpenAI hem de Antropik uyumlu bağlantılarda çalışır; tam şekil `open-sse/services/usage/openaiCompatible.ts` belgelenmiştir.
-- `cache.cacheControlPassthrough`: LiteLLM veya Antropik uyumlu proxy'ler gibi bunları kabul eden yukarı akışlar için istemci `cache_control` işaretleyicilerini OpenAI biçimindeki isteklerde tutmak için `"openai-format"` olarak ayarlayın. Varsayılan olarak kapalıdır. OpenAI uyumlu bağlantılar aynı zamanda kontrol panelinde de bulunur.** Önbellek kontrolü geçişi** Bağlantı Ekle ve Düzenle iletişim kutularında. Bu seçenek tek başına yeterli değildir. İle** İstemci Önbellek Kontrolü** otomatik modda (varsayılan), işaretçiler yalnızca Claude Code istekleri için ve aşağıdaki örnekte olduğu gibi yalnızca bağlantı `cache.supportsPromptCaching` `true` olarak ayarladığında tutulur. Bunları her müşteriye saklamak için** Daima Koru** yerine. `PUT` `cache` nesnesinin tamamının yerini alır, bu nedenle her iki anahtarı da gönderin.
+- `cache.cacheControlPassthrough`: LiteLLM veya Antropik uyumlu proxy'ler gibi bunları kabul eden yukarı akışlar için istemci `cache_control` işaretleyicilerini OpenAI biçimindeki isteklerde tutmak için `"openai-format"` olarak ayarlayın. Varsayılan olarak kapalıdır. OpenAI uyumlu bağlantılar aynı zamanda kontrol panelinde de bulunur.** Önbellek kontrolü geçişi** Bağlantı Ekle ve Düzenle iletişim kutularında. Bu seçenek tek başına yeterli değildir. İle** İstemci Önbellek Kontrolü** otomatik modda (varsayılan), işaretçiler yalnızca Claude Code istekleri için ve aşağıdaki örnekte olduğu gibi yalnızca bağlantı `cache.supportsPromptCaching` `true` olarak ayarladığında tutulur. Bunları her istemcide tutmak için geçişi açık bırakın ve ayarlayın** İstemci Önbellek Kontrolü** ile** Daima Koru** . `PUT` `cache` nesnesinin tamamının yerini alır, bu nedenle her iki anahtarı da gönderin.
 
 ```json
 {
@@ -771,7 +771,7 @@ Bu anahtarlar bir bağlantının `providerSpecificData` gider (örneğin `PUT /a
 }
 ```
 
-### OmniRoute Akranlarını Zincirleme
+### OmniRoute Akranlarını Zincirlemek
 
 Başka bir OmniRoute ağ geçidi şu şekilde eklenebilir:** Özel OpenAI uyumlu** sağlayıcı. Eşin `/v1` tabanı URL ve bu eş tarafından verilen özel, en az ayrıcalıklı API anahtarını kullanın.
 
@@ -853,7 +853,7 @@ Sağlayıcıya göre türlerle (`chat`, `embedding`, `image`) gruplandırılmı�
 
 ### LLM Ağ Geçidi İstihbaratı (Faz 9)
 
-- **Anlamsal Önbellek** — Akış dışı, sıcaklık = 0 yanıtlarını otomatik olarak önbelleğe alır ( `X-OmniRoute-No-Cache: true` ile bypass)
+- **Anlamsal Önbellek** — Akış dışı, sıcaklık = 0 yanıtlarını otomatik olarak önbelleğe alır ( `X-OmniRoute-No-Cache: true` ile atlama)
 - **Bağımsızlık Talebi** — `Idempotency-Key` veya `X-Request-Id` başlığı aracılığıyla istekleri 5 saniye içinde tekilleştirir
 - **İlerleme Takibi** — `X-OmniRoute-Progress: true` başlığı aracılığıyla SSE `event: progress` olaylarını etkinleştirme
 
@@ -1037,7 +1037,7 @@ OmniRoute sağlayıcı düzeyinde esnekliği beş bileşenle uygular:
 
 5. **Hız Sınırı Otomatik Algılama** — Yukarı akış sağlayıcıları açık bekleme pencereleri döndürdüğünde, bu ipuçları, ayar etkinleştirildiğinde yerel bağlantı bekleme süresini geçersiz kılar.
 
-**Profesyonel İpucu:** Kullanın** Sağlık** Bir kesinti sonrasında canlı sağlayıcı kesicilerini incelemek ve sıfırlamak için sayfa. Dayanıklılık sayfası yalnızca yapılandırmayı değiştirir.
+**Profesyonel İpucu:** Şunu kullanın:** Sağlık** Bir kesinti sonrasında canlı sağlayıcı kesicilerini incelemek ve sıfırlamak için sayfa. Dayanıklılık sayfası yalnızca yapılandırmayı değiştirir.
 
 ---
 
@@ -1097,10 +1097,10 @@ General artık salt okunur günlük kaydını ve önbellek notlarını çoğaltm
 
 Şununla erişim:** Kontrol Paneli → Maliyetleri** .
 
-| Sekme             | Amaç                                                                                                                  |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **Bütçe**         | daily/weekly/monthly bütçeleri ve gerçek zamanlı izleme ile API anahtarı başına harcama sınırlarını belirleyin        |
-| **Fiyatlandırma** | Sağlayıcı başına 1K input/output token başına — maliyetini model fiyatlandırma girişlerini görüntüleyin ve düzenleyin |
+| Sekme             | Amaç                                                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Bütçe**         | daily/weekly/monthly bütçeleri ve gerçek zamanlı izleme ile API anahtarı başına harcama sınırlarını belirleyin      |
+| **Fiyatlandırma** | Sağlayıcı başına 1K input/output token başına — maliyeti model fiyatlandırma girişlerini görüntüleyin ve düzenleyin |
 
 ```bash
 # API: Set a budget
@@ -1129,10 +1129,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` yerel Deepgram rotasıdır ve bir Deepgram API anahtarına ihtiyaç duyar. Yalnızca OpenRouter yapılandırılmışsa `openrouter/deepgram/nova-3` kullanın.
+Önek sağlayıcıyı seçer. Bu sağlayıcının anahtarı olmadığında, istek aynı modeli listeleyen ilk bağlı sağlayıcıya gider, yani yalnızca OpenRouter anahtarı varsa `deepgram/nova-3` OpenRouter geçer.
 
 **Konuşmayı Metne Dönüştürme (transkripsiyon)** sağlayıcılar:
 
@@ -1194,7 +1194,7 @@ Devre dışı bırakmak** Akıl yürütme belirteci arabelleği** yukarı akış
 | ----------------------- | --------------------------------------------------------------------------- |
 | **Sistem Durumu**       | Çalışma süresi, sürüm, bellek kullanımı, veri dizini                        |
 | **Sağlayıcı Sağlığı**   | Genel sağlayıcı devre kesici çalışma zamanı durumu                          |
-| **Hız Limitleri**       | Hesap başına aktif bağlantı bekleme süreleri ve kalan süre                  |
+| **Oran Limitleri**      | Hesap başına aktif bağlantı bekleme süreleri ve kalan süre                  |
 | **Aktif Kilitlemeler**  | Etkin model kapsamlı kilitlemeler ve geçici hariç tutmalar                  |
 | **İmza Önbelleği**      | Veri tekilleştirme önbellek istatistikleri (etkin anahtarlar, isabet oranı) |
 | **Gecikme Telemetrisi** | Sağlayıcı başına p50/p95/p99 gecikme toplamı                                |
@@ -1236,17 +1236,17 @@ Otomatik yönlendirici, puanlama ağırlıklarının nasıl ayarlanacağı, sağ
 
 ## 🔌 MCP ve A2A Entegrasyonu
 
-OmniRoute hem bir **MCP sunucusudur** (Model Context Protocol) hem de bir **A2A sunucusudur** (Agent-to-Agent JSON-RPC 2.0). MCP uyumlu herhangi bir IDE veya aracı ana makinesi, OmniRoute araçlarını doğrudan çağırabilir — ek bir sarmalayıcı gerekmez.
+OmniRoute her ikisi de bir**MCP sunucusu** (Model Bağlam Protokolü) ve**A2A sunucusu** (Ajandan Aracıya JSON-RPC 2.0). Herhangi bir MCP uyumlu IDE veya aracı ana bilgisayarı, OmniRoute araçlarını doğrudan — çağırabilir, ekstra sarmalayıcıya gerek yoktur.
 
-### MCP aktarımları
+### MCP taşımaları
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **Akışlı HTTP**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (stdio tercih eden IDE eklentileri için)
+- **Yayınlanabilir HTTP** : `http://localhost:20128/api/mcp/stream`
+- **stdio** : `omniroute --mcp` (stdio'yu tercih eden IDE eklentileri için)
 
-### Claude Desktop'ı bağlama
+### Claude Masaüstü'nü bağlayın
 
-macOS'ta `~/Library/Application Support/Claude/claude_desktop_config.json` dosyasını veya Windows/Linux'taki eşdeğerini düzenleyin:
+`~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) veya Windows/Linux eşdeğerini düzenleyin:
 
 ```json
 {
@@ -1259,13 +1259,13 @@ macOS'ta `~/Library/Application Support/Claude/claude_desktop_config.json` dosya
 }
 ```
 
-### Cursor / Continue / VS Code MCP'yi bağlama
+### Cursor bağla / Devam et / VS Kodu MCP
 
-`http://localhost:20128/api/mcp/sse` SSE URL'sini ve **Dashboard → API Keys** bölümünde oluşturulan bir Bearer API anahtarını kullanın.
+SSE URL `http://localhost:20128/api/mcp/sse` ve şurada oluşturulan Taşıyıcı API anahtarını kullanın:** Kontrol Paneli → API Tuşları** .
 
 ### Kapsamlar
 
-MCP şu anda 32 adlandırılmış kapsam tanımlar. Her Bearer anahtarı belirli kapsamlarla sınırlandırılabilir — kapsamların ve araçların kesin listesi için [MCP-SERVER.md](../frameworks/MCP-SERVER.md), JSON-RPC şeması içinse [A2A-SERVER.md](../frameworks/A2A-SERVER.md) dosyasına bakın.
+MCP adlandırılmış kapsamları tanımlar. Her Taşıyıcı anahtarı belirli kapsamlarla sınırlandırılabilir — yetkili kapsam ve araç envanteri için [MCP-SERVER.md](../frameworks/MCP-SERVER.md) ve JSON-RPC şeması için [A2A-SERVER.md](../frameworks/A2A-SERVER.md) bakın.
 
 ---
 

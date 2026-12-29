@@ -221,12 +221,15 @@ U belgilagan fayllar ish stoli ilovasi bilan birlashtirilgan e'lon qilingan, och
 **Nima qilsa bo'ladi:**
 
 1. **Avval yuklab olishingizni tasdiqlang** (buzilgan faylni istisno qiladi). Har bir nashr `latest.yml` nashr etadi, uning `sha512` maydoni (base64) `OmniRoute.Setup.<version>.exe` o'rnatuvchisini qamrab oladi. PowerShell da, o'rnatuvchini o'z ichiga olgan papkadan:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Chiqish `latest.yml` → `sha512` mos kelishi kerak. Agar shunday bo'lmasa, faylni o'chiring va faqat [GitHub relizlar sahifasidan](https://github.com/cheaper-inference/OmniRoute/releases) qayta yuklab oling.
+
 2. **Qayta tiklash + istisno** — qaytarib olingan narsalarni karantindan tiklang va `%LOCALAPPDATA%\Programs\OmniRoute` uchun istisno qo‘shing (Kaspersky → Settings → Threats and Exclusions), so‘ng qayta o‘rnating.
 3. **Noto'g'ri pozitiv haqida xabar bering** — <https://opentip.kaspersky.com/>. Foydalanuvchi tomonidan taqdim etilgan FP hisobotlari ruxsat etilgan ro'yxatni tezlashtiradi.
 
@@ -249,10 +252,12 @@ U belgilagan fayllar ish stoli ilovasi bilan birlashtirilgan e'lon qilingan, och
 **Tuzatish:**
 
 1. Qo'llab-quvvatlanadigan Node.js LTS versiyasini o'rnating (tavsiya etiladi: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Versiyangizni tasdiqlang: `node --version` 24.x LTS qatorida `v24.0.0` yoki undan yangiroq ko‘rinishi kerak
 3. OmniRoute qayta o'rnating: `npm install -g omniroute`
 4. Qayta ishga tushirish: `omniroute`
@@ -270,7 +275,7 @@ npm install -g --ignore-scripts --include=optional omniroute
 omniroute runtime check
 ```
 
-Agar kutilgan paket o'rnatilgan bo'lsa va uning mahalliy so'rovi bajarilmasa, serverni to'xtating va `omniroute runtime repair` ishga tushiring. Bu o'rnatilgan SQLite to'plami ichida ko'rib chiqilgan manba tuzilishini ishga tushiradi va natijada bog'lanishni tekshiradi. Manba tuzilmasi ushbu paketga, C ++ asboblar zanjiriga va Node.js sarlavhalariga yozish huquqini talab qiladi. Termux-da ta'mirlashni so'rashdan oldin mahalliy qurish vositalarini (`pkg install python clang make`) o'rnating.
+Agar kutilgan paket o'rnatilgan bo'lsa va uning mahalliy so'rovi bajarilmasa, serverni to'xtating va `omniroute runtime repair` ishga tushiring. Bu o'rnatilgan SQLite paketi ichida ko'rib chiqilgan manba tuzilishini ishga tushiradi va natijada bog'lanishni tekshiradi. Manba tuzilmasi ushbu paketga, C ++ asboblar zanjiriga va Node.js sarlavhalariga yozish huquqini talab qiladi. Termux-da ta'mirlashni so'rashdan oldin mahalliy qurish vositalarini (`pkg install python clang make`) o'rnating.
 
 OmniRoute boshqa mavjud SQLite drayverlariga qaytishi mumkin. Qayta tiklash tartibi uchun [SQLite Runtime Resolution-ga](../ops/SQLITE_RUNTIME.md) qarang.
 
@@ -394,36 +399,38 @@ To‘liq tafsilotlar va ikkita Kiro hisobini yonma-yon qo‘shish bo‘yicha bos
 
 ---
 
-## Docker bilan bogʻliq muammolar
+## Docker muammolari
 
-### Docker IPv6 / Ulanishning uzilishi
+### Docker IPv6 / Ulanishni tiklash
 
 <a name="docker-ipv6"></a>
 
-**Alomatlar:** `curl http://localhost:20128/v1/models` buyrugʻi `curl: (56) Recv failure: Connection reset by peer` xatosini qaytaradi. Boshqaruv paneli va autentifikatsiya talab qilmaydigan endpointlar ishlaydi, ammo autentifikatsiya talab qiladigan endpointlar ishlamaydi — bu autentifikatsiya muammosiga oʻxshaydi, lekin aslida unday emas.
+**Alomatlar:** `curl http://localhost:20128/v1/models` `curl: (56) Recv failure: Connection reset by peer` ni qaytaradi. Boshqaruv paneli va autentifikatsiya qilinmagan so'nggi nuqtalar ishlaydi, lekin autentifikatsiya qilingan so'nggi nuqtalar muvaffaqiyatsiz tugadi — bu autentifikatsiya muammosiga o'xshaydi, lekin unday emas.
 
-**Sabab:** `docker run -p 20128:20128` portni ham `0.0.0.0` (IPv4), ham `::` (IPv6) manzillarida eʼlon qiladi, ammo konteyner ichidagi jarayon faqat IPv4 orqali tinglaydi. `localhost` avval `::1` manziliga aniqlanadigan xostlarda ulanish ortida tinglovchi boʻlmagan eʼlon qilingan IPv6 portiga tushadi → ulanish uziladi.
+**Sabab:** `docker run -p 20128:20128` ikkala `0.0.0.0` (IPv4) va `::` (IPv6) da nashr etadi, lekin konteyner ichidagi jarayon faqat IPv4 da tinglaydi. `localhost` birinchi bo'lib `::1` ga o'tadigan xostlarda ulanish IPv6 nashr etilgan portga tushadi, uning orqasida tinglovchi yo'q, → ulanish qayta tiklanadi.
 
 **Tuzatish:**
 
-1. **Tezkor diagnostika:** `curl -4 http://localhost:20128/v1/models` buyrugʻini ishga tushiring. Agar u `-4` bilan ishlasa, ammo usiz ishlamasa, sizda IPv6 bogʻlash nomuvofiqligi mavjud.
-2. **Doimiy tuzatish:** `docker run` buyrugʻida `-p 127.0.0.1:20128:20128` dan foydalanib, IPv4 manziliga aniq bogʻlang:
+1. **Tez diagnostika:** `curl -4 http://localhost:20128/v1/models` ishga tushiring. Agar u `-4` bilan ishlayotgan bo'lsa, lekin u holda muvaffaqiyatsiz bo'lsa, sizda IPv6 ulanishi mos kelmasligi mavjud.
+2. **Doimiy tuzatish:** `docker run` buyrug'ida `-p 127.0.0.1:20128:20128` dan foydalanib, IPv4 -ga aniq bog'lang:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Bu IPv4 bogʻlanishini majburlaydi va proksining xostdagi barcha interfeyslarda ochiq boʻlishiga ham yoʻl qoʻymaydi.
+
+   Bu IPv4 ulanishini majburlaydi va barcha xost interfeyslarida proksi-serverni ochishdan qochadi.
 
 ---
 
-### CLI vositasi oʻrnatilmagan deb koʻrsatiladi
+### CLI Tool Shows o'rnatilmagan
 
-1. Bajarilish muhiti maydonlarini tekshiring: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Portativ rejim uchun: `runner-cli` obraz nishonidan foydalaning (CLI vositalari ichiga kiritilgan)
-3. Xostni ulash rejimi uchun: `CLI_EXTRA_PATHS` ni sozlang va xostdagi bin katalogini faqat oʻqish rejimida ulang
-4. Agar `installed=true` va `runnable=false` boʻlsa: bajariladigan fayl topilgan, ammo holat tekshiruvidan oʻta olmagan
+1. Ish vaqti maydonlarini tekshiring: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. Portativ rejim uchun: tasvir maqsadli `runner-cli` (jamlangan CLIs) dan foydalaning
+3. Xost o'rnatish rejimi uchun: `CLI_EXTRA_PATHS` va mount host bin katalogini faqat o'qish uchun qilib belgilang
+4. Agar `installed=true` va `runnable=false`: binar topildi, lekin sog'liqni tekshirish muvaffaqiyatsiz tugadi
 
-### Bajarilish muhitini tezkor tekshirish
+### Tez ish vaqtini tekshirish
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -500,18 +507,18 @@ Agar provayder qayta-qayta OPEN holatiga o‘tsa:
 
 ---
 
-## Audio transkripsiya bilan bogʻliq muammolar
+## Audio transkripsiya muammolari
 
-### "Qoʻllab-quvvatlanmaydigan model" xatosi
+### "Qo'llab-quvvatlanmaydigan model" xatosi
 
-- Birinchi segmenti hisob ma’lumotlaringiz mavjud bo‘lgan provayderni bildiruvchi model id identifikatoridan foydalaning (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Oddiy `deepgram/nova-3` uchun mahalliy Deepgram kaliti talab qilinadi.
-- Provayder **Boshqaruv paneli → Provayderlar** bo‘limida ulanganini tekshiring
+- Birinchi segmenti hisob maʼlumotlariga ega boʻlgan provayder (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`) yoki boshqa ulangan provayder roʻyxatida boʻlgan model identifikatoridan foydalaning.
+- Provayder ulanganligini tekshiring** Boshqaruv paneli → provayderlari**
 
-### Transkripsiya bo‘sh qaytmoqda yoki bajarilmayapti
+### Transkripsiya bo'sh qaytariladi yoki bajarilmaydi
 
-- Qo‘llab-quvvatlanadigan audio formatlarni tekshiring: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Fayl hajmi provayder cheklovlari doirasida ekanini tekshiring (odatda < 25MB)
-- Provayder kartasida API kaliti haqiqiyligini tekshiring
+- Qo'llab-quvvatlanadigan audio formatlarini tekshiring: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- Fayl hajmi provayder chegaralari ichida ekanligini tekshiring (odatda < 25MB)
+- Provayder kartasida provayder API kalitining amal qilishini tekshiring
 
 ---
 

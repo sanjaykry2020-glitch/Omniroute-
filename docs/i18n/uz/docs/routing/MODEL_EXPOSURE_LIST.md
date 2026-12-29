@@ -64,7 +64,7 @@ Bu sahifadagi boshqa roʻyxatlar singari, u faqat reklamani oʻzgartiradi: har b
 
 ## Model nomlaridagi provayder (`catalogProviderInName`)
 
-Faqat modelning `name` ko'rsatadigan va shu sababli qator qaysi provayderga (#20369, #4516) yo'nalishini ayta olmaydigan mijozlar uchun boolean, sukut bo'yicha `false`. `true` bo'lsa, ommaviy ro'yxatdagi har bir provayder qatori `name` ` · <Provider>` bilan tugaydi, masalan `Claude Haiku 5.5 · OpenRouter`. Bu yorliqni yoqish uchun `MODEL_CATALOG_INCLUDE_NAMES` bayrog‘i kerak bo‘ladi, bu birlamchi hisoblanadi. Ushbu bayroq o'chirilganda, ro'yxat har bir qatordan `name` olib tashlaydi, shuning uchun `catalogProviderInName` rost bo'lsa ham qo'shimcha ko'rinmaydi.
+Faqat modelning `name` ko'rsatadigan va shu sababli qator qaysi provayderga (#20369, #4516) yo'nalishini ayta olmaydigan mijozlar uchun boolean, sukut bo'yicha `false`. `true` bo'lsa, ommaviy ro'yxatdagi har bir provayder qatori `name` bo'sh joydan keyin `· <Provider>`, masalan `Claude Haiku 5.5 · OpenRouter` bilan tugaydi. Bu yorliqni yoqish uchun `MODEL_CATALOG_INCLUDE_NAMES` bayrog‘i kerak bo‘ladi, bu birlamchi hisoblanadi. Ushbu bayroq o'chirilganda, ro'yxat har bir qatordan `name` olib tashlaydi, shuning uchun `catalogProviderInName` rost bo'lsa ham qo'shimcha ko'rinmaydi.
 
 Uni yoqing** Sozlamalar → Routing → Modellar API ro'yxati** , yoki `PATCH /api/settings {"catalogProviderInName": true}` bilan.
 

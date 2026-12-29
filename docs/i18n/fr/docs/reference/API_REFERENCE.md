@@ -93,7 +93,11 @@ Lorsque la résolution du modèle signale un modèle inconnu, OmniRoute renvoie 
 
 > **Lorsque `X-OmniRoute-Decision` est manquant :** une requête de streaming qui n'a pas de réponse après 1 s (15 s pour certains fournisseurs plus lents, et pour Claude Code sur `/v1/messages`) obtient ses trames `200` et keepalive avant les réponses en amont, de sorte que les en-têtes qui décrivent la route ne peuvent plus être envoyés. Il en va de même pour une requête sans streaming qui attend plus longtemps que `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, qui est désactivée par défaut. `X-OmniRoute-Version` est envoyé dans les deux cas.
 
+<!-- -->
+
 > **Remappage des efforts :** lorsque OmniRoute abaisse un `reasoning_effort` pour une cible Claude (`max` ou `xhigh` à `high` sur un modèle sans, `minimal` à `none`, ce qui signifie pas de réflexion), la réponse porte `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. L'en-tête est absent lorsque l'effort est conservé comme demandé.
+
+<!-- -->
 
 > Remarque Nginx : si vous comptez sur des en-têtes de soulignement (par exemple `x_session_id`), activez `underscores_in_headers on;`.
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Où trouver l'identifiant.** Ouvrez la page du fournisseur dans le tableau de bord (** Tableau de bord Fournisseurs → → <provider>** ) et cliquez sur la puce d'identification `xxxxxxxx…` sur une ligne de connexion — elle copie l'identifiant de connexion complet.
-- **Quelles demandes l’honorent.** Requêtes à modèle unique (`provider/model`) sur `/v1/chat/completions`, `/v1/messages` et `/v1/responses`. Les combos ignorent l'en-tête : épinglez plutôt un compte par étape de combo via la propre connexion de l'étape.
+- **Quelles demandes l’honorent.** Requêtes à modèle unique (`provider/model`) sur `/v1/chat/completions`, `/v1/messages` et `/v1/responses`. Les combos ignorent l'en-tête : épinglez plutôt un compte par étape de combo via la propre connexion de l'étape. `/v1/audio/transcriptions` l'honore également pour les demandes portant sur un seul modèle, sauf qu'une connexion épinglée en temps de recharge ne libère pas la broche.
 - **Le code PIN est strict, pas une préférence.** La connexion épinglée est utilisée exclusivement. Un échec dans la requête enregistre le temps de recharge du compte mais le fait** pas** passez à un compte frère du même fournisseur.
 - **Le temps de recharge et le quota libèrent la broche.** Pendant que la connexion épinglée se refroidit, est épuisée ou est bloquée par une politique de quota, les demandes ultérieures reviennent aux autres connexions du fournisseur, exactement comme le trafic non épinglé.
 - **Les identifiants inconnus ou désactivés échouent.** Un identifiant qui ne figure pas dans le pool actif du fournisseur (supprimé, désactivé ou appartenant à un autre fournisseur) ne laisse aucun compte éligible, de sorte que la demande échoue au lieu d'être acheminée silencieusement ailleurs.
@@ -141,7 +145,11 @@ Source : `src/sse/handlers/chat.ts` (lecture de l'en-tête), `src/sse/services/
 
 > **Champs de requête supprimés :** lorsqu'un 400/422 en amont rejette les champs de requête et OmniRoute réessaye sans eux, la réponse contient `X-OmniRoute-Dropped-Fields` avec les noms de champs supprimés, séparés par des virgules et triés (par exemple `seed, service_tier`; les champs par message sont lus `messages.*.<name>`). Il répertorie uniquement les noms, jamais les valeurs, et est absent lorsque rien n'a été supprimé. Les réponses en streaming et hors streaming le transportent toutes deux.
 
+<!-- -->
+
 > **En-têtes de télémétrie des coûts :** les réponses réussies sans streaming portent également l'ensemble de télémétrie de coût `X-OmniRoute-*` — `X-OmniRoute-Response-Cost` (USD, fixe 10 décimales ; `0.0000000000` pour free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit` et `X-OmniRoute-Fallback-Attempts` (uniquement lorsque > 0), plus `X-OmniRoute-Request-Id` et `X-OmniRoute-Version`. Ceux-ci sont émis par les complétions de chat, `/v1/responses`, `/v1/messages`,** et les points de terminaison des médias** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` et `/v1/moderations` (coût toujours `0`). Le coût des médias est calculé par modalité (par image, par seconde, par caractère, par unité de recherche) lorsque la tarification est disponible, sinon `0` (fail-open).
+
+<!-- -->
 
 > **Sémantique du coût d'accès au cache :** sur un cache sémantique HIT (`X-OmniRoute-Cache-Hit: true`), aucun appel en amont n'est effectué, donc `X-OmniRoute-Response-Cost` est `0.0000000000` (le** incrémentiel** coût de service du coup). Le coût original/would-have-been est déclaré séparément dans `X-OmniRoute-Cost-Saved`. Les consommateurs de facturation doivent totaliser `X-OmniRoute-Response-Cost` (les appels ne coûtent rien) ; l'analyse du cache peut regrouper `X-OmniRoute-Cost-Saved`.
 
@@ -709,7 +717,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Reclassez les nœuds du fournisseur :** `POST /v1/rerank` achemine également vers des nœuds fournisseurs compatibles OpenAI (oMLX, vLLM, Infinity, TEI derrière une passerelle, …) adressés comme `<node-prefix>/<model>`. Les nœuds de bouclage (`localhost`, `127.0.0.1`, `172.16.0.0/12`) sont toujours éligibles, tout comme les noms d'hôtes que l'opérateur répertorie dans `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (par exemple, un nom de service Docker/Compose tel que `http://reranker:8080/v1`; ceux-ci sont appelés directement, jamais via `HTTP(S)_PROXY` ou le proxy épinglé d'une connexion). Les nœuds sur tout autre hôte — une boîte LAN ou un homologue Tailscale — ne sont éligibles que lorsque l'opérateur active l'indicateur de fonctionnalité `RERANK_REMOTE_PROVIDER_NODES`** et** le URL de base du nœud transmet la politique URL sortante du fournisseur (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). L'étape de reclassement du moteur de mémoire appelle cette route via un bouclage, donc la même règle régit `rerankProviderModel` dans les paramètres de mémoire.
 >
-> **Formes de serveur local :** le nœud est appelé en `<base>/v1/rerank` et, en 404, en `<base>/rerank` (Infinity, TEI). Le corps en amont porte à la fois l'orthographe Cohere/OpenAI (`documents`, `return_documents`) et l'orthographe TEI (`texts`, `return_text`), et la réponse en amont est normalisée par rapport à l'enveloppe Cohere : `[{index, score, text}]` nu de TEI, `{results: [{index, score}]}` des passerelles minces et `{data: [...]}` de style Voyage reviennent tous au client sous la forme `{results: [{index, relevance_score, document?}]}`, triés par score et plafonnés à `top_n`.
+> **Formes de serveur local :** le nœud est appelé en `<base>/v1/rerank` et, en 404, en `<base>/rerank` (Infinity, TEI). Un URL de base dont le chemin se termine déjà par `/rerank` ou `/reranks` est appelé tel quel — en y ajoutant `/v1/rerank` cela produirait un chemin doublé (`…/v1/reranks/v1/rerank`) qui 404s. Le corps en amont porte à la fois l'orthographe Cohere/OpenAI (`documents`, `return_documents`) et l'orthographe TEI (`texts`, `return_text`), et la réponse en amont est normalisée par rapport à l'enveloppe Cohere : `[{index, score, text}]` nu de TEI, `{results: [{index, score}]}` des passerelles minces et `{data: [...]}` de style Voyage reviennent tous au client sous la forme `{results: [{index, relevance_score, document?}]}`, triés par score et plafonnés à `top_n`.
+
+<!-- -->
 
 > **Découverte du nœud fournisseur :** les modèles sur un nœud fournisseur compatible OpenAI apparaissent dans `GET /v1/models` sous le préfixe du nœud. Les lignes qui ne contiennent aucune métadonnée de point de terminaison (typique des listes `/v1/models` locales) héritent du nœud `apiType`, donc les modèles d'un nœud `embeddings` sont `type: "embedding"` et les modèles d'un nœud `rerank` sont `type: "rerank"` au lieu de discuter par défaut ; un `supportedEndpoints` explicite sur une ligne synchronisée ou ajoutée manuellement est toujours prioritaire.
 
@@ -1583,59 +1593,39 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Transcrivez des fichiers audio à l’aide de n’importe quel fournisseur STT configuré. Le premier segment du chemin sélectionne le fournisseur natif (`openai/…`, `deepgram/…`). Les passerelles qui réexportent le modèle d’un autre fournisseur utilisent un identifiant qualifié
-(`openrouter/deepgram/nova-3`).
+Transcrivez les fichiers audio à l'aide de n'importe quel fournisseur STT configuré. Le premier segment de chemin sélectionne le fournisseur natif (`openai/…`, `deepgram/…`). Les passerelles qui réexportent le modèle d'un autre fournisseur utilisent un identifiant qualifié (`openrouter/deepgram/nova-3`).
 
-Sélectionnez **Codex Transcribe (OAuth)** dans l’onglet **Conversion parole-texte**, ou envoyez
-`model=cx/transcribe` (`codex/transcribe` fonctionne également). OmniRoute réutilise une connexion OAuth Codex existante et envoie l’enregistrement au point de terminaison de transcription interne de ChatGPT.
+Sélectionner**Codex Transcription (OAuth)** dans le** Parole en texte** onglet, ou envoyer `model=cx/transcribe` (`codex/transcribe` fonctionne également). OmniRoute réutilise une connexion Codex OAuth existante et envoie l'enregistrement au point de terminaison de transcription interne de ChatGPT.
 
-> **Point de terminaison non officiel.** Il ne s’agit pas d’une API OpenAI documentée. L’audio est envoyé à
-> OpenAI via le compte OAuth Codex (par l’intermédiaire du proxy configuré pour la connexion), et
-> le point de terminaison peut être modifié ou cesser de fonctionner sans préavis. Il est activé uniquement par le modèle :
-> `cx/transcribe` n’est jamais sélectionné automatiquement. Utilisez-le uniquement pour les fichiers audio que vous êtes autorisé à
-> envoyer à OpenAI.
+> **Point de terminaison non officiel.** Ce n'est pas un OpenAI API documenté. L'audio est envoyé à OpenAI sous le compte Codex OAuth (via le proxy configuré de la connexion) et le point de terminaison peut changer ou cesser de fonctionner sans préavis. Il s'agit d'une option opt-in par modèle uniquement : `cx/transcribe` n'est jamais sélectionné automatiquement. Utilisez-le uniquement pour l'audio que vous êtes autorisé à envoyer à OpenAI.
 
-Ce modèle accepte un champ multipart `file` d’une taille maximale de 25 Mio et d’une durée maximale de 120 secondes. Le champ facultatif
-`response_format` peut prendre la valeur `json` (par défaut, avec un champ `text`) ou `text`. La langue,
-les invites, les horodatages et les formats de sous-titres ne sont pas pris en charge. FFmpeg convertit
-localement l’audio en WAV PCM16 mono à 16 kHz. FFmpeg doit être disponible dans le `PATH` : l’image Docker par défaut
-ne l’inclut pas ; construisez donc l’image avec `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`.
-Sans FFmpeg, la requête échoue avec le code 503.
+Ce modèle accepte un `file` en plusieurs parties jusqu'à 25 MiB et 120 secondes. Le `response_format` facultatif est `json` (par défaut, avec un champ `text` ) ou `text`. La langue, les invites, les horodatages et les formats de sous-titres ne sont pas pris en charge. FFmpeg convertit l'audio localement en mono 16 kHz PCM16 WAV. FFmpeg doit être sur `PATH`: l'image Docker par défaut ne l'inclut pas, donc construisez avec `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Sans FFmpeg la requête échoue avec 503.
 
-**Requête :**
+**Demande:**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-**Réponse :**
+**Réponse:**
 
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Exemples d’identifiants de modèle :** `openai/whisper-1` (nécessite une clé OpenAI),
-`openrouter/deepgram/nova-3` (nécessite une clé OpenRouter),
-`deepgram/nova-3` (nécessite une clé Deepgram native). Une requête utilisant simplement
-`deepgram/nova-3` n’utilise **pas** OpenRouter.
+**Exemples d'identifiants de modèle :** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Le préfixe sélectionne le fournisseur. Lorsque ce fournisseur n'a pas de clé, la requête est adressée au premier fournisseur connecté qui répertorie le même modèle et que votre clé API ne bloque pas, donc `deepgram/nova-3` passe par OpenRouter si seul OpenRouter possède une clé. L'audio d'un fournisseur personnalisé reste chez ce fournisseur.
 
-**Formats pris en charge :** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
+**Formats pris en charge :** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`) :** transcription en mode fichier via le WebSocket
-Gemini Live (nécessite une clé API Gemini). Le fichier importé est converti en PCM mono à 16 kHz avec `ffmpeg`
-(doit être disponible dans le `PATH`, sauf si le fichier est déjà un WAV PCM mono à 16 kHz), puis transmis à la session ; le
-texte final est renvoyé sous la forme `{ "text": "..." }`. Les champs de formulaire facultatifs `language` et `prompt` sont
-transmis. Limites : les importations de plus de 25 Mio ou les fichiers audio décodés de plus de 10 minutes renvoient
-`413` ; une conversion qui dure plus de 60 s est interrompue et renvoie `504`. La clé API est envoyée uniquement dans
-l’en-tête `x-goog-api-key`, jamais dans l’URL du WebSocket.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`) :** utilisez le format `json` avec `gpt-transcribe`. Il faut des champs de formulaire `languages[]` et `keywords[]` répétés ; un seul `language` est transmis sous la forme `languages[]`. Pour les horodatages, `verbose_json`, `srt` ou `vtt`, utilisez `whisper-1`, que OpenAI s'arrête le 26/02/2027 avec `/v1/audio/translations`.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`) :** transcription en mode fichier sur Gemini Live WebSocket (nécessite une clé Gemini API ). Le téléchargement est converti en 16 kHz mono PCM avec `ffmpeg` (doit être sur `PATH`, sauf si le fichier est déjà un 16 kHz mono PCM WAV), diffusé en continu vers la session et le texte finalisé est renvoyé sous la forme `{ "text": "..." }`. Les champs facultatifs du formulaire `language` et `prompt` sont transmis. Limites : les téléchargements supérieurs à 25 MiB ou l'audio décodé de plus de 10 minutes répondent `413`; une conversion qui dure plus de 60 s est tuée et répond `504`. La clé API est envoyée dans l'en-tête `x-goog-api-key` uniquement, jamais dans le WebSocket URL.
 
 ---
 
@@ -1736,6 +1726,8 @@ Content-Type: application/json
 ```
 
 > **Notes de schéma** (`setBudgetSchema`) : `apiKeyId` est requis ; au moins l'un des éléments `dailyLimitUsd`, `weeklyLimitUsd` ou `monthlyLimitUsd` doit être supérieur à zéro. Champs facultatifs : `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). L'ancienne forme `{keyId, limit, period}` renvoie `400 Bad Request`.
+
+<!-- -->
 
 > Chaque limite supérieure à zéro est appliquée sur sa propre période (jour, semaine commençant lundi, mois civil ; UTC, décalé de `resetTime`). `resetInterval` sélectionne la période sur laquelle portent le résumé et le rapport d'avertissement. Une règle plus ancienne s'applique toujours : lorsque `resetInterval` est `weekly` ou `monthly` et que la limite de cette période est zéro, `dailyLimitUsd` est également comparé aux dépenses de toute la période. Le `Retry-After` d'une requête refusée est la réinitialisation de la limite qui la refuse ; quand plusieurs le font, le dernier.
 
@@ -2264,38 +2256,40 @@ Gérez le cache sémantique et le cache de raisonnement.
 
 ## Système de mémoire
 
-Gérez la mémoire persistante (FTS5 + intégrations vectorielles).
+Gérer la mémoire persistante (intégrations vectorielles FTS5 + ).
 
-| Méthode | Chemin             | Description                                                                                       |
-| ------- | ------------------ | ------------------------------------------------------------------------------------------------- |
-| GET     | `/api/memory`      | Répertorier les entrées de mémoire (filtrer par portée, type et requête de recherche)             |
-| POST    | `/api/memory`      | Créer une nouvelle entrée de mémoire — corps : `{scope, type, content, metadata?}`                |
-| GET     | `/api/memory/[id]` | Obtenir une entrée de mémoire spécifique                                                          |
-| PUT     | `/api/memory/[id]` | Mettre à jour une entrée de mémoire                                                               |
-| DELETE  | `/api/memory/[id]` | Supprimer une entrée de mémoire                                                                   |
-| GET     | `/api/memory?q=`   | Rechercher dans la mémoire (FTS5 + vecteur) — les statistiques sont incluses dans la même réponse |
+| Méthode | Chemin             | Description                                                                                  |
+| ------- | ------------------ | -------------------------------------------------------------------------------------------- |
+| GET     | `/api/memory`      | Répertorier les entrées de mémoire (filtrer par portée, type, requête de recherche)          |
+| POST    | `/api/memory`      | Créez une nouvelle entrée de mémoire — body : `{scope, type, content, metadata?}`            |
+| GET     | `/api/memory/[id]` | Obtenir une entrée de mémoire spécifique                                                     |
+| PUT     | `/api/memory/[id]` | Mettre à jour une entrée mémoire                                                             |
+| DELETE  | `/api/memory/[id]` | Supprimer une entrée de mémoire                                                              |
+| GET     | `/api/memory?q=`   | Mémoire de recherche (vecteur FTS5 + ) les statistiques — sont incluses dans la même réponse |
 
-**Authentification :** nécessite une session de gestion ou une clé API avec portée de gestion.
+**Authentification :** Nécessite une session de gestion ou une clé API au niveau de la gestion.
 
 ---
 
-## Webhooks
+<a id="webhooks-1"></a>
+
+## Abonnements et livraisons Webhook
 
 Gérez les abonnements aux webhooks pour les événements.
 
-| Méthode | Chemin                          | Description                                                                                |
-| ------- | ------------------------------- | ------------------------------------------------------------------------------------------ |
-| GET     | `/api/webhooks`                 | Répertorier tous les abonnements aux webhooks                                              |
-| POST    | `/api/webhooks`                 | Créer un abonnement à un webhook — corps : `{url, events[], secret?, active?}`             |
-| GET     | `/api/webhooks/[id]`            | Obtenir un abonnement à un webhook spécifique                                              |
-| PUT     | `/api/webhooks/[id]`            | Mettre à jour un abonnement à un webhook                                                   |
-| DELETE  | `/api/webhooks/[id]`            | Supprimer un abonnement à un webhook                                                       |
-| GET     | `/api/webhooks/[id]/deliveries` | Répertorier l’historique des livraisons d’un webhook (journal des réussites et des échecs) |
-| POST    | `/api/webhooks/[id]/test`       | Envoyer un événement de test à un webhook                                                  |
+| Méthode | Chemin                          | Description                                                                      |
+| ------- | ------------------------------- | -------------------------------------------------------------------------------- |
+| GET     | `/api/webhooks`                 | Répertorier tous les abonnements aux webhooks                                    |
+| POST    | `/api/webhooks`                 | Créer un abonnement webhook corps — : `{url, events[], secret?, active?}`        |
+| GET     | `/api/webhooks/[id]`            | Obtenez un abonnement webhook spécifique                                         |
+| PUT     | `/api/webhooks/[id]`            | Mettre à jour un abonnement webhook                                              |
+| DELETE  | `/api/webhooks/[id]`            | Supprimer un abonnement webhook                                                  |
+| GET     | `/api/webhooks/[id]/deliveries` | Répertorier l'historique de livraison pour un webhook (journal success/failure ) |
+| POST    | `/api/webhooks/[id]/test`       | Envoyer un événement de test à un webhook                                        |
 
-**Authentification :** nécessite une session de gestion.
+**Authentification :** Nécessite une session de gestion.
 
-Voir le [framework Webhooks](../frameworks/WEBHOOKS.md) pour connaître tous les types d’événements.
+Consultez [Webhooks Framework](../frameworks/WEBHOOKS.md) pour connaître les types d’événements complets.
 
 ---
 

@@ -124,7 +124,7 @@ quality-gate, quality-extended), сохраняя быстрые и информ
 - [ ] `npm run check:cycles:ratchet` — в пределах замороженного потолка `metrics.cycles` (голый `check:cycles` выходит из 1 в любом цикле, #15281)
 - [ ] `npm run check:any-budget:t11` — в рамках бюджета
 - [ ] `npm run check:route-validation:t06` — очистить
-- [ ] `npm run check:node-runtime` — соответствует минимальному уровню среды выполнения (`>=22.22.2 <23`, `>=24.0.0 <27`, per `SUPPORTED_NODE_RANGE` в `src/shared/utils/nodeRuntimeSupport.ts`; согласовано с `package.json` `engines`)
+- [ ] `npm run check:node-runtime` — соответствует минимальному уровню времени выполнения (`>=22.22.2 <23`, `>=24.0.0 <27`, per `SUPPORTED_NODE_RANGE` в `src/shared/utils/nodeRuntimeSupport.ts`; согласовано с `package.json` `engines`)
 
 ### Тестирование
 
@@ -251,6 +251,7 @@ npm run build:release
   - Открывает выпуск GitHub с телом журнала изменений.
   - Прикрепляет установщики Electron (если встроены)
 - [ ] Или вручную:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

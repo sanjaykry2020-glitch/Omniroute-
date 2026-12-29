@@ -167,7 +167,7 @@ Consultați [A2A-SERVER.md](./A2A-SERVER.md) pentru detalii despre protocol.
 | `omni-sync-cloud`      | sync-cloud             | Sincronizare cloud                        |
 | `omni-db-backups`      | db-backup-uri          | Backup-uri baze de date                   |
 | `omni-webhooks`        | webhook-uri            | Dispecer de evenimente Webhook            |
-| `omni-mcp`             | mcp                    | server MCP (110 unelte, 3 transporturi)   |
+| `omni-mcp`             | mcp                    | server MCP (stdio, SSE, flux HTTP )       |
 | `omni-agents-a2a`      | agents-a2a             | protocolul agentului A2A                  |
 | `omni-version-manager` | manager de versiuni    | Gestionarea versiunilor și actualizărilor |
 | `omni-inference`       | deducere               | Inferență directă / completări            |
@@ -186,7 +186,7 @@ Consultați [A2A-SERVER.md](./A2A-SERVER.md) pentru detalii despre protocol.
 | `cli-resilience`      | cli-rezistenta     | `omniroute resilience`  |
 | `cli-compression`     | cli-compresie      | `omniroute compression` |
 | `cli-contexts`        | cli-contexte       | `omniroute contexts`    |
-| `cli-cost-usage`      | cli-cost-usage     | `omniroute cost`        |
+| `cli-cost-usage`      | cli-cost-utilizare | `omniroute cost`        |
 | `cli-mcp`             | cli-mcp            | `omniroute mcp`         |
 | `cli-a2a`             | cli-a2a            | `omniroute a2a`         |
 | `cli-tunnel`          | cli-tunnel         | `omniroute tunnel`      |

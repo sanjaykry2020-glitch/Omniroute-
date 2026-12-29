@@ -160,44 +160,46 @@ podman logs omniroute 2>&1 | grep "projectId discovered"
 
 ---
 
-## 4. OAuth átirányítási URI
+## 4. OAuth Átirányítás URI
 
-### A probléma
+### A Probléma
 
-A Google OAuth érvényes átirányítási URI-t igényel. Az OmniRoute alapértelmezés szerint a `http://127.0.0.1:20128/callback` címet használja (loopback). Ez helyi buildek esetén működik, de **távoli telepítéseknél nem** (például LAN IP-címen keresztül elért szerver esetén).
+Google OAuth érvényes URI átirányítást igényel. OmniRoute alapértelmezése `http://127.0.0.1:20128/callback` (loopback) használja. Ez helyi építkezéseknél működik, de** távoli telepítéseknél sikertelen** (pl. a LAN IP-n keresztül elérhető szerver).
 
-A Google elutasítja azokat az átirányítási URI-kat, amelyek:
+Google elutasítja URIs átirányítását, amely:
 
-- IP-címet használnak (a címnek például `.com`, `.org` stb. végződésű tartománynévnek kell lennie)
-- Nem egyeznek az OAuth-kliens konfigurációjában regisztrált átirányítási URI-kkal
+- Használjon IP -címeket (a domainnek `.com`, `.org` stb. végződésűnek kell lennie)
+- Nem egyezik a regisztrált URIs átirányítással a OAuth kliens konfigurációjában
 
-### A megoldás
+### A Megoldás
 
-**A lehetőség: A beépített OAuth-folyamat használata (alapértelmezett)**
+**A lehetőség: A beépített OAuth áramlás használata (alapértelmezett)**
 
-- Akkor működik, ha az OmniRoute-ot a `localhost` vagy a `127.0.0.1` címről éri el
+- Akkor működik, ha OmniRoute `localhost` ből vagy `127.0.0.1` ből éri el
 - Nincs szükség konfigurációra
 
-**B lehetőség: Egyéni OAuth-hitelesítő adatok**
+**B lehetőség: Egyéni OAuth hitelesítő adatok**
 
-- Állítsa be az `ANTIGRAVITY_OAUTH_CLIENT_TYPE=web` értéket a környezetében
-- Adja meg saját Google OAuth-hitelesítő adatait:
+- Állítsa be `ANTIGRAVITY_OAUTH_CLIENT_TYPE=web` a környezetében
+- Adja meg saját Google OAuth hitelesítő adatait:
+
   ```
   GOOGLE_OAUTH_CLIENT_ID=your-client-id
   GOOGLE_OAUTH_CLIENT_SECRET=your-client-secret
   ```
-- Regisztrálja a `https://your-domain.com/callback` címet engedélyezett átirányítási URI-ként a Google Cloud Console-ban
+
+- Regisztrálja `https://your-domain.com/callback` engedélyezett URI -átirányításként Google Cloud Console-ban
 
 **C lehetőség: Az agy CLI használata a kezdeti bejelentkezéshez**
 
-- Futtassa az `agy login` parancsot azon a gépen, amelyről az OmniRoute-ot el fogja érni
-- Az OAuth-folyamat helyileg fejeződik be, a tokenek pedig tárolásra kerülnek
-- Importálja a kapcsolatot az OmniRoute-ba a Dashboardon keresztül
+- Futtassa `agy login` azon a gépen, amely hozzáfér OmniRoute
+- A OAuth folyamat helyileg fejeződik be, a tokenek tárolásra kerülnek
+- Importálja a kapcsolatot OmniRoute az irányítópulton keresztül
 
 ### Korlátozások
 
-- Az egyéni OAuth-hitelesítő adatok használatához tartománynév szükséges (a Google nem fogad el IP-címeket átirányítási URI-ként)
-- Ha nem rendelkezik tartománynévvel, használja inkább az A vagy a C lehetőséget
+- Az egyéni OAuth hitelesítő adatokhoz domain név szükséges (Google nem fogadja el IP címeket URIs átirányításként)
+- Ha nem rendelkezik domainnel, használja inkább az A vagy C lehetőséget
 
 ---
 

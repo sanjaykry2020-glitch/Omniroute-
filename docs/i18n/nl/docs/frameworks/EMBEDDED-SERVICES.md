@@ -470,13 +470,23 @@ Bifrost is een Go AI-gateway relay-backend (`@maximhq/bifrost`). Het gebruikt de
 
 **Bedrading routeren:** Wanneer `BIFROST_BASE_URL` is uitgeschakeld en de bewaakte Bifrost-instantie actief is, gebruikt `getBifrostRoutingConfig()` (in `routingBackend.ts`) automatisch `http://127.0.0.1:{port}` als de relay-basis URL. Expliciete `BIFROST_BASE_URL` env heeft altijd voorrang.
 
+**Verzoeken die in de native pijplijn blijven:** Bifrost kiest zijn eigen provideraccount. De verzoeken waarvoor de account of de administratie van OmniRoute nodig is, worden door OmniRoute zelf afgehandeld. Op `/v1/chat/completions` en `/v1/messages` dragen ze de header `X-Routing-Fallback: bifrost-ineligible`, ook wanneer `OMNIROUTE_RELAY_BACKEND=bifrost`:
+
+- een redactieschakelaar staat aan (verzoek PII, antwoord PII of inloggegevens);
+- er is een globale pre-request hook of een plug-in actief;
+- de sleutel is uitgelogd, of het verzoek draagt `x-omniroute-no-log`;
+- het model is een combo of een `auto` -route, of de sleutel of het verzoek repareert een ander model;
+- de API sleutel heeft accounts toegestaan of geprefereerd, een uitgaande proxy, quotapools, een limiet op gelijktijdige sessies, een budget (zijn eigen budget, van zijn groep of van zijn team), een tokenlimiet, of een sleutelquotum per minuut of maandelijks.
+
+Voor een dergelijk verzoek is een provideraccount in OmniRoute nodig; een account dat alleen in de Bifrost-configuratie bestaat, dient dit niet. Modellen, eindpunten, planning en de verzoeklimieten van een sleutel worden gecontroleerd voordat de zijspan wordt aangeroepen.
+
 ---
 
 ### 4.5 Dario-eindpunten (12 routes)
 
 Dezelfde levenscyclusvorm als de andere services (`install`, `start`, `stop`, `restart`, `update`, `status`, `auto-start`, `auto-restart-adopted`) plus een token-gated OAuth -besturingsvlak onder `admin/`: `admin/accounts`, `admin/import-from-omniroute`, `admin/login-start`, `admin/login-complete` (allemaal achter `DARIO_ADMIN_TOKEN`).
 
-### 4.6 open-wa eindpunten (7 routes)
+### 4.6 open-wa-eindpunten (7 routes)
 
 open-wa (`@open-wa/wa-automate`) stuurt een headless Chromium-instantie aan (via Puppeteer) om WhatsApp Web te automatiseren. Het gebruikt dezelfde eindpuntvorm als Mux (nog geen `rotate-key` route). Het wordt alleen door de levenscyclus beheerd door — is geen routeringsdoel, geen Layer 4 executor/provider invoer.
 
@@ -521,7 +531,7 @@ LLMLingua is een `@atjsh/llmlingua-2` met snelle compressie-zijspanverpakking (e
 
 ### 4.8 sing-box-eindpunten (8 routes)
 
-sing-box heeft dezelfde eindpuntvorm als Mux — geen `rotate-key` route, geen API -sleutelinjectie (`needsApiKey: false` in `bootstrap.ts`). Het wordt uitsluitend door de levenscyclus beheerd: nooit een routing/LLM provider. `install()` downloadt de officiële GitHub release binary (`SagerNet/sing-box`) voor de vastgezette versie (`SINGBOX_PINNED_VERSION` in `src/lib/services/installers/singbox.ts`) en verifieert de SHA256 aan de hand van een controlesom die in hetzelfde bestand is ingebakken voordat deze ooit naar schijf — wordt geschreven. Elke andere gevraagde versie wordt afgewezen.
+sing-box heeft dezelfde eindpuntvorm als Mux — geen `rotate-key` route, geen API -sleutelinjectie (`needsApiKey: false` in `bootstrap.ts`). Het wordt uitsluitend door de levenscyclus beheerd: nooit een routing/LLM provider. `install()` downloadt de officiële GitHub release binary (`SagerNet/sing-box`) voor de vastgezette versie (`SINGBOX_PINNED_VERSION` in `src/lib/services/installers/singbox.ts`) en verifieert de SHA256 aan de hand van een controlesom die in hetzelfde bestand is ingebakken voordat deze ooit naar schijf — wordt geschreven. Elke andere aangevraagde versie wordt afgewezen.
 
 | Methode | Pad                                          | Beschrijving                                                                          |
 | ------- | -------------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -555,9 +565,7 @@ Deze proxy:
 - Verwijdert `set-cookie`, `content-security-policy`, `x-frame-options`, `cross-origin-*` uit het antwoord
 - Herschrijft HTML reacties om `<base href>` te injecteren en absolute paden te normaliseren (`/foo` → `/dashboard/.../embed/foo`)
 
-WebSocket upgrades voor het ingebedde dashboard worden afgehandeld door een begeleidende server op een speciale poort (zie `src/lib/services/embedWsProxy.ts`).
-
-Elke upgrade wordt geautoriseerd voordat de tunnel wordt geopend, met dezelfde regels als de HTTP insluitingsroute: de peer moet loopback zijn zonder reverse-proxy forwarding header, een browser `Origin` moet een dashboardoorsprong zijn (`LIVE_WS_ALLOWED_ORIGINS` / `LIVE_WS_ALLOWED_HOSTS` breidt de loopback-standaardinstellingen uit), en de beller heeft een dashboardsessie of een API -sleutel voor managementbereik nodig, tenzij inloggen op het dashboard is uitgeschakeld.
+WebSocket upgrades voor het ingebedde dashboard worden afgehandeld door een begeleidende server op een speciale poort (zie `src/lib/services/embedWsProxy.ts`). Elke upgrade wordt geautoriseerd voordat de tunnel wordt geopend, met dezelfde regels als de HTTP insluitingsroute: de peer moet loopback zijn zonder reverse-proxy forwarding header, een browser `Origin` moet een dashboardoorsprong zijn (`LIVE_WS_ALLOWED_ORIGINS` / `LIVE_WS_ALLOWED_HOSTS` breidt de loopback-standaardinstellingen uit), en de beller heeft een dashboardsessie of een API -sleutel voor managementbereik nodig, tenzij inloggen op het dashboard is uitgeschakeld.
 
 **Beveiliging:** De embed proxy-routes zijn geclassificeerd onder `LOCAL_ONLY_API_PREFIXES` en zijn alleen bereikbaar via loopback. Een aanvaller die via een Cloudflare/Ngrok tunnel een JWT verkrijgt, kan geen toegang krijgen tot ingebedde services.
 

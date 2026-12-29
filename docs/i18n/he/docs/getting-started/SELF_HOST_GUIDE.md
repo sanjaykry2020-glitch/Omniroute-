@@ -6,11 +6,13 @@
 
 > **TL;DR** — שלוש פקודות, נקודת קצה מקומית אחת, אפס עמלות חודשיות. ללא חיוב SaaS, ללא בידוד ריבוי דיירים, ללא הופ לעיבוד הודעות מתארח. ההנחיות שלך עוברות ישירות לספק שתבחר.
 
+<!-- -->
+
 > **הערת גרסה:** זרימה זו חלה מ** v3.8.51** עַל. שני הקבצים שבהם הוא משתמש (`docker-compose.selfhost.yml` ו- `.env.selfhost.example`) אינם בגרסה 3.8.50 או בתג קודם. בגרסה 3.8.50, השתמש במקום זאת [בזרימת `docker run` של מיכל יחיד במדריך Docker](../guides/DOCKER_GUIDE.md#quick-run).
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env      # then edit the 2 lines marked "EDIT ME"
@@ -47,19 +49,19 @@ OmniRoute שולחת `docker-compose.yml` מתוחכם עם פרופילים (`b
 
 ## שלב 1 — הגדרה (דקה אחת)
 
-הורד את שני קבצי המארח העצמי לספרייה ריקה, מוצמד לתגית השחרור, וצור `.env` שלך מהתבנית:
+הורד את שני קבצי המארח העצמי לספרייה ריקה וצור `.env` שלך מהתבנית. סניף `main` מחזיק במהדורה האחרונה:
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env
 ```
 
-(עובד משכפול git של v3.8.51 ואילך? שני הקבצים נמצאים בשורש הריפו; פשוט הפעל את ה- `cp`.)
+(עובד משכפול git של גרסה 3.8.51 ואילך? שני הקבצים נמצאים בשורש הריפו; פשוט הפעל את ה- `cp`.)
 
-קובץ החיבור קורא**`./.env` ליד `docker-compose.selfhost.yml`** (`env_file: .env`). זה כן** לֹא** קרא את `~/.omniroute/.env`: הקובץ הזה שייך להתקנה של npm CLI (פקודה `omniroute`, ראה [בנייה בינארי מקומית](#local-binary-build-optional) ) ואין לו השפעה על זרימת Docker.
+קובץ הכתיבה קורא**`./.env` ליד `docker-compose.selfhost.yml`** (`env_file: .env`). זה כן** לֹא** קרא `~/.omniroute/.env`: הקובץ שייך להתקנה של npm CLI (פקודה `omniroute`, ראה [בנייה בינארי מקומית](#local-binary-build-optional) ) ואין לו השפעה על זרימת Docker.
 
 ערוך בדיוק** דוּ** קווים ב- `.env`:
 
@@ -68,7 +70,7 @@ REQUIRE_API_KEY=true          # was false — lock the endpoint down
 APP_BIND_HOST=127.0.0.1       # keep loopback; see "Exposing" only if needed
 ```
 
-`REQUIRE_API_KEY=true` גורם לבקשות `/v1` לדרוש מפתח API (הפעלה של לוח מחוונים מחוברת עובדת גם כן), ולוח המחוונים דורש התחברות ברגע שקיימת סיסמה. בביקור ראשון אתה יוצר את סיסמת הכניסה באשף ההצטרפות של לוח המחוונים; דילוג על השלב הזה מכבה את הכניסה ללוח המחוונים, אפילו עם `REQUIRE_API_KEY=true`. Docker port-forwarding גורם לדפדפן שלך להיראות לא מקומי לקונטיינר, אז לאחר שליחת הסיסמה האשף מבקש אסימון bootstrap חד פעמי, שהמכולה מדפיס ליומן שלו באותו רגע:
+`REQUIRE_API_KEY=true` גורם לבקשות `/v1` לדרוש מפתח API (הפעלת לוח מחוונים מחוברת עובדת גם כן), ולוח המחוונים דורש התחברות ברגע שקיימת סיסמה. בביקור הראשון אתה יוצר את סיסמת הכניסה באשף ההטמעה של לוח המחוונים; דילוג על השלב הזה מכבה את הכניסה ללוח המחוונים, אפילו עם `REQUIRE_API_KEY=true`. Docker port-forwarding גורם לדפדפן שלך להיראות לא מקומי לקונטיינר, אז לאחר שליחת הסיסמה האשף מבקש אסימון bootstrap חד פעמי, שהמכולה מדפיס ליומן שלו באותו רגע:
 
 ```bash
 docker logs omniroute | grep BOOTSTRAP
@@ -84,7 +86,7 @@ docker logs omniroute | grep BOOTSTRAP
 docker compose -f docker-compose.selfhost.yml up -d
 ```
 
-מושך `cheaperinference/omniroute:latest` (רב-קשת AMD64 + ARM64, ~ 530 MB דחוס) ו- `redis:8.8.5-alpine`, מפעיל את שניהם ומחכה ש- Redis יהיה בריא לפני שהאפליקציה תחל.
+מושך `cheaperinference/omniroute:latest` (רב-קשת AMD64 + ARM64, ~ 530 MB דחוס) ו- `redis:8.8.6-alpine`, מפעיל את שניהם ומחכה ש- Redis יהיה בריא לפני שהאפליקציה תחל.
 
 ### שלב 3 — אימות (30 שניות)
 
@@ -108,7 +110,7 @@ http://127.0.0.1:20128
 
 ## נמלים
 
-| נָמָל   | מַה                                           | איגוד ברירת מחדל |
+| נָמָל     | מַה                                            | איגוד ברירת מחדל |
 | ------- | --------------------------------------------- | ---------------- |
 | `20128` | לוח המחוונים + `/v1` LLM proxy (כניסה מאוחדת) | `127.0.0.1`      |
 | `20129` | יציאת API (שרת לשרת)                          | `127.0.0.1`      |
@@ -184,15 +186,21 @@ npm run build && npm start
 
 - **במאי נתונים** : `./data` (מוצמד ל- `/app/data`). כל SQLite DBs, ההגירות, מסלול הביקורת ומפתחות הספקים המוצפנים נמצאים כאן.
 - **גיבויים** : הגיבוי האוטומטי SQLite מופעל כברירת מחדל (`DISABLE_SQLITE_AUTO_BACKUP` אינו מוגדר → מופעל). לתמונה ידנית:
+
   ```bash
   ./bin/snapshot-data.sh
   ```
+
   שחזר עם `./bin/restore-data.sh`.
+
 - **אפס את סיסמת לוח המחוונים** :
+
   ```bash
   docker exec -it omniroute node bin/reset-password.mjs
   ```
+
 - **אפס מדיניות** (routing/failover/quota לברירות המחדל של היצרן):
+
   ```bash
   docker exec -it omniroute node bin/restore-policies.sh
   ```
@@ -204,7 +212,7 @@ npm run build && npm start
 <details>
 <summary><code>cp: cannot stat '.env.selfhost.example': No such file or directory</code></summary>
 
-הקבצים המארח העצמי אינם נמצאים בספרייה הנוכחית שלך. הורד אותם תחילה (ראה [שלב 1](#step-1--configure-1-min) ); הם נשלחים מגרסה 3.8.51 ואילך, כך שה- URLs המוצמד לתג אינו קיים עבור v3.8.50 או קודמים יותר. בגרסה 3.8.50 השתמש [בזרימת `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
+הקבצים המארח העצמי אינם בספרייה הנוכחית שלך. הורד אותם תחילה (ראה [שלב 1](#step-1--configure-1-min) ). הם עבור v3.8.51 ואילך. בגרסה 3.8.50 השתמש [בזרימת `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
 </details>
 
 <details>
@@ -247,10 +255,10 @@ docker compose -f docker-compose.selfhost.yml up -d
 
 שתי דרכים לתקן את זה, מבלי לשנות את ברירת המחדל המתועדת:
 
-- **`chown` המארח dir** למשתמש של הקונטיינר, כך שה-bind mount ניתן לכתיבה. התמונה פועלת כמשתמש `node` (UID/GID 1000): `sudo chown -R 1000:1000 ./data`.
+- **`chown` המארח dir** למשתמש של הקונטיינר, כך שהרכב ה-bind ניתן לכתיבה. התמונה פועלת כמשתמש `node` (UID/GID 1000): `sudo chown -R 1000:1000 ./data`.
 - **הצטרף לאמצעי אחסון בשם בניהול Docker** במקום ה-bind mount: ב- `docker-compose.selfhost.yml`, הערה את קו `- ./data:/app/data` ובטל את ההערה לחלופה `- omniroute-data:/app/data` ממש מתחתיה, בתוספת הערך `omniroute-data:` מתחת ל- `volumes:` ברמה העליונה. שים לב שזה משנה את המקום שבו הנתונים שלך חיים:
   - כרך חדש בשם מתחיל** רֵיק** — בהתקנה קיימת, העתיקו `./data` אליו תחילה, או OmniRoute יאתחל כמופע חדש;
-  - `bin/snapshot-data.sh` ו- `bin/restore-data.sh` read/write `./data` ישירות על המארח, כך שהם לא יראו תוכן של אמצעי אחסון בעל שם אלא אם כן תגבו אותו בנפרד, לדוגמה:
+  - `bin/snapshot-data.sh` ו- `bin/restore-data.sh` read/write `./data` ישירות על המארח, כך שהם לא יראו תוכן של אמצעי אחסון בעל שם אלא אם תגבו אותו בנפרד, לדוגמה:
 
     ```bash
     docker run --rm -v omniroute-data:/data -v "$PWD":/backup alpine \

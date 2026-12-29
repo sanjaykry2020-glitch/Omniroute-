@@ -164,7 +164,7 @@ Modifications majeures : ajoutez un pied de page `BREAKING CHANGE:` ou `!` apr�
 - [ ] `npm run check:docs-sync` passe (auto-exécuté par pré-commit)
 - [ ] `npm run check:docs-all` passe. Son avis `check:deprecated-versions` signale les versions explicitement attribuées à OmniRoute (3.6.x et versions antérieures) et ignore les dates.
 - [ ] `npm run check:env-doc-sync` quitte 0 code — ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env le contrat est intact
-- [ ] `npm run check:doc-links` quitte 0 — aucune référence de démarque interne cassée après la restructuration
+- [ ] `npm run check:doc-links` quitte 0 — aucune référence de démarque interne cassée après restructuration
 - [ ] `docs/architecture/ARCHITECTURE.md` examiné pour storage/runtime drift
 - [ ] `docs/guides/TROUBLESHOOTING.md` examiné pour la variable env et la dérive opérationnelle
 - [ ] Si `.env.example` a changé : `docs/reference/ENVIRONMENT.md` mis à jour
@@ -251,6 +251,7 @@ Est-ce que NOT exécute `npm run build` suivi d'un `npm run build:cli` séparé 
   - Ouvre la version GitHub avec le corps du journal des modifications
   - Attache les installateurs Electron (si construits)
 - [ ] Ou manuellement :
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

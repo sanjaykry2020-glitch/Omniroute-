@@ -4,45 +4,26 @@
 
 ---
 
-> **Boshqaruv paneli:** **Chaos Mode** (yon panel) → `/dashboard/chaos`  
-> **API:** `GET` / `PUT` `/api/chaos/config` · `POST /api/chaos/run` (boshqaruv paneli sessiyasi) · `POST /api/skills/collect/chaos` (API kaliti)  
-> **Manba:** `src/lib/chaos/chaosExecutor.ts`, `src/lib/chaos/chaosConfig.ts`
+> **Boshqaruv paneli:**** Xaos rejimi** (yon panel) → `/dashboard/chaos`**API:** `GET` / `PUT` `/api/chaos/config` · `POST /api/chaos/run` (boshqaruv paneli sessiyasi) · `POST /api/skills/collect/chaos` (API kaliti)** Manba:** `src/lib/chaos/chaosExecutor.ts`, `src/lib/chaos/chaosConfig.ts`
 
-Chaos Mode **bitta vazifani bir vaqtning oʻzida bir nechta provayderga yuboradi** — ishtirok etayotgan har bir provayder
-bittadan model nusxasini taqdim etadi va siz barcha javoblarni yonma-yon (yoki zanjirlangan holda) olasiz. Bu
-marshrutlash strategiyasi emas, balki bir nechta modelni ishga tushirish vositasidir: odatiy `/v1/chat/completions`
-trafikingizga u hech qachon taʼsir qilmaydi.
+Chaos rejimi yuboradi** bir vaqtning o'zida bir nechta provayderlarga bitta vazifa** — har bir ishtirokchi provayder bitta namunaviy nusxani taqdim etadi va siz barcha javoblarni yonma-yon (yoki zanjirlangan) olasiz. Bu marshrutlash strategiyasi emas, balki ko'p modelli bajarish yuzasi: sizning oddiy `/v1/chat/completions` trafigingizga hech qachon ta'sir qilmaydi.
 
-**Aniqlik kiritish — nomida "chaos" boʻlgan uch xil narsa taqdim etiladi:**
+**Uch xil — nomdagi "tartibsizlik" bilan birga keladi:**
 
-| Narsa                        | Bu nima                                                                                                                                                                                                       | Hujjatlashtirilgan joy                       |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| **Chaos Mode**               | Bu yerda tasvirlangan boshqaruv paneli sahifasi va API: bitta vazifani koʻplab provayderlarga tarqatish (parallel yoki hamkorlikda).                                                                          | Ushbu qoʻllanma                              |
-| `auto/chaos`                 | Auto-Combo model identifikatori: parallel tarqatish, har bir provayderdan bittadan model, har biri uchun bittadan yuqori oqim chaqiruvi. Nosozlik kiritish emas ([tafsilotlar](#autochaos-parallel-fan-out)). | [AUTO-COMBO.md](../routing/AUTO-COMBO.md)    |
-| Chaos combo konfiguratsiyasi | `config.chaos.enabled` bilan saqlanadigan combo xuddi shu tarzda tarqatadi (faqat API orqali); `judgeModel` faqat yakuniy javobni tanlaydi, sintez chaqiruvi amalga oshirilmaydi.                             | `open-sse/services/autoCombo/chaosEngine.ts` |
+| Narsa                                     | Bu nima                                                                                                                                                                                             | Qaerda hujjatlashtirilgan                    |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| **Xaos rejimi**                           | Boshqaruv paneli sahifasi + API bu yerda tasvirlangan: bitta vazifani ko‘plab provayderlarga (parallel yoki hamkorlikda) taqdim eting.                                                              | Ushbu qo'llanma                              |
+| `auto/chaos`                              | Auto-Combo model identifikatori: parallel chiqish, har bir provayder uchun bitta model, har birida bitta yuqori oqim chaqiruvi. Inyeksiya xato emas ( [tafsilotlar](#autochaos-parallel-fan-out) ). | [AUTO-COMBO.md](../routing/AUTO-COMBO.md)    |
+| Chaos kombinatsiyalangan konfiguratsiyasi | Xuddi shu tarzda `config.chaos.enabled` muxlislari bilan doimiy kombinatsiya (faqat API uchun); `judgeModel` faqat yakuniy javobni tanlaydi, sintez chaqiruvi yo'q.                                 | `open-sse/services/autoCombo/chaosEngine.ts` |
 
-### `auto/chaos`: parallel tarqatish
+## `auto/chaos`: parallel fan-out
 
-`auto/chaos` nosozlik kiritish yoki barqarorlikni sinash uchun **moʻljallanmagan**. `/v1/chat/completions` orqali
-`model: "auto/chaos"` soʻralganda:
+`auto/chaos` hisoblanadi** emas** nosozlikni in'ektsiya qilish yoki chidamlilikni tekshirish tugmasi. `/v1/chat/completions` da `model: "auto/chaos"` so'ralmoqda:
 
-1. **Har bir provayderdan bittadan model**dan iborat panel tuziladi: har bir
-   ulangan provayderning nomzodlar havzasi tartibidagi birinchi nomzodi, koʻpi bilan 5 ta aʼzogacha
-   (`OMNIROUTE_CHAOS_MAX_PANEL`, yuqori chegarasi 10)
-   (`open-sse/services/autoCombo/virtualFactory.ts`). `chaos-mode` vaznlar
-   toʻplami faqat har bir aʼzoning `weight` qiymatini belgilaydi; tarqatish uni oʻqimaydi.
-2. Bir xil soʻrov har bir panel aʼzosiga **parallel ravishda** yuboriladi, shuning uchun bitta soʻrov
-   har bir panel aʼzosi uchun bittadan yuqori oqim chaqiruviga teng xarajat qiladi
-   (`open-sse/services/autoCombo/chaosEngine.ts`, quyidagi manbadan yuboriladi:
-   `open-sse/services/combo.ts`).
-3. Har bir panel aʼzosi natijasi kelishi bilan unga tegishli bittadan holat qatori uzatiladi: sukut boʻyicha
-   SSE izohi (`: chaos <index> ok|fail <model>`), shuningdek, soʻrovda
-   `stream_options.include_chaos_parts: true` oʻrnatilgan boʻlsa, `omni-chaos-part`
-   hodisasi (`model`, `index`, `ok`, `error`). Ular javob matnini oʻz ichiga olmaydi.
-4. Yakuniy OpenAI uslubidagi parcha sifatida panelning **bitta** javobi yuboriladi: birinchi panel
-   aʼzosining javobi (`auto/chaos` uni `judgeModel` sifatida belgilaydi), agar u muvaffaqiyatli boʻlsa, aks holda
-   oxirgi muvaffaqiyatli aʼzoning javobi. Panelning boshqa javoblari qaytarilmaydi, shu sababli
-   siz N ta chaqiruv uchun toʻlaysiz va bitta yakunlangan javob olasiz.
+1. panelini quradi** har bir provayder uchun bitta model** : har bir ulangan provayderning birinchi nomzodi, nomzod-pool tartibida, 5 tagacha a'zo (`OMNIROUTE_CHAOS_MAX_PANEL`, 10 bilan cheklangan) (`open-sse/services/autoCombo/virtualFactory.ts`). `chaos-mode` vazn to'plami faqat har bir a'zoning `weight` o'rnatadi; fan-out uni o'qimaydi.
+2. Har bir panel a'zosiga bir xil so'rov yuboradi** parallel ravishda** , shuning uchun bitta so'rov har bir panel a'zosi uchun bitta yuqori oqim qo'ng'irog'i turadi (`open-sse/services/autoCombo/chaosEngine.ts`, `open-sse/services/combo.ts` dan yuboriladi).
+3. Har bir panel aʼzosi qoʻnayotganda bitta holat qatorini uzatadi: sukut boʻyicha SSE sharhi (`: chaos <index> ok|fail <model>`) va soʻrov `stream_options.include_chaos_parts: true` ni oʻrnatganda `omni-chaos-part` hodisasi (`model`, `index`, `ok`, `error`). Ularda javob matni yo'q.
+4. Yuboradi** bitta** panel javobi OpenAI uslubidagi yakuniy qism sifatida: birinchi panel a'zosi (`auto/chaos` uni `judgeModel` sifatida o'rnatadi), u muvaffaqiyatli bo'lganda, oxirgi muvaffaqiyatli a'zoniki. Boshqa panel javoblari qaytarilmaydi, shuning uchun siz N qo'ng'iroqlar uchun to'laysiz va bitta yakuniy qabul qilasiz.
 
 ## Sozlash
 

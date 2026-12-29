@@ -108,44 +108,46 @@ Când utilizați OmniRoute, nu aveți niciodată nevoie de un proxy separat pent
 
 ---
 
-## Fereastra de context și compactarea
+## Fereastra de context și compactare
 
-### Câmpuri de configurare a tokenurilor
+### Câmpuri de configurare a simbolurilor
 
-| Câmp                             | Descriere                                                                                                                                                                                                                                           |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `model_context_window`           | Bugetul total de tokenuri pentru modelul activ. Setați-l la limita declarată a modelului.                                                                                                                                                           |
-| `model_auto_compact_token_limit` | Pragul care declanșează compactarea automată a istoricului. **Maximum: 90% din `model_context_window`** — valorile de peste 90% sunt ignorate fără avertisment.                                                                                     |
-| `tool_output_token_limit`        | Limita tokenurilor stocate în istoric pentru rezultatul fiecărui apel de instrument. Împiedică un singur răspuns voluminos al instrumentului să umple fereastra. **Aceasta nu este limita maximă de ieșire** — este o limită de stocare în istoric. |
-| `compact_prompt`                 | Suprascriere inline a promptului de sistem utilizat în timpul compactării (v0.138+).                                                                                                                                                                |
+| Domeniu                          | Descriere                                                                                                                                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `model_context_window`           | Bugetul total de simboluri pentru modelul activ. Setați la limita anunțată a modelului.                                                                                                                                  |
+| `model_auto_compact_token_limit` | Prag care declanșează compactarea automată a istoricului.** Maxim: 90% din `model_context_window`** Valorile — de peste 90% sunt ignorate în tăcere.                                                                     |
+| `tool_output_token_limit`        | Limită pentru jetoanele stocate pe ieșirea apelului de instrument în istoric. Împiedică un singur răspuns mare a sculei să umple fereastra.** Aceasta nu este puterea maximă** — este un capac de stocare a istoricului. |
+| `compact_prompt`                 | Suprascriere inline pentru promptul de sistem utilizat în timpul compactării (v0.138 +).                                                                                                                                 |
 
-> **Notă privind `model_max_output_tokens`**: Acest câmp **nu face parte din schema de configurare Codex CLI** (lipsește din baza de cod Codex Rust). Este ignorat fără avertisment dacă este setat. Nu vă bazați pe el — utilizați `tool_output_token_limit` pentru a controla cât de mult din rezultatul instrumentelor este stocat în istoric.
+> **Notă despre `model_max_output_tokens`** : Acest câmp este** nu face parte din schema de configurare Codex CLI** (absent din baza de cod Codex Rust). Este ignorat în tăcere dacă este setat. Nu vă bazați pe el — folosiți `tool_output_token_limit` pentru a controla cât de mult rezultatul sculei este stocat în istorie.
 
-### Ferestre de context în funcție de model
+### Ferestre de context după model
 
-| Model                                | ID OmniRoute                         | Fereastră de context     | `auto_compact` | `tool_output_limit` |
-| ------------------------------------ | ------------------------------------ | ------------------------ | -------------- | ------------------- |
-| GPT-5.5                              | `cx/gpt-5.5`                         | 400k fiabil (maximum 1M) | 350,000        | 32,768              |
-| Kimi K2.7 (raționament)              | `kmc/kimi-k2.7`                      | 131,072                  | 112,000        | 32,768              |
-| Kimi K2.6                            | `kmc/kimi-k2.6`                      | 131,072                  | 112,000        | 32,768              |
-| GLM-5.2 / 5.2-max (raționament)      | `glm/glm-5.2`                        | 131,072                  | 112,000        | 32,768              |
-| MiMo V2.5 Pro (raționament)          | `opencode-go/mimo-v2.5-pro`          | 131,072                  | 112,000        | 32,768              |
-| Qwen 3.7 Plus (raționament)          | `opencode-go/qwen3.7-plus`           | 32,768                   | 28,000         | 16,384              |
-| DeepSeek V4 Pro (OllamaCloud)        | `ollamacloud/deepseek-v4-pro`        | 131,072                  | 112,000        | 32,768              |
-| DeepSeek V4 Pro                      | `ds/deepseek-v4-pro`                 | 1,000,000                | 900,000        | 65,536              |
-| MiMo V2.5                            | `opencode-go/mimo-v2.5`              | 131,072                  | 112,000        | 32,768              |
-| Gemma 4 31B (OllamaCloud)            | `ollamacloud/gemma4:31b`             | 32,768                   | 28,000         | 16,384              |
-| Nemotron 3 Super (OllamaCloud)       | `ollamacloud/nemotron-3-super`       | 32,768                   | 28,000         | 16,384              |
-| GPT-OSS 20B (OllamaCloud)            | `ollamacloud/gpt-oss:20b`            | 32,768                   | 28,000         | 16,384              |
-| DeepSeek V4 Flash (OllamaCloud)      | `ollamacloud/deepseek-v4-flash`      | 65,536                   | 56,000         | 16,384              |
-| Gemini 3 Flash Preview (OllamaCloud) | `ollamacloud/gemini-3-flash-preview` | 1,000,000                | 850,000        | 32,768              |
-| GLM-5 Turbo                          | `glm/glm-5-turbo`                    | 131,072                  | 112,000        | 16,384              |
-| GLM-4.7 Flash                        | `glm/glm-4.7-flash`                  | 131,072                  | 112,000        | 16,384              |
-| Mistral Large Latest                 | `mistral/mistral-large-latest`       | 262,144                  | 220,000        | 16,384              |
+| Model                                | OmniRoute ID                         | Fereastra context          | `auto_compact` | `tool_output_limit` |
+| ------------------------------------ | ------------------------------------ | -------------------------- | -------------- | ------------------- |
+| GPT-5.5                              | `cx/gpt-5.5`                         | 400k de încredere (1M max) | 350,000        | 32,768              |
+| Kimi K2.7 (gândire)                  | `kmc/kimi-k2.7`                      | 131,072                    | 112,000        | 32,768              |
+| Kimi K2.6                            | `kmc/kimi-k2.6`                      | 131,072                    | 112,000        | 32,768              |
+| GLM-5.2 / 5.2-max (gândire)          | `glm/glm-5.2`                        | 131,072                    | 112,000        | 32,768              |
+| MiMo V2.5 Pro (gândire)              | `opencode-go/mimo-v2.5-pro`          | 131,072                    | 112,000        | 32,768              |
+| Qwen 3.7 Plus (gândire)              | `opencode-go/qwen3.7-plus`           | 32,768                     | 28,000         | 16,384              |
+| DeepSeek V4 Pro (OllamaCloud)        | `ollamacloud/deepseek-v4-pro`        | 131,072                    | 112,000        | 32,768              |
+| DeepSeek V4 Pro                      | `ds/deepseek-v4-pro`                 | 1,000,000                  | 900,000        | 65,536              |
+| MiMo V2.5                            | `opencode-go/mimo-v2.5`              | 131,072                    | 112,000        | 32,768              |
+| Gemma 4 31B (OllamaCloud)            | `ollamacloud/gemma4:31b`             | 32,768                     | 28,000         | 16,384              |
+| Nemotron 3 Super (OllamaCloud)       | `ollamacloud/nemotron-3-super`       | 32,768                     | 28,000         | 16,384              |
+| GPT-OSS 20B (OllamaCloud)            | `ollamacloud/gpt-oss:20b`            | 32,768                     | 28,000         | 16,384              |
+| DeepSeek V4 Flash (OllamaCloud)      | `ollamacloud/deepseek-v4-flash`      | 65,536                     | 56,000         | 16,384              |
+| Gemini 3 Flash Preview (OllamaCloud) | `ollamacloud/gemini-3-flash-preview` | 1,000,000                  | 850,000        | 32,768              |
+| GLM-5 Turbo                          | `glm/glm-5-turbo`                    | 131,072                    | 112,000        | 16,384              |
+| GLM-4.7 Flash                        | `glm/glm-4.7-flash`                  | 131,072                    | 112,000        | 16,384              |
+| Mistral Large Ultimele               | `mistral/mistral-large-latest`       | 262,144                    | 220,000        | 16,384              |
 
-> **Formula de compactare:** `effective_window = model_context_window - min(tool_output_token_limit, 20000)`. Valorile de peste 20k nu modifică pragul de declanșare a compactării.
+> **Formula de compactare:** `effective_window = model_context_window - min(tool_output_token_limit, 20000)`. Valorile peste 20k nu modifică declanșatorul de compactare.
 
-> **Regulă generală:** setați `model_auto_compact_token_limit` la 85–88% din `model_context_window`. Nu depășiți niciodată 90% — valorile mai mari sunt ignorate fără avertisment.
+<!-- -->
+
+> **Regula generală:** setați `model_auto_compact_token_limit` la 85–88% din `model_context_window`. Nu depășiți niciodată 90% — ignorat în tăcere.
 
 ---
 
@@ -278,45 +280,34 @@ codex -p chat     # cx/gpt-5.5, niciun efort setat (valoarea implicită a server
 
 ## Generarea automată a profilurilor cu `omniroute setup-codex`
 
-Dacă rulați OmniRoute pe un VPS, puteți genera automat fișierele de profil din catalogul activ de modele:
+Dacă rulați OmniRoute pe un VPS, puteți genera automat fișiere de profil din catalogul de modele live:
 
 ```bash
-# De pe un VPS (utilizează instanța OmniRoute locală pe portul 20128)
+# The active context, or this machine when there is none
 omniroute setup-codex
 
-# De pe orice sistem — indicați adresa VPS-ului
+# From any machine — point at your VPS
 omniroute setup-codex --remote http://100.x.x.x:20128 --api-key sk-xxx
 
-# Previzualizare fără a scrie fișiere
+# Preview without writing files
 omniroute setup-codex --remote http://100.x.x.x:20128 --dry-run
 
-# Generează numai profilurile GLM și Kimi
+# Only generate GLM and Kimi profiles
 omniroute setup-codex --only glm,kimi
 
-# Scrie într-un director personalizat
+# Write to a custom directory
 omniroute setup-codex --codex-home /path/to/.codex
 ```
 
-Comanda preia `/v1/models`, utilizează profiluri optimizate pentru modelele cunoscute, recurge la metadatele catalogului pentru celelalte modele text compatibile și scrie câte un fișier `~/.codex/<name>.config.toml` pentru fiecare. Este idempotentă — poate fi rulată din nou în siguranță.
+Comanda preia `/v1/models`, folosește profiluri reglate pentru modelele cunoscute, se întoarce la metadatele de catalog pentru alte modele de text compatibile și scrie `~/.codex/<name>.config.toml` pentru fiecare. Idempotent — sigur pentru a rula din nou.
 
-Dacă fișierul de bază `config.toml` nu conține o definiție `model_providers.omniroute`, rularea explicită a comenzii
-`setup-codex` include această definiție în fiecare suprapunere generată, utilizând endpointul
-local sau la distanță selectat. Fișierul de bază rămâne neschimbat. O definiție existentă a furnizorului
-este moștenită, inclusiv endpointul și setările sale de autentificare. Un fișier TOML de bază nevalid
-oprește generarea înainte de scrierea profilurilor.
+Dacă `config.toml` de bază nu are definiție `model_providers.omniroute`, `setup-codex` explicit include acea definiție în fiecare suprapunere generată, folosind punctul final local sau la distanță selectat. Acesta lasă fișierul de bază neschimbat. Se moștenește o definiție existentă a furnizorului, inclusiv punctul final și setările de autentificare. TOML de bază nevalidă oprește generarea înainte de a scrie profiluri.
 
-Când furnizați `--api-key` sau `OMNIROUTE_API_KEY`, un furnizor nou definit face referire la
-`env_key = "OMNIROUTE_API_KEY"`; cheia propriu-zisă nu este niciodată salvată sau afișată în
-previzualizare. Setați această variabilă în mediul din care porniți Codex. Fără o cheie
-furnizată, noua definiție nu impune nicio cerință privind cheia, pentru o instanță OmniRoute
-configurată să accepte cereri neautentificate.
+Când furnizați `--api-key` sau `OMNIROUTE_API_KEY`, un furnizor nou definit se referă la `env_key = "OMNIROUTE_API_KEY"`; cheia în sine nu este niciodată salvată sau tipărită în previzualizare. Setați acea variabilă în mediul în care lansați Codex. Fără o cheie furnizată, noua definiție nu are cerință de cheie, pentru o instanță OmniRoute configurată să accepte cereri neautentificate.
 
-Sincronizarea automată opțională a catalogului, descrisă mai jos, păstrează definițiile furnizorilor deja
-existente într-o suprapunere, dar nu inițializează setări noi pentru furnizori; configurați mai întâi furnizorul
-prin configurarea explicită sau din panoul de control. Setările existente ale furnizorilor sunt omise
-din previzualizările `--dry-run`, deoarece pot conține credențiale administrate de operator.
+Sincronizarea automată a catalogului de opt-in descrisă mai jos păstrează definițiile furnizorului deja într-o suprapunere, dar nu bootstrap noile setări ale furnizorului; configurați mai întâi furnizorul cu configurarea explicită sau tabloul de bord. Setările existente ale furnizorului sunt omise din previzualizările de rulare uscată, deoarece pot conține acreditări gestionate de operator.
 
-OmniRoute poate, de asemenea, să **sincronizeze automat** aceleași fișiere de profil după ce o descoperire/un import reușit al modelelor furnizorului modifică catalogul activ. Această funcție este **opțională și dezactivată implicit**: activați-o din **panoul de control CLI Code** („Sincronizare automată a profilurilor CLI” → Codex) sau setați `OMNIROUTE_AUTO_SYNC_CODEX_PROFILES=true` (respectă și `CLI_ALLOW_CONFIG_WRITES`, activată implicit). Când este activată, aceasta scrie numai fișiere de profil separate `~/.codex/*.config.toml`; nu modifică niciodată fișierul activ/implicit `~/.codex/config.toml`, setările Codex-lb, autentificarea sau selecția furnizorului.
+OmniRoute poate, de asemenea** sincronizare automată** aceleași fișiere de profil după ce un model de furnizor de succes discovery/import modifică catalogul live. Aceasta este** înscriere și dezactivare implicită** : comutați-l de la** Tabloul de bord cod CLI** ("CLI profile auto-sync " → Codex) sau setați `OMNIROUTE_AUTO_SYNC_CODEX_PROFILES=true` (onorează și `CLI_ALLOW_CONFIG_WRITES`, activat în mod implicit). Când este activat, scrie doar fișiere de profil `~/.codex/*.config.toml` separate; nu modifică niciodată setările active/default `~/.codex/config.toml`, Codex-lb, autentificarea sau selecția furnizorului.
 
 ---
 
@@ -493,23 +484,25 @@ Discuții înrudite: [#7126](https://github.com/cheaper-inference/OmniRoute/disc
 - Tabloul de bord →** Setări → Routing** →** Afinitate de sesiune** →** Afinitate TTL (secunde)** (`ComboDefaultsTab`)
 - Sau setări PATCH cu `sessionAffinityTtlMs` in** milisecunde** (Zod interval `0`–`86_400_000`, adică până la 24 de ore)
 
-> Redenumită în #7274 din `codexSessionAffinityTtlMs` numai pentru Codex. Cheia moștenită este încă acceptată ca alias de numai citire; noile configurații ar trebui să folosească `sessionAffinityTtlMs`. Afinitatea se aplică acum pentru** orice** provider odată ce TTL este deasupra `0`, nu numai Codex — vezi [`docs/architecture/RESILIENCE_GUIDE.md`](../architecture/RESILIENCE_GUIDE.md) → Afinitatea sesiunii.
+> Redenumită în #7274 din `codexSessionAffinityTtlMs` numai pentru Codex. Cheia moștenită este încă acceptată ca alias numai pentru citire; noile configurații ar trebui să folosească `sessionAffinityTtlMs`. Afinitatea se aplică acum pentru** orice** provider odată ce TTL este peste `0`, nu numai Codex — vezi [`docs/architecture/RESILIENCE_GUIDE.md`](../architecture/RESILIENCE_GUIDE.md) → Afinitatea sesiunii.
+
+<!-- -->
 
 > **Qoder și alți furnizori.** Setarea este globală și codul PIN este păstrat pentru fiecare furnizor, așa că un TTL deasupra `0` păstrează, de asemenea, un cont Qoder pentru o sesiune. OmniRoute preia cheia de sesiune dintr-un antet de sesiune (`x-session-id`, `x-codex-session-id`, `x-omniroute-session`, `x-claude-code-session-id`), din corp (`metadata.session_id`, `conversation_id`, `session_id`, `prompt_cache_key`) sau dintr-un hash al primului mesaj de utilizator. Cu TTL la `0` (implicit), un combo poate trimite fiecare viraj la un alt cont Qoder, iar o tură care se mută într-un alt cont pierde memoria cache promptă a primului. Pe transportul PAT OmniRoute începe un nou proces `qodercli` pentru fiecare cerere, astfel încât afinity păstrează contul, dar nu o sesiune client Qoder. Consultați [Qoder în Ghidul furnizorilor](../getting-started/PROVIDERS-GUIDE.md#qoder-choose-the-credential-transport).
 
 **Ce se rupe când rămâne la 0**
 
-Fiecare tură a unei conversații Codex cu mai multe ture este direcționată independent de strategia combo activă și poate ateriza pe un** cont diferit pe tură** . Acest lucru întrerupe continuitatea sesiunii în amonte / prompt-cache. OmniRoute consultă numai anteturile de sesiune Codex (`x-codex-session-id` / `x-session-id` / `x-omniroute-session`) și câmpurile de corp precum `prompt_cache_key` / `session_id` atunci când TTL este mai mare decât `0` (`extractSessionAffinityKey` în `src/sse/services/auth.ts`).
+Fiecare tură a unei conversații Codex cu mai multe ture este direcționată independent de strategia combo activă și poate ateriza pe un** cont diferit pe tură** . Asta întrerupe continuitatea sesiunii în amonte/promp-cache-ului. OmniRoute consultă numai anteturile de sesiune Codex (`x-codex-session-id` / `x-session-id` / `x-omniroute-session`) și câmpurile de corp precum `prompt_cache_key` / `session_id` atunci când TTL este mai mare decât `0` (`extractSessionAffinityKey` în `src/sse/services/auth.ts`).
 
 **Recomandat pentru o singură sarcină de mai multe ore**
 
 Setați TTL** peste lungimea estimată a ceasului de perete a sarcinii** (UI max este** 86400 secunde** = 24 de ore):
 
-| Durata așteptată a sarcinii | Afinitate TTL (UI, secunde) | `sessionAffinityTtlMs` |
-| --------------------------- | --------------------------- | ---------------------- |
-| Câteva ore                  | `14400` (4 ore)             | `14400000`             |
-| Peste noapte / ~ 12h        | `43200` (12 ore)            | `43200000`             |
-| Zi întreagă                 | `86400` (24 ore, maxim)     | `86400000`             |
+| Durata estimată a sarcinii | Afinitate TTL (UI, secunde) | `sessionAffinityTtlMs` |
+| -------------------------- | --------------------------- | ---------------------- |
+| Câteva ore                 | `14400` (4 ore)             | `14400000`             |
+| Peste noapte / ~ 12h       | `43200` (12 ore)            | `43200000`             |
+| Zi întreagă                | `86400` (24 ore, maxim)     | `86400000`             |
 
 Înscrierea este deliberată: dezactivarea afinității favorizează echilibrarea sarcinii între conturi; activarea acestuia favorizează continuitatea pentru o sesiune lungă de agent. Acest ghid o face** nu** Schimbați operatorii — implicit care rulează sarcini Codex lungi trebuie să se înscrie.
 
@@ -523,7 +516,7 @@ Un raționament Codex / rotire a sculei care rămâne tăcut mai mult de 10 minu
 
 Detaliu critic: SSE sintetic al lui OmniRoute** bataile inimii nu se reseteaza** ceasul inactiv. Doar o bucată de corp reală în amonte actualizează `lastChunkTime`. Un model liniștit care încă „gândește” arată identic cu un blocat în amonte din punctul de vedere al câinelui de pază.
 
-Inactivitate corporală asociată Undici: `FETCH_BODY_TIMEOUT_MS` (de asemenea, este implicit la aceeași linie de bază de 10 minute; `0` îl dezactivează). Pentru streaming, `FETCH_TIMEOUT_MS` acoperă numai configurarea conexiunii / primele antete — odată ce fluxul este activ, blocajele sunt guvernate de `STREAM_IDLE_TIMEOUT_MS` și `FETCH_BODY_TIMEOUT_MS`.
+Inactivitate corporală asociată Undici: `FETCH_BODY_TIMEOUT_MS` (de asemenea, este implicit la aceeași linie de bază de 10 minute; `0` îl dezactivează). Pentru streaming, `FETCH_TIMEOUT_MS` acoperă numai configurarea conexiunii/primele anteturi — odată ce fluxul este activ, blocajele sunt guvernate de `STREAM_IDLE_TIMEOUT_MS` și `FETCH_BODY_TIMEOUT_MS`.
 
 **Recomandat pentru o singură sarcină de mai multe ore**
 
@@ -560,10 +553,10 @@ FETCH_BODY_TIMEOUT_MS=0
 
 ### Decizie implicită (#7287)
 
-| Buton                    | Expediere implicită | Schimbare în acest ghid?                                                                             |
-| ------------------------ | ------------------- | ---------------------------------------------------------------------------------------------------- |
-| `sessionAffinityTtlMs`   | `0` (dezactivat)    | **Nu** — rămâne opt-in (echilibrarea sarcinii vs continuitate; vezi Discuție #5718)                  |
-| `STREAM_IDLE_TIMEOUT_MS` | `600000` (10 min)   | **Nu** — rămâne 10 minute pentru trafic general; operatorii long Codex îl ridică sau îl dezactivează |
+| Buton                    | Livrare implicită | Schimbare în acest ghid?                                                                             |
+| ------------------------ | ----------------- | ---------------------------------------------------------------------------------------------------- |
+| `sessionAffinityTtlMs`   | `0` (dezactivat)  | **Nu** — rămâne opt-in (echilibrarea sarcinii vs continuitate; vezi Discuție #5718)                  |
+| `STREAM_IDLE_TIMEOUT_MS` | `600000` (10 min) | **Nu** — rămâne 10 minute pentru trafic general; operatorii long Codex îl ridică sau îl dezactivează |
 
 Schimbarea globală a oricărei valori implicite ar schimba comportamentul fiecărui client al unei instanțe, nu numai Codex. Documentați butoanele; lăsați valorile implicite în pace până când o decizie explicită a operatorului spune contrariul.
 

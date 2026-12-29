@@ -80,7 +80,7 @@ Khi độ phân giải mô hình báo cáo một mô hình không xác định, 
 | `X-OmniRoute-Session-Id` | Lời yêu cầu  | Thẻ session/conversation do người gọi cung cấp (cũng cung cấp bộ nhớ). Khi có mặt, nguyên văn vẫn tồn tại đến `call_logs.session_tag` để phân bổ chi phí mỗi phiên (#8249) — không bao giờ được tổng hợp khi vắng mặt                                                                                                                                                                                              |
 | `Idempotency-Key`        | Lời yêu cầu  | Khóa khấu trừ (cửa sổ 5s)                                                                                                                                                                                                                                                                                                                                                                                          |
 | `X-Request-Id`           | Lời yêu cầu  | Khóa khấu trừ thay thế                                                                                                                                                                                                                                                                                                                                                                                             |
-| `x-omniroute-connection` | Lời yêu cầu  | Ghim một yêu cầu một mô hình vào một kết nối (tài khoản) của nhà cung cấp theo id — của nó, xem [Ghim tài khoản theo yêu cầu](#account-pinning-per-request)                                                                                                                                                                                                                                                        |
+| `x-omniroute-connection` | Lời yêu cầu  | Ghim một yêu cầu mô hình đơn vào một kết nối nhà cung cấp (tài khoản) theo id — của nó, xem [Ghim tài khoản theo yêu cầu](#account-pinning-per-request)                                                                                                                                                                                                                                                            |
 | `x-omniroute-priority`   | Lời yêu cầu  | Đặt thành `background` (không phân biệt chữ hoa chữ thường) cho công việc có thể bị trì hoãn dưới áp lực tài nguyên cục bộ. Tiêu đề bị bỏ qua hoặc bất kỳ giá trị nào khác sử dụng mức độ ưu tiên tương tác.                                                                                                                                                                                                       |
 | `X-OmniRoute-Cache`      | Phản ứng     | `HIT` hoặc `MISS` (không phát trực tuyến)                                                                                                                                                                                                                                                                                                                                                                          |
 | `X-OmniRoute-Idempotent` | Phản ứng     | `true` nếu bị trùng lặp                                                                                                                                                                                                                                                                                                                                                                                            |
@@ -93,7 +93,11 @@ Khi độ phân giải mô hình báo cáo một mô hình không xác định, 
 
 > **Khi thiếu `X-OmniRoute-Decision` :** một yêu cầu phát trực tuyến không có câu trả lời sau 1 giây (15 giây đối với một số nhà cung cấp chậm hơn và đối với Mã Claude trên `/v1/messages`) sẽ nhận được các khung `200` và khung giữ nguyên trước các câu trả lời ngược dòng, do đó các tiêu đề mô tả tuyến đường không thể được gửi nữa. Điều tương tự cũng áp dụng cho yêu cầu không phát trực tuyến chờ lâu hơn `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, yêu cầu này bị tắt theo mặc định. `X-OmniRoute-Version` được gửi trong cả hai trường hợp.
 
+<!-- -->
+
 > **Bản đồ lại nỗ lực:** khi OmniRoute hạ `reasoning_effort` cho mục tiêu Claude (`max` hoặc `xhigh` thành `high` trên mô hình không có nó, `minimal` thành `none`, nghĩa là không suy nghĩ), phản hồi sẽ mang `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Tiêu đề vắng mặt khi nỗ lực được giữ nguyên như yêu cầu.
+
+<!-- -->
 
 > Lưu ý Nginx: nếu bạn dựa vào tiêu đề gạch dưới (ví dụ `x_session_id`), hãy bật `underscores_in_headers on;`.
 
@@ -103,7 +107,7 @@ Dưới áp lực tài nguyên cao, cổng loại bỏ các yêu cầu nền và
 
 Đối với yêu cầu `POST /v1/messages` phát trực tuyến đã được xác thực được định tuyến trực tiếp tới Web Gemini, hãy gửi `Idempotency-Key` rõ ràng và `x-claude-code-session-id` ổn định. Phiên mã Claude thông thường ID trong `metadata.user_id` cũng hoạt động. Lặp lại cả hai mã định danh, cùng một nội dung yêu cầu và bất kỳ chỉ thị nén nào để thử lại. Gửi chìa khóa mới cho một ngã rẽ mới có chủ ý.
 
-OmniRoute lưu vào bộ đệm một câu trả lời hoàn chỉnh trước khi phát hành các khung sự kiện Anthropic của nó. Thử lại trong cửa sổ idempotency được định cấu hình có thể phát lại các khung giống nhau, công cụ IDs và lý do dừng bằng `X-OmniRoute-Idempotent: true` mà không cần tạo mô hình khác. Quá trình nhận trong bộ nhớ nằm trong phạm vi khóa, phiên, mô hình và yêu cầu API đã xác thực, kéo dài 5 giây theo mặc định (tối đa một phút) và có giới hạn 1 MiB cho mỗi phản hồi. Mỗi quá trình lưu trữ tối đa 64 câu trả lời gần đây. Tổng ngân sách 8 MiB cũng bao gồm các khoản đặt chỗ đang hoạt động và các biên lai được giữ bởi những người phục vụ hiện tại sau khi hết thời gian. Một câu trả lời bị hủy bỏ hoặc không đầy đủ có thể được thử lại. Khi ngân sách biên nhận đã đầy, lượt vẫn chạy và phát trực tuyến bình thường, nhưng OmniRoute không lưu trữ biên nhận nào cho lượt đó, do đó, việc thử lại sẽ tạo ra một phản hồi mới. Phản hồi vượt quá giới hạn kích thước sẽ đóng lại kèm theo lỗi trước khi bất kỳ đầu ra dao nào được gửi. Việc vận chuyển có thể gửi ping cố định của riêng nó.
+OmniRoute lưu vào bộ đệm một câu trả lời hoàn chỉnh trước khi phát hành các khung sự kiện Anthropic của nó. Thử lại trong cửa sổ idempotency được định cấu hình có thể phát lại cùng các khung, công cụ IDs và lý do dừng với `X-OmniRoute-Idempotent: true` mà không cần tạo mô hình khác. Quá trình nhận trong bộ nhớ nằm trong phạm vi khóa, phiên, mô hình và yêu cầu API đã xác thực, kéo dài 5 giây theo mặc định (tối đa một phút) và có giới hạn 1 MiB cho mỗi phản hồi. Mỗi quá trình lưu trữ tối đa 64 câu trả lời gần đây. Tổng ngân sách 8 MiB cũng bao gồm các khoản đặt chỗ đang hoạt động và các biên lai được giữ bởi những người phục vụ hiện tại sau khi hết thời gian. Một câu trả lời bị hủy bỏ hoặc không đầy đủ có thể được thử lại. Khi ngân sách biên nhận đã đầy, lượt vẫn chạy và phát trực tuyến bình thường, nhưng OmniRoute không lưu trữ biên nhận nào cho lượt đó, do đó, việc thử lại sẽ tạo ra một phản hồi mới. Phản hồi vượt quá giới hạn kích thước sẽ đóng lại kèm theo lỗi trước khi bất kỳ đầu ra dao nào được gửi. Việc vận chuyển có thể gửi ping cố định của riêng nó.
 
 Việc phát lại này áp dụng cho các luồng Web Gemini trực tiếp đủ điều kiện. Các yêu cầu không ghi nhật ký, không bộ đệm, không lưu trữ, theo dõi tiến trình và che giấu phản hồi nhạy cảm sẽ bỏ qua việc phát lại này. Máy khách đang gọi vẫn quyết định cuộc gọi công cụ nào sẽ được thực thi.
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Tìm id ở đâu.** Mở trang nhà cung cấp trong bảng điều khiển (** Bảng điều khiển → Nhà cung cấp → <provider>** ) và nhấp vào chip `xxxxxxxx…` id trên hàng kết nối — nó sao chép id kết nối đầy đủ.
-- **Những yêu cầu tôn vinh nó.** Yêu cầu mô hình đơn (`provider/model`) trên `/v1/chat/completions`, `/v1/messages` và `/v1/responses`. Combo bỏ qua tiêu đề: thay vào đó, hãy ghim một tài khoản cho mỗi bước kết hợp thông qua kết nối của chính bước đó.
+- **Những yêu cầu tôn vinh nó.** Yêu cầu mô hình đơn (`provider/model`) trên `/v1/chat/completions`, `/v1/messages` và `/v1/responses`. Combo bỏ qua tiêu đề: thay vào đó, hãy ghim một tài khoản cho mỗi bước kết hợp thông qua kết nối của chính bước đó. `/v1/audio/transcriptions` cũng tôn trọng nó đối với các yêu cầu mô hình đơn lẻ, ngoại trừ việc kết nối được ghim trong thời gian hồi chiêu sẽ không giải phóng được ghim.
 - **Pin là nghiêm ngặt, không phải là một ưu tiên.** Kết nối được ghim được sử dụng riêng. Lỗi bên trong yêu cầu sẽ ghi lại thời gian hồi chiêu của tài khoản nhưng lại ghi lại** không** xoay sang tài khoản anh chị em của cùng một nhà cung cấp.
 - **Thời gian hồi chiêu và hạn ngạch giải phóng chốt.** Trong khi kết nối được ghim đang nguội đi, hết hạn ngạch hoặc bị chặn bởi chính sách hạn ngạch, các yêu cầu sau đó sẽ quay trở lại các kết nối khác của nhà cung cấp, giống hệt như lưu lượng truy cập đã được bỏ ghim.
 - **Id không xác định hoặc bị vô hiệu hóa không thành công.** Id không nằm trong nhóm hoạt động của nhà cung cấp (đã bị xóa, vô hiệu hóa hoặc thuộc về nhà cung cấp khác) sẽ không có tài khoản đủ điều kiện, do đó yêu cầu không thành công thay vì âm thầm định tuyến ở nơi khác.
@@ -141,9 +145,13 @@ Nguồn: `src/sse/handlers/chat.ts` (đọc tiêu đề), `src/sse/services/auth
 
 > **Các trường yêu cầu bị loại bỏ:** khi 400/422 ngược dòng từ chối các trường yêu cầu và OmniRoute thử lại mà không có chúng, phản hồi sẽ mang `X-OmniRoute-Dropped-Fields` với các tên trường bị loại bỏ, được phân tách bằng dấu phẩy và được sắp xếp (ví dụ: `seed, service_tier`; các trường trên mỗi tin nhắn đọc `messages.*.<name>`). Nó chỉ liệt kê tên, không bao giờ có giá trị và vắng mặt khi không có gì bị bỏ đi. Phản hồi truyền phát và không phát trực tuyến đều mang nó.
 
+<!-- -->
+
 > **Tiêu đề đo lường chi phí từ xa:** Các phản hồi thành công không phát trực tuyến cũng mang bộ đo từ xa chi phí `X-OmniRoute-*` — `X-OmniRoute-Response-Cost` (USD, cố định 10 số thập phân; `0.0000000000` cho free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit` và `X-OmniRoute-Fallback-Attempts` (chỉ khi > 0), cộng với `X-OmniRoute-Request-Id` và `X-OmniRoute-Version`. Chúng được phát ra khi hoàn thành trò chuyện, `/v1/responses`, `/v1/messages`,** và các điểm cuối truyền thông** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` và `/v1/moderations` (luôn có giá `0`). Chi phí phương tiện được tính theo phương thức (mỗi hình ảnh, mỗi giây, mỗi ký tự, mỗi đơn vị tìm kiếm) khi có sẵn giá, nếu không thì `0` (mở không thành công).
 
-> **Ngữ nghĩa chi phí truy cập bộ đệm:** trên bộ đệm ngữ nghĩa HIT (`X-OmniRoute-Cache-Hit: true`) không có lệnh gọi ngược dòng nào được thực hiện, vì vậy `X-OmniRoute-Response-Cost` là `0.0000000000` (** tăng dần** chi phí thực hiện cú đánh). Chi phí original/would-have-been được báo cáo riêng trong `X-OmniRoute-Cost-Saved`. Người tiêu dùng thanh toán phải tính tổng `X-OmniRoute-Response-Cost` (lượt truy cập không mất phí); phân tích bộ đệm có thể tổng hợp `X-OmniRoute-Cost-Saved`.
+<!-- -->
+
+> **Ngữ nghĩa chi phí truy cập bộ đệm:** trên bộ đệm ngữ nghĩa HIT (`X-OmniRoute-Cache-Hit: true`) không có cuộc gọi ngược dòng nào được thực hiện, vì vậy `X-OmniRoute-Response-Cost` là `0.0000000000` (** tăng dần** chi phí thực hiện cú đánh). Chi phí original/would-have-been được báo cáo riêng trong `X-OmniRoute-Cost-Saved`. Người tiêu dùng thanh toán phải tính tổng `X-OmniRoute-Response-Cost` (lượt truy cập không mất phí); phân tích bộ đệm có thể tổng hợp `X-OmniRoute-Cost-Saved`.
 
 ## Lease phiên được quản lý độc quyền
 
@@ -757,7 +765,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Xếp hạng lại các nút nhà cung cấp:** `POST /v1/rerank` cũng định tuyến đến các nút nhà cung cấp tương thích với OpenAI (oMLX, vLLM, Infinity, TEI đằng sau một cổng, …) có địa chỉ là `<node-prefix>/<model>`. Các nút vòng lặp (`localhost`, `127.0.0.1`, `172.16.0.0/12`) luôn đủ điều kiện và tên máy chủ mà nhà điều hành liệt kê trong `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (ví dụ: tên dịch vụ Docker/Compose chẳng hạn như `http://reranker:8080/v1`; chúng được gọi trực tiếp, không bao giờ thông qua `HTTP(S)_PROXY` hoặc proxy được ghim của kết nối). Các nút trên bất kỳ máy chủ — a LAN box hoặc Tailscale ngang hàng — nào khác chỉ đủ điều kiện khi nhà điều hành kích hoạt cờ tính năng `RERANK_REMOTE_PROVIDER_NODES`** Và** URL cơ sở của nút vượt qua chính sách URL gửi đi của nhà cung cấp (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Bước sắp xếp lại của công cụ bộ nhớ gọi tuyến đường này qua vòng lặp ngược, do đó, quy tắc tương tự sẽ chi phối `rerankProviderModel` trong cài đặt Bộ nhớ.
 >
-> **Hình dạng máy chủ cục bộ:** nút được gọi tại `<base>/v1/rerank` và, trên 404, tại `<base>/rerank` (Vô cực, TEI). Phần thân ngược dòng mang cả cách viết Cohere/OpenAI (`documents`, `return_documents`) và cách viết TEI (`texts`, `return_text`) và phản hồi ngược dòng được chuẩn hóa cho đường bao Cohere : `[{index, score, text}]` trần của TEI, `{results: [{index, score}]}` từ các cổng mỏng và `{data: [...]}` kiểu Voyage đều quay trở lại máy khách dưới dạng `{results: [{index, relevance_score, document?}]}`, được sắp xếp theo điểm số và giới hạn ở `top_n`.
+> **Hình dạng máy chủ cục bộ:** nút được gọi tại `<base>/v1/rerank` và, trên 404, tại `<base>/rerank` (Vô cực, TEI). Một URL cơ sở có đường dẫn đã kết thúc bằng `/rerank` hoặc `/reranks` được gọi là — nối thêm `/v1/rerank` vào đó sẽ tạo ra một đường dẫn kép (`…/v1/reranks/v1/rerank`) có số 404. Phần thân ngược dòng mang cả cách viết Cohere/OpenAI (`documents`, `return_documents`) và cách viết TEI (`texts`, `return_text`) và phản hồi ngược dòng được chuẩn hóa cho đường bao Cohere : `[{index, score, text}]` trần của TEI, `{results: [{index, score}]}` từ các cổng mỏng và `{data: [...]}` kiểu Voyage đều quay trở lại máy khách dưới dạng `{results: [{index, relevance_score, document?}]}`, được sắp xếp theo điểm số và giới hạn ở `top_n`.
+
+<!-- -->
 
 > **Khám phá nút nhà cung cấp:** các mô hình trên nút nhà cung cấp tương thích với OpenAI xuất hiện trong `GET /v1/models` dưới tiền tố nút. Các hàng không chứa siêu dữ liệu điểm cuối (điển hình cho danh sách `/v1/models` cục bộ) kế thừa `apiType` của nút, do đó, mô hình của nút `embeddings` là `type: "embedding"` và mô hình của nút `rerank` là `type: "rerank"` thay vì mặc định là trò chuyện; `supportedEndpoints` rõ ràng trên hàng được đồng bộ hóa hoặc được thêm thủ công vẫn được ưu tiên.
 
@@ -1611,55 +1621,39 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Phiên âm các tệp âm thanh bằng bất kỳ nhà cung cấp STT nào đã được cấu hình. Phân đoạn đường dẫn đầu tiên chọn nhà cung cấp gốc (`openai/…`, `deepgram/…`). Các gateway tái xuất mô hình của nhà cung cấp khác sử dụng id đủ điều kiện
-(`openrouter/deepgram/nova-3`).
+Phiên âm các tệp âm thanh bằng bất kỳ nhà cung cấp STT được định cấu hình. Đoạn đường dẫn đầu tiên chọn nhà cung cấp gốc (`openai/…`, `deepgram/…`). Các cổng tái xuất mô hình của nhà cung cấp khác sử dụng id đủ điều kiện (`openrouter/deepgram/nova-3`).
 
-Chọn **Codex Transcribe (OAuth)** trong tab **Chuyển giọng nói thành văn bản**, hoặc gửi
-`model=cx/transcribe` (`codex/transcribe` cũng hoạt động). OmniRoute tái sử dụng một kết nối Codex OAuth hiện có và gửi bản ghi đến endpoint phiên âm nội bộ của ChatGPT.
+Lựa chọn**Codex Phiên âm (OAuth)** trong** Lời nói thành văn bản** tab hoặc gửi `model=cx/transcribe` (`codex/transcribe` cũng hoạt động). OmniRoute sử dụng lại kết nối Codex OAuth hiện có và gửi bản ghi đến điểm cuối phiên mã nội bộ của ChatGPT.
 
-> **Endpoint không chính thức.** Đây không phải là API OpenAI được lập tài liệu. Âm thanh được gửi đến
-> OpenAI bằng tài khoản Codex OAuth (thông qua proxy được cấu hình cho kết nối), và
-> endpoint này có thể thay đổi hoặc ngừng hoạt động mà không thông báo. Đây là tùy chọn chỉ được bật theo mô hình:
-> `cx/transcribe` không bao giờ được tự động chọn. Chỉ sử dụng endpoint này cho âm thanh mà bạn được phép
-> gửi đến OpenAI.
+> **Điểm cuối không chính thức.** Đây không phải là tài liệu OpenAI API. Âm thanh được gửi đến OpenAI trong tài khoản Codex OAuth (thông qua proxy được định cấu hình của kết nối) và điểm cuối có thể thay đổi hoặc ngừng hoạt động mà không cần thông báo. Nó chỉ được chọn tham gia theo kiểu máy: `cx/transcribe` không bao giờ được chọn tự động. Chỉ sử dụng nó cho âm thanh bạn được phép gửi tới OpenAI.
 
-Mô hình này chấp nhận một `file` multipart có dung lượng tối đa 25 MiB và thời lượng 120 giây. `response_format` tùy chọn có thể là `json` (mặc định, với trường `text`) hoặc `text`. Ngôn ngữ, prompt, dấu thời gian và các định dạng phụ đề không được hỗ trợ. FFmpeg chuyển đổi âm thanh cục bộ sang tệp WAV PCM16 đơn kênh 16 kHz. FFmpeg phải có trên `PATH`: image Docker mặc định không bao gồm công cụ này, vì vậy hãy build bằng `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`.
-Nếu không có FFmpeg, yêu cầu sẽ thất bại với mã 503.
+Mô hình này chấp nhận `file` nhiều phần lên tới 25 MiB và 120 giây. `response_format` tùy chọn là `json` (mặc định, có trường `text` ) hoặc `text`. Định dạng ngôn ngữ, lời nhắc, dấu thời gian và phụ đề không được hỗ trợ. FFmpeg chuyển đổi âm thanh cục bộ thành mono 16 kHz PCM16 WAV. FFmpeg phải có trên `PATH`: hình ảnh Docker mặc định không bao gồm nó, vì vậy hãy xây dựng bằng `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Không có FFmpeg yêu cầu không thành công với 503.
 
-**Yêu cầu:**
+**Lời yêu cầu:**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-**Phản hồi:**
+**Phản ứng:**
 
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Ví dụ về id mô hình:** `openai/whisper-1` (yêu cầu khóa OpenAI),
-`openrouter/deepgram/nova-3` (yêu cầu khóa OpenRouter),
-`deepgram/nova-3` (yêu cầu khóa Deepgram gốc). Một yêu cầu
-`deepgram/nova-3` không sử dụng OpenRouter.
+**Id mô hình ví dụ:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Tiền tố chọn nhà cung cấp. Khi nhà cung cấp đó không có khóa, yêu cầu sẽ chuyển đến nhà cung cấp được kết nối đầu tiên liệt kê cùng một mô hình và khóa API của bạn không chặn, vì vậy `deepgram/nova-3` sẽ chuyển qua OpenRouter nếu chỉ OpenRouter có khóa. Âm thanh dành cho nhà cung cấp tùy chỉnh vẫn thuộc về nhà cung cấp đó.
 
 **Các định dạng được hỗ trợ:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** phiên âm ở chế độ tệp thông qua WebSocket Gemini Live
-(yêu cầu khóa API Gemini). Tệp tải lên được chuyển đổi thành PCM đơn kênh 16 kHz bằng `ffmpeg`
-(phải có trên `PATH`, trừ khi tệp đã là WAV PCM đơn kênh 16 kHz), được truyền trực tiếp đến phiên và
-văn bản đã hoàn tất được trả về dưới dạng `{ "text": "..." }`. Các trường form `language` và `prompt` tùy chọn
-được chuyển tiếp. Giới hạn: các tệp tải lên lớn hơn 25 MiB hoặc âm thanh được giải mã dài hơn 10 phút sẽ trả về
-`413`; quá trình chuyển đổi chạy lâu hơn 60 giây sẽ bị dừng và trả về `504`. Khóa API chỉ được gửi trong
-header `x-goog-api-key`, không bao giờ được đưa vào URL WebSocket.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** sử dụng định dạng `json` với `gpt-transcribe`. Phải mất các trường biểu mẫu `languages[]` và `keywords[]` lặp đi lặp lại; một `language` duy nhất được chuyển tiếp dưới dạng `languages[]`. Đối với dấu thời gian, `verbose_json`, `srt` hoặc `vtt`, hãy sử dụng `whisper-1`, OpenAI sẽ tắt vào ngày 26-02-2027 cùng với `/v1/audio/translations`.
+
+**Gemini Trực tiếp (`gemini/gemini-3.5-transcribe-live`):** sao chép chế độ tệp qua Gemini Live WebSocket (yêu cầu khóa Gemini API ). Quá trình tải lên được chuyển đổi thành 16 kHz mono PCM với `ffmpeg` (phải ở trên `PATH`, trừ khi tệp đã là 16 kHz mono PCM WAV), được truyền trực tuyến đến phiên và văn bản cuối cùng được trả về dưới dạng `{ "text": "..." }`. Các trường biểu mẫu `language` và `prompt` tùy chọn được chuyển tiếp. Giới hạn: tải lên trên 25 MiB hoặc âm thanh được giải mã dài hơn 10 phút trả lời `413`; một chuyển đổi chạy dài hơn 60 giây sẽ bị hủy và trả lời `504`. Khóa API chỉ được gửi trong tiêu đề `x-goog-api-key`, không bao giờ trong WebSocket URL.
 
 ---
 
@@ -1760,6 +1754,8 @@ Content-Type: application/json
 ```
 
 > **Ghi chú lược đồ** (`setBudgetSchema`): `apiKeyId` là bắt buộc; ít nhất một trong số `dailyLimitUsd`, `weeklyLimitUsd` hoặc `monthlyLimitUsd` phải lớn hơn 0. Các trường tùy chọn: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Hình dạng `{keyId, limit, period}` kế thừa trả về `400 Bad Request`.
+
+<!-- -->
 
 > Mỗi giới hạn trên 0 được thực thi trong khoảng thời gian riêng của nó (ngày, tuần bắt đầu từ thứ Hai, tháng dương lịch; UTC, được dịch chuyển bởi `resetTime`). `resetInterval` chọn khoảng thời gian để báo cáo tóm tắt và cảnh báo. Một quy tắc cũ hơn vẫn được áp dụng hàng đầu: khi `resetInterval` là `weekly` hoặc `monthly` và giới hạn của khoảng thời gian đó bằng 0, `dailyLimitUsd` cũng được kiểm tra đối với chi tiêu của cả kỳ. `Retry-After` của yêu cầu bị từ chối là việc đặt lại giới hạn từ chối yêu cầu đó; khi một số làm, mới nhất.
 
@@ -2285,38 +2281,40 @@ Quản lý bộ nhớ đệm ngữ nghĩa và bộ nhớ đệm suy luận.
 
 ## Hệ thống bộ nhớ
 
-Quản lý bộ nhớ bền vững (FTS5 + embedding vectơ).
+Quản lý bộ nhớ liên tục (nhúng vector FTS5 + ).
 
-| Phương thức | Đường dẫn          | Mô tả                                                                              |
-| ----------- | ------------------ | ---------------------------------------------------------------------------------- |
-| GET         | `/api/memory`      | Liệt kê các mục bộ nhớ (lọc theo phạm vi, loại, truy vấn tìm kiếm)                 |
-| POST        | `/api/memory`      | Tạo mục bộ nhớ mới — nội dung: `{scope, type, content, metadata?}`                 |
-| GET         | `/api/memory/[id]` | Lấy một mục bộ nhớ cụ thể                                                          |
-| PUT         | `/api/memory/[id]` | Cập nhật một mục bộ nhớ                                                            |
-| DELETE      | `/api/memory/[id]` | Xóa một mục bộ nhớ                                                                 |
-| GET         | `/api/memory?q=`   | Tìm kiếm bộ nhớ (FTS5 + vectơ) — số liệu thống kê được bao gồm trong cùng phản hồi |
+| Phương pháp | Con đường          | Sự miêu tả                                                                           |
+| ----------- | ------------------ | ------------------------------------------------------------------------------------ |
+| GET         | `/api/memory`      | Liệt kê các mục bộ nhớ (lọc theo phạm vi, loại, truy vấn tìm kiếm)                   |
+| POST        | `/api/memory`      | Tạo một mục nhập bộ nhớ mới nội dung — : `{scope, type, content, metadata?}`         |
+| GET         | `/api/memory/[id]` | Nhận một mục nhập bộ nhớ cụ thể                                                      |
+| PUT         | `/api/memory/[id]` | Cập nhật một mục bộ nhớ                                                              |
+| DELETE      | `/api/memory/[id]` | Xóa một mục bộ nhớ                                                                   |
+| GET         | `/api/memory?q=`   | Bộ nhớ tìm kiếm (vectơ FTS5 + ) số liệu thống — được bao gồm trong cùng một phản hồi |
 
-**Xác thực:** Yêu cầu phiên quản lý hoặc khóa API có phạm vi quản lý.
+**Xác thực:** Yêu cầu phiên quản lý hoặc khóa API trong phạm vi quản lý.
 
 ---
 
-## Webhook
+<a id="webhooks-1"></a>
 
-Quản lý các gói đăng ký webhook cho các sự kiện.
+## Đăng ký và phân phối Webhook
 
-| Phương thức | Đường dẫn                       | Mô tả                                                                   |
-| ----------- | ------------------------------- | ----------------------------------------------------------------------- |
-| GET         | `/api/webhooks`                 | Liệt kê tất cả các gói đăng ký webhook                                  |
-| POST        | `/api/webhooks`                 | Tạo gói đăng ký webhook — nội dung: `{url, events[], secret?, active?}` |
-| GET         | `/api/webhooks/[id]`            | Lấy một gói đăng ký webhook cụ thể                                      |
-| PUT         | `/api/webhooks/[id]`            | Cập nhật một gói đăng ký webhook                                        |
-| DELETE      | `/api/webhooks/[id]`            | Xóa một gói đăng ký webhook                                             |
-| GET         | `/api/webhooks/[id]/deliveries` | Liệt kê lịch sử gửi của một webhook (nhật ký thành công/thất bại)       |
-| POST        | `/api/webhooks/[id]/test`       | Gửi một sự kiện kiểm thử đến webhook                                    |
+Quản lý đăng ký webhook cho các sự kiện.
+
+| Phương pháp | Con đường                       | Sự miêu tả                                                            |
+| ----------- | ------------------------------- | --------------------------------------------------------------------- |
+| GET         | `/api/webhooks`                 | Liệt kê tất cả các đăng ký webhook                                    |
+| POST        | `/api/webhooks`                 | Tạo nội dung — đăng ký webhook: `{url, events[], secret?, active?}`   |
+| GET         | `/api/webhooks/[id]`            | Nhận đăng ký webhook cụ thể                                           |
+| PUT         | `/api/webhooks/[id]`            | Cập nhật đăng ký webhook                                              |
+| DELETE      | `/api/webhooks/[id]`            | Xóa đăng ký webhook                                                   |
+| GET         | `/api/webhooks/[id]/deliveries` | Liệt kê lịch sử phân phối cho một webhook ( nhật ký success/failure ) |
+| POST        | `/api/webhooks/[id]/test`       | Gửi sự kiện thử nghiệm tới webhook                                    |
 
 **Xác thực:** Yêu cầu phiên quản lý.
 
-Xem [Framework Webhook](../frameworks/WEBHOOKS.md) để biết đầy đủ các loại sự kiện.
+Xem [Khung Webhooks](../frameworks/WEBHOOKS.md) để biết các loại sự kiện đầy đủ.
 
 ---
 

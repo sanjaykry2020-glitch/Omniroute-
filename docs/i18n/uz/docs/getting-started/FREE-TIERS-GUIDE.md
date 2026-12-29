@@ -45,8 +45,8 @@ Ushbu provayderlar o'zlarining muvofiqlik qoidalariga muvofiq ro'yxatdan o'tish 
 
 Bu provayderlar bor** bepul qatlamlar** maxsus chegaralar bilan:
 
-| Provayder                     | Bepul chegara                                                                                   | Modellar                                 | Eng yaxshi uchun |
-| ----------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------- |
+| Provayder                     | Bepul chegara                                                                                   | Eng yaxshisi uchun                       |
+| ----------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | **GitHub modellari**          | Auditdan o'tgan umumiy hovuz taxminlari ~ 18M tokens/month                                      | Keng modelni baholash                    |
 | **Quchoqlashgan yuz**         | Kichik takrorlanadigan oylik hovuz                                                              | Tajribalar va modellarning xilma-xilligi |
 | **OpenRouter bepul modellar** | Umumiy so'rovlar cheklangan hovuz; ixtiyoriy bir martalik to'ldirish takroriy nafaqani oshiradi | Keng zaxira katalogi                     |

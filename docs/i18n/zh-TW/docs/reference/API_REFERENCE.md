@@ -65,39 +65,41 @@ Content-Type: application/json
 }
 ```
 
-當模型解析回報未知模型時，OmniRoute 會在聯絡上游提供者之前，回傳 HTTP `404`，並將
-`error.code` 設為 `model_not_found`。
-這同樣適用於 `/v1/messages` 和 `/v1/responses`。
+當模型解析報告未知模型時， OmniRoute在聯繫上游提供者之前返回HTTP `404` ，其中`error.code`設定為`model_not_found` 。這也適用於`/v1/messages`和`/v1/responses`。
 
 ### 自訂標頭
 
-| Header                   | Direction | Description                                                                                                                                                                                                                                                                         |
-| ------------------------ | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `X-OmniRoute-No-Cache`   | 請求      | 設為 `true` 以略過快取                                                                                                                                                                                                                                                              |
-| `x-omniroute-no-memory`  | 請求      | 設為 `true` 以略過此請求的記憶體 + 技能注入（鏡像 no-cache；避免每次呼叫的權杖／成本額外負擔）                                                                                                                                                                                      |
-| `x-omniroute-no-log`     | 請求      | 設為 `true` 以在此推論請求的呼叫記錄中省略請求／回應承載內容（所有聊天系列路由：Chat Completions、Responses、Messages、Completions、Gemini）。仍會記錄時間戳記、模型、狀態、持續時間與權杖計數。與 `x-omniroute-no-memory` 和 `x-omniroute-no-cache` 結合使用即可完全選擇不提供內容 |
-| `X-OmniRoute-Progress`   | 請求      | 設為 `true` 以取得進度事件                                                                                                                                                                                                                                                          |
-| `X-Session-Id`           | 請求      | 用於外部工作階段親和性的黏性工作階段金鑰                                                                                                                                                                                                                                            |
-| `x_session_id`           | 請求      | 也接受底線變體（直接 HTTP）                                                                                                                                                                                                                                                         |
-| `X-OmniRoute-Session-Id` | 請求      | 呼叫端提供的工作階段／對話標籤（也會饋送至記憶體）。存在時，會原樣持續儲存至 `call_logs.session_tag`，以進行每個工作階段的成本歸因（#8249）——不存在時絕不自行產生                                                                                                                   |
-| `Idempotency-Key`        | 請求      | 去重金鑰（5 秒視窗）                                                                                                                                                                                                                                                                |
-| `X-Request-Id`           | 請求      | 替代去重金鑰                                                                                                                                                                                                                                                                        |
-| `x-omniroute-connection` | 請求      | 依提供者連線（帳戶）的 ID，將單一模型請求固定至該連線——請參閱[每個請求的帳戶固定](#account-pinning-per-request)                                                                                                                                                                     |
-| `x-omniroute-priority`   | 要求      | 對於可以在本地資源壓力下延遲的工作，設定為`background` （不區分大小寫）。省略的標頭或任何其他值都使用互動優先權。                                                                                                                                                                   |
-| `X-OmniRoute-Cache`      | 回應      | 非串流時為 `HIT` 或 `MISS`                                                                                                                                                                                                                                                          |
-| `X-OmniRoute-Idempotent` | 回應      | 若已去重則為 `true`                                                                                                                                                                                                                                                                 |
-| `X-OmniRoute-Progress`   | 回應      | 啟用進度追蹤時為 `enabled`                                                                                                                                                                                                                                                          |
-| `X-OmniRoute-Session-Id` | Response  | OmniRoute 使用的有效工作階段 ID                                                                                                                                                                                                                                                     |
-| `X-OmniRoute-Request-Id` | Response  | 請求關聯 ID（如果已知）                                                                                                                                                                                                                                                             |
-| `X-OmniRoute-Version`    | 回覆      | OmniRoute建置版本，針對使用有效憑證授權的每個客戶端API請求的答案，或在不需要API金鑰的實例上承認的情況。在到達其路由之前被拒絕的請求不會得到它。 CORS預檢、 WebSocket連接或API橋本身的錯誤也不會                                                                                     |
-| `X-OmniRoute-Cost-Saved` | Response  | HIT 時快取所避免的 USD 成本（僅限快取命中）                                                                                                                                                                                                                                         |
-| `X-OmniRoute-Decision`   | 回覆      | 路由追蹤： `strategy=<name>; provider=<alias>; latency_ms=<n>` （`<name>`是組合策略，或`single`表示非組合請求）。在完成回應時發送，除非回應在上游答案之前打開（請參閱下面的註釋）                                                                                                   |
+| 標頭                     | 方向 | 描述                                                                                                                                                                                                                                                   |
+| ------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `X-OmniRoute-No-Cache`   | 要求 | 設定為`true`以繞過快取                                                                                                                                                                                                                                 |
+| `x-omniroute-no-memory`  | 要求 | 設定為`true`以跳過此請求的記憶體+技能注入（鏡像無快取；避免每次呼叫token/cost開銷）                                                                                                                                                                    |
+| `x-omniroute-no-log`     | 要求 | 設定為`true`省略此推理請求的呼叫日誌中的request/response有效負載（所有聊天系列路由：聊天完成、回應、訊息、完成、 Gemini）。時間戳、模型、狀態、持續時間和令牌計數仍被記錄。與`x-omniroute-no-memory`和`x-omniroute-no-cache`結合使用以選擇退出完整內容 |
+| `X-OmniRoute-Progress`   | 要求 | 設定為`true`表示進度事件                                                                                                                                                                                                                               |
+| `X-Session-Id`           | 要求 | 用於外部會話關聯的黏性會話金鑰                                                                                                                                                                                                                         |
+| `x_session_id`           | 要求 | 也接受下劃線變體（直接HTTP）                                                                                                                                                                                                                           |
+| `X-OmniRoute-Session-Id` | 要求 | 呼叫者提供的session/conversation標籤（也提供記憶體）。當存在時，逐字保存到`call_logs.session_tag`以進行每個會話成本歸因 (#8249) —在不存在時從未合成                                                                                                    |
+| `Idempotency-Key`        | 要求 | 重複資料刪除金鑰（5 秒視窗）                                                                                                                                                                                                                           |
+| `X-Request-Id`           | 要求 | 替代重複資料刪除金鑰                                                                                                                                                                                                                                   |
+| `x-omniroute-connection` | 要求 | 透過 ID —將單模型請求固定到一個提供者連線（帳戶），請參閱[每個請求的帳戶固定](#account-pinning-per-request)                                                                                                                                            |
+| `x-omniroute-priority`   | 要求 | 對於可以在本地資源壓力下延遲的工作，設定為`background` （不區分大小寫）。省略的標頭或任何其他值都使用互動優先權。                                                                                                                                      |
+| `X-OmniRoute-Cache`      | 回覆 | `HIT`或`MISS` （非串流）                                                                                                                                                                                                                               |
+| `X-OmniRoute-Idempotent` | 回覆 | `true`如果已進行重複資料刪除                                                                                                                                                                                                                           |
+| `X-OmniRoute-Progress`   | 回覆 | `enabled`如果進度追蹤開啟                                                                                                                                                                                                                              |
+| `X-OmniRoute-Session-Id` | 回覆 | OmniRoute使用的有效會話ID                                                                                                                                                                                                                              |
+| `X-OmniRoute-Request-Id` | 回覆 | 請求相關 ID（已知時）                                                                                                                                                                                                                                  |
+| `X-OmniRoute-Version`    | 回覆 | OmniRoute建置版本，針對使用有效憑證授權的每個客戶端API請求的答案，或在不需要API金鑰的實例上承認的情況。在到達其路由之前被拒絕的請求不會得到它。 CORS預檢、 WebSocket連接或API橋本身的錯誤也不會                                                        |
+| `X-OmniRoute-Cost-Saved` | 回覆 | USD在HIT上避免的快取（僅快取命中）                                                                                                                                                                                                                     |
+| `X-OmniRoute-Decision`   | 回覆 | 路由追蹤： `strategy=<name>; provider=<alias>; latency_ms=<n>` （`<name>`是組合策略，或`single`表示非組合請求）。在完成回應時發送，除非回應在上游答案之前打開（請參閱下面的註釋）                                                                      |
 
-> **當`X-OmniRoute-Decision`缺失時：**在 1 秒（對於某些速度較慢的提供者需要 15 秒，以及`/v1/messages`上的Claude代碼）後沒有應答的流請求會在上游應答之前獲取其`200`和 keepalive 幀，因此無法再發送描述路由的標頭。 The same applies to a non-streaming request that waits longer than `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, which is off by default. 在這兩種情況下都會發送`X-OmniRoute-Version` 。
+> **When `X-OmniRoute-Decision` is missing:** a streaming request that has no answer after 1 s (15 s for some slower providers, and for Claude Code on `/v1/messages`) gets its `200` and keepalive frames before the upstream answers, so the headers that describe the route can no longer be sent. The same applies to a non-streaming request that waits longer than `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, which is off by default. `X-OmniRoute-Version` is sent in both cases.
+
+<!-- -->
 
 > **努力重新映射：**當OmniRoute降低Claude目標的`reasoning_effort` （在沒有`max`或`xhigh`模型上降低`high` ， `minimal`到`none`，意味著沒有思考）時，反應攜帶`X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`。當按照要求保持努力時，標題不存在。
 
-> Nginx 注意事項：如果您依賴底線標頭（例如 `x_session_id`），請啟用 `underscores_in_headers on;`。
+<!-- -->
+
+> Nginx 注意：如果您依賴底線標頭（例如`x_session_id`），請啟用`underscores_in_headers on;`。
 
 在高資源壓力下，網關會丟棄後台請求，互動請求遵循通常的准入規則。在臨界壓力下，後台請求無需等待容量就被拒絕。背景壓力回應返回HTTP `503`其中`error.code`設定為`resource_pressure`， `error.reason`設定為`background_shed`，以及`Retry-After`標頭。
 
@@ -107,11 +109,11 @@ Content-Type: application/json
 
 OmniRoute在釋放其Anthropic事件幀之前緩衝已完成的回應。在配置的冪等性視窗中重試可以重播相同的幀、工具IDs並使用`X-OmniRoute-Idempotent: true`停止原因，而無需產生另一個模型。記憶體中收據的範圍為經過驗證的API鑰、會話、模型和請求，預設持續五秒（最多一分鐘），每個回覆的MiB限制為 1。每個進程最多快取 64 個最近的回應。 8 MiB總預算還包括窗口期滿後現有服務員持有的有效預訂和收據。可以重試已取消或不完整的回覆。當收據預算已滿時，輪次仍會正常運作和串流傳輸，但OmniRoute不會為其儲存任何收據，因此重試會產生新的回應。在發送任何工具輸出之前，超過大小限制的回覆會因錯誤而關閉。傳輸可以發送自己的保活 ping。
 
-此重播適用於符合條件的直接Gemini Web 串流。無日誌、無快取、無儲存、進度追蹤和敏感回應屏蔽請求繞過此重播。呼叫客戶端仍然決定呼叫哪個工具來執行。
+此重播適用於符合條件的直接Gemini Web 串流。無日誌、無快取、無儲存、進度追蹤和敏感回應封鎖請求繞過此重播。呼叫客戶端仍然決定呼叫哪個工具來執行。
 
-#### 每個請求的帳戶固定
+#### 根據請求固定帳戶
 
-當提供者有多個連線（帳戶或金鑰）時，OmniRoute 通常會透過其帳戶選取策略來選擇其中一個。請求也可以改用 `x-omniroute-connection` 標頭固定至特定連線：
+當提供者有多個連線（帳戶或金鑰）時， OmniRoute通常會透過其帳戶選擇策略選擇一個。請求可以使用`x-omniroute-connection`標頭固定一個特定連線：
 
 ```bash
 curl http://localhost:20128/v1/chat/completions \
@@ -121,14 +123,13 @@ curl http://localhost:20128/v1/chat/completions \
   -d '{"model": "codex/gpt-5.5", "messages": [{"role": "user", "content": "hi"}]}'
 ```
 
-- **在哪裡找到 ID。** 在儀表板中開啟提供者頁面
-  （**Dashboard → Providers → <provider>**），然後點擊連線資料列上的 `xxxxxxxx…` ID 標籤 — 系統會複製完整的連線 ID。
-- **哪些請求會採用它。** `/v1/chat/completions`、`/v1/messages` 和 `/v1/responses` 上的單一模型請求（`provider/model`）。組合請求會忽略此標頭：請改為透過每個組合步驟本身的連線來固定帳戶。
-- **此固定是嚴格指定，而非偏好設定。** 系統只會使用固定的連線。如果請求內部發生失敗，系統會記錄該帳戶的冷卻狀態，但**不會**輪換至同一提供者的其他帳戶。
-- **冷卻與配額會解除固定。** 當固定的連線正在冷卻、配額已耗盡，或受到配額政策封鎖時，後續請求會回退至提供者的其他連線，其行為與未固定的流量完全相同。
-- **未知或已停用的 ID 會導致失敗。** 不在提供者有效集區中的 ID（已刪除、已停用或屬於其他提供者）不會留下任何符合資格的帳戶，因此請求會失敗，而不是悄悄地改用其他路由。
+- **Where to find the id.** Open the provider page in the dashboard (**Dashboard → Providers → <provider>**) and click the `xxxxxxxx…` id chip on a connection row — it copies the full connection id.
+- **這要求尊重它。** `/v1/chat/completions`、 `/v1/messages`和`/v1/responses`上的單一模型請求 (`provider/model`)。組合忽略標題：而是透過步驟自己的連線固定每個組合步驟的帳戶。 `/v1/audio/transcriptions`也支援單模型請求，但冷卻中的固定連接不會釋放 pin。
+- **引腳是嚴格的，不是偏好。**專門使用銷釘連接。請求內的失敗會記錄帳戶的冷卻時間，但不會**不是**輪調到同一提供者的同級帳戶。
+- **冷卻時間和配額釋放引腳。**當固定連接正在冷卻、配額耗盡或被配額策略阻止時，稍後的請求將回落到提供者的其他連接，就像未固定的流量一樣。
+- **未知或停用的 ID 失敗。**不在提供者活動池中的 ID（已刪除、已停用或屬於其他提供者）不會留下符合條件的帳戶，因此請求會失敗，而不是默默地路由到其他地方。
 
-Claude Code 會透過 `ANTHROPIC_CUSTOM_HEADERS` 傳送自訂標頭。請將其放入 `~/.claude/settings.json` 的 `env` 區塊中，或放入專案層級的 `.claude/settings.json`，以便為每個專案固定不同的帳戶：
+Claude代碼透過`ANTHROPIC_CUSTOM_HEADERS`發送自訂標頭。將其放在`~/.claude/settings.json`的`env`區塊中，或放在專案級`.claude/settings.json`中以固定每個項目的不同帳戶：
 
 ```jsonc
 {
@@ -140,14 +141,17 @@ Claude Code 會透過 `ANTHROPIC_CUSTOM_HEADERS` 傳送自訂標頭。請將其�
 }
 ```
 
-來源：`src/sse/handlers/chat.ts`（讀取標頭）、`src/sse/services/auth.ts` 和
-`src/sse/services/sessionAffinityPin.ts`（固定解除與集區缺少檢查）。
+來源： `src/sse/handlers/chat.ts` （標頭讀取）、 `src/sse/services/auth.ts`和`src/sse/services/sessionAffinityPin.ts` （引腳釋放和池中缺失檢查）。
 
 > **刪除的請求字段：**當上游400/422拒絕請求欄位且OmniRoute在沒有這些欄位的情況下重試時，回應會攜帶`X-OmniRoute-Dropped-Fields`以及刪除的欄位名稱，以逗號分隔並排序（例如`seed, service_tier`；每個訊息欄位讀取`messages.*.<name>`）。它僅列出名稱，從不列出值，並且當沒有刪除任何內容時，它會消失。流式和非流式回應都攜帶它。
 
-> **成本遙測標頭：** 非串流成功回應也會包含 `X-OmniRoute-*` 成本遙測集合 — `X-OmniRoute-Response-Cost`（USD，固定 10 位小數；免費／未定價時為 `0.0000000000`）、`X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`、`X-OmniRoute-Model`、`X-OmniRoute-Provider`、`X-OmniRoute-Latency-Ms`、`X-OmniRoute-Cache-Hit` 和 `X-OmniRoute-Fallback-Attempts`（僅在 > 0 時提供），以及 `X-OmniRoute-Request-Id` 和 `X-OmniRoute-Version`。這些標頭會由聊天完成、`/v1/responses`、`/v1/messages`，**以及媒體端點** — `/v1/embeddings`、`/v1/images/generations`、`/v1/audio/speech`、`/v1/audio/transcriptions`、`/v1/rerank`、`/v1/videos/generations`、`/v1/music/generations` 和 `/v1/moderations`（成本一律為 `0`）— 發出。媒體成本會依模態計算（每張影像、每秒、每個字元、每個搜尋單位）；如果沒有定價資料，則為 `0`（容錯開放）。
+<!-- -->
 
-> **快取命中成本語義：** 在語義快取 HIT（`X-OmniRoute-Cache-Hit: true`）時，不會呼叫上游，因此 `X-OmniRoute-Response-Cost` 為 `0.0000000000`（提供命中結果的**增量**成本）。原始／原本會產生的成本會另外回報於 `X-OmniRoute-Cost-Saved`。計費消費者應加總 `X-OmniRoute-Response-Cost`（命中不產生成本）；快取分析則可以彙總 `X-OmniRoute-Cost-Saved`。
+> **成本遙測標頭：**非流式成功回應還攜帶`X-OmniRoute-*`成本`X-OmniRoute-Request-Id`集— `X-OmniRoute-Response-Cost` （USD，固定 10 位小數； `0.0000000000`表示free/unpriced）、 `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`、 `X-OmniRoute-Model`、 `X-OmniRoute-Provider`、 `X-OmniRoute-Latency-Ms`、 `X-OmniRoute-Cache-Hit`和`X-OmniRoute-Fallback-Attempts` （僅當> 0 時`X-OmniRoute-Version`，這些是由聊天完成`/v1/responses`、 `/v1/messages`發出的，**和媒體端點**— `/v1/embeddings`、 `/v1/images/generations`、 `/v1/audio/speech`、 `/v1/audio/transcriptions`、 `/v1/rerank`、 `/v1/videos/generations`、 `/v1/music/generations`和`/v1/moderations` （總是花費`0`）。當定價可用時，媒體成本按模式（每圖像、每秒、每字元、每搜尋單元）計算，否則為`0` （失敗開放）。
+
+<!-- -->
+
+> **快取命中成本語意：**在語意快取HIT (`X-OmniRoute-Cache-Hit: true`) 上，沒有進行上游呼叫，因此`X-OmniRoute-Response-Cost`是`0.0000000000` （**增量式**提供命中的成本）。 original/would-have-been成本在`X-OmniRoute-Cost-Saved`中單獨報告。計費消費者應匯總`X-OmniRoute-Response-Cost` （點擊次數無需任何費用）；快取分析可以聚合`X-OmniRoute-Cost-Saved`。
 
 ## 專屬受管理工作階段租約
 
@@ -794,42 +798,21 @@ POST /v1/videos/generations { "model": "runway/gen-3", "prompt": "..." }
 POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 ```
 
-> **重新排列提供者節點：** `POST /v1/rerank`也路由到 OpenAI 相容的提供者節點
-> （oMLX、 vLLM、 Infinity、網關後面的TEI等）尋址為`<node-prefix>/<model>`。環回
-> 節點（`localhost`、 `127.0.0.1`、 `172.16.0.0/12`）總是符合條件，主機名稱也是如此
-> `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS`中的操作符清單（例如Docker/Compose服務名稱，例如
-> 作為`http://reranker:8080/v1`;這些是直接呼叫的，從不通過`HTTP(S)_PROXY`或 a
-> 連接的固定代理）。任何其他節點上的節點
-> 只有當操作員啟用時，主機— 、 LAN框或Tailscale對等—才符合資格
-> `RERANK_REMOTE_PROVIDER_NODES`功能標誌**和**節點的基礎URL傳遞提供者
-> 出站URL策略 (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`)。
-> 記憶體引擎的重新排序步驟會呼叫此路由
-> 環回，因此記憶體設定中的`rerankProviderModel`遵循相同的規則。
+> **重新排列提供者節點：** `POST /v1/rerank`也路由到與 OpenAI 相容的提供者節點（oMLX、 vLLM、 Infinity、閘道後面的TEI等），位址為`<node-prefix>/<model>`。環回節點（`localhost`、 `127.0.0.1`、 `172.16.0.0/12`）始終符合條件，運營商在`OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS`中列出的主機名稱也是如此（例如Docker/Compose服務名稱，如`http://reranker:8080/v1`；這些是直接呼叫的，從不透過`HTTP(S)_PROXY`或連接的固定代理）。只有當操作員啟用`RERANK_REMOTE_PROVIDER_NODES`功能標誌時，任何其他主機— 、 LAN盒或Tailscale對等—上的節點才符合資格**和**節點的基礎URL傳遞提供者出站URL策略 (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`)。記憶體引擎的重新排序步驟透過環回呼叫此路由，因此相同的規則控制記憶體設定中的`rerankProviderModel` 。
 >
-> **本機伺服器形狀：**該節點在`<base>/v1/rerank`上呼叫，在 404 上在`<base>/rerank`上呼叫
-> （無窮大， TEI）。上游主體帶有Cohere/OpenAI拼字（`documents`、
-> `return_documents`）和TEI拼字（`texts`、 `return_text`），上游反應是
-> 歸一化為Cohere包絡： TEI的裸`[{index, score, text}]`、 `{results: [{index, score}]}`
-> 來自瘦網關和 Voyage 風格的`{data: [...]}`都以如下方式傳回給客戶端：
-> `{results: [{index, relevance_score, document?}]}`，依分數排序，上限為`top_n`。
+> **本機伺服器形狀：**該節點在`<base>/v1/rerank`處呼叫，並且在 404 上在`<base>/rerank` （Infinity， TEI）處呼叫。路徑已經以`/rerank`或`/reranks`結尾的基本URL稱為原樣—附加`/v1/rerank`將產生 404 秒的雙倍路徑 (`…/v1/reranks/v1/rerank`)。上游主體同時攜帶Cohere/OpenAI拼寫（`documents`、 `return_documents`）和TEI拼寫（`texts`、 `return_text`），並且上游回應被標準化為Cohere信封： TEI的裸`[{index, score, text}]`、來自瘦網關的`{results: [{index, score}]}`和 Voyage 風格的`{data: [...]}` `{results: [{index, relevance_score, document?}]}`形式返回到客戶端，按上限返回並`top_n`限為上限。
 
-> **提供者節點發現：**相容於 OpenAI 的提供者節點上的模型出現在`GET /v1/models`中
-> 在節點前綴下。不攜帶端點元資料的行（本地`/v1/models`列表的典型情況）
-> 繼承節點的`apiType`，因此`embeddings`節點的模型是`type: "embedding"`和 a
-> `rerank`節點的模型是`type: "rerank"`而不是預設聊天；明確的
-> 同步或手動新增的行上的`supportedEndpoints`仍然優先。
+<!-- -->
 
-### 具類型的決策
+> **提供者節點發現：** OpenAI 相容的提供者節點上的模型出現在`GET /v1/models`中的節點前綴下。不攜帶端點元資料的行（典型的本地`/v1/models`列表）繼承節點的`apiType`，因此`embeddings`節點的模型是`type: "embedding"` ， `rerank`節點的模型是`type: "rerank"`而不是預設為 chat ；同步或手動新增的行上的明確`supportedEndpoints`仍然優先。
 
-決策模型會使用經校準的機率回答具類型的問題，而不是產生文字。它們絕不是聊天模型，且兩種線路格式絕不會互相轉換：
+### 類型化決策
+
+決策模型以校準的機率回答鍵入的問題，而不是產生文字。它們從來都不是聊天模型，兩種有線格式永遠不會相互轉換：
 
 - `POST /v1/systemone` —系統一`{ model, state, questions: { <id>: … } }` （TypeSafe Jev、 OpenRouter決策、 Cloudflare Workers AI、本地Ollama、Nace、Liquid AI、 LunaRoute）。 Nace 服務`nace/drex-max-v1.2`和`nace/drex-max-finance`。 Liquid AI決策模型使用`liquid/`前綴（例如`liquid/d1.2`）， LunaRoute服務於`lunaroute/clef-flash`和`lunaroute/djev` （`lr/`也可以）。每個都使用自己連接的API密鑰。
-- `POST /v1/decisions` — 原生 OpenAI Decisions `{ model, input, questions: [...] }`，由
-  `openai` 連線提供服務。模型為 `openai/gpt-6-luna`（不含前綴的 `gpt-6-luna` 也可運作）。
-  回答會依問題順序傳回，不做任何修改。
-- `GET /v1/systemone/models` — 同時包含兩種類型的單一目錄；每個資料列會標示其 `api_format`
-  （`systemone` 或 `decisions`）。`limit` / `after` 會對最終清單進行分頁。
-  `X-OmniRoute-Catalog-Status` 標頭的值為 `complete`、`partial` 或 `unavailable`（503）。
+- `POST /v1/decisions` —本機OpenAI決策`{ model, input, questions: [...] }`，由`openai`連接提供服務。模型是`openai/gpt-6-luna` （裸`gpt-6-luna`也可以）。答案按問題順序返回，未受影響。
+- `GET /v1/systemone/models` —兩種目錄之一；每行命名其`api_format` （`systemone`或`decisions`）。 `limit` / `after`頁面最終列表。 `X-OmniRoute-Catalog-Status`標頭讀取`complete`、 `partial`或`unavailable` (503)。
 
 ```bash
 POST /v1/decisions {
@@ -843,13 +826,7 @@ POST /v1/decisions {
 }
 ```
 
-在 `/v1/decisions` 上，會在讀取任何憑證前，先檢查 API 金鑰的模型允許清單、`decisions` 端點
-類別、預算及連線範圍。憑證是金鑰範圍內儲存的 `openai` 連線（絕不使用環境金鑰）；只有在
-連線基底 URL 是不含憑證、查詢字串或片段的 `http(s)` URL，且不指向此 OmniRoute 時，才會
-採用該 URL。呼叫會透過與 `decision` 自動路由器相同的受防護傳輸離開
-（[AUTO-COMBO](../routing/AUTO-COMBO.md)）：提供者對外連線防護、不重試、不重新導向、
-5 秒逾時，以及 64 KB 回答上限（較大的回答會傳回 502）。請求本文上限為 4 MiB。每次呼叫
-都會傳送全新的 `Idempotency-Key`。錯誤僅帶有上游狀態，不會帶出上游本文、URL、金鑰或提示。
+在`/v1/decisions`上，在讀取任何憑證之前，會檢查API金鑰的模型白名單、 `decisions`端點類別、預算和連接範圍。憑證是密鑰範圍內儲存的`openai`連接（不是環境密鑰）；只有當連接基礎URL是沒有指向此OmniRoute憑證、查詢或片段的`http(s)` URL時，才會受到尊重。通話透過與`decision`自動路由器 ( [AUTO-COMBO](../routing/AUTO-COMBO.md) ) 相同的受保護傳輸離開：提供者出站保護、無重試、無重定向、5 秒超時和 64 KB應答上限（更大的答案是 502）。請求正文限制為 4 MiB。每次呼叫都會發送一個新的`Idempotency-Key`。錯誤僅攜帶上游狀態，而不攜帶其正文、 URL、鍵或提示。
 
 ### 背景和持續反應
 
@@ -868,13 +845,13 @@ POST /v1/responses {
 
 要透過 ID 追蹤回應，請使用`background: true`建立它，但不使用串流。在Codex應用程式伺服器上，這也需要持久模式。不會追蹤串流回應，因此這些路由會傳回 404。在OpenAI上，使用與預設基礎URL和支援回應API目錄模型的連線： OmniRoute必須透過聊天完成發送的請求會遺失`background`並在原始呼叫中完成。
 
-- `GET /v1/responses/{id}`傳回其目前狀態。 Codex應用程式伺服器輪次的輸出僅在啟動它的OmniRoute進程仍保持輪次時可用，並在其結束後最多 24 小時；重新啟動後，狀態會返回並顯示空輸出。如果關閉API鍵的請求日誌記錄，則`output`始終為空。
+- `GET /v1/responses/{id}`傳回其目前狀態。 Codex應用程式伺服器輪次的輸出僅在啟動它的OmniRoute進程仍保持輪次時可用，並在其結束後長達 24 小時；重新啟動後，狀態會返回並顯示空輸出。如果關閉API鍵的請求日誌記錄， `output`始終為空。
 - `POST /v1/responses/{id}/cancel`取消了它。
 - `POST /v1/responses/{id}/steer`和`{ "input": "..." }`向正在運行的Codex應用程式伺服器發送新指令。 OpenAI連線回傳 400 (`persistent_steering_unsupported`)。
 
 API鍵只能讀取、取消或引導它所建立的回應；任何其他 id 都會回傳 404。呼叫將轉到創建回應的連接，並且永遠不會轉移到另一個帳戶。 OmniRoute儲存這些回應的路由元數據，而不是提示、輸出或憑證。
 
-### 專用提供者路由
+### 專用提供者路線
 
 ```bash
 POST /v1/providers/{provider}/chat/completions
@@ -882,7 +859,7 @@ POST /v1/providers/{provider}/embeddings
 POST /v1/providers/{provider}/images/generations
 ```
 
-如果缺少提供者前綴，系統會自動新增。模型不相符時會傳回 `400`。
+如果缺少提供者前綴，則會自動新增。不匹配的模型回傳`400`。
 
 ---
 
@@ -1737,55 +1714,39 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-使用任何已設定的 STT 提供者轉錄音訊檔案。第一個路徑區段會選取原生提供者（`openai/…`、`deepgram/…`）。會重新匯出其他廠商模型的閘道則使用限定 ID（`openrouter/deepgram/nova-3`）。
+使用任何配置的STT提供者轉錄音訊檔案。第一個路徑段選擇本機提供者（`openai/…`、 `deepgram/…`）。重新匯出其他提供者模型的閘道使用合格的 ID (`openrouter/deepgram/nova-3`)。
 
-在 **語音轉文字** 分頁中選取 **Codex Transcribe (OAuth)**，或傳送
-`model=cx/transcribe`（`codex/transcribe` 也可使用）。OmniRoute 會重複使用現有的 Codex OAuth 連線，並將錄音傳送至 ChatGPT 的內部轉錄端點。
+選擇**Codex轉錄 (OAuth)**在**語音轉文字**Tab，或發送`model=cx/transcribe` （`codex/transcribe`也可以）。 OmniRoute重複使用現有的Codex OAuth連接並將錄音傳送到ChatGPT的內部轉錄端點。
 
-> **非官方端點。** 這不是有文件記載的 OpenAI API。音訊會透過連線所設定的 Proxy，
-> 使用 Codex OAuth 帳戶傳送至 OpenAI，而此端點可能在未事先通知的情況下變更或停止運作。這項功能僅可由模型選擇啟用：
-> `cx/transcribe` 絕不會自動選取。僅在您獲得授權可將音訊傳送至 OpenAI 時使用。
+> **非官方端點。**這不是有記錄的OpenAI API。音訊發送到Codex OAuth帳戶下的OpenAI （透過連接配置的代理），端點可以更改或停止工作，恕不另行通知。它僅按模型選擇加入： `cx/transcribe`永遠不會自動選擇。僅將其用於您有權發送到OpenAI音訊。
 
-此模型接受大小上限為 25 MiB、長度上限為 120 秒的 multipart `file`。選用的
-`response_format` 可以是 `json`（預設，包含 `text` 欄位）或 `text`。不支援語言、
-提示、時間戳記和字幕格式。FFmpeg 會在本機將音訊轉換為單聲道 16 kHz PCM16 WAV。FFmpeg
-必須位於 `PATH` 中：預設 Docker 映像不包含它，因此請使用
-`--build-arg OMNIROUTE_INSTALL_FFMPEG=1` 進行建置。沒有 FFmpeg 時，請求會失敗並回傳 503。
+此模型接受最多 25 MiB和 120 秒的多部分`file` 。可選的`response_format`是`json` （預設，帶有`text`欄位）或`text`。不支援語言、提示、時間戳記和字幕格式。 FFmpeg將音訊本地轉換為單聲道 16 kHz PCM16 WAV。 FFmpeg必須位於`PATH`上：預設Docker映像不包含它，因此使用`--build-arg OMNIROUTE_INSTALL_FFMPEG=1`建置。如果沒有FFmpeg請求將失敗並傳回 503。
 
-**請求：**
+**要求：**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-**回應：**
+**回覆:**
 
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**模型 ID 範例：** `openai/whisper-1`（需要 OpenAI 金鑰）、
-`openrouter/deepgram/nova-3`（需要 OpenRouter 金鑰）、
-`deepgram/nova-3`（需要原生 Deepgram 金鑰）。不帶前綴的
-`deepgram/nova-3` 請求**不會**使用 OpenRouter。
+**型號 ID 範例：** `openai/gpt-transcribe`、 `deepgram/nova-3`、 `openrouter/deepgram/nova-3`。前綴選擇提供者。當該提供者沒有金鑰時，請求將發送到列出相同模型且您的API密鑰不會阻塞的第一個連接的提供程序，因此如果只有OpenRouter有密鑰，則`deepgram/nova-3`會通過OpenRouter 。自訂提供者的音訊保留在該提供者處。
 
-**支援的格式：** `mp3`、`wav`、`m4a`、`flac`、`ogg`、`webm`。
+**支援的格式：** `mp3`、 `wav`、 `m4a`、 `flac`、 `ogg`、 `webm`。
 
-**Gemini Live（`gemini/gemini-3.5-transcribe-live`）：** 透過 Gemini Live
-WebSocket 進行檔案模式轉錄（需要 Gemini API 金鑰）。上傳的檔案會使用 `ffmpeg`
-轉換為 16 kHz 單聲道 PCM（除非檔案已是 16 kHz 單聲道 PCM WAV，否則
-`ffmpeg` 必須位於 `PATH` 中），接著串流至工作階段，並以 `{ "text": "..." }` 的形式傳回
-最終文字。選用的 `language` 和 `prompt` 表單欄位會轉送。限制：超過 25 MiB 的上傳檔案或解碼後長度超過 10 分鐘的音訊會回應
-`413`；執行時間超過 60 秒的轉換會被終止，並回應 `504`。API 金鑰僅會在
-`x-goog-api-key` 標頭中傳送，絕不會放在 WebSocket URL 中。
+**OpenAI （`openai/gpt-transcribe`， `openai/whisper-1`）：** `json`格式與`gpt-transcribe`結合使用。它需要重複的`languages[]`和`keywords[]`表單欄位；單一`language`被轉送為`languages[]`。對於時間戳`verbose_json`、 `srt`或`vtt`，請使用`whisper-1`， OpenAI與`/v1/audio/translations`一起於 2027 年 2 月 26 日關閉。
+
+**Gemini直播（`gemini/gemini-3.5-transcribe-live`）：**透過Gemini Live WebSocket進行檔案模式轉錄（需要Gemini API鑰）。上傳內容將使用`ffmpeg`轉換為 16 kHz mono PCM （必須位於`PATH`上，除非檔案已經是 16 kHz mono PCM WAV），串流傳輸到會話，最終文字以`{ "text": "..." }`傳回。可選的`language`和`prompt`表單欄位被轉送。限制：上傳25個以上MiB或解碼音訊長度超過10分鐘的回答`413`；運行時間超過 60 秒的轉換將被終止並回答`504`。 API金鑰僅在`x-goog-api-key`標頭中傳送，而不會在WebSocket URL中傳送。
 
 ---
 
@@ -1868,10 +1829,10 @@ GET /api/telemetry/summary
 ## 預算
 
 ```bash
-# 取得所有 API 金鑰的預算狀態
+# Get budget status for all API keys
 GET /api/usage/budget
 
-# 設定或更新預算
+# Set or update a budget
 POST /api/usage/budget
 Content-Type: application/json
 
@@ -1885,7 +1846,9 @@ Content-Type: application/json
 }
 ```
 
-> **結構描述注意事項** (`setBudgetSchema`)：`apiKeyId` 為必要欄位；`dailyLimitUsd`、`weeklyLimitUsd` 或 `monthlyLimitUsd` 至少其中一個必須大於零。選用欄位：`warningThreshold`（0–1）、`resetInterval`（`daily` | `weekly` | `monthly`）、`resetTime`（`HH:MM`）。舊版 `{keyId, limit, period}` 格式會回傳 `400 Bad Request`。
+> **架構註解**(`setBudgetSchema`): `apiKeyId`為必填項； `dailyLimitUsd`、 `weeklyLimitUsd`或`monthlyLimitUsd`中至少之一必須大於零。可選欄位： `warningThreshold` (0–1)、 `resetInterval` (`daily` | `weekly` | `monthly`)、 `resetTime` (`HH:MM`)。舊版`{keyId, limit, period}`形狀回傳`400 Bad Request`。
+
+<!-- -->
 
 > 每個大於零的限制都在其自己的時間內強制執行（日、從星期一開始的周、日曆月； UTC，由`resetTime`移動）。 `resetInterval`選擇摘要和警告報告的時間段。一項較舊的規則仍然適用：當`resetInterval`為`weekly`或`monthly`並且該期間的限制為零時，也會根據整個期間的支出檢查`dailyLimitUsd` 。被拒絕的請求的`Retry-After`是拒絕它的限制的重置；當有幾個這樣做時，最新的。
 
@@ -2406,40 +2369,42 @@ GET /.well-known/agent.json
 
 ---
 
-## 記憶體系統
+## 記憶系統
 
-管理持久記憶體（FTS5 + 向量嵌入）。
+管理持久記憶體（FTS5 +向量嵌入）。
 
-| 方法   | 路徑               | 描述                                                         |
-| ------ | ------------------ | ------------------------------------------------------------ |
-| GET    | `/api/memory`      | 列出記憶項目（依範圍、類型、搜尋查詢篩選）                   |
-| POST   | `/api/memory`      | 建立新的記憶項目 — 內容：`{scope, type, content, metadata?}` |
-| GET    | `/api/memory/[id]` | 取得特定的記憶項目                                           |
-| PUT    | `/api/memory/[id]` | 更新記憶項目                                                 |
-| DELETE | `/api/memory/[id]` | 刪除記憶項目                                                 |
-| GET    | `/api/memory?q=`   | 搜尋記憶（FTS5 + 向量）— 統計資料會包含在相同的回應中        |
+| 方法   | 小路               | 描述                                                        |
+| ------ | ------------------ | ----------------------------------------------------------- |
+| GET    | `/api/memory`      | 列出記憶體條目（按範圍、類型、搜尋查詢過濾）                |
+| POST   | `/api/memory`      | 建立新的記憶體條目—體： `{scope, type, content, metadata?}` |
+| GET    | `/api/memory/[id]` | 取得特定記憶體條目                                          |
+| PUT    | `/api/memory/[id]` | 更新記憶體條目                                              |
+| DELETE | `/api/memory/[id]` | 刪除記憶體條目                                              |
+| GET    | `/api/memory?q=`   | 搜尋記憶體（FTS5 +向量） —統計資料包含在同一回應中          |
 
-**驗證：** 需要管理工作階段或具管理範圍的 API 金鑰。
+**授權：**需要管理會話或管理範圍的API金鑰。
 
 ---
 
-## Webhook
+<a id="webhooks-1"></a>
+
+## Webhook 訂閱和交付
 
 管理事件的 Webhook 訂閱。
 
-| 方法   | 路徑                            | 描述                                                          |
-| ------ | ------------------------------- | ------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | 列出所有 Webhook 訂閱                                         |
-| POST   | `/api/webhooks`                 | 建立 Webhook 訂閱 — 內容：`{url, events[], secret?, active?}` |
-| GET    | `/api/webhooks/[id]`            | 取得特定的 Webhook 訂閱                                       |
-| PUT    | `/api/webhooks/[id]`            | 更新 Webhook 訂閱                                             |
-| DELETE | `/api/webhooks/[id]`            | 刪除 Webhook 訂閱                                             |
-| GET    | `/api/webhooks/[id]/deliveries` | 列出 Webhook 的傳遞歷程（成功／失敗記錄）                     |
-| POST   | `/api/webhooks/[id]/test`       | 向 Webhook 傳送測試事件                                       |
+| 方法   | 小路                            | 描述                                                         |
+| ------ | ------------------------------- | ------------------------------------------------------------ |
+| GET    | `/api/webhooks`                 | 列出所有 webhook 訂閱                                        |
+| POST   | `/api/webhooks`                 | 建立 webhook 訂閱— body: `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | 取得特定的 webhook 訂閱                                      |
+| PUT    | `/api/webhooks/[id]`            | 更新 webhook 訂閱                                            |
+| DELETE | `/api/webhooks/[id]`            | 刪除 Webhook 訂閱                                            |
+| GET    | `/api/webhooks/[id]/deliveries` | 列出 Webhook 的傳送歷史記錄（success/failure日誌）           |
+| POST   | `/api/webhooks/[id]/test`       | 將測試事件傳送到 webhook                                     |
 
-**驗證：** 需要管理工作階段。
+**授權：**需要管理會議。
 
-如需完整的事件類型，請參閱 [Webhook 架構](../frameworks/WEBHOOKS.md)。
+有關完整事件類型，請參閱[Webhooks 框架](../frameworks/WEBHOOKS.md)。
 
 ---
 

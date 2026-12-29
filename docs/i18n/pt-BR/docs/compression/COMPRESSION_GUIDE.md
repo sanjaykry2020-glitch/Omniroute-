@@ -170,19 +170,18 @@ Com Stacked:    10K-2.5K tokens enviados     (faixa elegível de 78-95% com RTK+
 
 ## Configuração
 
-### Dashboard
+### Painel
 
 Navegue até `Dashboard → Context & Cache`:
 
-- **Caveman** — seleção de modo, pacotes de idioma, visualização e padrões globais
-- **RTK** — visualização do filtro de comandos, configurações de segurança do RTK e catálogo de filtros
-- **Compression Combos** — pipelines de mecanismo nomeados atribuídos a combos de roteamento
-- **Auto-Trigger Threshold** — ativa automaticamente a compressão quando a contagem de tokens excede o limite
+- **Homem das cavernas** seleção do modo —, pacotes de idiomas, visualização e padrões globais
+- **RTK** visualização do filtro de comando —, configurações de segurança RTK e catálogo de filtros
+- **Combos de compressão** Pipelines de mecanismo nomeados — atribuídos a combos de roteamento
+- **Limite de disparo automático** — ativa automaticamente a compactação quando a contagem de tokens excede o limite
 
-### Substituição por combo
+### Substituição por combinação
 
-Em `Dashboard → Context & Cache → Compression Combos`, atribua um combo de compressão a um
-combo de roteamento:
+Em `Dashboard → Context & Cache → Compression Combos`, atribua um combo de compactação a um combo de roteamento:
 
 ```txt
 Combo: "free-tier-fallback"
@@ -193,69 +192,49 @@ Combo: "free-tier-fallback"
     2. if/qwen3.8-max-preview
 ```
 
-Isso permite usar compressão empilhada com provedores gratuitos/de codificação, mantendo o modo lite em
-assinaturas pagas.
+Isso permite que você use compactação empilhada em provedores free/coding enquanto mantém o modo lite em assinaturas pagas.
 
-Essa atribuição de "Per-Combo Override" é um controle diferente da substituição de **routing-combo compression
-mode** (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Responses — o esquema do campo também aceita
-`rtk`, `stacked` e `omniglyph`) — essa substituição não seleciona um pipeline de compression-combo
-nomeado; ela apenas define o campo `compressionMode` consultado por
-`resolveCompressionPlan`. Ela pode ser definida no cartão do combo (`Dashboard → Combos`) ou, desde
-#6760, por combo de roteamento na lista "Assign to routing" em
-`Dashboard → Context & Cache → Compression Combos`, logo ao lado da caixa de seleção de atribuição do pipeline
-documentada acima. Ambas as interfaces persistem por meio do mesmo endpoint
-`PUT /api/combos/{id}`.
+Esta atribuição "Per-Combo Override" é um controle diferente do** modo de compactação de combinação de roteamento** override (Default/Off/Lite/Standard/Aggressive/Ultra/Codex Respostas — o esquema do campo também aceita `rtk`, `stacked` e `omniglyph`) — essa substituição não escolhe um pipeline de combinação de compactação nomeado; apenas define o campo `compressionMode` consultado por `resolveCompressionPlan`. Ele pode ser definido no cartão combo (`Dashboard → Combos`) ou, desde #6760, por combo de roteamento na lista "Atribuir ao roteamento" em `Dashboard → Context & Cache → Compression Combos`, ao lado da caixa de seleção de atribuição de pipeline documentada acima. Ambas as superfícies persistem através do mesmo endpoint `PUT /api/combos/{id}`.
 
-### Substituição por requisição
+### Substituição por solicitação
 
-Envie o cabeçalho de requisição `x-omniroute-compression` para substituir o plano de compressão de uma única
-requisição. Ele tem a maior precedência — prevalece sobre a substituição do combo de roteamento, o perfil ativo,
-o acionamento automático e o padrão do painel. Valores desconhecidos são ignorados (a requisição nunca é rejeitada) e
-o interruptor mestre global ainda controla tudo: quando a compressão está desativada globalmente, o cabeçalho não pode
-ativá-la. Valores:
+Envie o cabeçalho da solicitação `x-omniroute-compression` para substituir o plano de compactação para uma única solicitação. Ele tem a maior precedência — supera a substituição de combinação de roteamento, o perfil ativo, o disparo automático e o painel Padrão. Valores desconhecidos são ignorados (a solicitação nunca é rejeitada) e o switch mestre global ainda controla tudo: quando a compactação está desativada globalmente, o cabeçalho não pode ativá-la. Valores:
 
-| Valor         | Efeito                                                                                                                        |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `off`         | Nenhuma compressão para esta requisição.                                                                                      |
-| `default`     | O perfil Default derivado do painel (ignora o perfil ativo). Mecanismos com perdas permanecem desativados.                    |
-| `safe`        | Igual a omitir o cabeçalho.                                                                                                   |
-| `allow-lossy` | Mantém o plano do operador desta requisição, incluindo resumos, filtros de relevância e reescritas de estilo.                 |
-| `engine:<id>` | Um único mecanismo quando ativado, por exemplo, `engine:rtk`. Esta é a ativação explícita por requisição para esse mecanismo. |
-| `<combo>`     | Um combo nomeado, correspondido primeiro pelo nome (sem distinção entre maiúsculas e minúsculas) e depois pelo id.            |
+| Valor         | Efeito                                                                                                            |
+| ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `off`         | Nenhuma compactação para esta solicitação.                                                                        |
+| `default`     | O perfil padrão derivado do painel (ignora o perfil ativo). Os motores com perdas são deixados de lado.           |
+| `safe`        | O mesmo que omitir o cabeçalho.                                                                                   |
+| `allow-lossy` | Mantenha o plano do operador desta solicitação, incluindo resumos, filtros de relevância e reescritas de estilo.  |
+| `engine:<id>` | Um único mecanismo quando ativado, por exemplo, `engine:rtk`. Esta é a opção por solicitação para esse mecanismo. |
+| `<combo>`     | Um combo nomeado, correspondido primeiro por nome (sem distinção entre maiúsculas e minúsculas) e depois por id.  |
 
-Sem `allow-lossy`, `engine:<id>` ou um combo nomeado, mecanismos com perdas não são aplicados. Quando um
-Default, acionamento automático ou substituição de roteamento com perdas é rebaixado, o OmniRoute mantém as
-etapas reconhecidas sem perdas do pipeline empilhado configurado, na ordem configurada. Ele recorre a
-`session-dedup → lite` somente quando nenhuma etapa configurada sem perdas permanece.
+Sem `allow-lossy`, `engine:<id>` ou um combo nomeado, mecanismos com perdas não são aplicados. Quando um padrão com perdas, acionamento automático ou substituição de roteamento é rebaixado, OmniRoute mantém as etapas sem perdas reconhecidas do pipeline empilhado configurado na ordem configurada. Ele volta para `session-dedup → lite` somente quando nenhuma etapa sem perdas configurada sobrevive.
 
-A visualização **Effective pipeline** do painel de Configurações mostra o plano comum em estado persistente. Quando
-um acionamento automático pode ser executado, a mesma visualização também mostra seu pipeline efetivo condicional,
-para que o painel e a resolução em tempo de execução sem cabeçalho permaneçam alinhados.
+O painel Configurações** Pipeline eficaz** a visualização mostra o plano normal em repouso. Quando um acionador automático pode ser executado, a mesma visualização também mostra seu pipeline efetivo condicional para que o painel e a resolução do tempo de execução sem cabeçalho permaneçam alinhados.
 
-O plano aplicado é retornado no cabeçalho de resposta
-`X-OmniRoute-Compression: <mode>; source=<source>`, onde `<source>` é um destes valores:
-`request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` ou `off`.
+O plano aplicado é repetido no cabeçalho de resposta `X-OmniRoute-Compression: <mode>; source=<source>`, onde `<source>` é `request-header`, `routing-override`, `active-profile`, `auto-trigger`, `default` ou `off`.
 
 ### API
 
 ```bash
-# Obter configurações de compressão
+# Get compression settings
 curl http://localhost:20128/api/settings/compression
 
-# Atualizar configurações de compressão
+# Update compression settings
 curl -X PUT http://localhost:20128/api/settings/compression \
   -H "Content-Type: application/json" \
   -d '{"defaultMode":"stacked","autoTriggerMode":"stacked","autoTriggerTokens":32000}'
 
-# Visualizar uma carga específica de RTK/stacked
+# Preview a specific RTK/stacked payload
 curl -X POST http://localhost:20128/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{"mode":"rtk","messages":[{"role":"tool","content":"npm test output here"}]}'
 
-# Listar pacotes de filtros do RTK
+# List RTK filter packs
 curl http://localhost:20128/api/context/rtk/filters
 
-# Testar o RTK diretamente com metadados opcionais do comando
+# Test RTK directly with optional command metadata
 curl -X POST http://localhost:20128/api/context/rtk/test \
   -H "Content-Type: application/json" \
   -d '{"command":"npm test","text":"FAIL tests/example.test.ts\nError: boom"}'
@@ -495,19 +474,19 @@ Retrocompatibilidade: enquanto `outputStyles` está vazio, a configuração herd
 
 Seleção de idioma no estilo de saída (`resolveOutputStyleLanguage()` in `outputStyles/apply.ts`): com `languageConfig.enabled` ativado, `autoDetect` coleta amostras de texto de usuário humano de `messages` ou Responses `input` e executa o detector de idioma do mecanismo Caveman (`detectCompressionLanguage()`). Ele lê o prompt do usuário com texto mais recente ou o primeiro em uma solicitação armazenável em cache quando `cavemanOutputMode.cacheStableDecision` está ativado. O detector retorna `zh` para texto com caracteres Han e sem kana; caso contrário, ele retorna qualquer um dos `it`, `pt-BR`, `es`, `de`, `fr`, `ru`, `ja`, `hu` e `id` tiver mais correspondências de dicas, e `en` quando nenhum corresponde ao texto — ele não pode classificar fica em inglês, nunca `defaultLanguage` e `vi` nunca é detectado, embora os estilos enviem o texto `vi`. Quando a solicitação não possui texto de usuário humano ou com `autoDetect` desativado, aplica-se `defaultLanguage`, em seguida, inglês. Com `languageConfig.enabled` desativado, o idioma é o inglês — a menos que um combo de compactação se aplique à solicitação (um combo atribuído ao combo de roteamento da solicitação ou o combo de compactação padrão chatCore retorna para o pipeline empilhado integrado): aplicar um combo ativa `languageConfig.enabled` para essa solicitação e define `defaultLanguage` dos pacotes de idiomas do combo (o valor salvo se for um dos pacotes do combo, caso contrário, o primeiro pacote do combo, cujo padrão é `en`), enquanto o `autoDetect` salvo (ativado por padrão) ainda se aplica. O mecanismo de entrada do Caveman escolhe sua linguagem de pacote de regras de maneira diferente — por parte do texto e, com a detecção automática desativada, é bloqueado em `enabledPacks`.
 
-A matriz de linguagem de estilo × é fixada por `tests/unit/compression/output-styles-i18n-matrix.test.ts`: todo estilo de catálogo precisa de uma entrada no `BASELINE_LANGUAGES` do teste; um estilo que não seja controlado por localidade deve enviar uma tradução pt-BR (o `terse-cjk` controlado por localidade está isento desta regra), a menos que esteja listado em `KNOWN_ENGLISH_ONLY`, que pode conter apenas estilos sem nenhuma tradução — um estilo listado que tenha qualquer tradução falha no teste; e um estilo falha no teste quando perde um idioma listado em sua entrada `BASELINE_LANGUAGES`. Para adicionar um estilo, consulte [EXTENDING_COMPRESSION.md](./EXTENDING_COMPRESSION.md#adding-an-output-style).
+A matriz de linguagem do estilo × é fixada por `tests/unit/compression/output-styles-i18n-matrix.test.ts`: todo estilo de catálogo precisa de uma entrada no `BASELINE_LANGUAGES` do teste; um estilo que não seja controlado por localidade deve enviar uma tradução pt-BR (o `terse-cjk` controlado por localidade está isento desta regra), a menos que esteja listado em `KNOWN_ENGLISH_ONLY`, que pode conter apenas estilos sem nenhuma tradução — um estilo listado que tenha qualquer tradução falha no teste; e um estilo falha no teste quando perde um idioma listado em sua entrada `BASELINE_LANGUAGES`. Para adicionar um estilo, consulte [EXTENDING_COMPRESSION.md](./EXTENDING_COMPRESSION.md#adding-an-output-style).
 
 ### Compressão do resultado da ferramenta
 
 `compressToolResult()` em `open-sse/services/compression/toolResultCompressor.ts` compacta o texto do resultado da ferramenta com** 5 estratégias** . Ele as testa nesta ordem, e a primeira estratégia habilitada cuja verificação corresponde ao conteúdo decide o resultado:
 
-1. **`fileContent`** : conteúdo de 3 ou mais linhas em que pelo menos uma linha, ignorando o recuo inicial, começa com `import `, `export `, `function `, `class `, `const `, `let `, `var ` ou `return ` (a palavra-chave mais um espaço), ou com `if`, `for` ou `while` seguido por `(` ou ` (`, mantém suas primeiras 20 e últimas 5 linhas, com o meio elidido marcado.
+1. **`fileContent`** : conteúdo de 3 ou mais linhas em que pelo menos uma linha, ignorando o recuo inicial, começa com `import`, `export`, `function`, `class`, `const`, `let`, `var` ou `return` (a palavra-chave mais um espaço), ou com `if`, `for` ou `while` seguido por `(` ou um espaço seguido por `(`, mantém suas primeiras 20 e últimas 5 linhas, com o meio elidido marcado.
 2. **`grepSearch`** : conteúdo com pelo menos uma linha no formato `<path>:<digits>:`, onde o texto antes dos primeiros dois pontos não tem espaço em branco, mantém apenas essas linhas, no máximo 30, seguidas por uma contagem de quaisquer correspondências adicionais e a lista de arquivos correspondentes; todas as outras linhas são descartadas. Uma dessas linhas é suficiente para acionar a estratégia, portanto, uma linha de log começando com um carimbo de data/hora como `12:30:45` também conta.
 3. **`shellOutput`** : a saída que contém uma sequência ANSI CSI (`ESC[` depois dígitos ou ponto-e-vírgula e depois uma letra, como em códigos de cores) ou um `$` seguido por espaço em branco em qualquer lugar do texto perde essas sequências (outros escapes, como `ESC[?25l` ou uma sequência de título de janela OSC, são mantidos) e mantém suas últimas 50 linhas, com linhas repetidas consecutivas recolhidas. Como essa verificação é executada antes de `json` e `errorMessage`, JSON ou saída de erro que contém tal `$` nunca os alcança enquanto `shellOutput` está ativado.
 4. **`json`** : uma carga útil JSON com mais de 2.000 caracteres que começa com `{` ou `[` (após o espaço em branco opcional) e a análise é resumida: uma matriz de mais de 7 itens mantém seus primeiros 5 e últimos 2 itens e sua contagem total, e um objeto mantém suas primeiras 20 chaves, com cada objeto aninhado ou valor de matriz substituído por um espaço reservado `{…N keys}` (para uma matriz, N é seu comprimento) e um marcador `_remaining_<N>_keys` contando as chaves descartadas após as 20 primeiras. Os valores escalares são copiados inteiros, portanto, um objeto de 20 chaves ou menos, sem valores aninhados, é apenas reindentado — um objeto minificado ganha caracteres e permanece inalterado.
-5. **`errorMessage`** : saída que contém, em qualquer lugar e em qualquer letra, `error:`, `error ` (a palavra seguida por um espaço, como em `no error found`), `[error]`, `exception:`, `exception `, `[exception]` ou `traceback` mantém sua primeira linha, as próximas 10 linhas e as 3 últimas, com um marcador `… [N frames elided] …` no lugar das linhas entre elas. O marcador aparece somente quando mais de 13 linhas seguem a primeira linha, portanto, a saída de erro de 14 linhas ou menos não é encurtada (em 12 ou 13 linhas, as últimas 3 linhas repetidas já são mantidas).
+5. **`errorMessage`** : saída que contém, em qualquer lugar e em qualquer letra, `error:`, `error` (a palavra seguida por um espaço, como em `no error found`), `[error]`, `exception:`, `exception` seguido por um espaço, `[exception]` ou `traceback` mantém sua primeira linha, as próximas 10 linhas e as 3 últimas, com um marcador `… [N frames elided] …` no lugar das linhas entre elas. O marcador aparece somente quando mais de 13 linhas seguem a primeira linha, portanto, a saída de erro de 14 linhas ou menos não é encurtada (em 12 ou 13 linhas, as últimas 3 linhas repetidas já são mantidas).
 
-Depois de uma estratégia corresponder, mesmo que não economize nada, as estratégias posteriores não são tentadas. Quando a estratégia de correspondência não salva tokens estimados (comprimento ÷ 4, arredondado para cima) — por exemplo, um arquivo semelhante a um código de 25 linhas ou menos, ou uma matriz JSON com mais de 2.000 caracteres com 7 itens ou menos — o mecanismo agressivo mantém o resultado original da ferramenta: ambos os chamadores (`compressAggressive()` e `compressAnthropicToolResultBlock()`) mantêm o original quando `saved` é 0 ou menos, enquanto o próprio `compressToolResult()` ainda retorna a saída dessa estratégia. A etapa do resultado da ferramenta não é a última palavra: o resumidor substituto do mecanismo ainda pode encurtar uma mensagem `tool` ou `function` com mais de 8.192 caracteres (`maxTokensPerMessage`, 2.048, vezes 4).
+Depois de uma estratégia corresponder, mesmo que não economize nada, as estratégias posteriores não são tentadas. Quando a estratégia de correspondência não salva nenhum token estimado (comprimento ÷ 4, arredondado para cima) — por exemplo, um arquivo semelhante a um código de 25 linhas ou menos, ou uma matriz JSON com mais de 2.000 caracteres com 7 itens ou menos — o mecanismo agressivo mantém o resultado original da ferramenta: ambos os chamadores (`compressAggressive()` e `compressAnthropicToolResultBlock()`) mantêm o original quando `saved` é 0 ou menos, enquanto o próprio `compressToolResult()` ainda retorna a saída dessa estratégia. A etapa do resultado da ferramenta não é a última palavra: o resumidor substituto do mecanismo ainda pode encurtar uma mensagem `tool` ou `function` com mais de 8.192 caracteres (`maxTokensPerMessage`, 2.048, vezes 4).
 
 #### Quando usar
 

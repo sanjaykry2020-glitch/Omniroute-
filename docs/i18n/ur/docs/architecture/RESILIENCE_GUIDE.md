@@ -10,7 +10,9 @@ OmniRoute میں تین الگ لیکن متعلقہ لچکدار میکانزم
 
 > ماخذ: [diagrams/resilience-3layers.mmd](../diagrams/resilience-3layers.mmd)
 
-> **لچکدار ٹوگلز کے لیے Env-vs- ڈیش بورڈ کی ترجیح۔** آپٹ ان لچکدار ماحول — `QUOTA_PREFLIGHT_CUTOFF_ENABLED`, `PROVIDER_COOLDOWN_ENABLED`, `STREAM_RECOVERY_ENABLED`, `STREAM_RECOVERY_MIDSTREAM_ENABLED`, `STREAM_THROUGHPUT_WATCHDOG_ENABLED` — صرف _default_ (`DEFAULT_RESILIENCE_SETTINGS`, `src/lib/resilience/settings.ts`) فراہم کرتا ہے۔ ایک بولین `resilienceSettings` میں برقرار رہا (ڈیش بورڈ →** ترتیبات → لچک** / `PATCH /api/resilience`، `key_value` میں ذخیرہ شدہ ) env قدر پر جیت جاتا ہے: نارملائزیشن (`toBoolean`, `src/lib/resilience/settings/normalize.ts`) ذخیرہ شدہ بولین کو برقرار رکھتی ہے جب بھی کوئی موجود ہو۔ ایسی env var کو ایک تعیناتی پر `true` پر سیٹ کرنا جہاں ڈیش بورڈ نے پہلے سے ہی `false` محفوظ کیا ہوا ہے لہذا کچھ بھی نہیں بدلتا — ٹوگل کو پلٹائیں** ترتیبات → لچک** (یا ذخیرہ شدہ فیلڈ کو صاف کریں) اس کے بجائے۔
+<!-- -->
+
+> **لچکدار ٹوگلز کے لیے Env-vs- ڈیش بورڈ کی ترجیح۔** آپٹ ان ریزیلیئنس ٹوگلز ماحول سے سیڈ کیا جاتا ہے — `QUOTA_PREFLIGHT_CUTOFF_ENABLED`, `PROVIDER_COOLDOWN_ENABLED`, `STREAM_RECOVERY_ENABLED`, `STREAM_RECOVERY_MIDSTREAM_ENABLED`, `STREAM_THROUGHPUT_WATCHDOG_ENABLED` — صرف _default_ (`DEFAULT_RESILIENCE_SETTINGS`, `src/lib/resilience/settings.ts`) فراہم کرتا ہے۔ ایک بولین `resilienceSettings` میں برقرار رہا (ڈیش بورڈ →** ترتیبات → لچک** / `PATCH /api/resilience`، `key_value` میں ذخیرہ شدہ ) env قدر پر جیت جاتا ہے: نارملائزیشن (`toBoolean`, `src/lib/resilience/settings/normalize.ts`) ذخیرہ شدہ بولین کو برقرار رکھتی ہے جب بھی کوئی موجود ہو۔ ایسی env var کو ایک تعیناتی پر `true` پر سیٹ کرنا جہاں ڈیش بورڈ نے پہلے سے ہی `false` محفوظ کیا ہوا ہے لہذا کچھ بھی نہیں بدلتا — ٹوگل کو پلٹائیں** سیٹنگز → لچک** (یا ذخیرہ شدہ فیلڈ کو صاف کریں) اس کے بجائے۔
 
 ## 1. فراہم کنندہ سرکٹ بریکر
 
@@ -84,7 +86,7 @@ OmniRoute میں تین الگ لیکن متعلقہ لچکدار میکانزم
 
 - OAuth بیس: 5s
 - API کلیدی بنیاد: 3s
-- API-key 429: upstream `Retry-After`/reset headers/parseable ری سیٹ ٹیکسٹ کو ترجیح دیتا ہے۔
+- API-key 429: upstream `Retry-After` /reset headers/parseable ری سیٹ ٹیکسٹ کو ترجیح دیتا ہے
 - پیچھے ہٹنا: `baseCooldownMs * 2 ** failureIndex`
 
 **فی فراہم کنندہ دوبارہ کوشش میں تاخیر۔** فراہم کنندہ کی تفصیل کے صفحے پر a ہے۔** تاخیر کی دوبارہ کوشش کریں۔** منتخب کریں (آٹو، 15 سے 1h تک)۔ یہ `resilienceSettings.providerQuotaOverrides[<providerId>].rateLimitCooldownSeconds` (1–21600، بذریعہ `PATCH /api/resilience`) بچاتا ہے۔ جب شرح کی حد کی خرابی میں کوئی اپ اسٹریم دوبارہ کوشش کا اشارہ نہیں ہوتا ہے، تو وہ قدر فراہم کنندہ کے لیے اسکیلڈ بیک آف کو بدل دیتی ہے اور `backoffLevel` کو 0 (`open-sse/services/rotationConfig.ts::overrideFor`) پر ری سیٹ کرتی ہے۔ شرح محدود غلطی کے لیے ترجیح، سب سے پہلے: اپ اسٹریم دوبارہ کوشش کا اشارہ، پھر فی کنکشن `providerSpecificData.rotationOverrides.rateLimitResetSeconds`، پھر فی فراہم کنندہ دوبارہ کوشش میں تاخیر، پھر env `OMNIROUTE_ROTATION_RATE_LIMIT_RESET_SECONDS`، پھر اسکیلڈ بیک آف۔ آٹو فیلڈ کو ہٹاتا ہے۔ یہ صرف شرح کی حد کی وجہ پر اثر انداز ہوتا ہے، کبھی بھی ٹرمینل اسٹیٹس نہیں ہوتا۔
@@ -121,7 +123,7 @@ OmniRoute میں تین الگ لیکن متعلقہ لچکدار میکانزم
 
 ### فی کنکشن کولنگ آپٹ آؤٹ (`disableCooling`, #2997)
 
-`providerSpecificData.disableCooling === true` ہر عارضی ناکامی کے دوران کنکشن کو روٹیبل رکھتا ہے۔ غلطی اب بھی ریکارڈ کی گئی ہے (`lastError`, `errorCode`)، لیکن:
+`providerSpecificData.disableCooling === true` ہر عارضی ناکامی کے بعد کنکشن کو روٹیبل رکھتا ہے۔ غلطی اب بھی ریکارڈ کی گئی ہے (`lastError`, `errorCode`)، لیکن:
 
 - مستقل ٹھنڈک کبھی نہیں رہتی: `src/lib/db/providers.ts` میں `buildMergedConnectionUpdate()` مستقبل کے `rateLimitedUntil`، ایک عارضی `testStatus` (`unavailable` / `rate_limited`) اور `backoffLevel` بذریعہ `stripTransientCoolingForOptOut()` (`src/lib/db/providers/coolingOptOut.ts`) گراتا ہے، جو بھی مصنف انہیں تیار کرتا ہے۔ `setConnectionRateLimitUntil()` ایک نہیں ہے؛
 - جھنڈے کو فعال کرنے سے وہ صاف ہو جاتا ہے جو پہلے سے برقرار تھا، اور `clearCoolingForOptedOutConnections()` شروع میں ایسی قطاروں کو صاف کرتا ہے۔
@@ -206,7 +208,7 @@ OmniRoute میں تین الگ لیکن متعلقہ لچکدار میکانزم
 
 - TTL قرارداد: `src/sse/services/sessionAffinityPin.ts::resolveSessionAffinityTtlMs()`
 - پن selection/creation: `src/sse/services/sessionAffinityPin.ts::selectSessionAffinityConnection()`
-- نئے پن: `fill-first`، `priority` اور `cost-optimized` ایک نئے سیشن کو ترجیحی ترتیب میں پہلے اہل اکاؤنٹ میں پن کرتے ہیں (اکاؤنٹس کو ان کی کنکرنسی کیپ پر چھوڑنا)، لہذا کم ترجیحات صرف ناکام رہیں۔ اکاؤنٹ کی دوسری حکمت عملی اسے حال ہی میں استعمال کیے گئے اکاؤنٹ (`startsNewSessionsOnLru()`) میں پن کرتی ہے۔
+- نئے پن: `fill-first`، `priority` اور `cost-optimized` ایک نئے سیشن کو ترجیحی ترتیب میں پہلے اہل اکاؤنٹ میں پن کرتے ہیں (اکاؤنٹس کو ان کی کنکرنسی کیپ پر چھوڑنا)، لہذا کم ترجیحات صرف ناکام رہیں۔ `expiry-first` کے ساتھ `expiryFirstOrder: "deadline"` اسے اس اکاؤنٹ میں پن کرتا ہے جس کا کوٹہ پہلے ری سیٹ ہوتا ہے۔ اکاؤنٹ کی دیگر حکمت عملی، اور `expiry-first` اس کے پہلے سے طے شدہ `rate` آرڈر میں، اسے حال ہی میں استعمال کیے گئے اکاؤنٹ (`startsNewSessionsOnLru()`) میں پن کریں۔
 - ہیڈر نکالنا (عام، کوئی فراہم کنندہ): `src/sse/services/auth.ts::extractSessionAffinityKey()`
 - برقرار پن ٹیبل: `sessionAccountAffinity` (`src/lib/db/sessionAccountAffinity.ts`)
 - ترتیب: `sessionAffinityTtlMs` (عالمی TTL ms میں، `0` غیر فعال کرتا ہے) — `src/lib/db/settings.ts`۔ ہجرت `124_generic_session_affinity_ttl.sql` کے ذریعے Codex-only `codexSessionAffinityTtlMs` سے نام تبدیل کر دیا گیا، جو پہلے سے تشکیل شدہ Codex TTL نئے ڈیفالٹ کے طور پر لے جاتا ہے۔
@@ -235,7 +237,7 @@ OmniRoute میں تین الگ لیکن متعلقہ لچکدار میکانزم
 
 فیچر آپٹ ان فی API کلید ہے۔ ایک منظم کلید میں `lease:exclusive` دائرہ کار اور ایک واضح غیر خالی `allowedConnections` فہرست ہونی چاہیے۔ کوئی بھی HTTP کلائنٹ لائف سائیکل اینڈ پوائنٹ استعمال کر سکتا ہے۔ کسی کلائنٹ کا نام، صارف ایجنٹ، فراہم کنندہ، OAuth طریقہ، یا ماڈل کی ضرورت نہیں ہے۔ لیز ایک کنکشن کی مالک ہے، ماڈل کی نہیں، لہذا ماڈل کی تبدیلی بائنڈنگ کو برقرار رکھتی ہے جب کہ کنکشن عام طور پر اہل رہتا ہے۔ عام ماڈل، کوٹہ، صحت، کولڈاؤن، اور اجازت کی فہرست کے قواعد مستند رہتے ہیں اور اسی نسل کو دوسرے مفت اہل کنکشن میں منتقل کر سکتے ہیں۔
 
-لائف سائیکل `POST /api/v1/session-leases` ہے JSON ایکشنز `acquire`، `renew`، اور `release` کے ساتھ۔ منظم اندازے کی درخواستیں مبہم `X-OmniRoute-Lease-Owner` قدر اور عین مطابق `X-OmniRoute-Lease-Generation` پیش کرتی ہیں۔ مالک 43 base64url حروف کے بعد `vlo_` استعمال کرتا ہے۔ صرف اس کی SHA-256 ہیش محفوظ ہے۔ ہر حتمی ڈسپیچ باڑ تصدیق شدہ API کلید ID اور فعال کنکشن ID بھی پابند کرتی ہے۔ لیز کنٹرول ہیڈرز لاگز سے ہٹا دیے جاتے ہیں، درخواست کے سنیپ شاٹس کو برقرار رکھا جاتا ہے، اور اپ اسٹریم ایگزیکیوٹر ہیڈرز۔
+لائف سائیکل `POST /api/v1/session-leases` ہے JSON ایکشنز `acquire`، `renew`، اور `release` کے ساتھ۔ منظم اندازے کی درخواستیں مبہم `X-OmniRoute-Lease-Owner` قدر اور عین مطابق `X-OmniRoute-Lease-Generation` پیش کرتی ہیں۔ مالک 43 base64url حروف کے بعد `vlo_` استعمال کرتا ہے۔ صرف اس کی SHA-256 ہیش محفوظ ہے۔ ہر حتمی ڈسپیچ باڑ تصدیق شدہ API کلید ID اور فعال کنکشن ID بھی پابند کرتی ہے۔ لیز کنٹرول ہیڈرز لاگز سے ہٹا دیے جاتے ہیں، درخواست کے اسنیپ شاٹس کو برقرار رکھا جاتا ہے، اور اپ اسٹریم ایگزیکیوٹر ہیڈرز۔
 
 اگر عام روٹنگ میں اہل منظم امیدوار ہیں لیکن ہر آزاد امیدوار غیر ملکی فعال لیز پر قابض ہے، OmniRoute واپس کرتا ہے HTTP `429`، لیز-کیپیسٹی-غیر دستیاب کوڈ، ایک انتظار کی صلاحیت کی حالت، اور جلد سے جلد متعلقہ میعاد ختم ہونے سے اخذ کردہ ایک پابند `Retry-After` ۔ عام خالی اہلیت لیز کا تنازعہ نہیں ہے اور اس کی موجودہ روٹنگ ایرر سیمنٹکس کو برقرار رکھتی ہے۔
 

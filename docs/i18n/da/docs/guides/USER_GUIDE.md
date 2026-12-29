@@ -12,22 +12,22 @@ Komplet vejledning til konfiguration af udbydere, oprettelse af kombinationer, i
 
 ## Indholdsfortegnelse
 
-- [Priser i korte træk](#-pricing-at-a-glance)
-- [Anvendelsestilfælde](#-use-cases)
-- [Opsætning af udbyder](#-provider-setup)
-- [CLI-integration](#-cli-integration)
+- [Prissætning på et blik](#-pricing-at-a-glance)
+- [Brug Cases](#-use-cases)
+- [Udbyder opsætning](#-provider-setup)
+- [CLI integration](#-cli-integration)
 - [Implementering](#-deployment)
 - [Tilgængelige modeller](#-available-models)
 - [Avancerede funktioner](#-advanced-features)
-- [Automatisk routing (uden konfiguration)](#-auto-routing-zero-config)
-- [MCP- og A2A-integration](#-mcp--a2a-integration)
+- [Auto-routing (nul-konfiguration)](#-auto-routing-zero-config)
+- [MCP & A2A integration](#-mcp--a2a-integration)
 - [Færdighedssystem](#-skills-system)
 - [Hukommelsessystem](#-memory-system)
 - [Webhooks](#-webhooks)
-- [Cloud-agenter](#-cloud-agents)
-- [Programmatisk administration](#-programmatic-management)
+- [Cloud-agenter](#️-cloud-agents)
+- [Programmatisk ledelse](#️-programmatic-management)
 - [Intern CLI](#-internal-cli)
-- [Desktopapplikation (Electron)](#-desktop-application-electron)
+- [Desktop-applikation (Electron)](#️-desktop-application-electron)
 
 ---
 
@@ -517,60 +517,60 @@ export npm_config_fund=false
 export npm_config_audit=false
 
 do_build() {
-	# Determine target CPU arch for node-gyp
-	local _gyp_arch
-	case "$XBPS_TARGET_MACHINE" in
-		aarch64*) _gyp_arch=arm64 ;;
-		armv7*|armv6*) _gyp_arch=arm ;;
-		i686*) _gyp_arch=ia32 ;;
-		*) _gyp_arch=x64 ;;
-	esac
+  # Determine target CPU arch for node-gyp
+  local _gyp_arch
+  case "$XBPS_TARGET_MACHINE" in
+    aarch64*) _gyp_arch=arm64 ;;
+    armv7*|armv6*) _gyp_arch=arm ;;
+    i686*) _gyp_arch=ia32 ;;
+    *) _gyp_arch=x64 ;;
+  esac
 
-	# 1) Install all deps – skip scripts
-	NODE_ENV=development npm ci --ignore-scripts
+  # 1) Install all deps – skip scripts
+  NODE_ENV=development npm ci --ignore-scripts
 
-	# 2) Build the Next.js standalone bundle
-	npm run build
+  # 2) Build the Next.js standalone bundle
+  npm run build
 
-	# 3) Copy static assets into standalone
-	cp -r .next/static .next/standalone/.next/static
-	[ -d public ] && cp -r public .next/standalone/public || true
+  # 3) Copy static assets into standalone
+  cp -r .next/static .next/standalone/.next/static
+  [ -d public ] && cp -r public .next/standalone/public || true
 
-	# 4) Compile better-sqlite3 native binding
-	local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
-	(cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
+  # 4) Compile better-sqlite3 native binding
+  local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
+  (cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
 
-	# 5) Place the compiled binding into the standalone bundle
-	local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
-	mkdir -p "$_bs3_release"
-	cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
+  # 5) Place the compiled binding into the standalone bundle
+  local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
+  mkdir -p "$_bs3_release"
+  cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
 
-	# 6) Remove arch-specific sharp bundles
-	rm -rf .next/standalone/node_modules/@img
+  # 6) Remove arch-specific sharp bundles
+  rm -rf .next/standalone/node_modules/@img
 
-	# 7) Copy pino runtime deps omitted by Next.js static analysis:
-	for _mod in pino-abstract-transport split2 process-warning; do
-		cp -r "node_modules/$_mod" .next/standalone/node_modules/
-	done
+  # 7) Copy pino runtime deps omitted by Next.js static analysis:
+  for _mod in pino-abstract-transport split2 process-warning; do
+    cp -r "node_modules/$_mod" .next/standalone/node_modules/
+  done
 }
 
 do_check() {
-	npm run test:unit
+  npm run test:unit
 }
 
 do_install() {
-	vmkdir usr/lib/omniroute/.next
-	vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
+  vmkdir usr/lib/omniroute/.next
+  vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
 
-	# Prevent removal of empty Next.js app router dirs by the post-install hook
-	for _d in \
-		.next/standalone/.next/server/app/dashboard \
-		.next/standalone/.next/server/app/dashboard/settings \
-		.next/standalone/.next/server/app/dashboard/providers; do
-		touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
-	done
+  # Prevent removal of empty Next.js app router dirs by the post-install hook
+  for _d in \
+    .next/standalone/.next/server/app/dashboard \
+    .next/standalone/.next/server/app/dashboard/settings \
+    .next/standalone/.next/server/app/dashboard/providers; do
+    touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
+  done
 
-	cat > "${WRKDIR}/omniroute" <<'EOF'
+  cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
 export PORT="${PORT:-20128}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
@@ -578,11 +578,11 @@ export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
 exec node /usr/lib/omniroute/.next/standalone/server.js "$@"
 EOF
-	vbin "${WRKDIR}/omniroute"
+  vbin "${WRKDIR}/omniroute"
 }
 
 post_install() {
-	vlicense LICENSE
+  vlicense LICENSE
 }
 ```
 
@@ -641,7 +641,7 @@ For den fulde reference til miljøvariablen, se [README](../README.md).
 
 **MiniMax (`minimax/`, `minimax-cn/`)** — $0.2/1M: `minimax/MiniMax-M2.7`, `minimax/MiniMax-M2.7-highspeed`, `minimax/MiniMax-M2.5`, `minimax/MiniMax-M2.5-highspeed`
 
-**Kimi (`kimi/`, `kimi-coding/`, `kimi-coding-apikey/`)** — $9/mo flad eller pr-brug: `kimi/kimi-k2.6`, `kimi/kimi-k2.5`
+**Kimi (`kimi/`, `kimi-coding/`, `kimi-coding-apikey/`)** — $9/mo flad eller per-brug: `kimi/kimi-k2.6`, `kimi/kimi-k2.5`
 
 **DeepSeek (`ds/`)** — API nøgle: `ds/deepseek-v4-pro`, `ds/deepseek-v4-flash`
 
@@ -653,7 +653,7 @@ For den fulde reference til miljøvariablen, se [README](../README.md).
 
 **Forvirring (`pplx/`)** — Search-augmented: `pplx/sonar-deep-research`, `pplx/sonar-reasoning-pro`, `pplx/sonar-pro`, `pplx/sonar`
 
-**Together AI (`together/`)** — Open source: `together/meta-llama/Llama-3.3-70B-Instruct-Turbo-Free` (gratis), `together/meta-llama/Llama-Vision-Free`, `together/deepseek-ai/DeepSeek-R1-Distill-Llama-70B-Free`, `together/deepseek-ai/DeepSeek-R1`, `together/Qwen/Qwen3-235B-A22B`, `together/meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8`
+**Together AI (`together/`)** — Open-source: `together/meta-llama/Llama-3.3-70B-Instruct-Turbo-Free` (gratis), `together/meta-llama/Llama-Vision-Free`, `together/deepseek-ai/DeepSeek-R1-Distill-Llama-70B-Free`, `together/deepseek-ai/DeepSeek-R1`, `together/Qwen/Qwen3-235B-A22B`, `together/meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8`
 
 **Fireworks AI (`fireworks/`)** — Hurtig inferens: `fireworks/accounts/fireworks/models/kimi-k2p6`, `fireworks/accounts/fireworks/models/minimax-m2p7`, `fireworks/accounts/fireworks/models/qwen3p6-plus`, `fireworks/accounts/fireworks/models/glm-5p1`, `fireworks/accounts/fireworks/models/deepseek-v4-pro`
 
@@ -669,7 +669,7 @@ For den fulde reference til miljøvariablen, se [README](../README.md).
 
 **Gemini (Google Cloud `gemini/`)** : Synkroniseret live pr. API -nøgle fra Google — ingen statisk liste. Tilslut en nøgle ind** Dashboard → udbydere** brug derefter** Tilgængelige modeller** for at importere det aktuelle katalog (f.eks. `gemini/gemini-3-pro`, `gemini/gemini-3-flash`).
 
-#### Vertex AI med applikationsstandardoplysninger
+### Vertex AI med applikationsstandardoplysninger
 
 ADC er slået fra som standard. Indstil `OMNIROUTE_VERTEX_ADC=true` på serveren først: det lader en nøglefri Vertex-forbindelse bruge OmniRoute værtens egen Google Cloud-identitet.
 
@@ -714,7 +714,7 @@ Eller brug Dashboard:** Udbydere → [Provider] → brugerdefinerede modeller** 
 
 Bemærkninger:
 
-- OpenRouter og OpenAI/Anthropic-compatible -udbydere administreres fra** Tilgængelige modeller** kun. Manuel tilføjelse, import og automatisk synkronisering lander alle på den samme tilgængelige modelliste, så der er ingen separat sektion med tilpassede modeller for disse udbydere.
+- OpenRouter og OpenAI/Anthropic-compatible -udbydere administreres fra** Tilgængelige modeller** kun. Manuel tilføjelse, import og automatisk synkronisering lander alle på den samme liste over tilgængelige modeller, så der er ingen separat sektion med tilpassede modeller for disse udbydere.
 - De** Brugerdefinerede modeller** sektionen er beregnet til udbydere, der ikke eksponerer administreret import af tilgængelige modeller.
 
 ### Indbygget Anthropic med et brugerdefineret Messages-slutpunkt
@@ -738,7 +738,7 @@ Noden får et internt id af formen `openai-compatible-<apiType>-<uuid>`; du beh�
 
 #### Reserverede præfikser
 
-Et præfiks kan ikke være id eller alias for en indbygget udbyder (f.eks. `openai`, `cf`) eller id for en pensioneret udbyder. Model-resolveren tjekker indbyggede id'er og aliaser før brugerdefinerede noder, så en node, der bruger et af disse præfikser, ville aldrig modtage trafik: `<prefix>/model` ville gå til den indbyggede udbyder i stedet eller mislykkes lukket, hvis denne udbyder blev trukket tilbage. Oprettelse eller redigering af en node med et sådant præfiks afvises med:
+Et præfiks kan ikke være id eller alias for en indbygget udbyder (for eksempel `openai`, `cf`) eller id for en pensioneret udbyder. Model-resolveren tjekker indbyggede id'er og aliaser før brugerdefinerede noder, så en node, der bruger et af disse præfikser, ville aldrig modtage trafik: `<prefix>/model` ville gå til den indbyggede udbyder i stedet eller mislykkes lukket, hvis denne udbyder blev trukket tilbage. Oprettelse eller redigering af en node med et sådant præfiks afvises med:
 
 ```text
 prefix: "<prefix>" is a reserved provider prefix — choose a different prefix (reserved ids/aliases cannot be used for custom nodes because requests like <prefix>/model route to a built-in provider or fail closed when retired)
@@ -752,7 +752,7 @@ Disse taster går i en forbindelses `providerSpecificData` (for eksempel via `PU
 
 - `toolNameMaxLength` (heltal, 1-1024) — for OpenAI chat-format-kompatible forbindelser, hvis gateway afviser lange værktøjsnavne. Længere navne sendes som korte aliaser og gendannes i svaret. OpenAI, Azure OpenAI, Azure AI Foundry , Mistral, NVIDIA, OpenCode Zen/Go og Muse Code er allerede aliaser over 64 tegn uden indstilling. En forbindelsesværdi erstatter Azure OpenAI / Azure AI Foundry-standarden (en Azure-forbindelse bag en strengere gateway) og sætter grænsen for en tilpasset kompatibel node; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go og Muse Code beholder deres registreringsgrænse og ignorerer den.
 - `quotaEndpoint` — gatewayens quota/credits endepunkt, læs for dashboard-kvotestrimlen og kvotebevidst routing. Virker på både OpenAI- og Anthropic-kompatible forbindelser; den fulde form er dokumenteret i `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: indstil den til `"openai-format"` for at beholde klientens `cache_control` markører i OpenAI-formatanmodninger, for upstreams, der accepterer dem, såsom LiteLLM eller Anthropic-kompatible proxyer. Den er slået fra som standard. OpenAI-kompatible forbindelser har det også i dashboardet, som** Cache kontrol passthrough** i dialogboksen Tilføj og Rediger forbindelse. Den mulighed er ikke nok i sig selv. Med** Klient cache kontrol** på automatisk (standard), holdes markører kun for Claude -kodeanmodninger, og kun når forbindelsen også indstiller `cache.supportsPromptCaching` til `true`, som i eksemplet nedenfor. For at beholde dem til hver klient, vælg** Bevar altid** i stedet. `PUT` erstatter hele `cache` objektet, så send begge nøgler.
+- `cache.cacheControlPassthrough`: indstil den til `"openai-format"` for at beholde klientens `cache_control` markører i OpenAI-formatanmodninger, for upstreams, der accepterer dem, såsom LiteLLM eller Anthropic-kompatible proxyer. Den er som standard slået fra. OpenAI-kompatible forbindelser har det også i dashboardet, som** Cache kontrol passthrough** i dialogboksen Tilføj og Rediger forbindelse. Den mulighed er ikke nok i sig selv. Med** Klient cache kontrol** på automatisk (standard), holdes markører kun for Claude -kodeanmodninger, og kun når forbindelsen også indstiller `cache.supportsPromptCaching` til `true`, som i eksemplet nedenfor. For at beholde dem til hver klient skal du lade gennemløbet være på og indstille** Klient cache kontrol** til** Bevar altid** . `PUT` erstatter hele `cache` objektet, så send begge nøgler.
 
 ```json
 {
@@ -820,7 +820,7 @@ curl -X POST http://localhost:20128/api/settings/proxy/test \
   -d '{"proxy":{"type":"socks5","host":"proxy.example.com","port":"1080"}}'
 ```
 
-**Forrang:** Nøglespecifikt → Combo-specifikt → Udbyderspecifikt → Globalt → miljø.
+**Forrang:** Nøglespecifik → Combo-specifik → Udbyderspecifik → Global → miljø.
 
 ### Modelkatalog API
 
@@ -877,7 +877,7 @@ Adgang via** Dashboard → Oversætter** . Debug og visualiser, hvordan OmniRout
 
 ### Routing strategier
 
-Konfigurer via** Dashboard → Indstillinger → Routing** . Dashboardet afslører de seks mest anvendte strategier; combos og auto-router internt understøtter et bredere sæt.
+Konfigurer via** Dashboard → Indstillinger → Routing** . Dashboardet afslører de seks mest anvendte strategier; combos og auto-routeren understøtter internt et bredere sæt.
 
 **Dashboard-synlige strategier (routing på kontoniveau):**
 
@@ -1014,7 +1014,7 @@ OmniRoute implementerer modstandsdygtighed på udbyderniveau med fem komponenter
    - **Maks. samtidige anmodninger** — Maksimalt antal samtidige anmodninger pr. konto
 
 2. **Forbindelse Nedkøling** — Per-auth-type konfiguration for en enkelt forbindelse efter gentagelsesfejl:
-   - **Grundafkøling** — Standard nedkølingsvindue til opstrømsfejl, der kan prøves igen
+   - **Grundafkøling** — Standard nedkølingsvindue for opstrømsfejl, der kan prøves igen
    - **Brug Upstream-tip igen** — ærer autoritative `Retry-After` eller nulstil tip, når de leveres
    - **Max Backoff Steps** — Maksimalt eksponentielt backoff-niveau for gentagne fejl
 3. **Udbyder strømafbryder** — Sporer ende-til-ende udbyderfejl, markerer en udbyder forringet ved den konfigurerede advarselstærskel og åbner afbryderen, når den konfigurerede fejltærskel er nået:
@@ -1079,14 +1079,14 @@ Indstillingssiden er organiseret i** 7 faner** for nem navigation:
 | Tab                    | Indhold                                                                                                                                                              |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Generel**            | Systemlagerværktøjer, standardadfærd, Synlighed for endepunkttunnel                                                                                                  |
-| **Udseende**           | Temakontrolelementer (light/dark/system), sidebjælkesynlighed, panelskift til Cloudflare/Tailscale/ngrok tunnelkort                                                  |
+| **Udseende**           | Temakontrol (light/dark/system), sidebjælkesynlighed, panelskift til Cloudflare/Tailscale/ngrok -tunnelkort                                                          |
 | **AI**                 | Tænkende budget (passthrough / auto-strip / brugerdefineret / adaptiv — se [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), global systemprompt, prompt cache-statistik |
 | **Sikkerhed**          | Login/Password indstillinger, IP adgangskontrol, API auth for `/models`, Provider Blocking, prompt-injection guard                                                   |
 | **Routing**            | Global routingstrategi (Fill First / Round Robin / P2C / Random / Mindst brugt / Cost Optimized), jokertegn-modelaliaser, reservekæder, kombinationsstandarder       |
-| **Modstandsdygtighed** | Anmodningskø, nedkøling af forbindelse, konfiguration af udbyderafbryder og opførsel af vente-på-afkøling                                                            |
+| **Modstandsdygtighed** | Anmodningskø, nedkøling af forbindelsen, konfiguration af udbyderafbryder og opførsel af vente-på-afkøling                                                           |
 | **Fremskreden**        | Global proxy-konfiguration (HTTP/SOCKS5), proxy-tilsidesættelser pr. udbyder                                                                                         |
 
-Generelt dublerer ikke længere skrivebeskyttet logning og cache-noter. Databaseopbevaring og optimeringsindstillinger opretholdes gennem `/api/settings/database`; manuel cacherydning bruger `DELETE /api/cache`. Forespørgsels- og proxylogrækkekapsler styres af `CALL_LOGS_TABLE_MAX_ROWS` og `PROXY_LOGS_TABLE_MAX_ROWS`.
+Generelt dublerer ikke længere skrivebeskyttet logning og cache-noter. Databaseopbevaring og optimeringsindstillinger opretholdes gennem `/api/settings/database`; manuel cacherydning bruger `DELETE /api/cache`. Request- og proxy-logrækkelofter styres af `CALL_LOGS_TABLE_MAX_ROWS` og `PROXY_LOGS_TABLE_MAX_ROWS`.
 
 ---
 
@@ -1126,10 +1126,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` er den oprindelige Deepgram-rute og har brug for en Deepgram API -nøgle. Hvis kun OpenRouter er konfigureret, skal du bruge `openrouter/deepgram/nova-3`.
+Præfikset vælger udbyderen. Når denne udbyder ikke har nogen nøgle, går anmodningen til den første tilsluttede udbyder, der viser den samme model, så `deepgram/nova-3` går gennem OpenRouter hvis kun OpenRouter har en nøgle.
 
 **Tale-til-tekst (transskription)** udbydere:
 
@@ -1187,14 +1187,14 @@ Deaktiver** Begrundelse token buffer** når upstream-udbydere kræver strenge `m
 
 Adgang via** Dashboard → Health** . Oversigt over systemets tilstand i realtid med 6 kort:
 
-| Kort                  | Hvad det viser                                               |
-| --------------------- | ------------------------------------------------------------ |
-| **Systemstatus**      | Oppetid, version, hukommelsesforbrug, datakatalog            |
-| **Udbyder sundhed**   | Global udbyders afbryderdriftstilstand                       |
-| **Satsgrænser**       | Aktiv forbindelsesnedkøling pr. konto med resterende tid     |
-| **Aktive lockouts**   | Aktive lockouts med modelomfang og midlertidige udelukkelser |
-| **Signatur cache**    | Deduplikeringscache-statistikker (aktive nøgler, hitrate)    |
-| **Latency Telemetri** | p50/p95/p99 latenstid aggregering pr. udbyder                |
+| Kort                  | Hvad det viser                                              |
+| --------------------- | ----------------------------------------------------------- |
+| **Systemstatus**      | Oppetid, version, hukommelsesforbrug, datakatalog           |
+| **Udbyder sundhed**   | Global udbyders afbryderdriftstilstand                      |
+| **Satsgrænser**       | Aktiv forbindelsesnedkøling pr. konto med resterende tid    |
+| **Aktive lockouts**   | Aktive modelbestemte lockouter og midlertidige udelukkelser |
+| **Signatur cache**    | Deduplikeringscache-statistikker (aktive nøgler, hitrate)   |
+| **Latency Telemetri** | p50/p95/p99 latenssammenlægning pr. udbyder                 |
 
 **Pro tip:** Sundhedssiden opdateres automatisk hvert 10. sekund. Brug afbryderkortet til at identificere, hvilke udbydere der oplever problemer.
 
@@ -1231,19 +1231,19 @@ Auto-routeren er fuldstændig beskrevet i [AUTO-COMBO.md](../routing/AUTO-COMBO.
 
 ---
 
-## 🔌 MCP- og A2A-integration
+## 🔌 MCP & A2A integration
 
-OmniRoute er både en **MCP-server** (Model Context Protocol) og en **A2A-server** (Agent-to-Agent JSON-RPC 2.0). Enhver MCP-kompatibel IDE eller agentvært kan kalde OmniRoute-værktøjer direkte — uden behov for en ekstra wrapper.
+OmniRoute er både en**MCP server** (Model Context Protocol) og en**A2A server** (Agent-to-Agent JSON-RPC 2.0). Enhver MCP-kompatibel IDE eller agentvært kan kalde OmniRoute værktøjer direkte — uden ekstra indpakning.
 
-### MCP-transporter
+### MCP transporterer
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **HTTP med streaming**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (til IDE-plugins, der foretrækker stdio)
+- **Streambar HTTP** : `http://localhost:20128/api/mcp/stream`
+- **stdio** : `omniroute --mcp` (til IDE plugins, der foretrækker stdio)
 
-### Forbind Claude Desktop
+### Tilslut Claude Desktop
 
-Rediger `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) eller den tilsvarende fil på Windows/Linux:
+Rediger `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) eller tilsvarende på Windows/Linux:
 
 ```json
 {
@@ -1256,13 +1256,13 @@ Rediger `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS
 }
 ```
 
-### Forbind Cursor / Continue / VS Code MCP
+### Tilslut Cursor / Fortsæt / VS Kode MCP
 
-Brug SSE-URL'en `http://localhost:20128/api/mcp/sse` og en Bearer API-nøgle, der er genereret i **Kontrolpanel → API-nøgler**.
+Brug SSE URL `http://localhost:20128/api/mcp/sse` og en bærer API nøgle genereret i** Dashboard → API nøgler** .
 
 ### Omfang
 
-MCP definerer i øjeblikket 32 navngivne omfang. Hver Bearer-nøgle kan begrænses til specifikke omfang — se [MCP-SERVER.md](../frameworks/MCP-SERVER.md) for den autoritative oversigt over omfang og værktøjer samt [A2A-SERVER.md](../frameworks/A2A-SERVER.md) for JSON-RPC-skemaet.
+MCP definerer navngivne scopes. Hver bærernøgle kan begrænses til specifikke scopes — se [MCP-SERVER.md](../frameworks/MCP-SERVER.md) for det autoritative omfang og værktøjsopgørelse og [A2A-SERVER.md](../frameworks/A2A-SERVER.md) for JSON-RPC-skemaet.
 
 ---
 

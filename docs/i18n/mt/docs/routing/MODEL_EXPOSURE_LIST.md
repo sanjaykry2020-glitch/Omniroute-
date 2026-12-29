@@ -64,7 +64,7 @@ Bħal-listi l-oħra f'din il-paġna tbiddel biss ir-reklam: kull id moħbija xor
 
 ## Fornitur fl-ismijiet tal-mudelli (`catalogProviderInName`)
 
-Opt-in boolean, `false` awtomatikament, għal klijenti li juru biss `name` ta' mudell u għalhekk ma jistgħux jgħidu lil liema fornitur tinfirex ringiela (#20369, #4516). Meta tkun `true`, `name` ta' kull ringiela tal-fornitur fil-lista pubblika tispiċċa ` · <Provider>`, pereżempju `Claude Haiku 5.5 · OpenRouter`. Din it-tikketta teħtieġ li l-bandiera `MODEL_CATALOG_INCLUDE_NAMES` tkun attivata, li hija default tagħha. Meta dik il-bandiera tkun diżattivata, il-lista tneħħi `name` minn kull ringiela, u għalhekk is-suffiss ma jidhirx anki meta `catalogProviderInName` ikun veru.
+Opt-in boolean, `false` awtomatikament, għal klijenti li juru biss `name` ta' mudell u għalhekk ma jistgħux jgħidu lil liema fornitur tinfirex ringiela (#20369, #4516). Meta tkun `true`, `name` ta' kull ringiela tal-fornitur fil-lista pubblika tispiċċa bi spazju segwit minn `· <Provider>`, pereżempju `Claude Haiku 5.5 · OpenRouter`. Din it-tikketta teħtieġ li l-bandiera `MODEL_CATALOG_INCLUDE_NAMES` tkun attivata, li hija default tagħha. Meta dik il-bandiera tkun diżattivata, il-lista tneħħi `name` minn kull ringiela, u għalhekk is-suffiss ma jidhirx anki meta `catalogProviderInName` ikun veru.
 
 Aqlebha** Settings → Routing → Mudelli API listing** , jew bi `PATCH /api/settings {"catalogProviderInName": true}`.
 

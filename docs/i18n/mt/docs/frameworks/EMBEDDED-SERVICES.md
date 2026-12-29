@@ -470,6 +470,16 @@ Bifrost huwa Go AI-gateway relay backend (`@maximhq/bifrost`). Juża l-istess fo
 
 **Rotot tal-wajers:** Meta `BIFROST_BASE_URL` ma jkunx issettjat u l-istanza Bifrost sorveljata tkun qed taħdem, `getBifrostRoutingConfig()` ( `routingBackend.ts`) awtomatikament juża `http://127.0.0.1:{port}` bħala l-bażi tar-relay URL. `BIFROST_BASE_URL` env espliċitu dejjem jieħu preċedenza.
 
+**Talbiet li jibqgħu fuq il-pipeline nattiv:** Bifrost jagħżel il-kont tal-fornitur tiegħu stess. It-talbiet li jehtieg il-kont jew ir-records taz OmniRoute jigu moqdija minn OmniRoute stess. Fuq `/v1/chat/completions` u `/v1/messages` iġorru l-header `X-Routing-Fallback: bifrost-ineligible`, ukoll meta `OMNIROUTE_RELAY_BACKEND=bifrost`:
+
+- swiċċ ta' redazzjoni huwa mixgħul (talba PII, rispons PII jew kredenzjali);
+- ganċ globali ta' pre-talba jew plugin huwa attiv;
+- iċ-ċavetta għandha logging off, jew it-talba ġġorr `x-omniroute-no-log`;
+- il-mudell huwa combo jew rotta `auto`, jew iċ-ċavetta jew it-talba tiffissa mudell ieħor;
+- iċ-ċavetta API ppermettiet jew ippreferiet kontijiet, prokura 'l barra, ġabriet ta' kwoti, limitu fuq sessjonijiet simultanji, baġit (tagħha, tal-grupp tagħha jew tat-tim tagħha), limitu ta' token, jew kwota ta 'ċavetta kull minuta jew kull xahar.
+
+Talba bħal din teħtieġ account provider fi OmniRoute; kont li jeżisti biss fil-konfigurazzjoni Bifrost ma jservihx. Mudelli, endpoints, skeda u l-limiti tat-talba ta 'ċavetta huma ċċekkjati qabel is-sidecar tissejjaħ.
+
 ---
 
 ### 4.5 Dario endpoints (12-il rotta)
@@ -513,7 +523,7 @@ LLMLingua huwa tgeżwir ta 'sidecar b'kompressjoni fil-pront `@atjsh/llmlingua-2
 | `POST` | `/api/services/llmlingua/auto-restart-adopted` | Aqleb il-bidu mill-ġdid awtomatiku ta' istanza adottata (preeżistenti).         |
 | `GET`  | `/api/services/llmlingua/logs`                 | SSE log tail (permezz ta' rotta dinamika `[name]/logs` kondiviża)               |
 
-**Kuntratt sidecar:** l-iskrittura tas-server jesponi `GET /health` ( — instantanju ma jistenniex fuq il-mudell) u `POST /compress` (`{ text, rate }` → `{ text, compressed, ratio }`). Il-mudell jgħabbi għażżien fuq l-ewwel sejħa `/compress`.
+**Kuntratt sidecar:** l-iskrittura tas-server jesponi `GET /health` ( — instantanju ma jistenniex fuq il-mudell) u `POST /compress` (`{ text, rate }` → `{ text, compressed, ratio }`). Il-mudell jgħabbi bil-għażżen fuq l-ewwel sejħa `/compress`.
 
 **Wajer tal-kompressjoni:** `open-sse/services/compression/engines/llmlingua/index.ts`'s `httpSidecarBackend` isejjaħ `LLMLINGUA_BASE_URL` (default `http://127.0.0.1:20135`) u jaċċetta biss ir-rispons tas-sidecar meta jkun strettament iqsar mill-input; kwalunkwe falliment (mhux qed jaħdem, timeout, rispons no-op) jaqa' lura għall-backend worker-thread fil-proċess (`./worker.ts`).
 
@@ -555,9 +565,7 @@ Dan il-prokura:
 - Strixxi `set-cookie`, `content-security-policy`, `x-frame-options`, `cross-origin-*` mir-risposta
 - Jikteb mill-ġdid tweġibiet HTML biex jinjetta `<base href>` u jinnormalizza mogħdijiet assoluti (`/foo` → `/dashboard/.../embed/foo`)
 
-L-aġġornamenti ta'WebSocket għad-dashboard inkorporat huma mmaniġġjati minn server anëillari fuq port iddedikat (ara `src/lib/services/embedWsProxy.ts`).
-
-Kull titjib huwa awtorizzat qabel ma tiftaħ il-mina, bl-istess regoli bħar-rotta embed HTTP : il-peer għandu jkun loopback mingħajr l-ebda header reverse-proxy forwarding, browser `Origin` għandu jkun oriġini dashboard (`LIVE_WS_ALLOWED_ORIGINS` / `LIVE_WS_ALLOWED_HOSTS` jestendu l-loopback defaults), u min iċempel jeħtieġ sessjoni dashboard jew ġestjoni-scope dishboard API key un login.
+L-aġġornamenti ta'WebSocket għad-dashboard inkorporat huma mmaniġġjati minn server anëillari fuq port iddedikat (ara `src/lib/services/embedWsProxy.ts`). Kull titjib huwa awtorizzat qabel tiftaħ il-mina, bl-istess regoli bħar-rotta HTTP embed: il-peer għandu jkun loopback mingħajr l-ebda header reverse-proxy forwarding, browser `Origin` għandu jkun oriġini dashboard (`LIVE_WS_ALLOWED_ORIGINS` / `LIVE_WS_ALLOWED_HOSTS` jestendu l-loopback defaults), u min iċempel jeħtieġ sessjoni dashboard jew ġestjoni mingħajr skop API key login dashboard.
 
 **Sigurtà:** Ir-rotot proxy embed huma kklassifikati taħt `LOCAL_ONLY_API_PREFIXES` u jistgħu jintlaħqu biss minn loopback. Attakkant li jikseb JWT permezz ta' mina Cloudflare/Ngrok ma jistax proxy f'servizzi inkorporati.
 

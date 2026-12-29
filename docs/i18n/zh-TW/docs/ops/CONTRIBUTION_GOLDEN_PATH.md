@@ -44,8 +44,8 @@
 ```bash
 npm run check:provider-consistency
 npm run check:provider-assets
-node --import tsx/esm --test tests/unit/provider-translate-path-golden.test.ts
-node --import tsx/esm --test tests/unit/<provider-or-executor>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/provider-translate-path-golden.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<provider-or-executor>.test.ts
 npm run gen:provider-reference   # preview the generated reference; do not commit it
 npm run lint
 ```
@@ -64,7 +64,7 @@ npm run lint
 **聚焦循環**
 
 ```bash
-node --import tsx/esm --test tests/unit/combo-<behavior>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/combo-<behavior>.test.ts
 npm run test:combo:matrix        # strategy or dispatch changes
 npm run check:known-symbols      # strategy registration changes
 npm run lint
@@ -83,7 +83,7 @@ npm run lint
 **聚焦循環**
 
 ```bash
-node --import tsx --test tests/unit/dashboard/<feature>.test.ts
+node --import tsx --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/dashboard/<feature>.test.ts
 npx vitest run --config vitest.config.ts tests/unit/ui/<component>.test.tsx
 npm run check:dashboard-typecheck
 npm run lint
@@ -99,7 +99,7 @@ npm run lint
 - CLI目錄單獨存在於`bin/cli/locales/`下。
 - 準確保留ICU佔位符和標籤。請勿翻譯product/provider/model名稱、協定和標頭名稱、指令、 code/JSON識別碼、 URLs、環境變數或受保護術語，例如`OmniRoute`、 `OAuth`、 `MCP`和`A2A`。目前來源列表是`scripts/i18n/glossary/protected-terms.json`。
 
-特徵PR僅編輯`src/i18n/messages/en.json` (CLI: `bin/cli/locales/en.json`)；其他區域設定在每個版本中透過版本刷新或轉換波完成一次（`docs/guides/I18N.md` → “僅限PRs touch `en.json`功能”）。 `npm run check:pr-derived-paths`未能實作編輯另一語言環境目錄的PR功能。
+特征PR仅编辑`src/i18n/messages/en.json` (CLI: `bin/cli/locales/en.json`)；其他区域设置在每个版本中通过版本刷新或转换波完成一次（`docs/guides/I18N.md` → “仅限PRs touch `en.json`功能”）。 `npm run check:pr-derived-paths`未能實作編輯另一語言環境目錄的PR功能。
 
 **聚焦循環**
 
@@ -113,7 +113,7 @@ npm run i18n:check-glossary
 npm run lint
 ```
 
-如果沒有`--mode=pr`這些門在本地以發布模式運行，並報告在`en.json`中添加或重寫的周期的每個密鑰；這是發布刷新的工作，而不是您的PR的工作。
+Without `--mode=pr` these gates run in release mode locally and report every key the cycle added or rewrote in `en.json`; that is the release refresh's work, not your PR's.
 
 這是對現有系統的指導，而不是擴展其工具或關鍵模型的邀請。在設計替代系統的同時，保持 i18n 補丁的外科手術。不要執行呼叫外部服務的翻譯命令，除非任務明確需要產生的翻譯並且您已查看產生的差異。
 
@@ -128,7 +128,7 @@ npm run lint
 **聚焦循環**
 
 ```bash
-node --import tsx/esm --test tests/unit/cli/<command>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/cli/<command>.test.ts
 node scripts/check/check-cli-i18n.mjs --mode=pr
 npm run build:cli             # generated/bundled CLI changes
 npm run check:pack-policy     # package-surface changes
@@ -150,8 +150,8 @@ npm run lint
 ```bash
 npm run check:migration-numbering
 npm run check:db-rules
-node --import tsx/esm --test tests/unit/db/<domain>.test.ts
-node --import tsx/esm --test tests/unit/db/migration-<number>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/db/<domain>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/db/migration-<number>.test.ts
 npm run lint
 ```
 
@@ -168,7 +168,7 @@ npm run lint
 **聚焦循環**
 
 ```bash
-node --import tsx/esm --test tests/unit/build/<behavior>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/build/<behavior>.test.ts
 npm run check:build-scope
 npm run check:lockfile         # dependency or lockfile changes
 npm run check:pack-policy      # published package surface changes

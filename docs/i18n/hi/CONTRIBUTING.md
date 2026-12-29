@@ -43,22 +43,22 @@ npm run test:integration
 
 विकास के लिए मुख्य चर:
 
-| चर                     | विकास डिफ़ॉल्ट           | विवरण                                                                                                             |
-| ---------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| `PORT`                 | `20128`                  | सर्वर पोर्ट                                                                                                       |
-| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | फ्रंटएंड के लिए बेस URL                                                                                           |
-| `JWT_SECRET`           | (स्टार्टअप पर उत्पन्न)   | JWT पर हस्ताक्षर करने का रहस्य                                                                                    |
-| `INITIAL_PASSWORD`     | _(अनसेट)_                | वैकल्पिक प्रथम-बूट पासवर्ड; ऑनबोर्डिंग विज़ार्ड के लिए अनसेट छोड़ें (लॉग ऑफ-लूपबैक में एक बार का बूटस्ट्रैप टोकन) |
-| `APP_LOG_LEVEL`        | `info`                   | लॉग वर्बोसिटी स्तर                                                                                                |
+| चर                     | विकास डिफ़ॉल्ट             | विवरण                                                                                       |
+| ---------------------- | ------------------------ | ------------------------------------------------------------------------------------------- |
+| `PORT`                 | `20128`                  | सर्वर पोर्ट                                                                                   |
+| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | फ्रंटएंड के लिए बेस URL                                                                          |
+| `JWT_SECRET`           | (स्टार्टअप पर उत्पन्न)       | JWT पर हस्ताक्षर करने का रहस्य                                                                  |
+| `INITIAL_PASSWORD`     | _(अनसेट)_                 | वैकल्पिक प्रथम-बूट पासवर्ड; ऑनबोर्डिंग विज़ार्ड के लिए अनसेट छोड़ें (लॉग ऑफ-लूपबैक में एक बार का बूटस्ट्रैप टोकन) |
+| `APP_LOG_LEVEL`        | `info`                   | लॉग वर्बोसिटी स्तर                                                                            |
 
 ### डैशबोर्ड सेटिंग्स
 
 डैशबोर्ड उन सुविधाओं के लिए UI टॉगल प्रदान करता है जिन्हें पर्यावरण चर के माध्यम से भी कॉन्फ़िगर किया जा सकता है:
 
-| स्थान निर्धारित करना | टॉगल            | विवरण                           |
-| -------------------- | --------------- | ------------------------------- |
-| सेटिंग्स → उन्नत     | डिबग मोड        | डिबग अनुरोध लॉग सक्षम करें (UI) |
-| सामान्य → सेटिंग्स   | साइडबार दृश्यता | Show/hide साइडबार अनुभाग        |
+| स्थान निर्धारित करना | टॉगल          | विवरण                       |
+| ------------------ | ------------- | --------------------------- |
+| सेटिंग्स → उन्नत       | डिबग मोड      | डिबग अनुरोध लॉग सक्षम करें (UI) |
+| सामान्य → सेटिंग्स     | साइडबार दृश्यता | Show/hide साइडबार अनुभाग     |
 
 ये सेटिंग्स डेटाबेस में संग्रहीत होती हैं और सेट होने पर env var डिफ़ॉल्ट को ओवरराइड करते हुए, पुनरारंभ पर बनी रहती हैं।
 
@@ -86,11 +86,11 @@ PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
 
 ### आउटपुट लेआउट बनाएं
 
-| निर्देशिका | अंतर्वस्तु                                                                     | ट्रैक |
-| ---------- | ------------------------------------------------------------------------------ | ----- |
-| `src/`     | एप्लिकेशन स्रोत (TypeScript / TSX)                                             | हाँ   |
-| `.build/`  | मध्यवर्ती — `next build` आउटपुट (gitignored, `distDir = .build/next`)          | नहीं  |
-| `dist/`    | शिप करने योग्य बंडल — `assembleStandalone` द्वारा असेंबल किया गया (gitignored) | नहीं  |
+| निर्देशिका  | अंतर्वस्तु                                                                   | ट्रैक |
+| --------- | ------------------------------------------------------------------------ | --- |
+| `src/`    | एप्लिकेशन स्रोत (TypeScript / TSX)                                          | हाँ  |
+| `.build/` | मध्यवर्ती — `next build` आउटपुट (gitignored, `distDir = .build/next`)       | नहीं |
+| `dist/`   | शिप करने योग्य बंडल — `assembleStandalone` द्वारा असेंबल किया गया (gitignored) | नहीं |
 
 बिल्ड पाइपलाइन एक एकल पास है:
 
@@ -133,14 +133,14 @@ git push -u origin feat/your-feature-name
 
 ### ब्रांच का नामकरण
 
-| प्रीफ़िक्स  | उद्देश्य                 |
-| ----------- | ------------------------ |
-| `feat/`     | नई सुविधाएँ              |
-| `fix/`      | बग सुधार                 |
-| `refactor/` | कोड का पुनर्गठन          |
-| `docs/`     | दस्तावेज़ीकरण में बदलाव  |
-| `test/`     | टेस्ट जोड़ना/सुधारना     |
-| `chore/`    | टूलिंग, CI, डिपेंडेंसीज़ |
+| प्रीफ़िक्स     | उद्देश्य              |
+| ----------- | ------------------ |
+| `feat/`     | नई सुविधाएँ          |
+| `fix/`      | बग सुधार            |
+| `refactor/` | कोड का पुनर्गठन      |
+| `docs/`     | दस्तावेज़ीकरण में बदलाव |
+| `test/`     | टेस्ट जोड़ना/सुधारना   |
+| `chore/`    | टूलिंग, CI, डिपेंडेंसीज़  |
 
 ### कमिट संदेश
 
@@ -165,7 +165,7 @@ refactor(db): consolidate rate limit tables
 npm run test:all
 
 # Single test file (Node.js native test runner — most tests use this)
-node --import tsx/esm --test tests/unit/your-file.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/your-file.test.ts
 
 # Only the unit tests impacted by your change (same TIA selector as the CI gate, #8084)
 npm run test:scoped            # changes in the last commit (or the working tree)
@@ -223,7 +223,7 @@ npm run test:combo:live:vps:failover     # adds a real cross-provider failover s
 
 PR खोलने से पहले, आपने जो बदला है उसके लिए फोकस्ड लूप चलाने के लिए [कंट्रीब्यूशन गोल्डन पाथ का](docs/ops/CONTRIBUTION_GOLDEN_PATH.md) उपयोग करें। पूर्ण इकाई सुइट ( CI में शार्ड, [`docs/architecture/QUALITY_GATES.md`](docs/architecture/QUALITY_GATES.md) देखें), Vitest, कवरेज फ़्लोर और रैचेट (ऊपर "कवरेज नोट्स" देखें), और उत्पादन बिल्ड CI की ज़िम्मेदारी है — उन्हें स्थानीय रूप से चलाने से कोई संकेत नहीं मिलता है PR चेक आपको पहले से ही नहीं देंगे, और छोटी मशीनों पर यह होस्ट को संतृप्त कर सकता है (#8084):
 
-- आपके परिवर्तन को कवर करने वाली परीक्षण फ़ाइलें चलाएँ: `node --import tsx/esm --test tests/unit/<file>.test.ts`
+- आपके परिवर्तन को कवर करने वाली परीक्षण फ़ाइलें चलाएँ: `node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<file>.test.ts`
 - `npm run lint` चलाएँ
 - जब भी उत्पादन कोड बदलता है तो उसी PR में स्वचालित परीक्षण शामिल करें या अपडेट करें
 - `node:test` फ़ाइलों में, प्रत्येक शीर्ष-स्तरीय `await` (जैसे `await import(...)`) को पहले `test()` / `describe()` से पहले रखें: `--test-force-exit` के अंतर्गत, इसके बाद पंजीकृत परीक्षण कभी भी चुपचाप नहीं चल सकते (#18045; `npm run check:test-tla-order` द्वारा लागू)
@@ -235,7 +235,7 @@ PR खोलने से पहले, आपने जो बदला है 
 - प्रदाता अनुवादक और प्रारूप रूपांतरण
 - दर सीमित करना, सर्किट ब्रेकर, और लचीलापन
 - सिमेंटिक कैश, निष्क्रियता, प्रगति ट्रैकिंग
-- डेटाबेस संचालन और स्कीमा (21 DB मॉड्यूल)
+- डेटाबेस संचालन और स्कीमा
 - OAuth प्रवाह और प्रमाणीकरण
 - API समापन बिंदु सत्यापन (Zod v4)
 - MCP सर्वर उपकरण और स्कोप प्रवर्तन
@@ -292,7 +292,7 @@ src/                        # TypeScript (.ts / .tsx)
 │   ├── a2a/                # Agent-to-Agent v0.3 protocol server
 │   ├── acp/                # Agent Communication Protocol registry
 │   ├── compliance/         # Compliance policy engine
-│   ├── db/                 # SQLite domain modules + 130 migrations
+│   ├── db/                 # SQLite domain modules + migrations
 │   ├── memory/             # Persistent conversational memory
 │   ├── oauth/              # OAuth providers, services, and utilities
 │   ├── skills/             # Extensible skill framework
@@ -310,7 +310,7 @@ src/                        # TypeScript (.ts / .tsx)
 open-sse/                   # @omniroute/open-sse workspace
 ├── executors/              # 150 executor modules (executor classes + per-provider helpers)
 ├── handlers/               # 11 request handlers (chat, responses, embeddings, images, etc.)
-├── mcp-server/             # MCP server (110 unique tools, 3 transports, 33 scopes)
+├── mcp-server/             # MCP server (3 transports)
 ├── services/               # 178 top-level services (combo, autoCombo, rateLimitManager, etc.)
 ├── translator/             # Format translators (OpenAI ↔ Claude ↔ Gemini ↔ Responses ↔ Ollama)
 ├── transformer/            # Responses API transformer
@@ -402,7 +402,7 @@ OAuth क्रेडेंशियल्स को `src/lib/oauth/constants/oa
 
    ```bash
    npm run check:free-catalog-evidence
-   node --import tsx/esm --test tests/unit/catalog-drift-live-manifest.test.ts
+   node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/catalog-drift-live-manifest.test.ts
    ```
 
 6. PR खोलें और उसके विवरण में `Closes #<issue>` जोड़ें।

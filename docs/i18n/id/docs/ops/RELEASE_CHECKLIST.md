@@ -234,7 +234,7 @@ npm run build:release
   └─ writes dist/BUILD_SHA       (HEAD sentinel)
 ```
 
-Lakukan NOT run `npm run build` diikuti dengan `npm run build:cli` terpisah untuk penerapan — gunakan `npm run build:release` yang melakukan pembangunan kembali + sentinel secara bersih dalam satu perintah.
+Lakukan NOT run `npm run build` diikuti dengan `npm run build:cli` terpisah untuk penerapan — gunakan `npm run build:release` yang melakukan pembangunan kembali + sentinel dalam satu perintah.
 
 ### Validasi Artefak
 
@@ -251,6 +251,7 @@ Lakukan NOT run `npm run build` diikuti dengan `npm run build:cli` terpisah untu
   - Membuka Rilis GitHub dengan badan changelog
   - Melampirkan pemasang Electron (jika dibuat)
 - [ ] Atau secara manual:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

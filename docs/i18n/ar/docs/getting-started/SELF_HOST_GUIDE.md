@@ -6,11 +6,13 @@
 
 > **TL;DR** — ثلاثة أوامر، نقطة نهاية محلية واحدة، بدون رسوم شهرية. لا توجد فواتير SaaS ، ولا عزل متعدد المستأجرين، ولا توجد قفزة معالجة سريعة مستضافة. تذهب مطالباتك مباشرة إلى المزود الذي تختاره.
 
+<!-- -->
+
 > **ملاحظة الإصدار:** ينطبق هذا التدفق من** v3.8.51** على. الملفان اللذان يستخدمهما (`docker-compose.selfhost.yml` و `.env.selfhost.example`) ليسا موجودين في الإصدار 3.8.50 أو أي علامة سابقة. في الإصدار 3.8.50، استخدم [تدفق `docker run` ذو الحاوية الواحدة في دليل Docker](../guides/DOCKER_GUIDE.md#quick-run) بدلاً من ذلك.
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env      # then edit the 2 lines marked "EDIT ME"
@@ -47,11 +49,11 @@ open http://127.0.0.1:20128
 
 ## الخطوة الأولى: تكوين — (دقيقة واحدة)
 
-قم بتنزيل ملفي المضيف الذاتي في دليل فارغ، مثبتًا على علامة الإصدار، وقم بإنشاء `.env` الخاص بك من القالب:
+قم بتنزيل ملفي المضيف الذاتي في دليل فارغ وقم بإنشاء `.env` الخاص بك من القالب. فرع `main` يحمل الإصدار الأخير:
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env
@@ -84,7 +86,7 @@ docker logs omniroute | grep BOOTSTRAP
 docker compose -f docker-compose.selfhost.yml up -d
 ```
 
-يسحب `cheaperinference/omniroute:latest` (متعدد الأقواس AMD64 + ARM64 و ~ 530 MB مضغوط) و `redis:8.8.5-alpine`، ويبدأ تشغيل كليهما، وينتظر حتى يصبح Redis سليمًا قبل تشغيل التطبيق.
+يسحب `cheaperinference/omniroute:latest` (متعدد الأقواس AMD64 + ARM64 و ~ 530 MB مضغوط) و `redis:8.8.6-alpine`، ويبدأ تشغيل كليهما، وينتظر حتى يصبح Redis سليمًا قبل تشغيل التطبيق.
 
 ### الخطوة 3 — (30 ثانية)
 
@@ -184,15 +186,21 @@ npm run build && npm start
 
 - **بيانات دير** : `./data` (مثبت على `/app/data`). كل SQLite DBs وعمليات الترحيل ومسار التدقيق ومفاتيح الموفر المشفرة موجودة هنا.
 - **النسخ الاحتياطية** : يتم تشغيل النسخ الاحتياطي التلقائي SQLite بشكل افتراضي (تم إلغاء تعيين `DISABLE_SQLITE_AUTO_BACKUP` على تمكين → ). للحصول على لقطة يدوية:
+
   ```bash
   ./bin/snapshot-data.sh
   ```
+
   استعادة مع `./bin/restore-data.sh`.
+
 - **إعادة تعيين كلمة مرور لوحة القيادة** :
+
   ```bash
   docker exec -it omniroute node bin/reset-password.mjs
   ```
+
 - **إعادة ضبط السياسات** (routing/failover/quota إلى إعدادات المصنع الافتراضية):
+
   ```bash
   docker exec -it omniroute node bin/restore-policies.sh
   ```
@@ -204,7 +212,7 @@ npm run build && npm start
 <details>
 <summary><code>cp: cannot stat '.env.selfhost.example': No such file or directory</code></summary>
 
-ملفات المضيف الذاتي ليست في الدليل الحالي الخاص بك. قم بتنزيلها أولاً (راجع [الخطوة 1](#step-1--configure-1-min) )؛ يتم شحنها من الإصدار v3.8.51 وما بعده، لذا فإن URLs المثبت بالعلامة غير موجود للإصدار 3.8.50 أو الإصدارات الأقدم. في الإصدار 3.8.50، استخدم [تدفق `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
+ملفات المضيف الذاتي ليست في الدليل الحالي الخاص بك. قم بتنزيلها أولاً (راجع [الخطوة 1](#step-1--configure-1-min) ). وهي مخصصة للإصدار v3.8.51 والإصدارات الأحدث. في الإصدار 3.8.50 استخدم [تدفق `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
 </details>
 
 <details>
@@ -230,7 +238,7 @@ docker compose -f docker-compose.selfhost.yml up -d
 
 - تحقق من رفع Redis : `docker inspect --format '{{.State.Health.Status}}' omniroute-redis`
 - تحقق من سجلات التطبيق: `docker logs omniroute`
-- يقوم فحص الصحة بفحص `/healthz` ويسمح بفترة بدء مدتها 180 ثانية بشكل افتراضي. قم بزيادة `start_period` في ملف الإنشاء إذا أظهرت سجلات التطبيق أن عمليات ترحيل قاعدة البيانات في التمهيد الأول تستغرق وقتًا أطول من 180 ثانية على مضيفك.
+- يتحقق فحص الصحة `/healthz` ويسمح بفترة بدء مدتها 180 ثانية بشكل افتراضي. قم بزيادة `start_period` في ملف Compose إذا أظهرت سجلات التطبيق أن عمليات ترحيل قاعدة البيانات في التمهيد الأول تستغرق وقتًا أطول من 180 ثانية على مضيفك.
 
 </details>
 
@@ -245,12 +253,12 @@ docker compose -f docker-compose.selfhost.yml up -d
 
 `docker-compose.selfhost.yml` bind-mounts `./data:/app/data` بشكل افتراضي، لذلك ترث الحاوية ملكية الدليل المضيف. تقوم بعض منصات النشر المُدارة بتشغيل البرنامج الخفي Docker كجذر أثناء تشغيل عملية الحاوية كمستخدم لا يتمتع بأي امتيازات، مما قد يتسبب في حدوث `EACCES` عند الكتابة الأولى.
 
-هناك طريقتان لإصلاحها، دون تغيير الإعداد الافتراضي الموثق:
+هناك طريقتان لإصلاحه، دون تغيير الإعداد الافتراضي الموثق:
 
 - **`chown` المضيف دير** لمستخدم الحاوية بحيث يكون رابط الربط قابلاً للكتابة. يتم تشغيل الصورة كمستخدم `node` (UID/GID 1000): `sudo chown -R 1000:1000 ./data`.
 - **قم بالاشتراك في وحدة تخزين مُسماة مُدارة بواسطة Docker** بدلاً من ربط الرابط: في `docker-compose.selfhost.yml`، قم بالتعليق على سطر `- ./data:/app/data` وقم بإلغاء التعليق على البديل `- omniroute-data:/app/data` أسفله مباشرةً، بالإضافة إلى إدخال `omniroute-data:` أسفل المستوى الأعلى `volumes:`. لاحظ أن هذا يغير مكان وجود بياناتك:
   - يبدأ مجلد مسمى جديد** فارغ** — على تثبيت موجود، انسخ `./data` إليه أولاً، أو سيتم تشغيل OmniRoute كمثيل جديد؛
-  - `bin/snapshot-data.sh` و `bin/restore-data.sh` read/write `./data` على المضيف مباشرة، لذلك لن يروا محتويات المجلد المسمى إلا إذا قمت بعمل نسخة احتياطية منه بشكل منفصل، على سبيل المثال:
+  - `bin/snapshot-data.sh` و `bin/restore-data.sh` read/write `./data` على المضيف مباشرة، لذلك لن يروا محتويات المجلد المسمى إلا إذا قمت بنسخه احتياطيًا بشكل منفصل، على سبيل المثال:
 
     ```bash
     docker run --rm -v omniroute-data:/data -v "$PWD":/backup alpine \

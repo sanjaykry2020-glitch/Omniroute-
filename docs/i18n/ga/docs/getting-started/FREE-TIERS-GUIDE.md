@@ -45,8 +45,8 @@ Tairgeann na soláthraithe sin deontais sínithe nó creidmheasanna ardú céime
 
 Tá na soláthraithe seo ag** sraitheanna saor in aisce** le teorainneacha ar leith:
 
-| Soláthraí                               | Teorainn saor in aisce                                                                      | Múnlaí                              | Is Fearr Le haghaidh |
-| --------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------- | -------------------- |
+| Soláthraí                               | Teorainn saor in aisce                                                                      | Is Fearr Le haghaidh                |
+| --------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------- |
 | **Múnlaí GitHub**                       | Meastacháin iniúchta comhthiomsaithe ~ 18M tokens/month                                     | Meastóireacht múnla leathan         |
 | **Aghaidh Hugging**                     | Linn bheag mhíosúil athfhillteach                                                           | Turgnaimh agus éagsúlacht samhlacha |
 | **OpenRouter samhlacha saor in aisce,** | Comhthiomsú iarratas-teoranta; Méadaíonn breisiú aonuaire roghnach an liúntas athfhillteach | Catalóg leathan cúlchiste           |

@@ -221,12 +221,15 @@ Fail yang dibenderakannya ialah bahagian stok kebergantungan sumber terbuka yang
 **Apa yang perlu dilakukan:**
 
 1. **Sahkan muat turun anda dahulu** (menolak fail yang diusik). Setiap keluaran menerbitkan `latest.yml`, yang medan `sha512` (base64) meliputi pemasang `OmniRoute.Setup.<version>.exe`. Dalam PowerShell, dari folder yang mengandungi pemasang:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Keluaran mesti sepadan dengan `latest.yml` → `sha512`. Jika tidak, padamkan fail dan muat turun semula hanya dari [halaman keluaran GitHub](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Pulihkan + exclude** — memulihkan item yang digulung semula daripada kuarantin dan tambah pengecualian untuk `%LOCALAPPDATA%\Programs\OmniRoute` (Kaspersky → Tetapan → Ancaman dan Pengecualian), kemudian pasang semula.
 3. **Laporkan positif palsu** — <https://opentip.kaspersky.com/>. Laporan FP yang diserahkan pengguna benar-benar mempercepatkan penyenaraian dibenarkan.
 
@@ -249,10 +252,12 @@ Fail yang dibenderakannya ialah bahagian stok kebergantungan sumber terbuka yang
 **Betulkan:**
 
 1. Pasang keluaran Node.js LTS yang disokong (disyorkan: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Sahkan versi anda: `node --version` harus menunjukkan `v24.0.0` atau lebih baharu pada baris 24.x LTS
 3. Pasang semula OmniRoute: `npm install -g omniroute`
 4. Mulakan semula: `omniroute`
@@ -270,7 +275,7 @@ npm install -g --ignore-scripts --include=optional omniroute
 omniroute runtime check
 ```
 
-Jika pakej yang dijangka dipasang dan pertanyaan asalnya gagal, hentikan pelayan dan jalankan `omniroute runtime repair`. Ini menjalankan binaan sumber yang disemak di dalam pakej SQLite yang dipasang dan menyemak pengikatan yang terhasil. Binaan sumber memerlukan akses tulis kepada pakej itu, rantai alat C ++ dan pengepala Node.js. Pada Termux, pasang alat bina tempatan (`pkg install python clang make`) sebelum meminta pembaikan.
+Jika pakej yang dijangka dipasang dan pertanyaan asalnya gagal, hentikan pelayan dan jalankan `omniroute runtime repair`. Ini menjalankan binaan sumber yang disemak di dalam pakej SQLite yang dipasang dan menyemak pengikatan yang terhasil. Binaan sumber memerlukan akses tulis kepada pakej itu, rantai alat C ++ dan pengepala Node.js. Pada Termux, pasang alat binaan setempat (`pkg install python clang make`) sebelum meminta pembaikan.
 
 OmniRoute boleh kembali kepada pemandu SQLite lain yang tersedia. Lihat [SQLite Runtime Resolution](../ops/SQLITE_RUNTIME.md) untuk susunan sandaran.
 
@@ -394,34 +399,36 @@ lihat [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Isu Docker
+## Docker Isu
 
-### IPv6 Docker / Sambungan Ditetapkan Semula
+### Docker IPv6 / Tetapan Semula Sambungan
 
 <a name="docker-ipv6"></a>
 
-**Gejala:** `curl http://localhost:20128/v1/models` mengembalikan `curl: (56) Recv failure: Connection reset by peer`. Papan pemuka dan titik akhir tanpa pengesahan berfungsi, tetapi titik akhir yang disahkan gagal — keadaan ini kelihatan seperti masalah pengesahan tetapi sebenarnya bukan.
+**simptom:** `curl http://localhost:20128/v1/models` kembalikan `curl: (56) Recv failure: Connection reset by peer`. Papan pemuka dan titik akhir yang tidak disahkan berfungsi, tetapi titik akhir yang disahkan gagal — ia kelihatan seperti masalah pengesahan tetapi tidak.
 
-**Punca:** `docker run -p 20128:20128` menerbitkan pada kedua-dua `0.0.0.0` (IPv4) dan `::` (IPv6), tetapi proses di dalam bekas hanya mendengar pada IPv4. Pada hos yang `localhost` diselesaikan kepada `::1` terlebih dahulu, sambungan tiba pada port IPv6 yang diterbitkan tanpa pendengar di belakangnya → sambungan ditetapkan semula.
+**Punca:** `docker run -p 20128:20128` menerbitkan pada kedua-dua `0.0.0.0` (IPv4) dan `::` (IPv6), tetapi proses di dalam bekas mendengar pada IPv4 sahaja. Pada hos yang `localhost` memutuskan untuk `::1` dahulu, sambungan mendarat pada port IPv6 yang diterbitkan tanpa pendengar di belakangnya tetapan semula sambungan →.
 
-**Pembaikan:**
+**Betulkan:**
 
-1. **Diagnostik pantas:** Jalankan `curl -4 http://localhost:20128/v1/models`. Jika ia berfungsi dengan `-4` tetapi gagal tanpanya, anda mempunyai ketidakpadanan pengikatan IPv6.
-2. **Pembaikan kekal:** Ikat kepada IPv4 secara eksplisit dengan menggunakan `-p 127.0.0.1:20128:20128` dalam perintah `docker run` anda:
+1. **Diagnosis cepat:** Lari `curl -4 http://localhost:20128/v1/models`. Jika ia berfungsi dengan `-4` tetapi gagal tanpa, anda mempunyai ketidakpadanan ikatan IPv6.
+2. **Pembetulan kekal:** Ikat kepada IPv4 secara eksplisit dengan menggunakan `-p 127.0.0.1:20128:20128` dalam perintah `docker run` anda:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Ini memaksa pengikatan IPv4 dan turut mengelakkan proksi daripada didedahkan pada semua antara muka hos.
+
+   Ini memaksa IPv4 mengikat dan juga mengelak daripada mendedahkan proksi pada semua antara muka hos.
 
 ---
 
-### Alat CLI Dipaparkan sebagai Tidak Dipasang
+### Pertunjukan Alat CLI Tidak Dipasang
 
 1. Semak medan masa jalan: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. Untuk mod mudah alih: gunakan sasaran imej `runner-cli` (CLI terbina dalam)
-3. Untuk mod lekapan hos: tetapkan `CLI_EXTRA_PATHS` dan lekapkan direktori bin hos sebagai baca sahaja
-4. Jika `installed=true` dan `runnable=false`: perduaan ditemui tetapi gagal dalam pemeriksaan kesihatan
+2. Untuk mod mudah alih: gunakan `runner-cli` sasaran imej ( CLIs dibundel )
+3. Untuk mod lekap hos: tetapkan `CLI_EXTRA_PATHS` dan lekapkan direktori bin hos sebagai baca sahaja
+4. Jika `installed=true` dan `runnable=false`: binari ditemui tetapi gagal pemeriksaan kesihatan
 
 ### Pengesahan Masa Jalan Pantas
 
@@ -502,16 +509,16 @@ Jika penyedia berulang kali memasuki keadaan OPEN:
 
 ## Isu Transkripsi Audio
 
-### Ralat "Model tidak disokong"
+### Ralat "Model tidak disokong".
 
-- Gunakan ID model yang segmen pertamanya ialah penyedia yang anda mempunyai kelayakan untuknya (`openai/whisper-1`, `openrouter/deepgram/nova-3`). `deepgram/nova-3` sahaja memerlukan kunci Deepgram natif.
-- Pastikan penyedia disambungkan dalam **Papan Pemuka → Penyedia**
+- Gunakan id model yang segmen pertamanya ialah pembekal yang anda mempunyai bukti kelayakan (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), atau satu yang turut disenaraikan oleh pembekal lain yang berkaitan.
+- Sahkan pembekal disambungkan** Pembekal → papan pemuka**
 
-### Transkripsi mengembalikan hasil kosong atau gagal
+### Transkripsi kembali kosong atau gagal
 
 - Semak format audio yang disokong: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Pastikan saiz fail berada dalam had penyedia (biasanya < 25MB)
-- Semak kesahan kunci API penyedia dalam kad penyedia
+- Sahkan saiz fail berada dalam had pembekal (biasanya < 25MB)
+- Semak kesahihan kunci API pembekal dalam kad pembekal
 
 ---
 

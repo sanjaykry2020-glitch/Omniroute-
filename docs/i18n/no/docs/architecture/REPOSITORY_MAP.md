@@ -75,7 +75,7 @@ Alle sporede filer ved depotroten (`git ls-files | grep -v /`), gruppert etter f
 | Fil         | Hensikt                                                                                     |
 | ----------- | ------------------------------------------------------------------------------------------- |
 | `AGENTS.md` | Enkelt kilde til sannhet for hver AI assistent: konvensjoner, kvalitetsporter, harde regler |
-| `CLAUDE.md` | Claude-kodespesifikke deltaer; importerer `AGENTS.md`                                       |
+| `CLAUDE.md` | Claude Kodespesifikke deltaer; importerer `AGENTS.md`                                       |
 | `GEMINI.md` | Gemini-spesifikke deltaer; peker tilbake til `AGENTS.md`                                    |
 
 Nestede guider finnes også ved siden av koden de beskriver: `open-sse/services/AGENTS.md` og `src/lib/db/AGENTS.md`.
@@ -116,7 +116,7 @@ Nestede guider finnes også ved siden av koden de beskriver: `open-sse/services/
 | `eslint.complexity.config.mjs`            | Frittstående konfigurasjon med bare kjernen `complexity` + `max-lines-per-function` (brukes av tester)         |
 | `prettier.config.mjs` / `.prettierignore` | Prettier -regler og unntak                                                                                     |
 | `.editorconfig`                           | Redaktørstandarder (innrykk med to mellomrom)                                                                  |
-| `.markdownlint.json`                      | Rådgivende markdown lo (`npm run lint:md`)                                                                     |
+| `.markdownlint.json`                      | Rådgivende markdown lint (`npm run lint:md`), filer den hopper over i `.markdownlint-cli2.jsonc`               |
 | `.vale.ini`                               | Rådgivende prosa lo (`npm run lint:prose`), vokabular i `.vale/`                                               |
 
 ### Tester, evaluering og dekning
@@ -153,11 +153,11 @@ Nestede guider finnes også ved siden av koden de beskriver: `open-sse/services/
 | `.gitleaks.toml`                             | gitleaks hemmelige skanningsregler og godkjenningslister                         |
 | `.trivyignore`                               | Undertrykkelse av akseptert risiko for skanning av beholderbilde                 |
 | `.zizmor.yml`                                | zizmor GitHub Handlinger security-audit config                                   |
-| `socket.yml`                                 | Socket.dev app-konfigurasjon (sti ignorerer; ikke en CI -port)                   |
+| `socket.yml`                                 | Socket.dev-appkonfigurasjon (sti ignorerer; ikke en CI -port)                    |
 | `sonar-project.properties`                   | SonarQube/SonarCloud prosjekt konfig                                             |
 | `knip.json`                                  | Knip ubrukt files/exports/deps config (feeds `npm run check:dead-code`)          |
 | `.size-limit.json`                           | Budsjetter i buntstørrelse                                                       |
-| `.mergify.yml`                               | Slå sammen flette-kø konfig                                                      |
+| `.mergify.yml`                               | Slå sammen flette-kø-konfigurasjon                                               |
 | `.coderabbit.yaml`                           | CodeRabbit gjennomgå konfig                                                      |
 | `.cbmignore`                                 | Ignorer listen for codebase-memory-mcp-kodeindeksen                              |
 | `.gitignore` / `.gitattributes` / `.mailmap` | Ignorer regler, LF -linjeavslutninger for skript, kanoniske forfatteridentiteter |

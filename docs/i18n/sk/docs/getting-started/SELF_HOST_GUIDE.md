@@ -6,11 +6,13 @@
 
 > **TL;DR** — tri príkazy, jeden lokálny koncový bod, nulové mesačné poplatky. Žiadna fakturácia SaaS, žiadna izolácia viacerých nájomníkov, žiadny hostovaný skok na rýchle spracovanie. Vaše výzvy idú priamo poskytovateľovi, ktorého si vyberiete.
 
+<!-- -->
+
 > **Poznámka k verzii:** tento tok platí od** v3.8.51** na. Dva súbory, ktoré používa (`docker-compose.selfhost.yml` a `.env.selfhost.example`), nie sú vo verzii 3.8.50 ani v žiadnej staršej značke. Vo verzii 3.8.50 použite namiesto toho [tok `docker run` s jedným kontajnerom v príručke Docker](../guides/DOCKER_GUIDE.md#quick-run).
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env      # then edit the 2 lines marked "EDIT ME"
@@ -47,11 +49,11 @@ Nevyžaduje sa žiadny reťazec nástrojov na zostavovanie, žiadny uzol ani klo
 
 ## Krok 1 — Konfigurácia (1 min)
 
-Stiahnite si dva súbory vlastného hostiteľa do prázdneho adresára pripnutého k značke vydania a vytvorte si `.env` zo šablóny:
+Stiahnite si dva súbory vlastného hostiteľa do prázdneho adresára a vytvorte si `.env` zo šablóny. Pobočka `main` obsahuje najnovšie vydanie:
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env
@@ -84,7 +86,7 @@ Ostatné premenné (`DASHBOARD_PORT`, `API_PORT`, `LIVE_WS_PORT`, `OMNIROUTE_MEM
 docker compose -f docker-compose.selfhost.yml up -d
 ```
 
-Stiahne `cheaperinference/omniroute:latest` (multi-oblúkové AMD64 + ARM64, ~ 530 MB komprimované) a `redis:8.8.5-alpine`, spustí obe a pred spustením aplikácie čaká, kým bude Redis v poriadku.
+Stiahne `cheaperinference/omniroute:latest` (multi-oblúkové AMD64 + ARM64, ~ 530 MB komprimované) a `redis:8.8.6-alpine`, spustí obe a pred spustením aplikácie čaká, kým bude Redis v poriadku.
 
 ### Krok 3 — Overenie (30 s)
 
@@ -182,17 +184,23 @@ Pre TLS / doménu spustite Caddyho alebo Traefika vpredu a `APP_BIND_HOST` necha
 
 ## Dáta, zálohy a resety
 
-- **Dátový riad** : `./data` (naviazané na `/app/data`). Všetky SQLite DBs, migrácie, audit trail a zašifrované kľúče poskytovateľa sa nachádzajú tu.
+- **Údajový r** : `./data` (naviazané na `/app/data`). Všetky SQLite DBs, migrácie, audit trail a zašifrované kľúče poskytovateľa sa nachádzajú tu.
 - **Zálohy** : Automatické zálohovanie SQLite je predvolene zapnuté (`DISABLE_SQLITE_AUTO_BACKUP` nie je nastavené → je povolené). Pre manuálnu snímku:
+
   ```bash
   ./bin/snapshot-data.sh
   ```
+
   Obnoviť pomocou `./bin/restore-data.sh`.
+
 - **Obnovte heslo palubnej dosky** :
+
   ```bash
   docker exec -it omniroute node bin/reset-password.mjs
   ```
+
 - **Obnoviť zásady** (routing/failover/quota na výrobné nastavenia):
+
   ```bash
   docker exec -it omniroute node bin/restore-policies.sh
   ```
@@ -204,7 +212,7 @@ Pre TLS / doménu spustite Caddyho alebo Traefika vpredu a `APP_BIND_HOST` necha
 <details>
 <summary><code>cp: cannot stat '.env.selfhost.example': No such file or directory</code></summary>
 
-Súbory vlastného hostiteľa sa nenachádzajú vo vašom aktuálnom adresári. Najprv si ich stiahnite (pozri [krok 1](#step-1--configure-1-min) ); dodávajú sa od verzie 3.8.51, takže pripnuté značky URLs pre verziu 3.8.50 alebo staršiu neexistujú. Vo verzii 3.8.50 použite [tok `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
+Súbory vlastného hostiteľa sa nenachádzajú vo vašom aktuálnom adresári. Najprv si ich stiahnite (pozri [krok 1](#step-1--configure-1-min) ). Sú pre verziu 3.8.51 a novšiu. Vo verzii 3.8.50 použite [tok `docker run`](../guides/DOCKER_GUIDE.md#quick-run).
 </details>
 
 <details>
@@ -275,7 +283,7 @@ Pozrite si [dostupné profily DOCKER_GUIDE —](../guides/DOCKER_GUIDE.md#availa
 <details>
 <summary>Port 20128 sa už používa</summary>
 
-Nastavte `DASHBOARD_PORT`, `API_PORT`, `LIVE_WS_PORT` v `.env` na uvoľnenie portov a znova spustite `up -d`.
+Nastavte `DASHBOARD_PORT`, `API_PORT`, `LIVE_WS_PORT` v `.env` na voľné porty a znova spustite `up -d`.
 </details>
 
 ---

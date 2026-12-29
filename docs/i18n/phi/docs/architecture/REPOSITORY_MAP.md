@@ -116,7 +116,7 @@ Umiiral din ang mga nested na gabay sa tabi ng code na inilalarawan nila: `open-
 | `eslint.complexity.config.mjs`            | Standalone na config na may lamang core `complexity` + `max-lines-per-function` (ginagamit ng mga pagsubok) |
 | `prettier.config.mjs` / `.prettierignore` | mga tuntunin at pagbubukod Prettier                                                                         |
 | `.editorconfig`                           | Mga default ng editor (2-space indentation)                                                                 |
-| `.markdownlint.json`                      | Advisory markdown lint (`npm run lint:md`)                                                                  |
+| `.markdownlint.json`                      | Advisory markdown lint (`npm run lint:md`), mga file na nilalaktawan nito sa `.markdownlint-cli2.jsonc`     |
 | `.vale.ini`                               | Advisory prose lint (`npm run lint:prose`), bokabularyo sa `.vale/`                                         |
 
 ### Mga pagsubok, pagsusuri at saklaw
@@ -236,7 +236,7 @@ Humigit-kumulang 90 subfolder at humigit-kumulang 90 top-level na mga module. Pa
 | Database                      | `db/` — domain modules, `migrations/`, `adapters/`, `repositories/`, `migrationRunner/`                             | [`src/lib/db/AGENTS.md`](../../src/lib/db/AGENTS.md), [DATABASE_GUIDE.md](../ops/DATABASE_GUIDE.md)                                            |
 | Paggamit, quota at paggastos  | `usage/`, `quota/`, `spend/`                                                                                        | [QUOTA_SHARE.md](../routing/QUOTA_SHARE.md), [COST_TRACKING.md](../guides/COST_TRACKING.md)                                                    |
 | Mga provider at modelo        | `providers/`, `providerModels/`, `modelValidation/`, `catalog/`, `radar/`, `freeProxyProviders/`                    | [RADAR.md](../frameworks/RADAR.md), [MODEL-VALIDATION.md](../guides/MODEL-VALIDATION.md)                                                       |
-| OAuth at mga kredensyal       | `oauth/` (mga provider/, serbisyo/, utils/), `zed-oauth/`, `copilot/`, `cursor/`, `credentialHealth/`               | `resolvePublicCred()` (doc ng operator, hindi inihatid sa publiko)                                                                             |
+| OAuth at mga kredensyal       | `oauth/` (mga provider/, serbisyo/, utils/), `zed-oauth/`, `copilot/`, `cursor/`, `credentialHealth/`               | `resolvePublicCred()` (doc ng operator, hindi inihain sa publiko)                                                                              |
 | Kaligtasan at pamamahala      | `guardrails/`, `compliance/`, `pii/`, `security/`                                                                   | [GUARDRAILS.md](../security/GUARDRAILS.md), [COMPLIANCE.md](../security/COMPLIANCE.md)                                                         |
 | Mga tampok ng ahente          | `a2a/`, `acp/`, `cloudAgent/`, `memory/`, `skills/`, `agentSkills/`                                                 | [AGENT_PROTOCOLS_GUIDE.md](../frameworks/AGENT_PROTOCOLS_GUIDE.md), [MEMORY.md](../frameworks/MEMORY.md), [SKILLS.md](../frameworks/SKILLS.md) |
 | Mga plugin at serbisyo        | `plugins/`, `services/` (mga installer at superbisor ng naka-embed na serbisyo)                                     | [PLUGINS.md](../frameworks/PLUGINS.md), [EMBEDDED-SERVICES.md](../frameworks/EMBEDDED-SERVICES.md)                                             |
@@ -262,14 +262,14 @@ Mga nangungunang antas na module na dapat malaman:
 
 ### `src/lib/db/` — database
 
-| Daan                  | Layunin                                                                                                                                             |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `db/core.ts`          | `getDbInstance()` singleton (WAL journaling)                                                                                                        |
-| `db/migrations/`      | May numero, idempotent `.sql` migration (281 na file sa oras ng pagsulat; `check-migration-numbering.mjs` guards numbering)                         |
-| `db/migrationRunner/` | runner ng migration                                                                                                                                 |
-| `db/adapters/`        | SQLite driver adapters (better-sqlite3, node:sqlite, bun:sqlite, sql.js)                                                                            |
-| `db/repositories/`    | SQLite repository na mga pagpapatupad (combos, playground preset, routing config)                                                                   |
-| `db/<domain>.ts`      | Humigit-kumulang 213 na mga module ng domain (mga provider, combo, apiKeys, mga setting, paggamit, ...) palaging direktang ini-import — ang mga ito |
+| Daan                  | Layunin                                                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `db/core.ts`          | `getDbInstance()` singleton (WAL journaling)                                                                                         |
+| `db/migrations/`      | May numero, idempotent `.sql` migration (281 file sa oras ng pagsulat; `check-migration-numbering.mjs` guards numbering)             |
+| `db/migrationRunner/` | runner ng migration                                                                                                                  |
+| `db/adapters/`        | SQLite driver adapters (better-sqlite3, node:sqlite, bun:sqlite, sql.js)                                                             |
+| `db/repositories/`    | SQLite repository na mga pagpapatupad (combos, playground preset, routing config)                                                    |
+| `db/<domain>.ts`      | Humigit-kumulang 213 domain modules (provider, combo, apiKeys, mga setting, paggamit, …) — palaging direktang ini-import ang mga ito |
 
 ### `src/domain/`, `src/server/`, `src/shared/`
 
@@ -284,7 +284,7 @@ Mga nangungunang antas na module na dapat malaman:
 | `server/ws/`                                                   | Live na dashboard WebSocket server                                                                                                                             |
 | `shared/components/`                                           | Mga bahagi ng dashboard at adaptor sa `packages/ui-kit` — tingnan [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)                                                         |
 | `shared/constants/`                                            | Catalog ng provider (`providers.ts`), mga diskarte sa pagruruta, CLI tool, icon map, upstream header denylist, …                                               |
-| `shared/validation/`                                           | Zod schemas at mga katulong sa pagpapatunay                                                                                                                    |
+| `shared/validation/`                                           | Zod schema at mga katulong sa pagpapatunay                                                                                                                     |
 | `shared/utils/`                                                | Circuit breaker, API-key auth, fetch timeout, feature flag, …                                                                                                  |
 | `shared/middleware/`, `network/`, `services/`, `hooks/`        | Chat admission middleware, network helpers, client services, React hooks                                                                                       |
 

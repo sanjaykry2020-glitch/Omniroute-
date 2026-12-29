@@ -214,12 +214,15 @@ Avast 和AVG运行启发式方法，标记包含许多 HTTP 请求链接的plain
 **该怎么办：**
 
 1. **首先验证您的下载**（排除文件被篡改的情况）。每个版本都会发布`latest.yml`，其`sha512`字段（base64）涵盖`OmniRoute.Setup.<version>.exe`安装程序。在PowerShell中，从包含安装程序的文件夹中：
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    输出必须匹配`latest.yml` → `sha512`。如果没有，请删除该文件并仅从[GitHub发布页面](https://github.com/cheaper-inference/OmniRoute/releases)重新下载。
+
 2. **恢复+排除**—从隔离区恢复回滚的项目并添加`%LOCALAPPDATA%\Programs\OmniRoute`的排除项（Kaspersky →设置→威胁和排除项），然后重新安装。
 3. **报告误报**— <https://opentip.kaspersky.com/>。用户提交的FP报告真正加快了白名单的速度。
 
@@ -242,10 +245,12 @@ Avast 和AVG运行启发式方法，标记包含许多 HTTP 请求链接的plain
 **使固定：**
 
 1. 安装受支持的Node.js LTS版本（推荐： Node.js 24.x）：
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. 验证您的版本： `node --version`应在 24.x LTS行上显示`v24.0.0`或更新版本
 3. 重新安装OmniRoute: `npm install -g omniroute`
 4. 重新启动： `omniroute`
@@ -387,36 +392,38 @@ OmniRoute 会自动刷新令牌。如果问题仍然存在：
 
 ---
 
-## Docker 问题
+## Docker问题
 
 ### Docker IPv6 / 连接重置
 
 <a name="docker-ipv6"></a>
 
-**症状：** `curl http://localhost:20128/v1/models` 返回 `curl: (56) Recv failure: Connection reset by peer`。仪表板和无需身份验证的端点可以正常工作，但需要身份验证的端点会失败——这看起来像身份验证问题，但实际上并不是。
+**症状：** `curl http://localhost:20128/v1/models`返回`curl: (56) Recv failure: Connection reset by peer`。仪表板和未经身份验证的端点可以工作，但经过身份验证的端点失败—它看起来像身份验证问题，但事实并非如此。
 
-**原因：** `docker run -p 20128:20128` 会同时发布到 `0.0.0.0`（IPv4）和 `::`（IPv6），但容器内的进程仅监听 IPv4。在 `localhost` 优先解析为 `::1` 的主机上，连接会到达已发布的 IPv6 端口，但其后没有监听器 → 连接被重置。
+**原因：** `docker run -p 20128:20128`在`0.0.0.0` (IPv4) 和`::` (IPv6) 上发布，但容器内的进程仅侦听IPv4 。在`localhost`首先解析为`::1`主机上，连接到达IPv6发布的端口，后面没有侦听器→连接重置。
 
-**修复方法：**
+**使固定：**
 
-1. **快速诊断：** 运行 `curl -4 http://localhost:20128/v1/models`。如果添加 `-4` 后可以正常工作，而不添加时失败，则存在 IPv6 绑定不匹配的问题。
-2. **永久修复：** 在 `docker run` 命令中使用 `-p 127.0.0.1:20128:20128`，显式绑定到 IPv4：
+1. **Quick diagnostic:** Run `curl -4 http://localhost:20128/v1/models`. If it works with `-4` but fails without, you have an IPv6 bind mismatch.
+2. **永久修复：**通过在`docker run`命令中使用`-p 127.0.0.1:20128:20128`显式绑定到IPv4 ：
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   这会强制使用 IPv4 绑定，同时避免将代理暴露在主机的所有网络接口上。
+
+   这会强制IPv4绑定，并避免在所有主机接口上暴露代理。
 
 ---
 
-### CLI 工具显示未安装
+### CLI工具显示未安装
 
-1. 检查运行时字段：`curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. 对于便携模式：使用镜像目标 `runner-cli`（内置 CLI）
-3. 对于主机挂载模式：设置 `CLI_EXTRA_PATHS`，并以只读方式挂载主机的二进制文件目录
-4. 如果 `installed=true` 且 `runnable=false`：已找到二进制文件，但健康检查失败
+1. 检查运行时字段： `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. 对于便携式模式：使用图像目标`runner-cli` （捆绑CLIs）
+3. 对于主机挂载模式：设置`CLI_EXTRA_PATHS`并挂载主机bin目录为只读
+4. 如果`installed=true`和`runnable=false`：找到二进制文件但运行状况检查失败
 
-### 快速验证运行时
+### 快速运行时验证
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -494,16 +501,16 @@ curl http://localhost:20128/api/monitoring/health
 
 ## 音频转录问题
 
-### “不支持的模型”错误
+### “型号不受支持”错误
 
-- 使用首段为您已配置凭据的提供者的模型 ID（`openai/whisper-1`、`openrouter/deepgram/nova-3`）。直接使用 `deepgram/nova-3` 需要原生 Deepgram 密钥。
-- 确认提供者已在 **仪表板 → 提供者** 中连接
+- 使用模型 ID，其第一段是您拥有凭证的提供者（`openai/gpt-transcribe`、 `openrouter/deepgram/nova-3`），或者另一个连接的提供者也列出的提供者。
+- 验证提供者已连接**仪表板→提供者**
 
-### 转录结果为空或失败
+### 转录返回空或失败
 
-- 检查支持的音频格式：`mp3`、`wav`、`m4a`、`flac`、`ogg`、`webm`
-- 确认文件大小未超过提供者限制（通常 < 25MB）
-- 在提供者卡片中检查提供者 API 密钥是否有效
+- 检查支持的音频格式： `mp3`、 `wav`、 `m4a`、 `flac`、 `ogg`、 `webm`
+- 验证文件大小是否在提供者限制内（通常为< 25MB）
+- 检查提供者卡中的提供者API密钥有效性
 
 ---
 

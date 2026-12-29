@@ -93,7 +93,11 @@ Lokacin da ƙudurin ƙira ya ba da rahoton samfurin da ba a san shi ba, OmniRout
 
 > **Lokacin da `X-OmniRoute-Decision` ta ɓace:** buƙatun yawo wanda ba shi da amsa bayan 1 s (15 s ga wasu masu samar da hankali, da kuma lambar Claude akan `/v1/messages`) yana samun `200` sa da tsare-tsare kafin amsoshi na sama, don haka ba za a iya aika rubutun da ke bayyana hanyar ba. Hakanan ya shafi buƙatun da ba yawo wanda ke jira fiye da `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, wanda aka kashe ta tsohuwa. ana aika `X-OmniRoute-Version` a cikin duka biyun.
 
+<!-- -->
+
 > **Taswirar ƙoƙarin:** lokacin da OmniRoute ta saukar da `reasoning_effort` don maƙasudin Claude (`max` ko `xhigh` zuwa `high` akan abin ƙira ba tare da shi ba, `minimal` zuwa `none`, ma'ana babu tunani), amsa tana ɗaukar `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Kan kai ba ya nan lokacin da aka kiyaye ƙoƙarin kamar yadda aka tambaya.
+
+<!-- -->
 
 > Nginx bayanin kula: idan kun dogara da masu buga rubutu (misali `x_session_id`), kunna `underscores_in_headers on;`.
 
@@ -103,7 +107,7 @@ Karkashin matsin lamba na albarkatu, ƙofar yana zubar da buƙatun baya kuma bu�
 
 Don ingantacciyar buƙatar `POST /v1/messages` mai yawo da aka tura kai tsaye zuwa gidan yanar gizon Gemini, aika `Idempotency-Key` bayyananne da tsayayyen `x-claude-code-session-id`. Zaman Claude Code na yau da kullun ID a cikin `metadata.user_id` shima yana aiki. Maimaita duka masu ganowa, jikin buƙatu iri ɗaya da kowane umarnin matsawa don sake gwadawa. Aika sabon maɓalli don sabon juyawa da gangan.
 
-OmniRoute tana ba da cikakkiyar amsa kafin ta fitar da firam ɗin taronta Anthropic. Sake gwadawa a cikin saitin idempotency taga zai iya sake kunna firam iri ɗaya, kayan aiki IDs da dakatar da dalili tare da `X-OmniRoute-Idempotent: true` ba tare da wani ƙarni na ƙira ba. An keɓance rasidin cikin ƙwaƙwalwar zuwa maɓallin API mai inganci, zaman, samfuri da buƙatu, yana ɗaukar daƙiƙa biyar ta tsohuwa (har zuwa minti ɗaya), kuma yana da iyakar MiB 1 ga kowane amsa. Kowane tsari yana adana har zuwa amsoshi 64 na kwanan nan. Jimlar kasafin MiB 8 kuma ya ƙunshi tanadin aiki da rasidu da masu jiran aiki ke riƙe bayan tagar ta ƙare. Amsar da aka soke ko bata cika ba za a iya sake gwadawa. Lokacin da kasafin kuɗi ya cika, juyawa yana gudana kuma yana gudana akai-akai, amma OmniRoute ba ta adana rasit ɗin sa ba, don haka sake gwadawa yana haifar da sabuwar amsa. Amsa akan iyakar girman yana rufe tare da kuskure kafin a aika duk wani fitarwa na kayan aiki. Jirgin zai iya aika pings na kiyaye rai.
+OmniRoute tana ba da cikakkiyar amsa kafin ta fitar da firam ɗin taronta Anthropic. Sake gwadawa a cikin saitin idempotency taga zai iya sake kunna firam iri ɗaya, kayan aikin IDs da dakatar da dalili tare da `X-OmniRoute-Idempotent: true` ba tare da wani ƙarni na ƙira ba. An keɓance rasidin cikin ƙwaƙwalwar zuwa maɓallin API mai inganci, zaman, samfuri da buƙatu, yana ɗaukar daƙiƙa biyar ta tsohuwa (har zuwa minti ɗaya), kuma yana da iyakar MiB 1 ga kowane amsa. Kowane tsari yana adana har zuwa amsoshi 64 na kwanan nan. Jimlar kasafin MiB 8 kuma ya ƙunshi tanadin aiki da rasidu da masu jiran aiki ke riƙe bayan tagar ta ƙare. Amsar da aka soke ko bata cika ba za a iya sake gwadawa. Lokacin da kasafin kuɗi ya cika, juyawa yana gudana kuma yana gudana akai-akai, amma OmniRoute ba ta adana rasit ɗin sa ba, don haka sake gwadawa yana haifar da sabuwar amsa. Amsa akan iyakar girman yana rufe tare da kuskure kafin a aika duk wani fitarwa na kayan aiki. Jirgin zai iya aika pings na kiyaye rai.
 
 Wannan sake kunnawa ya shafi magudanan gidan yanar gizon Gemini kai tsaye. Babu log, babu cache, babu kantin sayar da kayayyaki, bin diddigin ci gaba da buƙatun rufe fuska-amsa-musu wuce gona da iri. Abokin ciniki har yanzu yana yanke shawarar wane kayan aiki ya kira don aiwatarwa.
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Inda zan sami id.** Bude shafin mai badawa a cikin dashboard (** Dashboard → Masu bayarwa → <provider>** ) kuma danna gunkin `xxxxxxxx…` id akan layin haɗin — yana kwafi cikakken haɗin id ɗin.
-- **Wanne buƙatun girmama shi.** Buƙatun samfuri ɗaya (`provider/model`) akan `/v1/chat/completions`, `/v1/messages` da `/v1/responses`. Combos suna watsi da taken: saka asusu a kowane mataki na haduwa ta hanyar haɗin matakin maimakon.
+- **Wanne buƙatun girmama shi.** Buƙatun samfuri ɗaya (`provider/model`) akan `/v1/chat/completions`, `/v1/messages` da `/v1/responses`. Combos suna watsi da taken: saka asusu a kowane mataki na haduwa ta hanyar haɗin matakin maimakon. `/v1/audio/transcriptions` kuma yana girmama shi don buƙatun samfuri ɗaya, sai dai cewa haɗin da aka haɗa a cikin sanyi ba ya sakin fil.
 - **Fin ɗin yana da tsauri, ba fifiko ba.** Ana amfani da haɗin da aka liƙa shi kaɗai. Rashin gazawa a cikin buƙatun yana yin rikodin sanyin asusun amma ya aikata** ba** juya zuwa asusun 'yan uwa na mai bayarwa iri ɗaya.
 - **Cooldown da kewayon saki fil.** Yayin da haɗin keɓaɓɓen ke yin sanyi, ƙididdige ƙididdigewa ko katange shi ta hanyar manufar keɓancewa, buƙatun daga baya suna komawa ga sauran hanyoyin haɗin mai samarwa, daidai kamar zirga-zirgar da ba a haɗa ba.
 - **Abubuwan da ba a sani ba ko nakasassu sun kasa.** ID ɗin da ba ya cikin tafkin mai samarwa (share, kashewa, ko mallakar wani mai badawa) ba ya barin asusu da ya cancanta, don haka buƙatar ta gaza maimakon yin tuƙi cikin shiru a wani wuri.
@@ -141,7 +145,11 @@ Tushen: `src/sse/handlers/chat.ts` (karanta kanun labarai), `src/sse/services/au
 
 > **Filayen buƙatun da aka sauke:** lokacin da 400/422 na sama ya ki amincewa da filayen buƙatun kuma OmniRoute ya sake gwadawa ba tare da su ba, amsa tana ɗauke da `X-OmniRoute-Dropped-Fields` tare da sunayen filin da aka jefar, waƙafi da aka jera (misali `seed, service_tier`; filayen saƙon karanta `messages.*.<name>`). Yana lissafin sunaye kawai, ba zai taɓa ƙima ba, kuma baya nan lokacin da ba a sauke komai ba. Amsoshi masu yawo da waɗanda ba masu yawo ba duk suna ɗauke da shi.
 
+<!-- -->
+
 > **Masu kai na telemetry mai tsada:** Amsoshin nasarar da ba su gudana ba suma suna ɗauke da saitin telemetry `X-OmniRoute-*` — `X-OmniRoute-Response-Cost` (USD, ƙayyadaddun adadi 10; `0.0000000000` don free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit`, da `X-OmniRoute-Fallback-Attempts` (sai lokacin > 0), da `X-OmniRoute-Request-Id` da `X-OmniRoute-Version`. Ana fitar da waɗannan ta hanyar kammala taɗi, `/v1/responses`, `/v1/messages`,** da kuma ƙarshen kafofin watsa labarai** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations`, da `/v1/moderations` (kullum farashin `0`). Ana ƙididdige kuɗin watsa labarai ta kowane hali (kowane-hoto, kowane ɗaki ɗaya, kowane hali, kowane rukunin bincike) lokacin da farashin ke samuwa, in ba haka ba `0` (fail-bude).
+
+<!-- -->
 
 > **Ƙididdigar ƙididdigar farashi:** akan cache HIT (`X-OmniRoute-Cache-Hit: true`) ba a yi kira na sama ba, don `X-OmniRoute-Response-Cost` shine `0.0000000000` (da** karuwa** kudin hidimar bugawa). An bayar da rahoton farashin original/would-have-been daban a cikin `X-OmniRoute-Cost-Saved`. Masu amfani da lissafin kuɗi ya kamata su tara `X-OmniRoute-Response-Cost` (buga ba komai); Analytics na cache na iya tara `X-OmniRoute-Cost-Saved`.
 
@@ -742,7 +750,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Maimaita nodes na mai bada:** `POST /v1/rerank` kuma yana hanyoyi zuwa nodes masu dacewa na OpenAI (oMLX, vLLM, Infinity, TEI a bayan ƙofa,…) da ake magana da shi azaman `<node-prefix>/<model>`. Nodes na madogara (`localhost`, `127.0.0.1`, `172.16.0.0/12`) koyaushe suna cancanta, haka ma sunayen masu masaukin baki da mai aiki ya lissafa a cikin `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (misali sunan sabis na Docker/Compose kamar `http://reranker:8080/v1`; waɗannan ana kiran su kai tsaye, ba ta hanyar `HTTP(S)_PROXY` ko wakili na haɗin gwiwa ba). Nodes akan kowane mai masaukin — akwatin LAN ko Tailscale peer — sun cancanci kawai lokacin da ma'aikaci ya ba da damar alamar fasalin `RERANK_REMOTE_PROVIDER_NODES`** kuma** Tushen kumburin URL ya wuce manufofin URL mai bayarwa (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Matsayin rerank na injin ƙwaƙwalwar ajiyar yana kiran wannan hanya akan madauki, don haka ƙa'idar iri ɗaya ce ke sarrafa `rerankProviderModel` a cikin saitunan ƙwaƙwalwar ajiya.
 >
-> **Siffofin uwar garken gida:** Ana kiran kumburin a `<base>/v1/rerank` kuma, akan 404, a `<base>/rerank` (Infinity, TEI). Jikin da ke sama yana ɗauke da haruffan Cohere/OpenAI (`documents`, `return_documents`) da kuma harafin TEI (`texts`, `return_text`), kuma amsawar sama ta daidaita zuwa ambulaf ɗin Cohere : TEI bare `[{index, score, text}]`, `{results: [{index, score}]}` daga bakin ƙofa, da salon Voyage `{data: [...]}` duk suna dawowa ga abokin ciniki kamar yadda `{results: [{index, relevance_score, document?}]}` da `top_n`.
+> **Siffofin uwar garken gida:** Ana kiran kumburin a `<base>/v1/rerank` kuma, akan 404, a `<base>/rerank` (Infinity, TEI). Tushen URL wanda tafarkinsa ya riga ya ƙare a cikin `/rerank` ko `/reranks` ana kiransa as-is — appending `/v1/rerank` can zai samar da hanya mai ninki biyu (`…/v1/reranks/v1/rerank`) wanda 404s. Jikin da ke sama yana ɗauke da haruffan Cohere/OpenAI (`documents`, `return_documents`) da kuma harafin TEI (`texts`, `return_text`), kuma martanin da ke sama ya daidaita zuwa ambulaf ɗin Cohere : TEI bare `[{index, score, text}]`, `{results: [{index, score}]}` daga bakin ƙofa , da irin Voyage-style `{data: [...]}` duk suna dawowa zuwa ga abokin ciniki ta hanyar `{results: [{index, relevance_score, document?}]}` `top_n`
+
+<!-- -->
 
 > **Gano kumburin mai bayarwa:** samfura akan kumburin mai dacewa na OpenAI suna bayyana a cikin `GET /v1/models` ƙarƙashin maƙalar node. Layukan da ba su ɗauke da metadata na ƙarshe ba (na al'ada don jerin `/v1/models` na gida) sun gaji `apiType` na kumburi, don haka ƙirar kumburin `embeddings` sune `type: "embedding"` kuma ƙirar node na `rerank` sune `type: "rerank"` maimakon yin taɗi; `supportedEndpoints` bayyananne akan jeren da aka daidaita ko da hannu har yanzu yana ɗaukar fifiko.
 
@@ -770,7 +780,7 @@ A kan `/v1/decisions` jerin izinin ƙira na maɓallin API, nau'in ƙarshen `deci
 
 ### Fage da Amsoshi masu dagewa
 
-Yanayin dagewa yana bawa samfurin goyan baya damar ci gaba da tunani akan buƙatun Amsa guda ɗaya har zuwa awanni 24. An kashe sai dai idan buƙatar ta nemi shi, kuma yana iya haɓaka amfani. Yana aiki akan haɗin `openai` kuma akan [mai bada sabar app-Codex](../guides/CODEX-APP-SERVER-PROVIDER.md#persistent-mode).
+Yanayin dagewa yana bawa samfurin tallafi damar ci gaba da tunani akan buƙatun Amsa guda ɗaya har zuwa awanni 24. An kashe sai dai idan buƙatar ta nemi shi, kuma yana iya haɓaka amfani. Yana aiki akan haɗin `openai` kuma akan [mai bada sabar app-Codex](../guides/CODEX-APP-SERVER-PROVIDER.md#persistent-mode).
 
 ```bash
 POST /v1/responses {
@@ -781,7 +791,7 @@ POST /v1/responses {
 }
 ```
 
-Don haɗin OpenAI, OmniRoute yana juya `persistent_mode: true` zuwa `reasoning.experimental.persistent.deadline: "24h"` kuma yana ƙara kayan aikin `clock` lokacin da ya ɓace. Hakanan zaka iya aika `reasoning.experimental.persistent` da kanka. `"24h"` shine kawai ranar ƙarshe da aka karɓa. `reasoning.effort: "persistent"` yana aiki akan uwar garken app- Codex kawai. Madaidaicin `reasoning.effort`, `truncation` ko `conversation` a cikin buƙatun iri ɗaya yana dawo da 400, haka ma mai badawa wanda baya goyan bayan yanayin.
+Don haɗin OpenAI, OmniRoute yana juya `persistent_mode: true` zuwa `reasoning.experimental.persistent.deadline: "24h"` kuma yana ƙara kayan aikin `clock` lokacin da ya ɓace. Hakanan zaka iya aika `reasoning.experimental.persistent` da kanka. `"24h"` shine kawai ranar ƙarshe da aka karɓa. `reasoning.effort: "persistent"` yana aiki akan uwar garken app- Codex kawai. Tsayayyen `reasoning.effort`, `truncation` ko `conversation` a cikin buƙatun iri ɗaya yana dawo da 400, haka ma mai bada da baya goyan bayan yanayin.
 
 Don bin amsa ta id ɗinsa, ƙirƙira shi da `background: true` kuma ba tare da yawo ba. Akan Codex app-uwar garken wannan kuma yana buƙatar Yanayin dagewa. Ba a bin diddigin martanin da aka watsa, don haka waɗannan hanyoyin sun dawo musu da 404. A kan OpenAI, yi amfani da haɗi tare da tsoho tushen URL da samfurin katalogi wanda ke goyan bayan Amsoshi API: buƙatun da OmniRoute ya aika ta Ƙarshen Taɗi ya rasa `background` kuma ya ƙare a cikin ainihin kiran.
 
@@ -1592,63 +1602,41 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Rubuta fayilolin sauti ta amfani da kowane mai samar da STT da aka tsara. Sashin farko na hanyar
-yana zaɓar mai samarwa na asali (`openai/…`, `deepgram/…`). Ƙofofin da ke sake fitar da samfurin
-wani mai sayarwa suna amfani da ingantaccen id
-(`openrouter/deepgram/nova-3`).
+Kwafi fayilolin mai jiwuwa ta amfani da kowane mai bada STT da aka saita. Bangare na farko yana zaɓar mai ba da gida (`openai/…`, `deepgram/…`). Ƙofofin da ke sake fitar da samfurin wani mai siyarwa suna amfani da ingantaccen id (`openrouter/deepgram/nova-3`).
 
-Zaɓi **Codex Transcribe (OAuth)** a shafin **Speech to Text**, ko aika
-`model=cx/transcribe` (`codex/transcribe` ma yana aiki). OmniRoute yana sake amfani da haɗin
-Codex OAuth da ke akwai, sannan ya aika rikodin zuwa wurin ƙarshen rubutun cikin gida na ChatGPT.
+Zaɓi**Codex (OAuth)** a cikin** Magana zuwa Rubutu** tab, ko aika `model=cx/transcribe` (`codex/transcribe` shima yana aiki). OmniRoute yana sake yin amfani da haɗin Codex OAuth da ke wanzu kuma yana aika rikodi zuwa ƙarshen rubutun ChatGPT na ciki.
 
-> **Wurin ƙarshen da ba na hukuma ba.** Wannan ba OpenAI API ne da aka rubuta a takardu ba. Ana aika sautin zuwa
-> OpenAI ƙarƙashin asusun Codex OAuth (ta hanyar wakilin haɗin da aka tsara), kuma
-> wurin ƙarshen na iya canzawa ko daina aiki ba tare da sanarwa ba. Ana kunna shi ne kawai ta samfurin:
-> `cx/transcribe` ba a taɓa zaɓarsa ta atomatik ba. Yi amfani da shi kawai don sautin da kake da izinin
-> aikawa zuwa OpenAI.
+> **Ƙarshen ƙarshe mara izini.** Wannan ba a rubuce ba ne OpenAI API. Ana aika sautin zuwa OpenAI a ƙarƙashin asusun Codex OAuth (ta hanyar haɗin haɗin da aka saita), kuma ƙarshen ƙarshen zai iya canzawa ko dakatar da aiki ba tare da sanarwa ba. Ana shigar da shi ta samfuri kawai: `cx/transcribe` ba a taɓa zaɓa ta atomatik ba. Yi amfani da shi kawai don sautin da aka ba ku izini don aikawa zuwa OpenAI.
 
-Wannan samfurin yana karɓar `file` na multipart mai girman har zuwa 25 MiB da tsawon daƙiƙa 120. Zaɓin
-`response_format` na zaɓi shi ne `json` (na tsohuwa, tare da filin `text`) ko `text`. Harshe,
-umarnin jagora, tambarin lokaci, da tsarin taken bidiyo ba su da tallafi. FFmpeg yana maida
-sautin a gida zuwa mono 16 kHz PCM16 WAV. Dole ne FFmpeg ya kasance a kan `PATH`: hoton Docker na tsohuwa
-ba ya ƙunsa, saboda haka gina shi da `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`.
-Idan babu FFmpeg, buƙatar za ta gaza da 503.
+Wannan ƙirar tana karɓar `file` da yawa har zuwa 25 MiB da 120 seconds. `response_format` na zaɓi shine `json` (tsoho, tare da filin `text` ) ko `text`. Harshe, faɗakarwa, tambarin lokaci, da tsarin rubutu ba su da tallafi. FFmpeg yana canza sautin a gida zuwa mono 16 kHz PCM16 WAV. FFmpeg dole ne ya kasance akan `PATH`: tsohon hoton Docker bai haɗa da shi ba, don haka gina da `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Ba tare da FFmpeg ba buƙatun ya gaza tare da 503.
 
-**Buƙata:**
+**nema:**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-**Amsa:**
+**Martani:**
 
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Misalan ids na samfurai:** `openai/whisper-1` (yana buƙatar maɓallin OpenAI),
-`openrouter/deepgram/nova-3` (yana buƙatar maɓallin OpenRouter),
-`deepgram/nova-3` (yana buƙatar maɓallin Deepgram na asali). Buƙatar
-`deepgram/nova-3` kai tsaye ba ta amfani da OpenRouter.
+**Misali ids:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Prefix yana zaɓar mai bayarwa. Lokacin da mai ba da sabis ɗin ba shi da maɓalli, buƙatar ta je wurin mai ba da haɗin kai na farko wanda ke jera samfurin iri ɗaya kuma maɓallin API ku baya toshewa, don haka `deepgram/nova-3` yana wucewa ta OpenRouter idan kawai OpenRouter yana da maɓalli. Sauti don mai ba da sabis na al'ada yana zama tare da mai bayarwa.
 
-**Tsarukan da ake tallafawa:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
+**Siffofin tallafi:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** rubutun fayil ta hanyar Gemini Live
-WebSocket (yana buƙatar maɓallin Gemini API). Ana maida abin da aka loda zuwa 16 kHz mono PCM ta `ffmpeg`
-(dole ne ya kasance a kan `PATH`, sai dai idan fayil ɗin ya riga ya kasance 16 kHz mono PCM WAV), ana
-watsa shi zuwa zaman, sannan a dawo da rubutun da aka kammala a matsayin `{ "text": "..." }`. Filayen
-`language` da `prompt` na zaɓi ana tura su gaba. Iyakoki: abubuwan da aka loda sama da 25 MiB ko
-sautin da aka warware wanda ya fi tsawon mintuna 10 suna amsa da `413`; idan maida fayil ɗin ya ɗauki
-fiye da daƙiƙa 60, ana kashe shi kuma a amsa da `504`. Ana aika maɓallin API a cikin taken
-`x-goog-api-key` kawai, ba a taɓa saka shi a cikin URL na WebSocket ba.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** yi amfani da tsarin `json` tare da `gpt-transcribe`. Yana ɗaukar filayen `languages[]` da `keywords[]` maimaitawa; ana gabatar da `language` guda kamar `languages[]`. Don tambarin lokaci, `verbose_json`, `srt` ko `vtt`, yi amfani da `whisper-1`, wanda OpenAI ke rufe ranar 2027-02-26 tare da `/v1/audio/translations`.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** fassarar yanayin fayil akan Gemini Live WebSocket (yana buƙatar API Gemini. Ana jujjuya abubuwan zuwa 16 kHz mono PCM tare da `ffmpeg` (dole ne ya kasance akan `PATH`, sai dai idan fayil ɗin ya riga ya kasance 16 kHz mono PCM WAV), zazzagewa zuwa zaman kuma ana mayar da rubutun da aka kammala azaman `{ "text": "..." }`. Ana tura filayen `language` da `prompt` na zaɓi. Iyaka: loda sama da 25 MiB ko faifan sauti fiye da mintuna 10 amsa `413`; an kashe jujjuyawar da tayi fiye da 60 s kuma tana amsa `504`. Ana aika maɓallin API a cikin taken `x-goog-api-key` kawai, ba a cikin WebSocket URL.
+
+---
 
 ## Ollama Daidaituwa
 
@@ -1747,6 +1735,8 @@ Content-Type: application/json
 ```
 
 > **Bayanan tsare-tsare** (`setBudgetSchema`): ana buƙatar `apiKeyId` ; aƙalla ɗaya daga cikin `dailyLimitUsd`, `weeklyLimitUsd`, ko `monthlyLimitUsd` dole ne ya fi sifili. Filayen zaɓi: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Siffar `{keyId, limit, period}` na gado tana komawa `400 Bad Request`.
+
+<!-- -->
 
 > Kowane iyaka sama da sifili ana aiwatar da shi akan nasa lokacin (ranar, satin da ya fara Litinin, watan kalanda; UTC, canja shi ta hanyar `resetTime`). `resetInterval` yana zaɓar lokacin da taƙaitaccen rahoto da rahoton gargadi a kai. Wata tsohuwar doka har yanzu tana aiki a saman: lokacin da `resetInterval` ya kasance `weekly` ko `monthly` kuma iyakar lokacin zero, ana kuma duba `dailyLimitUsd` akan duk lokacin da aka kashe. Buƙatun da aka ƙi `Retry-After` shine sake saita iyaka wanda ya ƙi shi; lokacin da dama suka yi, na baya-bayan nan.
 
@@ -2271,40 +2261,42 @@ Sarrafa semantic cache da reasoning cache.
 
 ---
 
-## Tsarin Memory
+## Tsarin ƙwaƙwalwa
 
-Sarrafa memory mai ɗorewa (FTS5 + vector embeddings).
+Sarrafa ƙwaƙƙwaran ƙwaƙwalwar ajiya (FTS5 + vector sakawa).
 
-| Method | Path               | Description                                                                  |
-| ------ | ------------------ | ---------------------------------------------------------------------------- |
-| GET    | `/api/memory`      | Jera shigarwar memory (tacewa ta scope, type, search query)                  |
-| POST   | `/api/memory`      | Ƙirƙiri sabuwar shigarwar memory — body: `{scope, type, content, metadata?}` |
-| GET    | `/api/memory/[id]` | Samu takamaiman shigarwar memory                                             |
-| PUT    | `/api/memory/[id]` | Sabunta shigarwar memory                                                     |
-| DELETE | `/api/memory/[id]` | Goge shigarwar memory                                                        |
-| GET    | `/api/memory?q=`   | Bincika memory (FTS5 + vector) — ana haɗa ƙididdiga a cikin amsa ɗaya        |
+| Hanya  | Hanya              | Bayani                                                                               |
+| ------ | ------------------ | ------------------------------------------------------------------------------------ |
+| GET    | `/api/memory`      | Lissafin shigarwar ƙwaƙwalwar ajiya (tace ta iyaka, nau'in, tambayar nema)           |
+| POST   | `/api/memory`      | Ƙirƙiri sabon shigarwar ƙwaƙwalwar ajiya — jiki: `{scope, type, content, metadata?}` |
+| GET    | `/api/memory/[id]` | Sami takamaiman shigarwar ƙwaƙwalwar ajiya                                           |
+| PUT    | `/api/memory/[id]` | Sabunta shigarwar ƙwaƙwalwar ajiya                                                   |
+| DELETE | `/api/memory/[id]` | Share shigarwar ƙwaƙwalwar ajiya                                                     |
+| GET    | `/api/memory?q=`   | Ƙwaƙwalwar bincike (FTS5 + vector) ƙididdigan — an haɗa su cikin amsa iri ɗaya       |
 
-**Auth:** Yana buƙatar zaman gudanarwa ko maɓallin API mai iyakar gudanarwa.
+**Gaskiya:** Yana buƙatar zaman gudanarwa ko maɓallin API -mai iyaka.
 
 ---
 
-## Webhooks
+<a id="webhooks-1"></a>
 
-Sarrafa rajistar webhook don abubuwan da ke faruwa.
+## Biyan kuɗi na Webhook da bayarwa
 
-| Method | Path                            | Description                                                          |
-| ------ | ------------------------------- | -------------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | Jera dukkan rajistar webhook                                         |
-| POST   | `/api/webhooks`                 | Ƙirƙiri rajistar webhook — body: `{url, events[], secret?, active?}` |
-| GET    | `/api/webhooks/[id]`            | Samu takamaiman rajistar webhook                                     |
-| PUT    | `/api/webhooks/[id]`            | Sabunta rajistar webhook                                             |
-| DELETE | `/api/webhooks/[id]`            | Goge rajistar webhook                                                |
-| GET    | `/api/webhooks/[id]/deliveries` | Jera tarihin isarwa na webhook (rahoton nasara/rashin nasara)        |
-| POST   | `/api/webhooks/[id]/test`       | Aika abin da ya faru na gwaji zuwa webhook                           |
+Sarrafa biyan kuɗin yanar gizo don abubuwan da suka faru.
 
-**Auth:** Yana buƙatar zaman gudanarwa.
+| Hanya  | Hanya                           | Bayani                                                                      |
+| ------ | ------------------------------- | --------------------------------------------------------------------------- |
+| GET    | `/api/webhooks`                 | Jera duk rajistan shiga yanar gizo                                          |
+| POST   | `/api/webhooks`                 | Ƙirƙirar biyan kuɗin yanar gizo — jiki: `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | Sami takamaiman biyan kuɗin gidan yanar gizo                                |
+| PUT    | `/api/webhooks/[id]`            | Sabunta biyan kuɗin yanar gizo                                              |
+| DELETE | `/api/webhooks/[id]`            | Share rajistan shiga yanar gizo                                             |
+| GET    | `/api/webhooks/[id]/deliveries` | Jerin tarihin isarwa don ƙugiya ta yanar gizo (success/failure log)         |
+| POST   | `/api/webhooks/[id]/test`       | Aika taron gwaji zuwa ƙugiya                                                |
 
-Duba [Tsarin Webhooks](../frameworks/WEBHOOKS.md) don cikakkun nau’ikan abubuwan da ke faruwa.
+**Gaskiya:** Yana buƙatar zaman gudanarwa.
+
+Duba [Tsarin Yanar Gizo](../frameworks/WEBHOOKS.md) don cikakkun nau'ikan taron.
 
 ---
 

@@ -111,8 +111,8 @@ quality-gate, quality-extended) ומשאיר את שערי הבדיקה המהי
   - בליטות `package.json`, `electron/package.json`
   - מחדש `CHANGELOG.md` מ-git commits מאז התג האחרון
   - מעדכן את תגי README.md
-- [ ] סקור באופן ידני CHANGELOG.md ונקה הודעות commit במידת הצורך
-- [ ] ודא שקטע הסמר האחרון ב- `CHANGELOG.md` שווה ל- `package.json`
+- [ ] בדוק באופן ידני CHANGELOG.md ונקה הודעות commit במידת הצורך
+- [ ] ודא שהסעיף האחרון ב- `CHANGELOG.md` שווה ל- `package.json`
 - [ ] שמור `## [Unreleased]` כקטע יומן השינויים הראשון לעבודה הקרובה
 - [ ] עדכון `docs/openapi.yaml` → `info.version` חייב להיות שווה לגרסת `package.json`
 
@@ -145,7 +145,7 @@ quality-gate, quality-extended) ומשאיר את שערי הבדיקה המהי
 
 - **התחייבות מראש:** `npx lint-staged + node scripts/check/check-docs-sync.mjs + npm run check:any-budget:t11`
 - **דחיפה מראש:** שערים דטרמיניסטיים מהירים — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (הופעל 2026-06-13). מוציא בכוונה `test:unit` (איטי; מכוסה בעבודת CI `test-unit` ).
-  - הפעל `npm run test:unit` באופן ידני לפני דחיפת ענפי שחרור.
+  - הפעל `npm run test:unit` ידנית לפני דחיפת ענפי שחרור.
 
 אם הוק נכשל: תקן את הבעיה הבסיסית, אל תעקוף עם `--no-verify`.
 
@@ -162,7 +162,7 @@ quality-gate, quality-extended) ומשאיר את שערי הבדיקה המהי
 ### תיעוד
 
 - [ ] אישורי `npm run check:docs-sync` (הפעלה אוטומטית על ידי התחייבות מראש)
-- [ ] `npm run check:docs-all` עובר. ה- `check:deprecated-versions` המייעצי שלו מסמן גרסאות המיוחסות במפורש ל- OmniRoute (3.6.x ומעלה) ומתעלם מתאריכים.
+- [ ] `npm run check:docs-all` עובר. `check:deprecated-versions` המייעצת שלו מסמן גרסאות המיוחסות במפורש ל- OmniRoute (3.6.x ומעלה) ומתעלם מתאריכים.
 - [ ] `npm run check:env-doc-sync` exits 0 — code ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env חוזה שלם
 - [ ] `npm run check:doc-links` יוצא מ-0 — ללא אזכורים פנימיים שבורים לאחר ארגון מחדש
 - [ ] `docs/architecture/ARCHITECTURE.md` נבדק עבור storage/runtime drift
@@ -170,7 +170,7 @@ quality-gate, quality-extended) ומשאיר את שערי הבדיקה המהי
 - [ ] אם `.env.example` השתנה: `docs/reference/ENVIRONMENT.md` עודכן
 - [ ] אם לתכונה חדשה יש UI: `docs/guides/USER_GUIDE.md` מזכיר אותה
 - [ ] אם לתכונה חדשה יש API: `docs/reference/API_REFERENCE.md` + `docs/openapi.yaml` עודכן
-- [ ] אם תכונה חדשה היא מודול: קיים `docs/<MODULE>.md` ייעודי
+- [ ] אם תכונה חדשה היא מודול: `docs/<MODULE>.md` ייעודי קיים
 - [ ] אם שובר שינוי: `docs/guides/TROUBLESHOOTING.md` יש הערת הגירה
 
 ### i18n
@@ -216,9 +216,9 @@ quality-gate, quality-extended) ומשאיר את שערי הבדיקה המהי
 
 המאגר משתמש בשלוש ספריות פלט נפרדות — אף פעם לא מערבבים ביניהן:
 
-| מַדרִיך   | מַטָרָה                                                     | במעקב?        |
+| מַדרִיך     | מַטָרָה                                                        | במעקב?        |
 | --------- | ----------------------------------------------------------- | ------------- |
-| `src/`    | מקור יישום (TypeScript / TSX)                               | כֵּן          |
+| `src/`    | מקור יישום (TypeScript / TSX)                               | כֵּן            |
 | `.build/` | בניית תוצרי ביניים — `next build` (`distDir`)               | לא (בגייגנור) |
 | `dist/`   | חבילת npm — הניתן למשלוח מורכבת על ידי `assembleStandalone` | לא (בגייגנור) |
 
@@ -251,6 +251,7 @@ npm run build:release
   - פותח GitHub Release עם גוף השינויים
   - מצרף מתקיני Electron (אם בנויים)
 - [ ] או ידנית:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

@@ -93,7 +93,11 @@ När modellupplösning rapporterar en okänd modell, returnerar OmniRoute HTTP `
 
 > **När `X-OmniRoute-Decision` saknas:** en streamingbegäran som inte har något svar efter 1 s (15 s för vissa långsammare leverantörer, och för Claude kod på `/v1/messages`) får sina `200` och keepalive-ramar innan uppströms svarar, så rubrikerna som beskriver rutten kan inte längre skickas. Detsamma gäller för en icke-strömmande begäran som väntar längre än `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, som är avstängd som standard. `X-OmniRoute-Version` skickas i båda fallen.
 
-> **Omplanering av ansträngning:** när OmniRoute sänker en `reasoning_effort` för ett Claude mål (`max` eller `xhigh` till `high` på en modell utan det, `minimal` till `none`, vilket betyder inget tänkande), bär svaret `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Rubriken saknas när ansträngningen hålls som efterfrågad.
+<!-- -->
+
+> **Insats omkarta:** när OmniRoute sänker en `reasoning_effort` för ett Claude mål (`max` eller `xhigh` till `high` på en modell utan det, `minimal` till `none`, vilket betyder inget tänkande), bär svaret `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Rubriken saknas när ansträngningen hålls som efterfrågad.
+
+<!-- -->
 
 > Nginx-notering: om du förlitar dig på understrecksrubriker (till exempel `x_session_id`), aktivera `underscores_in_headers on;`.
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Var hittar man id.** Öppna leverantörssidan i instrumentpanelen (** Instrumentpanel → leverantörer → <provider>** ) och klicka på `xxxxxxxx…` -id-chippet på en anslutningsrad — det kopierar hela anslutnings-id.
-- **Vilka önskemål hedrar det.** Enkelmodellförfrågningar (`provider/model`) på `/v1/chat/completions`, `/v1/messages` och `/v1/responses`. Combos ignorerar rubriken: fäst ett konto per kombinationssteg genom stegets egen anslutning istället.
+- **Vilka önskemål hedrar det.** Enkelmodellförfrågningar (`provider/model`) på `/v1/chat/completions`, `/v1/messages` och `/v1/responses`. Combos ignorerar rubriken: fäst ett konto per kombinationssteg genom stegets egen anslutning istället. `/v1/audio/transcriptions` hedrar det också för begäranden av en modell, förutom att en stiftad anslutning i nedkylning inte släpper stiftet.
 - **Nålen är strikt, inte en preferens.** Den stiftade anslutningen används uteslutande. Ett fel i begäran registrerar kontots nedkylning men gör det** inte** rotera till ett syskonkonto hos samma leverantör.
 - **Cooldown och kvot släpper stiftet.** Medan den fästa anslutningen kyls ner, kvoten förbrukas eller blockeras av en kvotpolicy, faller senare förfrågningar tillbaka till leverantörens andra anslutningar, precis som opålad trafik.
 - **Okända eller inaktiverade ID misslyckas.** Ett id som inte finns i leverantörens aktiva pool (raderad, inaktiverad eller tillhör en annan leverantör) lämnar inget kvalificerat konto, så begäran misslyckas istället för att tyst dirigera någon annanstans.
@@ -141,7 +145,11 @@ Källa: `src/sse/handlers/chat.ts` (header read), `src/sse/services/auth.ts` och
 
 > **Bortfallna begärandefält:** när en uppströms 400/422 avvisar begärandefält och OmniRoute försöker igen utan dem, bär svaret `X-OmniRoute-Dropped-Fields` med de släppta fältnamnen, kommaseparerade och sorterade (till exempel `seed, service_tier`; per-meddelandefält läses `messages.*.<name>`). Den listar bara namn, aldrig värden, och saknas när ingenting tappades. Strömmande och icke-strömmande svar bär det båda.
 
+<!-- -->
+
 > **Cost telemetry headers:** non-streaming success responses also carry the `X-OmniRoute-*` cost-telemetry set — `X-OmniRoute-Response-Cost` (USD, fixed 10 decimals; `0.0000000000` for free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit`, and `X-OmniRoute-Fallback-Attempts` (only when > 0), plus `X-OmniRoute-Request-Id` and `X-OmniRoute-Version`. These are emitted by chat completions, `/v1/responses`, `/v1/messages`, **and the media endpoints** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations`, and `/v1/moderations` (always cost `0`). Media cost is computed per modality (per-image, per-second, per-character, per search-unit) when pricing is available, otherwise `0` (fail-open).
+
+<!-- -->
 
 > **Cache-hit kostnad semantik:** på en semantisk cache HIT (`X-OmniRoute-Cache-Hit: true`) görs inget uppströmsanrop, så `X-OmniRoute-Response-Cost` är `0.0000000000` (den** inkrementell** kostnaden för att servera träffen). original/would-have-been kostnaden redovisas separat i `X-OmniRoute-Cost-Saved`. Fakturerande konsumenter bör summera `X-OmniRoute-Response-Cost` (träffar kostar ingenting); cacheanalys kan aggregera `X-OmniRoute-Cost-Saved`.
 
@@ -749,7 +757,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Rangordna om leverantörsnoder:** `POST /v1/rerank` dirigerar också till OpenAI-kompatibla leverantörsnoder (oMLX, vLLM, Infinity, TEI bakom en gateway, …) adresserade som `<node-prefix>/<model>`. Loopback-noder (`localhost`, `127.0.0.1`, `172.16.0.0/12`) är alltid berättigade, och det är även värdnamn som operatören listar i `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (t.ex. ett Docker/Compose tjänstnamn som `http://reranker:8080/v1`; dessa anropas direkt, aldrig via `HTTP(S)_PROXY` eller en anslutnings fästa proxy). Noder på någon annan värd — a LAN box eller Tailscale peer — är endast kvalificerade när operatören aktiverar `RERANK_REMOTE_PROVIDER_NODES` funktionsflaggan** och** nodens bas URL passerar leverantörens utgående URL policy (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Minnesmotorns omrankningssteg anropar denna rutt över loopback, så samma regel styr `rerankProviderModel` i minnesinställningarna.
 >
-> **Lokala serverformer:** noden anropas vid `<base>/v1/rerank` och, på 404, vid `<base>/rerank` (Infinity, TEI). Uppströmskroppen bär både Cohere/OpenAI stavningen (`documents`, `return_documents`) och TEI -stavningen (`texts`, `return_text`), och uppströmssvaret är normaliserat till Cohere enveloppet: TEI blotta `[{index, score, text}]`, `{results: [{index, score}]}` från tunna gateways och Voyage-stil `{data: [...]}` som alla kommer tillbaka till `{results: [{index, relevance_score, document?}]}` och cap, sorteras efter `top_n` the client.
+> **Lokala serverformer:** noden anropas vid `<base>/v1/rerank` och, på 404, vid `<base>/rerank` (Infinity, TEI). En bas URL vars bana redan slutar på `/rerank` eller `/reranks` kallas as-is — som lägger till `/v1/rerank` där skulle producera en dubblerad bana (`…/v1/reranks/v1/rerank`) som 404s. Uppströmskroppen bär både Cohere/OpenAI stavningen (`documents`, `return_documents`) och TEI -stavningen (`texts`, `return_text`), och uppströmssvaret är normaliserat till Cohere enveloppet: TEI blotta `[{index, score, text}]`, `{results: [{index, score}]}` från tunna gateways, och Voyage-stil `{data: [...]}` som alla kommer tillbaka till `{results: [{index, relevance_score, document?}]}` och caped `top_n`, sorteras zq tillbaka till klienten.
+
+<!-- -->
 
 > **Provider-nod upptäckt:** modeller på en OpenAI-kompatibel leverantörsnod visas i `GET /v1/models` under nodprefixet. Rader som inte har någon endpoint-metadata (typiskt för lokala `/v1/models` listor) ärver nodens `apiType`, så en `embeddings` nods modeller är `type: "embedding"` och en `rerank` -nods modeller är `type: "rerank"` istället för att som standard chatta; en explicit `supportedEndpoints` på en synkroniserad eller manuellt tillagd rad har fortfarande företräde.
 
@@ -1604,7 +1614,7 @@ Kanalmodellen (`latest` = v3 tills 4.0 GA, `next` = rc, `nightly` = `develop` bu
 
 ---
 
-## Ljudtranskribering
+## Ljudtranskription
 
 ```bash
 POST /v1/audio/transcriptions
@@ -1612,28 +1622,13 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Transkribera ljudfiler med valfri konfigurerad STT-leverantör. Det första segmentsökvägen
-väljer den inbyggda leverantören (`openai/…`, `deepgram/…`). Gateways som
-återexporterar en annan leverantörs modell använder ett kvalificerat id
-(`openrouter/deepgram/nova-3`).
+Transkribera ljudfiler med valfri konfigurerad STT leverantör. Det första sökvägssegmentet väljer den ursprungliga leverantören (`openai/…`, `deepgram/…`). Gateways som återexporterar en annan leverantörs modell använder ett kvalificerat id (`openrouter/deepgram/nova-3`).
 
-Välj **Codex Transcribe (OAuth)** på fliken **Tal till text**, eller skicka
-`model=cx/transcribe` (`codex/transcribe` fungerar också). OmniRoute återanvänder en
-befintlig Codex OAuth-anslutning och skickar inspelningen till ChatGPT:s interna
-transkriberingsslutpunkt.
+Välja**Codex transkribera (OAuth)** i** Tal till text** tab, eller skicka `model=cx/transcribe` (`codex/transcribe` fungerar också). OmniRoute återanvänder en befintlig Codex OAuth anslutning och skickar inspelningen till ChatGPT interna transkriptionsslutpunkt.
 
-> **Inofficiell slutpunkt.** Detta är inte ett dokumenterat OpenAI-API. Ljudet skickas till
-> OpenAI under Codex OAuth-kontot (via anslutningens konfigurerade proxy), och
-> slutpunkten kan ändras eller sluta fungera utan förvarning. Den aktiveras endast efter modell:
-> `cx/transcribe` väljs aldrig automatiskt. Använd den endast för ljud som du har behörighet att
-> skicka till OpenAI.
+> **Inofficiell slutpunkt.** Detta är inte en dokumenterad OpenAI API. Ljudet skickas till OpenAI under Codex OAuth kontot (via anslutningens konfigurerade proxy), och slutpunkten kan ändras eller sluta fungera utan föregående meddelande. Det kan endast väljas efter modell: `cx/transcribe` väljs aldrig automatiskt. Använd den endast för ljud som du har behörighet att skicka till OpenAI.
 
-Den här modellen accepterar en multipart-`file` på upp till 25 MiB och 120 sekunder. Den valfria
-`response_format` är `json` (standard, med ett `text`-fält) eller `text`. Språk,
-prompter, tidsstämplar och undertextformat stöds inte. FFmpeg konverterar ljudet lokalt till mono
-16 kHz PCM16 WAV. FFmpeg måste finnas på `PATH`: standardavbildningen för Docker
-innehåller det inte, så bygg med `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`.
-Utan FFmpeg misslyckas begäran med 503.
+Denna modell accepterar en flerdelad `file` upp till 25 MiB och 120 sekunder. Den valfria `response_format` är `json` (standard, med ett `text` -fält) eller `text`. Språk, uppmaningar, tidsstämplar och undertextformat stöds inte. FFmpeg konverterar ljudet lokalt till mono 16 kHz PCM16 WAV. FFmpeg måste vara på `PATH`: standardbilden Docker inkluderar den inte, så bygg med `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Utan FFmpeg misslyckas begäran med 503.
 
 **Begäran:**
 
@@ -1641,7 +1636,7 @@ Utan FFmpeg misslyckas begäran med 503.
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
 **Svar:**
@@ -1649,26 +1644,17 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Exempel på modell-id:n:** `openai/whisper-1` (kräver en OpenAI-nyckel),
-`openrouter/deepgram/nova-3` (kräver en OpenRouter-nyckel),
-`deepgram/nova-3` (kräver en inbyggd Deepgram-nyckel). En begäran med enbart
-`deepgram/nova-3` använder **inte** OpenRouter.
+**Exempel på modell-ID:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Prefixet väljer leverantören. När den leverantören inte har någon nyckel, går begäran till den första anslutna leverantören som listar samma modell och som din API nyckel inte blockerar, så `deepgram/nova-3` går igenom OpenRouter om bara OpenRouter har en nyckel. Ljud för en anpassad leverantör stannar hos den leverantören.
 
 **Format som stöds:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** transkribering i filläge via Gemini Live
-WebSocket (kräver en Gemini API-nyckel). Uppladdningen konverteras till 16 kHz mono PCM med `ffmpeg`
-(måste finnas på `PATH`, såvida filen inte redan är en 16 kHz mono PCM WAV), strömmas till sessionen och
-den slutgiltiga texten returneras som `{ "text": "..." }`. Valfria formulärfält för `language` och
-`prompt` vidarebefordras. Begränsningar: uppladdningar över 25 MiB eller avkodat ljud som är längre än 10 minuter besvaras med
-`413`; en konvertering som körs längre än 60 s avslutas och besvaras med `504`. API-nyckeln skickas
-endast i huvudet `x-goog-api-key`, aldrig i WebSocket-URL:en.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** använd `json` formatet med `gpt-transcribe`. Det tar upprepade `languages[]` och `keywords[]` -formulärfält; en enda `language` vidarebefordras som `languages[]`. För tidsstämplar, `verbose_json`, `srt` eller `vtt`, använd `whisper-1`, som OpenAI stänger av 2027-02-26 tillsammans med `/v1/audio/translations`.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** fil-mode-transkription över Gemini Live WebSocket (kräver en Gemini API nyckel). Uppladdningen konverteras till 16 kHz mono PCM med `ffmpeg` (måste vara på `PATH`, om inte filen redan är en 16 kHz mono PCM WAV), streamas till sessionen och den slutförda texten returneras som `{ "text": "..." }`. Valfria `language` och `prompt` -formulärfält vidarebefordras. Begränsningar: uppladdningar över 25 MiB eller avkodat ljud längre än 10 minuter svarar `413`; en konvertering som pågår längre än 60 s dödas och svarar `504`. API nyckeln skickas endast i `x-goog-api-key` huvudet, aldrig i WebSocket URL.
 
 ---
 
@@ -1769,6 +1755,8 @@ Content-Type: application/json
 ```
 
 > **Schemanteckningar** (`setBudgetSchema`): `apiKeyId` krävs; minst en av `dailyLimitUsd`, `weeklyLimitUsd` eller `monthlyLimitUsd` måste vara större än noll. Valfria fält: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Den äldre `{keyId, limit, period}` formen returnerar `400 Bad Request`.
+
+<!-- -->
 
 > Varje gräns över noll tillämpas under sin egen period (dag, vecka som börjar på måndag, kalendermånad; UTC, förskjuten med `resetTime`). `resetInterval` väljer den period som sammanfattningen och varningsrapporten gäller. En äldre regel gäller fortfarande ovanpå: när `resetInterval` är `weekly` eller `monthly` och den periodens gräns är noll, kontrolleras även `dailyLimitUsd` mot hela periodens utgifter. En avvisad begärans `Retry-After` är återställningen av gränsen som avvisar den; när flera gör det, senast.
 
@@ -2292,36 +2280,38 @@ Hantera den semantiska cachen och cachen för resonemang.
 
 Hantera beständigt minne (FTS5 + vektorinbäddningar).
 
-| Metod  | Sökväg             | Beskrivning                                                            |
-| ------ | ------------------ | ---------------------------------------------------------------------- |
-| GET    | `/api/memory`      | Lista minnesposter (filtrera efter omfång, typ, sökfråga)              |
-| POST   | `/api/memory`      | Skapa en ny minnespost — brödtext: `{scope, type, content, metadata?}` |
-| GET    | `/api/memory/[id]` | Hämta en specifik minnespost                                           |
-| PUT    | `/api/memory/[id]` | Uppdatera en minnespost                                                |
-| DELETE | `/api/memory/[id]` | Ta bort en minnespost                                                  |
-| GET    | `/api/memory?q=`   | Sök i minnet (FTS5 + vektor) — statistik inkluderas i samma svar       |
+| Metod  | Väg                | Beskrivning                                                        |
+| ------ | ------------------ | ------------------------------------------------------------------ |
+| GET    | `/api/memory`      | Lista minnesposter (filtrera efter omfattning, typ, sökfråga)      |
+| POST   | `/api/memory`      | Skapa en ny minnespost — body: `{scope, type, content, metadata?}` |
+| GET    | `/api/memory/[id]` | Skaffa en specifik minnespost                                      |
+| PUT    | `/api/memory/[id]` | Uppdatera en minnespost                                            |
+| DELETE | `/api/memory/[id]` | Ta bort en minnespost                                              |
+| GET    | `/api/memory?q=`   | Sökminne (FTS5 + vektor) — statistik ingår i samma svar            |
 
-**Autentisering:** Kräver en administrationssession eller en API-nyckel med administrationsomfång.
+**Auth:** Kräver hanteringssession eller API -nyckel med hanteringsomfattning.
 
 ---
 
-## Webhooks
+<a id="webhooks-1"></a>
 
-Hantera webhookprenumerationer för händelser.
+## Webhook-prenumerationer och leveranser
 
-| Metod  | Sökväg                          | Beskrivning                                                                      |
-| ------ | ------------------------------- | -------------------------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | Lista alla webhookprenumerationer                                                |
-| POST   | `/api/webhooks`                 | Skapa en webhookprenumeration — brödtext: `{url, events[], secret?, active?}`    |
-| GET    | `/api/webhooks/[id]`            | Hämta en specifik webhookprenumeration                                           |
-| PUT    | `/api/webhooks/[id]`            | Uppdatera en webhookprenumeration                                                |
-| DELETE | `/api/webhooks/[id]`            | Ta bort en webhookprenumeration                                                  |
-| GET    | `/api/webhooks/[id]/deliveries` | Lista leveranshistorik för en webhook (logg över lyckade/misslyckade leveranser) |
-| POST   | `/api/webhooks/[id]/test`       | Skicka en testhändelse till en webhook                                           |
+Hantera webhook-prenumerationer för evenemang.
 
-**Autentisering:** Kräver en administrationssession.
+| Metod  | Väg                             | Beskrivning                                                                |
+| ------ | ------------------------------- | -------------------------------------------------------------------------- |
+| GET    | `/api/webhooks`                 | Lista alla webhook-prenumerationer                                         |
+| POST   | `/api/webhooks`                 | Skapa en webhook-prenumeration — body: `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | Skaffa en specifik webhook-prenumeration                                   |
+| PUT    | `/api/webhooks/[id]`            | Uppdatera en webhook-prenumeration                                         |
+| DELETE | `/api/webhooks/[id]`            | Ta bort en webhook-prenumeration                                           |
+| GET    | `/api/webhooks/[id]/deliveries` | Lista leveranshistorik för en webhook (success/failure logg)               |
+| POST   | `/api/webhooks/[id]/test`       | Skicka ett testevenemang till en webhook                                   |
 
-Se [Webhooks-ramverk](../frameworks/WEBHOOKS.md) för fullständiga händelsetyper.
+**Auth:** Kräver ledningssession.
+
+Se [Webhooks Framework](../frameworks/WEBHOOKS.md) för fullständiga händelsetyper.
 
 ---
 

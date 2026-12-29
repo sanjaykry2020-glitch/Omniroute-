@@ -19,7 +19,7 @@ Mashhur ochiq manbali AI routerlar bilan ob'ektiv xususiyatlarni taqqoslash.
 | **Tier 1/2/3 zaxirasi (→ arzon → obunasi bepul)**               |                     ✅ + UI                     |        qo'llanma        |         n/a          |  qo'llanma   |
 | **Tokenni siqish**                                              | 12 dvigatelli stack (RTK + Caveman + LLMLingua) |          yo'q           |         yo'q         |     yo'q     |
 | **Multimodal avlod (speech/music/video)**                       |                       ✅                        |           ❌            |        o'tish        |      ❌      |
-| **O'rnatilgan MCP serveri**                                     |         ✅ 110 asboblari, 33 ta doirasi         |           ❌            |          ❌          |      ❌      |
+| **O'rnatilgan MCP serveri**                                     |         ✅ har bir kalit doirasi bilan          |           ❌            |          ❌          |      ❌      |
 | **A2A protokoli**                                               |                ✅ 6 ko'nikmalar                 |           ❌            |          ❌          |      ❌      |
 | **Xotira (FTS5 + vektori)**                                     |                       ✅                        |           ❌            |          ❌          |      ❌      |
 | **Guardrails (PII, in'ektsiya, ko'rish)**                       |                       ✅                        |         qisman          |          ❌          | ✅ to'langan |
@@ -27,7 +27,7 @@ Mashhur ochiq manbali AI routerlar bilan ob'ektiv xususiyatlarni taqqoslash.
 | **Har bir provayder uchun o'chirgich**                          |          ✅ 3-holat, dangasa tiklanish          |         asosiy          |          ❌          |      ✅      |
 | **TLS barmoq izi yashirin (JA3/JA4)**                           |                   ✅ wreq-js                    |           ❌            |          ❌          |      ❌      |
 | **Baholash ramkasi**                                            |                 ✅ o'rnatilgan                  |           ❌            |          ❌          | ⚠ to'langan  |
-| **MITM proksi ( Cursor/Antigravity ni ushlab turadi)**          |              ✅ kross-platformasi               |           ❌            |          ❌          |      ❌      |
+| **MITM proksi ( Cursor/Antigravity ni ushlab turadi)**          |         ✅ o'zaro faoliyat platformasi          |           ❌            |          ❌          |      ❌      |
 | **tizim tepsisi bilan CLI ( Electron yo'q)**                    |                       ✅                        |           ❌            |         n/a          |     n/a      |
 | **CLI machine-ID avtomatik autentsiyasi**                       |                       ✅                        |           ❌            |         n/a          |     n/a      |
 | **Boshqaruv paneli**                                            |                   Next.js 16                    |         asosiy          |        mulkiy        |    mulkiy    |

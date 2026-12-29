@@ -171,7 +171,7 @@ Scopes (v3.8): `db`, `sse`, `oauth`, `dashboard`, `api`, `cli`, `docker`, `ci`, 
 npm run test:all
 
 # Single test file (Node.js native test runner — most tests use this)
-node --import tsx/esm --test tests/unit/your-file.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/your-file.test.ts
 
 # Only the unit tests impacted by your change (same TIA selector as the CI gate, #8084)
 npm run test:scoped            # changes in the last commit (or the working tree)
@@ -229,7 +229,7 @@ Bayanan kula:
 
 Kafin buɗe PR, yi amfani da [Tafarkin Zinare na Taimako](docs/ops/CONTRIBUTION_GOLDEN_PATH.md) don gudanar da madaidaicin madaidaicin abin da kuka canza. Cikakken naúrar suite (sharded a CI, duba [`docs/architecture/QUALITY_GATES.md`](docs/architecture/QUALITY_GATES.md) ), Vitest, filin ɗaukar hoto da ratchet (duba "bayanin kula da bayanai" a sama), kuma ginin samarwa shine alhakin CI yana tafiyar da su a cikin gida yana ƙara wani sigina PR cak ɗin ba zai riga ya ba ku —, kuma akan ƙananan inji zai iya saturate mai watsa shiri (#8084):
 
-- Gudanar da fayilolin gwaji waɗanda ke rufe canjin ku: `node --import tsx/esm --test tests/unit/<file>.test.ts`
+- Gudanar da fayilolin gwaji waɗanda ke rufe canjin ku: `node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<file>.test.ts`
 - Run `npm run lint`
 - Haɗa ko sabunta gwaje-gwaje na atomatik a cikin PR ɗaya duk lokacin da lambar samarwa ta canza
 - A cikin fayilolin `node:test`, sanya kowane babban matakin `await` (kamar `await import(...)`) kafin farkon `test()` / `describe()`: ƙarƙashin `--test-force-exit`, gwaje-gwajen da aka yi rajista bayan shi shiru ba zai taɓa gudana ba (#18045; `npm run check:test-tla-order` ya tilasta shi)
@@ -238,14 +238,14 @@ Kafin buɗe PR, yi amfani da [Tafarkin Zinare na Taimako](docs/ops/CONTRIBUTION_
 
 Matsayin gwaji na yanzu:** Fayilolin gwajin raka'a 122** rufe:
 
-- Masu fassarori masu ba da jujjuyawar tsari
+- Fassara mai bayarwa da canza tsarin
 - Ƙayyadaddun ƙididdigewa, mai watsewar kewayawa, da juriya
 - Cache na Semantic, ƙarfin hali, bin diddigin ci gaba
-- Ayyukan bayanai da tsari (Modules 21 DB )
+- Ayyukan Database da tsari
 - OAuth yana gudana da tabbatarwa
 - Tabbatar da ƙarshen API (Zod v4)
 - MCP kayan aikin sabar da aiwatar da iyaka
-- Ƙwaƙwalwar Ƙwaƙwalwar Ƙwararren Ƙwararren Ƙwararren Ƙwararren Ƙwaƙwalwa
+- Ƙwaƙwalwar Ƙwaƙwalwar Ƙwararren Ƙwararren Ƙwararren Ƙwararren Ƙwararren Ƙwaƙwalwa
 
 ---
 
@@ -298,7 +298,7 @@ src/                        # TypeScript (.ts / .tsx)
 │   ├── a2a/                # Agent-to-Agent v0.3 protocol server
 │   ├── acp/                # Agent Communication Protocol registry
 │   ├── compliance/         # Compliance policy engine
-│   ├── db/                 # SQLite domain modules + 130 migrations
+│   ├── db/                 # SQLite domain modules + migrations
 │   ├── memory/             # Persistent conversational memory
 │   ├── oauth/              # OAuth providers, services, and utilities
 │   ├── skills/             # Extensible skill framework
@@ -316,7 +316,7 @@ src/                        # TypeScript (.ts / .tsx)
 open-sse/                   # @omniroute/open-sse workspace
 ├── executors/              # 150 executor modules (executor classes + per-provider helpers)
 ├── handlers/               # 11 request handlers (chat, responses, embeddings, images, etc.)
-├── mcp-server/             # MCP server (110 unique tools, 3 transports, 33 scopes)
+├── mcp-server/             # MCP server (3 transports)
 ├── services/               # 178 top-level services (combo, autoCombo, rateLimitManager, etc.)
 ├── translator/             # Format translators (OpenAI ↔ Claude ↔ Gemini ↔ Responses ↔ Ollama)
 ├── transformer/            # Responses API transformer
@@ -408,7 +408,7 @@ Rubuta unit tests a `tests/unit/` waɗanda aƙalla za su rufe:
 
    ```bash
    npm run check:free-catalog-evidence
-   node --import tsx/esm --test tests/unit/catalog-drift-live-manifest.test.ts
+   node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/catalog-drift-live-manifest.test.ts
    ```
 
 6. Bude PR kuma ƙara `Closes #<issue>` zuwa bayaninsa.

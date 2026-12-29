@@ -93,7 +93,11 @@ Kai modelio skiriamoji geba praneša apie nežinomą modelį, OmniRoute grąžin
 
 > **Kai trūksta `X-OmniRoute-Decision` :** srautinio perdavimo užklausa, kuri neturi atsakymo po 1 s (15 s kai kuriems lėtesniems tiekėjams ir Claude kodo `/v1/messages` atveju), gauna `200` ir Keepalive kadrus prieš atsakant prieš srautą, todėl antraštės, apibūdinančios maršrutą, nebegali būti siunčiamos. Tas pats pasakytina ir apie ne srautinio perdavimo užklausą, kuri laukia ilgiau nei `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, kuri pagal numatytuosius nustatymus yra išjungta. `X-OmniRoute-Version` siunčiamas abiem atvejais.
 
+<!-- -->
+
 > **Pastangų pertvarkymas:** kai OmniRoute sumažina `reasoning_effort` Claude tikslui (`max` arba `xhigh` į `high` modelyje be jo, `minimal` į `none`, reiškia negalvoti), atsakymas perduoda `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Antraštės nėra, kai stengiamasi, kaip prašoma.
+
+<!-- -->
 
 > Nginx pastaba: jei pasikliaujate pabraukimo antraštėmis (pvz. `x_session_id`), įjunkite `underscores_in_headers on;`.
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Kur rasti ID.** Prietaisų skydelyje atidarykite teikėjo puslapį (** Prietaisų skydelis → Teikėjai → <provider>** ) ir spustelėkite `xxxxxxxx…` id lustą ryšio eilutėje — jis nukopijuos visą ryšio ID.
-- **Kurie prašymai jį gerbia.** Vieno modelio užklausos (`provider/model`) `/v1/chat/completions`, `/v1/messages` ir `/v1/responses`. Kombinacijos nepaiso antraštės: vietoj to prisekite paskyrą kiekvienam kombinuotam veiksmui per paties veiksmo ryšį.
+- **Kurie prašymai jį gerbia.** Vieno modelio užklausos (`provider/model`) `/v1/chat/completions`, `/v1/messages` ir `/v1/responses`. Kombinacijos nepaiso antraštės: vietoj to prisekite paskyrą kiekvienam kombinuotam veiksmui per paties veiksmo ryšį. `/v1/audio/transcriptions` taip pat gerbia vieno modelio užklausas, išskyrus tai, kad prisegta jungtis vėsinimo metu neatleidžia kaiščio.
 - **Smeigtukas griežtas, o ne pirmenybė.** Prisegta jungtis naudojama išskirtinai. Gedimas užklausoje įrašo paskyros atvėsimą, bet tai daroma** ne** pasukti į to paties teikėjo brolio paskyrą.
 - **Atvėsinimas ir kvota atlaisvinkite smeigtuką.** Kol prisegtas ryšys vėsta, išnaudotas arba blokuojamas dėl kvotos politikos, vėlesnės užklausos grįžta į kitus teikėjo ryšius, lygiai taip pat, kaip ir neprisegtas srautas.
 - **Nežinomi arba išjungti ID nepavyksta.** ID, kurio nėra aktyviame teikėjo telkinyje (ištrintas, išjungtas arba priklauso kitam teikėjui), nepalieka tinkamos paskyros, todėl užklausa nepavyksta, o ne tyliai nukreipiama kitur.
@@ -141,7 +145,11 @@ Claude kodas siunčia pasirinktines antraštes per `ANTHROPIC_CUSTOM_HEADERS`. �
 
 > **Atmesti užklausos laukai:** kai prieš srovę esantis 400/422 atmeta užklausos laukus ir OmniRoute bando dar kartą be jų, atsakyme pateikiamas `X-OmniRoute-Dropped-Fields` su atmestais laukų pavadinimais, atskirtais kableliais ir surūšiuotais (pvz. `seed, service_tier`; vieno pranešimo laukai skaitomi `messages.*.<name>`). Jame pateikiami tik vardai, niekada neįvertinami ir jo nėra, kai nieko nebuvo išmesta. Srautiniai ir netransliuojami atsakymai jį atlieka.
 
+<!-- -->
+
 > **Kainų telemetrijos antraštės:** ne srautinio perdavimo sėkminguose atsakymuose taip pat yra `X-OmniRoute-*` mokesčių ir telemetrijos rinkinys — `X-OmniRoute-Response-Cost` (USD, fiksuota 10 dešimtųjų; `0.0000000000` free/unpriced), `X-OmniRoute-Tokens-In` > `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit`, `X-OmniRoute-Version` `X-OmniRoute-Request-Id` `X-OmniRoute-Fallback-Attempts` Juos skleidžia pokalbių užbaigimai, `/v1/responses`, `/v1/messages`,** ir žiniasklaidos galutiniai taškai** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` ir `/v1/moderations` (visada kainuoja `0`). Medijos kaina skaičiuojama pagal modalumą (už vaizdą, sekundę, simbolį, paieškos vienetą), kai galima nustatyti kainodarą, kitu atveju `0` (neatsitikimas).
+
+<!-- -->
 
 > **Talpyklos įvykių kainos semantika:** semantinėje talpykloje HIT (`X-OmniRoute-Cache-Hit: true`) nėra iškviečiamas prieš srovę, todėl `X-OmniRoute-Response-Cost` yra `0.0000000000` (** laipsniškas** smūgio pateikimo kaina). original/would-have-been kaina nurodoma atskirai `X-OmniRoute-Cost-Saved`. Atsiskaitantys vartotojai turėtų sumuoti `X-OmniRoute-Response-Cost` (hitai nieko nekainuoja); talpyklos analizė gali sukaupti `X-OmniRoute-Cost-Saved`.
 
@@ -741,7 +749,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Pakeisti teikėjo mazgų reitingą:** `POST /v1/rerank` taip pat nukreipia į su OpenAI suderinamus teikėjo mazgus (oMLX, vLLM, Infinity , TEI už šliuzo ir kt.), adresuotus `<node-prefix>/<model>`. Atgaliniai mazgai (`localhost`, `127.0.0.1`, `172.16.0.0/12`) visada tinkami, taip pat prieglobos pavadinimai, kuriuos operatorius išvardija `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (pvz., Docker/Compose paslaugos pavadinimas, pvz. `http://reranker:8080/v1`; jie iškviečiami tiesiogiai, niekada per `HTTP(S)_PROXY` arba ryšio prisegtą tarpinį serverį). Bet kurio kito pagrindinio kompiuterio — a LAN dėžutė arba Tailscale peer — mazgai tinka tik tada, kai operatorius įgalina `RERANK_REMOTE_PROVIDER_NODES` funkcijos vėliavėlę** ir** mazgo bazinė URL perduoda teikėjo išeinančio URL politiką (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Atminties variklio pertvarkymo veiksmas iškviečia šį maršrutą per kilpą, todėl ta pati taisyklė taikoma `rerankProviderModel` atminties nustatymuose.
 >
-> **Vietinio serverio formos:** mazgas vadinamas `<base>/v1/rerank`, o 404 - `<base>/rerank` (begalybė, TEI). Prieš srovę esančiame korpuse yra ir Cohere/OpenAI rašyba (`documents`, `return_documents`), ir TEI rašyba (`texts`, `return_text`), o atsakas prieš srovę normalizuojamas pagal Cohere apvalkalą: TEI tuščias `[{index, score, text}]`, `{results: [{index, score}]}` iš plono kliento šliuzo ir grįžtamojo į kliento `{results: [{index, relevance_score, document?}]}` `{data: [...]}` surūšiuota pagal balą ir nustatyta `top_n`.
+> **Vietinio serverio formos:** mazgas vadinamas `<base>/v1/rerank`, o 404 - `<base>/rerank` (begalybė, TEI). Pagrindas URL kurio kelias jau baigiasi `/rerank` arba `/reranks` vadinamas kaip yra — pridedant ten `/v1/rerank` sudarytų dvigubą kelią (`…/v1/reranks/v1/rerank`), kuris 404s. Prieš srovę esančiame korpuse yra ir Cohere/OpenAI rašyba (`documents`, `return_documents`), ir TEI rašyba (`texts`, `return_text`), o atsakas prieš srovę normalizuojamas pagal Cohere apvalkalą: TEI tuščias `[{index, score, text}]`, `{results: [{index, score}]}` iš plono kliento šliuzo ir atgalinio kliento šliuzo `{results: [{index, relevance_score, document?}]}` `{data: [...]}` surūšiuoti pagal balą ir apriboti `top_n`.
+
+<!-- -->
 
 > **Tiekėjo mazgo atradimas:** modeliai su OpenAI suderinamame teikėjo mazge rodomi `GET /v1/models` po mazgo priešdėliu. Eilutės, kuriose nėra galutinio taško metaduomenų (būdinga vietiniams `/v1/models` sąrašams), paveldi mazgo `apiType`, todėl `embeddings` mazgo modeliai yra `type: "embedding"`, o `rerank` mazgo modeliai yra `type: "rerank"` o ne numatytuosius pokalbius; Aiškus `supportedEndpoints` sinchronizuotoje arba rankiniu būdu pridėtoje eilutėje vis tiek turi pirmenybę.
 
@@ -1594,7 +1604,7 @@ Kanalo modelis (`latest` = v3 iki 4.0 GA, `next` = rc, `nightly` = `develop` sta
 
 ---
 
-## Garso transkribavimas
+## Garso transkripcija
 
 ```bash
 POST /v1/audio/transcriptions
@@ -1602,62 +1612,39 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Transkribuokite garso failus naudodami bet kurį sukonfigūruotą STT teikėją. Pirmasis kelio
-segmentas parenka savąjį teikėją (`openai/…`, `deepgram/…`). Tarpiniai serveriai, kurie
-iš naujo eksportuoja kito tiekėjo modelį, naudoja kvalifikuotą identifikatorių
-(`openrouter/deepgram/nova-3`).
+Transkribuokite garso failus naudodami bet kurį sukonfigūruotą STT teikėją. Pirmasis kelio segmentas pasirenka vietinį teikėją (`openai/…`, `deepgram/…`). Šliuzai, pakartotinai eksportuojantys kito pardavėjo modelį, naudoja kvalifikuotą ID (`openrouter/deepgram/nova-3`).
 
-Skirtuke **Teksto vertimas iš kalbos** pasirinkite **Codex Transcribe (OAuth)** arba siųskite
-`model=cx/transcribe` (`codex/transcribe` taip pat veikia). OmniRoute pakartotinai naudoja
-esamą Codex OAuth ryšį ir siunčia įrašą į vidinį ChatGPT transkribavimo galinį punktą.
+Pasirinkite**Codex transkribuoti (OAuth)** esančiame** Kalba į tekstą** skirtuką arba atsiųskite `model=cx/transcribe` (veikia ir `codex/transcribe` ). OmniRoute pakartotinai naudoja esamą Codex OAuth ryšį ir siunčia įrašą į vidinį ChatGPT transkripcijos tašką.
 
-> **Neoficialus galinis punktas.** Tai nėra dokumentuota OpenAI API. Garso įrašas siunčiamas
-> į OpenAI naudojant Codex OAuth paskyrą (per ryšio sukonfigūruotą tarpinį serverį), o
-> galinis punktas gali būti pakeistas arba nustoti veikti be įspėjimo. Jis pasirenkamas tik
-> pagal modelį: `cx/transcribe` niekada nepasirenkamas automatiškai. Naudokite jį tik garso
-> įrašams, kuriuos turite teisę siųsti į OpenAI.
+> **Neoficialus galutinis taškas.** Tai nėra dokumentais patvirtintas OpenAI API. Garsas siunčiamas į OpenAI naudojant Codex OAuth paskyrą (per ryšio sukonfigūruotą tarpinį serverį), o galutinis taškas gali pasikeisti arba nustoti veikti be įspėjimo. Tai pasirenkama tik pagal modelį: `cx/transcribe` niekada nepasirenkamas automatiškai. Naudokite jį tik garsui, kurį turite teisę siųsti į OpenAI.
 
-Šis modelis priima iki 25 MiB dydžio ir 120 sekundžių trukmės daugialypės terpės
-`file`. Pasirinktinis `response_format` gali būti `json` (numatytoji reikšmė, su
-`text` lauku) arba `text`. Kalba, raginimai, laiko žymos ir subtitrų formatai nepalaikomi.
-FFmpeg vietoje konvertuoja garsą į monofoninį 16 kHz PCM16 WAV. FFmpeg turi būti
-`PATH`: numatytajame Docker atvaizde jo nėra, todėl sukurkite atvaizdą naudodami
-`--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Be FFmpeg užklausa nepavyksta su 503.
+Šis modelis priima kelių dalių `file` iki 25 MiB ir 120 sekundžių. Pasirenkamas `response_format` yra `json` (numatytasis, su `text` lauku) arba `text`. Kalba, raginimai, laiko žymos ir subtitrų formatai nepalaikomi. FFmpeg konvertuoja garsą vietoje į mono 16 kHz PCM16 WAV. FFmpeg turi būti `PATH`: numatytasis Docker vaizdas jo neįtrauktas, todėl kurkite naudodami `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Be FFmpeg užklausa nepavyksta naudojant 503.
 
-**Užklausa:**
+**Prašymas:**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-**Atsakas:**
+**Atsakymas:**
 
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Modelių identifikatorių pavyzdžiai:** `openai/whisper-1` (reikalingas OpenAI raktas),
-`openrouter/deepgram/nova-3` (reikalingas OpenRouter raktas),
-`deepgram/nova-3` (reikalingas savasis Deepgram raktas). Paprasta
-`deepgram/nova-3` užklausa **nenaudoja** OpenRouter.
+**Modelių ID pavyzdžiai:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Priešdėlis pasirenka teikėją. Kai tas teikėjas neturi rakto, užklausa siunčiama pirmam prijungtam teikėjui, kuris išvardija tą patį modelį ir kurio jūsų API raktas neužblokuoja, todėl `deepgram/nova-3` pereina per OpenRouter, jei tik OpenRouter turi raktą. Pasirinktinio teikėjo garsas lieka tam teikėjui.
 
 **Palaikomi formatai:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** failų režimo transkribavimas per Gemini Live
-WebSocket (reikalingas Gemini API raktas). Įkėlimas konvertuojamas į 16 kHz monofoninį PCM naudojant `ffmpeg`
-(turi būti `PATH`, nebent failas jau yra 16 kHz monofoninis PCM WAV), perduodamas į seansą, o
-galutinis tekstas grąžinamas kaip `{ "text": "..." }`. Pasirinktiniai `language` ir `prompt` formų laukai
-persiunčiami. Apribojimai: įkėlus didesnį nei 25 MiB failą arba iššifravus ilgesnį nei 10 minučių garso įrašą
-grąžinamas `413`; jei konvertavimas trunka ilgiau nei 60 s, jis nutraukiamas ir grąžinamas `504`. API raktas
-siunčiamas tik `x-goog-api-key` antraštėje, niekada ne WebSocket URL.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** naudokite `json` formatą su `gpt-transcribe`. Tam reikia kartotinių `languages[]` ir `keywords[]` formų laukų; vienas `language` persiunčiamas kaip `languages[]`. Laiko žymoms `verbose_json`, `srt` arba `vtt` naudokite `whisper-1`, kuri OpenAI išsijungia 2027-02-26 kartu su `/v1/audio/translations`.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** failo režimo transkripcija per Gemini Live WebSocket (reikia Gemini API rakto). Įkėlimas konvertuojamas į 16 kHz mono PCM su `ffmpeg` (turi būti įjungtas `PATH`, nebent failas jau yra 16 kHz mono PCM WAV), perduodamas srautu į sesiją ir baigtas tekstas grąžinamas kaip `{ "text": "..." }`. Persiunčiami pasirinktiniai `language` ir `prompt` formos laukai. Ribos: įkėlimai virš 25 MiB arba iššifruotas garsas, ilgesnis nei 10 minučių, atsakymas `413`; konversija, kuri trunka ilgiau nei 60 s, užmušama ir atsako `504`. Raktas API siunčiamas tik `x-goog-api-key` antraštėje, niekada WebSocket URL.
 
 ---
 
@@ -1758,6 +1745,8 @@ Content-Type: application/json
 ```
 
 > **Schemos pastabos** (`setBudgetSchema`): `apiKeyId` būtinas; bent vienas iš `dailyLimitUsd`, `weeklyLimitUsd` arba `monthlyLimitUsd` turi būti didesnis už nulį. Neprivalomi laukai: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Pasenusi `{keyId, limit, period}` forma grąžina `400 Bad Request`.
+
+<!-- -->
 
 > Kiekviena riba, viršijanti nulį, taikoma per tam tikrą laikotarpį (diena, savaitė, prasidedanti pirmadienį, kalendorinis mėnuo; UTC, perkelta `resetTime`). `resetInterval` pasirenka laikotarpį, apie kurį pateikiama santrauka ir įspėjimo ataskaita. Viršuje vis dar galioja viena senesnė taisyklė: kai `resetInterval` yra `weekly` arba `monthly`, o to laikotarpio riba lygi nuliui, `dailyLimitUsd` taip pat tikrinamas pagal viso laikotarpio išlaidas. Atmestos užklausos `Retry-After` yra ribos, kuri ją atmeta, nustatymas iš naujo; kai tai daro keli, vėliausiai.
 
@@ -2282,38 +2271,40 @@ Tvarkykite semantinę talpyklą ir samprotavimo talpyklą.
 
 ## Atminties sistema
 
-Tvarkykite nuolatinę atmintį (FTS5 + vektorinius įterpinius).
+Tvarkykite nuolatinę atmintį (FTS5 + vektorinius įterpimus).
 
-| Metodas | Kelias             | Aprašymas                                                                             |
-| ------- | ------------------ | ------------------------------------------------------------------------------------- |
-| GET     | `/api/memory`      | Atminties įrašų sąrašas (filtruojama pagal sritį, tipą ir paieškos užklausą)          |
-| POST    | `/api/memory`      | Naujo atminties įrašo kūrimas — pagrindinė dalis: `{scope, type, content, metadata?}` |
-| GET     | `/api/memory/[id]` | Konkretaus atminties įrašo gavimas                                                    |
-| PUT     | `/api/memory/[id]` | Atminties įrašo atnaujinimas                                                          |
-| DELETE  | `/api/memory/[id]` | Atminties įrašo trynimas                                                              |
-| GET     | `/api/memory?q=`   | Atminties paieška (FTS5 + vektorinė) — statistika įtraukiama į tą patį atsakymą       |
+| Metodas | Kelias             | Aprašymas                                                                        |
+| ------- | ------------------ | -------------------------------------------------------------------------------- |
+| GET     | `/api/memory`      | Išvardykite atminties įrašus (filtruokite pagal apimtį, tipą, paieškos užklausą) |
+| POST    | `/api/memory`      | Sukurkite naują atminties įrašą — body: `{scope, type, content, metadata?}`      |
+| GET     | `/api/memory/[id]` | Gaukite konkretų atminties įrašą                                                 |
+| PUT     | `/api/memory/[id]` | Atnaujinkite atminties įrašą                                                     |
+| DELETE  | `/api/memory/[id]` | Ištrinkite atminties įrašą                                                       |
+| GET     | `/api/memory?q=`   | Paieškos atminties (FTS5 + vektor) — statistika įtraukta į tą patį atsakymą      |
 
-**Autentifikavimas:** reikalinga administravimo sesija arba administravimo srities API raktas.
+**Auth:** Reikia valdymo seanso arba valdymo apimties API rakto.
 
 ---
 
-## Saityno kabliai
+<a id="webhooks-1"></a>
 
-Tvarkykite įvykių saityno kablių prenumeratas.
+## Webhook prenumerata ir pristatymas
 
-| Metodas | Kelias                          | Aprašymas                                                                                   |
-| ------- | ------------------------------- | ------------------------------------------------------------------------------------------- |
-| GET     | `/api/webhooks`                 | Visų saityno kablių prenumeratų sąrašas                                                     |
-| POST    | `/api/webhooks`                 | Saityno kablio prenumeratos kūrimas — pagrindinė dalis: `{url, events[], secret?, active?}` |
-| GET     | `/api/webhooks/[id]`            | Konkrečios saityno kablio prenumeratos gavimas                                              |
-| PUT     | `/api/webhooks/[id]`            | Saityno kablio prenumeratos atnaujinimas                                                    |
-| DELETE  | `/api/webhooks/[id]`            | Saityno kablio prenumeratos trynimas                                                        |
-| GET     | `/api/webhooks/[id]/deliveries` | Saityno kablio pristatymų istorijos sąrašas (sėkmių ir nesėkmių žurnalas)                   |
-| POST    | `/api/webhooks/[id]/test`       | Bandomojo įvykio siuntimas į saityno kablį                                                  |
+Tvarkykite įvykių „Webhook“ prenumeratas.
 
-**Autentifikavimas:** reikalinga administravimo sesija.
+| Metodas | Kelias                          | Aprašymas                                                                 |
+| ------- | ------------------------------- | ------------------------------------------------------------------------- |
+| GET     | `/api/webhooks`                 | Išvardykite visas „Webhook“ prenumeratas                                  |
+| POST    | `/api/webhooks`                 | Sukurkite webhook prenumeratą — body: `{url, events[], secret?, active?}` |
+| GET     | `/api/webhooks/[id]`            | Gaukite konkrečią „Webhook“ prenumeratą                                   |
+| PUT     | `/api/webhooks/[id]`            | Atnaujinkite „Webhook“ prenumeratą                                        |
+| DELETE  | `/api/webhooks/[id]`            | Ištrinkite „Webhook“ prenumeratą                                          |
+| GET     | `/api/webhooks/[id]/deliveries` | Sąrašas „Webhook“ pristatymo istorija (success/failure log)               |
+| POST    | `/api/webhooks/[id]/test`       | Išsiųskite bandomąjį įvykį į „Webhook“.                                   |
 
-Išsamius įvykių tipus žr. [Saityno kablių sistemoje](../frameworks/WEBHOOKS.md).
+**Auth:** Reikalinga valdymo sesija.
+
+Norėdami sužinoti visus įvykių tipus, žr. [„Webhooks Framework“](../frameworks/WEBHOOKS.md).
 
 ---
 

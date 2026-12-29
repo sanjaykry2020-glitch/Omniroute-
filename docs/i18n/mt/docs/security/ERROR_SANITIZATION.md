@@ -129,43 +129,44 @@ const safe = String(err).split("\n")[0];
 f’messaġġi ta’ żball. Is-sanitizzatur ikopri mogħdijiet assoluti bħala difiża f’diversi saffi, iżda min isejjaħ m’għandux
 joħloq messaġġi li jiżvelaw it-topoloġija mill-bidu nett.
 
-## Kopertura fis-CI
+## Coverage fi CI
 
-`tests/unit/error-message-sanitization.test.ts` jiżgura li:
+`tests/unit/error-message-sanitization.test.ts` jinforza:
 
-- Kull route taħt `/api/model-combo-mappings/*` jirritorna bodies sanitizzati għal 4xx/5xx.
-- `sanitizeErrorMessage` ineħħi stack traces b’diversi linji.
-- `sanitizeErrorMessage` jissostitwixxi paths assoluti ta’ POSIX u Windows b’`<path>`.
-- `sanitizeErrorMessage` jimmaniġġja inputs ta’ istanzi `null`/`undefined`/`Error` b’mod sikur.
-- `buildErrorBody` qatt ma jesponi stack traces fil-field `message` tiegħu.
+- Kull rotta taht `/api/model-combo-mappings/*` tirritorna korpi sanitizzati fuq 4xx/5xx.
+- `sanitizeErrorMessage` strixxi multi-line munzell traċċi.
+- `sanitizeErrorMessage` jissostitwixxi POSIX u Windows mogħdijiet assoluti ma `<path>`.
+- `sanitizeErrorMessage` jimmaniġġja l-inputs tal-istanza `null`/`undefined`/`Error` b'mod sikur.
+- `buildErrorBody` qatt ma tesponi stack traces fil-qasam `message` tagħha.
 
-Meta żżid route jew executor ġdid, ikkopja l-mudell tal-assertions minn dan il-file. Il-limitu minimu tal-kopertura (`npm run test:coverage`) jimponi ≥60% għal statements/lines/functions/branches — il-flussi tal-errors iridu jkunu koperti.
+Meta żżid rotta jew eżekutur ġdid, ikkopja l-mudell tal-asserzjoni minn dan il-fajl. Il-bieb tal-kopertura (`npm run test:coverage`) jinforza ≥ 60% statements/lines/functions/branches — mogħdijiet ta 'żball għandhom ikunu koperti.
 
-### Il-kontroll statiku: `npm run check:error-helper`
+### Il-bieb statiku: `npm run check:error-helper`
 
-`scripts/check/check-error-helper.mjs` jiskennja `open-sse/executors/`, `open-sse/handlers/`, `open-sse/mcp-server/` u kull `src/app/api/**/route.ts` biex isib error maqbud mhux ipproċessat (`err.message` / `err.stack`) jew `body.error.message` mhux ipproċessat minn upstream li jasal f’body espost għall-client.
+`scripts/check/check-error-helper.mjs` tiskennja `open-sse/executors/`, `open-sse/handlers/`, `open-sse/mcp-server/` u kull `src/app/api/**/route.ts` għal żball maqbud mhux ipproċessat (`err.message` / `err.stack`) jew `body.error.message` upstream mhux maħdum li jilħaq korp li jħares il-klijent.
 
-**Il-fiduċja hija limitata għas-sejħa, qatt għall-file kollu** (G-03, #15159). Preċedentement, il-kontroll kien jaqbeż file sħiħ malli jsib kwalunkwe import minn path `utils/error` — eżenzjoni fil-livell tal-file applikata għal periklu fil-livell tas-sejħa. `import { sanitizeErrorMessage }` wieħed korrett kien jeżenta b’mod permanenti kull sink ieħor fil-file, u hekk leak attiv għadda mill-kontrolli. Issa linja titqies fdata biss meta effettivament tgħaddi minn builder jew sanitizer approvat:
+**Il-fiduċja hija b'ambitu ta' sejħa, qatt ma f'ambitu ta' fajl** (G-03, #15159). Il-grada użata biex taqbeż fajl kollu fil-mument li rat xi importazzjoni minn mogħdija `utils/error` — eżenzjoni fil-qasam tal-fajl applikata għal periklu ambitu sejħa. Wieħed `import { sanitizeErrorMessage }` korrett skuża b'mod permanenti kull sink ieħor fil-fajl, li huwa kif tnixxija ħaj mibgħuta aħdar. Issa linja hija fdata biss meta fil-fatt tgħaddi minn bennej jew sanitizer sanzjonat:
 
-| Għamla tal-linja                                                                                                  | Fdata?        |
-| ----------------------------------------------------------------------------------------------------------------- | ------------- |
-| issejjaħ `sanitizeErrorMessage` / `buildErrorBody` / `createErrorResult` / `toSafeMcpErrorMessage` / …            | iva           |
-| issejjaħ builder kanoniku **li dan il-file jimporta** minn `open-sse/utils/error` jew `src/lib/api/errorResponse` | iva           |
-| builder approvat jissejjaħ fuq **diversi linji**, għalhekk il-field `message:` ikun fuq linja sussegwenti         | iva           |
-| issejjaħ `function errorResponse(...)` lokali għall-file, li l-body tagħha stess iwettaq sanitizzazzjoni          | iva           |
-| jgħaddi `err.message` / `err.stack` fi kwalunkwe post ieħor                                                       | **le — ksur** |
+| Forma tal-linja                                                                                                 | Fdat?                  |
+| --------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| sejħiet `sanitizeErrorMessage` / `buildErrorBody` / `createErrorResult` / `toSafeMcpErrorMessage` / ...         | iva                    |
+| isejjaħ bennej kanoniku** li dan il-fajl jimporta** minn `open-sse/utils/error` jew `src/lib/api/errorResponse` | iva                    |
+| jissejjaħ bennej sanzjonat** multi-linja** , allura l-għalqa `message:` tpoġġi fuq linja aktar tard             | iva                    |
+| isejjaħ file-local `function errorResponse(...)` li ġisimha stess sanitizes                                     | iva                    |
+| forwards `err.message` / `err.stack` imkien iehor                                                               | **ebda vjolazzjoni —** |
 
-Żewġ konsegwenzi li tajjeb tkun taf:
+Żewġ konsegwenzi ta’ min wieħed ikun jaf:
 
-- L-importazzjoni ta’ `errorResponse` _ma_ tfissirx fiduċja ġenerali. File li jiddefinixxi l-`errorResponse` tiegħu stess xorta jiġi mmarkat fil-post tas-sejħa, għax il-kontroll isolvi l-fiduċja għal kull symbol, mhux għal kull file. L-istess japplika għal `createErrorResponse`.
-- `const body = buildErrorBody(status, sanitizeErrorMessage(msg))` segwit minn `error: body.error.message` huwa l-idjoma **sanitizzata** użata fl-executors `*-fetch.ts` u ma jiġix immarkat.
+- L-importazzjoni ta `errorResponse` hija _mhux_ blanket trust. Fajl li jiddefinixxi `errorResponse` tiegħu stess xorta jiġi mmarkat fis-sit tas-sejħa, minħabba li l-bieb isolvi l-fiduċja għal kull simbolu, mhux għal kull fajl. L-istess jgħodd għal `createErrorResponse`.
+- `const body = buildErrorBody(status, sanitizeErrorMessage(msg))` segwit minn `error: body.error.message` huwa l** sanitizzat** idiom użat madwar l-eżekuturi `*-fetch.ts` u mhux immarkat.
 
-Iż-żewġ modules approvati tal-builders jgħoddu: `open-sse/utils/error.ts` u `src/lib/api/errorResponse.ts`. It-tieni wieħed jintuża mill-madwar 54 route handlers barra `open-sse`, u jissanitizza ż-żewġ exports tiegħu.
+Iż-żewġ moduli tal-bennej sanzjonati jgħoddu: `open-sse/utils/error.ts` u `src/lib/api/errorResponse.ts`. It-tieni huwa dak li juża r-rotot handlers ~ 54 barra `open-sse`, u sanitizes iż-żewġ esportazzjonijiet tiegħu.
 
-Żewġ għamliet li **mhumiex** ksur, u li t-tnejn li huma l-kontroll darba rrapporta bħala leaks:
+Żewġ forom li huma** le** vjolazzjonijiet, li t-tnejn li huma l-bieb darba rrapportaw bħala tnixxijiet:
 
-- error mhux ipproċessat ġewwa **ringiela tal-awditjar** — `saveCallLog({ error: err.message })`, `logToolCall(...)`, jew logger li jieħu message l-ewwel (`log.error("BATCHES", "sweep failed", { error: err.message })`). Ir-response espost għall-client fil-linji ta’ wara jista’ jkun `buildErrorBody` statiku.
-- sejħa ta’ builder approvat fuq **diversi linji**, fejn il-field `message:` ma jsemmi l-ebda builder:
+- żball mhux ipproċessat ġewwa an** ringiela tal-verifika** — `saveCallLog({ error: err.message })`, `logToolCall(...)`, jew logger li jieħu messaġġ l-ewwel (`log.error("BATCHES", "sweep failed", { error: err.message })`). Ir-rispons li jiffaċċja l-klijent fuq il-linji li jmiss jista 'jkun `buildErrorBody` statiku.
+- a** multi-linja** sejħa tal-bennej sanzjonata, fejn il-qasam `message:` ma jsemmi l-ebda bennej:
+
   ```ts
   return createErrorResponse({
     status: 400,
@@ -173,7 +174,7 @@ Iż-żewġ modules approvati tal-builders jgħoddu: `open-sse/utils/error.ts` u 
   });
   ```
 
-`KNOWN_MISSING_ERROR_HELPER` jiffriża l-ksur eżistenti minn qabel sabiex il-kontroll jimblokka biss dawk _ġodda_. `assertNoStale` ineħħi entry awtomatikament ladarba l-ksur tagħha jiġi rranġat, sabiex il-lista ffriżata ma tistax tibbies b’mod permanenti. Kontrolli kontra r-rigressjoni: `tests/unit/check-error-helper.test.ts` u `tests/unit/check-error-helper-call-scope.test.ts`.
+`KNOWN_MISSING_ERROR_HELPER` tiffriża vjolazzjonijiet pre-eżistenti u għalhekk il-gate jimblokka dawk _ġodda_ biss. `assertNoStale` iwaqqa' dħul awtomatikament ladarba l-ksur tiegħu jiġi ffissat, u għalhekk l-iffriżar ma jkunx jista' jossifika. Gwardji tar-rigressjoni: `tests/unit/check-error-helper.test.ts` u `tests/unit/check-error-helper-call-scope.test.ts`.
 
 ## Kontrolli relatati
 

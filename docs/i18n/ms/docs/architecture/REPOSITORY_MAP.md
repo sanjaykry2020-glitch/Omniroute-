@@ -8,7 +8,7 @@
 >
 > Gunakan peta ini untuk mencari jalan anda mengelilingi pangkalan kod, kemudian ikuti pautan ke dokumen khusus. Kiraan fail datang daripada `git ls-files` dan berubah dengan hampir setiap keluaran. Anggap mereka sebagai perintah magnitud.
 
-## Pokok tingkat atas
+## Pokok peringkat atas
 
 ```
 OmniRoute/
@@ -75,7 +75,7 @@ Semua fail yang dijejaki pada akar repositori (`git ls-files | grep -v /`), diku
 | Fail        | Tujuan                                                                                         |
 | ----------- | ---------------------------------------------------------------------------------------------- |
 | `AGENTS.md` | Sumber kebenaran tunggal untuk setiap pembantu AI : konvensyen, pintu kualiti, Peraturan Keras |
-| `CLAUDE.md` | Kod Claude–delta khusus; mengimport `AGENTS.md`                                                |
+| `CLAUDE.md` | Claude Kod–delta khusus; mengimport `AGENTS.md`                                                |
 | `GEMINI.md` | delta khusus Gemini; tunjuk balik pada `AGENTS.md`                                             |
 
 Panduan bersarang juga wujud di sebelah kod yang mereka huraikan: `open-sse/services/AGENTS.md` dan `src/lib/db/AGENTS.md`.
@@ -116,7 +116,7 @@ Panduan bersarang juga wujud di sebelah kod yang mereka huraikan: `open-sse/serv
 | `eslint.complexity.config.mjs`            | Konfigurasi kendiri dengan hanya teras `complexity` + `max-lines-per-function` (digunakan oleh ujian) |
 | `prettier.config.mjs` / `.prettierignore` | peraturan dan pengecualian Prettier                                                                   |
 | `.editorconfig`                           | Editor lalai (lekukan 2 ruang)                                                                        |
-| `.markdownlint.json`                      | Lint penurunan harga nasihat (`npm run lint:md`)                                                      |
+| `.markdownlint.json`                      | Penanda tanda turun lint (`npm run lint:md`), fail yang dilangkau dalam `.markdownlint-cli2.jsonc`    |
 | `.vale.ini`                               | Prosa nasihat (`npm run lint:prose`), kosa kata dalam `.vale/`                                        |
 
 ### Ujian, penilaian dan liputan

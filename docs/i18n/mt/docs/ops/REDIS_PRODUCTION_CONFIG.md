@@ -114,11 +114,11 @@ activedefrag yes                     # auto‑defragment when fragmentation >10%
 
 ### 3. Docker Compose Settings
 
-Il-prod compose (`docker-compose.prod.yml`) juża `redis:8.8.5-alpine`. Żid:
+Il-prod compose (`docker-compose.prod.yml`) juża `redis:8.8.6-alpine`. Żid:
 
 ```yaml
 redis:
-  image: redis:8.8.5-alpine
+  image: redis:8.8.6-alpine
   command:
     [
       "redis-server",
@@ -143,7 +143,7 @@ redis:
 
 **Redis wahda ghal repliki kollha** — l-iskript Lua tal-limitatur tar-rata jiddependi fuq spazju ewlieni awtorevoli wieħed. Każijiet Redis multipli wara repliki jitilfu l-atomiċità u jirdoppjaw il-baġit. Uża Redis wieħed (jew Redis Sentinel cluster b'failover) għar-repliki kollha tal-applikazzjoni.
 
-**Għadd ta' konnessjoni:** Kull replika tal-applikazzjoni tiftaħ** 2 TCP konnessjonijiet** to Redis (rata limitatur klijent + kwota maħżen klijent). F'10 repliki → 20 konnessjonijiet, sew fil-limitu ta '10k konnessjoni ta' istanza default Redis.
+**Għadd ta' konnessjoni:** Kull replika tal-applikazzjoni tiftaħ** 2 TCP konnessjonijiet** to Redis (rata limitatur klijent + kwota maħżen klijent). F'10 repliki → 20 konnessjonijiet, sew fil-limitu ta 'konnessjoni ta' 10k istanza default Redis.
 
 ### 5. Monitoraġġ
 
@@ -197,7 +197,7 @@ flowchart LR
 | `src/lib/db/apiKeys.ts`            | Auth cache — Redis→SQLite fallback                                           |
 | `src/lib/quota/redisQuotaStore.ts` | Klijent Redis separat għal maħżen tal-kwota fakultattiv                      |
 | `src/lib/quota/storeFactory.ts`    | Qlib bejn sewwieqa tal-kwota `sqlite` u `redis`                              |
-| `docker-compose.prod.yml`          | Prod Redis container (immaġni `redis:8.8.5-alpine`)                          |
+| `docker-compose.prod.yml`          | Prod Redis container (immaġni `redis:8.8.6-alpine`)                          |
 | `.env.example`                     | Redis env vars dokumentazzjoni                                               |
 | `src/app/api/local/redis/`         | rotot API għall-orkestrazzjoni tal-kontejners dev                            |
-| `bin/cli/commands/redis.mjs`       | kmandi CLI għall-orkestrazzjoni tal-kontenituri dev                          |
+| `bin/cli/commands/redis.mjs`       | CLI kmandi għall-orkestrazzjoni tal-kontenituri dev                          |

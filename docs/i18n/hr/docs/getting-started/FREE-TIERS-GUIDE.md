@@ -28,7 +28,7 @@ Ovi pružatelji usluga imaju ponavljajući put bez ključa ili neograničen pris
 | **Oprašivanja**   | Trenutačni set modela bez ključa; neki bivši modeli više nisu proizvedeni ili im je potreban ključ | Bez ključa; nema objavljenog ograničenja tokena                                                                | Nema vjerodajnica davatelja za modele bez ključa                    |
 | **Cloudflare AI** | Radnički AI katalog                                                                                | Revidirani skup procjenjuje ~ 23M tokens/month iz objavljenih jedinica upotrebe (katalog revidiran 2026-11-23) | Cloudflare račun i API vjerodajnice                                 |
 | **Gemini**        | Gemini Flash obitelj                                                                               | Promjenjiva ograničenja brzine project/model ; u naslovu nije uključen fiksni mjesečni token                   | Google AI Studio API ključ; provjerite aktivna ograničenja projekta |
-| **Groq**          | Llama, GPT-OSS i Qwen modeli                                                                       | Revidirane skupne procjene ~ 24M tokens/month (4 ograničenja po modelu, katalog revidiran 2026-11-23)          | Groq API ključ; primjenjuju se ograničenja stope                    |
+| **Groq**          | Llama, GPT-OSS i Qwen modeli                                                                       | Revidirane skupne procjene ~ 24M tokens/month (4 ograničenja po modelu, revidirani katalog 2026-11-23)         | Groq API ključ; primjenjuju se ograničenja stope                    |
 
 ### Potpore za registraciju i krediti specifični za pružatelja usluga
 
@@ -45,8 +45,8 @@ Ovi pružatelji usluga nude potpore za registraciju ili promotivne kredite, u sk
 
 Ovi pružatelji usluga imaju** besplatne razine** s određenim ograničenjima:
 
-| Davatelj                        | Besplatno ograničenje                                                                                 | Modeli                                     | Najbolje za |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------ | ----------- |
+| Davatelj                        | Besplatno ograničenje                                                                                 | Najbolje za                                |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------ |
 | **GitHub modeli**               | Revidirani zajednički skup procjenjuje ~ 18M tokens/month                                             | Široka evaluacija modela                   |
 | **Lice koje grli**              | Mali ponavljajući mjesečni skup                                                                       | Eksperimenti i raznolikost modela          |
 | **OpenRouter besplatni modeli** | Zajednički skup s ograničenim zahtjevima; izborna jednokratna nadoplata povećava ponavljajući dodatak | Širok rezervni katalog                     |

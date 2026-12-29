@@ -12,22 +12,22 @@ Komplett guide för att konfigurera leverantörer, skapa kombinationer, integrer
 
 ## Innehållsförteckning
 
-- [Prisöversikt](#-pricing-at-a-glance)
+- [Prissättning i en överblick](#-pricing-at-a-glance)
 - [Användningsfall](#-use-cases)
-- [Konfiguration av leverantörer](#-provider-setup)
-- [CLI-integration](#-cli-integration)
-- [Driftsättning](#-deployment)
+- [Leverantörsinställningar](#-provider-setup)
+- [CLI integration](#-cli-integration)
+- [Spridning](#-deployment)
 - [Tillgängliga modeller](#-available-models)
 - [Avancerade funktioner](#-advanced-features)
-- [Automatisk dirigering (ingen konfiguration)](#-auto-routing-zero-config)
-- [MCP- och A2A-integration](#-mcp--a2a-integration)
-- [Kompetenssystem](#-skills-system)
+- [Auto-routing (nollkonfiguration)](#-auto-routing-zero-config)
+- [MCP & A2A integration](#-mcp--a2a-integration)
+- [Färdighetssystem](#-skills-system)
 - [Minnessystem](#-memory-system)
 - [Webhooks](#-webhooks)
-- [Molnagenter](#-cloud-agents)
-- [Programmatisk hantering](#-programmatic-management)
-- [Internt CLI](#-internal-cli)
-- [Skrivbordsapplikation (Electron)](#-desktop-application-electron)
+- [Molnagenter](#️-cloud-agents)
+- [Programmatic Management](#️-programmatic-management)
+- [Inre CLI](#-internal-cli)
+- [Skrivbordsapplikation (Electron)](#️-desktop-application-electron)
 
 ---
 
@@ -364,7 +364,7 @@ omniroute
 omniroute --port 3000
 ```
 
-CLI laddar automatiskt `.env` från `~/.omniroute/.env` eller `./.env`. En `./.env` i arbetskatalogen kan endast ställa in en kort godkännandelista med nycklar (`REQUIRE_API_KEY`, locale, tidszon och färginställningar, inte portarna); lägg allt annat i `~/.omniroute/.env`. Se [CLI lanseringskontrakt](CLI-LAUNCH-CONTRACTS.md#working-directory-env).
+CLI laddar automatiskt `.env` från `~/.omniroute/.env` eller `./.env`. En `./.env` i arbetskatalogen kan bara ställa in en kort godkännandelista med nycklar (`REQUIRE_API_KEY`, locale, tidszon och färginställningar, inte portarna); lägg allt annat i `~/.omniroute/.env`. Se [CLI lanseringskontrakt](CLI-LAUNCH-CONTRACTS.md#working-directory-env).
 
 ### Fackläge
 
@@ -378,7 +378,7 @@ Kommandot återkommer när servern och facket är klara.
 
 Servern fortsätter utan terminalen.
 
-Fackläge stöder macOS, Windows och grafiska Linux sessioner. Fackläget öppnar inte instrumentbrädan automatiskt.
+Fackläge stöder macOS, Windows och grafiska Linux sessioner. Fackläge öppnar inte instrumentbrädan automatiskt.
 
 Använd fackmenyn för dessa åtgärder:
 
@@ -401,7 +401,7 @@ Aktivera start vid nästa maskininloggning:
 omniroute autostart enable
 ```
 
-Autostart använder fackläge på macOS, Windows, och grafiska Linux sessioner. Headless Linux använder den befintliga systemd användartjänsten.
+Autostart använder fackläge på macOS, Windows och grafiska Linux sessioner. Headless Linux använder den befintliga systemd användartjänsten.
 
 Inaktivera start vid inloggning:
 
@@ -490,7 +490,7 @@ För värdintegrerat läge med CLI binärer, se Docker avsnittet i huvuddokument
 
 ### Void Linux (xbps-src)
 
-Void Linux användare kan paketera och installera OmniRoute naturligt med hjälp av `xbps-src` -korskompileringsramverket. Detta automatiserar den fristående Node.js -byggnaden tillsammans med de nödvändiga inbyggda `better-sqlite3` -bindningarna.
+Void Linux användare kan paketera och installera OmniRoute naturligt med hjälp av `xbps-src` -korskompileringsramverket. Detta automatiserar den fristående Node.js -konstruktionen tillsammans med de nödvändiga inbyggda `better-sqlite3` -bindningarna.
 
 <details>
 <summary><b>Visa xbps-src mall</b></summary>
@@ -517,60 +517,60 @@ export npm_config_fund=false
 export npm_config_audit=false
 
 do_build() {
-	# Determine target CPU arch for node-gyp
-	local _gyp_arch
-	case "$XBPS_TARGET_MACHINE" in
-		aarch64*) _gyp_arch=arm64 ;;
-		armv7*|armv6*) _gyp_arch=arm ;;
-		i686*) _gyp_arch=ia32 ;;
-		*) _gyp_arch=x64 ;;
-	esac
+  # Determine target CPU arch for node-gyp
+  local _gyp_arch
+  case "$XBPS_TARGET_MACHINE" in
+    aarch64*) _gyp_arch=arm64 ;;
+    armv7*|armv6*) _gyp_arch=arm ;;
+    i686*) _gyp_arch=ia32 ;;
+    *) _gyp_arch=x64 ;;
+  esac
 
-	# 1) Install all deps – skip scripts
-	NODE_ENV=development npm ci --ignore-scripts
+  # 1) Install all deps – skip scripts
+  NODE_ENV=development npm ci --ignore-scripts
 
-	# 2) Build the Next.js standalone bundle
-	npm run build
+  # 2) Build the Next.js standalone bundle
+  npm run build
 
-	# 3) Copy static assets into standalone
-	cp -r .next/static .next/standalone/.next/static
-	[ -d public ] && cp -r public .next/standalone/public || true
+  # 3) Copy static assets into standalone
+  cp -r .next/static .next/standalone/.next/static
+  [ -d public ] && cp -r public .next/standalone/public || true
 
-	# 4) Compile better-sqlite3 native binding
-	local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
-	(cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
+  # 4) Compile better-sqlite3 native binding
+  local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
+  (cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
 
-	# 5) Place the compiled binding into the standalone bundle
-	local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
-	mkdir -p "$_bs3_release"
-	cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
+  # 5) Place the compiled binding into the standalone bundle
+  local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
+  mkdir -p "$_bs3_release"
+  cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
 
-	# 6) Remove arch-specific sharp bundles
-	rm -rf .next/standalone/node_modules/@img
+  # 6) Remove arch-specific sharp bundles
+  rm -rf .next/standalone/node_modules/@img
 
-	# 7) Copy pino runtime deps omitted by Next.js static analysis:
-	for _mod in pino-abstract-transport split2 process-warning; do
-		cp -r "node_modules/$_mod" .next/standalone/node_modules/
-	done
+  # 7) Copy pino runtime deps omitted by Next.js static analysis:
+  for _mod in pino-abstract-transport split2 process-warning; do
+    cp -r "node_modules/$_mod" .next/standalone/node_modules/
+  done
 }
 
 do_check() {
-	npm run test:unit
+  npm run test:unit
 }
 
 do_install() {
-	vmkdir usr/lib/omniroute/.next
-	vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
+  vmkdir usr/lib/omniroute/.next
+  vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
 
-	# Prevent removal of empty Next.js app router dirs by the post-install hook
-	for _d in \
-		.next/standalone/.next/server/app/dashboard \
-		.next/standalone/.next/server/app/dashboard/settings \
-		.next/standalone/.next/server/app/dashboard/providers; do
-		touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
-	done
+  # Prevent removal of empty Next.js app router dirs by the post-install hook
+  for _d in \
+    .next/standalone/.next/server/app/dashboard \
+    .next/standalone/.next/server/app/dashboard/settings \
+    .next/standalone/.next/server/app/dashboard/providers; do
+    touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
+  done
 
-	cat > "${WRKDIR}/omniroute" <<'EOF'
+  cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
 export PORT="${PORT:-20128}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
@@ -578,11 +578,11 @@ export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
 exec node /usr/lib/omniroute/.next/standalone/server.js "$@"
 EOF
-	vbin "${WRKDIR}/omniroute"
+  vbin "${WRKDIR}/omniroute"
 }
 
 post_install() {
-	vlicense LICENSE
+  vlicense LICENSE
 }
 ```
 
@@ -627,7 +627,7 @@ För den fullständiga referensen till miljövariabeln, se [README](../README.md
 >
 > Om en leverantörs inbyggda lista har glidit, använd** Importera från /models** på den sidan (eller aktivera** Automatisk synkronisering** ) för att hämta live-uppströmskatalogen. Detta verifierades i v3.8.50 för LLM7.io (`gemini-3.1-flash-lite`) och UncloseAI (`solidrust/Hermes-3-Llama-3.1-8B-AWQ`); Den anonyma tillgången till pollinering förblev uppströms begränsad under samma testpass.
 
-**Claude kod (`cc/`)** — Pro/Max OAuth: `cc/claude-opus-4-8`, `cc/claude-opus-4-7`, `cc/claude-opus-4-6`, `cc/claude-opus-4-5-20251101`, `cc/claude-sonnet-4-6`, `cc/claude-sonnet-4-5-20250929`, `cc/claude-haiku-4-5-20251001`
+**Claude -kod (`cc/`)** — Pro/Max OAuth: `cc/claude-opus-4-8`, `cc/claude-opus-4-7`, `cc/claude-opus-4-6`, `cc/claude-opus-4-5-20251101`, `cc/claude-sonnet-4-6`, `cc/claude-sonnet-4-5-20250929`, `cc/claude-haiku-4-5-20251001`
 
 **Codex (`cx/`)** — Plus/Pro OAuth: `cx/gpt-5.5` (+ ansträngningsnivåer: `gpt-5.5-xhigh`, `gpt-5.5-high`, `gpt-5.5-medium`, `gpt-5.5-low`), `cx/gpt-5.4`, `cx/gpt-5.4-mini`, `cx/gpt-5.3-codex`, `cx/gpt-5.3-codex-spark`
 
@@ -669,7 +669,7 @@ För den fullständiga referensen till miljövariabeln, se [README](../README.md
 
 **Gemini (Google Cloud `gemini/`)** : Synkroniserad live per API nyckel från Google — ingen statisk lista. Koppla in en nyckel** Dashboard → leverantörer** använd sedan** Tillgängliga modeller** för att importera den aktuella katalogen (t.ex. `gemini/gemini-3-pro`, `gemini/gemini-3-flash`).
 
-#### Vertex AI med Application Default Credentials
+### Vertex AI med Application Default Credentials
 
 ADC är avstängt som standard. Ställ in `OMNIROUTE_VERTEX_ADC=true` på servern först: det låter en nyckellös Vertex-anslutning använda OmniRoute värdens egen Google Cloud-identitet.
 
@@ -715,7 +715,7 @@ Eller använd Dashboard:** Leverantörer → [Provider] → anpassade modeller**
 Anmärkningar:
 
 - OpenRouter och OpenAI/Anthropic-compatible -leverantörer hanteras från** Tillgängliga modeller** endast. Manuell tillägg, import och automatisk synkronisering hamnar i samma lista med tillgängliga modeller, så det finns ingen separat avsnitt för anpassade modeller för dessa leverantörer.
-- De** Anpassade modeller** sektionen är avsedd för leverantörer som inte exponerar hanterade importer av tillgängliga modeller.
+- De** Anpassade modeller** sektionen är avsedd för leverantörer som inte exponerar hanterad import av tillgängliga modeller.
 
 ### Inbyggd Anthropic med en anpassad Messages-slutpunkt
 
@@ -725,7 +725,7 @@ Slutpunkten gäller endast API nycklar. En Claude OAuth token (`sk-ant-oat…`) 
 
 ### Anpassade OpenAI-kompatibla leverantörer
 
-Vilken gateway som helst som talar OpenAI API (en proxy, vLLM, en tredjepartsaggregator) kan läggas till som sin egen leverantörsnod:
+Vilken gateway som helst som talar OpenAI API (en självvärdad proxy, vLLM, en tredjepartsaggregator) kan läggas till som sin egen leverantörsnod:
 
 1. **Leverantörer → Lägg till OpenAI kompatibel** .
 2. **Namn** : en displayetikett för noden.
@@ -746,13 +746,13 @@ prefix: "<prefix>" is a reserved provider prefix — choose a different prefix (
 
 Välj ett distinkt prefix (`mygw`, `acme-proxy`). Om förfrågningar till en anpassad nod misslyckas med ett fel som namnger en inbyggd leverantör eller dess autentiseringsuppgifter, kontrollera om nodens prefix är reserverat: noder som sparats innan den här regeln existerade lagras fortfarande, men deras prefix leder till den inbyggda leverantören. Redigera noden och ge den ett nytt prefix.
 
-#### Per-anslutning gateway-alternativ
+#### Gatewayalternativ per anslutning
 
 Dessa nycklar går i en anslutnings `providerSpecificData` (till exempel via `PUT /api/providers/{id}`):
 
 - `toolNameMaxLength` (heltal, 1–1024) — för OpenAI -chattformatkompatibla anslutningar vars gateway avvisar långa verktygsnamn. Längre namn skickas som korta alias och återställs i svaret. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go och Muse Code alias redan över 64 tecken utan inställning. Ett anslutningsvärde ersätter Azure OpenAI / Azure AI Foundry-standarden (en Azure-anslutning bakom en striktare gateway) och anger gränsen för en anpassad kompatibel nod; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go och Muse Code behåller sin registergräns och ignorerar den.
 - `quotaEndpoint` — gatewayens quota/credits slutpunkt, läs för instrumentpanelens kvotremsa och kvotmedveten routing. Fungerar på både OpenAI- och Anthropic-kompatibla anslutningar; den fullständiga formen dokumenteras i `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: ställ in den på `"openai-format"` för att behålla klientens `cache_control` markörer i OpenAI-formatförfrågningar, för uppströms som accepterar dem som LiteLLM eller Anthropic-kompatibla proxyservrar. Den är avstängd som standard. OpenAI-kompatibla anslutningar har det också i instrumentpanelen, som** Genomföring av cachekontroll** i dialogrutan Lägg till och Redigera anslutning. Det alternativet räcker inte i sig. Med** Klientcachekontroll** på automatisk (standard) hålls markörer endast för Claude -kodförfrågningar, och endast när anslutningen också ställer in `cache.supportsPromptCaching` till `true`, som i exemplet nedan. För att behålla dem för varje kund, välj** Bevara alltid** i stället. `PUT` ersätter hela `cache` objektet, så skicka båda nycklarna.
+- `cache.cacheControlPassthrough`: ställ in den på `"openai-format"` för att behålla klientens `cache_control` markörer i OpenAI-formatförfrågningar, för uppströms som accepterar dem som LiteLLM eller Anthropic-kompatibla proxyservrar. Den är avstängd som standard. OpenAI-kompatibla anslutningar har det också i instrumentpanelen, som** Genomföring av cachekontroll** i dialogrutan Lägg till och Redigera anslutning. Det alternativet räcker inte i sig. Med** Klientcachekontroll** på automatisk (standard) hålls markörer endast för Claude -kodförfrågningar, och endast när anslutningen också ställer in `cache.supportsPromptCaching` till `true`, som i exemplet nedan. För att behålla dem för varje kund, lämna genomgången på och ställ in** Klientcachekontroll** till** Bevara alltid** . `PUT` ersätter hela `cache` objektet, så skicka båda nycklarna.
 
 ```json
 {
@@ -1014,7 +1014,7 @@ OmniRoute implementerar motståndskraft på leverantörsnivå med fem komponente
    - **Max samtidiga förfrågningar** — Maximalt antal samtidiga förfrågningar per konto
 
 2. **Anslutning Nedkylning** — Per-auth-typ-konfiguration för en enda anslutning efter omprövningsbara misslyckanden:
-   - **Basnedkylning** — Standard nedkylningsfönster för omprövningsbara uppströmsfel
+   - **Basnedkylning** — Standard nedkylningsfönster för uppströmsfel som går att försöka igen
    - **Använd uppströms Försökstips** — hedrar auktoritativa `Retry-After` eller återställningstips när de tillhandahålls
    - **Max backoff-steg** — Maximal exponentiell backoff-nivå för upprepade misslyckanden
 3. **Leverantörs strömbrytare** — Spårar leverantörsfel från ända till ända, markerar en leverantör som degraderats vid den konfigurerade varningströskeln och öppnar brytaren när den konfigurerade feltröskeln nås:
@@ -1084,7 +1084,7 @@ Inställningssidan är organiserad i** 7 flikar** för enkel navigering:
 | **Säkerhet**    | Login/Password inställningar, IP åtkomstkontroll, API auth för `/models`, Provider Blocking, prompt-injection guard                                               |
 | **Routing**     | Global routingstrategi (Fill First / Round Robin / P2C / Random / Minst använd / Kostnadsoptimerad), jokerteckenmodellalias, reservkedjor, kombinationsstandarder |
 | **Elasticitet** | Begärkö, nedkylning av anslutning, konfiguration av leverantörsbrytare och beteende för att vänta på nedkylning                                                   |
-| **Avancerad**   | Global proxykonfiguration (HTTP/SOCKS5), åsidosättande av proxy per leverantör                                                                                    |
+| **Avancerad**   | Global proxykonfiguration (HTTP/SOCKS5), åsidosättningar av proxy per leverantör                                                                                  |
 
 General duplicerar inte längre skrivskyddad loggning och cache-anteckningar. Databaslagring och optimeringsinställningar bibehålls genom `/api/settings/database`; manuell cache-rensning använder `DELETE /api/cache`. Radkapslar för begäran och proxylogg styrs av `CALL_LOGS_TABLE_MAX_ROWS` och `PROXY_LOGS_TABLE_MAX_ROWS`.
 
@@ -1126,10 +1126,10 @@ Content-Type: multipart/form-data
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-`deepgram/nova-3` är den ursprungliga Deepgram-rutten och behöver en Deepgram API -nyckel. Om endast OpenRouter är konfigurerat, använd `openrouter/deepgram/nova-3`.
+Prefixet väljer leverantören. När den leverantören inte har någon nyckel, går begäran till den första anslutna leverantören som listar samma modell, så `deepgram/nova-3` går igenom OpenRouter om bara OpenRouter har en nyckel.
 
 **Tal-till-text (transkription)** leverantörer:
 
@@ -1179,7 +1179,7 @@ Globala kombinationsstandarder kan ställas in** Dashboard → Inställningar �
 
 Kombinationsoptimeringar med noll latens är opt-in. Lämna** Noll latensoptimeringar** inaktiverad för att förhindra dessa latensfunktioner från att tävla mot reservmål, hoppa över mål baserat på TTFT historik eller komprimera reservförfrågningar; genom att möjliggöra konfigurerad säkring, prediktiva TTFT hopp och proaktiv reservkomprimering för att byta ut routing/request trohet mot lägre svansfördröjning.
 
-Inaktivera** Resonera token buffert** när uppströmsleverantörer kräver strikta `max_tokens` / `maxOutputTokens` -gränser. När kombinerad routing är aktiverad lägger den bara till resonemangsmodellens utrymme för modeller med ett känt utdatatak och lämnar klienttokengränsen oförändrad när det säkra buffrade värdet skulle överskrida det taket. Om klientgränsen redan är över ett känt tak, klämmer OmniRoute ner det till det locket innan uppströmsbegäran skickas.
+Inaktivera** Resonera token buffert** när uppströmsleverantörer kräver strikta `max_tokens` / `maxOutputTokens` -gränser. När kombinerad routing är aktiverad lägger den bara till resonemangsmodellens utrymme för modeller med ett känt utdatatak och lämnar klienttokengränsen oförändrad när det säkra buffrade värdet skulle överskrida det taket. Om klientgränsen redan är över ett känt tak, klämmer OmniRoute ner det till det locket innan uppströmsförfrågan skickas.
 
 ---
 
@@ -1231,19 +1231,19 @@ Den automatiska routern beskrivs fullständigt i [AUTO-COMBO.md](../routing/AUTO
 
 ---
 
-## 🔌 MCP- och A2A-integration
+## 🔌 MCP & A2A integration
 
-OmniRoute är både en **MCP-server** (Model Context Protocol) och en **A2A-server** (Agent-to-Agent JSON-RPC 2.0). Alla MCP-kompatibla IDE:er och agentvärdar kan anropa OmniRoute-verktyg direkt — inget extra omslag krävs.
+OmniRoute är både en**MCP -server** (Model Context Protocol) och en**A2A server** (Agent-to-Agent JSON-RPC 2.0). Alla MCP-kompatibla IDE eller agentvärdar kan anropa OmniRoute verktyg direkt — utan extra omslag krävs.
 
-### MCP-transporter
+### MCP transporter
 
 - **SSE**: `http://localhost:20128/api/mcp/sse`
-- **Strömningsbar HTTP**: `http://localhost:20128/api/mcp/stream`
-- **stdio**: `omniroute --mcp` (för IDE-insticksprogram som föredrar stdio)
+- **Strömbar HTTP** : `http://localhost:20128/api/mcp/stream`
+- **stdio** : `omniroute --mcp` (för IDE -plugins som föredrar stdio)
 
 ### Anslut Claude Desktop
 
-Redigera `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) eller motsvarande fil i Windows/Linux:
+Redigera `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) eller motsvarande på Windows/Linux:
 
 ```json
 {
@@ -1256,13 +1256,13 @@ Redigera `~/Library/Application Support/Claude/claude_desktop_config.json` (macO
 }
 ```
 
-### Anslut Cursor / Continue / VS Code MCP
+### Anslut Cursor / Fortsätt / VS Kod MCP
 
-Använd SSE-URL:en `http://localhost:20128/api/mcp/sse` och en Bearer-API-nyckel som skapats under **Kontrollpanel → API-nycklar**.
+Använd SSE URL `http://localhost:20128/api/mcp/sse` och en bärare API -nyckel genererad i** Tangenter för instrumentbrädan → API** .
 
 ### Omfattningar
 
-MCP definierar för närvarande 32 namngivna omfattningar. Varje Bearer-nyckel kan begränsas till specifika omfattningar — se [MCP-SERVER.md](../frameworks/MCP-SERVER.md) för den auktoritativa förteckningen över omfattningar och verktyg samt [A2A-SERVER.md](../frameworks/A2A-SERVER.md) för JSON-RPC-schemat.
+MCP definierar namngivna scopes. Varje bärarnyckel kan begränsas till specifika scopes — se [MCP-SERVER.md](../frameworks/MCP-SERVER.md) för auktoritativ scope och verktygsinventering och [A2A-SERVER.md](../frameworks/A2A-SERVER.md) för JSON-RPC-schemat.
 
 ---
 
@@ -1351,7 +1351,7 @@ Se [API_REFERENCE.md](../reference/API_REFERENCE.md) för den fullständiga kata
 
 ## 💻 Intern CLI
 
-OmniRoute levererar en intern CLI (`omniroute …`) för installation, diagnostik och körtidskontroll. Detta är** separat från sidan "CLI Tools" i instrumentpanelen** , som konfigurerar tredje part CLIs (Claude Code, Cursor, Codex, Cline, …) så att de kan prata med OmniRoute.
+OmniRoute levererar en intern CLI (`omniroute …`) för installation, diagnostik och körtidskontroll. Detta är** separat från sidan "CLI Tools" i instrumentpanelen** , som konfigurerar tredje part CLIs (Claude Code, Cursor, Codex, Cline, ...) så att de kan prata med OmniRoute.
 
 ```bash
 omniroute setup                    # Interactive wizard (password, providers, combos)

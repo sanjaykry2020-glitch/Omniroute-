@@ -10,13 +10,12 @@ OmniRoute sender en familie af `setup-*` -kommandoer, der konfigurerer en kodend
 
 Kataloget og automatiseringskommandoerne dækker forskellige sæt værktøjer:
 
-| Overflade                      | Tælle            | Hvad det betyder                                                                                                                        |
-| ------------------------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Værktøjskatalog                | 39               | Dokumenterede kodningsværktøjer og -agenter, herunder manuelle og IDE integrationer                                                     |
-| `omniroute setup-omp`          | Oh My Pi (`omp`) | `~/.omp/agent/models.yml` (`providers.omniroute`, nøgle via env-var NAME) + valgfri `modelRoles` flette ind i `~/.omp/agent/config.yml` | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup` | Begge |
-| `omniroute run <target>`       | 8                | Start adaptere, der leverer målets slutpunkt, legitimationsoplysninger og model                                                         |
-| `omniroute configure <target>` | 12               | Interaktive konfigurationsopskrifter understøttet af `setup-*` -kommandoer                                                              |
-| `setup-*` kommandoer           | 16               | Registrerede opsætningskommandoer, inklusive guided/manual editor opsætning                                                             |
+| Overflade                      | Tælle | Hvad det betyder                                                                    |
+| ------------------------------ | ----- | ----------------------------------------------------------------------------------- |
+| Værktøjskatalog                | 39    | Dokumenterede kodningsværktøjer og -agenter, herunder manuelle og IDE integrationer |
+| `omniroute run <target>`       | 8     | Start adaptere, der leverer målets slutpunkt, legitimationsoplysninger og model     |
+| `omniroute configure <target>` | 12    | Interaktive konfigurationsopskrifter understøttet af `setup-*` -kommandoer          |
+| `setup-*` kommandoer           | 16    | Registrerede opsætningskommandoer, inklusive guided/manual editor opsætning         |
 
 Optællinger afspejler [værktøjsmanifestet](../../config/cli-tools-manifest.json) og [kommandoregistret](../../bin/cli/commands/registry.mjs) 2026-11-17. En katalogpost indebærer ikke en startadapter. Se [CLI -værktøjskataloget](../reference/CLI-TOOLS.md) for den fulde beholdning.
 
@@ -47,7 +46,7 @@ For den engangs, håndskrevne basisopsætning af de to rigeste integrationer, se
 
 ## Mesterbord
 
-Hver kommando ærer** aktiv kontekst** (indstillet med `omniroute connect`, se [Remote Mode](./REMOTE-MODE.md) ) eller eksplicitte `--remote <url> --api-key <key>` flag. "Lokal vs fjernbetjening" nedenfor betyder: uden flag målretter den mod `http://localhost:20128`; med `--remote` (eller en aktiv fjernkontekst) konfigurerer den den server som backend og skriver konfigurationen lokalt. Katalogbaserede opskrifter henter også modeller fra den server.
+Hver kommando ærer** aktiv kontekst** (indstillet med `omniroute connect`, se [Remote Mode](./REMOTE-MODE.md) ) eller eksplicitte `--remote <url> --api-key <key>` flag. "Lokal vs fjernbetjening" nedenfor betyder: uden flag målretter den mod `http://localhost:20128`; med `--remote` (eller en aktiv ekstern kontekst) konfigurerer den den server som backend og skriver konfigurationen lokalt. Katalogbaserede opskrifter henter også modeller fra den server.
 
 | Kommando                   | Værktøj                        | Hvad den skriver                                                                                                                                                      | Nøgle flag                                                                                                                                 | Lokal vs fjernbetjening |
 | -------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- |
@@ -67,6 +66,7 @@ Hver kommando ærer** aktiv kontekst** (indstillet med `omniroute connect`, se [
 | `omniroute setup-gemini`   | Gemini CLI (native Gemini API) | `~/.gemini/settings.json` — auth udvælgelse og model; `~/.gemini/.env` — nøgle, server root og Gemini miljø                                                           | `--remote` `--context` `--api-key` `--model` `--yes` `--dry-run` `--port` `--gemini-home` `--settings-path` `--env-path`                   | Begge                   |
 | `omniroute setup-5dive`    | 5dive (agentflåde)             | Intet under `$HOME` — skriver et 5dive** auth-profil** (`/var/lib/5dive/auth-profiles/<name>/`) via `5dive agent auth set`; root-only, kører på flådeværten           | `--remote` `--api-key` `--model` `--auth-profile` `--agent` `--byo-provider` `--fivedive-bin` `--no-sudo` `--yes` `--dry-run` `--port`     | Begge                   |
 | `omniroute setup-whycodes` | WhyCodes                       | WhyCodes `config.toml` (`[providers.omniroute]` + `[default_model]`); stien er `$WHYCODES_HOME/config.toml` eller `~/.whycodes/config.toml`                           | `--remote` `--api-key` `--model` `--yes` `--dry-run` `--port` `--config-path`                                                              | Begge                   |
+| `omniroute setup-omp`      | Oh My Pi (`omp`)               | `~/.omp/agent/models.yml` (`providers.omniroute`, nøgle via env-var NAME) + valgfri `modelRoles` flette ind i `~/.omp/agent/config.yml`                               | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup`          | Begge                   |
 | `omniroute run <target>`   | Runtime launch (generisk)      | Intet — spawn `claude`/`codex`/`aider`/`goose`/`opencode`/`qwen`/`gemini`/`whycodes` med den rigtige env og args; Qwen og Gemini bruger et midlertidigt isoleret hjem | `--remote` `--base-url` `--context` `--provider` `--model` `--api-key` `--api-key-env` `--dry-run` `--json` `--port` `--profile` `--token` | Begge                   |
 | `omniroute launch`         | Claude kode                    | Intet — afføder `claude` med `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` injiceret                                                                                    | `--remote` `--api-key` `--token` `--profile` `--port`                                                                                      | Begge                   |
 | `omniroute launch <tool>`  | Ethvert startbart værktøj      | Intet i din egen konfiguration: Per-lancering konfiguration i en privat temp dir, et sessionstoken                                                                    | `--model` `--all-models` `--list` `--remote` `--port` `--api-key` `--profile` `--dry-run` `--json`                                         | Begge                   |
@@ -76,7 +76,7 @@ Bemærkninger om flag (verificeret i kommandokilden):
 
 - `--remote <url>` — brug en ekstern OmniRoute (tilsidesætter `--port` og den aktive kontekst). `--api-key <key>` leverer legitimationsoplysningerne for den server (standard til `OMNIROUTE_API_KEY` env var eller den aktive konteksts token).
 - `--only <patterns>` — kommaseparerede understrenge; behold kun model IDs der matcher (f.eks. `--only glm,kimi`). Tilgængelig på `setup-codex`, `setup-claude`, `setup-opencode`, `setup-continue`, `setup-cursor`, `setup-crush`, `setup-zed`.
-- `--dry-run` — udskriv præcis, hvad der ville blive skrevet uden at røre ved filsystemet. Tilgængelig på hver `setup-*` kommando** undtagen** `setup-cursor` (som aldrig skriver en fil).
+- `--dry-run` — udskriv præcis, hvad der ville blive skrevet uden at røre filsystemet. Tilgængelig på hver `setup-*` kommando** undtagen** `setup-cursor` (som aldrig skriver en fil).
 - `--model <id>` — påkrævet (eller valgt interaktivt) for de værktøjer, der ikke har nogen model auto-discovery: Cline, Kilo, Roo, Goose, Qwen, Gemini, Aider, 5dive, WhyCodes. Disse værktøjer accepterer også `--yes` til ikke-interaktive kørsler (som så kræver `--model`). `setup-opencode` tager `--model` for at indstille standardmodellen på topniveau. `setup-omp` har model auto-discovery, så der kræves ingen flag: `--model` stifter `default` -rollen og `--role <name>=<id[:thinking]>` (gentagelig eller `--roles-all`) fusionerer per-rolle-stifter til `modelRoles`; `@alias` værdier er angivet i den skrevne YAML.
 - `--model <id>` på `omniroute run` følger manifestets per-mål ledninger (`bin/cli/cli-manifest.mjs`):** hjælper** modtager `--model openai/<id>`, og** åben kode** og** omp** modtage `--model omniroute/<id>` (præfikset tilføjes kun, når id'et ikke allerede bærer det);** qwen** og** gemini** modtage id'et ordret;** claude** får det via `ANTHROPIC_MODEL`,** gås** via `GOOSE_MODEL`,** hvorfor-koder** via `-P omniroute -m <id>`, og** kodex** via `-c model_providers.omniroute.*` args.**Qwen er det eneste køremål, der hårdt kræver `--model`** — `omniroute run qwen` uden det afslutter `2` med en eksplicit fejl.
 - `--port <port>` — lokal OmniRoute port (standard `20128`, ignoreret, når `--remote` er indstillet). Til stede på alle `setup-*` og begge launchers.
@@ -95,7 +95,7 @@ omniroute configure whycodes
 omniroute configure omp          # per-role model picker, then delegates to setup-omp
 ```
 
-`configure` uddelegerer i øjeblikket til de testede opskrifter for `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes` og `omp`. Katalogposter med kun IDE, MITM og kun guide forbliver eksplicitte `setup-*`/manual flows og præsenteres ikke som startbare mål.
+`configure` uddelegerer i øjeblikket til de testede opskrifter for `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes` og `omp`. Katalogposter, der kun er IDE, MITM og kun guide, forbliver eksplicitte `setup-*` /manual flows og præsenteres ikke som startbare mål.
 
 > `setup-opencode` er** letvægts openai-kompatibel** OpenCode integration. Der er også en mere omfattende plugin-integration — `omniroute setup opencode` —, som installerer `@omniroute/opencode-plugin`. Det er forskellige kommandoer; tabellen ovenfor dokumenterer `setup-opencode`.
 >
@@ -173,7 +173,7 @@ omniroute setup-qwen --model qwen/qwen3.8-max-preview
 omniroute setup-continue --dry-run
 ```
 
-Start uden at skrive nogen konfiguration overhovedet (kun env-injection):
+Start uden at skrive nogen konfiguration overhovedet (kun env-injektion):
 
 ```bash
 omniroute launch                 # Claude Code → local OmniRoute

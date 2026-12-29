@@ -83,7 +83,7 @@ Content-Type: application/json
 | `x-omniroute-connection` | 要求 | 通过 ID —将单模型请求固定到一个提供者连接（帐户），请参阅[每个请求的帐户固定](#account-pinning-per-request)                                                                                                                                              |
 | `x-omniroute-priority`   | 要求 | 对于可以在本地资源压力下推迟的工作，设置为`background` （不区分大小写）。省略的标头或任何其他值都使用交互优先级。                                                                                                                                        |
 | `X-OmniRoute-Cache`      | 回复 | `HIT`或`MISS` （非流式传输）                                                                                                                                                                                                                             |
-| `X-OmniRoute-Idempotent` | 回复 | `true`如果重复数据删除                                                                                                                                                                                                                                   |
+| `X-OmniRoute-Idempotent` | 回复 | `true`如果已进行重复数据删除                                                                                                                                                                                                                             |
 | `X-OmniRoute-Progress`   | 回复 | `enabled`如果进度跟踪开启                                                                                                                                                                                                                                |
 | `X-OmniRoute-Session-Id` | 回复 | OmniRoute使用的有效会话ID                                                                                                                                                                                                                                |
 | `X-OmniRoute-Request-Id` | 回复 | 请求相关 ID（已知时）                                                                                                                                                                                                                                    |
@@ -93,7 +93,11 @@ Content-Type: application/json
 
 > **When `X-OmniRoute-Decision` is missing:** a streaming request that has no answer after 1 s (15 s for some slower providers, and for Claude Code on `/v1/messages`) gets its `200` and keepalive frames before the upstream answers, so the headers that describe the route can no longer be sent. The same applies to a non-streaming request that waits longer than `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, which is off by default. `X-OmniRoute-Version` is sent in both cases.
 
+<!-- -->
+
 > **努力重新映射：**当OmniRoute降低Claude目标的`reasoning_effort` （在没有`max`或`xhigh`模型上降低`high` ， `minimal`到`none`，意味着没有思考）时，响应携带`X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`。当按照要求保持努力时，标题不存在。
+
+<!-- -->
 
 > Nginx 注意：如果您依赖下划线标头（例如`x_session_id`），请启用`underscores_in_headers on;`。
 
@@ -105,7 +109,7 @@ Content-Type: application/json
 
 OmniRoute在释放其Anthropic事件帧之前缓冲已完成的回复。在配置的幂等性窗口中重试可以重放相同的帧、工具IDs并使用`X-OmniRoute-Idempotent: true`停止原因，而无需生成另一个模型。内存中收据的范围为经过身份验证的API密钥、会话、模型和请求，默认情况下持续五秒（最多一分钟），并且每个回复的MiB限制为 1。每个进程最多缓存 64 个最近的回复。 8 MiB总预算还包括窗口期满后现有服务员持有的有效预订和收据。可以重试已取消或不完整的回复。当收据预算已满时，轮次仍会正常运行和流式传输，但OmniRoute不会为其存储任何收据，因此重试会生成新的回复。在发送任何工具输出之前，超过大小限制的回复会因错误而关闭。传输可以发送自己的保活 ping。
 
-此重播适用于符合条件的直接Gemini Web 流。无日志、无缓存、无存储、进度跟踪和敏感响应屏蔽请求绕过此重放。调用客户端仍然决定调用哪个工具来执行。
+此重播适用于符合条件的直接Gemini Web 流。无日志、无缓存、无存储、进度跟踪和敏感响应屏蔽请求绕过此重播。调用客户端仍然决定调用哪个工具来执行。
 
 #### 根据请求固定帐户
 
@@ -120,12 +124,12 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Where to find the id.** Open the provider page in the dashboard (**Dashboard → Providers → <provider>**) and click the `xxxxxxxx…` id chip on a connection row — it copies the full connection id.
-- **这要求尊重它。** `/v1/chat/completions`、 `/v1/messages`和`/v1/responses`上的单模型请求 (`provider/model`)。组合忽略标题：而是通过步骤自己的连接固定每个组合步骤的帐户。
+- **这要求尊重它。** `/v1/chat/completions`、 `/v1/messages`和`/v1/responses`上的单模型请求 (`provider/model`)。组合忽略标题：而是通过步骤自己的连接固定每个组合步骤的帐户。 `/v1/audio/transcriptions`也支持单模型请求，但冷却中的固定连接不会释放 pin。
 - **引脚是严格的，不是偏好。**专门使用销钉连接。请求内的失败会记录帐户的冷却时间，但不会**不是**轮换到同一提供者的同级帐户。
 - **冷却时间和配额释放引脚。**当固定连接正在冷却、配额耗尽或被配额策略阻止时，稍后的请求将回落到提供者的其他连接，就像未固定的流量一样。
 - **未知或禁用的 ID 失败。**不在提供者活动池中的 ID（已删除、已停用或属于其他提供者）不会留下符合条件的帐户，因此请求会失败，而不是默默地路由到其他地方。
 
-Claude代码通过`ANTHROPIC_CUSTOM_HEADERS`发送自定义标头。将其放在`~/.claude/settings.json`的`env`块中，或放在项目级`.claude/settings.json`中以固定每个项目的不同帐户：
+Claude代码通过`ANTHROPIC_CUSTOM_HEADERS`发送自定义标头。将其放在`~/.claude/settings.json`的`env`块中，或者放在项目级`.claude/settings.json`中以固定每个项目的不同帐户：
 
 ```jsonc
 {
@@ -141,7 +145,11 @@ Claude代码通过`ANTHROPIC_CUSTOM_HEADERS`发送自定义标头。将其放在
 
 > **删除的请求字段：**当上游400/422拒绝请求字段并且OmniRoute在没有这些字段的情况下重试时，响应会携带`X-OmniRoute-Dropped-Fields`以及删除的字段名称，以逗号分隔并排序（例如`seed, service_tier`；每个消息字段读取`messages.*.<name>`）。它仅列出名称，从不列出值，并且当没有删除任何内容时，它会消失。流式和非流式响应都携带它。
 
+<!-- -->
+
 > **成本遥测标头：**非流式成功响应还携带`X-OmniRoute-*`成本遥测集— `X-OmniRoute-Response-Cost` （USD，固定 10 位小数； `0.0000000000`表示free/unpriced）、 `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`、 `X-OmniRoute-Model`、 `X-OmniRoute-Provider`、 `X-OmniRoute-Latency-Ms`、 `X-OmniRoute-Cache-Hit`和`X-OmniRoute-Fallback-Attempts` （仅当> 0 时），以及`X-OmniRoute-Request-Id`和`X-OmniRoute-Version`。这些是由聊天完成`/v1/responses`、 `/v1/messages`发出的，**和媒体端点**— `/v1/embeddings`、 `/v1/images/generations`、 `/v1/audio/speech`、 `/v1/audio/transcriptions`、 `/v1/rerank`、 `/v1/videos/generations`、 `/v1/music/generations`和`/v1/moderations` （始终花费`0`）。当定价可用时，媒体成本按模式（每图像、每秒、每字符、每搜索单元）计算，否则为`0` （失败开放）。
+
+<!-- -->
 
 > **缓存命中成本语义：**在语义缓存HIT (`X-OmniRoute-Cache-Hit: true`) 上，没有进行上游调用，因此`X-OmniRoute-Response-Cost`是`0.0000000000` （**增量式**提供命中的成本）。 original/would-have-been成本在`X-OmniRoute-Cost-Saved`中单独报告。计费消费者应汇总`X-OmniRoute-Response-Cost` （点击次数无需任何费用）；缓存分析可以聚合`X-OmniRoute-Cost-Saved`。
 
@@ -737,7 +745,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **重新排列提供者节点：** `POST /v1/rerank`还路由到与 OpenAI 兼容的提供者节点（oMLX、 vLLM、 Infinity、网关后面的TEI等），地址为`<node-prefix>/<model>`。环回节点（`localhost`、 `127.0.0.1`、 `172.16.0.0/12`）始终符合条件，运营商在`OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS`中列出的主机名也是如此（例如Docker/Compose服务名称，如`http://reranker:8080/v1`；这些是直接调用的，从不通过`HTTP(S)_PROXY`或连接的固定代理）。仅当操作员启用`RERANK_REMOTE_PROVIDER_NODES`功能标志时，任何其他主机— 、 LAN盒或Tailscale对等—上的节点才符合资格**和**节点的基础URL传递提供者出站URL策略 (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`)。内存引擎的重新排序步骤通过环回调用此路由，因此相同的规则控制内存设置中的`rerankProviderModel` 。
 >
-> **本地服务器形状：**该节点在`<base>/v1/rerank`处调用，并且在 404 上在`<base>/rerank` （Infinity， TEI）处调用。上游主体同时携带Cohere/OpenAI拼写（`documents`、 `return_documents`）和TEI拼写（`texts`、 `return_text`），并且上游响应被标准化为Cohere信封： TEI的裸`[{index, score, text}]`、来自瘦网关的`{results: [{index, score}]}`和 Voyage 风格的`{data: [...]}`都作为`{results: [{index, relevance_score, document?}]}`返回到客户端，按分数排序并以`top_n`为上限。
+> **本地服务器形状：**该节点在`<base>/v1/rerank`处调用，并且在 404 上在`<base>/rerank` （Infinity， TEI）处调用。路径已经以`/rerank`或`/reranks`结尾的基本URL称为原样—附加`/v1/rerank`将产生 404 秒的双倍路径 (`…/v1/reranks/v1/rerank`)。上游主体同时携带Cohere/OpenAI拼写（`documents`、 `return_documents`）和TEI拼写（`texts`、 `return_text`），并且上游响应被标准化为Cohere信封： TEI的裸`[{index, score, text}]`、来自瘦网关的`{results: [{index, score}]}`和 Voyage 风格的`{data: [...]}`都以`{results: [{index, relevance_score, document?}]}`形式返回到客户端，按分数排序并以`top_n`为上限。
+
+<!-- -->
 
 > **提供者节点发现：** OpenAI 兼容的提供者节点上的模型出现在`GET /v1/models`中的节点前缀下。不携带端点元数据的行（典型的本地`/v1/models`列表）继承节点的`apiType`，因此`embeddings`节点的模型是`type: "embedding"` ， `rerank`节点的模型是`type: "rerank"`而不是默认为 chat ；同步或手动添加的行上的显式`supportedEndpoints`仍然优先。
 
@@ -780,7 +790,7 @@ POST /v1/responses {
 
 要通过 ID 跟踪响应，请使用`background: true`创建它，但不使用流式传输。在Codex应用程序服务器上，这也需要持久模式。不会跟踪流式响应，因此这些路由会返回 404。在OpenAI上，使用与默认基础URL和支持响应API目录模型的连接： OmniRoute必须通过聊天完成发送的请求会丢失`background`并在原始调用中完成。
 
-- `GET /v1/responses/{id}`返回其当前状态。 Codex应用程序服务器轮次的输出仅在启动它的OmniRoute进程仍保持轮次时可用，并在其结束后最多 24 小时；重新启动后，状态会返回并显示空输出。如果关闭API键的请求日志记录，则`output`始终为空。
+- `GET /v1/responses/{id}`返回其当前状态。 Codex应用程序服务器轮次的输出仅在启动它的OmniRoute进程仍保持轮次时可用，并在其结束后长达 24 小时；重新启动后，状态会返回并显示空输出。如果关闭API键的请求日志记录， `output`始终为空。
 - `POST /v1/responses/{id}/cancel`取消了它。
 - `POST /v1/responses/{id}/steer`和`{ "input": "..." }`向正在运行的Codex应用程序服务器发送新指令。 OpenAI连接返回 400 (`persistent_steering_unsupported`)。
 
@@ -1527,7 +1537,7 @@ GET /api/system/version
 
 ---
 
-## 音频转写
+## 音频转录
 
 ```bash
 POST /v1/audio/transcriptions
@@ -1535,57 +1545,39 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-使用任何已配置的 STT 提供者转写音频文件。第一个路径
-片段选择原生提供者（`openai/…`、`deepgram/…`）。重新导出其他供应商模型的网关使用限定 ID
-（`openrouter/deepgram/nova-3`）。
+使用任何配置的STT提供程序转录音频文件。第一个路径段选择本机提供程序（`openai/…`、 `deepgram/…`）。重新导出其他供应商模型的网关使用合格的 ID (`openrouter/deepgram/nova-3`)。
 
-在 **语音转文本**选项卡中选择 **Codex Transcribe (OAuth)**，或发送
-`model=cx/transcribe`（`codex/transcribe` 也可用）。OmniRoute 会复用现有的 Codex OAuth 连接，并将录音发送到 ChatGPT 的内部转写端点。
+选择**Codex转录 (OAuth)**在**语音转文字**Tab，或发送`model=cx/transcribe` （`codex/transcribe`也可以）。 OmniRoute重用现有的Codex OAuth连接并将录音发送到ChatGPT的内部转录端点。
 
-> **非官方端点。** 这不是有文档说明的 OpenAI API。音频会通过连接配置的代理，以 Codex OAuth 账户发送至
-> OpenAI，该端点可能在未通知的情况下发生变化或停止工作。它仅可通过模型选择启用：
-> `cx/transcribe` 永远不会被自动选择。仅将其用于你获得授权、可以发送至 OpenAI 的音频。
+> **非官方端点。**这不是有记录的OpenAI API。音频发送到Codex OAuth帐户下的OpenAI （通过连接配置的代理），端点可以更改或停止工作，恕不另行通知。它仅按模型选择加入： `cx/transcribe`永远不会自动选择。仅将其用于您有权发送到OpenAI音频。
 
-此模型接受大小不超过 25 MiB、时长不超过 120 秒的 multipart `file`。可选的
-`response_format` 为 `json`（默认，包含 `text` 字段）或 `text`。不支持语言、
-提示词、时间戳和字幕格式。FFmpeg 会在本地将音频转换为单声道 16 kHz PCM16 WAV。FFmpeg 必须位于
-`PATH` 中：默认 Docker 镜像不包含它，因此请使用 `--build-arg OMNIROUTE_INSTALL_FFMPEG=1` 构建。
-没有 FFmpeg 时，请求会失败并返回 503。
+此模型接受最多 25 MiB和 120 秒的多部分`file` 。可选的`response_format`是`json` （默认，带有`text`字段）或`text`。不支持语言、提示、时间戳和字幕格式。 FFmpeg将音频本地转换为单声道 16 kHz PCM16 WAV。 FFmpeg必须位于`PATH`上：默认Docker映像不包含它，因此使用`--build-arg OMNIROUTE_INSTALL_FFMPEG=1`构建。如果没有FFmpeg请求将失败并返回 503。
 
-**请求：**
+**要求：**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-**响应：**
+**回复：**
 
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**模型 ID 示例：**`openai/whisper-1`（需要 OpenAI 密钥）、
-`openrouter/deepgram/nova-3`（需要 OpenRouter 密钥）、
-`deepgram/nova-3`（需要原生 Deepgram 密钥）。不带前缀的
-`deepgram/nova-3` 请求**不会**使用 OpenRouter。
+**型号 ID 示例：** `openai/gpt-transcribe`、 `deepgram/nova-3`、 `openrouter/deepgram/nova-3`。前缀选择提供者。当该提供程序没有密钥时，请求将发送到列出相同模型且您的API密钥不会阻塞的第一个连接的提供程序，因此如果只有OpenRouter有密钥，则`deepgram/nova-3`会通过OpenRouter 。自定义提供者的音频保留在该提供者处。
 
-**支持的格式：**`mp3`、`wav`、`m4a`、`flac`、`ogg`、`webm`。
+**支持的格式：** `mp3`、 `wav`、 `m4a`、 `flac`、 `ogg`、 `webm`。
 
-**Gemini Live（`gemini/gemini-3.5-transcribe-live`）：**通过 Gemini Live
-WebSocket 进行文件模式转写（需要 Gemini API 密钥）。上传的文件会使用 `ffmpeg`
-转换为 16 kHz 单声道 PCM（除非文件已经是 16 kHz 单声道 PCM WAV，否则 `ffmpeg` 必须位于
-`PATH` 中），然后流式传输到会话，最终文本将以 `{ "text": "..." }` 的形式返回。可选的
-`language` 和 `prompt` 表单字段会被转发。限制：大小超过 25 MiB 的上传文件或解码后时长超过 10 分钟的音频会返回
-`413`；运行时间超过 60 秒的转换会被终止并返回 `504`。API 密钥仅通过
-`x-goog-api-key` 标头发送，绝不会出现在 WebSocket URL 中。
+**OpenAI （`openai/gpt-transcribe`， `openai/whisper-1`）：** `json`格式与`gpt-transcribe`结合使用。它需要重复的`languages[]`和`keywords[]`表单字段；单个`language`被转发为`languages[]`。对于时间戳`verbose_json`、 `srt`或`vtt`，请使用`whisper-1`， OpenAI与`/v1/audio/translations`一起于 2027 年 2 月 26 日关闭。
+
+**Gemini直播（`gemini/gemini-3.5-transcribe-live`）：**通过Gemini Live WebSocket进行文件模式转录（需要Gemini API密钥）。上传内容将使用`ffmpeg`转换为 16 kHz mono PCM （必须位于`PATH`上，除非文件已经是 16 kHz mono PCM WAV），流式传输到会话，最终文本以`{ "text": "..." }`返回。可选的`language`和`prompt`表单字段被转发。限制：上传25个以上MiB或解码音频长度超过10分钟的回答`413`；运行时间超过 60 秒的转换将被终止并回答`504`。 API密钥仅在`x-goog-api-key`标头中发送，而不会在WebSocket URL中发送。
 
 ---
 
@@ -1686,6 +1678,8 @@ Content-Type: application/json
 ```
 
 > **架构注释**(`setBudgetSchema`): `apiKeyId`为必填项； `dailyLimitUsd`、 `weeklyLimitUsd`或`monthlyLimitUsd`中至少之一必须大于零。可选字段： `warningThreshold` (0–1)、 `resetInterval` (`daily` | `weekly` | `monthly`)、 `resetTime` (`HH:MM`)。旧版`{keyId, limit, period}`形状返回`400 Bad Request`。
+
+<!-- -->
 
 > 每个大于零的限制都在其自己的时间段内强制执行（日、从星期一开始的周、日历月； UTC，由`resetTime`移动）。 `resetInterval`选择摘要和警告报告的时间段。一项较旧的规则仍然适用：当`resetInterval`为`weekly`或`monthly`并且该期间的限制为零时，还会根据整个期间的支出检查`dailyLimitUsd` 。被拒绝的请求的`Retry-After`是拒绝它的限制的重置；当有几个这样做时，最新的。
 
@@ -2209,38 +2203,40 @@ devin-cli 等）。完整列表请参阅[提供者参考](./PROVIDER_REFERENCE.m
 
 ## 记忆系统
 
-管理持久化记忆（FTS5 + 向量嵌入）。
+管理持久内存（FTS5 +向量嵌入）。
 
-| 方法   | 路径               | 描述                                                             |
-| ------ | ------------------ | ---------------------------------------------------------------- |
-| GET    | `/api/memory`      | 列出记忆条目（可按范围、类型和搜索查询筛选）                     |
-| POST   | `/api/memory`      | 创建新的记忆条目 — 请求正文：`{scope, type, content, metadata?}` |
-| GET    | `/api/memory/[id]` | 获取特定的记忆条目                                               |
-| PUT    | `/api/memory/[id]` | 更新记忆条目                                                     |
-| DELETE | `/api/memory/[id]` | 删除记忆条目                                                     |
-| GET    | `/api/memory?q=`   | 搜索记忆（FTS5 + 向量）— 统计信息包含在同一响应中                |
+| 方法   | 小路               | 描述                                                      |
+| ------ | ------------------ | --------------------------------------------------------- |
+| GET    | `/api/memory`      | 列出内存条目（按范围、类型、搜索查询过滤）                |
+| POST   | `/api/memory`      | 创建新的内存条目—体： `{scope, type, content, metadata?}` |
+| GET    | `/api/memory/[id]` | 获取特定内存条目                                          |
+| PUT    | `/api/memory/[id]` | 更新内存条目                                              |
+| DELETE | `/api/memory/[id]` | 删除内存条目                                              |
+| GET    | `/api/memory?q=`   | 搜索内存（FTS5 +向量） —统计信息包含在同一响应中          |
 
-**身份验证：**需要管理会话或管理范围的 API 密钥。
+**授权：**需要管理会话或管理范围的API密钥。
 
 ---
 
-## Webhook
+<a id="webhooks-1"></a>
+
+## Webhook 订阅和交付
 
 管理事件的 Webhook 订阅。
 
-| 方法   | 路径                            | 描述                                                              |
-| ------ | ------------------------------- | ----------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | 列出所有 Webhook 订阅                                             |
-| POST   | `/api/webhooks`                 | 创建 Webhook 订阅 — 请求正文：`{url, events[], secret?, active?}` |
-| GET    | `/api/webhooks/[id]`            | 获取特定的 Webhook 订阅                                           |
-| PUT    | `/api/webhooks/[id]`            | 更新 Webhook 订阅                                                 |
-| DELETE | `/api/webhooks/[id]`            | 删除 Webhook 订阅                                                 |
-| GET    | `/api/webhooks/[id]/deliveries` | 列出 Webhook 的投递历史（成功/失败日志）                          |
-| POST   | `/api/webhooks/[id]/test`       | 向 Webhook 发送测试事件                                           |
+| 方法   | 小路                            | 描述                                                         |
+| ------ | ------------------------------- | ------------------------------------------------------------ |
+| GET    | `/api/webhooks`                 | 列出所有 webhook 订阅                                        |
+| POST   | `/api/webhooks`                 | 创建 webhook 订阅— body: `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | 获取特定的 webhook 订阅                                      |
+| PUT    | `/api/webhooks/[id]`            | 更新 webhook 订阅                                            |
+| DELETE | `/api/webhooks/[id]`            | 删除 Webhook 订阅                                            |
+| GET    | `/api/webhooks/[id]/deliveries` | 列出 Webhook 的传送历史记录（success/failure日志）           |
+| POST   | `/api/webhooks/[id]/test`       | 将测试事件发送到 webhook                                     |
 
-**身份验证：**需要管理会话。
+**授权：**需要管理会议。
 
-有关完整的事件类型，请参阅 [Webhook 框架](../frameworks/WEBHOOKS.md)。
+有关完整事件类型，请参阅[Webhooks 框架](../frameworks/WEBHOOKS.md)。
 
 ---
 

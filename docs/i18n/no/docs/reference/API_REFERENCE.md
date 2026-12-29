@@ -93,23 +93,27 @@ Når modelloppløsning rapporterer en ukjent modell, returnerer OmniRoute HTTP `
 
 > **Når `X-OmniRoute-Decision` mangler:** en streamingforespørsel som ikke har noe svar etter 1 s (15 s for noen tregere tilbydere, og for Claude kode på `/v1/messages`) får sine `200` og keepalive-rammer før oppstrøms svarer, så overskriftene som beskriver ruten kan ikke lenger sendes. Det samme gjelder for en ikke-streaming-forespørsel som venter lenger enn `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, som er av som standard. `X-OmniRoute-Version` sendes i begge tilfeller.
 
+<!-- -->
+
 > **Ny kartlegging av innsats:** når OmniRoute senker en `reasoning_effort` for et Claude mål (`max` eller `xhigh` til `high` på en modell uten det, `minimal` til `none`, som betyr ingen tenkning), bærer svaret `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Overskriften er fraværende når innsatsen holdes som spurt.
+
+<!-- -->
 
 > Nginx-merknad: Hvis du stoler på understrek-overskrifter (for eksempel `x_session_id`), aktiver `underscores_in_headers on;`.
 
-Under høyt ressurspress fjerner gatewayen bakgrunnsforespørsler og interaktive forespørsler følger de vanlige adgangsreglene. Under kritisk press blir bakgrunnsforespørsler avvist uten å vente på kapasitet. Bakgrunnstrykkresponser returnerer HTTP `503` med `error.code` satt til `resource_pressure`, `error.reason` satt til `background_shed`, og en `Retry-After` header.
+Under høyt ressurspress fjerner gatewayen bakgrunnsforespørsler og interaktive forespørsler følger de vanlige opptaksreglene. Under kritisk press blir bakgrunnsforespørsler avvist uten å vente på kapasitet. Bakgrunnstrykkresponser returnerer HTTP `503` med `error.code` satt til `resource_pressure`, `error.reason` satt til `background_shed`, og en `Retry-After` header.
 
 #### Gemini Web Messages strømforsøk på nytt
 
-For en autentisert streaming `POST /v1/messages` forespørsel rutet direkte til Gemini Web, send en eksplisitt `Idempotency-Key` og en stabil `x-claude-code-session-id`. Den vanlige Claude Code-økten ID i `metadata.user_id` fungerer også. Gjenta begge identifikatorene, samme forespørselstekst og eventuelle komprimeringsdirektiver for et nytt forsøk. Send en ny nøkkel for en bevisst ny sving.
+For en autentisert streaming- `POST /v1/messages` forespørsel rutet direkte til Gemini Web, send en eksplisitt `Idempotency-Key` og en stabil `x-claude-code-session-id`. Den vanlige Claude Code-økten ID i `metadata.user_id` fungerer også. Gjenta begge identifikatorene, samme forespørselstekst og eventuelle komprimeringsdirektiver for et nytt forsøk. Send en ny nøkkel for en bevisst ny sving.
 
-OmniRoute bufre et fullført svar før de frigir Anthropic -hendelsesrammer. Et nytt forsøk i det konfigurerte idempotensvinduet kan spille av de samme rammene, verktøyet IDs og stoppersak med `X-OmniRoute-Idempotent: true` uten en annen modellgenerering. Kvitteringen i minnet er beregnet på den autentiserte API nøkkelen, økten, modellen og forespørselen, varer i fem sekunder som standard (opptil ett minutt), og har en grense på 1 MiB per svar. Hver prosess lagrer opptil 64 nylige svar. Totalbudsjettet på 8 MiB dekker også aktive reservasjoner og kvitteringer holdt av eksisterende servitører etter at vinduet utløper. Et kansellert eller ufullstendig svar kan prøves på nytt. Når kvitteringsbudsjettet er fullt, kjører turen fortsatt og strømmer normalt, men OmniRoute lagrer ingen kvittering for det, så et nytt forsøk genererer et nytt svar. Et svar over størrelsesgrensen avsluttes med en feil før verktøyutdata sendes. Transporten kan sende sine egne keepalive-pinger.
+OmniRoute bufre et fullført svar før de frigir Anthropic -hendelsesrammer. Et nytt forsøk i det konfigurerte idempotensvinduet kan spille av de samme rammene, verktøyet IDs og stop reason med `X-OmniRoute-Idempotent: true` uten en annen modellgenerering. Kvitteringen i minnet er beregnet på den autentiserte API nøkkelen, økten, modellen og forespørselen, varer i fem sekunder som standard (opptil ett minutt), og har en grense på 1 MiB per svar. Hver prosess lagrer opptil 64 nylige svar. Totalbudsjettet på 8 MiB dekker også aktive reservasjoner og kvitteringer holdt av eksisterende servitører etter at vinduet utløper. Et kansellert eller ufullstendig svar kan prøves på nytt. Når kvitteringsbudsjettet er fullt, kjører turen fortsatt og strømmer normalt, men OmniRoute lagrer ingen kvittering for det, så et nytt forsøk genererer et nytt svar. Et svar over størrelsesgrensen avsluttes med en feil før noen verktøyutdata sendes. Transporten kan sende sine egne keepalive-pinger.
 
-Denne replayen gjelder for kvalifiserte direkte Gemini -nettstrømmer. No-log, no-cache, no-store, fremdriftssporing og maskeringsforespørsler med sensitive svar omgår denne replayen. Den anropende klienten bestemmer fortsatt hvilke verktøykall som skal utføres.
+Denne reprisen gjelder for kvalifiserte direkte Gemini -nettstrømmer. No-log, no-cache, no-store, fremdriftssporing og maskeringsforespørsler med sensitive svar omgår denne replayen. Den anropende klienten bestemmer fortsatt hvilke verktøykall som skal utføres.
 
 #### Kontofesting per forespørsel
 
-Når en leverandør har flere tilkoblinger (kontoer eller nøkler), velger OmniRoute normalt en gjennom sin kontovalgstrategi. En forespørsel kan i stedet feste én spesifikk forbindelse med `x-omniroute-connection` overskriften:
+Når en leverandør har flere tilkoblinger (kontoer eller nøkler), velger OmniRoute normalt én gjennom sin kontovalgstrategi. En forespørsel kan i stedet feste én spesifikk forbindelse med `x-omniroute-connection` overskriften:
 
 ```bash
 curl http://localhost:20128/v1/chat/completions \
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Hvor finner man id.** Åpne leverandørsiden i dashbordet (** Dashboard → leverandører → <provider>** ) og klikk på `xxxxxxxx…` id-brikken på en tilkoblingsrad — den kopierer hele tilkoblings-IDen.
-- **Som forespørsler ære det.** Enkeltmodellforespørsler (`provider/model`) på `/v1/chat/completions`, `/v1/messages` og `/v1/responses`. Kombinasjoner ignorerer overskriften: fest en konto per kombinasjonstrinn gjennom trinnets egen tilkobling i stedet.
+- **Som forespørsler ære det.** Enkeltmodellforespørsler (`provider/model`) på `/v1/chat/completions`, `/v1/messages` og `/v1/responses`. Kombinasjoner ignorerer overskriften: fest en konto per kombinasjonstrinn gjennom trinnets egen tilkobling i stedet. `/v1/audio/transcriptions` respekterer det også for enkeltmodellforespørsler, bortsett fra at en festet tilkobling i nedkjøling ikke frigjør pinnen.
 - **Pinnen er streng, ikke en preferanse.** Den pinnede tilkoblingen brukes utelukkende. En feil i forespørselen registrerer kontoens nedkjøling, men gjør det** ikke** rotere til en søskenkonto fra samme leverandør.
 - **Nedkjøling og kvote slipper pinnen.** Mens den festede tilkoblingen kjøles ned, kvoten er oppbrukt eller blokkert av en kvotepolicy, faller senere forespørsler tilbake til leverandørens andre tilkoblinger, akkurat som ufestet trafikk.
 - **Ukjente eller deaktiverte IDer mislykkes.** En id som ikke er i leverandørens aktive pool (slettet, deaktivert eller tilhører en annen leverandør) etterlater ingen kvalifisert konto, så forespørselen mislykkes i stedet for å dirigere stille andre steder.
@@ -141,7 +145,11 @@ Kilde: `src/sse/handlers/chat.ts` (header read), `src/sse/services/auth.ts` og `
 
 > **Avbrutt forespørselsfelt:** når en oppstrøms 400/422 avviser forespørselsfelt og OmniRoute prøver på nytt uten dem, bærer svaret `X-OmniRoute-Dropped-Fields` med de slettede feltnavnene, kommaseparert og sortert (for eksempel `seed, service_tier`; per-meldingsfelt leses `messages.*.<name>`). Den viser kun navn, aldri verdier, og er fraværende når ingenting ble droppet. Både streaming og ikke-streaming har det.
 
+<!-- -->
+
 > **Kostnadstelemetrioverskrifter:** ikke-streamende suksessresponser har også `X-OmniRoute-*` -kostnadstelemetrisettet — `X-OmniRoute-Response-Cost` (USD, fast 10 desimaler; `0.0000000000` for free/unpriced), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit` og `X-OmniRoute-Fallback-Attempts` (bare når > 0), `X-OmniRoute-Version` `X-OmniRoute-Request-Id`. Disse sendes ut av chatfullføringer, `/v1/responses`, `/v1/messages`,** og medias endepunkter** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` og `/v1/moderations` (koster alltid `0`). Mediekostnaden beregnes per modalitet (per bilde, per sekund, per tegn, per søkeenhet) når priser er tilgjengelig, ellers `0` (fail-open).
+
+<!-- -->
 
 > **Cache-hit cost semantikk:** på en semantisk cache HIT (`X-OmniRoute-Cache-Hit: true`) blir det ikke gjort noe oppstrøms anrop, så `X-OmniRoute-Response-Cost` er `0.0000000000` (den** inkrementell** kostnadene ved å servere treffet). original/would-have-been kostnaden rapporteres separat i `X-OmniRoute-Cost-Saved`. Faktureringsforbrukere bør summere `X-OmniRoute-Response-Cost` (treff koster ingenting); cache-analyse kan samle `X-OmniRoute-Cost-Saved`.
 
@@ -735,7 +743,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Ranger leverandørnoder på nytt:** `POST /v1/rerank` ruter også til OpenAI-kompatible leverandørnoder (oMLX, vLLM, Infinity, TEI bak en gateway, …) adressert som `<node-prefix>/<model>`. Loopback-noder (`localhost`, `127.0.0.1`, `172.16.0.0/12`) er alltid kvalifiserte, og det samme er vertsnavn som operatøren viser i `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (f.eks. et Docker/Compose -tjenestenavn som `http://reranker:8080/v1`; disse kalles direkte, aldri gjennom `HTTP(S)_PROXY` eller en tilkoblings festede proxy). Noder på en hvilken som helst annen vert — a LAN box eller Tailscale peer — er kun kvalifisert når operatøren aktiverer `RERANK_REMOTE_PROVIDER_NODES` -funksjonsflagget** og** nodens base URL passerer leverandørens utgående URL policy (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Minnemotorens rerankeringstrinn kaller denne ruten over loopback, så den samme regelen styrer `rerankProviderModel` i minneinnstillingene.
 >
-> **Lokale serverformer:** noden kalles ved `<base>/v1/rerank` og, på 404, ved `<base>/rerank` (Infinity, TEI). Oppstrømskroppen har både Cohere/OpenAI stavingen (`documents`, `return_documents`) og TEI stavingen (`texts`, `return_text`), og oppstrømsresponsen er normalisert til Cohere konvolutten: TEI's bare `[{index, score, text}]`, `{results: [{index, score}]}` fra tynne gatewayer og Voyage-stil `{data: [...]}` som alle kommer tilbake til `{results: [{index, relevance_score, document?}]}` the cap, sortert etter `top_n`.
+> **Lokale serverformer:** noden kalles ved `<base>/v1/rerank` og, på 404, ved `<base>/rerank` (Infinity, TEI). En base URL hvis bane allerede ender på `/rerank` eller `/reranks` kalles som den er — ved å legge til `/v1/rerank` der, ville produsere en doblet bane (`…/v1/reranks/v1/rerank`) som 404s. Oppstrømskroppen bærer både Cohere/OpenAI stavingen (`documents`, `return_documents`) og TEI -stavingen (`texts`, `return_text`), og oppstrømsresponsen er normalisert til Cohere konvolutten: TEI bare `[{index, score, text}]`, `{results: [{index, score}]}` fra tynne gatewayer, og Voyage-stil `{data: [...]}` all come back to the client og capted `{results: [{index, relevance_score, document?}]}` `top_n`
+
+<!-- -->
 
 > **Provider-node-oppdagelse:** modeller på en OpenAI-kompatibel leverandørnode vises i `GET /v1/models` under nodeprefikset. Rader som ikke har noen endepunktmetadata (typisk for lokale `/v1/models` oppføringer) arver nodens `apiType`, så modellene til en `embeddings` node er `type: "embedding"` og en `rerank` -nodes modeller er `type: "rerank"` i stedet for som standard å chatte; en eksplisitt `supportedEndpoints` på en synkronisert eller manuelt lagt til rad har fortsatt forrang.
 
@@ -1583,28 +1593,13 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Transkriber lydfiler ved hjelp av en konfigurert STT-leverandør. Det første
-banesegmentet velger den opprinnelige leverandøren (`openai/…`, `deepgram/…`). Gatewayer som
-videredistribuerer en annen leverandørs modell, bruker en kvalifisert ID
-(`openrouter/deepgram/nova-3`).
+Transkriber lydfiler ved å bruke en hvilken som helst konfigurert STT leverandør. Det første banesegmentet velger den opprinnelige leverandøren (`openai/…`, `deepgram/…`). Gatewayer som re-eksporterer en annen leverandørs modell bruker en kvalifisert id (`openrouter/deepgram/nova-3`).
 
-Velg **Codex Transcribe (OAuth)** i fanen **Tale til tekst**, eller send
-`model=cx/transcribe` (`codex/transcribe` fungerer også). OmniRoute bruker en
-eksisterende Codex OAuth-tilkobling på nytt og sender opptaket til ChatGPTs interne
-transkripsjonssluttpunkt.
+Velge**Codex transkribere (OAuth)** i** Tale til tekst** tab, eller send `model=cx/transcribe` (`codex/transcribe` fungerer også). OmniRoute gjenbruker en eksisterende Codex OAuth -tilkobling og sender opptaket til ChatGPT interne transkripsjonsendepunkt.
 
-> **Uoffisielt endepunkt.** Dette er ikke et dokumentert OpenAI-API. Lyden sendes til
-> OpenAI under Codex OAuth-kontoen (gjennom tilkoblingens konfigurerte proxy), og
-> endepunktet kan endres eller slutte å fungere uten varsel. Det er bare opt-in basert på modell:
-> `cx/transcribe` velges aldri automatisk. Bruk det bare for lyd du har tillatelse til å
-> sende til OpenAI.
+> **Uoffisielt endepunkt.** Dette er ikke en dokumentert OpenAI API. Lyden sendes til OpenAI under Codex OAuth kontoen (gjennom tilkoblingens konfigurerte proxy), og endepunktet kan endres eller slutte å fungere uten varsel. Det kan kun velges etter modell: `cx/transcribe` velges aldri automatisk. Bruk den kun for lyd du er autorisert til å sende til OpenAI.
 
-Denne modellen godtar en multipart-`file` på opptil 25 MiB og 120 sekunder. Den valgfrie
-`response_format` er `json` (standard, med et `text`-felt) eller `text`. Språk,
-ledetekster, tidsstempler og undertekstformater støttes ikke. FFmpeg konverterer
-lyden lokalt til mono 16 kHz PCM16 WAV. FFmpeg må finnes på `PATH`: standard-Dockerbildet
-inkluderer det ikke, så bygg med `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`.
-Uten FFmpeg mislykkes forespørselen med 503.
+Denne modellen godtar en flerdelt `file` opp til 25 MiB og 120 sekunder. Den valgfrie `response_format` er `json` (standard, med et `text` -felt) eller `text`. Språk, spørsmål, tidsstempler og undertekstformater støttes ikke. FFmpeg konverterer lyden lokalt til mono 16 kHz PCM16 WAV. FFmpeg må være på `PATH`: standard Docker bilde inkluderer det ikke, så bygg med `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`. Uten FFmpeg mislykkes forespørselen med 503.
 
 **Forespørsel:**
 
@@ -1612,7 +1607,7 @@ Uten FFmpeg mislykkes forespørselen med 503.
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
 **Svar:**
@@ -1620,26 +1615,17 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Eksempel på modell-ID-er:** `openai/whisper-1` (krever en OpenAI-nøkkel),
-`openrouter/deepgram/nova-3` (krever en OpenRouter-nøkkel),
-`deepgram/nova-3` (krever en opprinnelig Deepgram-nøkkel). En forespørsel med bare
-`deepgram/nova-3` bruker **ikke** OpenRouter.
+**Eksempelmodell-IDer:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Prefikset velger leverandøren. Når den leverandøren ikke har noen nøkkel, går forespørselen til den første tilkoblede leverandøren som viser den samme modellen og som din API nøkkel ikke blokkerer, så `deepgram/nova-3` går gjennom OpenRouter hvis bare OpenRouter har en nøkkel. Lyd for en tilpasset leverandør forblir hos den leverandøren.
 
 **Støttede formater:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** transkripsjon i filmodus over Gemini Live
-WebSocket (krever en Gemini API-nøkkel). Opplastingen konverteres til 16 kHz mono PCM med `ffmpeg`
-(må finnes på `PATH`, med mindre filen allerede er en 16 kHz mono PCM WAV), strømmes til økten, og
-den endelige teksten returneres som `{ "text": "..." }`. Valgfrie `language`- og `prompt`-skjemafelt
-videresendes. Begrensninger: opplastinger over 25 MiB eller dekodet lyd som er lengre enn 10 minutter
-gir svaret `413`; en konvertering som varer lenger enn 60 s, avsluttes og gir svaret `504`. API-nøkkelen
-sendes bare i `x-goog-api-key`-hodet, aldri i WebSocket-URL-en.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** bruk `json` formatet med `gpt-transcribe`. Det tar gjentatte `languages[]` og `keywords[]` -skjemafelt; en enkelt `language` videresendes som `languages[]`. For tidsstempler, `verbose_json`, `srt` eller `vtt`, bruk `whisper-1`, som OpenAI slår seg av 2027-02-26 sammen med `/v1/audio/translations`.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** fil-modus transkripsjon over Gemini Live WebSocket (krever en Gemini API nøkkel). Opplastingen konverteres til 16 kHz mono PCM med `ffmpeg` (må være på `PATH`, med mindre filen allerede er en 16 kHz mono PCM WAV), streames til økten og den ferdige teksten returneres som `{ "text": "..." }`. Valgfrie `language` og `prompt` -skjemafelt videresendes. Grenser: opplastinger over 25 MiB eller dekodet lyd lenger enn 10 minutter svar `413`; en konvertering som varer lenger enn 60 s blir drept og svarer `504`. API nøkkelen sendes kun i `x-goog-api-key` overskriften, aldri i WebSocket URL.
 
 ---
 
@@ -1740,6 +1726,8 @@ Content-Type: application/json
 ```
 
 > **Skjemanotater** (`setBudgetSchema`): `apiKeyId` er påkrevd; minst én av `dailyLimitUsd`, `weeklyLimitUsd` eller `monthlyLimitUsd` må være større enn null. Valgfrie felt: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Den eldre `{keyId, limit, period}` formen returnerer `400 Bad Request`.
+
+<!-- -->
 
 > Hver grense over null håndheves over sin egen periode (dag, uke som starter mandag, kalendermåned; UTC, forskjøvet med `resetTime`). `resetInterval` velger perioden som sammendraget og advarselsrapporten gjelder. En eldre regel gjelder fortsatt på toppen: når `resetInterval` er `weekly` eller `monthly` og den periodens grense er null, sjekkes `dailyLimitUsd` også mot hele periodens forbruk. En avvist forespørsels `Retry-After` er tilbakestillingen av grensen som nekter den; når flere gjør det, den siste.
 
@@ -2261,40 +2249,42 @@ Administrer semantisk buffer og resonneringsbuffer.
 
 ---
 
-## Minnessystem
+## Minnesystem
 
-Administrer vedvarende minne (FTS5 + vektorinbeddinger).
+Administrer vedvarende minne (FTS5 + vektorinnbygginger).
 
-| Metode | Bane               | Beskrivelse                                                                    |
-| ------ | ------------------ | ------------------------------------------------------------------------------ |
-| GET    | `/api/memory`      | List minneoppføringer (filtrer etter omfang, type, søkespørring)               |
-| POST   | `/api/memory`      | Opprett en ny minneoppføring — body: `{scope, type, content, metadata?}`       |
-| GET    | `/api/memory/[id]` | Hent en spesifikk minneoppføring                                               |
-| PUT    | `/api/memory/[id]` | Oppdater en minneoppføring                                                     |
-| DELETE | `/api/memory/[id]` | Slett en minneoppføring                                                        |
-| GET    | `/api/memory?q=`   | Søk i minnet (FTS5 + vektorinbeddinger) — statistikk er inkludert i samme svar |
+| Metode | Sti                | Beskrivelse                                                              |
+| ------ | ------------------ | ------------------------------------------------------------------------ |
+| GET    | `/api/memory`      | List minneoppføringer (filtrer etter omfang, type, søk)                  |
+| POST   | `/api/memory`      | Opprett en ny minneoppføring — body: `{scope, type, content, metadata?}` |
+| GET    | `/api/memory/[id]` | Få en spesifikk minneoppføring                                           |
+| PUT    | `/api/memory/[id]` | Oppdater en minneoppføring                                               |
+| DELETE | `/api/memory/[id]` | Slett en minneoppføring                                                  |
+| GET    | `/api/memory?q=`   | Søkeminne (FTS5 + vektor) — statistikk er inkludert i det samme svaret   |
 
-**Autentisering:** Krever administrasjonsøkt eller API-nøkkel med administrasjonsomfang.
+**Auth:** Krever administrasjonsøkt eller API -nøkkel med administrasjonsomfang.
 
 ---
 
-## Webhooks
+<a id="webhooks-1"></a>
 
-Administrer webhook-abonnementer for hendelser.
+## Webhook abonnementer og leveranser
 
-| Metode | Bane                            | Beskrivelse                                                                         |
-| ------ | ------------------------------- | ----------------------------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | List alle webhook-abonnementer                                                      |
-| POST   | `/api/webhooks`                 | Opprett et webhook-abonnement — body: `{url, events[], secret?, active?}`           |
-| GET    | `/api/webhooks/[id]`            | Hent et spesifikt webhook-abonnement                                                |
-| PUT    | `/api/webhooks/[id]`            | Oppdater et webhook-abonnement                                                      |
-| DELETE | `/api/webhooks/[id]`            | Slett et webhook-abonnement                                                         |
-| GET    | `/api/webhooks/[id]/deliveries` | List leveringshistorikk for et webhook (logg over vellykkede/mislykkede leveringer) |
-| POST   | `/api/webhooks/[id]/test`       | Send en testhendelse til et webhook                                                 |
+Administrer webhook-abonnementer for arrangementer.
 
-**Autentisering:** Krever administrasjonsøkt.
+| Metode | Sti                             | Beskrivelse                                                               |
+| ------ | ------------------------------- | ------------------------------------------------------------------------- |
+| GET    | `/api/webhooks`                 | Vis alle webhook-abonnementer                                             |
+| POST   | `/api/webhooks`                 | Opprett et webhook-abonnement — body: `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | Få et spesifikt webhook-abonnement                                        |
+| PUT    | `/api/webhooks/[id]`            | Oppdater et webhook-abonnement                                            |
+| DELETE | `/api/webhooks/[id]`            | Slett et webhook-abonnement                                               |
+| GET    | `/api/webhooks/[id]/deliveries` | Vis leveringshistorikk for en webhook (success/failure logg)              |
+| POST   | `/api/webhooks/[id]/test`       | Send en testhendelse til en webhook                                       |
 
-Se [Webhooks-rammeverk](../frameworks/WEBHOOKS.md) for fullstendige hendelsestyper.
+**Auth:** Krever ledelsesøkt.
+
+Se [Webhooks Framework](../frameworks/WEBHOOKS.md) for fullstendige hendelsestyper.
 
 ---
 

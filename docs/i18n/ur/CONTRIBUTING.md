@@ -137,7 +137,7 @@ git push -u origin feat/your-feature-name
 | ----------- | ----------------------- |
 | `feat/`     | نئی خصوصیات             |
 | `fix/`      | بگ کی اصلاحات           |
-| `refactor/` | کوڈ کی تنظیمِ نو        |
+| `refactor/` | کوڈ کی تنظیمِ نو         |
 | `docs/`     | دستاویزات میں تبدیلیاں  |
 | `test/`     | ٹیسٹس میں اضافے/اصلاحات |
 | `chore/`    | ٹولنگ، CI، dependencies |
@@ -165,7 +165,7 @@ refactor(db): consolidate rate limit tables
 npm run test:all
 
 # Single test file (Node.js native test runner — most tests use this)
-node --import tsx/esm --test tests/unit/your-file.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/your-file.test.ts
 
 # Only the unit tests impacted by your change (same TIA selector as the CI gate, #8084)
 npm run test:scoped            # changes in the last commit (or the working tree)
@@ -223,19 +223,19 @@ npm run test:combo:live:vps:failover     # adds a real cross-provider failover s
 
 PR کھولنے سے پہلے، [کنٹریبیوشن گولڈن پاتھ کا](docs/ops/CONTRIBUTION_GOLDEN_PATH.md) استعمال کریں تاکہ آپ نے جو تبدیل کیا ہے اس کے لیے فوکسڈ لوپ کو چلائیں۔ مکمل یونٹ سوٹ ( CI میں شارڈڈ، [`docs/architecture/QUALITY_GATES.md`](docs/architecture/QUALITY_GATES.md) دیکھیں)، Vitest، کوریج فلور اور ریچیٹ (اوپر "کوریج نوٹس" دیکھیں)، اور پروڈکشن کی تعمیر CI کی ذمہ داری ہے — انہیں مقامی طور پر چلانا کوئی اشارہ نہیں دیتا ہے کہ PR چیک آپ کو پہلے سے نہیں دے گا، اور چھوٹی مشینوں پر یہ #8084 کر سکتا ہے:
 
-- ان ٹیسٹ فائلوں کو چلائیں جو آپ کی تبدیلی کا احاطہ کرتی ہیں: `node --import tsx/esm --test tests/unit/<file>.test.ts`
+- ان ٹیسٹ فائلوں کو چلائیں جو آپ کی تبدیلی کا احاطہ کرتی ہیں: `node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<file>.test.ts`
 - `npm run lint` چلائیں۔
 - جب بھی پروڈکشن کوڈ تبدیل ہوتا ہے اسی PR میں خودکار ٹیسٹ شامل کریں یا اپ ڈیٹ کریں۔
 - `node:test` فائلوں میں، ہر اعلی سطحی `await` (جیسے `await import(...)`) کو پہلے `test()` / `describe()` سے پہلے رکھیں: `--test-force-exit` کے تحت، اس کے بعد رجسٹرڈ ٹیسٹ خاموشی سے کبھی نہیں چل سکتے (#18045؛ `npm run check:test-tla-order` کے ذریعے نافذ کردہ)
-- پروڈکشن کوڈ تبدیل ہونے پر PR تفصیل میں تبدیل شدہ یا اضافی ٹیسٹ فائلیں شامل کریں۔
-- SonarQube نتیجہ PR پر چیک کریں جب پروجیکٹ کے راز CI میں کنفیگر ہوں
+- پروڈکشن کوڈ تبدیل ہونے پر تبدیل شدہ یا شامل کردہ ٹیسٹ فائلوں کو PR کی تفصیل میں شامل کریں۔
+- PR پر SonarQube نتیجہ چیک کریں جب پروجیکٹ کے راز CI میں کنفیگر ہوں
 
 موجودہ ٹیسٹ کی حیثیت:** 122 یونٹ ٹیسٹ فائلیں۔** کورنگ:
 
 - فراہم کنندہ مترجم اور فارمیٹ کی تبدیلی
 - شرح محدود، سرکٹ بریکر، اور لچک
 - سیمنٹک کیش، آئیڈیمپوٹینسی، پروگریس ٹریکنگ
-- ڈیٹا بیس آپریشنز اور اسکیما (21 DB ماڈیولز)
+- ڈیٹا بیس آپریشنز اور اسکیما
 - OAuth بہاؤ اور تصدیق
 - API اختتامی نقطہ کی توثیق (Zod v4)
 - MCP سرور ٹولز اور اسکوپ انفورسمنٹ
@@ -293,7 +293,7 @@ src/                        # TypeScript (.ts / .tsx)
 │   ├── a2a/                # Agent-to-Agent v0.3 protocol server
 │   ├── acp/                # Agent Communication Protocol registry
 │   ├── compliance/         # Compliance policy engine
-│   ├── db/                 # SQLite domain modules + 130 migrations
+│   ├── db/                 # SQLite domain modules + migrations
 │   ├── memory/             # Persistent conversational memory
 │   ├── oauth/              # OAuth providers, services, and utilities
 │   ├── skills/             # Extensible skill framework
@@ -311,7 +311,7 @@ src/                        # TypeScript (.ts / .tsx)
 open-sse/                   # @omniroute/open-sse workspace
 ├── executors/              # 150 executor modules (executor classes + per-provider helpers)
 ├── handlers/               # 11 request handlers (chat, responses, embeddings, images, etc.)
-├── mcp-server/             # MCP server (110 unique tools, 3 transports, 33 scopes)
+├── mcp-server/             # MCP server (3 transports)
 ├── services/               # 178 top-level services (combo, autoCombo, rateLimitManager, etc.)
 ├── translator/             # Format translators (OpenAI ↔ Claude ↔ Gemini ↔ Responses ↔ Ollama)
 ├── transformer/            # Responses API transformer
@@ -389,21 +389,21 @@ OAuth اسناد `src/lib/oauth/constants/oauth.ts` میں اور سروس `src/
 ## 10 منٹ میں مفت پلان طے کریں۔
 
 1. فراہم کنندہ کا آفیشل صفحہ کھولیں۔ اس جملے یا JSON فیلڈ کو کاپی کریں جو تبدیلی کو ظاہر کرتا ہے۔
-2. `open-sse/config/freeModelCatalog.data.ts` میں قطار تلاش کریں۔ `monthlyTokens`، `freeType`، یا IDs کو ضرورت کے مطابق اپ ڈیٹ کریں۔ `// evidence:` تبصرہ کو URL، تاریخ اور اقتباس کے ساتھ اپ ڈیٹ کریں۔ `FREE_CATALOG_CURATED_AT` اس تاریخ پر سیٹ کریں جب آپ نے ماخذ کو چیک کیا تھا۔
+2. `open-sse/config/freeModelCatalog.data.ts` میں قطار تلاش کریں۔ `monthlyTokens`، `freeType`، یا IDs کو ضرورت کے مطابق اپ ڈیٹ کریں۔ `// evidence:` تبصرہ کو URL، تاریخ، اور اقتباس کے ساتھ اپ ڈیٹ کریں۔ `FREE_CATALOG_CURATED_AT` اس تاریخ پر سیٹ کریں جب آپ نے ماخذ کو چیک کیا تھا۔
 3. ایک قطار کے لیے جو اب بھی مفت رسائی فراہم کرتی ہے، مددگار کو اپ ڈیٹ کردہ فراہم کنندہ اور ماڈل IDs اور آفیشل سورس URL کے ساتھ چلائیں۔
 
    ```bash
    npm run quality:evidence-stub -- --provider '<id>' --model '<id>' --url '<url>' --source-type public-page
    ```
 
-   JSON `config/quality/free-catalog-evidence.json` میں `evidence` صف میں شامل کریں، اس قطار کے لیے کسی بھی اندراج کی جگہ لے لیں۔ اگر درخواست کی جائے تو ہر `TODO` ماخذ کے اقتباس، خلاصہ، حدود، اور اپنا نام یا GitHub ہینڈل سے بھریں۔ اگر موجود ہو تو قطار کی پرانی کلید کو `debt` سے ہٹا دیں۔ ماڈل IDs کے ان باسی ریکارڈز کو ہٹا دیں جنہیں ہٹا دیا گیا تھا، نام تبدیل کیا گیا تھا یا `discontinued` کو نشان زد کیا گیا تھا۔
+   JSON `config/quality/free-catalog-evidence.json` میں `evidence` صف میں شامل کریں، اس قطار کے لیے کسی بھی اندراج کی جگہ لے لیں۔ اگر درخواست کی جائے تو ہر `TODO` ماخذ کے اقتباس، خلاصہ، حدود، اور اپنا نام یا GitHub ہینڈل سے بھریں۔ اگر موجود ہو تو قطار کی پرانی کلید کو `debt` سے ہٹا دیں۔ ماڈل IDs کے ان باسی ریکارڈز کو ہٹا دیں جنہیں ہٹا دیا گیا تھا، ان کا نام تبدیل کیا گیا تھا یا `discontinued` کو نشان زد کیا گیا تھا۔
 
 4. اسی PR میں، فراہم کنندہ کی تحقیقات کو `scripts/quality/catalog-drift/manifest.json` میں اپ ڈیٹ کریں۔ متوقع جملہ یا JSON دعوی، `excerpt.sha256_16`، اور `backs` جیسا کہ قابل اطلاق اپ ڈیٹ کریں۔ اگر فراہم کنندہ کے پاس کوئی نہیں ہے تو تحقیقات شامل کریں۔ کسی صفحہ پر عوامی GET یا فراہم کنندہ کے اپنے ڈومین پر API استعمال کریں۔ اگر آج کا ماخذ کیٹلاگ سے متصادم ہے اور درست کرنے کے لیے انتظار کرنا پڑتا ہے تو اسے چھپانے کے لیے `backs` تبدیل نہ کریں۔ مسئلہ میں اور PR تفصیل میں کہیں۔ اگر کسی مسئلے کے مکمل ہونے کے بعد بھی پروب اسی تبدیلی کا پتہ لگاتا ہے، تو ڈٹیکٹر تبصرہ کرتا ہے کہ پروب اب بھی پرانی بیس لائن دیکھتی ہے۔
 5. دونوں چیک چلائیں۔
 
    ```bash
    npm run check:free-catalog-evidence
-   node --import tsx/esm --test tests/unit/catalog-drift-live-manifest.test.ts
+   node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/catalog-drift-live-manifest.test.ts
    ```
 
 6. PR کھولیں اور اس کی تفصیل میں `Closes #<issue>` شامل کریں۔

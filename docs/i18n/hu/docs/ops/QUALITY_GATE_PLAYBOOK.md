@@ -266,15 +266,15 @@ a lehető legrosszabb pillanatban jelenik meg.
 
 ---
 
-## Források (iparági bevált gyakorlatok)
+## Források (az iparág legjobb gyakorlatai)
 
-- OWASP DevSecOps érettségi modell (DSOMM) — https://dsomm.owasp.org/about
-- OpenSSF Scorecard / SLSA — https://openssf.org · https://slsa.dev
-- SonarQube „Clean as You Code” — https://docs.sonarsource.com/sonarqube-server/latest/user-guide/clean-as-you-code
-- Minőségi racsnik (LeadDev) — https://leaddev.com/software-quality/introducing-quality-ratchets-tool-managing-complex-systems
-- Folyamatos kódfejlesztés racsnizással (Greiner) — https://robertgreiner.com/continuous-code-improvement-using-ratcheting/
-- DORA 2024 State of DevOps — https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report
-- Mutációs tesztelési bevált gyakorlatok (Stryker) — https://stryker-mutator.io
-- A lefedettség mint antiminta (Goodhart) — https://www.industriallogic.com/blog/code-coverage-complications/
-- OWASP Top 10 LLM-alkalmazásokhoz (2025) — https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- Szerződésalapú tesztelés (oasdiff/schemathesis) — https://www.oasdiff.com · https://schemathesis.readthedocs.io
+- OWASP DevSecOps Lejárati modell (DSOMM) — <https://dsomm.owasp.org/about>
+- OpenSSF Scorecard / SLSA — <https://openssf.org> · <https://slsa.dev>
+- SonarQube "Clean as You Code" — <https://docs.sonarsource.com/sonarqube-server/latest/user-guide/clean-as-you-code>
+- Minőségi racsnis (LeadDev) — <https://leaddev.com/software-quality/introducing-quality-ratchets-tool-managing-complex-systems>
+- Folyamatos kódfejlesztés racsnis (Greiner) — <https://robertgreiner.com/continuous-code-improvement-using-ratcheting/> segítségével
+- DORA 2024 DevOps állapot — <https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report>
+- Mutációtesztelés legjobb gyakorlatai (Stryker) — <https://stryker-mutator.io>
+- Lefedettség mint anti-minta (Goodhart) — <https://www.industriallogic.com/blog/code-coverage-complications/>
+- OWASP Top 10 a LLM alkalmazásokhoz (2025) — <https://owasp.org/www-project-top-10-for-large-language-model-applications/>
+- Szerződés tesztelése (oasdiff/schemathesis) — <https://www.oasdiff.com> · <https://schemathesis.readthedocs.io>

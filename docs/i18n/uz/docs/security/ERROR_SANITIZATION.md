@@ -127,43 +127,44 @@ const safe = String(err).split("\n")[0];
 kiritmang. Sanitayzer mutlaq yoʻllarni chuqur himoya chorasi sifatida qamrab oladi, biroq chaqiruvchilar avvalambor
 topologiyani oshkor qiluvchi xabarlarni tuzmasligi kerak.
 
-## CIʼdagi qamrov
+## CI qamrovi
 
-`tests/unit/error-message-sanitization.test.ts` quyidagilarni taʼminlaydi:
+`tests/unit/error-message-sanitization.test.ts` quyidagilarni amalga oshiradi:
 
-- `/api/model-combo-mappings/*` ostidagi har bir yoʻnalish 4xx/5xx holatlarida tozalangan javob tanalarini qaytaradi.
-- `sanitizeErrorMessage` koʻp qatorli stek izlarini olib tashlaydi.
-- `sanitizeErrorMessage` POSIX va Windows mutlaq yoʻllarini `<path>` bilan almashtiradi.
-- `sanitizeErrorMessage` `null`/`undefined`/`Error` nusxasi ko‘rinishidagi kirishlarni xavfsiz qayta ishlaydi.
-- `buildErrorBody` o‘zining `message` maydonida stek izlarini hech qachon oshkor qilmaydi.
+- `/api/model-combo-mappings/*` ostidagi har bir marshrut 4xx/5xx. sanitarizatsiya qilingan jasadlarni qaytaradi
+- `sanitizeErrorMessage` ko'p qatorli stek izlarini ajratadi.
+- `sanitizeErrorMessage` POSIX va Windows mutlaq yo'llarni `<path>` bilan almashtiradi.
+- `sanitizeErrorMessage` `null`/`undefined`/`Error` misol kiritishlarini xavfsiz boshqaradi.
+- `buildErrorBody` hech qachon `message` maydonida stek izlarini ko'rsatmaydi.
 
-Yangi yoʻnalish yoki ijrochini qoʻshayotganda, ushbu fayldagi tekshiruv andozasidan nusxa oling. Qamrov cheklovi (`npm run test:coverage`) bayonotlar/qatorlar/funksiyalar/tarmoqlar uchun ≥60% qamrovni talab qiladi — xatolik yoʻllari qamrab olinishi shart.
+Yangi marshrut yoki ijrochi qo'shganda, ushbu fayldan tasdiqlash namunasini ko'chiring. Qoplama eshigi (`npm run test:coverage`) ≥ 60% statements/lines/functions/branches — xatolik yo‘llari bilan qoplashi kerak.
 
-### Statik tekshiruv: `npm run check:error-helper`
+### Statik eshik: `npm run check:error-helper`
 
-`scripts/check/check-error-helper.mjs` fayli `open-sse/executors/`, `open-sse/handlers/`, `open-sse/mcp-server/` kataloglarini va har bir `src/app/api/**/route.ts` faylini ushlangan xom xato (`err.message` / `err.stack`) yoki mijozga koʻrinadigan javob tanasiga yetib boradigan xom yuqori oqimdagi `body.error.message` uchun skanerlaydi.
+`scripts/check/check-error-helper.mjs` `open-sse/executors/`, `open-sse/handlers/`, `open-sse/mcp-server/` va har bir `src/app/api/**/route.ts` ni skanerdan o‘tkazilmagan xatolik (`err.message` / `err.stack`) yoki mijozga qaragan tanaga yetib boruvchi yuqori oqim `body.error.message` uchun tekshiradi.
 
-**Ishonch fayl doirasida emas, faqat chaqiruv doirasida boʻladi** (G-03, #15159). Ilgari tekshiruv `utils/error` yoʻlidan istalgan importni koʻrishi bilanoq butun faylni oʻtkazib yuborardi — chaqiruv doirasidagi xavfga fayl doirasidagi istisno qoʻllanardi. Bitta toʻgʻri `import { sanitizeErrorMessage }` fayldagi boshqa barcha chiqarish nuqtalarini doimiy ravishda oqlardi va shu sababli amaldagi sizib chiqish tekshiruvdan muvaffaqiyatli oʻtib ketgan. Endi qator faqat tasdiqlangan yaratuvchi yoki tozalovchi orqali oʻtgandagina ishonchli hisoblanadi:
+**Ishonch qo'ng'iroqlar uchun mo'ljallangan, hech qachon faylga tegishli emas** (G-03, #15159). Darvoza `utils/error` — har qanday importni ko‘rgan zahoti butun faylni o‘tkazib yuborish uchun foydalanilgan. Bitta to'g'ri `import { sanitizeErrorMessage }` doimiy ravishda fayldagi har bir boshqa cho'kishni kechirdi, bu qanday qilib jonli oqish yashil rangga yuborildi. Endi liniya faqat ruxsat berilgan quruvchi yoki dezinfektsiyalash vositasidan o'tgandagina ishonchli hisoblanadi:
 
-| Qator shakli                                                                                                        | Ishonchlimi?        |
-| ------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| `sanitizeErrorMessage` / `buildErrorBody` / `createErrorResult` / `toSafeMcpErrorMessage` / … ni chaqiradi          | ha                  |
-| ushbu fayl `open-sse/utils/error` yoki `src/lib/api/errorResponse` dan import qilgan kanonik yaratuvchini chaqiradi | ha                  |
-| tasdiqlangan yaratuvchi **koʻp qatorli** chaqiriladi, shu sababli `message:` maydoni keyingi qatorda joylashadi     | ha                  |
-| oʻz tanasida tozalashni amalga oshiradigan faylga mahalliy `function errorResponse(...)` ni chaqiradi               | ha                  |
-| `err.message` / `err.stack` ni boshqa istalgan joyga uzatadi                                                        | **yoʻq — buzilish** |
+| Chiziq shakli                                                                                                        | Ishonchlimi?         |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| `sanitizeErrorMessage` / `buildErrorBody` / `createErrorResult` / `toSafeMcpErrorMessage` / ... chaqiradi            | ha                   |
+| kanonik quruvchini chaqiradi** bu fayl import qilinadi** `open-sse/utils/error` yoki `src/lib/api/errorResponse` dan | ha                   |
+| ruxsat berilgan quruvchi chaqiriladi** ko'p qatorli** , shuning uchun `message:` maydoni keyingi qatorda o'tiradi    | ha                   |
+| o'z tanasini sanitizatsiya qiladigan fayl-lokal `function errorResponse(...)` chaqiradi                              | ha                   |
+| boshqa joyga `err.message` / `err.stack` ni oldinga siljitadi                                                        | **— buzilishi yo'q** |
 
-Bilish muhim boʻlgan ikkita oqibat:
+Bilishga arziydigan ikkita oqibat:
 
-- `errorResponse` ni import qilish umumiy ishonch bermaydi. Oʻzining `errorResponse` funksiyasini belgilaydigan fayl chaqiruv joyida baribir belgilab qoʻyiladi, chunki tekshiruv ishonchni fayl boʻyicha emas, har bir belgi boʻyicha aniqlaydi. Xuddi shu narsa `createErrorResponse` uchun ham amal qiladi.
-- `const body = buildErrorBody(status, sanitizeErrorMessage(msg))` dan keyin `error: body.error.message` ishlatilishi `*-fetch.ts` ijrochilarida qoʻllanadigan **tozalangan** idioma boʻlib, u buzilish sifatida belgilanmaydi.
+- `errorResponse` importi _ko'p ishonch emas. O'zining `errorResponse` belgilaydigan fayl hali ham qo'ng'iroq saytida bayroqchaga ega bo'ladi, chunki darvoza har bir fayl uchun emas, balki har bir belgi uchun ishonchni hal qiladi. Xuddi shu narsa `createErrorResponse` uchun ham amal qiladi.
+- `const body = buildErrorBody(status, sanitizeErrorMessage(msg))` dan keyin `error: body.error.message` keladi** sanitarizatsiya qilingan** Idioma `*-fetch.ts` ijrochilarida ishlatiladi va belgilanmagan.
 
-Har ikkala tasdiqlangan yaratuvchi moduli hisobga olinadi: `open-sse/utils/error.ts` va `src/lib/api/errorResponse.ts`. Ikkinchisi `open-sse` tashqarisidagi taxminan 54 ta yoʻnalish ishlov beruvchisi foydalanadigan modul boʻlib, u oʻzining ikkala eksportini ham tozalaydi.
+Ruxsat etilgan quruvchi modullarning ikkalasi ham hisobga olinadi: `open-sse/utils/error.ts` va `src/lib/api/errorResponse.ts`. Ikkinchisi, `open-sse` tashqarisidagi ~ 54 marshrut ishlovchilari foydalanadigan narsadir va u ikkala eksportini ham sanitarizatsiya qiladi.
 
-Quyidagi ikki shakl **buzilish emas**, garchi tekshiruv ilgari ularni sizib chiqish sifatida bildirgan boʻlsa ham:
+Ikki shakl** emas** qoidabuzarliklar, ikkalasi ham bir vaqtlar darvoza oqish deb xabar bergan:
 
-- **audit qatori** ichidagi xom xato — `saveCallLog({ error: err.message })`, `logToolCall(...)` yoki avval xabarni qabul qiladigan jurnal yozuvchisi (`log.error("BATCHES", "sweep failed", { error: err.message })`). Keyingi qatorlardagi mijozga koʻrinadigan javob statik `buildErrorBody` boʻlishi mumkin.
-- `message:` maydonida umuman hech qanday yaratuvchi nomi koʻrsatilmagan **koʻp qatorli** tasdiqlangan yaratuvchi chaqiruvi:
+- ichida xom xatolik** audit qatori** — `saveCallLog({ error: err.message })`, `logToolCall(...)` yoki xabarni birinchi bo'lib qabul qiluvchi logger (`log.error("BATCHES", "sweep failed", { error: err.message })`). Keyingi satrlarda mijozga qaratilgan javob statik `buildErrorBody` bo'lishi mumkin.
+- a** ko'p qatorli** ruxsat etilgan quruvchi chaqiruvi, bu erda `message:` maydonida quruvchi umuman nomlanmaydi:
+
   ```ts
   return createErrorResponse({
     status: 400,
@@ -171,7 +172,7 @@ Quyidagi ikki shakl **buzilish emas**, garchi tekshiruv ilgari ularni sizib chiq
   });
   ```
 
-`KNOWN_MISSING_ERROR_HELPER` avvaldan mavjud buzilishlarni muzlatib qoʻyadi, shuning uchun tekshiruv faqat _yangi_ buzilishlarni bloklaydi. `assertNoStale` buzilish tuzatilgach, yozuvni avtomatik ravishda olib tashlaydi, shu sababli muzlatilgan roʻyxat qotib qolmaydi. Regressiyadan himoya tekshiruvlari: `tests/unit/check-error-helper.test.ts` va `tests/unit/check-error-helper-call-scope.test.ts`.
+`KNOWN_MISSING_ERROR_HELPER` oldindan mavjud qoidabuzarliklarni muzlatib qo'yadi, shuning uchun darvoza faqat _yangilarni bloklaydi. `assertNoStale` buzilish tuzatilgandan so'ng yozuvni avtomatik ravishda tushiradi, shuning uchun muzlatish ossifikatsiya qila olmaydi. Regressiya himoyachilari: `tests/unit/check-error-helper.test.ts` va `tests/unit/check-error-helper-call-scope.test.ts`.
 
 ## Tegishli nazoratlar
 

@@ -30,15 +30,14 @@ Kosten         ← NEU (Gruppe B, Plan 16)
 
 Pfadpräfix: `/dashboard/costs/`
 
-| Artikel           | URL                                  | Beschreibung                                              |
-| ----------------- | ------------------------------------ | --------------------------------------------------------- |
-| Überblick         | `/dashboard/costs`                   | Dashboard „Aggregierte Kosten“ (von Analytics verschoben) |
-| Preise            | `/dashboard/costs/pricing`           | Preistabelle pro Modell                                   |
-| Budget            | `/dashboard/costs/budget`            | Budgetschwellenwerte + -Benachrichtigungen                |
-| Quotenteilung     | `/dashboard/costs/quota-share`       | Quota Share-Pools + Nutzung                               |
-| Plankonfiguration | `/dashboard/costs/quota-share/plans` | Planüberschreibungen pro Anbieter                         |
+| Artikel       | URL                            | Beschreibung                                              |
+| ------------- | ------------------------------ | --------------------------------------------------------- |
+| Überblick     | `/dashboard/costs`             | Dashboard „Aggregierte Kosten“ (von Analytics verschoben) |
+| Preise        | `/dashboard/costs/pricing`     | Preistabelle pro Modell                                   |
+| Budget        | `/dashboard/costs/budget`      | Budgetschwellenwerte + -Benachrichtigungen                |
+| Quotenteilung | `/dashboard/costs/quota-share` | Kontingent-Share-Pools, Planlimits und Nutzung            |
 
-**Begründung** : Preise, Budget und Kontingentteilung lagen zuvor unter `Monitoring > Costs Parameters`. Wenn Sie sie in einen speziellen Abschnitt auf der obersten Ebene verschieben, sind sie auffindbar, ohne dass Sie durch Observability-Tools navigieren müssen.
+**Begründung** : Preise, Budget und Quotenteilung lagen zuvor unter `Monitoring > Costs Parameters`. Wenn Sie sie in einen dedizierten Abschnitt auf oberster Ebene verschieben, sind sie auffindbar, ohne durch Observability-Tools navigieren zu müssen.
 
 ---
 

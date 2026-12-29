@@ -43,22 +43,22 @@ npm run test:integration
 
 ตัวแปรสำคัญสำหรับการพัฒนา:
 
-| ตัวแปร                 | ค่าเริ่มต้นการพัฒนา      | คำอธิบาย                                                                                                                                        |
-| ---------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PORT`                 | `20128`                  | พอร์ตเซิร์ฟเวอร์                                                                                                                                |
-| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | ฐาน URL สำหรับส่วนหน้า                                                                                                                          |
-| `JWT_SECRET`           | (สร้างขึ้นเมื่อเริ่มต้น) | ความลับในการลงนาม JWT                                                                                                                           |
-| `INITIAL_PASSWORD`     | _(ไม่ได้ตั้งค่า)_        | รหัสผ่านการบูตครั้งแรกที่เป็นทางเลือก ปล่อยให้ไม่ได้ตั้งค่าสำหรับวิซาร์ดการเริ่มต้นใช้งาน (โทเค็นบูตสแตรปแบบครั้งเดียวในบันทึกแบบ off-loopback) |
-| `APP_LOG_LEVEL`        | `info`                   | บันทึกระดับคำฟุ่มเฟือย                                                                                                                          |
+| ตัวแปร                  | ค่าเริ่มต้นการพัฒนา           | คำอธิบาย                                                                                                           |
+| ---------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `PORT`                 | `20128`                  | พอร์ตเซิร์ฟเวอร์                                                                                                      |
+| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | ฐาน URL สำหรับส่วนหน้า                                                                                               |
+| `JWT_SECRET`           | (สร้างขึ้นเมื่อเริ่มต้น)         | ความลับในการลงนาม JWT                                                                                              |
+| `INITIAL_PASSWORD`     | _(ไม่ได้ตั้งค่า)_             | รหัสผ่านการบูตครั้งแรกที่เป็นทางเลือก ปล่อยให้ไม่ได้ตั้งค่าสำหรับวิซาร์ดการเริ่มต้นใช้งาน (โทเค็นบูตสแตรปแบบครั้งเดียวในบันทึกแบบ off-loopback) |
+| `APP_LOG_LEVEL`        | `info`                   | บันทึกระดับคำฟุ่มเฟือย                                                                                                  |
 
 ### การตั้งค่าแดชบอร์ด
 
 แดชบอร์ดมีการสลับ UI สำหรับคุณสมบัติที่สามารถกำหนดค่าผ่านตัวแปรสภาพแวดล้อมได้:
 
-| การตั้งค่าตำแหน่ง    | สลับ                  | คำอธิบาย                                 |
-| -------------------- | --------------------- | ---------------------------------------- |
+| การตั้งค่าตำแหน่ง  | สลับ                | คำอธิบาย                           |
+| -------------- | ------------------ | --------------------------------- |
 | การตั้งค่า → ขั้นสูง | โหมดแก้ไขข้อบกพร่อง   | เปิดใช้งานบันทึกคำขอแก้ไขข้อบกพร่อง (UI) |
-| การตั้งค่า → ทั่วไป  | การมองเห็นแถบด้านข้าง | ส่วนของแถบด้าน Show/hide                 |
+| การตั้งค่า → ทั่วไป | การมองเห็นแถบด้านข้าง | ส่วนของแถบด้าน Show/hide            |
 
 การตั้งค่าเหล่านี้จะถูกเก็บไว้ในฐานข้อมูลและคงอยู่ตลอดการรีสตาร์ท โดยแทนที่ค่าเริ่มต้นของ env var เมื่อตั้งค่า
 
@@ -86,11 +86,11 @@ PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
 
 ### สร้างเค้าโครงเอาท์พุต
 
-| ไดเรกทอรี | สารบัญ                                                                | ติดตามแล้ว |
-| --------- | --------------------------------------------------------------------- | ---------- |
-| `src/`    | แหล่งที่มาของแอปพลิเคชัน (TypeScript / TSX)                           | ใช่        |
+| ไดเรกทอรี  | สารบัญ                                                              | ติดตามแล้ว |
+| --------- | ------------------------------------------------------------------ | -------- |
+| `src/`    | แหล่งที่มาของแอปพลิเคชัน (TypeScript / TSX)                             | ใช่       |
 | `.build/` | ตัวกลาง — `next build` เอาต์พุต (gitignored, `distDir = .build/next`) | เลขที่     |
-| `dist/`   | มัดที่จัดส่งได้ — ประกอบโดย `assembleStandalone` (gitignored)         | เลขที่     |
+| `dist/`   | มัดที่จัดส่งได้ — ประกอบโดย `assembleStandalone` (gitignored)            | เลขที่     |
 
 ไปป์ไลน์การสร้างเป็นการส่งผ่านครั้งเดียว:
 
@@ -135,11 +135,11 @@ git push -u origin feat/your-feature-name
 ### การตั้งชื่อ Branch
 
 | Prefix      | วัตถุประสงค์                 |
-| ----------- | ---------------------------- |
+| ----------- | ------------------------- |
 | `feat/`     | ฟีเจอร์ใหม่                  |
 | `fix/`      | การแก้ไขบั๊ก                 |
 | `refactor/` | การปรับโครงสร้างโค้ด         |
-| `docs/`     | การเปลี่ยนแปลงเอกสาร         |
+| `docs/`     | การเปลี่ยนแปลงเอกสาร        |
 | `test/`     | การเพิ่ม/แก้ไขการทดสอบ       |
 | `chore/`    | เครื่องมือ, CI, dependencies |
 
@@ -166,7 +166,7 @@ Scopes (v3.8): `db`, `sse`, `oauth`, `dashboard`, `api`, `cli`, `docker`, `ci`, 
 npm run test:all
 
 # Single test file (Node.js native test runner — most tests use this)
-node --import tsx/esm --test tests/unit/your-file.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/your-file.test.ts
 
 # Only the unit tests impacted by your change (same TIA selector as the CI gate, #8084)
 npm run test:scoped            # changes in the last commit (or the working tree)
@@ -213,7 +213,7 @@ npm run test:combo:live:vps:failover     # adds a real cross-provider failover s
 - `npm run test:coverage` ล้าง `coverage/` ก่อนรัน `c8` โดยวัดการครอบคลุมแหล่งที่มาสำหรับชุดทดสอบหน่วยหลัก ไม่รวม `tests/**` และรวม `open-sse/**`
 - ธง `--check-coverage` บังคับใช้ 60% statements/lines/functions/branches. นั่นคือพื้นสัมบูรณ์ของ Hard Rule 9 ใน [`AGENTS.md`](../../../AGENTS.md) ไม่ใช่แถบที่ตัดสินคำขอดึง
 - แถบการบล็อกคือวงล้อความครอบคลุม: เมตริก `coverage.*` ใน [`config/quality/quality-baseline.json`](../../../config/quality/quality-baseline.json) ตัดสินโดย CI** ความคุ้มครอง** ตรวจสอบ. อ่านค่าปัจจุบันจากไฟล์นั้น ไม่ใช่จากเอกสาร: release กระชับขึ้นด้วย `npm run quality:ratchet -- --update` การวิ่งที่ผ่านพื้น 60% ยังสามารถล้มเหลวในวงล้อได้
-- บนเครื่องพัฒนาทั่วไป `npm run test:coverage` แบบเสาหินอาจไม่เสร็จสิ้น ชุดทั้งหมดเขียนความครอบคลุม V8 ดิบหลายสิบกิกะไบต์ และ `c8` จะพับทั้งหมดเมื่อสิ้นสุดการเรียกใช้ CI ไม่ได้ทำงานแบบนั้น แต่ละส่วนแบ่งข้อมูลของหน่วยจะพับความครอบคลุมของตัวเอง และงานความครอบคลุมจะรวมผลลัพธ์ของส่วนแบ่งข้อมูลไว้ในรายงานเดียว ( [`docs/architecture/QUALITY_GATES.md`](docs/architecture/QUALITY_GATES.md) ส่วน "ความครอบคลุมของหน่วย: รวมต่อส่วนแบ่งข้อมูล" และ "วงล้อความครอบคลุมรันใน `test-coverage`")
+- บนเครื่องพัฒนาทั่วไป `npm run test:coverage` แบบเสาหินอาจไม่เสร็จสิ้น ชุดทั้งหมดเขียนความครอบคลุม V8 แบบดิบจำนวนหลายสิบกิกะไบต์ และ `c8` จะพับทั้งหมดเมื่อสิ้นสุดการทำงาน CI ไม่ได้ทำงานแบบนั้น แต่ละส่วนแบ่งข้อมูลของหน่วยจะพับความครอบคลุมของตัวเอง และงานความครอบคลุมจะรวมผลลัพธ์ของส่วนแบ่งข้อมูลไว้ในรายงานเดียว ( [`docs/architecture/QUALITY_GATES.md`](docs/architecture/QUALITY_GATES.md) ส่วน "ความครอบคลุมของหน่วย: รวมต่อส่วนแบ่งข้อมูล" และ "วงล้อความครอบคลุมรันใน `test-coverage`")
 - หากต้องการอ่านผลลัพธ์ที่ตัดสินคำขอดึง ให้เปิด** ความคุ้มครอง** ตรวจสอบ. สรุปงานจะมีรายงานความครอบคลุมและผลลัพธ์วงล้อ และส่วน `coverage-report` จะเก็บ `coverage-summary.json` และ `coverage-report.md` งานจะทำงานก็ต่อเมื่อชิ้นส่วนทุกหน่วยวิ่งและผ่านไปเท่านั้น ในคำขอดึงแบบร่าง ในคำขอดึง CI จัดประเภทว่าไม่มีการเปลี่ยนแปลงโค้ด หรือหลังส่วนสีแดง** ความคุ้มครอง** แสดงเป็นข้าม โดยไม่มีบทสรุปหรือส่วนที่ผิดปกติ ในคำขอดึงที่ไม่ใช่แบบร่างที่เปลี่ยนโค้ดและถูกเปิดจากสาขาของที่เก็บนี้** ความคิดเห็นเกี่ยวกับความคุ้มครอง PR** งานโพสต์รายงานเป็นความคิดเห็น เมื่อความครอบคลุมไม่ทำงาน ความคิดเห็นนั้นบอกว่าส่วนความครอบคลุมไม่พร้อมใช้งาน
 - หาก PR เปลี่ยนรหัสการผลิตใน `src/`, `open-sse/`, `electron/` หรือ `bin/` จะต้องเพิ่มหรืออัปเดตการทดสอบอัตโนมัติใน PR เดียวกัน
 - `npm run coverage:report` พิมพ์รายงานโดยละเอียดทีละไฟล์จากการครอบคลุมล่าสุด
@@ -224,7 +224,7 @@ npm run test:combo:live:vps:failover     # adds a real cross-provider failover s
 
 ก่อนที่จะเปิด PR ให้ใช้ [Contribution Golden Path](docs/ops/CONTRIBUTION_GOLDEN_PATH.md) เพื่อเรียกใช้ลูปที่โฟกัสสำหรับสิ่งที่คุณเปลี่ยนแปลง ชุดหน่วยแบบเต็ม (แบ่งส่วนใน CI ดู [`docs/architecture/QUALITY_GATES.md`](docs/architecture/QUALITY_GATES.md) ) Vitest พื้นที่ครอบคลุมและวงล้อ (ดู "บันทึกย่อความครอบคลุม" ด้านบน) และบิลด์การผลิตเป็นความรับผิดชอบของ CI— ที่เรียกใช้งานเหล่านั้นในเครื่องจะไม่เพิ่มสัญญาณว่าการตรวจสอบ PR จะไม่ให้คุณ และบนเครื่องขนาดเล็ก ก็สามารถทำให้โฮสต์อิ่มตัวได้ (#8084):
 
-- เรียกใช้ไฟล์ทดสอบที่ครอบคลุมการเปลี่ยนแปลงของคุณ: `node --import tsx/esm --test tests/unit/<file>.test.ts`
+- เรียกใช้ไฟล์ทดสอบที่ครอบคลุมการเปลี่ยนแปลงของคุณ: `node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<file>.test.ts`
 - วิ่ง `npm run lint`
 - รวมหรืออัปเดตการทดสอบอัตโนมัติใน PR เดียวกันทุกครั้งที่มีการเปลี่ยนแปลงรหัสการผลิต
 - ในไฟล์ `node:test` ให้วาง `await` ระดับบนสุดทุกตัว (เช่น `await import(...)`) ก่อน `test()` / `describe()` แรก : ภายใต้ `--test-force-exit` การทดสอบที่ลงทะเบียนหลังจากที่ไม่สามารถทำงานอย่างเงียบ ๆ ได้ (#18045; บังคับใช้โดย `npm run check:test-tla-order`)
@@ -236,7 +236,7 @@ npm run test:combo:live:vps:failover     # adds a real cross-provider failover s
 - ผู้ให้บริการนักแปลและการแปลงรูปแบบ
 - การจำกัดอัตรา เซอร์กิตเบรกเกอร์ และความยืดหยุ่น
 - แคชความหมาย idempotency การติดตามความคืบหน้า
-- การดำเนินการฐานข้อมูลและสคีมา (21 โมดูล DB )
+- การดำเนินการฐานข้อมูลและสคีมา
 - กระแส OAuth และการรับรองความถูกต้อง
 - การตรวจสอบจุดสิ้นสุด API (Zod v4)
 - เครื่องมือเซิร์ฟเวอร์MCP และการบังคับใช้ขอบเขต
@@ -293,7 +293,7 @@ src/                        # TypeScript (.ts / .tsx)
 │   ├── a2a/                # Agent-to-Agent v0.3 protocol server
 │   ├── acp/                # Agent Communication Protocol registry
 │   ├── compliance/         # Compliance policy engine
-│   ├── db/                 # SQLite domain modules + 130 migrations
+│   ├── db/                 # SQLite domain modules + migrations
 │   ├── memory/             # Persistent conversational memory
 │   ├── oauth/              # OAuth providers, services, and utilities
 │   ├── skills/             # Extensible skill framework
@@ -311,7 +311,7 @@ src/                        # TypeScript (.ts / .tsx)
 open-sse/                   # @omniroute/open-sse workspace
 ├── executors/              # 150 executor modules (executor classes + per-provider helpers)
 ├── handlers/               # 11 request handlers (chat, responses, embeddings, images, etc.)
-├── mcp-server/             # MCP server (110 unique tools, 3 transports, 33 scopes)
+├── mcp-server/             # MCP server (3 transports)
 ├── services/               # 178 top-level services (combo, autoCombo, rateLimitManager, etc.)
 ├── translator/             # Format translators (OpenAI ↔ Claude ↔ Gemini ↔ Responses ↔ Ollama)
 ├── transformer/            # Responses API transformer
@@ -403,12 +403,12 @@ docs/
 
    ```bash
    npm run check:free-catalog-evidence
-   node --import tsx/esm --test tests/unit/catalog-drift-live-manifest.test.ts
+   node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/catalog-drift-live-manifest.test.ts
    ```
 
 6. เปิด PR และเพิ่ม `Closes #<issue>` ในคำอธิบาย
 
-[รายงานการเปลี่ยนแปลงแผนบริการฟรี](https://github.com/cheaper-inference/OmniRoute/issues/new?template=free_tier_change.yml) เมื่อเปิดใช้งานการเขียนปัญหา ตัวตรวจจับรายวันจะเปิดประเด็น `catalog-drift` ที่ใครๆ สามารถรับได้
+[รายงานการเปลี่ยนแปลงแผนบริการฟรี](https://github.com/cheaper-inference/OmniRoute/issues/new?template=free_tier_change.yml) เมื่อเปิดใช้งานการเขียนปัญหา เครื่องมือตรวจสอบรายวันจะเปิดประเด็น `catalog-drift` ที่ใครๆ ก็สามารถรับรู้ได้
 
 ---
 

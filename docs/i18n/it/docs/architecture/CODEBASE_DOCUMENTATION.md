@@ -318,9 +318,9 @@ Moduli di dominio (ognuno possiede una o più tabelle): `apiKeys.ts`, `backup.ts
 
 `migrations/` contiene 281 file `.sql` con versione (idempotenti, transazionali) e viene eseguito da `migrationRunner.ts` all'avvio.
 
-Tabelle create durante le migrazioni (123 in totale):
+Alcune delle tabelle create dalle migrazioni:
 
-`a`, `account_key_limits`, `api_keys`, `batches`, `call_logs`, `combo_adaptation_state`, `combos`, `command_code_auth_sessions`, `compression_analytics`, `compression_cache_stats`, `compression_combo_assignments`, `compression_combos`, `context_handoffs`, `daily_usage_summary`, `db_meta`, `domain_budgets`, `domain_circuit_breakers`, `domain_cost_history`, `domain_fallback_chains`, `domain_lockout_state`, `eval_cases`, `eval_runs`, `eval_suites`, `files`, `hourly_usage_summary`, `key_value`, `mcp_tool_audit`, `memories`, `model_combo_mappings`, `provider_connections`, `provider_key_limits`, `provider_nodes`, `proxy_assignments`, `proxy_logs`, `proxy_registry`, `quota_snapshots`, `reasoning_cache`, `registered_keys`, `request_detail_logs`, `routing_decisions`, `semantic_cache`, `session_account_affinity`, `skill_executions`, `skills`, `sync_tokens`, `tier_assignments`, `tier_config`, `upstream_proxy_config`, `usage_history`, `version_manager`, `webhooks` (plus FTS5 virtual tables for memory search).
+`account_key_limits`, `api_keys`, `batches`, `call_logs`, `combo_adaptation_state`, `combos`, `command_code_auth_sessions`, `compression_analytics`, `compression_cache_stats`, `compression_combo_assignments`, `compression_combos`, `context_handoffs`, `daily_usage_summary`, `db_meta`, `domain_budgets`, `domain_circuit_breakers`, `domain_cost_history`, `domain_fallback_chains`, `domain_lockout_state`, `eval_cases`, `eval_runs`, `eval_suites`, `files`, `hourly_usage_summary`, `key_value`, `mcp_tool_audit`, `memories`, `model_combo_mappings`, `provider_connections`, `provider_key_limits`, `provider_nodes`, `proxy_assignments`, `proxy_logs`, `proxy_registry`, `quota_snapshots`, `reasoning_cache`, `registered_keys`, `request_detail_logs`, `routing_decisions`, `semantic_cache`, `session_account_affinity`, `skill_executions`, `skills`, `sync_tokens`, `tier_assignments`, `tier_config`, `upstream_proxy_config`, `usage_history`, `version_manager`, `webhooks` (plus FTS5 virtual tables for memory search).
 
 ### 3.3 `src/domain/` — Livello di dominio
 
@@ -532,28 +532,28 @@ In `package.json` → `bin` sono esposti due eseguibili:
 
 ## 7. `tests/`
 
-| Directory                                            | Tipo                                                                                                            |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `tests/unit/`                                        | Test unitari tramite il test runner nativo di Node (1821 file, più le sottodirectory `api/`, `auth/`, `authz/`) |
-| `tests/integration/`                                 | Test tra moduli e dello stato del DB                                                                            |
-| `tests/e2e/`                                         | Test dell'interfaccia utente con Playwright                                                                     |
-| `tests/e2e/protocol-clients.test.ts`                 | Test e2e dei protocolli MCP/A2A                                                                                 |
-| `tests/translator/`                                  | Test specifici del traduttore                                                                                   |
-| `tests/security/`                                    | Regressioni di sicurezza                                                                                        |
-| `tests/load/`                                        | Test di carico/stress                                                                                           |
-| `tests/golden-set/`                                  | Output di riferimento per le regressioni del traduttore                                                         |
-| `tests/helpers/`, `tests/fixtures/`, `tests/manual/` | Supporto                                                                                                        |
+| Direttorio                                           | Tipo                                                                                                        |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `tests/unit/`                                        | Test unitari tramite test runner nativo del nodo (file 1821, più sottodirectory `api/`, `auth/`, `authz/` ) |
+| `tests/integration/`                                 | Test dello stato DB + tra moduli                                                                            |
+| `tests/e2e/`                                         | test Playwright UI                                                                                          |
+| `tests/e2e/protocol-clients.test.ts`                 | protocollo MCP/A2A e2e                                                                                      |
+| `tests/translator/`                                  | Prove specifiche del traduttore                                                                             |
+| `tests/security/`                                    | Regressioni di sicurezza                                                                                    |
+| `tests/load/`                                        | Prove di carico/stress                                                                                      |
+| `tests/golden-set/`                                  | Output di riferimento per le regressioni del traduttore                                                     |
+| `tests/helpers/`, `tests/fixtures/`, `tests/manual/` | Supporto                                                                                                    |
 
 Comandi comuni:
 
-| Comando                                                  | Cosa esegue                                                                         |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `npm run test:unit`                                      | Tutti i test `tests/unit/*.test.ts` tramite il test runner di Node (concorrenza 10) |
-| `npm run test:vitest`                                    | Suite Vitest (MCP, autoCombo, cache)                                                |
-| `npm run test:e2e`                                       | Suite dell'interfaccia utente Playwright                                            |
-| `npm run test:protocols:e2e`                             | Test e2e dei protocolli MCP + A2A                                                   |
-| `npm run test:coverage`                                  | Soglia di copertura (≥60% di righe/istruzioni/funzioni/rami)                        |
-| `node --import tsx/esm --test tests/unit/<file>.test.ts` | Esecuzione di un singolo file                                                       |
+| Comando                                                                                                                                       | Cosa funziona                                                              |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `npm run test:unit`                                                                                                                           | Tutti `tests/unit/*.test.ts` tramite test runner del nodo (concorrenza 10) |
+| `npm run test:vitest`                                                                                                                         | suite Vitest (MCP, autoCombo, cache)                                       |
+| `npm run test:e2e`                                                                                                                            | Playwright UI suite                                                        |
+| `npm run test:protocols:e2e`                                                                                                                  | MCP + A2A protocollo e2e                                                   |
+| `npm run test:coverage`                                                                                                                       | Cancello di copertura (≥ 60% lines/statements/functions/branches)          |
+| `node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<file>.test.ts` | Esecuzione di un singolo file                                              |
 
 ---
 

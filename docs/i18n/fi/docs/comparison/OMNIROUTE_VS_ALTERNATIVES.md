@@ -16,10 +16,10 @@ Objektiivinen ominaisuuksien vertailu suosittuihin avoimen lähdekoodin AI reiti
 | **OAuth -luettelomerkinnät**                           |                     **23**                      |      osittainen       |        ❌         |      ❌       |
 | **Automaattiset varayhdistelmät**                      |                **22 strategiaa**                | prioriteettipohjainen |   tasopohjainen   |  painotettu   |
 | **Fuusio (rinnakkaispaneeli + tuomari synteesi)**      |                       ✅                        |          ❌           |        ❌         |      ❌       |
-| **Varatason 1/2/3 (tilaus → halvalla → ilmaiseksi)**   |                     ✅ + UI                     |      manuaalinen      |        n/a        |  manuaalinen  |
+| **Varatason 1/2/3 (tilaus → halvalla →:llä)**          |                     ✅ + UI                     |      manuaalinen      |        n/a        |  manuaalinen  |
 | **Tokenin pakkaus**                                    | 12-moottorinen pino (RTK + Caveman + LLMLingua) |       ei yhtään       |     ei yhtään     |   ei yhtään   |
 | **Multimodaalinen sukupolvi (speech/music/video)**     |                       ✅                        |          ❌           |     läpikulku     |      ❌       |
-| **Sisäänrakennettu MCP -palvelin**                     |       ✅ 110 työkalut, 33 kiikaritähtäin        |          ❌           |        ❌         |      ❌       |
+| **Sisäänrakennettu MCP -palvelin**                     |       ✅ näppäinkohtaisilla kaukoputkilla       |          ❌           |        ❌         |      ❌       |
 | **A2A protokolla**                                     |                  ✅ 6 -taidot                   |          ❌           |        ❌         |      ❌       |
 | **Muisti (FTS5 + vektori)**                            |                       ✅                        |          ❌           |        ❌         |      ❌       |
 | **Suojakaiteet (PII, injektio, näkö)**                 |                       ✅                        |      osittainen       |        ❌         |   ✅ maksoi   |

@@ -216,17 +216,20 @@ Filene den flagger er lagerdeler av deklarerte, åpen kildekode-avhengigheter so
 - `resources/app/.build/next/node_modules/playwright-<hash>/lib/…/agentParser.js` og `workerProcessEntry.js` — [Playwright](https://playwright.dev), nettleserautomatiseringsbiblioteket som brukes for leverandørpålogging i appen og nettleserstøttet chat.
 - `resources/app/.build/next/node_modules/@wreq-js/binding-win32-<arch>-msvc-<hash>/wreq-js.win32-<arch>-msvc.node` — den festede `wreq-js` native bindingen som brukes for nettleser-fingeravtrykk av HTTP på nettinformasjonskapselleverandører (`<arch>` er `x64` eller `arm64`).
 
-**Hvorfor det brenner:** Windows installasjonsprogrammet er** ennå ikke kodesignert** , så et usignert NSIS installatør har null rykte og atferdsheuristikk kjører med maksimal aggresjon. Kombinert med en medfølgende native DLL og hundrevis av `.js` -filer skrevet under `%LOCALAPPDATA%\Programs\OmniRoute` (inkludert hash-suffiksede pakkekataloger fra Next.js frittstående build), er det nok til å snu heuristikken. Kodesignering er planlagt; til den lander, kan nye utgivelser gjenta dette.
+**Hvorfor det brenner:** Windows installasjonsprogrammet er** ennå ikke kodesignert** , så en usignert NSIS installatør har null rykte og atferdsheuristikk kjører med maksimal aggresjon. Kombinert med en medfølgende native DLL og hundrevis av `.js` -filer skrevet under `%LOCALAPPDATA%\Programs\OmniRoute` (inkludert hash-suffiksede pakkekataloger fra Next.js frittstående build), er det nok til å snu heuristikken. Kodesignering er planlagt; til den lander, kan nye utgivelser gjenta dette.
 
 **Hva du skal gjøre:**
 
 1. **Bekreft nedlastingen din først** (utelukker en manipulert fil). Hver utgivelse publiserer `latest.yml`, hvis `sha512` felt (base64) dekker `OmniRoute.Setup.<version>.exe` installasjonsprogrammet. I PowerShell, fra mappen som inneholder installasjonsprogrammet:
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    Utgangen må samsvare med `latest.yml` → `sha512`. Hvis den ikke gjør det, slett filen og last den ned på nytt fra [GitHub -utgivelsessiden](https://github.com/cheaper-inference/OmniRoute/releases).
+
 2. **Gjenopprett + exclude** — gjenoppretter tilbakerullede elementer fra karantene og legg til en ekskludering for `%LOCALAPPDATA%\Programs\OmniRoute` (Kaspersky → Settings → Threats and Exclusions), og installer deretter på nytt.
 3. **Rapporter den falske positive** — <https://opentip.kaspersky.com/>. Brukerinnsendte FP -rapporter øker virkelig godkjenningslisten.
 
@@ -249,10 +252,12 @@ Filene den flagger er lagerdeler av deklarerte, åpen kildekode-avhengigheter so
 **Fastsette:**
 
 1. Installer en støttet Node.js LTS -utgivelse (anbefalt: Node.js 24.x):
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. Bekreft din versjon: `node --version` skal vise `v24.0.0` eller nyere på 24.x LTS linjen
 3. Installer OmniRoute: `npm install -g omniroute` nytt
 4. Start på nytt: `omniroute`
@@ -394,36 +399,38 @@ finner du i [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ---
 
-## Docker-problemer
+## Docker problemer
 
-### Docker IPv6 / tilbakestilling av tilkobling
+### Docker IPv6 / Tilbakestill tilkobling
 
 <a name="docker-ipv6"></a>
 
-**Symptomer:** `curl http://localhost:20128/v1/models` returnerer `curl: (56) Recv failure: Connection reset by peer`. Kontrollpanelet og endepunkter uten autentisering fungerer, men autentiserte endepunkter feiler — det ser ut som et autentiseringsproblem, men er ikke det.
+**Symptomer:** `curl http://localhost:20128/v1/models` returnerer `curl: (56) Recv failure: Connection reset by peer`. Dashboard og uautentiserte endepunkter fungerer, men autentiserte endepunkter mislykkes — det ser ut som et autentiseringsproblem, men er det ikke.
 
-**Årsak:** `docker run -p 20128:20128` publiserer både på `0.0.0.0` (IPv4) og `::` (IPv6), men prosessen inne i containeren lytter bare på IPv4. På verter der `localhost` først løses til `::1`, havner tilkoblingen på den publiserte IPv6-porten uten en lytter bak den → tilkoblingen tilbakestilles.
+**Forårsake:** `docker run -p 20128:20128` publiserer både på `0.0.0.0` (IPv4) og `::` (IPv6), men prosessen inne i beholderen lytter kun på IPv4. På verter der `localhost` løser seg til `::1` først, lander tilkoblingen på den publiserte IPv6 porten uten en lytter bak den → tilkoblingen tilbakestilles.
 
-**Løsning:**
+**Fastsette:**
 
-1. **Rask diagnostikk:** Kjør `curl -4 http://localhost:20128/v1/models`. Hvis det fungerer med `-4`, men feiler uten, har du et misforhold i IPv6-bindingen.
-2. **Permanent løsning:** Bind eksplisitt til IPv4 ved å bruke `-p 127.0.0.1:20128:20128` i `docker run`-kommandoen:
+1. **Rask diagnose:** Kjør `curl -4 http://localhost:20128/v1/models`. Hvis det fungerer med `-4`, men mislykkes uten, har du en IPv6 bindingsmismatch.
+2. **Permanent rettelse:** Bind til IPv4 eksplisitt ved å bruke `-p 127.0.0.1:20128:20128` i `docker run` kommandoen:
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   Dette fremtvinger IPv4-binding og hindrer også at proxyen eksponeres på alle vertsgrensesnitt.
+
+   Dette tvinger IPv4 bindingen og unngår også å eksponere proxyen på alle vertsgrensesnitt.
 
 ---
 
-### CLI-verktøyet vises som ikke installert
+### CLI -verktøyet viser ikke installert
 
-1. Kontroller kjøretidsfeltene: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. For portabel modus: bruk avbildningsmålet `runner-cli` (inkluderte CLI-verktøy)
-3. For vertsmonteringsmodus: angi `CLI_EXTRA_PATHS` og monter vertens binærkatalog som skrivebeskyttet
-4. Hvis `installed=true` og `runnable=false`: binærfilen ble funnet, men helsesjekken mislyktes
+1. Sjekk kjøretidsfelt: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. For bærbar modus: bruk bildemål `runner-cli` (medfølger CLIs)
+3. For vertsmonteringsmodus: sett `CLI_EXTRA_PATHS` og monter vertsbin-katalogen som skrivebeskyttet
+4. Hvis `installed=true` og `runnable=false`: binær ble funnet, men mislyktes i helsesjekken
 
-### Rask validering av kjøretiden
+### Rask kjøretidsvalidering
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -502,16 +509,16 @@ Hvis en leverandør gjentatte ganger går over i tilstanden OPEN:
 
 ## Problemer med lydtranskripsjon
 
-### Feilen «Modellen støttes ikke»
+### "Ustøttet modell" feil
 
-- Bruk en modell-ID der det første segmentet er en leverandør du har legitimasjon for (`openai/whisper-1`, `openrouter/deepgram/nova-3`). Bare `deepgram/nova-3` krever en egen Deepgram-nøkkel.
-- Kontroller at leverandøren er tilkoblet under **Kontrollpanel → Leverandører**
+- Bruk en modell-ID hvis første segment er en leverandør du har legitimasjon for (`openai/gpt-transcribe`, `openrouter/deepgram/nova-3`), eller en som en annen tilkoblet leverandør også viser.
+- Bekreft at leverandøren er koblet til** Dashboard → leverandører**
 
-### Transkripsjonen er tom eller mislykkes
+### Transkripsjon returnerer tom eller mislykkes
 
-- Sjekk hvilke lydformater som støttes: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
-- Kontroller at filstørrelsen er innenfor leverandørens grenser (vanligvis < 25MB)
-- Kontroller gyldigheten til leverandørens API-nøkkel på leverandørkortet
+- Sjekk støttede lydformater: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- Bekreft at filstørrelsen er innenfor leverandørens grenser (vanligvis < 25 MB)
+- Sjekk gyldigheten av leverandørens API -nøkkel i leverandørkortet
 
 ---
 

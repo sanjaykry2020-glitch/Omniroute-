@@ -216,17 +216,20 @@ OmniRouteን ከDocker ምስል የሚያስኬዱ ከሆነ፣ Chromiumን እ
 - `resources/app/.build/next/node_modules/playwright-<hash>/lib/…/agentParser.js` እና `workerProcessEntry.js` — [Playwright](https://playwright.dev) ፣ ለውስጠ-መተግበሪያ አቅራቢ መግቢያ እና በአሳሽ ለሚደገፍ ውይይት የሚያገለግል የአሳሽ አውቶማቲክ ቤተ-መጽሐፍት።
 - `resources/app/.build/next/node_modules/@wreq-js/binding-win32-<arch>-msvc-<hash>/wreq-js.win32-<arch>-msvc.node` — የተሰካው `wreq-js` ቤተኛ ማሰሪያ በአሳሽ-አሻራ ለ HTTP በድር ኩኪ አቅራቢዎች (`<arch>` `x64` ወይም `arm64` ነው)።
 
-**ለምን ይቃጠላል:** Windows ጫኚው ነው።** እስካሁን በኮድ አልተፈረመም።** ስለዚህ ያልተፈረመ NSIS ጫኝ ዜሮ ስም አለው እና የባህርይ ሂዩሪስቲክስ በከፍተኛ ጥቃት ይሰራል። ከተጠቃለለ ቤተኛ DLL እና በ `%LOCALAPPDATA%\Programs\OmniRoute` ስር ከተፃፉ በመቶዎች ከሚቆጠሩ `.js` ፋይሎች ጋር (ከ Next.js ራሱን የቻለ ግንባታ በሃሽ ቅጥያ ያላቸው የጥቅል ማውጫዎችን ጨምሮ) ሲጣመር ይህ ሂሪስቲክን ለማደናቀፍ በቂ ነው። ኮድ መፈረም የታቀደ ነው; እስኪያርፍ ድረስ አዲስ የተለቀቁት ይህንን ሊደግሙት ይችላሉ።
+**ለምን ይቃጠላል:** Windows ጫኚው ነው።** እስካሁን በኮድ አልተፈረመም።** ስለዚህ ያልተፈረመ NSIS ጫኝ ዜሮ ስም አለው እና የባህርይ ሂዩሪስቲክስ በከፍተኛ ጠብ አጫሪነት ይሰራል። ከተጠቃለለ ቤተኛ DLL እና በ `%LOCALAPPDATA%\Programs\OmniRoute` ስር ከተፃፉ በመቶዎች ከሚቆጠሩ `.js` ፋይሎች ጋር (ከ Next.js ራሱን የቻለ ግንባታ በሃሽ ቅጥያ ያላቸው የጥቅል ማውጫዎችን ጨምሮ) ሲጣመር ይህ ሂሪስቲክን ለማደናቀፍ በቂ ነው። ኮድ መፈረም የታቀደ ነው; እስኪያርፍ ድረስ አዲስ የተለቀቁት ይህንን ሊደግሙት ይችላሉ።
 
 **ምን ለማድረግ፥**
 
 1. **መጀመሪያ ማውረድዎን ያረጋግጡ** (የተበላሸ ፋይልን ያስወግዳል)። እያንዳንዱ ልቀት `latest.yml` ን ያትማል፣ `sha512` መስክ (base64) `OmniRoute.Setup.<version>.exe` ጫኚውን ይሸፍናል። በ PowerShell ውስጥ፣ ጫኚውን ከያዘው አቃፊ፡-
+
    ```powershell
    $b = [System.Security.Cryptography.SHA512]::Create().ComputeHash(
      [System.IO.File]::ReadAllBytes("$PWD\OmniRoute.Setup.<version>.exe"))
    [Convert]::ToBase64String($b)
    ```
+
    ውጤቱ `latest.yml` → `sha512` ጋር መመሳሰል አለበት። ካልሆነ ፋይሉን ይሰርዙ እና ከ [GitHub መልቀቂያ ገጽ](https://github.com/cheaper-inference/OmniRoute/releases) ብቻ ያውርዱ።
+
 2. **የማያካትት + ወደነበረበት መልስ** — ከኳራንታይን ወደ ኋላ የተጠቀለሉትን እቃዎች ወደነበሩበት ይመልሱ እና ለ `%LOCALAPPDATA%\Programs\OmniRoute` (Kaspersky → Settings → ዛቻ እና ማግለያዎች) አግላይ ይጨምሩ እና ከዚያ እንደገና ይጫኑ።
 3. **የውሸት አወንታዊውን ሪፖርት አድርግ** — <https://opentip.kaspersky.com/>. በተጠቃሚ የቀረቡ FP ሪፖርቶች የፍቃድ ዝርዝርን ያፋጥኑታል።
 
@@ -238,7 +241,7 @@ OmniRouteን ከDocker ምስል የሚያስኬዱ ከሆነ፣ Chromiumን እ
 
 ### የመግቢያ ገጽ ይበላሻል ወይም "ሞዱል ራስን መመዝገብ" ስህተት ያሳያል
 
-**ምክንያት፡** የ Node.js ሥሪትን ከ OmniRoute ከተፈቀደው የሩጫ ጊዜ ወለል ውጭ እያሄዱ ነው። በጣም የተለመደው ጉዳይ የቆየ መስቀለኛ 22 ወይም 24 patch ደረጃን እያሄደ ነው ይህም ከታሸገው የጥበቃ ወለል OmniRoute በታች ይወርዳል።
+**ምክንያት፡** የ Node.js ሥሪትን ከ OmniRoute ከተፈቀደው የሩጫ ጊዜ ወለል ውጭ እያሄዱ ነው። በጣም የተለመደው ጉዳይ የቆየ መስቀለኛ 22 ወይም 24 patch ደረጃን እያሄደ ሲሆን ይህም ከታሸገው የጥበቃ ወለል OmniRoute ከሚያስፈልገው በታች ነው።
 
 **ምልክቶች፡-**
 
@@ -249,10 +252,12 @@ OmniRouteን ከDocker ምስል የሚያስኬዱ ከሆነ፣ Chromiumን እ
 **አስተካክል፡**
 
 1. የሚደገፍ Node.js LTS ልቀትን ጫን (የሚመከር Node.js 24.x)
+
    ```bash
    nvm install 24
    nvm use 24
    ```
+
 2. የእርስዎን ስሪት ያረጋግጡ `node --version` `v24.0.0` ወይም አዲስ በ24.x LTS መስመር ላይ ማሳየት አለበት።
 3. እንደገና ጫን OmniRoute: `npm install -g omniroute`
 4. እንደገና አስጀምር: `omniroute`
@@ -270,7 +275,7 @@ npm install -g --ignore-scripts --include=optional omniroute
 omniroute runtime check
 ```
 
-የሚጠበቀው ጥቅል ከተጫነ እና የትውልድ መጠይቁ ካልተሳካ አገልጋዩን ያቁሙ እና `omniroute runtime repair` ያሂዱ። ይህ የተገመገመውን የምንጭ ግንባታ በተጫነው SQLite ጥቅል ውስጥ ያካሂዳል እና ውጤቱን ማሰሪያውን ይፈትሻል። የምንጭ ግንባታ የዚያ ጥቅል፣ የC ++ መሣሪያ ሰንሰለት እና Node.js ራስጌዎች መዳረሻን መጻፍ ያስፈልገዋል። በTermux ላይ ጥገና ከመጠየቅዎ በፊት የአካባቢያዊ የግንባታ መሳሪያዎችን (`pkg install python clang make`) ይጫኑ።
+የሚጠበቀው ጥቅል ከተጫነ እና የትውልድ መጠይቁ ካልተሳካ አገልጋዩን ያቁሙ እና `omniroute runtime repair` ያሂዱ። ይህ የተገመገመውን የምንጭ ግንባታ በተጫነው SQLite ጥቅል ውስጥ ያካሂዳል እና ውጤቱን ማሰሪያ ይፈትሻል። የምንጭ ግንባታ የዚያ ጥቅል፣ የC ++ መሣሪያ ሰንሰለት እና Node.js ራስጌዎች መዳረሻን መጻፍ ያስፈልገዋል። በTermux ላይ ጥገና ከመጠየቅዎ በፊት የአካባቢያዊ የግንባታ መሳሪያዎችን (`pkg install python clang make`) ይጫኑ።
 
 OmniRoute ወደ ሌሎች የሚገኙት SQLite አሽከርካሪዎች ሊወድቅ ይችላል። ለተመለስ ትዕዛዝ [SQLite Runtime ጥራትን](../ops/SQLITE_RUNTIME.md) ይመልከቱ።
 
@@ -394,36 +399,38 @@ OmniRoute ቶከኖችን በራስ-ሰር ያድሳል። ችግሮቹ ከቀ�
 
 ---
 
-## የDocker ችግሮች
+## Docker ጉዳዮች
 
-### የDocker IPv6 / የግንኙነት ዳግም መጀመር
+### Docker IPv6 / የግንኙነት ዳግም ማስጀመር
 
 <a name="docker-ipv6"></a>
 
-**ምልክቶች፦** `curl http://localhost:20128/v1/models` ትዕዛዙ `curl: (56) Recv failure: Connection reset by peer` ይመልሳል። Dashboardውና ማረጋገጫ የማይጠይቁ endpoints ይሰራሉ፣ ነገር ግን ማረጋገጫ የሚጠይቁ endpoints አይሰሩም — የማረጋገጫ ችግር ይመስላል፣ ግን አይደለም።
+**ምልክቶች፡-** `curl http://localhost:20128/v1/models` ይመልሳል `curl: (56) Recv failure: Connection reset by peer`. ዳሽቦርድ እና ያልተረጋገጡ የመጨረሻ ነጥቦች ይሰራሉ፣ ግን የተረጋገጡ የመጨረሻ ነጥቦች አልተሳኩም — የማረጋገጫ ችግር ይመስላል ግን ግን አይደለም።
 
-**ምክንያት፦** `docker run -p 20128:20128` በሁለቱም `0.0.0.0` (IPv4) እና `::` (IPv6) ላይ ያትማል፣ ነገር ግን containerው ውስጥ ያለው process በIPv4 ላይ ብቻ ያዳምጣል። `localhost` መጀመሪያ ወደ `::1` በሚፈታባቸው hosts ላይ፣ ግንኙነቱ ከኋላው listener በሌለበት የታተመው IPv6 port ላይ ይደርሳል → ግንኙነቱ ዳግም ይጀመራል።
+**ምክንያት፡** `docker run -p 20128:20128` በሁለቱም `0.0.0.0` (IPv4) እና `::` (IPv6) ላይ ያትማል ነገር ግን በመያዣው ውስጥ ያለው ሂደት በ IPv4 ላይ ብቻ ያዳምጣል። `localhost` መጀመሪያ ወደ `::1` በሚወስንባቸው አስተናጋጆች ላይ፣ ግንኙነቱ በ IPv6 የታተመ ወደብ ላይ ያረፈ ሲሆን ከጀርባው ምንም አድማጭ የለም → ግንኙነት ዳግም አስጀምር።
 
-**መፍትሔ፦**
+**አስተካክል፡**
 
-1. **ፈጣን ምርመራ፦** `curl -4 http://localhost:20128/v1/models` ያስኪዱ። ከ`-4` ጋር የሚሰራ ነገር ግን ያለሱ የማይሰራ ከሆነ፣ የIPv6 bind አለመዛመድ አለብዎት።
-2. **ቋሚ መፍትሔ፦** በ`docker run` ትዕዛዝዎ ውስጥ `-p 127.0.0.1:20128:20128` በመጠቀም IPv4ን በግልጽ bind ያድርጉ፦
+1. **ፈጣን ምርመራ;** `curl -4 http://localhost:20128/v1/models` አሂድ . በ `-4` የሚሰራ ነገር ግን ያለሱ ካልተሳካ፣ የ IPv6 bind አለመዛመድ አለብዎት።
+2. **ቋሚ ጥገና;** በ `docker run` ትእዛዝዎ `-p 127.0.0.1:20128:20128` በመጠቀም በግልፅ ወደ IPv4 እሰር
+
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
      -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
    ```
-   ይህ IPv4 bindን ያስገድዳል፣ እንዲሁም proxyው በሁሉም የhost interfaces ላይ እንዳይጋለጥ ያደርጋል።
+
+   ይህ IPv4 እንዲተሳሰር ያስገድዳል እና እንዲሁም በሁሉም የአስተናጋጅ በይነገጽ ፕሮክሲውን ከማጋለጥ ይቆጠባል።
 
 ---
 
-### የCLI መሣሪያው እንዳልተጫነ ያሳያል
+### CLI መሳሪያ አልተጫነም።
 
-1. የruntime fieldsን ይፈትሹ፦ `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
-2. ለportable mode፦ የimage target `runner-cli`ን ይጠቀሙ (CLIዎችን አካትቶ የያዘ)
-3. ለhost mount mode፦ `CLI_EXTRA_PATHS`ን ያዘጋጁ እና የhost bin directoryን ለንባብ ብቻ እንዲሆን mount ያድርጉ
-4. `installed=true` እና `runnable=false` ከሆነ፦ binaryው ተገኝቷል፣ ግን healthcheckን ማለፍ አልቻለም
+1. የማስኬጃ ቦታዎችን ያረጋግጡ `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+2. ለተንቀሳቃሽ ሁነታ፡ የምስል ኢላማ `runner-cli` (የተጠቃለለ CLIs) ተጠቀም
+3. ለአስተናጋጅ ተራራ ሁነታ `CLI_EXTRA_PATHS` ያዘጋጁ እና የአስተናጋጅ ቢን ማውጫን እንደ ተነባቢ-ብቻ ይጫኑ
+4. `installed=true` እና `runnable=false` ከሆነ: ሁለትዮሽ ተገኝቷል ነገር ግን የጤና ምርመራ አልተሳካም
 
-### ፈጣን የRuntime ማረጋገጫ
+### ፈጣን የሩጫ ጊዜ ማረጋገጫ
 
 ```bash
 curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
@@ -498,17 +505,17 @@ curl http://localhost:20128/api/monitoring/health
 
 ---
 
-## የድምፅ ወደ ጽሑፍ ቅጂ ችግሮች
+## የድምጽ ቅጂ ጉዳዮች
 
 ### "የማይደገፍ ሞዴል" ስህተት
 
-- የመጀመሪያው ክፍሉ የመግቢያ ማረጋገጫ ያለዎት አቅራቢ የሆነ model id ይጠቀሙ (`openai/whisper-1`፣ `openrouter/deepgram/nova-3`)። `deepgram/nova-3` ብቻውን ሲሆን ቤተኛ የDeepgram ቁልፍ ያስፈልገዋል።
-- አቅራቢው በ**ዳሽቦርድ → አቅራቢዎች** ውስጥ እንደተገናኘ ያረጋግጡ
+- የመጀመሪው ክፍል ለ(`openai/gpt-transcribe`፣ `openrouter/deepgram/nova-3`) ምስክርነት ያለዎት አቅራቢ ወይም ሌላ የተገናኘ አገልግሎት አቅራቢ የዘረዘረውን የሞዴል መታወቂያ ይጠቀሙ።
+- አቅራቢው መገናኘቱን ያረጋግጡ** ዳሽቦርድ → አቅራቢዎች**
 
-### ወደ ጽሑፍ የተቀየረው ውጤት ባዶ ነው ወይም ይወድቃል
+### የጽሑፍ ግልባጭ ባዶ ይመለሳል ወይም አይሳካም።
 
-- የሚደገፉትን የድምፅ ቅርጸቶች ይመልከቱ፦ `mp3`፣ `wav`፣ `m4a`፣ `flac`፣ `ogg`፣ `webm`
-- የፋይሉ መጠን በአቅራቢው ገደቦች ውስጥ መሆኑን ያረጋግጡ (በተለምዶ < 25MB)
+- የሚደገፉ የድምጽ ቅርጸቶችን ያረጋግጡ `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`
+- የፋይል መጠን በአቅራቢው ገደብ ውስጥ መሆኑን ያረጋግጡ (በተለምዶ < 25MB)
 - በአቅራቢው ካርድ ውስጥ የአቅራቢውን API ቁልፍ ትክክለኛነት ያረጋግጡ
 
 ---

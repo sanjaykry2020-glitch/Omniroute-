@@ -6,11 +6,11 @@
 
 OmniRoute se integrează cu trei categorii de instrumente CLI răspândite în trei pagini de bord dedicate:
 
-| Pagină           | Traseu                  | Concept                                                                                   | Conta          |
-| ---------------- | ----------------------- | ----------------------------------------------------------------------------------------- | -------------- |
-| **Codurile CLI** | `/dashboard/cli-code`   | Instrumente de codare către care indicați OmniRoute (Client → CLI → OmniRoute → Provider) | 26             |
-| **CLI Agenti**   | `/dashboard/cli-agents` | Agenți autonomi pe care îi îndreptați spre OmniRoute (același flux, domeniu mai larg)     | 11             |
-| **ACP Agenti**   | `/dashboard/acp-agents` | CLIs care OmniRoute apare ca backend prin stdio/ACP (flux invers)                         | vezi registrul |
+| Pagină           | Traseu                  | Concept                                                                               | Conta          |
+| ---------------- | ----------------------- | ------------------------------------------------------------------------------------- | -------------- |
+| **Codurile CLI** | `/dashboard/cli-code`   | Instrumente de codare către OmniRoute (Client → CLI → OmniRoute → Provider)           | 25             |
+| **CLI Agenti**   | `/dashboard/cli-agents` | Agenți autonomi pe care îi îndreptați spre OmniRoute (același flux, domeniu mai larg) | 11             |
+| **ACP Agenti**   | `/dashboard/acp-agents` | CLIs care OmniRoute apare ca backend prin stdio/ACP (flux invers)                     | vezi registrul |
 
 Rutele vechi redirecționează prin 308: `/dashboard/cli-tools` → `/dashboard/cli-code`, `/dashboard/agents` → `/dashboard/acp-agents`.
 
@@ -106,7 +106,7 @@ loc să permită apariția silențioasă a divergențelor.
 
 ---
 
-## 1. Catalogul codului CLI (28 de instrumente)
+## 1. Catalogul codului CLI (30 de instrumente)
 
 Toate instrumentele care apar în `/dashboard/cli-code`. Cele cu `baseUrlSupport: none` sunt conectate prin MITM sau un ghid manual în loc de o bază personalizată URL:
 
@@ -134,6 +134,8 @@ Toate instrumentele care apar în `/dashboard/cli-code`. Cele cu `baseUrlSupport
 | zdrobi         | Zdrobi                          | OSS (farmec)        | deplin         | personalizat           | fals         |
 | qwen           | Codul Qwen                      | Alibaba             | deplin         | ghid                   | adevărat     |
 | openclaude     | OpenClaude                      | Gitlawb (OSS)       | deplin         | ghid                   | fals         |
+| cod atomic     | AtomCode                        | AtomGit (OSS)       | deplin         | ghid                   | fals         |
+| mistral-vibe   | Mistral Vibe CLI                | Mistral AI          | deplin         | personalizat           | adevărat     |
 | zed            | Zed                             | Zed Industries      | deplin         | ghid                   | fals         |
 | cursor         | Cursor                          | Oricare sferă       | nici unul      | ghid                   | fals         |
 | antigravitație | Antigravity                     | Google              | nici unul      | mitm                   | fals         |
@@ -142,6 +144,7 @@ Toate instrumentele care apar în `/dashboard/cli-code`. Cele cu `baseUrlSupport
 | personalizat   | CLI personalizat                | —                   | deplin         | constructor la comandă | fals         |
 
 Instrumentele cu `baseUrlSupport: "partial"` arată o insignă „⚠ Base URL parcial” în cardul tabloului de bord.
+
 ---
 
 ## 2. Catalogul agenților CLI (11 instrumente)
@@ -725,7 +728,7 @@ omniroute providers edit <id|name> --default-model <model>
 omniroute providers remove <id|name> --yes
 ```
 
-`providers add/import/auth/edit/remove` sunt pe primul loc în API și, prin urmare, funcționează împotriva contextului activ local sau la distanță. Introducerea acreditării ar trebui să utilizeze `--credential-stdin` sau `--credential-env`; `--dry-run --json` raportează doar redactat presence/shape. `providers available` citește catalogul OmniRoute ; `providers list/test/test-all/validate` își păstrează comportamentul SQLite local și nu necesită ca serverul să ruleze.
+`providers add/import/auth/edit/remove` sunt pe primul loc în API și, prin urmare, funcționează împotriva contextului activ local sau la distanță. Introducerea acreditării ar trebui să utilizeze `--credential-stdin` sau `--credential-env`; `--dry-run --json` raportează doar redactat presence/shape. `providers available` citește catalogul OmniRoute ; `providers list/test/test-all/validate` citește baza de date a acestei mașini și nu necesită ca serverul să ruleze. Pentru un server la distanță, consultați [Comenzi care rămân pe computer](../guides/REMOTE-MODE.md#commands-that-stay-on-your-machine).
 
 Pentru un nod personalizat compatibil OpenAI sau compatibil Anthropic, atașați acreditări la nodul ID returnat de `omniroute nodes add`, folosind `omniroute keys add "$NODE_ID" --stdin`. Acest lucru necesită un server care rulează și o autentificare de management pentru contextul activ. CLI folosește `POST /api/providers`, care validează nodul și îi copiază setările punctului final în conexiune. Un nod lipsă, o eșec de autorizare sau un server indisponibil returnează o eroare fără a crea o autentificare locală de rezervă.
 

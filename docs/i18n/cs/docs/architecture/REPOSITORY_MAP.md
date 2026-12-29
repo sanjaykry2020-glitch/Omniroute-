@@ -61,7 +61,7 @@ Všechny sledované soubory v kořenovém adresáři úložiště (`git ls-files
 | Soubor                   | Účel                                                                                |
 | ------------------------ | ----------------------------------------------------------------------------------- |
 | `README.md`              | Vstupní stránka: přehled funkcí, rychlý start, způsoby instalace                    |
-| `CHANGELOG.md`           | Protokol změn podle vydání (fragmenty z `changelog.d/` jsou složeny zde)            |
+| `CHANGELOG.md`           | Protokol změn podle vydání (zde jsou složeny fragmenty z `changelog.d/` )           |
 | `ROADMAP.md`             | Veřejná cestovní mapa                                                               |
 | `LICENSE`                | licence MIT                                                                         |
 | `THIRD_PARTY_NOTICES.md` | Upozornění k přibalenému kódu třetích stran (například vazby wreq-js)               |
@@ -75,7 +75,7 @@ Všechny sledované soubory v kořenovém adresáři úložiště (`git ls-files
 | Soubor      | Účel                                                                                    |
 | ----------- | --------------------------------------------------------------------------------------- |
 | `AGENTS.md` | Jediný zdroj pravdy pro každého asistenta AI : konvence, kvalitní brány, tvrdá pravidla |
-| `CLAUDE.md` | delty specifické pro Claude Code; dovoz `AGENTS.md`                                     |
+| `CLAUDE.md` | Claude delty specifické pro kód; dovoz `AGENTS.md`                                      |
 | `GEMINI.md` | delty specifické pro Blížence; ukazuje zpět na `AGENTS.md`                              |
 
 Vedle kódu, který popisují, existují také vnořené průvodce: `open-sse/services/AGENTS.md` a `src/lib/db/AGENTS.md`.
@@ -111,12 +111,12 @@ Vedle kódu, který popisují, existují také vnořené průvodce: `open-sse/se
 
 | Soubor                                    | Účel                                                                                                   |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `eslint.config.mjs`                       | Hlavní konfigurace plochého ESLint (`npm run lint`, se `config/quality/eslint-suppressions.json`)      |
+| `eslint.config.mjs`                       | Hlavní plochá konfigurace ESLint (`npm run lint`, se `config/quality/eslint-suppressions.json`)        |
 | `eslint.complexity-ratchets.config.mjs`   | Samostatná konfigurace používaná ratchetem složitosti a kognitivní složitosti v jednom průchodu ESLint |
-| `eslint.complexity.config.mjs`            | Samostatná konfigurace pouze s jádrem `complexity` + `max-lines-per-function` (používané testy)        |
+| `eslint.complexity.config.mjs`            | Samostatná konfigurace pouze s jádrem `complexity` + `max-lines-per-function` (použito testy)          |
 | `prettier.config.mjs` / `.prettierignore` | pravidla a výjimky Prettier                                                                            |
 | `.editorconfig`                           | Výchozí nastavení editoru (odsazení 2 mezerami)                                                        |
-| `.markdownlint.json`                      | Poradenské srážky (`npm run lint:md`)                                                                  |
+| `.markdownlint.json`                      | Poradenský markdown lint (`npm run lint:md`), soubory, které přeskakuje v `.markdownlint-cli2.jsonc`   |
 | `.vale.ini`                               | Poradenská próza lint (`npm run lint:prose`), slovní zásoba v `.vale/`                                 |
 
 ### Testy, hodnocení a pokrytí
@@ -168,7 +168,7 @@ Vedle kódu, který popisují, existují také vnořené průvodce: `open-sse/se
 | --------------------------- | ----------------------------------------------------------------------------- |
 | `.env.example`              | Šablona zkopírována do `.env` při první instalaci; referenční seznam env vars |
 | `.env.selfhost.example`     | Šablona pro `docker-compose.selfhost.yml`                                     |
-| `.env.homolog.example`      | Šablona pro homologačního běžce (`npm run homolog`)                           |
+| `.env.homolog.example`      | Šablona pro homologační běžec (`npm run homolog`)                             |
 | `.env.devin-bridge.example` | Příklad souboru env pro nastavení mostu Devin                                 |
 | `.i18n-state.json`          | Stav přírůstkového překladu (zdrojové hash pro dokument a národní prostředí)  |
 | `news.json`                 | Zdroj lokalizovaných oznámení (schéma v2) čtený řídicím panelem               |
@@ -239,7 +239,7 @@ Zhruba 90 podsložek plus asi 90 modulů nejvyšší úrovně. Hlavní skupiny:
 | OAuth a pověření         | `oauth/` (poskytovatelé/, služby/, utils/), `zed-oauth/`, `copilot/`, `cursor/`, `credentialHealth/`                | `resolvePublicCred()` (dokument operátora, nezobrazuje se veřejně)                                                                             |
 | Bezpečnost a řízení      | `guardrails/`, `compliance/`, `pii/`, `security/`                                                                   | [GUARDRAILS.md](../security/GUARDRAILS.md), [COMPLIANCE.md](../security/COMPLIANCE.md)                                                         |
 | Funkce agenta            | `a2a/`, `acp/`, `cloudAgent/`, `memory/`, `skills/`, `agentSkills/`                                                 | [AGENT_PROTOCOLS_GUIDE.md](../frameworks/AGENT_PROTOCOLS_GUIDE.md), [MEMORY.md](../frameworks/MEMORY.md), [SKILLS.md](../frameworks/SKILLS.md) |
-| Pluginy a služby         | `plugins/`, `services/` (instalátoři a supervizor vestavěných služeb)                                               | [PLUGINS.md](../frameworks/PLUGINS.md), [EMBEDDED-SERVICES.md](../frameworks/EMBEDDED-SERVICES.md)                                             |
+| Pluginy a služby         | `plugins/`, `services/` (instalátoři a vedoucí vestavěných služeb)                                                  | [PLUGINS.md](../frameworks/PLUGINS.md), [EMBEDDED-SERVICES.md](../frameworks/EMBEDDED-SERVICES.md)                                             |
 | Směrování a odolnost     | `combos/`, `routing/`, `resilience/`, `reasoningRouting/`, `promptCache/`                                           | [RESILIENCE_GUIDE.md](RESILIENCE_GUIDE.md)                                                                                                     |
 | Proxy a vytváření sítí   | `proxyHealth/`, `proxySubscription/`, `proxyRelay/`, `proxyEvents/`, tunelové moduly                                | [PROXY_GUIDE.md](../ops/PROXY_GUIDE.md), [TUNNELS_GUIDE.md](../ops/TUNNELS_GUIDE.md)                                                           |
 | Práce a plánování        | `jobs/`, `jobRegistry/`, `warmupScheduler/`                                                                         |                                                                                                                                                |

@@ -10,6 +10,8 @@ OmniRoute għandha tliet mekkaniżmi ta’ reżiljenza distinti iżda relatati. 
 
 > Sors: [diagrams/resilience-3layers.mmd](../diagrams/resilience-3layers.mmd)
 
+<!-- -->
+
 > **Preċedenza Env-vs-dashboard għal toggles ta' reżiljenza.** Ir-reżiljenza opt-in toggles miżrugħa mill-ambjent — `QUOTA_PREFLIGHT_CUTOFF_ENABLED`, `PROVIDER_COOLDOWN_ENABLED`, `STREAM_RECOVERY_ENABLED`, `STREAM_RECOVERY_MIDSTREAM_ENABLED`, `STREAM_THROUGHPUT_WATCHDOG_ENABLED` — jipprovdu biss il-_default_ (`DEFAULT_RESILIENCE_SETTINGS`, `src/lib/resilience/settings.ts`). Boolean jippersisti `resilienceSettings` (Dashboard →** Settings → Reżiljenza** / `PATCH /api/resilience`, maħżun `key_value`) jirbaħ fuq il-valur env: normalizzazzjoni (`toBoolean`, `src/lib/resilience/settings/normalize.ts`) iżżomm il-boolean maħżun kull meta jeżisti wieħed. L-issettjar ta' tali env var għal `true` fuq skjerament fejn id-dashboard diġà ssejvjat `false` għalhekk ma jbiddel xejn — flip the toggle in** Settings → Reżiljenza** (jew neħħi l-qasam maħżun) minflok.
 
 ## 1. Fornitur Circuit Breaker
@@ -84,7 +86,7 @@ Taħt il-limitu l-fornitur huwa** le** meqjus bħala tkessiħ; suċċess ineħħ
 
 - OAuth bażi: 5s
 - Bażi API-key: 3s
-- API-key 429: jippreferi upstream `Retry-After`/reset headers/parseable reset test
+- API-key 429: jippreferi upstream `Retry-After` /reset headers/parseable reset test
 - Backoff: `baseCooldownMs * 2 ** failureIndex`
 
 **Dewmien mill-ġdid għal kull fornitur.** Il-paġna tad-dettalji tal-fornitur għandha a** Erġa' pprova dewmien** agħżel (Auto, 15s sa 1h). Issejvja `resilienceSettings.providerQuotaOverrides[<providerId>].rateLimitCooldownSeconds` (1–21600, permezz ta `PATCH /api/resilience`). Meta żball fil-limitu tar-rata ma jkollu l-ebda ħjiel upstream retry, dak il-valur jissostitwixxi l-backoff skalat għall-fornitur u reset `backoffLevel` għal 0 (`open-sse/services/rotationConfig.ts::overrideFor`). Preċedenza għal żball limitat bir-rata, l-ogħla l-ewwel: ħjiel upstream retry, imbagħad għal kull konnessjoni `providerSpecificData.rotationOverrides.rateLimitResetSeconds`, imbagħad id-dewmien mill-ġdid għal kull fornitur, imbagħad env `OMNIROUTE_ROTATION_RATE_LIMIT_RESET_SECONDS`, imbagħad il-backoff skalat. Auto tneħħi l-qasam. Taffettwa biss ir-raġuni tal-limitu tar-rata, qatt stati terminali.
@@ -206,10 +208,10 @@ Gwardji tar-rigressjoni: `tests/unit/banked-reset-policy.test.ts`, `tests/unit/b
 
 - TTL riżoluzzjoni: `src/sse/services/sessionAffinityPin.ts::resolveSessionAffinityTtlMs()`
 - Pin selection/creation: `src/sse/services/sessionAffinityPin.ts::selectSessionAffinityConnection()`
-- Pinnijiet ġodda: `fill-first`, `priority` u `cost-optimized` pin sessjoni ġdida għall-ewwel kont eliġibbli f'ordni ta' prijorità (taqbeż il-kontijiet fil-limitu tal-konkorrenza tagħhom), sabiex prijoritajiet aktar baxxi jibqgħu failover biss. L-istrateġiji tal-kont l-oħra jpinġuh mal-kont l-inqas użat reċentement (`startsNewSessionsOnLru()`).
+- Pinnijiet ġodda: `fill-first`, `priority` u `cost-optimized` pin sessjoni ġdida għall-ewwel kont eliġibbli f'ordni ta' prijorità (taqbeż il-kontijiet fil-limitu tal-konkorrenza tagħhom), sabiex prijoritajiet aktar baxxi jibqgħu failover biss. `expiry-first` ma `expiryFirstOrder: "deadline"` pins lill-kont li l-kwota tiegħu reset l-ewwel. L-istrateġiji l-oħra tal-kont, u `expiry-first` fl-ordni `rate` awtomatika tiegħu, pinha lill-kont li ntuża l-inqas reċentement (`startsNewSessionsOnLru()`).
 - Estrazzjoni ta' header (ġeneriku, kwalunkwe fornitur): `src/sse/services/auth.ts::extractSessionAffinityKey()`
 - Tabella tal-pin persistenti: `sessionAccountAffinity` (`src/lib/db/sessionAccountAffinity.ts`)
-- Setting: `sessionAffinityTtlMs` ( TTL globali f'ms, `0` disables) — `src/lib/db/settings.ts`. Imsemmi mill-ġdid mill-Codex- `codexSessionAffinityTtlMs` biss mill-migrazzjoni `124_generic_session_affinity_ttl.sql`, li jġorr fuq kwalunkwe Codex TTL konfigurat qabel bħala l-inadempjenza l-ġdida.
+- Setting: `sessionAffinityTtlMs` ( TTL globali f'ms, `0` disables) — `src/lib/db/settings.ts`. Ismu mill-ġdid mill-Codex- `codexSessionAffinityTtlMs` biss mill-migrazzjoni `124_generic_session_affinity_ttl.sql`, li jġorr fuq kwalunkwe Codex TTL konfigurat qabel bħala l-inadempjenza l-ġdida.
 
 Qabel #7274, `resolveSessionAffinityTtlMs()` hard-baled għal `0` għal kull fornitur ħlief `codex`, għalhekk l-issettjar TTL (u l-headers tas-sessjoni) ma kellu l-ebda effett imkien ieħor minkejja li l-mekkaniżmu tal-pinning u l-estrazzjoni tal-header kienu diġà agnostiċi għall-fornitur. It-tiswija neħħa dak ir-ritorn kmieni; l- TTL issa japplika b'mod uniformi għal kull fornitur darba stabbilit globalment 'il fuq minn `0`.
 
@@ -222,8 +224,8 @@ It-tliet headers tal-affinità tas-sessjoni qatt ma jintbagħtu upstream — exe
 **Għan:** meta kont iwieġeb bi klassi ta 'revoka 401 (`token_invalidated`, `token_revoked`, token ta' aġġornament miċħud, kont diżattivat), ir-router default jerġa 'jagħmel it-talba fuq il-kont li jmiss. Għal siġġijiet OAuth li jaqsmu spazju tax-xogħol upstream wieħed (pereżempju diversi siġġijiet ChatGPT Business/Team ), li jerġa' jdaqq konversazzjoni li bdiet fuq is-sedil revokat fuq siġġu aħwa tal-istess spazju tax-xogħol. Operaturi li jippreferu wiċċ l-401 jistgħu jillimitaw jew itfi dak il-falliment.
 
 - Issettjar: `revokedCredentialFailover: { mode, providers }` — `mode` huwa `any-account` (default), `other-workspace` (skip kontijiet bl-istess `providerSpecificData.workspaceId`, il-valur Codex jibgħat bħala `chatgpt-account-id`) jew `none` (l-ebda kont ieħor tal-fornitur; il-klijent jieħu l-401). `providers` jegħleb `mode` għal kull fornitur id. Skema: `src/shared/validation/settingsSchemas.ts`; riżoluzzjoni: `src/shared/constants/revokedCredentialFailover.ts::resolveRevokedCredentialFailoverMode()`.
-- Infurzar: `src/sse/handlers/chat/revokedCredentialFailover.ts` (klassifikatur u gwardja b'ambitu tar-rikjesta), wired `handleSingleModelChat` `src/sse/handlers/chat.ts`. Mira kombinata l-blokki tal-gwardja hija mwieġba lokalment `revoked_credential_failover_blocked`, kodiċi b'ambitu ta' talba, għalhekk il-kont li qatt ma ċemplika ma jitkessaħx.
-- Jinbidel biss il-failover li hemm fit-talba. Il-kont revokat għadu mmarkat `markAccountUnavailable` u l-mogħdija ta' aġġornament bħal qabel, u talba aktar tard tiġi indirizzata b'mod normali. Il-kontijiet mingħajr id tal-ispazju tax-xogħol qatt ma jiġu ttrattati bħala kondiviżjoni waħda; uża `none` meta dan ikun permess wisq.
+- Infurzar: `src/sse/handlers/chat/revokedCredentialFailover.ts` (klassifikatur u gwardja b'ambitu ta' rikjesta), bil-fili `handleSingleModelChat` `src/sse/handlers/chat.ts`. Mira kombinata l-blokki tal-gwardja hija mwieġba lokalment `revoked_credential_failover_blocked`, kodiċi b'ambitu ta' talba, għalhekk il-kont li qatt ma ikkalibbrata ma jitkessaħx.
+- Jinbidel biss il-failover li hemm fit-talba. Il-kont revokat għadu mmarkat `markAccountUnavailable` u l-mogħdija ta' aġġornament bħal qabel, u talba aktar tard tiġi indirizzata b'mod normali. Il-kontijiet mingħajr id tal-ispazju tax-xogħol qatt ma jiġu ttrattati bħala wieħed ta' kondiviżjoni; uża `none` meta dan ikun permess wisq.
 
 Gwardja tar-rigressjoni: `tests/unit/revoked-credential-failover.test.ts`.
 

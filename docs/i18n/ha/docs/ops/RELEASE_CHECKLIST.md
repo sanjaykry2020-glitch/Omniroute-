@@ -170,8 +170,8 @@ Canje-canje masu karya: ƙara ƙafar `BREAKING CHANGE:` ko `!` bayan iyakar (mis
 - [ ] Idan `.env.example` ya canza: `docs/reference/ENVIRONMENT.md` updated
 - [ ] Idan sabon fasali yana da UI: `docs/guides/USER_GUIDE.md` ya ambace shi
 - [ ] Idan sabon fasali yana da API: `docs/reference/API_REFERENCE.md` + `docs/openapi.yaml` an sabunta shi
-- [ ] Idan sabon siffa module ce: sadaukar da `docs/<MODULE>.md` akwai
-- [ ] Idan canje-canje mai raguwa: `docs/guides/TROUBLESHOOTING.md` yana da bayanin ƙaura
+- [ ] Idan sabon siffa wani tsari ne: sadaukarwar `docs/<MODULE>.md` ta wanzu
+- [ ] Idan ƙetare canji: `docs/guides/TROUBLESHOOTING.md` yana da bayanin ƙaura
 
 ### ina 18n
 
@@ -251,6 +251,7 @@ Shin NOT gudanar da `npm run build` yana biye da `npm run build:cli` daban don t
   - Yana buɗe sakin GitHub tare da jikin canji
   - Haɗa masu shigar Electron (idan an gina su)
 - [ ] Ko da hannu:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -287,12 +288,12 @@ Shin NOT gudanar da `npm run build` yana biye da `npm run build:cli` daban don t
 An yi sanarwar radar da gangan tare da `active: false`. Kunnawa canji daban ne bayan an tabbatar da kowane abu a ƙasa:
 
 - [ ] Duk Radar PRs da aka tattara an haɗe su kuma CI ɗin-saki kore ne
-- [ ] Aiwatar da tabbatar da cewa ana iya ganin allon Radar ta tsohuwa kuma daidaitawar ciyarwa yana zama mara aiki har sai an shiga
+- [ ] Aiwatar da tabbatar da cewa ana iya ganin allon Radar ta tsohuwa kuma daidaitawar ciyarwa yana zama mara amfani har sai an shiga
 - [ ] Shan taba `GET /planos`, `/termos`, `/privacidade`, da `/reembolso` akan mai masaukin Radar mai suna
-- [ ] Mai rikodi identity/contact/address da nazartar doka da aka yarda da mai shi a cikin sabis na sirri
+- [ ] Mai rikodi identity/contact/address da nazartar doka ta mai shi a cikin sabis na sirri
 - [ ] Exercipe Stripe Checkout da sa hannun gidan yanar gizo a cikin yanayin gwaji kawai
 - [ ] Yi aikin rufaffiyar isar da saƙon-email ɗin ma'amala ɗaya tare da ingantaccen sender/domain
-- [ ] Tabbatar da maido da madogara da kuma wanda ake kulawa, gudanar da bincike mai cike da kasafin kuɗi
+- [ ] Tabbatar da maido da madogara da kulawa guda ɗaya, gudanar da bincike mai cike da kasafin kuɗi
 - [ ] Amince da manufar bitar BRL/PIX kafin karɓar shaidar gudummawa
 - [ ] Kunna Binciken Jama'a kawai bayan ƙofofin da suka gabata, sannan kunna sabuwar `news.json` ID
 - [ ] Tabbatar da banner na Gida yana amfani da kwafi na gida kuma sabon ID ya sake bayyana bayan an kori tsohon ID

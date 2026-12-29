@@ -222,7 +222,7 @@ A repository három különálló kimeneti könyvtárat használ — soha ne kev
 | `.build/` | Köztes — `next build` kimenet létrehozása (`distDir`)                | Nem (gitignorálva) |
 | `dist/`   | Szállítható npm — köteg, amelyet `assembleStandalone` állított össze | Nem (gitignorálva) |
 
-> **Kezelői megjegyzés:** a távoli VPS képkönyvtár `/usr/lib/node_modules/omniroute/app/` marad. Csak a** in-repo** build kimenet áthelyezve (`app/` → `dist/`). A készségek telepítése rsync `dist/` tartalmat a távoli `app/` dir — nem igényel VPS elérési utat.
+> **Üzemeltetői megjegyzés:** a távoli VPS képkönyvtár `/usr/lib/node_modules/omniroute/app/` marad. Csak a** in-repo** build kimenet áthelyezve (`app/` → `dist/`). A készségek telepítése rsync `dist/` tartalmat a távoli `app/` dir — nem igényel VPS elérési utat.
 
 **Egyépületes áramlás:**
 
@@ -247,10 +247,11 @@ NOT futtassa `npm run build` majd egy külön `npm run build:cli` — telepíté
 
 - [ ] Futtassa `/generate-release-cc` (Claude kód készség):
   - Létrehozza a `vX.Y.Z` címkét
-  - Megnyomja a címkét és az ágat
+  - Tolja a címkét és az ágat
   - Megnyitja GitHub kiadást változásnapló törzsével
   - Rögzíti Electron telepítőket (ha beépítették)
 - [ ] Vagy manuálisan:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -269,7 +270,7 @@ A készségek telepítése a könnyű rsync flow használatával — no `npm pac
 - [ ] A buildnek ott kell futnia, ahol `node_modules` valódi (fő pénztár vagy `npm ci`'d munkafa — NOT szimbolizált munkafa)
 - [ ] Füstvizsgálat telepített példánya:
   - Nyissa meg a `/dashboard/health` →
-  - Futtasson egy `/v1/chat/completions` kérést egy ismert szolgáltatóval szemben
+  - Futtasson egy `/v1/chat/completions` kérést egy ismert szolgáltató ellen
   - Ellenőrizze, hogy `/api/monitoring/health` visszaadja-e `CLOSED` megszakítókat
   - MCP transports válaszának megerősítése (`/mcp` HTTP, `/mcp-sse` SSE)
 
@@ -288,7 +289,7 @@ A Radar bejelentését szándékosan követték el `active: false`. Az aktivál�
 
 - [ ] Az összes egymásra helyezett Radar PRs össze van vonva, és a kioldócsúcs CI zöld színű
 - [ ] Telepítse és ellenőrizze, hogy a radarképernyők alapértelmezés szerint láthatók-e, és a hírcsatorna szinkronizálása tétlen marad a feliratkozásig
-- [ ] Füstölje el `GET /planos`, `/termos`, `/privacidade` és `/reembolso` elnevezést a Radar gazdagépen
+- [ ] Füstöljön `GET /planos`, `/termos`, `/privacidade` és `/reembolso` a nevezett Radar gazdagépen
 - [ ] Lemezkezelő identity/contact/address és tulajdonos által jóváhagyott jogi felülvizsgálat a magánszolgáltatásban
 - [ ] A Stripe Checkout gyakorlat és az aláírt webhook csak teszt módban használható
 - [ ] Gyakoroljon egy titkosított tranzakciós e-mail kézbesítést a jóváhagyott sender/domain val

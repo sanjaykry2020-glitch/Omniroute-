@@ -251,6 +251,7 @@ Kas NOT käivitada `npm run build` millele järgneb eraldi `npm run build:cli` �
   - Avab GitHub Release koos muudatuste logi kehaga
   - Kinnitab Electron paigaldajad (kui on ehitatud)
 - [ ] Või käsitsi:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

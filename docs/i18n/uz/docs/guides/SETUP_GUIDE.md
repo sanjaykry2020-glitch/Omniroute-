@@ -60,6 +60,8 @@ PORT=20128 DASHBOARD_PORT=20129 NEXT_PUBLIC_BASE_URL=http://localhost:20129 npm 
 
 > **Windows eslatma:** Sukut bo'yicha, OmniRoute eski `%USERPROFILE%\.omniroute` katalogi mavjud bo'lmaganda `%APPDATA%\omniroute` foydalanadi. Boshqa maʼlumotlar katalogi joylashuvini tanlash uchun `DATA_DIR` oʻrnating.
 
+<!-- -->
+
 > **Eslatma:** `npm install` birinchi ishga tushirishda `.env.example` dan avtomatik ravishda `.env` hosil qiladi. Keyingi o'rnatishlar mavjud `.env` ustiga yozilmaydi, shuning uchun sozlashlar saqlanib qoladi. Qayta ekish uchun `.env` qayta ishga tushirishdan oldin o'chiring.
 
 ### Docker
@@ -79,7 +81,7 @@ npm run electron:build:linux  # Linux (AppImage + deb + rpm)
 npm run electron:smoke:packaged  # Smoke-test packaged build
 ```
 
-Ish stoli o'rnatuvchilarining relizlari GitHub Releases-ga biriktirilgan. To'liq Electron chuqur sho'ng'in (imzo, IPC ko'prigi, distros) uchun [`ELECTRON_GUIDE.md`](./ELECTRON_GUIDE.md) _(criado em fase posterior)_ ga qarang.
+Ish stoli o'rnatuvchilarining relizlari GitHub Releases-ga biriktirilgan. To'liq Electron chuqur sho'ng'in (imzolash, IPC ko'prigi, tarqatishlar) uchun [`ELECTRON_GUIDE.md`](./ELECTRON_GUIDE.md) _(criado em fase posterior)_ ga qarang.
 
 ### Boshsiz server (CI/automation)
 
@@ -99,7 +101,7 @@ Env vars (`INITIAL_PASSWORD`, `OMNIROUTE_WS_BRIDGE_SECRET` va boshqalar) bilan b
 | `omniroute`             | Serverni ishga tushirish (`PORT=20128`, API va boshqaruv paneli bir xil portda)                               |
 | `omniroute setup`       | Parol va birinchi provayder uchun boshqariladigan CLI onboarding                                              |
 | `omniroute doctor`      | Serverni ishga tushirmasdan mahalliy sog'liqni tekshirishni o'tkazing                                         |
-| `omniroute providers`   | CLI dan provayderlarni kashf eting, ro'yxatlang, tasdiqlang va sinab ko'ring                                  |
+| `omniroute providers`   | CLI provayderlarini kashf eting, roʻyxatga oling, tasdiqlang va sinovdan oʻtkazing                            |
 | `omniroute config`      | CLI asbob konfiguratsiyasi — ro'yxati, konfiguratsiyalarni olish, sozlash, tasdiqlash                         |
 | `omniroute status`      | Oflayn holat boshqaruv paneli — versiyasi, DB, asboblar, konfiguratsiya                                       |
 | `omniroute logs`        | API dan foydalanish jurnallarini oqimlash ( `--follow` ni qo'llab-quvvatlaydi)                                |
@@ -140,47 +142,48 @@ omniroute providers validate
 
 ---
 
-## CLI vositasini sozlash
+## CLI Tool Configuration
 
 ### 1) Provayderlarni ulang va API kalitini yarating
 
-1. Boshqaruv paneli → `Providers` bo‘limini oching va kamida bitta provayderni ulang (OAuth yoki API kaliti orqali).
-2. Boshqaruv paneli → `Endpoints` bo‘limini oching va API kalitini yarating.
-3. (Ixtiyoriy) Boshqaruv paneli → `Combos` bo‘limini oching va zaxira zanjiringizni sozlang.
+1. Boshqaruv paneli → `Providers` oching va kamida bitta provayderni ulang (OAuth yoki API tugmasi).
+2. Boshqaruv paneli → `Endpoints` oching va API kalitini yarating.
+3. (Ixtiyoriy) Boshqaruv paneli → `Combos` oching va zaxira zanjirni o'rnating.
 
-### 2) Dasturlash vositangizni yo‘naltiring
-
-```txt
-Asosiy URL: http://localhost:20128/v1
-API kaliti: [Endpoint sahifasidan nusxalang]
-Model:      if/qwen3.8-max-preview (yoki istalgan provayder/model prefiksi)
-```
-
-Agar muharriringiz `Authorization: Bearer ...` yubora olmasa, uning o‘rniga token qo‘shilgan moslik asosiy URL manzilidan foydalaning:
+### 2) Kodlash vositasini ko'rsating
 
 ```txt
-Asosiy URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
-Modellar URL manzili: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
-Chat URL manzili: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
-Ollama teglari URL manzili: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
+Base URL: http://localhost:20128/v1
+API Key:  [copy from Endpoint page]
+Model:    if/qwen3.8-max-preview (or any provider/model prefix)
 ```
 
-Claude Code, Codex CLI, Cursor, Cline, OpenClaw, OpenCode va OpenAI bilan mos SDK’lar bilan ishlaydi.
+Agar muharriringiz `Authorization: Bearer ...` yubora olmasa, o'rniga tokenlashtirilgan moslik bazasidan foydalaning:
 
-#### `setup-*` yordamida avtomatik sozlash
+```txt
+Base URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
+Models URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
+Chat URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
+Ollama Tags URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
+```
 
-Asosiy URL va kalitni qo‘lda kiritish o‘rniga, OmniRoute har bir vositaning
-o‘z konfiguratsiyasini amaldagi modellar katalogi asosida yozishiga ruxsat bering. Har bir vosita uchun bitta buyruq:
+So'rovlar jurnali va foydalanish tarixi ushbu yo'llarni kalit o'rniga `[redacted]` bilan saqlaydi. Teskari proksi-server yoki OmniRoute oldidagi kirish jurnali hali ham to'liq URL ko'radi, shuning uchun muharrir uni yuborishi mumkin bo'lsa, `Authorization` sarlavhasini afzal ko'ring.
+
+Claude Code, Codex CLI, Cursor, Cline, OpenClaw, OpenCode va OpenAI-ga mos SDKs bilan ishlaydi.
+
+#### `setup-*` bilan avtomatik sozlash
+
+Asosiy URL va kalitni qo'lda joylashtirish o'rniga, OmniRoute jonli modellar katalogidan har bir asbobning o'z konfiguratsiyasini yozsin. Har bir vosita uchun bitta buyruq:
 
 ```bash
-omniroute setup-codex        # ~/.codex/<name>.config.toml profillari
+omniroute setup-codex        # ~/.codex/<name>.config.toml profiles
 omniroute setup-claude       # ~/.claude/profiles/<name>/settings.json
-omniroute setup-opencode     # ~/.config/opencode/opencode.json (openai bilan mos)
-omniroute setup-cline        # Cline CLI + VS Code kengaytmasi sozlamalari
+omniroute setup-opencode     # ~/.config/opencode/opencode.json (openai-compatible)
+omniroute setup-cline        # Cline CLI + VS Code extension settings
 omniroute setup-kilo         # Kilo Code
 omniroute setup-continue     # ~/.continue/config.yaml (Continue / cn)
-omniroute setup-cursor       # Cursor ilovasidagi amallarni ko‘rsatadi
-omniroute setup-roo          # Roo Code importi + autoImport ko‘rsatkichi
+omniroute setup-cursor       # prints Cursor's in-app steps
+omniroute setup-roo          # Roo Code import + autoImport pointer
 omniroute setup-crush        # ~/.config/crush/crush.json
 omniroute setup-zed          # ~/.config/zed/settings.json (openai_compatible)
 omniroute setup-goose        # ~/.config/goose/config.yaml
@@ -188,16 +191,11 @@ omniroute setup-aider        # ~/.aider.conf.yml
 omniroute setup-qwen         # ~/.qwen/settings.json + ~/.qwen/.env
 ```
 
-Har bir buyruq mahalliy vositani **masofaviy** OmniRoute bilan ishlashga sozlash uchun `--remote <url> --api-key <key>` parametrlarini, shuningdek, oldindan ko‘rish uchun `--dry-run` parametrini qabul qiladi. CLI’ni to‘g‘ri
-muhit o‘zgaruvchilari kiritilgan holda va hech qanday konfiguratsiyani yozmasdan ishga tushirish uchun
-umumiy `omniroute run <target>` ishga tushirgichidan foydalaning (claude, codex, aider, goose, opencode, qwen, gemini);
-har bir vosita uchun eski `omniroute launch` (Claude Code) va
-`omniroute launch-codex` (Codex) ishga tushirgichlari hamon mavjud.
+Har biri a ga qarshi mahalliy vositani sozlash uchun `--remote <url> --api-key <key>` qabul qiladi** masofaviy** OmniRoute, plus `--dry-run` oldindan ko'rish uchun. To'g'ri env kiritilgan va hech qanday konfiguratsiya yozilmagan CLI ishga tushirish uchun `omniroute run <target>` umumiy ishga tushirgichidan foydalaning (claude, codex, aider, goose, opencode, qwen, gemini); `omniroute launch` (Claude Code) va `omniroute launch-codex` (Codex) har bir asbob uchun eski ishga tushirish moslamalari mavjud bo'lib qoladi.
 
-To‘liq jadvalni (har bir buyruq nimalarni yozishi, barcha parametrlar, mahalliy va masofaviy rejimlar, asosiy URL
-uchun `/v1` qoidalari) ko‘rish uchun **[CLI integratsiyalari](./CLI-INTEGRATIONS.md)** sahifasiga qarang.
+To'liq jadval uchun (har bir buyruq nima yozadi, har bir bayroq, mahalliy va masofaviy, asosiy URL `/v1` konventsiyalari), qarang.** [CLI integratsiyalari](./CLI-INTEGRATIONS.md)** .
 
-Har bir vosita uchun batafsil konfiguratsiya (Claude Code, Codex CLI, Cursor, Cline, OpenClaw, Kilo Code, Copilot va boshqalar) bilan tanishish uchun maxsus **[CLI vositalari qo‘llanmasi](../reference/CLI-TOOLS.md)** sahifasiga qarang.
+Har bir asbob uchun batafsil konfiguratsiya (Claude Code, Codex CLI, Cursor, Cline, OpenClaw, Kilo Code, Copilot va boshqalar) uchun maxsus bo‘limga qarang.** [CLI asboblar bo'yicha qo'llanma](../reference/CLI-TOOLS.md)** .
 
 ---
 
@@ -260,7 +258,7 @@ Yoki `mcpTransport` `streamable-http` bo'lsa (uni `/dashboard/mcp` yoki `omnirou
 
 Kalit `Authorization: Bearer <api-key>` sifatida harakatlanadi (qarang: [MCP Server → Masofaviy xostlar uchun masofaviy kirish](../frameworks/MCP-SERVER.md#remote-access-manage-scope-bypass) ; masofaviy kalitga `mcp:connect` va uning read/write doiralari kerak).
 
-**To'liq MCP hujjatlari:** [MCP Server README](../../open-sse/mcp-server/README.md) — 110 vositalari, IDE konfiguratsiyalari, Python/TS/Go mijozlari. Siqish CCR/dedup asboblari uchun operator ma'lumotnomasi (markerlar, dastlabki shartlar, har bir asbob doirasi, qidirish sahifalari, diagnostika): [Siqish dvigatellari → Prerequisites / operator qo'llanmasi](../compression/COMPRESSION_ENGINES.md#prerequisites--operator-guide-ccr--session-dedup).
+**To'liq MCP hujjatlari:** [MCP Server README](../../open-sse/mcp-server/README.md) — vositalari, IDE konfiguratsiyasi, Python/TS/Go mijozlari. Siqish CCR/dedup asboblari uchun operator ma'lumotnomasi (markerlar, dastlabki shartlar, har bir asbob doirasi, qidirish sahifalari, diagnostika): [Siqish dvigatellari → Prerequisites / operator qo'llanmasi](../compression/COMPRESSION_ENGINES.md#prerequisites--operator-guide-ccr--session-dedup).
 
 ### A2A sozlash (Agentdan agentga protokoli)
 
@@ -339,7 +337,7 @@ PORT=20128 DASHBOARD_PORT=20129 omniroute
 
 ## Void Linux (xbps-src) andozasi
 
-Void Linux foydalanuvchilari uchun siz `xbps-src` dan foydalanib mahalliy paket yaratishingiz mumkin. Ushbu blokni `srcpkgs/omniroute/template` sifatida saqlang:
+Void Linux foydalanuvchilari uchun `xbps-src` dan foydalanib mahalliy paket yaratishingiz mumkin. Ushbu blokni `srcpkgs/omniroute/template` sifatida saqlang:
 
 ```bash
 # Template file for 'omniroute'
@@ -365,49 +363,49 @@ export npm_config_fund=false
 export npm_config_audit=false
 
 do_build() {
-	local _gyp_arch
-	case "$XBPS_TARGET_MACHINE" in
-		aarch64*) _gyp_arch=arm64 ;;
-		armv7*|armv6*) _gyp_arch=arm ;;
-		i686*) _gyp_arch=ia32 ;;
-		*) _gyp_arch=x64 ;;
-	esac
+  local _gyp_arch
+  case "$XBPS_TARGET_MACHINE" in
+    aarch64*) _gyp_arch=arm64 ;;
+    armv7*|armv6*) _gyp_arch=arm ;;
+    i686*) _gyp_arch=ia32 ;;
+    *) _gyp_arch=x64 ;;
+  esac
 
-	NODE_ENV=development npm ci --ignore-scripts
-	npm run build
-	cp -r .next/static .next/standalone/.next/static
-	[ -d public ] && cp -r public .next/standalone/public || true
+  NODE_ENV=development npm ci --ignore-scripts
+  npm run build
+  cp -r .next/static .next/standalone/.next/static
+  [ -d public ] && cp -r public .next/standalone/public || true
 
-	local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
-	(cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
+  local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
+  (cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
 
-	local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
-	mkdir -p "$_bs3_release"
-	cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
+  local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
+  mkdir -p "$_bs3_release"
+  cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
 
-	rm -rf .next/standalone/node_modules/@img
+  rm -rf .next/standalone/node_modules/@img
 
-	for _mod in pino-abstract-transport split2 process-warning; do
-		cp -r "node_modules/$_mod" .next/standalone/node_modules/
-	done
+  for _mod in pino-abstract-transport split2 process-warning; do
+    cp -r "node_modules/$_mod" .next/standalone/node_modules/
+  done
 }
 
 do_check() {
-	npm run test:unit
+  npm run test:unit
 }
 
 do_install() {
-	vmkdir usr/lib/omniroute/.next
-	vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
+  vmkdir usr/lib/omniroute/.next
+  vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
 
-	for _d in \
-		.next/standalone/.next/server/app/dashboard \
-		.next/standalone/.next/server/app/dashboard/settings \
-		.next/standalone/.next/server/app/dashboard/providers; do
-		touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
-	done
+  for _d in \
+    .next/standalone/.next/server/app/dashboard \
+    .next/standalone/.next/server/app/dashboard/settings \
+    .next/standalone/.next/server/app/dashboard/providers; do
+    touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
+  done
 
-	cat > "${WRKDIR}/omniroute" <<'EOF'
+  cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
 export PORT="${PORT:-20128}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
@@ -415,11 +413,11 @@ export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
 exec node /usr/lib/omniroute/.next/standalone/server.js "$@"
 EOF
-	vbin "${WRKDIR}/omniroute"
+  vbin "${WRKDIR}/omniroute"
 }
 
 post_install() {
-	vlicense LICENSE
+  vlicense LICENSE
 }
 ```
 

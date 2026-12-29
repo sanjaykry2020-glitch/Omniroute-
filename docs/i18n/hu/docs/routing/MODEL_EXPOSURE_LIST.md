@@ -64,7 +64,7 @@ Az ezen az oldalon található többi listához hasonlóan ez is csak a hirdeté
 
 ## Szolgáltató modellnevekben (`catalogProviderInName`)
 
-Opt-in logikai érték, alapértelmezés szerint `false` olyan ügyfelek számára, amelyek csak egy modell `name` jelenítik meg, és így nem tudják megmondani, hogy egy sor melyik szolgáltatóhoz irányít (#20369, #4516). Ha `true`, akkor a nyilvános listában minden szolgáltatói sor `name` értéke ` · <Provider>`-re végződik, például `Claude Haiku 5.5 · OpenRouter`. Ehhez a címkéhez engedélyezni kell a `MODEL_CATALOG_INCLUDE_NAMES` jelzőt, amely az alapértelmezett. Ha ez a jelző le van tiltva, a lista eltávolítja `name` minden sorból, így az utótag akkor sem jelenik meg, ha `catalogProviderInName` igaz.
+Opt-in logikai érték, alapértelmezés szerint `false` olyan ügyfelek számára, amelyek csak egy modell `name` jelenítik meg, és így nem tudják megmondani, hogy egy sor melyik szolgáltatóhoz irányít (#20369, #4516). Ha `true`, akkor a nyilvános listában minden szolgáltatói sor `name` je szóközzel, majd `· <Provider>`-vel végződik, például `Claude Haiku 5.5 · OpenRouter`. Ehhez a címkéhez engedélyezni kell a `MODEL_CATALOG_INCLUDE_NAMES` jelzőt, amely az alapértelmezett. Ha ez a jelző le van tiltva, a lista eltávolítja `name` minden sorból, így az utótag akkor sem jelenik meg, ha `catalogProviderInName` igaz.
 
 Kapcsolja be** Beállítások → Útválasztás → Modellek API lista** , vagy `PATCH /api/settings {"catalogProviderInName": true}`-vel.
 

@@ -112,7 +112,7 @@ unit shards፣ integration፣ vitest፣ lint/typecheck፣ docs-sync፣ `check:pa
   - እብጠቶች `package.json`, `electron/package.json`
   - ከመጨረሻው መለያ ጀምሮ `CHANGELOG.md` ከgit commits ያድሳል
   - README.md ባጆችን ያዘምናል።
-- [ ] CHANGELOG.md በእጅ ይገምግሙ እና አስፈላጊ ከሆነ መልዕክቶችን ያፅዱ
+- [ ] በእጅ CHANGELOG.md ይገምግሙ እና አስፈላጊ ከሆነ መልዕክቶችን ያጽዱ
 - [ ] በ `CHANGELOG.md` ውስጥ ያለው የቅርብ ጊዜ የሴምቨር ክፍል `package.json` ስሪት ጋር እኩል መሆኑን ያረጋግጡ
 - [ ] ለመጪው ሥራ `## [Unreleased]` እንደ መጀመሪያው የመለወጫ ክፍል ያቆዩት።
 - [ ] አዘምን `docs/openapi.yaml` → `info.version` `package.json` ስሪት ጋር እኩል መሆን አለበት።
@@ -122,12 +122,12 @@ unit shards፣ integration፣ vitest፣ lint/typecheck፣ docs-sync፣ `check:pa
 - [ ] `npm run lint` — 0 ስህተቶች (ማስጠንቀቂያዎች አስቀድመው ነበሩ)
 - [ ] `npm run typecheck:core` — ንጹህ
 - [ ] `npm run typecheck:noimplicit:core` — ንጹህ (ጥብቅ)
-- [ ] `npm run check:cycles:ratchet` — በቀዘቀዘው `metrics.cycles` ጣሪያ ውስጥ (ባዶ `check:cycles` በማንኛውም ዑደት 1 ይወጣል፣ #15281)
+- [ ] `npm run check:cycles:ratchet` — በቀዘቀዘው `metrics.cycles` ጣሪያ ውስጥ (ባዶ `check:cycles` በማንኛውም ዑደት 1 ይወጣል ፣ #15281)
 - [ ] `npm run check:any-budget:t11` — በበጀት ውስጥ
 - [ ] `npm run check:route-validation:t06` — ንጹህ
 - [ ] `npm run check:node-runtime` — የሚደገፈው Runtime ፎቅ ተገናኘ (`>=22.22.2 <23`፣ `>=24.0.0 <27`፣ per `SUPPORTED_NODE_RANGE` in `src/shared/utils/nodeRuntimeSupport.ts`፣ ከ `package.json` `engines` ጋር የተስተካከለ)
 
-### በመሞከር ላይ
+### መሞከር
 
 - [ ] `npm run test:unit` — ማለፍ
 - [ ] `npm run test:vitest` — ማለፊያ (MCP አገልጋይ፣ autoCombo፣ መሸጎጫ)
@@ -165,7 +165,7 @@ Husky መንጠቆዎች በ `.husky/` ይኖራሉ እና በራስ-ሰር በg
 - [ ] `npm run check:docs-sync` ያልፋል (በቅድመ-ቁርጠኝነት በራስ-ሰር የሚካሄድ)
 - [ ] `npm run check:docs-all` ያልፋል. የእሱ አማካሪ `check:deprecated-versions` በ OmniRoute (3.6.x እና ከዚያ በፊት) የተሰጡ ስሪቶችን ይጠቁማል እና ቀኖችን ችላ ይላል።
 - [ ] `npm run check:env-doc-sync` መውጫዎች 0 — ኮድ ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env ውል አልተበላሸም።
-- [ ] `npm run check:doc-links` 0 — ይወጣል ምንም የተበላሹ የውስጥ ማርክ ማድረጊያ ማጣቀሻዎች እንደገና ከተዋቀሩ በኋላ
+- [ ] `npm run check:doc-links` 0 — ይወጣል ምንም የተሰበረ የውስጥ ምልክት ማድረጊያ ማጣቀሻዎች እንደገና ከተዋቀሩ በኋላ
 - [ ] `docs/architecture/ARCHITECTURE.md` ለ storage/runtime ተንሸራታች ተገምግሟል
 - [ ] `docs/guides/TROUBLESHOOTING.md` ለ env var እና ለተግባራዊ ተንሸራታች ተገምግሟል
 - [ ] `.env.example` ከተለወጠ `docs/reference/ENVIRONMENT.md` ዘምኗል
@@ -176,9 +176,9 @@ Husky መንጠቆዎች በ `.husky/` ይኖራሉ እና በራስ-ሰር በg
 
 ### i18n
 
-- [ ] `npm run i18n:check` 0 — የትርጉም ሁኔታ (`.i18n-state.json`) ይወጣል ከምንጭ ሰነዶች (በጥብቅ ሁነታ ምንም የተንሸራተቱ ምንጮች የሉም፣ የማስጠንቀቂያ ሁነታ ምክር ለመጨረሻ ደቂቃ የሰነድ ንክኪዎች ተቀባይነት አለው፣ ግን መለያ ከማድረጉ በፊት 0 መሆን አለበት)
+- [ ] `npm run i18n:check` 0 — የትርጉም ሁኔታ (`.i18n-state.json`) ይወጣል ከምንጭ ሰነዶች ጋር (በጥብቅ ሁነታ ምንም የተንሸራተቱ ምንጮች የሉም፣ የማስጠንቀቂያ ሁነታ ምክር ለመጨረሻ ደቂቃ የሰነድ ንክኪዎች ተቀባይነት አለው፣ ግን መለያ ከማድረጉ በፊት 0 መሆን አለበት)
 - [ ] `npm run i18n:check-ui-coverage` በ 80% ሽፋን ወለል ላይ ወይም ከዚያ በላይ በእያንዳንዱ UI አካባቢ ከ0 — ይወጣል
-- [ ] `npm run i18n:sync-ui:dry` በሁሉም 66 ኢላማ አካባቢዎች ( `en` ምንጭ በስተቀር እያንዳንዱ አካባቢ) 0 የጎደሉ ቁልፎችን ዘግቧል።
+- [ ] `npm run i18n:sync-ui:dry` በሁሉም የ66ቱ ኢላማ አካባቢዎች (ከ `en` ምንጭ በስተቀር እያንዳንዱ አካባቢ) 0 የጎደሉ ቁልፎችን ዘግቧል።
 - [ ] የእንግሊዘኛ ሰነዶች ምንጭ ከተቀየረ፣ መለያ ከመስጠትዎ በፊት `npm run i18n:run` ( `OMNIROUTE_TRANSLATION_API_KEY` in `.env` ያስፈልገዋል) ያሂዱ
 - [ ] አነስተኛ ከሆነ የትርጉም አስተዋጽዖዎች ወደ ቀጣዩ ልቀት ሊተላለፉ ይችላሉ (ትራክ በ CHANGELOG)
 
@@ -252,6 +252,7 @@ NOT አሂድ `npm run build` ን እና የተለየ `npm run build:cli` ን �
   - GitHub ልቀትን በለውጥ አካል ይከፍታል።
   - Electron ጫኚዎችን ያያይዛል (ከተገነባ)
 - [ ] ወይም በእጅ፡-
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

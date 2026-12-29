@@ -165,7 +165,7 @@ Prelomne promjene: dodajte `BREAKING CHANGE:` podnožje ili `!` nakon opsega (np
 - [ ] `npm run check:docs-all` prolazi. Njegov savjetodavni `check:deprecated-versions` označava verzije eksplicitno pripisane OmniRoute (3.6.x i ranije) i zanemaruje datume.
 - [ ] `npm run check:env-doc-sync` izlazi 0 — kod ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env ugovor je netaknut
 - [ ] `npm run check:doc-links` izlazi 0 — nema prekinutih internih referenci smanjenja nakon restrukturiranja
-- [ ] `docs/architecture/ARCHITECTURE.md` recenzirana za storage/runtime drift
+- [ ] `docs/architecture/ARCHITECTURE.md` recenzirano za storage/runtime drift
 - [ ] `docs/guides/TROUBLESHOOTING.md` pregledan za env var i operativni drift
 - [ ] Ako je `.env.example` promijenjen: `docs/reference/ENVIRONMENT.md` ažuriran
 - [ ] Ako nova karakteristika ima UI: `docs/guides/USER_GUIDE.md` to spominje
@@ -175,7 +175,7 @@ Prelomne promjene: dodajte `BREAKING CHANGE:` podnožje ili `!` nakon opsega (np
 
 ### i18n
 
-- [ ] `npm run i18n:check` izlazi iz 0 — stanja prijevoda (`.i18n-state.json`) u sinhronizaciji s izvornim dokumentima (nema promijenjenih izvora u strogom načinu rada; upozorenje o načinu rada je prihvatljivo za doradu dokumenata u posljednjem trenutku, ali bi trebalo biti 0 prije označavanja)
+- [ ] `npm run i18n:check` izlazi iz 0 — stanja prijevoda (`.i18n-state.json`) u sinkronizaciji s izvornim dokumentima (nema promijenjenih izvora u strogom načinu rada; upozorenje o načinu rada je prihvatljivo za doradu dokumenata u posljednjem trenutku, ali treba biti 0 prije označavanja)
 - [ ] `npm run i18n:check-ui-coverage` izlazi iz 0 — svake UI lokalizacije na ili iznad poda pokrivenosti od 80%.
 - [ ] `npm run i18n:sync-ui:dry` prijavljuje 0 nedostajućih ključeva u svih 66 ciljnih lokala (svaki lokalitet osim `en` izvora)
 - [ ] Ako su izvorni engleski dokumenti promijenjeni, pokrenite `npm run i18n:run` (zahtijeva `OMNIROUTE_TRANSLATION_API_KEY` u `.env`) prije označavanja
@@ -222,7 +222,7 @@ Repozitorijum koristi tri različita izlazna direktorija — ih nikada ne miješ
 | `.build/` | Izgradite međuprodukte — `next build` output (`distDir`)                      | Ne (ignorirano) |
 | `dist/`   | npm paket — koji se može isporučiti sastavljen od strane `assembleStandalone` | Ne (ignorirano) |
 
-> **Napomena operatera:** udaljeni VPS direktorij slika ostaje `/usr/lib/node_modules/omniroute/app/`. Samo** in-repo** build output je pomjeren (`app/` → `dist/`). Vještine postavljanja rsync `dist/` sadržaja u udaljeni `app/` dir — nisu potrebne promjene VPS putanje.
+> **Napomena operatera:** udaljeni VPS direktorij slika ostaje `/usr/lib/node_modules/omniroute/app/`. Samo** in-repo** build output premješten (`app/` → `dist/`). Vještine postavljanja rsync `dist/` sadržaja u udaljeni `app/` dir — nisu potrebne promjene VPS putanje.
 
 **Jednostruki tok:**
 
@@ -251,6 +251,7 @@ Pokrenite NOT `npm run build` nakon čega slijedi poseban `npm run build:cli` za
   - Otvara GitHub izdanje sa tijelom dnevnika promjena
   - Priključuje Electron instalatere (ako je izgrađen)
 - [ ] Ili ručno:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -268,7 +269,7 @@ Vještine implementacije koriste lagani rsync tok — no `npm pack`, no `npm i -
 - [ ] Prije postavljanja, potvrdite `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] Izgradnja se mora izvoditi tamo gdje je `node_modules` stvaran (glavni checkout ili `npm ci`'d worktree — NOT simbolično radno stablo)
 - [ ] Instanca za testiranje dima:
-  - Otvorite `/dashboard/health` → niz za provjeru verzije odgovara izdanju
+  - Otvorite `/dashboard/health` → za provjeru verzije odgovara izdanju
   - Pokrenite `/v1/chat/completions` zahtjev protiv poznatog provajdera
   - Provjerite `/api/monitoring/health` vraća `CLOSED` prekidače
   - Potvrdite odgovor MCP transporta (`/mcp` HTTP, `/mcp-sse` SSE)

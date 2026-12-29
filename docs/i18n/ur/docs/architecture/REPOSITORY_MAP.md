@@ -75,7 +75,7 @@ _*/                      # private local-only folders (anchored /_* ignore); nev
 | فائل        | مقصد                                                                    |
 | ----------- | ----------------------------------------------------------------------- |
 | `AGENTS.md` | ہر AI اسسٹنٹ کے لیے سچائی کا واحد ذریعہ: کنونشنز، کوالٹی گیٹس، سخت اصول |
-| `CLAUDE.md` | کلاڈ کوڈ – مخصوص ڈیلٹا؛ `AGENTS.md` درآمد کرتا ہے۔                      |
+| `CLAUDE.md` | Claude کوڈ- مخصوص ڈیلٹا؛ `AGENTS.md` درآمد کرتا ہے۔                     |
 | `GEMINI.md` | جیمنی مخصوص ڈیلٹا؛ واپس `AGENTS.md` کی طرف اشارہ کرتا ہے۔               |
 
 نیسٹڈ گائیڈز بھی اس کوڈ کے آگے موجود ہیں جو وہ بیان کرتے ہیں: `open-sse/services/AGENTS.md` اور `src/lib/db/AGENTS.md`۔
@@ -113,10 +113,10 @@ _*/                      # private local-only folders (anchored /_* ignore); nev
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `eslint.config.mjs`                       | مین ESLint فلیٹ تشکیل (`npm run lint`, `config/quality/eslint-suppressions.json` کے ساتھ )                     |
 | `eslint.complexity-ratchets.config.mjs`   | ایک ESLint پاس میں پیچیدگی اور سنجشتھاناتمک-پیچیدگی والے ratchets کے ذریعہ استعمال شدہ اسٹینڈ اسٹون تشکیل      |
-| `eslint.complexity.config.mjs`            | صرف کور `complexity` + `max-lines-per-function` کے ساتھ اسٹینڈ اسٹون ترتیب (ٹیسٹ کے ذریعہ استعمال کیا جاتا ہے) |
+| `eslint.complexity.config.mjs`            | صرف کور `complexity` + `max-lines-per-function` کے ساتھ اسٹینڈ اسٹون تشکیل (ٹیسٹ کے ذریعہ استعمال کیا جاتا ہے) |
 | `prettier.config.mjs` / `.prettierignore` | Prettier قواعد اور اخراج                                                                                       |
 | `.editorconfig`                           | ایڈیٹر ڈیفالٹس (2-اسپیس انڈینٹیشن)                                                                             |
-| `.markdownlint.json`                      | ایڈوائزری مارک ڈاون لنٹ (`npm run lint:md`)                                                                    |
+| `.markdownlint.json`                      | ایڈوائزری مارک ڈاون لنٹ (`npm run lint:md`) , فائلیں جو اسے `.markdownlint-cli2.jsonc` میں چھوڑ دیتی ہیں۔      |
 | `.vale.ini`                               | مشورتی نثر لنٹ (`npm run lint:prose`)، `.vale/` میں ذخیرہ الفاظ                                                |
 
 ### ٹیسٹ، تشخیص اور کوریج
@@ -124,7 +124,7 @@ _*/                      # private local-only folders (anchored /_* ignore); nev
 | فائل                          | مقصد                                                                                          |
 | ----------------------------- | --------------------------------------------------------------------------------------------- |
 | `vitest.config.ts`            | jsdom Vitest suite: `npm run test:vitest:ui` (ڈیش بورڈ `.tsx`، ہکس، memory/skills ٹیسٹ)       |
-| `vitest.mcp.config.ts`        | نوڈ Vitest سویٹ: `npm run test:vitest` (MCP سرور، autoCombo، کومبو، API `.spec.ts`)           |
+| `vitest.mcp.config.ts`        | نوڈ Vitest سوٹ: `npm run test:vitest` (MCP سرور، autoCombo، کومبو، API `.spec.ts`)            |
 | `vitest.quarantine.config.ts` | `config/quality/vitest-exclusions.json` میں درج قرنطینہ فائلوں کو چلاتا ہے۔                   |
 | `vitest.e2e-live.config.ts`   | لائیو سرور Vitest سویٹس (`tests/e2e/ecosystem.test.ts`, `tests/e2e/protocol-clients.test.ts`) |
 | `playwright.config.ts`        | Playwright E2E (`tests/e2e/**/*.spec.ts`, `npm run test:e2e`)                                 |

@@ -10,7 +10,9 @@ OmniRoute turi tris skirtingus, bet susijusius atsparumo mechanizmus. Kiekvienas
 
 > Šaltinis: [diagrams/resilience-3layers.mmd](../diagrams/resilience-3layers.mmd)
 
-> **Atsparumo perjungimo env-vs-dashboard pirmenybė.** Pasirenkamas atsparumas perjungiamas iš aplinkos — `QUOTA_PREFLIGHT_CUTOFF_ENABLED`, `PROVIDER_COOLDOWN_ENABLED`, `STREAM_RECOVERY_ENABLED`, `STREAM_RECOVERY_MIDSTREAM_ENABLED`, `STREAM_THROUGHPUT_WATCHDOG_ENABLED` — pateikia tik _numatytąjį_ (`DEFAULT_RESILIENCE_SETTINGS`, `src/lib/resilience/settings.ts`). Būlio reikšmė išliko `resilienceSettings` (prietaisų skydelis →** Nustatymai → atsparumas** / `PATCH /api/resilience`, saugomas `key_value`) laimi env reikšmę: normalizavimas (`toBoolean`, `src/lib/resilience/settings/normalize.ts`) išsaugo saugomą loginę reikšmę, kai tik ji egzistuoja. Tokio env var nustatymas į `true` kai prietaisų skydelis jau išsaugojo `false` todėl niekas nekeičia — įjunkite jungiklį** Nustatymai → Atsparumas** (arba išvalykite išsaugotą lauką).
+<!-- -->
+
+> **Atsparumo perjungimo env-vs-dashboard pirmenybė.** Pasirenkamas atsparumas perjungiamas iš aplinkos — `QUOTA_PREFLIGHT_CUTOFF_ENABLED`, `PROVIDER_COOLDOWN_ENABLED`, `STREAM_RECOVERY_ENABLED`, `STREAM_RECOVERY_MIDSTREAM_ENABLED`, `STREAM_THROUGHPUT_WATCHDOG_ENABLED` — pateikia tik _numatytąjį_ (`DEFAULT_RESILIENCE_SETTINGS`, `src/lib/resilience/settings.ts`). Būlis išliko `resilienceSettings` (prietaisų skydelis →** Nustatymai → atsparumas** / `PATCH /api/resilience`, saugomas `key_value`) laimi env reikšmę: normalizavimas (`toBoolean`, `src/lib/resilience/settings/normalize.ts`) išsaugo saugomą loginę reikšmę, kai tik ji egzistuoja. Tokio env var nustatymas į `true` kai prietaisų skydelis jau išsaugojo `false` todėl niekas nekeičia — įjunkite jungiklį** Nustatymai → Atsparumas** (arba išvalykite išsaugotą lauką).
 
 ## 1. Tiekėjo grandinės pertraukiklis
 
@@ -84,7 +86,7 @@ Teikėjas yra žemiau slenksčio** ne** laikomas vėsinimu; sėkmė išvalo lang
 
 - OAuth bazė: 5s
 - API raktų bazė: 3 sek
-- API raktas 429: teikia pirmenybę `Retry-After`/reset headers/parseable atstatymo tekstui
+- API raktas 429: teikia pirmenybę `Retry-After` /reset headers/parseable atstatymo tekstui
 - Atsitraukimas: `baseCooldownMs * 2 ** failureIndex`
 
 **Teikėjo pakartotinio bandymo delsa.** Teikėjo informacijos puslapyje yra a** Bandykite dar kartą vėluoti** pasirinkite (Automatinis, 15s iki 1h). Tai taupo `resilienceSettings.providerQuotaOverrides[<providerId>].rateLimitCooldownSeconds` (1–21600, per `PATCH /api/resilience`). Kai greičio ribojimo klaidoje nėra užuominos apie pakartotinį bandymą prieš srovę, ši vertė pakeičia teikėjo sumažintą atsitraukimą ir iš naujo nustato `backoffLevel` į 0 (`open-sse/services/rotationConfig.ts::overrideFor`). Ribotos spartos klaidos pirmenybė, pirmiausia didžiausia: užuomina apie pakartotinį bandymą prieš srovę, tada kiekvienam ryšiui `providerSpecificData.rotationOverrides.rateLimitResetSeconds`, tada kiekvieno teikėjo pakartotinio bandymo delsa, tada env `OMNIROUTE_ROTATION_RATE_LIMIT_RESET_SECONDS`, tada sumažintas atsitraukimas. Automatiškai pašalina lauką. Tai turi įtakos tik tarifo ribos priežasčiai, o ne galutinėms būsenoms.
@@ -99,7 +101,7 @@ Teikėjas yra žemiau slenksčio** ne** laikomas vėsinimu; sėkmė išvalo lang
 
 **Apsauga nuo griaustinio:** neleidžia vienu metu atsirandantiems gedimams per daug pailginti aušinimo arba dvigubai padidinti `backoffLevel`.
 
-**Lygiagretumo limito 429s nepakyla atsitraukimo laiptais.** `429` kurio kūnas praneša apie lygiagretumo ribą („per daug vienu metu esančių užklausų“, „lygiagretumo riba“, „lygiagrečios užklausos limitas“, GLM `并发数过高`), reiškia, kad paskyra yra sveika, bet užimta. `checkFallbackError()` grąžina priežastį `concurrency_limited`: neperjunkite prie kito ryšio dabar, atvėsinkite šį ryšį, kad gautumėte fiksuotą `CONCURRENCY_LIMIT_COOLDOWN_MS` (1s) arba užuominą prieš srovę pakartotinai, palikite `backoffLevel` nepakeistą ir nustatykite `skipProviderBreaker`. Aiškus kvotos tekstas vis tiek laimi, todėl turinys, kuris taip pat atitinka kvotos šabloną, lieka kvotos verdiktu. Aptikimas: `looksLikeConcurrencyLimit()` in `src/shared/utils/classify429.ts`; verdiktas: `open-sse/services/accountFallback/concurrencyLimit429.ts`. `classify429()` (pertraukiklio `FailureKind`) yra nepakitęs ir vis dar skaito šių kūnų `rate_limit`.
+**Lygiagretumo limitas 429 nepakyla atsitraukimo laiptais.** `429` kurio kūnas praneša apie lygiagretumo ribą („per daug vienu metu esančių užklausų“, „lygiagretumo riba“, „lygiagrečios užklausos limitas“, GLM `并发数过高`), reiškia, kad paskyra yra sveika, bet užimta. `checkFallbackError()` grąžina priežastį `concurrency_limited`: neperjunkite prie kito ryšio dabar, atvėsinkite šį ryšį, kad gautumėte fiksuotą `CONCURRENCY_LIMIT_COOLDOWN_MS` (1s) arba užuominą prieš srovę pakartotinai, palikite `backoffLevel` nepakeistą ir nustatykite `skipProviderBreaker`. Aiškus kvotos tekstas vis tiek laimi, todėl tekstas, kuris taip pat atitinka kvotos šabloną, lieka kvotos verdiktas. Aptikimas: `looksLikeConcurrencyLimit()` in `src/shared/utils/classify429.ts`; verdiktas: `open-sse/services/accountFallback/concurrencyLimit429.ts`. `classify429()` (pertraukiklio `FailureKind`) yra nepakitęs ir vis dar skaito šių kūnų `rate_limit`.
 
 **Srautinio turinio prekystaliai neatvėsina paskyros.** Kai turinio stabdymo sargybinis (`open-sse/utils/streamHandler.ts`) atsisako srauto, kuris laiku neatsiuntė modelio išvesties, `markAccountUnavailable()` įrašo ryšio klaidą, bet nenustato atvėsimo: sustabdymas priklauso tai užklausai, dažniausiai ilgas samprotavimo posūkis be išvesties. Operatoriai gali vėl pasirinkti naudodami `resilienceSettings.streamStallCooldown.enabled` (numatytasis `false`).
 
@@ -163,11 +165,11 @@ Regresijos apsauga: `tests/unit/claude-low-priority-mode.test.ts`, `tests/unit/c
 
 **Paskirtis:** išleidžia banko nustatymų atstatymą, kai sąskaita atsitrenkia į naudojimo sieną, užuot laukę, kol operatorius paspaus „Išpirkti“ teikėjo limitų puslapyje.
 
-| Kredito tipas (`creditTypes`) | Kas išpirkta                                                 | Kur bėga                                                                  |
-| ----------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| `codexCredits`                | Codex atstatyti kreditus                                     | foninis darbas, kas 60 s                                                  |
-| `claudeCredits`               | Claude banko dotacijos (`GRANT` kreditai)                    | foninis darbas, kas 60 s                                                  |
-| `claudeSessionReset`          | Claude savaitės seanso limito nustatymas iš naujo (aukščiau) | užklausos kelias, taikant tą pačią politiką kaip ir paskyros perjungiklis |
+| Kredito tipas (`creditTypes`) | Kas išpirkta                                                 | Kur bėga                                                                   |
+| ----------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `codexCredits`                | Codex atstatyti kreditus                                     | foninis darbas, kas 60 s                                                   |
+| `claudeCredits`               | Claude banko dotacijos (`GRANT` kreditai)                    | foninis darbas, kas 60 s                                                   |
+| `claudeSessionReset`          | Claude savaitės seanso limito nustatymas iš naujo (aukščiau) | užklausos kelią, taikydami tą pačią politiką, kaip ir perjungimo paskyroje |
 
 **Įgyvendinimas:**
 
@@ -206,7 +208,7 @@ Regresijos apsauga: `tests/unit/banked-reset-policy.test.ts`, `tests/unit/banked
 
 - TTL skiriamoji geba: `src/sse/services/sessionAffinityPin.ts::resolveSessionAffinityTtlMs()`
 - Smeigtukas selection/creation: `src/sse/services/sessionAffinityPin.ts::selectSessionAffinityConnection()`
-- Nauji smeigtukai: `fill-first`, `priority` ir `cost-optimized` prisega naują seansą prie pirmosios tinkamos paskyros prioritetine tvarka (praleidžiant paskyras, kai jos yra lygiagrečios ribos), todėl žemesni prioritetai lieka tik pertrūkiai. Kitos paskyros strategijos prisega ją prie neseniai naudotos paskyros (`startsNewSessionsOnLru()`).
+- Nauji smeigtukai: `fill-first`, `priority` ir `cost-optimized` prisega naują seansą prie pirmosios tinkamos paskyros prioritetine tvarka (praleidžiant paskyras, kai jos yra lygiagrečios ribos), todėl žemesni prioritetai lieka tik pertrūkiai. `expiry-first` su `expiryFirstOrder: "deadline"` prisega jį prie paskyros, kurios kvota nustatoma iš naujo. Kitos paskyros strategijos ir `expiry-first` pagal numatytąją `rate` tvarką prisega ją prie mažiausiai neseniai naudotos paskyros (`startsNewSessionsOnLru()`).
 - Antraštės ištraukimas (bendras, bet koks teikėjas): `src/sse/services/auth.ts::extractSessionAffinityKey()`
 - Stalas su smeigtukais: `sessionAccountAffinity` (`src/lib/db/sessionAccountAffinity.ts`)
 - Nustatymas: `sessionAffinityTtlMs` (visuotinis TTL ms, `0` išjungiamas) — `src/lib/db/settings.ts`. Pervadintas iš tik Codex `codexSessionAffinityTtlMs` perkeliant `124_generic_session_affinity_ttl.sql`, kuris perkelia bet kokį anksčiau sukonfigūruotą Codex TTL kaip naują numatytąjį.
@@ -219,7 +221,7 @@ Trys seanso giminingumo antraštės niekada nepersiunčiamos, — vykdytojai suk
 
 **Taikymo sritis:** viena kliento užklausa (kiekvienas kombinuotosios užklausos taikinys ja dalijasi). Pasirinkimas; absent arba `any-account` išlaiko numatytąjį failover.
 
-**Paskirtis:** kai paskyra atsako su 401 atšaukimo klase (`token_invalidated`, `token_revoked`, atmestas atnaujinimo prieigos raktas, išjungta paskyra), numatytasis maršrutizatorius pakartoja užklausą kitoje paskyroje. Jei OAuth sėdynės dalijasi viena darbo vieta prieš srovę (pavyzdžiui, kelios ChatGPT Business/Team sėdynės), tai atkuria pokalbį, prasidėjusį anuliuotoje toje pačioje darbo srities seserinėje sėdynėje. Operatoriai, kurie mieliau norėtų naudoti 401, gali apriboti arba išjungti šį perkėlimą.
+**Paskirtis:** kai paskyra atsako su 401 atšaukimo klase (`token_invalidated`, `token_revoked`, atmestas atnaujinimo prieigos raktas, išjungta paskyra), numatytasis maršrutizatorius pakartoja užklausą kitoje paskyroje. Jei OAuth sėdynės dalijasi viena darbo vieta prieš srovę (pavyzdžiui, kelios ChatGPT Business/Team sėdynės), tai atkuria pokalbį, prasidėjusį anuliuotoje toje pačioje darbo srities seserinėje sėdynėje. Operatoriai, kurie mieliau norėtų naudoti 401, gali apriboti arba išjungti šį perjungimą.
 
 - Nustatymas: `revokedCredentialFailover: { mode, providers }` — `mode` yra `any-account` (numatytasis), `other-workspace` (praleisti paskyras su tuo pačiu `providerSpecificData.workspaceId`, reikšmė Codex siunčiama kaip `chatgpt-account-id`) arba `none` (jokia kita teikėjo paskyra; klientas gauna 401). `providers` nepaiso `mode` pagal teikėjo ID. Schema: `src/shared/validation/settingsSchemas.ts`; skiriamoji geba: `src/shared/constants/revokedCredentialFailover.ts::resolveRevokedCredentialFailoverMode()`.
 - Vykdymas: `src/sse/handlers/chat/revokedCredentialFailover.ts` (klasifikatorius ir užklausų apsauga), prijungtas prie `handleSingleModelChat` `src/sse/handlers/chat.ts`. Į kombinuotą taikinį, kurį blokuoja apsauga, lokaliai atsakoma `revoked_credential_failover_blocked`, užklausos apimties kodu, todėl paskyra, kurią jis niekada nesurinko, nėra atšaldomas.

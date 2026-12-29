@@ -65,7 +65,7 @@ Content-Type: application/json
 }
 ```
 
-Model çözümlemesi bilinmeyen bir model bildirdiğinde OmniRoute, bir yukarı akış sağlayıcısıyla iletişime geçmeden önce `error.code` `model_not_found` olarak ayarlanmış şekilde HTTP `404` döndürür. Bu aynı zamanda `/v1/messages` ve `/v1/responses` için de geçerlidir.
+Model çözümlemesi bilinmeyen bir model bildirdiğinde OmniRoute, bir yukarı akış sağlayıcısıyla iletişime geçmeden önce `error.code` `model_not_found` ayarlanmış olarak HTTP `404` döndürür. Bu aynı zamanda `/v1/messages` ve `/v1/responses` için de geçerlidir.
 
 ### Özel Başlıklar
 
@@ -73,11 +73,11 @@ Model çözümlemesi bilinmeyen bir model bildirdiğinde OmniRoute, bir yukarı 
 | ------------------------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `X-OmniRoute-No-Cache`   | Rica etmek | Önbelleği atlamak için `true` ayarlayın                                                                                                                                                                                                                                                                                                                                                                   |
 | `x-omniroute-no-memory`  | Rica etmek | Bu istek için bellek + becerileri enjeksiyonunu atlamak için `true` ayarlayın (önbelleksiz olanı yansıtır; çağrı başına token/cost yükünü önler)                                                                                                                                                                                                                                                          |
-| `x-omniroute-no-log`     | Rica etmek | Bu çıkarım isteğine ilişkin çağrı günlüklerinden request/response verilerini çıkarmak için `true` olarak ayarlayın (tüm sohbet ailesi rotaları: Sohbet Tamamlamaları, Yanıtlar, Mesajlar, Tamamlamalar, Gemini). Zaman damgası, model, durum, süre ve jeton sayımları hâlâ kaydedilmektedir. İçeriğin tamamını devre dışı bırakmak için `x-omniroute-no-memory` ve `x-omniroute-no-cache` ile birleştirin |
+| `x-omniroute-no-log`     | Rica etmek | Bu çıkarım isteğine yönelik çağrı günlüklerinden request/response verilerini çıkarmak için `true` olarak ayarlayın (tüm sohbet ailesi rotaları: Sohbet Tamamlamaları, Yanıtlar, Mesajlar, Tamamlamalar, Gemini). Zaman damgası, model, durum, süre ve jeton sayımları hâlâ kaydedilmektedir. İçeriğin tamamını devre dışı bırakmak için `x-omniroute-no-memory` ve `x-omniroute-no-cache` ile birleştirin |
 | `X-OmniRoute-Progress`   | Rica etmek | İlerleme olayları için `true` ayarla                                                                                                                                                                                                                                                                                                                                                                      |
 | `X-Session-Id`           | Rica etmek | Harici oturum benzeşimi için yapışkan oturum anahtarı                                                                                                                                                                                                                                                                                                                                                     |
 | `x_session_id`           | Rica etmek | Alt çizgi çeşidi de kabul edilir (doğrudan HTTP)                                                                                                                                                                                                                                                                                                                                                          |
-| `X-OmniRoute-Session-Id` | Rica etmek | Arayanın sağladığı session/conversation etiketi (aynı zamanda belleği de besler). Mevcut olduğunda, oturum başına maliyet ilişkilendirmesi için `call_logs.session_tag` aynen devam edilir (#8249) — yokluğunda asla sentezlenmez                                                                                                                                                                         |
+| `X-OmniRoute-Session-Id` | Rica etmek | Arayanın sağladığı session/conversation etiketi (aynı zamanda belleği de besler). Mevcut olduğunda, oturum başına maliyet ilişkilendirmesi için `call_logs.session_tag` aynen devam edilir (#8249) — yokken asla sentezlenmez                                                                                                                                                                             |
 | `Idempotency-Key`        | Rica etmek | Tekilleştirme anahtarı (5s penceresi)                                                                                                                                                                                                                                                                                                                                                                     |
 | `X-Request-Id`           | Rica etmek | Alternatif yinelenenleri kaldırma anahtarı                                                                                                                                                                                                                                                                                                                                                                |
 | `x-omniroute-connection` | Rica etmek | Tek modelli bir isteği, — kimliğine göre bir sağlayıcı bağlantısına (hesaba) sabitleme (bkz. [İstek başına hesap sabitleme](#account-pinning-per-request) )                                                                                                                                                                                                                                               |
@@ -93,7 +93,11 @@ Model çözümlemesi bilinmeyen bir model bildirdiğinde OmniRoute, bir yukarı 
 
 > **`X-OmniRoute-Decision` eksik olduğunda:** 1 saniye sonra yanıtı olmayan bir akış isteği (bazı yavaş sağlayıcılar için 15 saniye ve `/v1/messages` üzerindeki Claude Code için), yukarı akış yanıtlarından önce `200` ve canlı tutma çerçevelerini alır, böylece rotayı tanımlayan başlıklar artık gönderilemez. Aynı durum, varsayılan olarak kapalı olan `OMNIROUTE_NONSTREAM_KEEPALIVE_MS` daha uzun süre bekleyen akış dışı istekler için de geçerlidir. Her iki durumda da `X-OmniRoute-Version` gönderilir.
 
+<!-- -->
+
 > **Çabanın yeniden eşlenmesi:** OmniRoute bir Claude hedefi için `reasoning_effort` düşürdüğünde (`max` veya `xhigh` `high`, onsuz bir modelde `none` `minimal`, yani düşünme yok), yanıt `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>` taşır. Çaba istenildiği gibi tutulduğunda başlık yoktur.
+
+<!-- -->
 
 > Nginx notu: alt çizgi başlıklarına güveniyorsanız (örneğin `x_session_id`), `underscores_in_headers on;` etkinleştirin.
 
@@ -103,7 +107,7 @@ Yüksek kaynak baskısı altında, ağ geçidi arka plan isteklerini göz ardı 
 
 Doğrudan Gemini Web'e yönlendirilen kimliği doğrulanmış bir akış `POST /v1/messages` isteği için açık bir `Idempotency-Key` ve kararlı bir `x-claude-code-session-id` gönderin. `metadata.user_id` olağan Claude Code oturumu ID de çalışır. Yeniden deneme için her iki tanımlayıcıyı, aynı istek gövdesini ve herhangi bir sıkıştırma yönergesini tekrarlayın. Kasıtlı olarak yeni bir dönüş için yeni bir anahtar gönderin.
 
-OmniRoute Anthropic olay çerçevelerini yayınlamadan önce tamamlanmış bir yanıtı arabelleğe alır. Yapılandırılmış idempotency penceresindeki yeniden deneme, başka bir model oluşturmadan aynı kareleri, IDs aracını ve `X-OmniRoute-Idempotent: true` ile durdurma nedenini yeniden oynatabilir. Bellek içi makbuzun kapsamı kimliği doğrulanmış API anahtarına, oturuma, modele ve isteğe göre belirlenir, varsayılan olarak beş saniye sürer (bir dakikaya kadar) ve yanıt başına 1 MiB sınırı vardır. Her işlem en fazla 64 yeni yanıtı önbelleğe alır. 8 MiB toplam bütçe aynı zamanda mevcut garsonların süre dolduktan sonra tuttukları aktif rezervasyonları ve makbuzları da kapsamaktadır. İptal edilen veya eksik bir yanıt yeniden denenebilir. Makbuz bütçesi dolduğunda, dönüş normal şekilde çalışmaya devam eder ve akışa geçer, ancak OmniRoute bunun için hiçbir makbuz saklamaz, dolayısıyla yeniden deneme yeni bir yanıt oluşturur. Boyut sınırını aşan bir yanıt, herhangi bir araç çıktısı gönderilmeden önce bir hatayla kapatılır. Aktarım kendi canlı tutma pinglerini gönderebilir.
+OmniRoute Anthropic olay çerçevelerini yayınlamadan önce tamamlanmış bir yanıtı arabelleğe alır. Yapılandırılmış idempotency penceresindeki yeniden deneme, başka bir model oluşturmadan aynı kareleri, IDs aracını ve `X-OmniRoute-Idempotent: true` ile durdurma nedenini yeniden oynatabilir. Bellek içi makbuzun kapsamı kimliği doğrulanmış API anahtarına, oturuma, modele ve isteğe göre belirlenir, varsayılan olarak beş saniye sürer (bir dakikaya kadar) ve yanıt başına 1 MiB sınırı vardır. Her işlem en fazla 64 yeni yanıtı önbelleğe alır. 8 MiB toplam bütçe aynı zamanda mevcut garsonların süre dolduktan sonra tuttukları aktif rezervasyonları ve makbuzları da kapsar. İptal edilen veya eksik bir yanıt yeniden denenebilir. Makbuz bütçesi dolduğunda, dönüş normal şekilde çalışmaya devam eder ve akışa geçer, ancak OmniRoute bunun için hiçbir makbuz saklamaz, dolayısıyla yeniden deneme yeni bir yanıt oluşturur. Boyut sınırını aşan bir yanıt, herhangi bir araç çıktısı gönderilmeden önce bir hatayla kapatılır. Aktarım kendi canlı tutma pinglerini gönderebilir.
 
 Bu tekrar, uygun doğrudan Gemini Web akışları için geçerlidir. Günlük yok, önbellek yok, depolama yok, ilerleme izleme ve hassas yanıt maskeleme istekleri bu tekrarı atlar. Hangi araç çağrılarının yürütüleceğine hâlâ arayan istemci karar verir.
 
@@ -120,7 +124,7 @@ curl http://localhost:20128/v1/chat/completions \
 ```
 
 - **Kimlik nerede bulunur?** Sağlayıcı sayfasını kontrol panelinde açın (** Kontrol Paneli → Sağlayıcıları → <provider>** ) ve bağlantı satırındaki `xxxxxxxx…` kimlik çipine tıklayın — tam bağlantı kimliğini kopyalar.
-- **Hangi istekler onu onurlandırır.** `/v1/chat/completions`, `/v1/messages` ve `/v1/responses` tek modelli istekler (`provider/model`). Kombinasyonlar başlığı yok sayar: bunun yerine adımın kendi bağlantısı üzerinden her kombin adımı için bir hesap sabitleyin.
+- **Hangi istekler onu onurlandırır.** `/v1/chat/completions`, `/v1/messages` ve `/v1/responses` tek modelli istekler (`provider/model`). Kombinasyonlar başlığı yok sayar: bunun yerine adımın kendi bağlantısı üzerinden her kombin adımı için bir hesap sabitleyin. `/v1/audio/transcriptions` ayrıca tek modelli istekler için de bunu kabul eder, ancak bekleme süresindeki sabitlenmiş bir bağlantının pimi serbest bırakmaması dışında.
 - **Pin katıdır, bir tercih değildir.** Sabitlenmiş bağlantı yalnızca kullanılır. İsteğin içindeki bir hata, hesabın bekleme süresini kaydeder ancak** Olumsuz** aynı sağlayıcının kardeş hesabına geçiş yapın.
 - **Bekleme süresi ve kota, PIN'i serbest bırakır.** Sabitlenmiş bağlantı soğurken, kota tükenirken veya bir kota politikası tarafından engellenirken, daha sonraki istekler, tıpkı sabitlenmemiş trafik gibi, sağlayıcının diğer bağlantılarına geri döner.
 - **Bilinmeyen veya devre dışı bırakılan kimlikler başarısız oluyor.** Sağlayıcının aktif havuzunda olmayan (silinmiş, devre dışı bırakılmış veya başka bir sağlayıcıya ait olan) bir kimlik uygun bir hesap bırakmaz, dolayısıyla istek sessizce başka bir yere yönlendirilmek yerine başarısız olur.
@@ -141,9 +145,13 @@ Kaynak: `src/sse/handlers/chat.ts` (başlık okuma), `src/sse/services/auth.ts` 
 
 > **Bırakılan istek alanları:** yukarı yöndeki bir 400/422 istek alanlarını reddettiğinde ve OmniRoute bunlar olmadan yeniden denediğinde, yanıt, bırakılan alan adlarıyla birlikte virgülle ayrılmış ve sıralanmış olarak `X-OmniRoute-Dropped-Fields` taşır (örneğin `seed, service_tier`; mesaj başına alanlar `messages.*.<name>` olarak okunur). Yalnızca adları listeler, asla değerleri listelemez ve hiçbir şey bırakılmadığında yoktur. Akışlı ve akışsız yanıtların her ikisi de bunu taşır.
 
-> **Maliyet telemetri başlıkları:** Akışsız başarı yanıtları aynı zamanda `X-OmniRoute-*` maliyet telemetri setini de taşır — `X-OmniRoute-Response-Cost` (USD, sabit 10 ondalık sayı; free/unpriced için `0.0000000000` ), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit` ve `X-OmniRoute-Fallback-Attempts` (yalnızca > 0 olduğunda), artı `X-OmniRoute-Request-Id` ve `X-OmniRoute-Version`. Bunlar sohbet tamamlamaları tarafından yayılır, `/v1/responses`, `/v1/messages`,** ve medya uç noktaları** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` ve `/v1/moderations` (her zaman `0` maliyeti). Medya maliyeti, fiyatlandırma mevcut olduğunda modaliteye göre (görüntü başına, saniye başına, karakter başına, arama birimi başına) hesaplanır, aksi takdirde `0` (açılma hatası).
+<!-- -->
 
-> **Önbellek isabetli maliyet semantiği:** anlamsal önbellek HIT (`X-OmniRoute-Cache-Hit: true`) herhangi bir yukarı akış çağrısı yapılmaz, bu nedenle `X-OmniRoute-Response-Cost` `0.0000000000` (** artan** isabeti sunmanın maliyeti). original/would-have-been maliyeti `X-OmniRoute-Cost-Saved` ayrı olarak raporlanır. Faturalandırma tüketicilerinin `X-OmniRoute-Response-Cost` toplaması gerekir (isabetlerin hiçbir maliyeti yoktur); önbellek analitiği `X-OmniRoute-Cost-Saved` toplayabilir.
+> **Maliyet telemetri başlıkları:** Akışsız başarı yanıtları aynı zamanda `X-OmniRoute-*` maliyet telemetri setini de taşır — `X-OmniRoute-Response-Cost` (USD, sabit 10 ondalık sayı; free/unpriced için `0.0000000000` ), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit` ve `X-OmniRoute-Fallback-Attempts` (yalnızca > 0 olduğunda), artı `X-OmniRoute-Request-Id` ve `X-OmniRoute-Version`. Bunlar sohbet tamamlamaları tarafından yayılır, `/v1/responses`, `/v1/messages`,** ve medya uç noktaları** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` ve `/v1/moderations` (her zaman `0` maliyeti). Medya maliyeti, fiyatlandırma mevcut olduğunda modaliteye göre (görüntü başına, saniye başına, karakter başına, arama birimi başına) hesaplanır, aksi takdirde `0` (açılma durumunda) hesaplanır.
+
+<!-- -->
+
+> **Önbellek isabetli maliyet semantiği:** anlamsal önbellek HIT (`X-OmniRoute-Cache-Hit: true`) herhangi bir yukarı akış çağrısı yapılmaz, bu nedenle `X-OmniRoute-Response-Cost` `0.0000000000` (** artımlı** isabeti sunmanın maliyeti). original/would-have-been maliyeti `X-OmniRoute-Cost-Saved` ayrı olarak raporlanır. Faturalandırma tüketicilerinin `X-OmniRoute-Response-Cost` toplaması gerekir (isabetlerin hiçbir maliyeti yoktur); önbellek analitiği `X-OmniRoute-Cost-Saved` toplayabilir.
 
 ## Özel Yönetilen Oturum Kiraları
 
@@ -726,7 +734,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Sağlayıcı düğümlerini yeniden sıralayın:** `POST /v1/rerank` ayrıca `<node-prefix>/<model>` olarak adreslenen OpenAI uyumlu sağlayıcı düğümlerine (oMLX, vLLM, Infinity, TEI bir ağ geçidinin arkasında,…) yönlendirir. Geri döngü düğümleri (`localhost`, `127.0.0.1`, `172.16.0.0/12`) ve `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` operatörün listelediği ana bilgisayar adları da her zaman uygundur (örneğin, `http://reranker:8080/v1` gibi bir Docker/Compose hizmet adı; bunlar doğrudan çağrılır, asla `HTTP(S)_PROXY` veya bir bağlantının sabitlenmiş proxy'si aracılığıyla çağrılmaz). Başka herhangi bir ana bilgisayardaki —, LAN kutusu veya Tailscale eş — düğümler, yalnızca operatör `RERANK_REMOTE_PROVIDER_NODES` özellik işaretini etkinleştirdiğinde uygundur** Ve** düğümün tabanı URL sağlayıcının giden URL politikasını (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`) geçirir. Bellek motorunun yeniden sıralama adımı bu rotayı geri döngü üzerinden çağırır, dolayısıyla Bellek ayarlarında `rerankProviderModel` de aynı kural yönetir.
 >
-> **Yerel sunucu şekilleri:** düğüm `<base>/v1/rerank` ve 404'te `<base>/rerank` (Sonsuz, TEI) çağrılır. Yukarı akış gövdesi hem Cohere/OpenAI yazımını (`documents`, `return_documents`) hem de TEI yazımını (`texts`, `return_text`) taşır ve yukarı akış yanıtı Cohere zarfına normalleştirilir: TEI çıplak `[{index, score, text}]`, ince ağ geçitlerinden `{results: [{index, score}]}` ve Voyage tarzı `{data: [...]}` tümü müşteriye `{results: [{index, relevance_score, document?}]}` olarak geri döner, puana göre sıralanır ve `top_n` ile sınırlanır.
+> **Yerel sunucu şekilleri:** düğüm `<base>/v1/rerank` ve 404'te `<base>/rerank` (Sonsuz, TEI) çağrılır. Yolu zaten `/rerank` veya `/reranks` ile biten bir URL tabanına olduğu gibi — adı verilir ve `/v1/rerank` buraya eklenirse 404'lerin iki katına çıkan bir yol (`…/v1/reranks/v1/rerank`) üretilir. Yukarı akış gövdesi hem Cohere/OpenAI yazımını (`documents`, `return_documents`) hem de TEI yazımını (`texts`, `return_text`) taşır ve yukarı akış yanıtı Cohere zarfına normalleştirilir: TEI çıplak `[{index, score, text}]`, ince ağ geçitlerinden `{results: [{index, score}]}` ve Voyage tarzı `{data: [...]}` tümü müşteriye `{results: [{index, relevance_score, document?}]}` olarak geri döner, puana göre sıralanır ve `top_n` ile sınırlanır.
+
+<!-- -->
 
 > **Sağlayıcı düğüm keşfi:** OpenAI uyumlu sağlayıcı düğümündeki modeller `GET /v1/models` düğüm öneki altında görünür. Hiçbir uç nokta meta verisi taşımayan satırlar (yerel `/v1/models` listeleri için tipiktir), düğümün `apiType` devralır; dolayısıyla, sohbeti varsayılan olarak ayarlamak yerine bir `embeddings` düğümünün modelleri `type: "embedding"` ve bir `rerank` düğümünün modelleri `type: "rerank"` ; senkronize edilmiş veya manuel olarak eklenen bir satırdaki açık bir `supportedEndpoints` hâlâ önceliklidir.
 
@@ -750,7 +760,7 @@ POST /v1/decisions {
 }
 ```
 
-`/v1/decisions` API anahtarının model izin verilenler listesi, `decisions` uç nokta kategorisi, bütçe ve bağlantı kapsamı herhangi bir kimlik bilgisi okunmadan önce kontrol edilir. Kimlik bilgisi, anahtarın kapsamı içinde saklanan `openai` bağlantısıdır (asla bir ortam anahtarı değildir); URL bağlantı tabanı yalnızca kimlik bilgileri, sorgu veya bu OmniRoute işaret etmeyen bir `http(s)` URL olduğunda dikkate alınır. Çağrı, `decision` otomatik yönlendirici ( [AUTO-COMBO](../routing/AUTO-COMBO.md) ) ile aynı korumalı aktarımdan ayrılır: sağlayıcı giden koruması, yeniden deneme yok, yönlendirme yok, 5 saniyelik zaman aşımı ve 64 KB yanıt sınırı (daha büyük bir yanıt 502'dir). İstek gövdeleri 4 MiB ile sınırlıdır. Her çağrı yeni bir `Idempotency-Key` gönderir. Hatalar yalnızca yukarı akış durumunu taşır; gövdesini, URL, anahtarı veya istemi asla taşımaz.
+`/v1/decisions` API anahtarının model izin verilenler listesi, `decisions` uç nokta kategorisi, bütçe ve bağlantı kapsamı herhangi bir kimlik bilgisi okunmadan önce kontrol edilir. Kimlik bilgisi, anahtarın kapsamı içinde saklanan `openai` bağlantısıdır (asla bir ortam anahtarı değildir); URL bağlantı tabanı yalnızca kimlik bilgileri, sorgu veya bu OmniRoute işaret etmeyen parça olmadan bir `http(s)` URL olduğunda dikkate alınır. Çağrı, `decision` otomatik yönlendirici ( [AUTO-COMBO](../routing/AUTO-COMBO.md) ) ile aynı korumalı aktarımdan ayrılır: sağlayıcı giden koruması, yeniden deneme yok, yönlendirme yok, 5 saniyelik zaman aşımı ve 64 KB yanıt sınırı (daha büyük bir yanıt 502'dir). İstek gövdeleri 4 MiB ile sınırlıdır. Her çağrı yeni bir `Idempotency-Key` gönderir. Hatalar yalnızca yukarı akış durumunu taşır; gövdesini, URL, anahtarı veya istemi asla taşımaz.
 
 ### Arka Plan ve Kalıcı Yanıtlar
 
@@ -1549,7 +1559,7 @@ Kanal modeli (4.0 GA kadar `latest` = v3, `next` = rc, `nightly` = `develop` yap
 
 ---
 
-## Ses Transkripsiyonu
+## Ses Transkripsiyon
 
 ```bash
 POST /v1/audio/transcriptions
@@ -1557,64 +1567,39 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Yapılandırılmış herhangi bir STT sağlayıcısını kullanarak ses dosyalarının transkripsiyonunu
-gerçekleştirin. İlk yol segmenti yerel sağlayıcıyı seçer (`openai/…`, `deepgram/…`). Başka
-bir tedarikçinin modelini yeniden dışa aktaran ağ geçitleri, nitelikli bir kimlik kullanır
-(`openrouter/deepgram/nova-3`).
+Yapılandırılmış herhangi bir STT sağlayıcısını kullanarak ses dosyalarını yazıya dökün. İlk yol bölümü yerel sağlayıcıyı seçer (`openai/…`, `deepgram/…`). Başka bir satıcının modelini yeniden dışarı aktaran ağ geçitleri, nitelikli bir kimlik (`openrouter/deepgram/nova-3`) kullanır.
 
-**Speech to Text** sekmesinde **Codex Transcribe (OAuth)** seçeneğini belirleyin veya
-`model=cx/transcribe` gönderin (`codex/transcribe` de çalışır). OmniRoute mevcut bir Codex
-OAuth bağlantısını yeniden kullanır ve kaydı ChatGPT'nin dahili transkripsiyon uç noktasına
-gönderir.
+Seçme**Codex Metne Dönüştür (OAuth)** içinde** Metne Konuşma** sekmesine tıklayın veya `model=cx/transcribe` gönderin (`codex/transcribe` de çalışır). OmniRoute mevcut bir Codex OAuth bağlantısını yeniden kullanır ve kaydı ChatGPT dahili transkripsiyon uç noktasına gönderir.
 
-> **Resmî olmayan uç nokta.** Bu, belgelenmiş bir OpenAI API'si değildir. Ses, OpenAI'ye
-> Codex OAuth hesabı üzerinden (bağlantının yapılandırılmış proxy'si aracılığıyla) gönderilir
-> ve uç nokta önceden bildirimde bulunulmaksızın değişebilir veya çalışmayı durdurabilir.
-> Bu özellik yalnızca model üzerinden etkinleştirilir: `cx/transcribe` hiçbir zaman otomatik
-> olarak seçilmez. Bunu yalnızca OpenAI'ye göndermeye yetkiniz olan sesler için kullanın.
+> **Resmi olmayan son nokta.** Bu belgelenmiş bir OpenAI API değil. Ses, Codex OAuth hesabı altında (bağlantının yapılandırılmış proxy'si aracılığıyla) OpenAI gönderilir ve uç nokta, bildirimde bulunmaksızın değişebilir veya çalışmayı durdurabilir. Yalnızca modele göre tercih edilebilir: `cx/transcribe` hiçbir zaman otomatik olarak seçilmez. Bunu yalnızca OpenAI göndermeye yetkili olduğunuz ses için kullanın.
 
-Bu model, 25 MiB ve 120 saniyeye kadar bir multipart `file` kabul eder. İsteğe bağlı
-`response_format`, `json` (varsayılan, `text` alanıyla birlikte) veya `text` olabilir.
-Dil, istemler, zaman damgaları ve altyazı biçimleri desteklenmez. FFmpeg, sesi yerel olarak
-mono 16 kHz PCM16 WAV'a dönüştürür. FFmpeg `PATH` üzerinde bulunmalıdır: varsayılan Docker
-imajı bunu içermez; bu nedenle `--build-arg OMNIROUTE_INSTALL_FFMPEG=1` ile derleyin.
-FFmpeg olmadan istek 503 hatasıyla başarısız olur.
+Bu model, 25 MiB ve 120 saniyeye kadar çok parçalı `file` kabul eder. İsteğe bağlı `response_format` `json` (varsayılan, `text` alanıyla birlikte) veya `text`. Dil, istemler, zaman damgaları ve altyazı biçimleri desteklenmez. FFmpeg sesi yerel olarak mono 16 kHz PCM16 WAV dönüştürür. FFmpeg `PATH` üzerinde olmalıdır: varsayılan Docker görüntüsü onu içermez, bu nedenle `--build-arg OMNIROUTE_INSTALL_FFMPEG=1` ile oluşturun. FFmpeg olmadan istek 503 ile başarısız olur.
 
-**İstek:**
+**Rica etmek:**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
-**Yanıt:**
+**Cevap:**
 
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Örnek model kimlikleri:** `openai/whisper-1` (OpenAI anahtarı gerektirir),
-`openrouter/deepgram/nova-3` (OpenRouter anahtarı gerektirir),
-`deepgram/nova-3` (yerel Deepgram anahtarı gerektirir). Salt
-`deepgram/nova-3` isteği **OpenRouter kullanmaz**.
+**Örnek model kimlikleri:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Önek sağlayıcıyı seçer. Bu sağlayıcının anahtarı olmadığında, istek aynı modeli listeleyen ve API anahtarınızın engellemediği ilk bağlı sağlayıcıya gider, dolayısıyla yalnızca OpenRouter bir anahtar varsa `deepgram/nova-3` OpenRouter geçer. Özel bir sağlayıcının sesi o sağlayıcıda kalır.
 
-**Desteklenen biçimler:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
+**Desteklenen formatlar:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** Gemini Live
-WebSocket'i üzerinden dosya modunda transkripsiyon (Gemini API anahtarı gerektirir). Yükleme,
-`ffmpeg` ile 16 kHz mono PCM'e dönüştürülür (`PATH` üzerinde bulunmalıdır; dosya zaten 16 kHz
-mono PCM WAV değilse), oturuma aktarılır ve sonlandırılmış metin `{ "text": "..." }` olarak
-döndürülür. İsteğe bağlı `language` ve `prompt` form alanları iletilir. Sınırlar: 25 MiB
-üzerindeki yüklemeler veya kodu çözülen sesin 10 dakikadan uzun olması durumunda `413` yanıtı
-verilir; 60 saniyeden uzun süren bir dönüştürme sonlandırılır ve `504` yanıtı verilir. API
-anahtarı yalnızca `x-goog-api-key` başlığında gönderilir, WebSocket URL'sinde gönderilmez.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** `json` biçimini `gpt-transcribe` ile kullanın. Tekrarlanan `languages[]` ve `keywords[]` form alanlarını alır; tek bir `language` `languages[]` olarak iletilir. Zaman damgaları için `verbose_json`, `srt` veya `vtt`, OpenAI 2027-02-26'da `/v1/audio/translations` ile birlikte kapanacağı `whisper-1` kullanın.
+
+**Gemini Canlı (`gemini/gemini-3.5-transcribe-live`):** Gemini Live WebSocket üzerinden dosya modunda transkripsiyon (bir Gemini API anahtarı gerektirir). Yükleme, `ffmpeg` ile 16 kHz mono PCM dönüştürülür (dosya zaten 16 kHz mono PCM WAV olmadığı sürece `PATH` üzerinde olmalıdır), oturuma aktarılır ve sonlandırılmış metin `{ "text": "..." }` olarak döndürülür. İsteğe bağlı `language` ve `prompt` form alanları iletilir. Sınırlar: 25 MiB üzerindeki yüklemeler veya 10 dakikadan uzun süren kodu çözülmüş ses `413` yanıtı; 60 saniyeden uzun süren bir dönüşüm sonlandırılır ve `504` yanıtını verir. API anahtarı yalnızca `x-goog-api-key` başlığında gönderilir, asla WebSocket URL dosyasında gönderilmez.
 
 ---
 
@@ -1715,6 +1700,8 @@ Content-Type: application/json
 ```
 
 > **Şema notları** (`setBudgetSchema`): `apiKeyId` gereklidir; `dailyLimitUsd`, `weeklyLimitUsd` veya `monthlyLimitUsd` en az biri sıfırdan büyük olmalıdır. İsteğe bağlı alanlar: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Eski `{keyId, limit, period}` şekli `400 Bad Request` değerini döndürür.
+
+<!-- -->
 
 > Sıfırın üzerindeki her sınır, kendi dönemi boyunca uygulanır (gün, Pazartesi'den başlayan hafta, takvim ayı; UTC, `resetTime` ile kaydırılır). `resetInterval` özetin ve uyarı raporunun geçerli olduğu dönemi seçer. En üstte hâlâ eski bir kural geçerlidir: `resetInterval` `weekly` veya `monthly` olduğunda ve bu dönemin sınırı sıfır olduğunda, `dailyLimitUsd` ayrıca tüm dönemin harcamasına göre kontrol edilir. Reddedilen bir isteğin `Retry-After`, onu reddeden sınırın sıfırlanmasıdır; birkaçı bunu yaptığında, en sonuncusu.
 
@@ -2241,36 +2228,38 @@ Anlamsal önbelleği ve akıl yürütme önbelleğini yönetin.
 
 Kalıcı belleği yönetin (FTS5 + vektör yerleştirmeleri).
 
-| Method | Path               | Description                                                                 |
-| ------ | ------------------ | --------------------------------------------------------------------------- |
-| GET    | `/api/memory`      | Bellek girişlerini listele (kapsam, tür ve arama sorgusuna göre filtrele)   |
-| POST   | `/api/memory`      | Yeni bir bellek girişi oluştur — gövde: `{scope, type, content, metadata?}` |
-| GET    | `/api/memory/[id]` | Belirli bir bellek girişini al                                              |
-| PUT    | `/api/memory/[id]` | Bir bellek girişini güncelle                                                |
-| DELETE | `/api/memory/[id]` | Bir bellek girişini sil                                                     |
-| GET    | `/api/memory?q=`   | Bellekte ara (FTS5 + vektör) — istatistikler aynı yanıtın içinde yer alır   |
+| Yöntem | Yol                | Tanım                                                                           |
+| ------ | ------------------ | ------------------------------------------------------------------------------- |
+| GET    | `/api/memory`      | Bellek girişlerini listeleyin (kapsama, türe, arama sorgusuna göre filtreleyin) |
+| POST   | `/api/memory`      | Yeni bir bellek girişi — gövdesi oluşturun: `{scope, type, content, metadata?}` |
+| GET    | `/api/memory/[id]` | Belirli bir hafıza girişi alın                                                  |
+| PUT    | `/api/memory/[id]` | Bellek girişini güncelleme                                                      |
+| DELETE | `/api/memory/[id]` | Bir hafıza girişini silme                                                       |
+| GET    | `/api/memory?q=`   | Arama belleği (FTS5 + vektörü) — istatistikleri aynı yanıta dahil edilir        |
 
-**Kimlik doğrulama:** Yönetim oturumu veya yönetim kapsamlı API anahtarı gerektirir.
+**Yetki:** Yönetim oturumu veya yönetim kapsamlı API anahtarı gerektirir.
 
 ---
 
-## Webhook'lar
+<a id="webhooks-1"></a>
 
-Olaylar için webhook aboneliklerini yönetin.
+## Webhook abonelikleri ve teslimatları
 
-| Method | Path                            | Description                                                                |
+Etkinlikler için webhook aboneliklerini yönetin.
+
+| Yöntem | Yol                             | Tanım                                                                      |
 | ------ | ------------------------------- | -------------------------------------------------------------------------- |
 | GET    | `/api/webhooks`                 | Tüm webhook aboneliklerini listele                                         |
-| POST   | `/api/webhooks`                 | Bir webhook aboneliği oluştur — gövde: `{url, events[], secret?, active?}` |
-| GET    | `/api/webhooks/[id]`            | Belirli bir webhook aboneliğini al                                         |
-| PUT    | `/api/webhooks/[id]`            | Bir webhook aboneliğini güncelle                                           |
-| DELETE | `/api/webhooks/[id]`            | Bir webhook aboneliğini sil                                                |
-| GET    | `/api/webhooks/[id]/deliveries` | Bir webhook için teslimat geçmişini listele (başarı/başarısızlık günlüğü)  |
-| POST   | `/api/webhooks/[id]/test`       | Bir webhook'a test olayı gönder                                            |
+| POST   | `/api/webhooks`                 | Webhook aboneliği — gövdesi oluşturun: `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | Belirli bir webhook aboneliği edinin                                       |
+| PUT    | `/api/webhooks/[id]`            | Webhook aboneliğini güncelleme                                             |
+| DELETE | `/api/webhooks/[id]`            | Webhook aboneliğini silme                                                  |
+| GET    | `/api/webhooks/[id]/deliveries` | Bir webhook'un dağıtım geçmişini listeleme (success/failure günlüğü)       |
+| POST   | `/api/webhooks/[id]/test`       | Webhook'a test etkinliği gönderme                                          |
 
-**Kimlik doğrulama:** Yönetim oturumu gerektirir.
+**Yetki:** Yönetim oturumu gerektirir.
 
-Tam olay türleri için [Webhooks Framework](../frameworks/WEBHOOKS.md) bölümüne bakın.
+Tüm olay türleri için [Webhook Çerçevesine](../frameworks/WEBHOOKS.md) bakın.
 
 ---
 

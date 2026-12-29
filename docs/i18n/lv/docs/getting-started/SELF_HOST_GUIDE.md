@@ -6,11 +6,13 @@
 
 > **TL;DR** — trīs komandas, viens vietējais galapunkts, nulle ikmēneša maksas. Nav SaaS norēķinu, nav vairāku nomnieku izolācijas, nav mitinātas tūlītējas apstrādes lēciena. Jūsu uzvednes tiek nosūtītas tieši jūsu izvēlētajam pakalpojumu sniedzējam.
 
+<!-- -->
+
 > **Piezīme par versiju:** šī plūsma attiecas no** v3.8.51** ieslēgts. Divi tā izmantotie faili (`docker-compose.selfhost.yml` un `.env.selfhost.example`) nav versijā 3.8.50 vai kādā agrākā tagā. Versijā 3.8.50 izmantojiet viena konteinera [`docker run` plūsmu Docker rokasgrāmatā](../guides/DOCKER_GUIDE.md#quick-run).
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env      # then edit the 2 lines marked "EDIT ME"
@@ -47,11 +49,11 @@ Nav nepieciešams veidošanas rīkķēdes, nav mezgla, nav nepieciešams git klo
 
 ## 1. darbība — konfigurēšana (1 min)
 
-Lejupielādējiet divus pašmitinātos failus tukšā direktorijā, kas ir piespraustas izlaišanas tagam, un izveidojiet savu `.env` no veidnes:
+Lejupielādējiet divus pašresursdatora failus tukšā direktorijā un izveidojiet savu `.env` no veidnes. `main` filiālei ir jaunākais laidiens:
 
 ```bash
 mkdir omniroute && cd omniroute
-BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/v3.8.56
+BASE=https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main
 curl -fsSLO "$BASE/docker-compose.selfhost.yml"
 curl -fsSLO "$BASE/.env.selfhost.example"
 cp .env.selfhost.example .env
@@ -84,7 +86,7 @@ Pārējiem mainīgajiem (`DASHBOARD_PORT`, `API_PORT`, `LIVE_WS_PORT`, `OMNIROUT
 docker compose -f docker-compose.selfhost.yml up -d
 ```
 
-Izvelk `cheaperinference/omniroute:latest` (vairāku loku AMD64 + ARM64, ~ 530 MB saspiests) un `redis:8.8.5-alpine`, palaiž abus un gaida, līdz Redis būs veselīgs, pirms lietotne tiek palaists.
+Izvelk `cheaperinference/omniroute:latest` (vairāku loku AMD64 + ARM64, ~ 530 MB saspiests) un `redis:8.8.6-alpine`, palaiž abus un gaida, līdz Redis būs veselīgs, pirms lietotne tiek palaists.
 
 ### 3. darbība: — Verify (30 s)
 
@@ -182,17 +184,23 @@ TLS /domēnam palaidiet Caddy vai Traefik priekšā un atstājiet `APP_BIND_HOST
 
 ## Dati, dublējumkopijas un atiestatīšana
 
-- **Datu rež** : `./data` (piestiprināts pie `/app/data`). Šeit atrodas visas SQLite DBs, migrācijas, audita pēdas un šifrētās nodrošinātāja atslēgas.
+- **Datu rež** : `./data` (piestiprināts pie `/app/data`). Šeit atrodas visas SQLite DBs, migrācijas, audita liecības un šifrētās nodrošinātāja atslēgas.
 - **Dublējumkopijas** : SQLite automātiskā dublēšana ir ieslēgta pēc noklusējuma (`DISABLE_SQLITE_AUTO_BACKUP` ir atiestatīts, → ir iespējots). Manuālam momentuzņēmumam:
+
   ```bash
   ./bin/snapshot-data.sh
   ```
+
   Atjaunot ar `./bin/restore-data.sh`.
+
 - **Atiestatiet informācijas paneļa paroli** :
+
   ```bash
   docker exec -it omniroute node bin/reset-password.mjs
   ```
+
 - **Atiestatīt politikas** (routing/failover/quota uz rūpnīcas noklusējuma iestatījumiem):
+
   ```bash
   docker exec -it omniroute node bin/restore-policies.sh
   ```
@@ -204,7 +212,7 @@ TLS /domēnam palaidiet Caddy vai Traefik priekšā un atstājiet `APP_BIND_HOST
 <details>
 <summary><code>cp: cannot stat '.env.selfhost.example': No such file or directory</code></summary>
 
-Pašuzņēmēja faili neatrodas jūsu pašreizējā direktorijā. Vispirms lejupielādējiet tos (skatiet [1. darbību](#step-1--configure-1-min) ); tie tiek piegādāti, sākot no v3.8.51, tāpēc ar tagu piespraustais URLs nepastāv versijai 3.8.50 vai vecākai versijai. V3.8.50 izmantojiet [`docker run` plūsmu](../guides/DOCKER_GUIDE.md#quick-run).
+Pašuzņēmēja faili neatrodas jūsu pašreizējā direktorijā. Vispirms lejupielādējiet tos (skatiet [1. darbību](#step-1--configure-1-min) ). Tie ir paredzēti v3.8.51 un jaunākām versijām. V3.8.50 izmantojiet [`docker run` plūsmu](../guides/DOCKER_GUIDE.md#quick-run).
 </details>
 
 <details>

@@ -265,15 +265,15 @@ eng noqulay paytda namoyon bo‘ladi.
 
 ---
 
-## Manbalar (sohadagi eng yaxshi amaliyotlar)
+## Manbalar (sanoatning eng yaxshi amaliyotlari)
 
-- OWASP DevSecOps yetuklik modeli (DSOMM) — https://dsomm.owasp.org/about
-- OpenSSF Scorecard / SLSA — https://openssf.org · https://slsa.dev
-- SonarQube «Kod yozish jarayonida toza saqlash» — https://docs.sonarsource.com/sonarqube-server/latest/user-guide/clean-as-you-code
-- Sifat xrapoviklari (LeadDev) — https://leaddev.com/software-quality/introducing-quality-ratchets-tool-managing-complex-systems
-- Xrapovik mexanizmi yordamida kodni uzluksiz takomillashtirish (Greiner) — https://robertgreiner.com/continuous-code-improvement-using-ratcheting/
-- DORA 2024 DevOps holati — https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report
-- Mutatsion testlashning eng yaxshi amaliyotlari (Stryker) — https://stryker-mutator.io
-- Qamrov anti-pattern sifatida (Goodhart) — https://www.industriallogic.com/blog/code-coverage-complications/
-- LLM ilovalari uchun OWASP Top 10 (2025) — https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- Shartnoma testlari (oasdiff/schemathesis) — https://www.oasdiff.com · https://schemathesis.readthedocs.io
+- OWASP DevSecOps Yetuklik modeli (DSOMM) — <https://dsomm.owasp.org/about>
+- OpenSSF Scorecard / SLSA — <https://openssf.org> · <https://slsa.dev>
+- SonarQube "Kodlaganingizdek tozalang" — <https://docs.sonarsource.com/sonarqube-server/latest/user-guide/clean-as-you-code>
+- Sifatli Ratchets (LeadDev) — <https://leaddev.com/software-quality/introducing-quality-ratchets-tool-managing-complex-systems>
+- Ratcheting (Greiner) yordamida kodni uzluksiz takomillashtirish — <https://robertgreiner.com/continuous-code-improvement-using-ratcheting/>
+- DORA 2024 DevOps holati — <https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report>
+- Mutatsiyani tekshirishning eng yaxshi amaliyotlari (Stryker) — <https://stryker-mutator.io>
+- Anti-naqsh sifatida qamrov (Goodhart) — <https://www.industriallogic.com/blog/code-coverage-complications/>
+- OWASP LLM ilovalari uchun eng yaxshi 10 tasi (2025) — <https://owasp.org/www-project-top-10-for-large-language-model-applications/>
+- Shartnoma testi (oasdiff/schemathesis) — <https://www.oasdiff.com> · <https://schemathesis.readthedocs.io>

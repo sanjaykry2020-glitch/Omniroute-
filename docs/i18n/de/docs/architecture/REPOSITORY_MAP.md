@@ -75,7 +75,7 @@ Alle verfolgten Dateien im Repository-Stamm (`git ls-files | grep -v /`), gruppi
 | Datei       | Zweck                                                                                                |
 | ----------- | ---------------------------------------------------------------------------------------------------- |
 | `AGENTS.md` | Eine einzige Quelle der Wahrheit für jeden AI Assistenten: Konventionen, Quality Gates, harte Regeln |
-| `CLAUDE.md` | Claude-Code-spezifische Deltas; importiert `AGENTS.md`                                               |
+| `CLAUDE.md` | Claude Codespezifische Deltas; importiert `AGENTS.md`                                                |
 | `GEMINI.md` | Zwillingsspezifische Deltas; zeigt zurück auf `AGENTS.md`                                            |
 
 Neben dem Code, den sie beschreiben, gibt es auch verschachtelte Anleitungen: `open-sse/services/AGENTS.md` und `src/lib/db/AGENTS.md`.
@@ -116,7 +116,7 @@ Neben dem Code, den sie beschreiben, gibt es auch verschachtelte Anleitungen: `o
 | `eslint.complexity.config.mjs`            | Eigenständige Konfiguration mit nur Kern `complexity` + `max-lines-per-function` (wird von Tests verwendet)                          |
 | `prettier.config.mjs` / `.prettierignore` | Prettier -Regeln und Ausschlüsse                                                                                                     |
 | `.editorconfig`                           | Editor-Standardeinstellungen (Einrückung um zwei Leerzeichen)                                                                        |
-| `.markdownlint.json`                      | Beratender Markdown-Lint (`npm run lint:md`)                                                                                         |
+| `.markdownlint.json`                      | Hinweis: Markdown-Lint (`npm run lint:md`), Dateien werden in `.markdownlint-cli2.jsonc` übersprungen                                |
 | `.vale.ini`                               | Beratender Prosa-Lint (`npm run lint:prose`), Vokabular in `.vale/`                                                                  |
 
 ### Tests, Bewertung und Abdeckung
@@ -241,7 +241,7 @@ Ungefähr 90 Unterordner plus ungefähr 90 Module der obersten Ebene. Hauptgrupp
 | Agentenfunktionen              | `a2a/`, `acp/`, `cloudAgent/`, `memory/`, `skills/`, `agentSkills/`                                                 | [AGENT_PROTOCOLS_GUIDE.md](../frameworks/AGENT_PROTOCOLS_GUIDE.md), [MEMORY.md](../frameworks/MEMORY.md), [SKILLS.md](../frameworks/SKILLS.md) |
 | Plugins und Dienste            | `plugins/`, `services/` (Installateure und Supervisor für eingebettete Dienste)                                     | [PLUGINS.md](../frameworks/PLUGINS.md), [EMBEDDED-SERVICES.md](../frameworks/EMBEDDED-SERVICES.md)                                             |
 | Routing und Belastbarkeit      | `combos/`, `routing/`, `resilience/`, `reasoningRouting/`, `promptCache/`                                           | [RESILIENCE_GUIDE.md](RESILIENCE_GUIDE.md)                                                                                                     |
-| Proxys und Netzwerke           | `proxyHealth/`, `proxySubscription/`, `proxyRelay/`, `proxyEvents/`, Tunnelmodule                                   | [PROXY_GUIDE.md](../ops/PROXY_GUIDE.md), [TUNNELS_GUIDE.md](../ops/TUNNELS_GUIDE.md)                                                           |
+| Proxys und Vernetzung          | `proxyHealth/`, `proxySubscription/`, `proxyRelay/`, `proxyEvents/`, Tunnelmodule                                   | [PROXY_GUIDE.md](../ops/PROXY_GUIDE.md), [TUNNELS_GUIDE.md](../ops/TUNNELS_GUIDE.md)                                                           |
 | Jobs und Terminplanung         | `jobs/`, `jobRegistry/`, `warmupScheduler/`                                                                         |                                                                                                                                                |
 | Beobachtbarkeit und Export     | `monitoring/`, `logExport/`, `webhooks/`, `audit/`, `events/`                                                       | [LOG-EXPORT.md](../frameworks/LOG-EXPORT.md), [WEBHOOKS.md](../frameworks/WEBHOOKS.md)                                                         |
 | CLI und IDE Integration        | `cliTools/`, `cli-helper/`, `vscode/`, `inspector/`, `versionManager/`                                              | [CLI-TOOLS.md](../reference/CLI-TOOLS.md), [VSCODE-COPILOT.md](../guides/VSCODE-COPILOT.md)                                                    |
@@ -250,15 +250,15 @@ Ungefähr 90 Unterordner plus ungefähr 90 Module der obersten Ebene. Hauptgrupp
 
 Wissenswerte Top-Level-Module:
 
-| Datei                                                          | Zweck                                                                          |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `cacheLayer.ts`, `idempotencyLayer.ts`, `semanticCache.ts`     | Antwort-Caching und Idempotenz                                                 |
-| `webhookDispatcher.ts`                                         | HMAC-signierte Webhook-Zustellung                                              |
-| `cloudflaredTunnel.ts`, `ngrokTunnel.ts`, `tailscaleTunnel.ts` | Tunnelmanager                                                                  |
-| `tokenHealthCheck*.ts`, `tokenRefreshCircuit.ts`               | Hintergrundüberprüfungen der Anmeldeinformationen und Aktualisierungsschaltung |
-| `streamingPiiTransform.ts`, `streamingCredentialTransform.ts`  | Desinfektionsmittel für Streaming-Antworten                                    |
-| `gracefulShutdown.ts`, `serverLifecycle.ts`                    | Prozesslebenszyklus                                                            |
-| `*.stub.ts`                                                    | Build-Profil-Stubs, die von Aliasen in `next.config.mjs` eingefügt wurden      |
+| Datei                                                          | Zweck                                                                                     |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `cacheLayer.ts`, `idempotencyLayer.ts`, `semanticCache.ts`     | Antwort-Caching und Idempotenz                                                            |
+| `webhookDispatcher.ts`                                         | HMAC-signierte Webhook-Zustellung                                                         |
+| `cloudflaredTunnel.ts`, `ngrokTunnel.ts`, `tailscaleTunnel.ts` | Tunnelmanager                                                                             |
+| `tokenHealthCheck*.ts`, `tokenRefreshCircuit.ts`               | Integritätsprüfungen der Anmeldeinformationen im Hintergrund und Aktualisierungsschaltung |
+| `streamingPiiTransform.ts`, `streamingCredentialTransform.ts`  | Desinfektionsmittel für Streaming-Antworten                                               |
+| `gracefulShutdown.ts`, `serverLifecycle.ts`                    | Prozesslebenszyklus                                                                       |
+| `*.stub.ts`                                                    | Build-Profil-Stubs, die von Aliasen in `next.config.mjs` eingefügt wurden                 |
 
 ### `src/lib/db/` — Datenbank
 
@@ -286,7 +286,7 @@ Wissenswerte Top-Level-Module:
 | `shared/constants/`                                            | Anbieterkatalog (`providers.ts`), Routing-Strategien, CLI Tools, Icon Map, Upstream-Header-Denylist, …                                                      |
 | `shared/validation/`                                           | Zod -Schemas und Validierungshelfer                                                                                                                         |
 | `shared/utils/`                                                | Leistungsschalter, API-Schlüsselauthentifizierung, Abruf-Timeouts, Feature-Flags, …                                                                         |
-| `shared/middleware/`, `network/`, `services/`, `hooks/`        | Chat-Zugangs-Middleware, Netzwerk-Helfer, Client-Services, React Hooks                                                                                      |
+| `shared/middleware/`, `network/`, `services/`, `hooks/`        | Chat-Zugangs-Middleware, Netzwerk-Helfer, Client-Dienste, React -Hooks                                                                                      |
 
 ---
 

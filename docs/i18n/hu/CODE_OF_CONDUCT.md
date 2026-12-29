@@ -44,11 +44,11 @@ képviselőként való fellépés online vagy személyes eseményen.
 
 ## Végrehajtás
 
-A sértő, zaklató vagy más módon elfogadhatatlan viselkedés eseteit jelentheti a végrehajtásért felelős közösség vezetőinek úgy, hogy privát biztonsági tájékoztatót nyitnak meg a következő címen:
+A sértő, zaklató vagy más módon elfogadhatatlan viselkedés eseteit jelentheti a végrehajtásért felelős közösség vezetőinek úgy, hogy megnyit egy privát biztonsági tájékoztatót a következő címen:
 <https://github.com/cheaper-inference/OmniRoute/security/advisories/new>
-vagy a karbantartó e-mailben a diegosouza.pw@outlook.com címen. A biztonsági szempontból érzékeny eseményekről lásd: [`SECURITY.md`](SECURITY.md). Minden panaszt azonnal és tisztességesen megvizsgálunk és kivizsgálunk.
+vagy e-mailben a karbantartónak <diegosouza.pw@outlook.com> címen. A biztonsági szempontból érzékeny eseményekről lásd: [`SECURITY.md`](SECURITY.md). Minden panaszt azonnal és tisztességesen megvizsgálunk és kivizsgálunk.
 
-Minden közösségi vezető köteles tiszteletben tartani a bejelentő magánéletét és biztonságát.
+Valamennyi közösségi vezető köteles tiszteletben tartani az események bejelentőjének magánéletét és biztonságát.
 
 ## Érvényesítési irányelvek
 
@@ -78,17 +78,15 @@ A közösség vezetői az alábbi, közösségre gyakorolt hatásokra vonatkozó
 
 **Következmény**: Végleges kitiltás a közösségen belüli mindenfajta nyilvános interakcióból.
 
-## Attribution
+## Attribútum
 
-This Code of Conduct is adapted from the [Contributor Covenant][homepage],
-version 2.0, available at
-https://www.contributor-covenant.org/version/2/0/code_of_conduct.html.
+Ez a magatartási kódex a [Contributor Covenant][homepage] 2.1-es verziójából származik, amely a következő címen érhető el
+<https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
 
-Community Impact Guidelines were inspired by [Mozilla's code of conduct
-enforcement ladder](https://github.com/mozilla/diversity).
+A közösségi hatásokra vonatkozó irányelveket [a Mozilla magatartási kódexének végrehajtási létrája](https://github.com/mozilla/diversity) ihlette.
 
-[homepage]: https://www.contributor-covenant.org
+[honlap]: https://www.contributor-covenant.org
 
-For answers to common questions about this code of conduct, see the FAQ at
-https://www.contributor-covenant.org/faq. Translations are available at
-https://www.contributor-covenant.org/translations.
+A magatartási kódexre vonatkozó gyakori kérdésekre a FAQ címen talál választ
+<https://www.contributor-covenant.org/faq>. A fordítások a címen érhetők el
+<https://www.contributor-covenant.org/translations>.

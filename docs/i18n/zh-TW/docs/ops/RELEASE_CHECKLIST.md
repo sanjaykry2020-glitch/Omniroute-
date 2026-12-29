@@ -99,7 +99,7 @@ quality-gate、quality-extended），並保留快速且高訊號的閘門：建�
 
 ### 預發布
 
-- [ ] 所有針對此版本的PRs都合併到`release/vX.Y.0`
+- [ ] 所有針對此版本的PRs均合併到`release/vX.Y.0`
 - [ ] 此版本的所有開放Linear/issue項目均已關閉或推送至下一個里程碑
 - [ ] `release/vX.Y.0`分支上的CI綠色
 - [ ] 程式碼中沒有`TODO(release)`標記： `grep -r "TODO(release)" src/ open-sse/`
@@ -175,7 +175,7 @@ Husky hooks 存在於`.husky/`中並在 git 操作上自動運行。
 
 ### 國際化
 
-- [ ] `npm run i18n:check`退出 0 —翻譯狀態（`.i18n-state.json`），與來源文件同步（嚴格模式下沒有漂移來源；警告模式建議對於最後一刻的文件修飾是可以接受的，但在標記之前應該為 0）
+- [ ] `npm run i18n:check`退出 0 —翻譯狀態 (`.i18n-state.json`) 與來源文件同步（嚴格模式下沒有漂移來源；警告模式建議對於最後一刻的文件修飾是可以接受的，但在標記之前應該為 0）
 - [ ] `npm run i18n:check-ui-coverage`在每個UI區域設定等於或高於 80% 覆蓋下限時退出 0 —
 - [ ] `npm run i18n:sync-ui:dry`在所有 66 個目標語言環境中報告 0 個缺失鍵（除`en`來源之外的每個語言環境）
 - [ ] 如果來源英文文件發生更改，請在標記之前執行`npm run i18n:run` （需要`.env`中的`OMNIROUTE_TRANSLATION_API_KEY` ）
@@ -251,6 +251,7 @@ NOT執行`npm run build` ，然後執行一個單獨的`npm run build:cli`來部
   - 開啟GitHub Release 並包含變更日誌正文
   - 附加Electron安裝程式（如果已建置）
 - [ ] 或手動：
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

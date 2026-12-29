@@ -45,12 +45,12 @@ Ezek a szolgáltatók regisztrációs támogatásokat vagy promóciós jóváír
 
 Ezek a szolgáltatók rendelkeznek** ingyenes szintek** meghatározott korlátokkal:
 
-| Szolgáltató                      | Ingyenes Limit                                                                                     | Modellek                             | Legjobb For |
-| -------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------ | ----------- |
+| Szolgáltató                      | Ingyenes Limit                                                                                     | Legjobb For                          |
+| -------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------ |
 | **GitHub modellek**              | Az auditált megosztott pool becslések szerint ~ 18M tokens/month                                   | Széles körű modellértékelés          |
 | **Átölelő Arc**                  | Kis ismétlődő havi medence                                                                         | Kísérletek és modellválaszték        |
 | **OpenRouter ingyenes modellek** | Megosztott kérésre korlátozott medence; opcionális egyszeri feltöltés növeli az ismétlődő pótlékot | Széles tartalék katalógus            |
-| **AI Horde**                     | Kulcs nélküli közösségi kapacitás; elérhetősége változó                                            | Opportunista elosztott következtetés |
+| **AI Horda**                     | Kulcs nélküli közösségi kapacitás; elérhetősége változó                                            | Opportunista elosztott következtetés |
 
 ---
 
