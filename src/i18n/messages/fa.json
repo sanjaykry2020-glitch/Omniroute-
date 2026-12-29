@@ -369,6 +369,8 @@
     "skipToContent": "پرش به محتوا",
     "maintenanceServerIssues": "سرور با مشکل مواجه است. ممکن است برخی قابلیتها در دسترس نباشند.",
     "maintenanceServerUnreachable": "سرور در دسترس نیست. در حال اتصال مجدد...",
+    "sessionEnded": "جلسه شما به پایان رسیده است. هر چیزی را که ذخیره نکرده اید کپی کنید، سپس دوباره وارد شوید.",
+    "signInAgain": "دوباره وارد شوید",
     "accept": "پذیرش",
     "accountId": "شناسه حساب",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "سختگیرانه",
     "queryPlaceholder": "عبارت جستجو را وارد کنید...",
     "providerAuto": "خودکار (ارزانترین)",
+    "comboOption": "ترکیب: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "اخبار",
     "optionAny": "هرکدام",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — ناوگان خودمیزبان از عامل‌های کدنویسی؛ یک پروفایل احراز هویت همه را به OmniRoute هدایت می‌کند",
       "whycodes": "عامل خودکار CLI ‏WhyCodes با URL پایه سازگار با OpenAI",
       "mistral-vibe": "Mistral Vibe CLI و نماینده کدنویسی vibe-acp ارائه دهنده سفارشی — از طریق ~/.vibe/config.toml",
-      "zed": "ویرایشگر کد Zed — عامل داخلی از طریق ارائه‌دهنده سازگار با OpenAI"
+      "zed": "ویرایشگر کد Zed — عامل داخلی از طریق ارائه‌دهنده سازگار با OpenAI",
+      "atomcode": "عامل کدگذاری ترمینال AtomCode با ارائه دهنده سازگار با OpenAI در config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro به حساب Amazon نیاز دارد."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "نصب کنید",
+            "desc": "npm نصب -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "پایه URL"
+          },
+          "3": {
+            "title": "کلید API"
+          },
+          "4": {
+            "title": "مدل را انتخاب کنید"
+          },
+          "5": {
+            "title": "ارائه دهنده را اضافه کنید",
+            "desc": "بلوک زیر را به config.toml اضافه کنید. اگر فایل قبلاً یک حساب omniroute دارد، آن ورودی را به جای آن ویرایش کنید: TOML یک جدول را دو بار مجاز نمیکند."
+          },
+          "6": {
+            "title": "آن را به مدل پیش فرض تبدیل کنید"
+          }
+        },
+        "notes": {
+          "0": "AtomCode می خواند ~/.atomcode/config.toml، یا $ATOMCODE_HOME/config.toml زمانی که آن متغیر تنظیم شده است. برای مدل دیگر، یک [مدل دیگر] اضافه کنید.* ] جدول با همان حساب. AtomCode یک پنجره زمینه 128000 توکن را فرض می کند. هنگامی که جدول شما متفاوت است، context_window را در جدول مدل تنظیم کنید."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "جستجوی مدل جهانی (ترکیب سفارشی)",
     "builderGlobalSearchPlaceholder": "مدل‌ها را در تمام ارائه‌دهندگان جستجو کنید (به عنوان مثال opus، sonnet، deepseek، kimi، qwen)...",
     "builderGlobalAddAll": "همه را اضافه کن",
+    "builderGlobalAddSelected": "افزودن انتخاب شده ({count})",
+    "builderGlobalClearSelection": "پاک کردن انتخاب",
+    "builderGlobalHiddenSelections": "{count} خارج از این نتایج انتخاب شد",
+    "builderGlobalSelectModel": "{model} از {provider} انتخاب کنید",
     "builderGlobalShortcuts": "میانبرها:",
     "builderGlobalNoResults": "مدلی برای \"{query}\" پیدا نشد.",
     "builderGlobalProviderLabel": "ارائه‌دهنده:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "متن جاینگهدار کوکی وب Grok",
     "herokuBaseUrlHint": "راهنمای URL پایه Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "پیش فرض را برای Firecrawl cloud نگه دارید یا URL سرور Firecrawl خود میزبان خود را وارد کنید. جستجوی وب آدرس های محلی و خصوصی را رد می کند مگر اینکه تنظیمات سرور به آنها اجازه دهد.",
     "hideEmail": "پنهان کردن ایمیل",
     "imageProviders": "ارائهدهندگان تصویر",
     "videoProviders": "نسل ویدیو",
     "embeddingRerankProviders": "جاسازی ها و رتبه بندی مجدد",
     "imagesShortLabel": "برچسب کوتاه تصاویر",
     "llmProviders": "ارائهدهندگان LLM",
-    "localProviderApiKeyOptionalHint": "راهنمای اختیاری کلید API ارائهدهنده محلی",
-    "localProviderBaseUrlHint": "راهنمای URL پایه ارائهدهنده محلی",
+    "localServerApiKeyOptionalHint": "اختیاری. اگر سرور {provider} شما به کلید API نیاز ندارد، خالی بگذارید.",
+    "localServerBaseUrlHint": "URL سرور {provider} شما. پیش فرض: {baseUrl}",
     "localProviders": "ارائهدهندگان محلی",
     "maxConcurrentWholeNumberError": "خطا: حداکثر تعداد همزمان باید عدد صحیح باشد",
     "m365TierLabel": "سطح Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "این ارائه‌دهنده را به یک سطح مسیریابی پین کنید، به جای اینکه اجازه دهید OmniRoute آن را از قیمت‌گذاری مدل استنتاج کند.",
     "museSparkWebCookieHint": "راهنمای کوکی وب Muse Spark",
     "museSparkWebCookiePlaceholder": "جاینگهدار کوکی وب Muse Spark",
+    "nativeJsonSchemaDescription": "به جای کاهش دادن آن به json_object، json_schema را بدون تغییر فوروارد کنید.",
+    "nativeJsonSchemaLabel": "پشتیبانی از طرحواره JSON بومی",
     "oauth": "OAuth",
     "openCliTools": "باز کردن ابزارهای CLI",
     "openSettings": "باز کردن تنظیمات",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "تشخیص خودکار وظایف پسزمینه (عنوانها، خلاصهها) و هدایت آنها به مدلهای ارزانتر",
     "enableDegradation": "فعالسازی تنزل مدل در پسزمینه",
     "enableDegradationHint": "وقتی فعال باشد، وظایف پسزمینه مانند تولید عنوان و خلاصهسازی بهطور خودکار به مدلهای ارزانتر هدایت میشوند",
+    "taskRoutingTitle": "Task-Aware Routing",
+    "taskRoutingDesc": "هر درخواست را به مدلی که برای نوع کار خود انتخاب میکنید، مسیریابی کنید",
+    "taskRoutingEnable": "Task-Aware Routing را فعال کنید",
+    "taskRoutingEnableHint": "در حالی که روشن است، مدلی که مشتری درخواست می کند با مدل تنظیم شده برای نوع وظیفه درخواست جایگزین می شود. به طور پیش فرض خاموش است.",
+    "taskRoutingAnchorTitle": "یک مدل برای هر مکالمه",
+    "taskRoutingAnchorHint": "از اولین درخواست مکالمه تصمیم بگیرید و آن مدل را در هر نوبت نگه دارید، تا حافظه پنهان اعلان گرم بماند. برای عوامل کدنویسی مانند Claude Code و Codex توصیه می شود.",
+    "taskRoutingModelsTitle": "مدل در هر نوع کار",
+    "taskRoutingModelsHint": "یک نوع وظیفه را خالی بگذارید تا مدلی که مشتری خواسته است باقی بماند.",
+    "taskRoutingKeepRequested": "مدل درخواستی را نگه دارید",
+    "taskRoutingRestoreDefaults": "بازیابی پیش فرض ها",
+    "taskRoutingTaskCoding": "کد نویسی",
+    "taskRoutingTaskAnalysis": "تجزیه و تحلیل",
+    "taskRoutingTaskSummarization": "خلاصه ها",
+    "taskRoutingTaskBackground": "وظایف پس زمینه",
+    "taskRoutingTaskVision": "تصاویر",
+    "taskRoutingTaskCreative": "نوشتن خلاق",
+    "taskRoutingTaskChat": "چت عمومی",
+    "taskRoutingComplexityTitle": "پیام های پیچیده را به یک مدل قوی تر ارسال کنید",
+    "taskRoutingComplexityHint": "به درخواست از 0 تا 100 امتیاز می دهد (اولین درخواست زمانی که یک مدل در هر مکالمه روشن است). درخواستهای نماینده در آستانه یا بالاتر از آن به مدل زیر میروند. درخواست های بدون ابزار، کارهای پس زمینه و تصاویر هرگز انجام نمی شود.",
+    "taskRoutingComplexityModel": "مدل قوی تر",
+    "taskRoutingComplexityThreshold": "آستانه",
+    "taskRoutingComplexityModelRequired": "یک مدل قویتر برای روشن کردن آن انتخاب کنید.",
+    "taskRoutingStats": "درخواستهای {detected} بررسی شد، {routed} مسیریابی شد",
+    "taskRoutingLoadFailed": "تنظیمات مسیریابی Task-Aware بارگیری نشد.",
+    "taskRoutingSaveFailed": "تغییر ذخیره نشد. دوباره امتحان کنید.",
     "tasksDetected": "وظایف شناساییشده",
     "degradationMap": "نگاشت تنزل مدل",
     "premiumModel": "مدل ممتاز",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "هیچ نام مستعار با تطبیق دقیق پیکربندی نشده است.",
     "wildcardRulesTitle": "قواعد نویسه عام",
     "noWildcardAliasesConfigured": "هیچ نام مستعار دارای نویسه عام پیکربندی نشده است.",
+    "dbAliasesTitle": "DB",
+    "dbAliasesDesc": "نام مستعار ذخیره شده در فضای نام پایگاه داده. آنها در مسیریابی شرکت می کنند حتی اگر هیچ ردیف تنظیماتی آنها را در اینجا نشان نمی دهد.",
+    "noDbAliasesConfigured": "هیچ نام مستعار DB ذخیره نشده است.",
+    "dbAliasOrphaned": "یتیم شده",
+    "dbAliasOrphanedTitle": "ارائهدهنده هدف دیگر وجود ندارد درخواستهای تطبیق — با 401 شکست میخورند.",
     "overview": "نمای کلی",
     "unknownError": "خطای ناشناخته",
     "pricingSourceLiteLLM": "LiteLLM (جامعهٔ کاربری)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "هنگامی که پنجره هفتگی کمتر از این درصد باقی مانده است، از تنظیم مجدد 5 ساعته صرفنظر کنید.",
     "bankedResetAutoApplyExpiringHoursLabel": "پنجره اعتبار در حال انقضا (ساعت)",
     "bankedResetAutoApplyExpiringHoursHint": "اعتباری که در این چند ساعت منقضی میشود، ممکن است حتی بدون محدودیت سقف بازخرید شود.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "پنجره اعتبار در حال انقضا (دقیقه)",
+    "bankedResetAutoApplyExpiringMinutesHint": "دقیقههای اضافی به ساعتهای بالا اضافه شده است: با ساعت 0 و دقیقه 10، اعتباری که در 10 دقیقه یا کمتر منقضی میشود واجد شرایط است. برای ادامه استفاده از ساعت های کامل، دقیقه ها را روی 0 برگردانید.",
     "bankedResetAutoApplyExpiringUsedLabel": "حداقل استفاده از اعتبار در حال انقضا (%)",
     "bankedResetAutoApplyExpiringUsedHint": "برای اعتبارات در حال انقضا، حساب باید حداقل از این درصد از شلوغ ترین پنجره خود استفاده کرده باشد.",
     "bankedResetAutoApplyPoolTitle": "استخر",
@@ -10580,6 +10650,7 @@
         "usa": "آمریکا",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (آفریقای جنوبی)",
+        "russian": "روسی",
         "full": "کامل"
       },
       "builtinTypes": "انواع داخلی",
@@ -10606,7 +10677,12 @@
         "za_id": "اعداد ID آفریقای جنوبی",
         "za_phone": "شماره تلفن های آفریقای جنوبی",
         "za_vat": "اعداد VAT آفریقای جنوبی",
-        "za_tax_ref": "مراجع مالیاتی آفریقای جنوبی"
+        "za_tax_ref": "مراجع مالیاتی آفریقای جنوبی",
+        "phone_ru": "شماره تلفن های روسی",
+        "passport_ru": "گذرنامه های داخلی روسیه",
+        "snils_ru": "اعداد SNILS روسی",
+        "inn_ru": "مالیات INN روسی IDs",
+        "vin": "شماره های شناسایی خودرو (VIN)"
       },
       "customPatterns": "الگوهای سفارشی",
       "customPatternsDesc": "موارد منطبق با [CUSTOM_REDACTED] جایگزین می‌شوند. حداکثر {max} الگو. الگوهایی که خطر عقبگرد فاجعه‌بار دارند رد می‌شوند.",
@@ -10617,6 +10693,7 @@
       "sampleText": "متن نمونه برای آزمایش الگو",
       "test": "آزمایش",
       "testMatches": "تعداد تطابق: {count}",
+      "notMaskedInStream": "در یک پاسخ جریانی، بخشی از این نمونه قبل از مطابقت الگو بیرون میرود.",
       "testFailed": "الگو رد شد: {message}",
       "add": "افزودن الگو",
       "saved": "ذخیره شد",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "یا پورت داشبورد را از طریق SSH فوروارد کنید و OmniRoute را از طریق تونل بارگذاری کنید:",
     "googleLoopbackTunnelNote": "{userPlaceholder} را با نام کاربری SSH خود جایگزین کنید، ترمینال را باز نگه دارید، سپس {localUrl} را باز کنید و دوباره از آنجا متصل شوید.",
     "googleLoopbackHeadlessAlt": "برای استفاده کاملاً بدون سر و صدا بدون هیچ بازگشتی محلی، <a>اعتبارنامه‌های OAuth گوگل خود را پیکربندی کنید</a> به همراه یک URL پایه عمومی.",
+    "googlePublicCallbackNotice": "Google به {redirectUri}، که OmniRoute خدمت میکند، هدایت میشود. اگر مرورگر به طور خودکار به این گفتگو بازنگردد، URL برگشتی را از نوار آدرس کپی کرده و در زیر جایگذاری کنید.",
     "remoteAccessInfo": "دسترسی از راه دور: از آنجا که از راه دور به OmniRoute دسترسی دارید، پس از مجوزدهی یک صفحه خطا خواهید دید (localhost یافت نشد). این طبیعی است — کافی است URL کامل را از نوار آدرس مرورگرتان کپی کرده و در زیر جایگذاری کنید.",
     "loopbackMismatchTitle": "ورود از این آدرس نمی‌تواند کامل شود",
     "loopbackMismatchWhatHappened": "چه اتفاقی در حال وقوع است",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "سرتاسری",
     "throughputRate": "{value} توکن/ثانیه",
     "throughputMeasuredExplanation": "Post-first-token از زمان بین اولین و آخرین ارائه دهنده برای خواندن خروجی استفاده می کند و اولین توکن را حذف می کند. End-to-End از تمام نشانه های خروجی و مدت زمان درخواست کامل استفاده می کند. تحویل بافر می تواند نرخ اندازه گیری شده را افزایش دهد.",
-    "throughputExplanation": "هر دو نرخ از بزرگترِ تعداد توکنهای خروجی و استدلال استفاده میکنند. نرخ پس از نخستین توکن، یک TTFT معتبر را کنار میگذارد؛ در غیر این صورت از کل مدت استفاده میکند. نرخ سرتاسری همیشه از کل مدت استفاده میکند. یک پاسخ بافرشده میتواند نرخ تحویل انفجاری بالایی داشته باشد بدون آنکه تولید مدل سریعتر شود."
+    "throughputExplanation": "هر دو نرخ از بزرگترِ تعداد توکنهای خروجی و استدلال استفاده میکنند. نرخ پس از نخستین توکن، یک TTFT معتبر را کنار میگذارد؛ در غیر این صورت از کل مدت استفاده میکند. نرخ سرتاسری همیشه از کل مدت استفاده میکند. یک پاسخ بافرشده میتواند نرخ تحویل انفجاری بالایی داشته باشد بدون آنکه تولید مدل سریعتر شود.",
+    "hiddenRows": "{count} پنهان",
+    "hideInternal": "پنهان کردن داخلی",
+    "hideInternalTooltip": "پنهان کردن درخواستهای داخلی (مدل همگامسازی، آزمایش اتصال، آزمایش مدل، آزمایش ترکیبی)",
+    "hideEmbeddings": "جاسازی ها را پنهان کنید",
+    "hideEmbeddingsTooltip": "پنهان کردن درخواستهای جاسازی (/v1/embeddings)",
+    "hideCategories": "دسته بندی ها",
+    "hideCategoriesTitle": "دسته های درخواست را مخفی کنید",
+    "hideCategoriesShowAll": "نمایش همه",
+    "hideCategoriesResetDefaults": "تنظیم مجدد پیش فرض ها",
+    "categoryEmbeddings": "جاسازی ها",
+    "categoryRerank": "رتبه بندی مجدد",
+    "categorySearch": "جستجو کنید",
+    "categoryImages": "تصاویر",
+    "categoryVideos": "ویدیوها",
+    "categoryMusic": "موسیقی",
+    "categoryChat": "چت کنید",
+    "categoryResponses": "پاسخ ها",
+    "categoryMessages": "پیام ها",
+    "categoryCompletions": "تکمیل ها",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "همه",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "گواهی مورد اعتماد نیست",
     "investigatingNotice": "این عامل در حال بررسی است. میزبان‌ها و سطح API هنوز در حال تایید هستند. راه‌اندازی پس از مستندسازی API بالادستی در دسترس خواهد بود.",
     "modelMappingsLabel": "نگاشت‌های مدل",
+    "captureOnlyNotice": "فقط ضبط: AgentBridge درخواستهای این نماینده را به میزبانهای بالا در Traffic Inspector ثبت میکند و آنها را بدون تغییر ارسال میکند. نگاشت مدل اعمال نمی شود.",
     "sourceModel": "مدل مبدا (بومی عامل)",
     "targetModel": "مدل هدف (OmniRoute)",
     "noMappings": "هیچ نگاشت مدلی پیکربندی نشده است. برای شناسایی خودکار مدل‌ها، راهنمای راه‌اندازی را اجرا کنید.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "درخواستهای خروجی Antigravity CLI را از طریق کارگاه جانبی اختیاری Go HTTP/1.1 مسیریابی کنید. ماشین جانبی باید در هنگام راه اندازی در دسترس باشد. واکشی استاندارد زمانی استفاده میشود که ماشین کناری در دسترس نباشد یا امتحان مجدد ایمن باشد. به طور پیش فرض خاموش است."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Cache-Warm Requests را تگ کنید",
+        "description": "برای درخواستی که خروجی آن را روی 1 توکن (max_tokens، max_completion_tokens یا max_output_tokens) محدود میکند و یک جلسه مشتری را نامگذاری میکند، در گزارش تماس، نوع درخواست cache_warm را ذخیره کنید، بنابراین میتوان ترافیک گرم را جدا از چرخش کاربر مشخص کرد. فقط یک برچسب گزارش: شمارشگرهای مسیریابی، سهمیه و استفاده بدون تغییر هستند. خاموش به طور پیش فرض: آن ردیف ها مانند قبل یک نوع درخواست خالی نگه می دارند."
       }
     },
     "envOnlyHint": "از محیط استقرار بخوانید. داشبورد نمی تواند آن را تغییر دهد."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "بازه زمانی برای بازیابی مجدد این فهرست از سرور.",
     "autoRefresh": "به‌روزرسانی خودکار",
     "loading": "در حال بارگذاری گفتگوها...",
+    "noConversations": "هنوز مکالمه چند نوبتی وجود ندارد.",
+    "generating": "در حال تولید…",
+    "turnsCount": "{count, plural, one {چرخش #} other {# می چرخد}}",
     "colConversation": "مذاکره",
     "colTurns": "چرخه‌ها",
     "colContinuation": "ادامه",
@@ -17973,7 +18079,24 @@
     "btnDisable": "غیرفعال کردن",
     "btnEnable": "فعال کردن",
     "btnEdit": "ویرایش",
-    "btnDelete": "حذف"
+    "btnDelete": "حذف",
+    "fieldName": "نام",
+    "fieldNamePlaceholder": "انبار تولید",
+    "fieldType": "نوع مقصد",
+    "keepStoredValue": "برای حفظ مقدار ذخیره شده، آن را خالی بگذارید",
+    "fieldBatchSize": "اندازه دسته",
+    "fieldBatchSizeHint": "ردیف در هر دسته مکان نما",
+    "fieldMaxRows": "حداکثر ردیف در هر اجرا",
+    "fieldMaxRowsHint": "یک دویدن ساعتی را محدود می کند",
+    "fieldIncludeBodies": "درخواست ها و پاسخ ها را صادر کنید",
+    "fieldIncludeBodiesNotice": "محمولههای درخواست و پاسخ نشاندادهشده در بخش جزئیات گزارشها، از جمله دیدگاههای مشتری و ارائهدهنده هر تماس را ارسال میکند. فیلدهای اعتبارنامه ویرایش شده اند. کلیدهایی که در یک فرمان جایگذاری شده اند، نیستند. دادههای شخصی در درخواستها و پاسخها بدون ماسک ارسال میشوند، مگر اینکه هنگام ثبت تماس، پوشش PII (PII_RESPONSE_SANITIZATION، به طور پیشفرض خاموش) روشن باشد. تماسهایی که با کلید API بدون ورود به سیستم انجام میشوند، هیچ محمولهای را ذخیره نمیکنند، بنابراین هیچکدام را حمل نمیکنند.",
+    "fieldMaxBodyBytes": "حداکثر بایت بار بار در هر فیلد",
+    "fieldMaxBodyBytesHint": "محموله های طولانی تر کوتاه می شوند، رها نمی شوند",
+    "fieldEnabled": "— فعال شامل صادرات ساعتی می شود",
+    "saveChanges": "ذخیره تغییرات",
+    "createDestination": "مقصد را ایجاد کنید",
+    "editDialogTitle": "ویرایش مقصد صادرات",
+    "addDialogTitle": "مقصد صادرات را اضافه کنید"
   },
   "cliproxyHealth": {
     "cardTitle": "حساب‌های CLIProxyAPI",

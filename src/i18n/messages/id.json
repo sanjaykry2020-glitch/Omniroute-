@@ -369,6 +369,8 @@
     "skipToContent": "Lewati ke konten",
     "maintenanceServerIssues": "Server sedang mengalami masalah. Beberapa fitur mungkin tidak tersedia.",
     "maintenanceServerUnreachable": "Server tidak dapat dijangkau. Menghubungkan kembali...",
+    "sessionEnded": "Sesi Anda telah berakhir. Salin apa pun yang belum Anda simpan, lalu masuk lagi.",
+    "signInAgain": "Masuk lagi",
     "accept": "accept",
     "accountId": "accountId",
     "alias": "alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Ketat",
     "queryPlaceholder": "Masukkan kueri pencarian...",
     "providerAuto": "otomatis (termurah)",
+    "comboOption": "Kombo: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "berita",
     "optionAny": "apa pun",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — armada agen coding yang di-host sendiri; satu profil auth mengarahkan semuanya ke OmniRoute",
       "whycodes": "Agen CLI otonom WhyCodes dengan base URL yang kompatibel dengan OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & agen pengkodean vibe-acp — penyedia kustom melalui ~/.vibe/config.toml",
-      "zed": "Editor kode Zed — agen bawaan melalui penyedia yang kompatibel dengan OpenAI"
+      "zed": "Editor kode Zed — agen bawaan melalui penyedia yang kompatibel dengan OpenAI",
+      "atomcode": "agen pengkodean terminal AtomCode dengan penyedia yang kompatibel dengan OpenAI di config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro memerlukan akun Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Memasang",
+            "desc": "npm instal -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Basis URL"
+          },
+          "3": {
+            "title": "Kunci API"
+          },
+          "4": {
+            "title": "Pilih Model"
+          },
+          "5": {
+            "title": "Tambahkan penyedia",
+            "desc": "Tambahkan blok di bawah ini ke config.toml. Jika file sudah memiliki akun omniroute, edit entri tersebut: TOML tidak mengizinkan tabel yang sama dua kali."
+          },
+          "6": {
+            "title": "Jadikan itu model default"
+          }
+        },
+        "notes": {
+          "0": "AtomCode membaca ~/.atomcode/config.toml, atau $ATOMCODE_HOME/config.toml ketika variabel tersebut disetel. Untuk model lain, tambahkan satu lagi [model.* ] tabel dengan akun yang sama. AtomCode mengasumsikan jendela konteks 128000 token; setel konteks_jendela di tabel model jika tabel Anda berbeda."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Pencarian model global (Kombinasi kustom)",
     "builderGlobalSearchPlaceholder": "Cari model di semua penyedia (mis. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Tambahkan semua",
+    "builderGlobalAddSelected": "Tambahkan yang dipilih ({count})",
+    "builderGlobalClearSelection": "Hapus pilihan",
+    "builderGlobalHiddenSelections": "{count} dipilih di luar hasil ini",
+    "builderGlobalSelectModel": "Pilih {model} dari {provider}",
     "builderGlobalShortcuts": "Pintasan:",
     "builderGlobalNoResults": "Tidak ada model yang ditemukan untuk \"{query}\".",
     "builderGlobalProviderLabel": "Penyedia:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Placeholder Cookie Web Grok",
     "herokuBaseUrlHint": "Petunjuk URL Dasar Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Pertahankan default untuk cloud Firecrawl, atau masukkan URL server Firecrawl yang Anda hosting sendiri. Pencarian web menolak alamat lokal dan pribadi kecuali pengaturan server mengizinkannya.",
     "hideEmail": "Sembunyikan Email",
     "imageProviders": "Penyedia Gambar",
     "videoProviders": "Pembuatan Video",
     "embeddingRerankProviders": "Penyematan & Pemeringkatan Ulang",
     "imagesShortLabel": "Label Singkat Gambar",
     "llmProviders": "Penyedia LLM",
-    "localProviderApiKeyOptionalHint": "Petunjuk Kunci API Opsional untuk Penyedia Lokal",
-    "localProviderBaseUrlHint": "Petunjuk URL Dasar Penyedia Lokal",
+    "localServerApiKeyOptionalHint": "Opsional. Biarkan kosong jika server {provider} Anda tidak memerlukan kunci API.",
+    "localServerBaseUrlHint": "URL dari server {provider} Anda. Bawaan: {baseUrl}",
     "localProviders": "Penyedia Lokal",
     "maxConcurrentWholeNumberError": "Jumlah Maksimum Proses Bersamaan Harus Berupa Bilangan Bulat",
     "m365TierLabel": "Tingkat Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Sematkan penyedia ini ke tingkat perutean alih-alih membiarkan OmniRoute menyimpulkannya dari harga model.",
     "museSparkWebCookieHint": "Petunjuk Cookie Web Muse Spark",
     "museSparkWebCookiePlaceholder": "Placeholder Cookie Web Muse Spark",
+    "nativeJsonSchemaDescription": "Meneruskan respon_format json_schema tidak berubah alih-alih menurunkan versinya ke json_object.",
+    "nativeJsonSchemaLabel": "Dukungan skema JSON asli",
     "oauth": "OAuth",
     "openCliTools": "Buka Alat CLI",
     "openSettings": "Buka Pengaturan",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Deteksi otomatis tugas latar belakang (judul, ringkasan) dan arahkan ke model yang lebih murah",
     "enableDegradation": "Aktifkan Degradasi Latar Belakang",
     "enableDegradationHint": "Saat diaktifkan, tugas latar belakang seperti pembuatan judul dan ringkasan diarahkan ke model yang lebih murah secara otomatis",
+    "taskRoutingTitle": "Perutean Sadar Tugas",
+    "taskRoutingDesc": "Arahkan setiap permintaan ke model yang Anda pilih untuk jenis tugasnya",
+    "taskRoutingEnable": "Aktifkan Perutean Sadar Tugas",
+    "taskRoutingEnableHint": "Saat aktif, model yang diminta klien digantikan oleh kumpulan model untuk jenis tugas permintaan tersebut. Mati secara default.",
+    "taskRoutingAnchorTitle": "Satu model per percakapan",
+    "taskRoutingAnchorHint": "Putuskan dari perintah pertama percakapan dan pertahankan model itu di setiap kesempatan, sehingga cache perintah tetap hangat. Direkomendasikan untuk agen coding seperti Claude Code dan Codex.",
+    "taskRoutingModelsTitle": "Model per jenis tugas",
+    "taskRoutingModelsHint": "Biarkan jenis tugas kosong agar model yang diminta klien tetap ada.",
+    "taskRoutingKeepRequested": "Simpan model yang diminta",
+    "taskRoutingRestoreDefaults": "Kembalikan default",
+    "taskRoutingTaskCoding": "Pengkodean",
+    "taskRoutingTaskAnalysis": "Analisa",
+    "taskRoutingTaskSummarization": "Ringkasan",
+    "taskRoutingTaskBackground": "Tugas latar belakang",
+    "taskRoutingTaskVision": "Gambar",
+    "taskRoutingTaskCreative": "Menulis kreatif",
+    "taskRoutingTaskChat": "Obrolan umum",
+    "taskRoutingComplexityTitle": "Kirimkan perintah kompleks ke model yang lebih kuat",
+    "taskRoutingComplexityHint": "Memberi skor pada perintah dari 0 hingga 100 (perintah pertama ketika satu model per percakapan aktif). Permintaan agen pada atau di atas ambang batas menuju ke model di bawah ini; permintaan tanpa alat, tugas latar belakang, dan gambar tidak akan pernah berhasil.",
+    "taskRoutingComplexityModel": "Model yang lebih kuat",
+    "taskRoutingComplexityThreshold": "Ambang",
+    "taskRoutingComplexityModelRequired": "Pilih model yang lebih kuat untuk mengaktifkannya.",
+    "taskRoutingStats": "permintaan {detected} diperiksa, {routed} dialihkan",
+    "taskRoutingLoadFailed": "Tidak dapat memuat pengaturan Perutean Sadar Tugas.",
+    "taskRoutingSaveFailed": "Perubahan tidak dapat disimpan. Coba lagi.",
     "tasksDetected": "Tugas terdeteksi",
     "degradationMap": "Peta Degradasi Model",
     "premiumModel": "Model premium",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Tidak ada alias kecocokan persis yang dikonfigurasi.",
     "wildcardRulesTitle": "Aturan Wildcard",
     "noWildcardAliasesConfigured": "Tidak ada alias wildcard yang dikonfigurasi.",
+    "dbAliasesTitle": "DB Alias",
+    "dbAliasesDesc": "Alias disimpan dalam namespace database. Mereka berpartisipasi dalam perutean meskipun tidak ada baris pengaturan yang menampilkannya di sini.",
+    "noDbAliasesConfigured": "Tidak ada alias DB yang disimpan.",
+    "dbAliasOrphaned": "yatim piatu",
+    "dbAliasOrphanedTitle": "Penyedia target tidak ada lagi — permintaan pencocokan gagal dengan 401.",
     "overview": "Ikhtisar",
     "unknownError": "Kesalahan Tidak Diketahui",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Lewati pengaturan ulang 5 jam ketika jendela mingguan tersisa kurang dari persentase ini.",
     "bankedResetAutoApplyExpiringHoursLabel": "Jendela kredit yang habis masa berlakunya (jam)",
     "bankedResetAutoApplyExpiringHoursHint": "Kredit yang habis masa berlakunya dalam beberapa jam ini dapat ditebus bahkan tanpa batas.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Jendela kredit yang habis masa berlakunya (menit)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Menit tambahan ditambahkan ke jam di atas: dengan jam 0 dan menit 10, kredit yang habis masa berlakunya dalam 10 menit atau kurang memenuhi syarat. Atur menit kembali ke 0 untuk tetap menggunakan seluruh jam.",
     "bankedResetAutoApplyExpiringUsedLabel": "Pemakaian minimum kredit yang habis masa berlakunya (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Untuk kredit yang kedaluwarsa, akun harus menggunakan setidaknya persentase jendela tersibuk ini.",
     "bankedResetAutoApplyPoolTitle": "Kolam",
@@ -10580,6 +10650,7 @@
         "usa": "AS",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Afrika Selatan)",
+        "russian": "Rusia",
         "full": "Lengkap"
       },
       "builtinTypes": "Jenis bawaan",
@@ -10606,7 +10677,12 @@
         "za_id": "Nomor ID Afrika Selatan",
         "za_phone": "Nomor telepon Afrika Selatan",
         "za_vat": "Nomor VAT Afrika Selatan",
-        "za_tax_ref": "Referensi pajak Afrika Selatan"
+        "za_tax_ref": "Referensi pajak Afrika Selatan",
+        "phone_ru": "Nomor telepon Rusia",
+        "passport_ru": "Paspor internal Rusia",
+        "snils_ru": "Nomor SNILS Rusia",
+        "inn_ru": "Pajak INN Rusia IDs",
+        "vin": "Nomor Identifikasi Kendaraan (VIN)"
       },
       "customPatterns": "Pola kustom",
       "customPatternsDesc": "Kecocokan diganti dengan [CUSTOM_REDACTED]. Hingga {max} pola. Pola yang berisiko backtracking katastrofik akan ditolak.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Teks contoh untuk menguji pola",
       "test": "Uji",
       "testMatches": "{count} kecocokan",
+      "notMaskedInStream": "Dalam balasan yang dialirkan, sebagian dari sampel ini akan keluar sebelum polanya cocok.",
       "testFailed": "Pola ditolak: {message}",
       "add": "Tambah pola",
       "saved": "Tersimpan",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Atau meneruskan port dasbor melalui SSH dan memuat ulang OmniRoute melalui terowongan:",
     "googleLoopbackTunnelNote": "Ganti {userPlaceholder} dengan nama pengguna SSH Anda, biarkan terminal tetap terbuka, lalu buka {localUrl} dan sambungkan lagi dari sana.",
     "googleLoopbackHeadlessAlt": "Untuk penggunaan sepenuhnya tanpa antarmuka dengan tanpa callback lokal sama sekali, <a>konfigurasikan kredensial Google OAuth Anda sendiri</a> ditambah URL dasar publik.",
+    "googlePublicCallbackNotice": "Google akan dialihkan kembali ke {redirectUri}, yang dilayani OmniRoute. Jika browser tidak kembali ke dialog ini secara otomatis, salin callback URL dari bilah alamat dan tempelkan di bawah.",
     "remoteAccessInfo": "Akses jarak jauh: Karena Anda mengakses OmniRoute dari jarak jauh, setelah otorisasi Anda akan melihat halaman kesalahan (localhost tidak ditemukan). Ini normal — cukup salin URL lengkap dari bilah alamat browser Anda dan tempelkan di bawah.",
     "loopbackMismatchTitle": "Masuk tidak dapat diselesaikan dari alamat ini",
     "loopbackMismatchWhatHappened": "Apa yang terjadi",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Ujung-ke-ujung",
     "throughputRate": "{value} token/detik",
     "throughputMeasuredExplanation": "Token pasca-pertama menggunakan waktu antara pembacaan penyedia pertama dan terakhir yang membawa keluaran dan mengecualikan token pertama. End-to-end menggunakan semua token keluaran dan durasi permintaan penuh. Pengiriman yang di-buffer dapat meningkatkan tarif yang diukur.",
-    "throughputExplanation": "Kedua laju menggunakan jumlah token output dan reasoning yang lebih besar. Laju setelah token pertama tidak menyertakan TTFT yang valid; jika tidak, laju tersebut menggunakan durasi penuh. Laju ujung-ke-ujung selalu menggunakan durasi penuh. Respons yang di-buffer dapat memiliki laju pengiriman burst yang tinggi tanpa pembuatan model yang lebih cepat."
+    "throughputExplanation": "Kedua laju menggunakan jumlah token output dan reasoning yang lebih besar. Laju setelah token pertama tidak menyertakan TTFT yang valid; jika tidak, laju tersebut menggunakan durasi penuh. Laju ujung-ke-ujung selalu menggunakan durasi penuh. Respons yang di-buffer dapat memiliki laju pengiriman burst yang tinggi tanpa pembuatan model yang lebih cepat.",
+    "hiddenRows": "{count} disembunyikan",
+    "hideInternal": "Sembunyikan bagian dalam",
+    "hideInternalTooltip": "Sembunyikan permintaan internal (sinkronisasi model, pengujian koneksi, pengujian model, pengujian kombo)",
+    "hideEmbeddings": "Sembunyikan penyematan",
+    "hideEmbeddingsTooltip": "Sembunyikan permintaan penyematan (/v1/embeddings)",
+    "hideCategories": "Kategori",
+    "hideCategoriesTitle": "Sembunyikan kategori permintaan",
+    "hideCategoriesShowAll": "Tunjukkan semuanya",
+    "hideCategoriesResetDefaults": "Setel ulang default",
+    "categoryEmbeddings": "Penyematan",
+    "categoryRerank": "Ubah peringkat",
+    "categorySearch": "Mencari",
+    "categoryImages": "Gambar",
+    "categoryVideos": "Video",
+    "categoryMusic": "Musik",
+    "categoryChat": "Mengobrol",
+    "categoryResponses": "Tanggapan",
+    "categoryMessages": "Pesan",
+    "categoryCompletions": "Penyelesaian",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Semua",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Sertifikat tidak tepercaya",
     "investigatingNotice": "Agen ini sedang dalam penyelidikan. Host dan permukaan API masih dikonfirmasi. Penyiapan akan tersedia setelah API hulu didokumentasikan.",
     "modelMappingsLabel": "Pemetaan model",
+    "captureOnlyNotice": "Tangkap saja: AgentBridge mencatat permintaan agen ini ke host di atas di Traffic Inspector dan meneruskannya tanpa perubahan. Pemetaan model tidak berlaku.",
     "sourceModel": "Model sumber (asli agen)",
     "targetModel": "Model target (OmniRoute)",
     "noMappings": "Tidak ada pemetaan model yang dikonfigurasi. Jalankan wizard penyiapan untuk mendeteksi model secara otomatis.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravitasi CLI: Pergi crypto/tls HTTP/1.1 Transportasi",
         "description": "Rutekan permintaan keluar Antigravity CLI melalui sespan Go HTTP/1.1 opsional. Sidecar harus tersedia saat startup. Pengambilan standar digunakan ketika sespan tidak tersedia atau percobaan ulang aman. Mati secara default."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tandai Permintaan Cache-Hangat",
+        "description": "Jenis permintaan penyimpanan cache_warm di log panggilan untuk permintaan yang membatasi outputnya pada 1 token (max_tokens, max_completion_tokens, atau max_output_tokens) dan memberi nama sesi klien, bentuk pemutaran ulang hangat cache cepat, sehingga lalu lintas hangat dapat dibedakan berdasarkan giliran pengguna. Hanya tag log: perutean, kuota, dan penghitung penggunaan tidak berubah. Nonaktif secara default: baris tersebut mempertahankan jenis permintaan kosong, seperti sebelumnya."
       }
     },
     "envOnlyHint": "Baca dari lingkungan penerapan. Dasbor tidak dapat mengubahnya."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Seberapa sering daftar ini mengambil ulang data dari server.",
     "autoRefresh": "Muat ulang otomatis",
     "loading": "Memuat percakapan...",
+    "noConversations": "Belum ada percakapan multi-turn.",
+    "generating": "Menghasilkan…",
+    "turnsCount": "{count, plural, one {giliran #} other {# berubah}}",
     "colConversation": "Percakapan",
     "colTurns": "Giliran",
     "colContinuation": "Lanjutan",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Nonaktifkan",
     "btnEnable": "Aktifkan",
     "btnEdit": "Edit",
-    "btnDelete": "Hapus"
+    "btnDelete": "Hapus",
+    "fieldName": "Nama",
+    "fieldNamePlaceholder": "Gudang produksi",
+    "fieldType": "Jenis tujuan",
+    "keepStoredValue": "Biarkan kosong untuk mempertahankan nilai yang disimpan",
+    "fieldBatchSize": "Ukuran kumpulan",
+    "fieldBatchSizeHint": "Baris per kumpulan kursor",
+    "fieldMaxRows": "Baris maksimal per proses",
+    "fieldMaxRowsHint": "Membatasi satu kali lari per jam",
+    "fieldIncludeBodies": "Ekspor perintah dan tanggapan",
+    "fieldIncludeBodiesNotice": "Mengirimkan muatan permintaan dan respons yang ditampilkan di panel Detail log, termasuk tampilan klien dan penyedia setiap panggilan. Bidang kredensial disunting. Kunci yang ditempelkan ke prompt tidak. Data pribadi dalam perintah dan balasan dikirimkan tanpa kedok kecuali penyembunyian PII (PII_RESPONSE_SANITIZATION, dinonaktifkan secara default) diaktifkan saat panggilan dicatat. Panggilan yang dilakukan dengan kunci API tanpa log tidak menyimpan muatan, sehingga tidak membawa muatan apa pun.",
+    "fieldMaxBodyBytes": "Byte muatan maksimum per bidang",
+    "fieldMaxBodyBytesHint": "Muatan yang lebih panjang akan terpotong, bukan dijatuhkan",
+    "fieldEnabled": "— yang diaktifkan disertakan dalam ekspor per jam",
+    "saveChanges": "Simpan perubahan",
+    "createDestination": "Buat tujuan",
+    "editDialogTitle": "Edit tujuan ekspor",
+    "addDialogTitle": "Tambahkan tujuan ekspor"
   },
   "cliproxyHealth": {
     "cardTitle": "Akun CLIProxyAPI",

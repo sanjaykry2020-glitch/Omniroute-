@@ -369,6 +369,8 @@
     "skipToContent": "Ugrás a tartalomhoz",
     "maintenanceServerIssues": "A szerveren problémák merültek fel. Előfordulhat, hogy egyes funkciók nem érhetők el.",
     "maintenanceServerUnreachable": "A szerver nem érhető el. Újracsatlakozás folyamatban...",
+    "sessionEnded": "A munkamenet véget ért. Másoljon ki mindent, amit nem mentett, majd jelentkezzen be újra.",
+    "signInAgain": "Jelentkezzen be újra",
     "accept": "Elfogadás",
     "accountId": "Számlaazonosító",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Szigorú",
     "queryPlaceholder": "Adja meg a keresési lekérdezést...",
     "providerAuto": "automatikus (legolcsóbb)",
+    "comboOption": "Kombinált: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "hírek",
     "optionAny": "bármely",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — saját üzemeltetésű kódolóügynök-flotta; egyetlen auth profil mindet az OmniRoute-ra irányítja",
       "whycodes": "WhyCodes autonóm CLI ágens OpenAI-kompatibilis alap URL-lel",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp kódoló ágens — egyéni szolgáltató a ~/.vibe/config.toml fájlon keresztül",
-      "zed": "Zed kódszerkesztő — beépített ágens OpenAI-kompatibilis szolgáltatón keresztül"
+      "zed": "Zed kódszerkesztő — beépített ágens OpenAI-kompatibilis szolgáltatón keresztül",
+      "atomcode": "AtomCode terminálkódoló ügynök OpenAI-kompatibilis szolgáltatóval config.toml ben"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "A Kiro Amazon-fiókot igényel."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Telepítés",
+            "desc": "npm install -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Alap URL"
+          },
+          "3": {
+            "title": "API kulcs"
+          },
+          "4": {
+            "title": "Válassza a Model lehetőséget"
+          },
+          "5": {
+            "title": "Adja hozzá a szolgáltatót",
+            "desc": "Az alábbi blokkot fűzze hozzá config.toml-hoz. Ha a fájlnak már van omniroute fiókja, szerkessze ezt a bejegyzést: TOML nem engedélyezi kétszer ugyanazt a táblát."
+          },
+          "6": {
+            "title": "Legyen ez az alapértelmezett modell"
+          }
+        },
+        "notes": {
+          "0": "AtomCode ~/-t olvas.atomcode/config.toml vagy $ATOMCODE_HOME/config.toml, ha ez a változó be van állítva. Egy másik modellhez adjon hozzá még egy [modellt.* ] táblázat ugyanazzal a fiókkal. A AtomCode 128000 tokenből álló kontextusablakot feltételez; állítsa be a kontextus_ablakot a modelltáblázatban, ha az Öné eltér."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Globális modell keresés (Egyedi kombináció)",
     "builderGlobalSearchPlaceholder": "Keresés modellek között az összes szolgáltatónál (pl. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Összes hozzáadása",
+    "builderGlobalAddSelected": "Kijelölt hozzáadása ({count})",
+    "builderGlobalClearSelection": "Kiválasztás törlése",
+    "builderGlobalHiddenSelections": "{count} kiválasztott ezeken az eredményeken kívül",
+    "builderGlobalSelectModel": "Válassza ki {model} {provider} közül",
     "builderGlobalShortcuts": "Gyorsbillentyűk:",
     "builderGlobalNoResults": "Nincs modell a következőhöz: \"{query}\".",
     "builderGlobalProviderLabel": "Szolgáltató:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok webes süti helyőrzője",
     "herokuBaseUrlHint": "Tipp a Heroku alap-URL-jéhez",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Tartsa meg a Firecrawl felhő alapértelmezett értékét, vagy adja meg a saját üzemeltetésű Firecrawl-szerverének URL. A webes keresés elutasítja a helyi és privát címeket, hacsak a szerver beállításai nem teszik lehetővé.",
     "hideEmail": "E-mail-cím elrejtése",
     "imageProviders": "Képszolgáltatók",
     "videoProviders": "Videó generálása",
     "embeddingRerankProviders": "Beágyazások és áthelyezés",
     "imagesShortLabel": "Képek rövid címkéje",
     "llmProviders": "LLM-szolgáltatók",
-    "localProviderApiKeyOptionalHint": "Tipp a helyi szolgáltató opcionális API-kulcsához",
-    "localProviderBaseUrlHint": "Tipp a helyi szolgáltató alap-URL-jéhez",
+    "localServerApiKeyOptionalHint": "Választható. Hagyja üresen, ha {provider} szerver nem igényel API kulcsot.",
+    "localServerBaseUrlHint": "URL a {provider} szerverén. Alapértelmezett: {baseUrl}",
     "localProviders": "Helyi szolgáltatók",
     "maxConcurrentWholeNumberError": "Az egyidejű műveletek maximális számának egész számnak kell lennie",
     "m365TierLabel": "Copilot szint",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Rögzítse ezt a szolgáltatót egy útvonalválasztási szinthez ahelyett, hogy az OmniRoute a modell árazása alapján következtetne rá.",
     "museSparkWebCookieHint": "Tipp a Muse Spark webes sütijéhez",
     "museSparkWebCookiePlaceholder": "Muse Spark webes süti helyőrzője",
+    "nativeJsonSchemaDescription": "Továbbítsa a answer_format json_schema fájlt változatlanul, ahelyett, hogy visszaminősítette volna json_object-re.",
+    "nativeJsonSchemaLabel": "Natív JSON séma támogatás",
     "oauth": "OAuth",
     "openCliTools": "CLI-eszközök megnyitása",
     "openSettings": "Beállítások megnyitása",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Automatikusan felismeri a háttérfeladatokat (címek, összefoglalók) és olcsóbb modellekre irányítja",
     "enableDegradation": "Háttérfeladat-degradáció engedélyezése",
     "enableDegradationHint": "Ha engedélyezve van, a háttérfeladatok, mint a címek generálása és összefoglalások, automatikusan olcsóbb modellekre irányítódnak",
+    "taskRoutingTitle": "Feladattudatos útválasztás",
+    "taskRoutingDesc": "Minden kérést irányítson a feladattípushoz kiválasztott modellhez",
+    "taskRoutingEnable": "Engedélyezze a Task-Aware Routing-ot",
+    "taskRoutingEnableHint": "Ha be van kapcsolva, az ügyfél által kért modellt a kérés feladattípusához beállított modell váltja fel. Alapértelmezés szerint ki.",
+    "taskRoutingAnchorTitle": "Beszélgetésenként egy modell",
+    "taskRoutingAnchorHint": "Döntse el a beszélgetés első felszólítását, és tartsa meg ezt a modellt minden fordulóban, így a gyorsítótár meleg marad. Olyan kódoló ágensekhez ajánlott, mint a Claude Code és Codex.",
+    "taskRoutingModelsTitle": "Modell feladattípusonként",
+    "taskRoutingModelsHint": "Hagyja üresen a feladattípust, hogy az ügyfél által kért modell megmaradjon.",
+    "taskRoutingKeepRequested": "Tartsa meg a kért modellt",
+    "taskRoutingRestoreDefaults": "Alapértékek visszaállítása",
+    "taskRoutingTaskCoding": "Kódolás",
+    "taskRoutingTaskAnalysis": "Elemzés",
+    "taskRoutingTaskSummarization": "Összefoglalók",
+    "taskRoutingTaskBackground": "Háttérfeladatok",
+    "taskRoutingTaskVision": "Képek",
+    "taskRoutingTaskCreative": "Kreatív írás",
+    "taskRoutingTaskChat": "Általános chat",
+    "taskRoutingComplexityTitle": "Komplex promptokat küld egy erősebb modellnek",
+    "taskRoutingComplexityHint": "0-tól 100-ig pontozza a prompt (az első prompt, amikor beszélgetésenként egy modell van bekapcsolva). A küszöbértéket elérő vagy azt meghaladó ügynökkérések az alábbi modellre vonatkoznak; az eszközök, háttérfeladatok és képek nélküli kérések soha nem.",
+    "taskRoutingComplexityModel": "Erősebb modell",
+    "taskRoutingComplexityThreshold": "Küszöb",
+    "taskRoutingComplexityModelRequired": "Ennek bekapcsolásához válasszon erősebb modellt.",
+    "taskRoutingStats": "{detected} kérések ellenőrizve, {routed} irányítva",
+    "taskRoutingLoadFailed": "Nem sikerült betölteni a Task-Aware Routing beállításokat.",
+    "taskRoutingSaveFailed": "A módosítást nem sikerült menteni. Próbáld újra.",
     "tasksDetected": "Feladatok érzékelve",
     "degradationMap": "Modell-degradáció térkép",
     "premiumModel": "Prémium modell",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Nincsenek konfigurálva pontos egyezésű aliasok.",
     "wildcardRulesTitle": "Helyettesítő karakteres szabályok",
     "noWildcardAliasesConfigured": "Nincsenek konfigurálva helyettesítő karakteres aliasok.",
+    "dbAliasesTitle": "DB Alias",
+    "dbAliasesDesc": "Az adatbázis névterében tárolt álnevek. Részt vesznek az útválasztásban, bár itt egyetlen beállítási sor sem mutatja őket.",
+    "noDbAliasesConfigured": "Nincsenek tárolva DB álnevek.",
+    "dbAliasOrphaned": "árva",
+    "dbAliasOrphanedTitle": "A cél szolgáltatója már nem létezik. — egyező kérések sikertelenek 401 esetén.",
     "overview": "Áttekintés",
     "unknownError": "Ismeretlen hiba",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Hagyja ki az 5 órás alaphelyzetbe állítást, ha a heti ablakból kevesebb van hátra, mint ez a százalék.",
     "bankedResetAutoApplyExpiringHoursLabel": "Lejáró hitelkeret (óra)",
     "bankedResetAutoApplyExpiringHoursHint": "Ennyi órán belül lejáró hitel limitfal nélkül is beváltható.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Lejáró hitelkeret (perc)",
+    "bankedResetAutoApplyExpiringMinutesHint": "A fenti órákhoz hozzáadott plusz percek: 0 és 10 perc esetén a 10 percen belül lejáró jóváírás minősül. Állítsa vissza a perceket 0-ra, hogy továbbra is teljes órákat használjon.",
     "bankedResetAutoApplyExpiringUsedLabel": "Lejáró hitel minimális felhasználása (%)",
     "bankedResetAutoApplyExpiringUsedHint": "A lejáró jóváírásokhoz a számlának a legforgalmasabb időszakának legalább ezt a százalékát fel kell használnia.",
     "bankedResetAutoApplyPoolTitle": "Medence",
@@ -10580,6 +10650,7 @@
         "usa": "USA",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Dél-Afrika)",
+        "russian": "orosz",
         "full": "Teljes"
       },
       "builtinTypes": "Beépített típusok",
@@ -10606,7 +10677,12 @@
         "za_id": "Dél-afrikai ID számok",
         "za_phone": "Dél-afrikai telefonszámok",
         "za_vat": "Dél-afrikai VAT számok",
-        "za_tax_ref": "Dél-afrikai adóhivatkozások"
+        "za_tax_ref": "Dél-afrikai adóhivatkozások",
+        "phone_ru": "Orosz telefonszámok",
+        "passport_ru": "Orosz belső útlevelek",
+        "snils_ru": "Orosz SNILS számok",
+        "inn_ru": "orosz INN adó IDs",
+        "vin": "Jármű azonosító számok (VIN)"
       },
       "customPatterns": "Egyéni minták",
       "customPatternsDesc": "A találatokat a rendszer [CUSTOM_REDACTED] értékre cseréli. Legfeljebb {max} minta. A katasztrofális visszalépés kockázatával járó mintákat elutasítja.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Mintaszöveg a minta teszteléséhez",
       "test": "Tesztelés",
       "testMatches": "Találatok: {count}",
+      "notMaskedInStream": "Egy streamelt válasz esetén a minta egy része kialszik, mielőtt a minta egyezik.",
       "testFailed": "Minta elutasítva: {message}",
       "add": "Minta hozzáadása",
       "saved": "Mentve",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Vagy továbbítsa a műszerfal portját SSH-n keresztül, és töltse újra az OmniRoute-ot az alagúton keresztül:",
     "googleLoopbackTunnelNote": "Cseréld le a {userPlaceholder} értéket az SSH felhasználónevedre, tartsd nyitva a terminált, majd nyisd meg a {localUrl}-t, és csatlakozz újra onnan.",
     "googleLoopbackHeadlessAlt": "Teljesen fej nélküli használathoz, helyi visszahívás nélkül, <a>állítsa be a saját Google OAuth hitelesítő adatait</a> és egy nyilvános alap URL-t.",
+    "googlePublicCallbackNotice": "Google visszairányítja {redirectUri}, amelyet OmniRoute szolgál ki. Ha a böngésző nem tér vissza automatikusan erre a párbeszédpanelre, másolja ki a visszahívási URL a címsorból, és illessze be alább.",
     "remoteAccessInfo": "Távoli hozzáférés: Mivel távolról éri el az OmniRoute-ot, az engedélyezést követően hibaoldal jelenik meg (a helyi kiszolgáló nem található). Ez normális – csak másolja ki a teljes URL-t a böngésző címsorából, és illessze be alább.",
     "loopbackMismatchTitle": "A bejelentkezés nem fejezhető be erről a címről",
     "loopbackMismatchWhatHappened": "Mi történik",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Végponttól végpontig",
     "throughputRate": "{value} token/mp",
     "throughputMeasuredExplanation": "A Post-first token az első és az utolsó szolgáltatói olvasás között eltelt időt használja, és kizárja az első tokent. A végpontok között az összes kimeneti tokent és a kérés teljes időtartamát használják. A pufferelt szállítás felfújhatja a mért sebességet.",
-    "throughputExplanation": "Mindkét arány a kimeneti és a reasoning tokenszám közül a nagyobbat használja. Az első token utáni érték kizárja az érvényes TTFT-t; egyébként a teljes időtartamot használja. A végponttól végpontig érték mindig a teljes időtartamot használja. Egy puffereit válasz nagy burst átviteli sebességgel is rendelkezhet anélkül, hogy a modell gyorsabban generálna."
+    "throughputExplanation": "Mindkét arány a kimeneti és a reasoning tokenszám közül a nagyobbat használja. Az első token utáni érték kizárja az érvényes TTFT-t; egyébként a teljes időtartamot használja. A végponttól végpontig érték mindig a teljes időtartamot használja. Egy puffereit válasz nagy burst átviteli sebességgel is rendelkezhet anélkül, hogy a modell gyorsabban generálna.",
+    "hiddenRows": "{count} rejtve",
+    "hideInternal": "Belső elrejtése",
+    "hideInternalTooltip": "Belső kérések elrejtése (modell-sync, connect-test, model-test, combo-test)",
+    "hideEmbeddings": "Beágyazások elrejtése",
+    "hideEmbeddingsTooltip": "Beágyazási kérelmek elrejtése (/v1/embeddings)",
+    "hideCategories": "Kategóriák",
+    "hideCategoriesTitle": "Kérelem kategóriák elrejtése",
+    "hideCategoriesShowAll": "Összes megjelenítése",
+    "hideCategoriesResetDefaults": "Alapértékek visszaállítása",
+    "categoryEmbeddings": "Beágyazások",
+    "categoryRerank": "Rerank",
+    "categorySearch": "Keresés",
+    "categoryImages": "Képek",
+    "categoryVideos": "Videók",
+    "categoryMusic": "Zene",
+    "categoryChat": "Csevegés",
+    "categoryResponses": "Válaszok",
+    "categoryMessages": "Üzenetek",
+    "categoryCompletions": "Befejezések",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Összes",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Tanúsítvány nem megbízható",
     "investigatingNotice": "Ez az ügynök vizsgálat alatt áll. A hostok és az API-felület megerősítése még folyamatban van. A beállítás elérhető lesz, amint az upstream API dokumentálva lesz.",
     "modelMappingsLabel": "Modell-hozzárendelések",
+    "captureOnlyNotice": "Csak rögzítés: AgentBridge rögzíti ennek az ügynöknek a kéréseit a fenti gazdagépeknek a Traffic Inspectorban, és változatlanul továbbítja azokat. A modellleképezések nem érvényesek.",
     "sourceModel": "Forrásmodell (ügynök natív)",
     "targetModel": "Célmodell (OmniRoute)",
     "noMappings": "Nincsenek modell-hozzárendelések konfigurálva. Futtassa a beállítási varázslót a modellek automatikus észleléséhez.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravitációs CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "Az Antigravity CLI kimenő kérelmeket az opcionális Go HTTP/1.1 oldalkocsin keresztül irányítsa. Az oldalkocsinak indításkor rendelkezésre kell állnia. A szabványos lekérést akkor használják, ha az oldalkocsi nem elérhető, vagy az újrapróbálkozás biztonságos. Alapértelmezés szerint ki."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Címke-gyorsítótár-melegedési kérések",
+        "description": "Tárolja el a cache_warm kéréstípust a hívásnaplóban egy olyan kéréshez, amely kimenetét 1 tokenre korlátozza (max_tokens, max_completion_tokens vagy max_output_tokens), és megnevez egy ügyfélmunkamenetet, egy prompt-cache meleg visszajátszás alakját, így a meleg forgalom megkülönböztethető a felhasználói köröktől. Csak naplócímke: az útválasztás, a kvóta és a használati számlálók változatlanok. Alapértelmezés szerint ki: ezek a sorok a korábbihoz hasonlóan üres kéréstípust tartanak fenn."
       }
     },
     "envOnlyHint": "Olvasás a telepítési környezetből. A műszerfal nem tudja megváltoztatni."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Az a gyakoriság, amennyire ez a lista frissíti az adatokat a szerverről.",
     "autoRefresh": "Automatikus frissítés",
     "loading": "Beszélgetések betöltése…",
+    "noConversations": "Még nincsenek többfordulós beszélgetések.",
+    "generating": "Létrehozás…",
+    "turnsCount": "{count, plural, one {# viszont} other {# fordul}}",
     "colConversation": "Konverzáció",
     "colTurns": "Fordulók",
     "colContinuation": "Folytatás",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Letiltás",
     "btnEnable": "Engedélyezés",
     "btnEdit": "Szerkesztés",
-    "btnDelete": "Törlés"
+    "btnDelete": "Törlés",
+    "fieldName": "Név",
+    "fieldNamePlaceholder": "Termelési raktár",
+    "fieldType": "Úticél típusa",
+    "keepStoredValue": "Hagyja üresen a tárolt érték megtartásához",
+    "fieldBatchSize": "Tételméret",
+    "fieldBatchSizeHint": "Sorok kurzorkötegenként",
+    "fieldMaxRows": "Max sorok száma futásonként",
+    "fieldMaxRowsHint": "Egyetlen óránkénti futást korlátoz",
+    "fieldIncludeBodies": "Kérések és válaszok exportálása",
+    "fieldIncludeBodiesNotice": "Elküldi a naplók részletező ablaktáblájában látható kéréseket és válaszokat, beleértve az egyes hívások ügyfél- és szolgáltatói nézeteit. A hitelesítő adatok mezői szerkesztve. A promptba beillesztett kulcsok nem. A promptokban és válaszokban szereplő személyes adatok maszkolás nélkül jelennek meg, kivéve, ha PII maszkolás (PII_RESPONSE_SANITIZATION, alapértelmezés szerint ki) be volt kapcsolva a hívás naplózásakor. A naplózás nélküli API kulccsal kezdeményezett hívások nem tárolnak hasznos terheket, tehát nem hordoznak.",
+    "fieldMaxBodyBytes": "Maximális hasznos adatbájt mezőnként",
+    "fieldMaxBodyBytesHint": "A hosszabb hasznos terheket csonkolják, nem dobják el",
+    "fieldEnabled": "Engedélyezett — szerepel az óránkénti exportban",
+    "saveChanges": "Módosítások mentése",
+    "createDestination": "Cél létrehozása",
+    "editDialogTitle": "Exportálási cél szerkesztése",
+    "addDialogTitle": "Exportálási cél hozzáadása"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI-fiókok",

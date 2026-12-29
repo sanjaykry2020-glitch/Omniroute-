@@ -369,6 +369,8 @@
     "skipToContent": "Kontentga oʻtish",
     "maintenanceServerIssues": "Serverda muammolar yuz bermoqda. Ayrim funksiyalar ishlamasligi mumkin.",
     "maintenanceServerUnreachable": "Server bilan bogʻlanib boʻlmadi. Qayta ulanmoqda...",
+    "sessionEnded": "Seansingiz tugadi. Saqlamagan narsalarni nusxalang, keyin qayta kiring.",
+    "signInAgain": "Qaytadan kiring",
     "accept": "Qabul qilish",
     "accountId": "Hisob IDsi",
     "alias": "Taxallus",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Qat’iy",
     "queryPlaceholder": "Qidiruv so‘rovini kiriting...",
     "providerAuto": "avtomatik (eng arzon)",
+    "comboOption": "Kombo: {name}",
     "searchTypeWeb": "veb",
     "searchTypeNews": "yangiliklar",
     "optionAny": "istalgan",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — o‘z serverida joylashtiriladigan dasturlash agentlari floti; bitta autentifikatsiya profili ularning barchasini OmniRoute’ga yo‘naltiradi",
       "whycodes": "OpenAI bilan mos base URL'ga ega WhyCodes avtonom CLI agenti",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp kodlash agenti — ~/.vibe/config.toml orqali maxsus provayder",
-      "zed": "Zed kod muharriri — OpenAI bilan mos provayder orqali o'rnatilgan agent"
+      "zed": "Zed kod muharriri — OpenAI bilan mos provayder orqali o'rnatilgan agent",
+      "atomcode": "config.toml-da OpenAI-mos keladigan provayder bilan AtomCode terminal kodlash agenti"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro Amazon hisobini talab qiladi."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "O'rnatish",
+            "desc": "npm o'rnating -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Asosiy URL"
+          },
+          "3": {
+            "title": "API kaliti"
+          },
+          "4": {
+            "title": "Modelni tanlang"
+          },
+          "5": {
+            "title": "Provayderni qo'shing",
+            "desc": "Quyidagi blokni config.toml ga qo'shing. Agar faylda allaqachon omniroute hisobi bo'lsa, uning o'rniga ushbu yozuvni tahrirlang: TOML bir xil jadvalga ikki marta ruxsat bermaydi."
+          },
+          "6": {
+            "title": "Uni standart modelga aylantiring"
+          }
+        },
+        "notes": {
+          "0": "AtomCode ~/ ni o'qiydi.atomcode/config.toml, yoki $ATOMCODE_HOME/config.toml bu o'zgaruvchi o'rnatilganda. Boshqa model uchun yana bitta [model qo'shing.* ] bir xil hisob bilan jadval. AtomCode 128000 tokenli kontekst oynasini qabul qiladi; sizniki farq qilganda model jadvalida context_window ni o'rnating."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Global model qidiruvi (Maxsus kombinatsiya)",
     "builderGlobalSearchPlaceholder": "Barcha provayderlar boʻylab modellarni qidiring (masalan, opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Barchasini qoʻshish",
+    "builderGlobalAddSelected": "Tanlanganni qo'shish ({count})",
+    "builderGlobalClearSelection": "Tanlovni tozalash",
+    "builderGlobalHiddenSelections": "{count} bu natijalardan tashqari tanlangan",
+    "builderGlobalSelectModel": "{model} dan {provider} ni tanlang",
     "builderGlobalShortcuts": "Yorliqlar:",
     "builderGlobalNoResults": "\"{query}\" uchun hech qanday model topilmadi.",
     "builderGlobalProviderLabel": "Provayder:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok veb-cookie fayli uchun to‘ldiruvchi matn",
     "herokuBaseUrlHint": "Heroku asosiy URL manzili bo‘yicha ko‘rsatma",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Firecrawl buluti uchun standartni saqlang yoki o'zingizga xos Firecrawl serveringizning URL kiriting. Agar server sozlamalari ruxsat bermasa, veb-qidiruv mahalliy va shaxsiy manzillarni rad etadi.",
     "hideEmail": "E-pochta manzilini yashirish",
     "imageProviders": "Tasvir provayderlari",
     "videoProviders": "Video yaratish",
     "embeddingRerankProviders": "Embeddinglar va qayta saralash",
     "imagesShortLabel": "Tasvirlar uchun qisqa yorliq",
     "llmProviders": "LLM provayderlari",
-    "localProviderApiKeyOptionalHint": "Mahalliy provayderning ixtiyoriy API kaliti bo‘yicha ko‘rsatma",
-    "localProviderBaseUrlHint": "Mahalliy provayderning asosiy URL manzili bo‘yicha ko‘rsatma",
+    "localServerApiKeyOptionalHint": "Ixtiyoriy. Agar {provider} serveringiz API kalitini talab qilmasa, bo'sh qoldiring.",
+    "localServerBaseUrlHint": "{provider} serveringizning URL. Standart: {baseUrl}",
     "localProviders": "Mahalliy provayderlar",
     "maxConcurrentWholeNumberError": "Maksimal bir vaqtdagi qiymat butun son boʻlishi kerak",
     "m365TierLabel": "Copilot tarifi",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "OmniRoute model narxiga qarab aniqlashiga yo‘l qo‘yish o‘rniga, bu provayderni muayyan marshrutlash tarifiga biriktiring.",
     "museSparkWebCookieHint": "Muse Spark veb-cookie fayli bo‘yicha ko‘rsatma",
     "museSparkWebCookiePlaceholder": "Muse Spark veb-cookie fayli uchun to‘ldiruvchi matn",
+    "nativeJsonSchemaDescription": "Javob_format json_schemani json_object ga tushirish o‘rniga o‘zgarmadi.",
+    "nativeJsonSchemaLabel": "Native JSON sxemasini qo'llab-quvvatlash",
     "oauth": "OAuth",
     "openCliTools": "CLI vositalarini ochish",
     "openSettings": "Sozlamalarni ochish",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Fon vazifalarini (sarlavhalar, xulosalar) avtomatik aniqlash va arzonroq modellarga yo‘naltirish",
     "enableDegradation": "Fon vazifalari uchun modelni pasaytirishni yoqish",
     "enableDegradationHint": "Yoqilganda, sarlavha yaratish va umumlashtirish kabi fon vazifalari avtomatik ravishda arzonroq modellarga yoʻnaltiriladi",
+    "taskRoutingTitle": "Vazifadan xabardor marshrutlash",
+    "taskRoutingDesc": "Har bir so'rovni o'z vazifasi uchun tanlagan modelga yo'naltiring",
+    "taskRoutingEnable": "Vazifadan xabardor marshrutlashni yoqing",
+    "taskRoutingEnableHint": "Yoqilganda, mijoz so'ragan model so'rovning vazifa turi uchun o'rnatilgan model bilan almashtiriladi. Sukut boʻyicha oʻchirilgan.",
+    "taskRoutingAnchorTitle": "Har suhbat uchun bitta model",
+    "taskRoutingAnchorHint": "Suhbatning birinchi taklifidan qaror qabul qiling va har safar ushbu modelni saqlang, shunda tezkor kesh issiq bo'lib qoladi. Claude Code va Codex kabi kodlash agentlari uchun tavsiya etiladi.",
+    "taskRoutingModelsTitle": "Har bir vazifa turi uchun model",
+    "taskRoutingModelsHint": "Mijoz so'ragan modelni saqlash uchun vazifa turini bo'sh qoldiring.",
+    "taskRoutingKeepRequested": "So'ralgan modelni saqlang",
+    "taskRoutingRestoreDefaults": "Standart sozlamalarni tiklash",
+    "taskRoutingTaskCoding": "Kodlash",
+    "taskRoutingTaskAnalysis": "Tahlil",
+    "taskRoutingTaskSummarization": "Xulosa",
+    "taskRoutingTaskBackground": "Fon vazifalari",
+    "taskRoutingTaskVision": "Tasvirlar",
+    "taskRoutingTaskCreative": "Ijodiy yozish",
+    "taskRoutingTaskChat": "Umumiy suhbat",
+    "taskRoutingComplexityTitle": "Murakkab takliflarni kuchliroq modelga yuboring",
+    "taskRoutingComplexityHint": "So'rovga 0 dan 100 gacha ball beradi (har bir suhbat uchun bitta model yoqilgan bo'lgan birinchi so'rov). Eshik chegarasida yoki undan yuqori bo'lgan agent so'rovlari quyidagi modelga o'tadi; asboblarsiz, fon vazifalari va tasvirlarsiz so'rovlar hech qachon bajarilmaydi.",
+    "taskRoutingComplexityModel": "Kuchli model",
+    "taskRoutingComplexityThreshold": "Eshik",
+    "taskRoutingComplexityModelRequired": "Buni yoqish uchun kuchliroq modelni tanlang.",
+    "taskRoutingStats": "{detected} so'rovlari tekshirildi, {routed} yo'naltirildi",
+    "taskRoutingLoadFailed": "Task-aware Routing sozlamalarini yuklab bo‘lmadi.",
+    "taskRoutingSaveFailed": "Oʻzgartirishni saqlab boʻlmadi. Qayta urinib ko'ring.",
     "tasksDetected": "Aniqlangan vazifalar",
     "degradationMap": "Modelni pasaytirish xaritasi",
     "premiumModel": "Premium model",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Aniq moslik taxalluslari sozlanmagan.",
     "wildcardRulesTitle": "Joker belgili qoidalar",
     "noWildcardAliasesConfigured": "Joker belgili taxalluslar sozlanmagan.",
+    "dbAliasesTitle": "DB taxalluslari",
+    "dbAliasesDesc": "Ma'lumotlar bazasi nom maydonida saqlangan taxalluslar. Hech qanday sozlamalar qatori ularni bu yerda ko'rsatmasa ham, ular marshrutlashda qatnashadilar.",
+    "noDbAliasesConfigured": "Hech qanday DB taxalluslari saqlanmadi.",
+    "dbAliasOrphaned": "yetim qolgan",
+    "dbAliasOrphanedTitle": "Maqsad provayderi endi mavjud emas — mos keladigan so‘rovlar 401 bilan bajarilmaydi.",
     "overview": "Umumiy ko‘rinish",
     "unknownError": "Noma’lum xato",
     "pricingSourceLiteLLM": "LiteLLM (Hamjamiyat)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Haftalik oynada bu foizdan kamroq vaqt qolganda, 5 soatlik tiklashni o'tkazib yuboring.",
     "bankedResetAutoApplyExpiringHoursLabel": "Kredit oynasining amal qilish muddati (soat)",
     "bankedResetAutoApplyExpiringHoursHint": "Shu ko'p soat ichida muddati tugaydigan kredit cheklovsiz ham sotib olinishi mumkin.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Kredit oynasining amal qilish muddati (daqiqa)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Yuqoridagi soatlarga qo'shimcha daqiqalar qo'shildi: soat 0 va 10 daqiqalar bilan, kredit muddati 10 daqiqa yoki undan kamroq vaqt ichida tugaydi. Butun soatlardan foydalanishda davom etish uchun daqiqalarni 0 ga qaytaring.",
     "bankedResetAutoApplyExpiringUsedLabel": "Kreditning minimal foydalanish muddati (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Muddati tugagan kreditlar uchun hisob eng band oynasining kamida shu foizidan foydalangan bo'lishi kerak.",
     "bankedResetAutoApplyPoolTitle": "Hovuz",
@@ -10580,6 +10650,7 @@
         "usa": "AQSH",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Janubiy Afrika)",
+        "russian": "rus",
         "full": "To'liq"
       },
       "builtinTypes": "O'rnatilgan turlar",
@@ -10606,7 +10677,12 @@
         "za_id": "Janubiy Afrika ID raqamlari",
         "za_phone": "Janubiy Afrika telefon raqamlari",
         "za_vat": "Janubiy Afrika VAT raqamlari",
-        "za_tax_ref": "Janubiy Afrika soliq ma'lumotnomalari"
+        "za_tax_ref": "Janubiy Afrika soliq ma'lumotnomalari",
+        "phone_ru": "Rus telefon raqamlari",
+        "passport_ru": "Rossiya ichki pasportlari",
+        "snils_ru": "Rus SNILS raqamlari",
+        "inn_ru": "Rus INN soliq IDs",
+        "vin": "Avtomobil identifikatsiya raqamlari (VIN)"
       },
       "customPatterns": "Maxsus andozalar",
       "customPatternsDesc": "Mosliklar [CUSTOM_REDACTED] bilan almashtiriladi. Ko'pi bilan {max} ta andoza. Halokatli orqaga qaytish xavfi bor andozalar rad etiladi.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Andozani sinash uchun namuna matn",
       "test": "Sinash",
       "testMatches": "{count} ta moslik",
+      "notMaskedInStream": "Oqimli javobda ushbu namunaning bir qismi naqsh mos kelishidan oldin chiqib ketadi.",
       "testFailed": "Andoza rad etildi: {message}",
       "add": "Andoza qo'shish",
       "saved": "Saqlandi",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Yoki boshqaruv paneli portini SSH orqali yo‘naltiring va OmniRoute’ni tunnel orqali qayta yuklang:",
     "googleLoopbackTunnelNote": "{userPlaceholder} o‘rniga SSH foydalanuvchi nomingizni kiriting, terminalni ochiq qoldiring, so‘ng {localUrl} manzilini ochib, u yerdan qayta ulaning.",
     "googleLoopbackHeadlessAlt": "Hech qanday mahalliy qayta chaqiruvsiz, to‘liq grafik interfeyssiz rejimda foydalanish uchun <a>o‘zingizning Google OAuth hisob ma’lumotlaringizni sozlang</a> va ochiq bazaviy URL manzilini belgilang.",
+    "googlePublicCallbackNotice": "Google OmniRoute xizmat ko'rsatadigan {redirectUri} ga qayta yo'naltiradi. Agar brauzer avtomatik ravishda ushbu dialog oynasiga qaytmasa, manzil satridan URL qayta qo'ng'iroqni nusxalash va uni pastga qo'ying.",
     "remoteAccessInfo": "Masofaviy kirish: OmniRoute’ga masofadan kirayotganingiz sababli, avtorizatsiyadan so‘ng xato sahifasini ko‘rasiz (localhost topilmadi). Bu odatiy holat — brauzerning manzil satridan to‘liq URL manzilini nusxalab, quyidagi maydonga joylashtiring.",
     "loopbackMismatchTitle": "Bu manzildan kirishni yakunlab bo‘lmaydi",
     "loopbackMismatchWhatHappened": "Nima yuz bermoqda",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Boshdan-oxirigacha",
     "throughputRate": "{value} token/sek",
     "throughputMeasuredExplanation": "Post-birinchi token birinchi va oxirgi provayderning chiqishni o'qishlari orasidagi vaqtdan foydalanadi va birinchi tokenni istisno qiladi. End-to-end barcha chiqish belgilaridan va to'liq so'rov davomiyligidan foydalanadi. Buferli etkazib berish o'lchangan tezlikni oshirishi mumkin.",
-    "throughputExplanation": "Ikkala koʻrsatkich ham chiqish va mulohaza tokenlari sonidan kattasini ishlatadi. Birinchi tokendan keyingi koʻrsatkich haqiqiy TTFTni hisobga olmaydi; aks holda u toʻliq davomiylikdan foydalanadi. Boshdan-oxirigacha har doim toʻliq davomiylikdan foydalanadi. Buferlangan javob model tezroq generatsiya qilmasa ham, yuqori portlash yetkazib berish tezligiga ega boʻlishi mumkin."
+    "throughputExplanation": "Ikkala koʻrsatkich ham chiqish va mulohaza tokenlari sonidan kattasini ishlatadi. Birinchi tokendan keyingi koʻrsatkich haqiqiy TTFTni hisobga olmaydi; aks holda u toʻliq davomiylikdan foydalanadi. Boshdan-oxirigacha har doim toʻliq davomiylikdan foydalanadi. Buferlangan javob model tezroq generatsiya qilmasa ham, yuqori portlash yetkazib berish tezligiga ega boʻlishi mumkin.",
+    "hiddenRows": "{count} yashirin",
+    "hideInternal": "Ichki ma'lumotlarni yashirish",
+    "hideInternalTooltip": "Ichki so'rovlarni yashirish (model-sinxron, ulanish-test, model-test, kombinatsiyalangan test)",
+    "hideEmbeddings": "O'rnatishlarni yashirish",
+    "hideEmbeddingsTooltip": "O'rnatish so'rovlarini yashirish (/v1/embeddings)",
+    "hideCategories": "Kategoriyalar",
+    "hideCategoriesTitle": "So‘rov toifalarini yashirish",
+    "hideCategoriesShowAll": "Hammasini ko'rsatish",
+    "hideCategoriesResetDefaults": "Standart sozlamalarni tiklash",
+    "categoryEmbeddings": "O'rnatishlar",
+    "categoryRerank": "Qayta tartiblash",
+    "categorySearch": "Qidiruv",
+    "categoryImages": "Tasvirlar",
+    "categoryVideos": "Videolar",
+    "categoryMusic": "Musiqa",
+    "categoryChat": "Chat",
+    "categoryResponses": "Javoblar",
+    "categoryMessages": "Xabarlar",
+    "categoryCompletions": "Tugallashlar",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Barchasi",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Sertifikat ishonchli emas",
     "investigatingNotice": "Bu agent tekshirilmoqda. Hostlar va API qamrovi hali ham aniqlanmoqda. Yuqori oqimdagi API hujjatlashtirilgach, sozlash imkoniyati mavjud bo‘ladi.",
     "modelMappingsLabel": "Model mosliklari",
+    "captureOnlyNotice": "Faqat suratga olish: AgentBridge ushbu agentning yuqoridagi hostlarga soʻrovlarini Traffic Inspector ilovasida yozib oladi va ularni oʻzgarishsiz yoʻnaltiradi. Model xaritalari qo'llanilmaydi.",
     "sourceModel": "Manba modeli (agentning o‘z modeli)",
     "targetModel": "Maqsadli model (OmniRoute)",
     "noMappings": "Model mosliklari sozlanmagan. Modellarni avtomatik aniqlash uchun sozlash ustasini ishga tushiring.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "Antigravity CLI chiqish soʻrovlarini ixtiyoriy Go HTTP/1.1 yonboshi orqali yoʻnaltiring. Yotoq mashinasi ishga tushganda mavjud bo'lishi kerak. Standart olib kelish yon aravacha mavjud bo'lmaganda yoki qayta urinish xavfsiz bo'lganda ishlatiladi. Sukut boʻyicha oʻchirilgan."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Kesh-iliq so'rovlarni teg",
+        "description": "Chiqishini 1 tokenga (max_tokens, max_completion_tokens yoki max_output_tokens) va mijoz seansini nomlaydigan so‘rov uchun qo‘ng‘iroqlar jurnalida cache_warm so‘rov turini saqlang. Faqat jurnal yorlig'i: marshrutlash, kvota va foydalanish hisoblagichlari o'zgarmasdir. Sukut bo'yicha o'chirilgan: bu qatorlar avvalgidek bo'sh so'rov turini saqlaydi."
       }
     },
     "envOnlyHint": "Joylashtirish muhitidan o'qing. Boshqaruv paneli uni o'zgartira olmaydi."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Bu ro‘yxat serverdan qanchalik tez yangilanishini belgilaydi.",
     "autoRefresh": "Avto yangilash",
     "loading": "Suhbatlar yuklanmoqda...",
+    "noConversations": "Hozircha ko'p burilishli suhbatlar yo'q.",
+    "generating": "Yaratilmoqda…",
+    "turnsCount": "{count, plural, one {# burilish} other {# aylanadi}}",
     "colConversation": "Suhbat",
     "colTurns": "Navbatlar",
     "colContinuation": "Davomi",
@@ -17973,7 +18079,24 @@
     "btnDisable": "O'chirish",
     "btnEnable": "Yoqish",
     "btnEdit": "Tahrirlash",
-    "btnDelete": "O'chirish"
+    "btnDelete": "O'chirish",
+    "fieldName": "Ism",
+    "fieldNamePlaceholder": "Ishlab chiqarish ombori",
+    "fieldType": "Belgilangan manzil turi",
+    "keepStoredValue": "Saqlangan qiymatni saqlash uchun bo'sh qoldiring",
+    "fieldBatchSize": "To'plam hajmi",
+    "fieldBatchSizeHint": "Har bir kursor to'plamidagi qatorlar",
+    "fieldMaxRows": "Har bir yugurish uchun maksimal qatorlar",
+    "fieldMaxRowsHint": "Bir soatlik yugurishni cheklaydi",
+    "fieldIncludeBodies": "Ko'rsatmalar va javoblarni eksport qiling",
+    "fieldIncludeBodiesNotice": "Jurnallar tafsilotlari panelida ko'rsatilgan so'rov va javob yuklarini, shu jumladan har bir qo'ng'iroqning mijoz va provayder ko'rinishini jo'natadi. Hisob ma'lumotlari maydonlari tahrirlangan. So'rovga qo'yilgan kalitlar emas. Qoʻngʻiroq roʻyxatga olinganda PII masking (PII_RESPONSE_SANITIZATION, sukut boʻyicha oʻchirilgan) boʻlmasa, soʻrovlar va javoblardagi shaxsiy maʼlumotlar maskadan chiqariladi. Jurnalsiz API kaliti bilan qilingan qo'ng'iroqlar foydali yuklarni saqlamaydi, shuning uchun ular hech qanday yukni olib ketmaydi.",
+    "fieldMaxBodyBytes": "Har bir maydon uchun maksimal yuk bayti",
+    "fieldMaxBodyBytesHint": "Uzunroq foydali yuklar tushirilmaydi, kesiladi",
+    "fieldEnabled": "Yoqilgan — soatlik eksportga kiradi",
+    "saveChanges": "O'zgarishlarni saqlang",
+    "createDestination": "Belgilangan manzilni yarating",
+    "editDialogTitle": "Eksport manzilini tahrirlash",
+    "addDialogTitle": "Eksport manzilini qo'shing"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI hisoblar",

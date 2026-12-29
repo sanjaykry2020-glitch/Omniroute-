@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "限制必须是正整数。",
     "starHint": "★ OmniRoute是免费的。如果有帮助，明星会帮助其他人找到它： {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command}仅适用于本机，但目标是{server}。一切都没有改变。",
+    "useThere": "  对于该服务器，运行：omniroute {alternative}",
+    "runOnThatMachine": "  对于该服务器，在该机器上运行它。",
+    "runHere": "  对于本机，请使用： --base-url {url}",
+    "actsHere": "omniroute {command}作用于本机，而不是{server}。",
+    "needsValue": "--base-url和--context需要一个值。一切都没有改变。"
+  },
   "setup": {
     "title": "OmniRoute 设置",
+    "database": "数据库： {path}",
+    "askPassword": "现在设置管理员密码吗？",
     "passwordPrompt": "管理员密码",
+    "confirmPassword": "确认密码",
+    "passwordMismatch": "密码不匹配。",
+    "passwordTooShort": "密码必须至少为 8 个字符。",
+    "passwordSkipped": "已跳过密码设置。仪表板登录保持禁用状态。",
+    "askProvider": "现在添加您的第一个提供者吗？",
+    "chooseProvider": "选择提供者：",
+    "provider": "提供者",
+    "providerApiKey": "{name} API密钥",
+    "providerApiKeyRequired": "需要提供者API密钥。通过--api-key或OMNIROUTE_API_KEY。",
     "providerPrompt": "默认提供者（留空跳过）",
     "done": "设置完成",
     "passwordSet": "管理员密码已配置",
@@ -27,8 +46,10 @@
     "testPassed": "提供者测试通过",
     "testFailed": "提供者测试失败：{error}",
     "loginEnabled": "登录：已启用（密码已更新）",
+    "loginUnchanged": "登录：已启用",
     "loginDisabled": "登录：已禁用",
     "providerInfo": "提供者：{info}",
+    "providerSkipped": "提供者：已跳过",
     "opencode": "安装并配置随附的 @omniroute/opencode-plugin 以用于 OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "管理成本预算",
+      "unknownKey": "没有API密钥具有名称或ID “{scope}”。每个预算都属于一个API键。",
+      "ambiguousKey": "几个API密钥被命名为“{scope}”。使用以下IDs之一： {ids}",
       "set": {
-        "scope": "预算范围（默认：全局）",
-        "period": "预算周期：daily|weekly|monthly（默认：monthly）"
+        "key": "要限制的API密钥的名称或ID",
+        "period": "预算周期：daily|weekly|monthly（默认：monthly）",
+        "invalidAmount": "无效金额： {amount}。使用大于 0 的数字或“使用预算重置<key>”来删除限制。",
+        "limitEnded": "警告：“{name}”上 ${limit}的{period}限制不再适用。是从涨停板来的。要再次设置，请运行：omniroute use Budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "取消“{name}”的所有预算限制？其警告阈值和复位时间也丢失。"
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "按 API 密钥筛选日志"
     },
     "utilization": {
-      "description": "显示 API 密钥利用率指标",
-      "api_key": "按 API 密钥筛选"
+      "description": "显示 API 密钥利用率指标"
     },
     "history": {
       "description": "显示请求历史",
@@ -295,7 +322,6 @@
     "confirmRestore": "用 {ts} 的备份覆盖当前数据？",
     "createDescription": "创建 OmniRoute 数据备份",
     "nameOpt": "自定义备份名称",
-    "cloudOpt": "将备份上传到云存储",
     "encryptOpt": "使用 AES-256-GCM 加密备份",
     "keyFileOpt": "包含加密密码的文件路径",
     "excludeOpt": "排除匹配模式的文件（可重复）",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "加密密码：",
     "noPassphrase": "加密备份需要密码。",
     "restoreDecryptFailed": "备份{name}无法解密（密码错误或文件损坏）；一切都没有改变。",
-    "cloudFailed": "警告：云上传失败。本地备份已保存。",
-    "cloudUploaded": "云备份已上传：{url}",
+    "cloudRefused": "--cloud不起作用，现在被拒绝。什么也没做。如果没有它，备份将保留在本机上。",
     "auto": {
       "title": "备份计划",
       "enableDescription": "启用定时自动备份",
@@ -357,6 +382,15 @@
     "noProviders": "未配置提供者。添加：omniroute keys add"
   },
   "update": {
+    "description": "检查或应用OmniRoute更新",
+    "title": "OmniRoute更新",
+    "current": "当前版本： {version}",
+    "latest": "最新版本： {version}",
+    "currentUnknown": "无法确定当前版本",
+    "latestUnknown": "无法检查最新版本。 npm 可用吗？",
+    "applyHint": "运行`omniroute update --apply`自动安装。",
+    "confirm": "继续更新{latest}吗？",
+    "backupFailed": "创建备份失败。正在中止更新。",
     "checking": "正在检查更新...",
     "upToDate": "已是最新版本（{version}）。",
     "available": "有可用更新：{current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "显示的日志行数",
     "typeRequired": "需要隧道类型。",
     "noLogs": "没有可用日志。",
-    "notAvailable": "隧道信息不可用。",
-    "noTunnels": "没有活动隧道。",
+    "approveFirst": "Tailscale 首先需要您的批准。打开{url}并重试。",
+    "notOpened": "隧道没有打开。",
+    "stillOpen": "隧道仍然开放。",
     "infoTitle": "隧道信息：{type}",
     "rotated": "隧道 URL 已轮换：{url}",
     "confirmRotate": "轮换隧道 {type}？（将生成新 URL）"
@@ -583,8 +618,7 @@
       "description": "列出已安装的技能",
       "type": "按类型筛选（sandbox|custom|builtin|hybrid|skillssh）",
       "enabled": "仅显示已启用的技能",
-      "disabled": "仅显示已禁用的技能",
-      "api_key": "按 API 密钥筛选"
+      "disabled": "仅显示已禁用的技能"
     },
     "get": {
       "description": "按 ID 获取技能详情"
@@ -1027,16 +1061,13 @@
       "provider": "提供者名称",
       "baseUrl": "节点的基础 URL",
       "name": "节点名称",
-      "weight": "负载均衡权重",
-      "region": "区域标签",
+      "type": "节点使用哪个API",
+      "apiType": "节点服务的OpenAI API （聊天、响应、嵌入……）",
       "authHeader": "自定义认证标头（key=value）"
     },
     "update": {
       "baseUrl": "新的基础 URL",
-      "name": "新名称",
-      "weight": "新权重",
-      "region": "新区域",
-      "enabled": "启用或禁用（true|false）"
+      "name": "新名称"
     },
     "remove": {
       "yes": "跳过确认"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "使用 AI 评分为任务推荐最佳组合",
       "task": "任务描述",
-      "maxCost": "每次请求的最大成本（美元）",
-      "maxLatencyMs": "最大延迟（毫秒）",
-      "weights": "JSON 评分权重，例如 {\"latency\":0.7,\"cost\":0.3}",
       "top": "要显示的候选数（默认：5）",
       "explain": "将理由打印到 stderr",
       "switch": "激活排名最高的组合"
@@ -1292,9 +1320,7 @@
     "filter": "按级别筛选（error,warn,info）— 逗号分隔",
     "lines": "要获取的行数",
     "timeout": "连接超时（毫秒）",
-    "baseUrl": "OmniRoute API 基础 URL",
     "requestId": "按请求 ID 筛选",
-    "apiKey": "按 API 密钥筛选",
     "combo": "按组合名称筛选",
     "status": "按 HTTP 状态码筛选",
     "durationMin": "最小请求持续时间（毫秒）",

@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "حد ایک مثبت صحیح عدد ہونی چاہیے۔",
     "starHint": "★ OmniRoute مفت ہے۔ اگر اس سے مدد ملتی ہے، تو ستارہ دوسروں کو اسے تلاش کرنے میں مدد کرتا ہے: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} صرف اس مشین پر کام کرتا ہے، لیکن ہدف {server} ہے۔ کچھ بھی نہیں بدلا تھا۔",
+    "useThere": "  اس سرور کے لیے، چلائیں: omniroute {alternative}",
+    "runOnThatMachine": "  اس سرور کے لیے، اسے اس مشین پر چلائیں۔",
+    "runHere": "  اس مشین کے لیے، استعمال کریں: --base-url {url}",
+    "actsHere": "omniroute {command} اس مشین پر کام کرتا ہے، {server} پر نہیں۔",
+    "needsValue": "--base-url اور --context ایک قدر کی ضرورت ہے۔ کچھ بھی نہیں بدلا تھا۔"
+  },
   "setup": {
     "title": "OmniRoute سیٹ اپ",
+    "database": "ڈیٹا بیس: {path}",
+    "askPassword": "ابھی ایڈمن پاس ورڈ سیٹ کریں؟",
     "passwordPrompt": "ایڈمن پاس ورڈ",
+    "confirmPassword": "پاس ورڈ کی تصدیق کریں۔",
+    "passwordMismatch": "پاس ورڈز مماثل نہیں ہیں۔",
+    "passwordTooShort": "پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے۔",
+    "passwordSkipped": "پاس ورڈ سیٹ اپ چھوڑ دیا گیا۔ ڈیش بورڈ لاگ ان غیر فعال رہتا ہے۔",
+    "askProvider": "اپنا پہلا فراہم کنندہ ابھی شامل کریں؟",
+    "chooseProvider": "ایک فراہم کنندہ کا انتخاب کریں:",
+    "provider": "فراہم کرنے والا",
+    "providerApiKey": "{name} API کلید",
+    "providerApiKeyRequired": "فراہم کنندہ API کلید درکار ہے۔ --api-key یا OMNIROUTE_API_KEY پاس کریں۔",
     "providerPrompt": "ڈیفالٹ پرووائیڈر (چھوڑنے کے لیے خالی رہنے دیں)",
     "done": "سیٹ اپ مکمل ہو گیا",
     "passwordSet": "ایڈمن پاس ورڈ کنفیگر کر دیا گیا",
@@ -27,8 +46,10 @@
     "testPassed": "پرووائیڈر کی جانچ کامیاب رہی",
     "testFailed": "پرووائیڈر کی جانچ ناکام رہی: {error}",
     "loginEnabled": "لاگ اِن: فعال (پاس ورڈ اپ ڈیٹ کر دیا گیا)",
+    "loginUnchanged": "لاگ ان: فعال",
     "loginDisabled": "لاگ اِن: غیر فعال",
     "providerInfo": "پرووائیڈر: {info}",
+    "providerSkipped": "فراہم کنندہ: چھوڑ دیا گیا۔",
     "opencode": "OpenCode کے لیے شامل شدہ @omniroute/opencode-plugin انسٹال اور کنفیگر کریں"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "لاگت کے بجٹس کا نظم کریں",
+      "unknownKey": "کسی API کلید کا نام یا ID \"{scope}\" نہیں ہے۔ ہر بجٹ ایک API کلید سے تعلق رکھتا ہے۔",
+      "ambiguousKey": "کئی API کیز کو \"{scope}\" کا نام دیا گیا ہے۔ ان میں سے ایک IDs استعمال کریں: {ids}",
       "set": {
-        "scope": "بجٹ کا دائرۂ کار (ڈیفالٹ: global)",
-        "period": "بجٹ کی مدت: daily|weekly|monthly (ڈیفالٹ: monthly)"
+        "key": "محدود کرنے کے لیے API کلید کا نام یا ID",
+        "period": "بجٹ کی مدت: daily|weekly|monthly (ڈیفالٹ: monthly)",
+        "invalidAmount": "غلط رقم: {amount} حدود کو ہٹانے کے لیے 0 سے اوپر کا نمبر استعمال کریں، یا \"استعمال بجٹ ری سیٹ <key>\" کریں۔",
+        "limitEnded": "انتباہ: \"{name}\" پر ${limit} کی {period} حد اب لاگو نہیں ہوگی۔ یہ روزانہ کی حد سے آیا تھا۔ اسے دوبارہ ترتیب دینے کے لیے، چلائیں: omniroute use بجٹ set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "\"{name}\" کی ہر بجٹ کی حد کو ہٹا دیں؟ اس کی وارننگ تھریشولڈ اور ری سیٹ کا وقت بھی ضائع ہو گیا ہے۔"
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "API کلید کے لحاظ سے لاگز فلٹر کریں"
     },
     "utilization": {
-      "description": "API کلید کے استعمال کے میٹرکس دکھائیں",
-      "api_key": "API کلید کے لحاظ سے فلٹر کریں"
+      "description": "API کلید کے استعمال کے میٹرکس دکھائیں"
     },
     "history": {
       "description": "درخواستوں کی تاریخ دکھائیں",
@@ -295,7 +322,6 @@
     "confirmRestore": "کیا موجودہ ڈیٹا کو {ts} کے بیک اپ سے اوور رائٹ کر دیں؟",
     "createDescription": "OmniRoute ڈیٹا کا بیک اپ بنائیں",
     "nameOpt": "حسبِ ضرورت بیک اپ نام",
-    "cloudOpt": "بیک اپ کو کلاؤڈ اسٹوریج پر اپ لوڈ کریں",
     "encryptOpt": "بیک اپ کو AES-256-GCM کے ساتھ انکرپٹ کریں",
     "keyFileOpt": "انکرپشن پاس فریز والی فائل کا پاتھ",
     "excludeOpt": "پیٹرن سے مماثل فائل خارج کریں (قابلِ تکرار)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "انکرپشن پاس فریز:",
     "noPassphrase": "انکرپٹڈ بیک اپ کے لیے پاس فریز درکار ہے۔",
     "restoreDecryptFailed": "بیک اپ {name} ڈکرپٹ نہیں کیا جا سکا (غلط پاس فریز یا خراب فائل)؛ کچھ بھی نہیں بدلا.",
-    "cloudFailed": "انتباہ: کلاؤڈ اپ لوڈ ناکام رہا۔ مقامی بیک اپ محفوظ کر لیا گیا۔",
-    "cloudUploaded": "کلاؤڈ بیک اپ اپ لوڈ ہو گیا: {url}",
+    "cloudRefused": "--cloud کام نہیں کرتا اور اب انکار کر دیا گیا ہے۔ کچھ نہیں کیا گیا۔ اس کے بغیر اس مشین پر بیک اپ رکھا جاتا ہے۔",
     "auto": {
       "title": "بیک اپ شیڈول",
       "enableDescription": "شیڈول شدہ خودکار بیک اپس فعال کریں",
@@ -357,6 +382,15 @@
     "noProviders": "کوئی فراہم کنندہ تشکیل نہیں دیا گیا۔ اس کمانڈ سے ایک شامل کریں: omniroute keys add"
   },
   "update": {
+    "description": "OmniRoute اپ ڈیٹس کو چیک کریں یا لاگو کریں۔",
+    "title": "OmniRoute اپ ڈیٹ",
+    "current": "موجودہ ورژن: {version}",
+    "latest": "تازہ ترین ورژن: {version}",
+    "currentUnknown": "موجودہ ورژن کا تعین نہیں کیا جا سکا",
+    "latestUnknown": "تازہ ترین ورژن چیک نہیں کیا جا سکا۔ کیا npm دستیاب ہے؟",
+    "applyHint": "خود کار طریقے سے انسٹال کرنے کے لیے `omniroute update --apply` چلائیں۔",
+    "confirm": "{latest} میں اپ ڈیٹ کے ساتھ آگے بڑھیں؟",
+    "backupFailed": "بیک اپ بنانے میں ناکام۔ اپ ڈیٹ کو روکا جا رہا ہے۔",
     "checking": "اپ ڈیٹس کی جانچ جاری ہے...",
     "upToDate": "پہلے ہی تازہ ترین ہے ({version})۔",
     "available": "اپ ڈیٹ دستیاب ہے: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "دکھائی جانے والی لاگ لائنوں کی تعداد",
     "typeRequired": "ٹنل کی قسم درکار ہے۔",
     "noLogs": "کوئی لاگز دستیاب نہیں ہیں۔",
-    "notAvailable": "ٹنل کی معلومات دستیاب نہیں ہیں۔",
-    "noTunnels": "کوئی فعال ٹنلز نہیں ہیں۔",
+    "approveFirst": "ٹیل اسکیل کو پہلے آپ کی منظوری درکار ہے۔ {url} کھولیں اور دوبارہ کوشش کریں۔",
+    "notOpened": "سرنگ نہیں کھلی۔",
+    "stillOpen": "سرنگ اب بھی کھلی ہے۔",
     "infoTitle": "ٹنل کی معلومات: {type}",
     "rotated": "ٹنل URL تبدیل کر دیا گیا: {url}",
     "confirmRotate": "ٹنل {type} کا URL تبدیل کریں؟ (ایک نیا URL بنایا جائے گا)"
@@ -583,8 +618,7 @@
       "description": "انسٹال شدہ اسکلز کی فہرست دکھائیں",
       "type": "قسم کے لحاظ سے فلٹر کریں (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "صرف فعال اسکلز دکھائیں",
-      "disabled": "صرف غیر فعال اسکلز دکھائیں",
-      "api_key": "API key کے لحاظ سے فلٹر کریں"
+      "disabled": "صرف غیر فعال اسکلز دکھائیں"
     },
     "get": {
       "description": "ID کے ذریعے کسی اسکل کی تفصیلات حاصل کریں"
@@ -1027,16 +1061,13 @@
       "provider": "فراہم کنندہ کا نام",
       "baseUrl": "نوڈ کے لیے بنیادی URL",
       "name": "نوڈ کا نام",
-      "weight": "لوڈ بیلنسنگ کا وزن",
-      "region": "علاقائی ٹیگ",
+      "type": "کون سا API بولتا ہے۔",
+      "apiType": "OpenAI API جو نوڈ پیش کرتا ہے (چیٹ، جوابات، سرایت، ...)",
       "authHeader": "حسبِ ضرورت توثیقی ہیڈر (key=value)"
     },
     "update": {
       "baseUrl": "نیا بنیادی URL",
-      "name": "نیا نام",
-      "weight": "نیا وزن",
-      "region": "نیا علاقہ",
-      "enabled": "فعال یا غیر فعال کریں (true|false)"
+      "name": "نیا نام"
     },
     "remove": {
       "yes": "تصدیق چھوڑ دیں"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "AI اسکورنگ استعمال کرتے ہوئے کسی کام کے لیے بہترین کومبو تجویز کریں",
       "task": "کام کی تفصیل",
-      "maxCost": "فی درخواست زیادہ سے زیادہ لاگت، USD میں",
-      "maxLatencyMs": "زیادہ سے زیادہ تاخیر، ملی سیکنڈ میں",
-      "weights": "JSON اسکورنگ کے اوزان، مثلاً {\"latency\":0.7,\"cost\":0.3}",
       "top": "دکھائے جانے والے بہترین امیدواروں کی تعداد (ڈیفالٹ: 5)",
       "explain": "وجہ stderr پر پرنٹ کریں",
       "switch": "سب سے اعلیٰ درجہ یافتہ کومبو فعال کریں"
@@ -1292,9 +1320,7 @@
     "filter": "سطح کے لحاظ سے فلٹر کریں (error,warn,info) — کاما سے جدا",
     "lines": "حاصل کی جانے والی سطروں کی تعداد",
     "timeout": "کنکشن ٹائم آؤٹ، ms میں",
-    "baseUrl": "OmniRoute API کا بنیادی URL",
     "requestId": "درخواست ID کے لحاظ سے فلٹر کریں",
-    "apiKey": "API کلید کے لحاظ سے فلٹر کریں",
     "combo": "کامبو نام کے لحاظ سے فلٹر کریں",
     "status": "HTTP اسٹیٹس کوڈ کے لحاظ سے فلٹر کریں",
     "durationMin": "درخواست کا کم از کم دورانیہ، ms میں",

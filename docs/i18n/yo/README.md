@@ -12,11 +12,11 @@
 
 **Èdá [Diego Souza](https://github.com/diegosouzapw) ló dá a**
 
-<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Má ṣe dá kóòdù dúró láé. Gbogbo irinṣẹ AI → àwọn olupese 541 — 140+ tí ó ní ìfilọ́ ọ̀fẹ́ — nípasẹ̀ endpoint kan. Claude Code, Codex, Cursor, Cline, Copilot & Antigravity sínú Claude / GPT / Gemini Ọ̀fẹ́ pẹ̀lú auto-fallback. Àkójọpọ̀ RTK + Caveman dín kómpírẹ́ṣọ̀n kù, ó sì ń fi 15–95% àwọn token pamọ́ (~89% ní ìpíndọ́gba) — má ṣe dé ààlà láé. Àwọn olupese AI 541 · 140+ tí ó ní ìfilọ́ ọ̀fẹ́ · àwọn ọgbọ́n routing 22 · $0 láti bẹ̀rẹ̀. ~11.8B token ọ̀fẹ́ lóṣù kan, tí gbogbo ìlà katalogi kọọkan kó jọ, pẹ̀lú àwọn ìfilọ́ tí ó ti parí"/>
+<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Má ṣe dá kóòdù dúró láé. Gbogbo irinṣẹ AI → àwọn olupese 548 — 140+ tí ó ní ìfilọ́ ọ̀fẹ́ — nípasẹ̀ endpoint kan. Claude Code, Codex, Cursor, Cline, Copilot & Antigravity sínú Claude / GPT / Gemini Ọ̀fẹ́ pẹ̀lú auto-fallback. Àkójọpọ̀ RTK + Caveman dín kómpírẹ́ṣọ̀n kù, ó sì ń fi 15–95% àwọn token pamọ́ (~89% ní ìpíndọ́gba) — má ṣe dé ààlà láé. Àwọn olupese AI 548 · 140+ tí ó ní ìfilọ́ ọ̀fẹ́ · àwọn ọgbọ́n routing 22 · $0 láti bẹ̀rẹ̀. ~11.8B token ọ̀fẹ́ lóṣù kan, tí gbogbo ìlà katalogi kọọkan kó jọ, pẹ̀lú àwọn ìfilọ́ tí ó ti parí"/>
 
 <br/>
 
-**~11.8B\* token ọ̀fẹ́ lóṣù kan. Àwọn olupese 541, 78 tí ó ní àyè ọ̀fẹ́. Àwọn model ọ̀fẹ́ ọ̀tọ̀ọ̀tọ̀ 311.**
+**~11.8B\* token ọ̀fẹ́ lóṣù kan. Àwọn olupese 548, 78 tí ó ní àyè ọ̀fẹ́. Àwọn model ọ̀fẹ́ ọ̀tọ̀ọ̀tọ̀ 311.**
 
 OmniRoute ń fi àwọn free tier ti ọ̀pọ̀lọpọ̀ olupese AI sílẹ̀ lẹ́yìn API `/v1` kan ṣoṣo, pẹ̀lú àwọn bọtìnì tí o san fún àti endpoint OpenAI-compatible tàbí Anthropic àṣà rẹ. Ó yan route kan fún ìbéèrè kọ̀ọ̀kan, ó sì lọ sí olupese tó kàn nígbà tí ọ̀kan bá dé ààlà rẹ̀. Ó ń tọpinpin gbogbo quota, kí o lè mọ ohun tó ṣẹ́kù, àti pé prompt compression ń jẹ́ kí quota kọ̀ọ̀kan pẹ́ síi. Gbogbo rẹ̀ jẹ́ ọ̀fẹ́ àti open source.
 
@@ -213,7 +213,7 @@ curl http://localhost:20128/v1/chat/completions \
 
 # Ìlérí náà
 
-<img src="../../diagrams/promise-pillars.svg" width="100%" alt="Ìlérí náà — Endpoint kan àti àwọn olupese 541. Fallback aládàáṣiṣẹ́ ń jẹ́ kí darí máa bá a lọ nígbà tí ibi-afẹ́fẹ́ mìíràn tí ó ní ìlera bá wà. Àwọn òpó mẹ́fà: fallback tó lágbára káàkiri àwọn olupese 541 · àwọn ifipamọ́ token tó tó 95% lórí àwọn iṣẹ́ tí ó yẹ · $0 láti bẹ̀rẹ̀ pẹ̀lú àwọn olupese 140+ tí ó ní ìpèsè ọ̀fẹ́ àti àwọn olupese 59 tí ó máa ń pèsè ọ̀fẹ́ lọ́fẹ̀ẹ́/nípasẹ̀ keyless · àwọn ìṣọ̀kan CLI/agent 39 nípasẹ̀ config kan · ìbámu pẹ̀lú OpenAI, Claude, Gemini àti Responses API ní /v1 · àwọn ìṣàkóso production pẹ̀lú circuit breakers, TLS stealth, MCP 129 tools, A2A, memory, guardrails, evals àti àwọn ìkéde ìdánwò static 65,000+ káàkiri àwọn fáìlì ìdánwò 9,500+ tí a ń tọ́pinpin."/>
+<img src="../../diagrams/promise-pillars.svg" width="100%" alt="Ìlérí náà — Endpoint kan àti àwọn olupese 548. Fallback aládàáṣiṣẹ́ ń jẹ́ kí darí máa bá a lọ nígbà tí ibi-afẹ́fẹ́ mìíràn tí ó ní ìlera bá wà. Àwọn òpó mẹ́fà: fallback tó lágbára káàkiri àwọn olupese 548 · àwọn ifipamọ́ token tó tó 95% lórí àwọn iṣẹ́ tí ó yẹ · $0 láti bẹ̀rẹ̀ pẹ̀lú àwọn olupese 140+ tí ó ní ìpèsè ọ̀fẹ́ àti àwọn olupese 59 tí ó máa ń pèsè ọ̀fẹ́ lọ́fẹ̀ẹ́/nípasẹ̀ keyless · àwọn ìṣọ̀kan CLI/agent 39 nípasẹ̀ config kan · ìbámu pẹ̀lú OpenAI, Claude, Gemini àti Responses API ní /v1 · àwọn ìṣàkóso production pẹ̀lú circuit breakers, TLS stealth, MCP 129 tools, A2A, memory, guardrails, evals àti àwọn ìkéde ìdánwò static 65,000+ káàkiri àwọn fáìlì ìdánwò 9,500+ tí a ń tọ́pinpin."/>
 
 <br/>
 <br/>
@@ -366,7 +366,7 @@ A máa ń bójú tó àwọn ìkùnà ní àwọn àgbègbè mẹ́ta, kí àwò
 
 ## Ohun Tó Yà OmniRoute Só̩tọ̀
 
-<img src="../../diagrams/comparison-table.svg" width="100%" alt="Ohun tó yà OmniRoute sílẹ̀ — àkótán àwọn ẹya tó ní ọjọ́ kan ní ìfiwéra sí 9router, OpenRouter, CLIProxyAPI àti LiteLLM kọjá àwọn agbára 13. OmniRoute: àwọn olùpèsè 541, àwọn olùpèsè 140+ tó ní ìfilọ́ ọ̀fẹ́, àwọn ọ̀nà ìtọ́sọ́nà 22, ìkópọ̀ token pẹ̀lú ẹ́ńjìnnì 13, olupin MCP tí a ṣe sínú pẹ̀lú àwọn irinṣẹ́ 129, ìlànà aṣojú A2A, ìrántí tó wà pẹ́, guardrails, àwọn aṣojú àwọ̀n, ìfarapamọ́ fingerprint TLS, Desktop/Termux/PWA àti àwọn locale UI i18n 67. OmniRoute ní ìwé-aṣẹ MIT, a sì lè gbàlejò rẹ̀ fúnra wa. Àwọn agbára àti iye àwọn olùdíje lè yí padà; wo methodology tó wà nínú ọ̀nà asopọ̀ náà."/>
+<img src="../../diagrams/comparison-table.svg" width="100%" alt="Ohun tó yà OmniRoute sílẹ̀ — àkótán àwọn ẹya tó ní ọjọ́ kan ní ìfiwéra sí 9router, OpenRouter, CLIProxyAPI àti LiteLLM kọjá àwọn agbára 13. OmniRoute: àwọn olùpèsè 548, àwọn olùpèsè 140+ tó ní ìfilọ́ ọ̀fẹ́, àwọn ọ̀nà ìtọ́sọ́nà 22, ìkópọ̀ token pẹ̀lú ẹ́ńjìnnì 13, olupin MCP tí a ṣe sínú pẹ̀lú àwọn irinṣẹ́ 129, ìlànà aṣojú A2A, ìrántí tó wà pẹ́, guardrails, àwọn aṣojú àwọ̀n, ìfarapamọ́ fingerprint TLS, Desktop/Termux/PWA àti àwọn locale UI i18n 67. OmniRoute ní ìwé-aṣẹ MIT, a sì lè gbàlejò rẹ̀ fúnra wa. Àwọn agbára àti iye àwọn olùdíje lè yí padà; wo methodology tó wà nínú ọ̀nà asopọ̀ náà."/>
 
 <sub>📊 Methodology kíkún àti àlàyé ẹ̀yà-kọọkan sí 9router, OpenRouter, CLIProxyAPI àti LiteLLM → [`docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md)</sub>
 
@@ -728,11 +728,11 @@ deyin.ai àti Zoo Code kò sí nínú katalogi tàbí manifest CLI. Ṣètò w�
 
 <a id="ai-providers"></a>
 
-## Àwọn Olùpèsè AI 541, 78 Pẹ̀lú Àyè Ọ̀fẹ́
+## Àwọn Olùpèsè AI 548, 78 Pẹ̀lú Àyè Ọ̀fẹ́
 
 Nọ́mbà kọ̀ọ̀kan ń ka ohun ọ̀tọ̀ọ̀tọ̀. Kò sí èyíkéyìí nínú wọn tí a kó mọ́ òmíràn.
 
-<img src="../../diagrams/provider-numbers.svg" width="100%" alt="Ohun tí nọ́mbà kọ̀ọ̀kan ń ka. Àwọn olùpèsè 541 tí a forúkọsílẹ̀. 140+ tí a sàmì sí pé wọ́n ní ìfilọ́ ọ̀fẹ́. 78 pẹ̀lú àyè ọ̀fẹ́: 75 pẹ̀lú kọ́kọ́rọ́ API, 1 láìsí kọ́kọ́rọ́, 2 nípasẹ̀ àkọọ́lẹ̀ irinṣẹ́ àti 0 nípasẹ̀ ìfọ̀rọ̀wérọ̀ wẹ́ẹ̀bù. Àwọn ìlà kàtàlọ́ọ̀gù 369 pẹ̀lú àyè ọ̀fẹ́, àwọn àwòṣe ọ̀fẹ́ ọ̀tọ̀ọ̀tọ̀ 311, àwọn olùpèsè 40 tí ń tún ara wọn ṣe tàbí tí kò nílò kọ́kọ́rọ́, àti àwọn àdágún 34 pẹ̀lú ìpín tí a tẹ̀ jáde. ~11.8B àwọn àmì ọ̀fẹ́ lóṣù kan tí ó ń kó gbogbo ìlà kàtàlọ́ọ̀gù jọ, pẹ̀lú àwọn ìfilọ́ tí ó ti parí; ~135M lóṣù kan nígbà tí a bá ka ìpín pínpín kọ̀ọ̀kan lẹ́ẹ̀kan ṣoṣo."/>
+<img src="../../diagrams/provider-numbers.svg" width="100%" alt="Ohun tí nọ́mbà kọ̀ọ̀kan ń ka. Àwọn olùpèsè 548 tí a forúkọsílẹ̀. 140+ tí a sàmì sí pé wọ́n ní ìfilọ́ ọ̀fẹ́. 78 pẹ̀lú àyè ọ̀fẹ́: 75 pẹ̀lú kọ́kọ́rọ́ API, 1 láìsí kọ́kọ́rọ́, 2 nípasẹ̀ àkọọ́lẹ̀ irinṣẹ́ àti 0 nípasẹ̀ ìfọ̀rọ̀wérọ̀ wẹ́ẹ̀bù. Àwọn ìlà kàtàlọ́ọ̀gù 369 pẹ̀lú àyè ọ̀fẹ́, àwọn àwòṣe ọ̀fẹ́ ọ̀tọ̀ọ̀tọ̀ 311, àwọn olùpèsè 40 tí ń tún ara wọn ṣe tàbí tí kò nílò kọ́kọ́rọ́, àti àwọn àdágún 34 pẹ̀lú ìpín tí a tẹ̀ jáde. ~11.8B àwọn àmì ọ̀fẹ́ lóṣù kan tí ó ń kó gbogbo ìlà kàtàlọ́ọ̀gù jọ, pẹ̀lú àwọn ìfilọ́ tí ó ti parí; ~135M lóṣù kan nígbà tí a bá ka ìpín pínpín kọ̀ọ̀kan lẹ́ẹ̀kan ṣoṣo."/>
 
 <sub>Kàtàlọ́ọ̀gù ìfọ̀rọ̀wérọ̀: àwọn àtòjọ àwòṣe aláìyípadà láti ọ̀dọ̀ 255 nínú àwọn olùpèsè náà, àwọn àpapọ̀ olùpèsè/àwòṣe 3,335, àti àwọn ID àwòṣe aise ọ̀tọ̀ọ̀tọ̀ 1,614.</sub>
 
@@ -769,7 +769,7 @@ Nọ́mbà kọ̀ọ̀kan ń ka ohun ọ̀tọ̀ọ̀tọ̀. Kò sí èyíkéyì
   </tr>
 </table>
 
-<sub>18 nínú àwọn olùpèsè 541 tí a forúkọsílẹ̀ ni a fihàn. Wo gbogbo wọn nínú [Ìtọ́kasí Olùpèsè](docs/reference/PROVIDER_REFERENCE.md).</sub>
+<sub>18 nínú àwọn olùpèsè 548 tí a forúkọsílẹ̀ ni a fihàn. Wo gbogbo wọn nínú [Ìtọ́kasí Olùpèsè](docs/reference/PROVIDER_REFERENCE.md).</sub>
 
 </div>
 
@@ -868,9 +868,9 @@ A kó jọ ní 2026-12-23.
 | npm downloads, ọjọ́ 30 tó kọjá                 |   249,000+ | `omniroute`, ọjọ́ 30 ṣáájú ọjọ́ ìkójọpọ̀                                                                          |
 | Docker pulls, àwọn àwòrán méjèèjì             | 2,688,000+ | `diegosouzapw/omniroute` àti `cheaperinference/omniroute`, láti Fẹ́rùárì 2026                                   |
 | Gbogbo àwọn downloads ohun-ìní ìtúsílẹ̀ GitHub |   775,000+ | Àwọn olùfi sori ẹrọ pẹ̀lú àwọn manifest imudojuiwọn, àwọn àkójọpọ̀ orísun, SBOM àti àwọn pack àfikún             |
-| Àwọn ọmọ Discord                              |      2,578 | Àwọn ọmọ server Discord iṣẹ́ náà                                                                                |
-| Àwọn ọmọ Telegram                             |      2,414 | Àwọn ọmọ ẹgbẹ́ Telegram iṣẹ́ náà                                                                                 |
-| Àwọn olùtẹ̀lé WhatsApp                         |        379 | Àwọn olùtẹ̀lé channel WhatsApp iṣẹ́ náà                                                                          |
+| Àwọn ọmọ Discord                              |      2,579 | Àwọn ọmọ server Discord iṣẹ́ náà                                                                                |
+| Àwọn ọmọ Telegram                             |      2,415 | Àwọn ọmọ ẹgbẹ́ Telegram iṣẹ́ náà                                                                                 |
+| Àwọn olùtẹ̀lé WhatsApp                         |        384 | Àwọn olùtẹ̀lé channel WhatsApp iṣẹ́ náà                                                                          |
 | npm downloads láti ìtẹ̀jáde àkọ́kọ́              | 1,450,000+ | `omniroute`, 14 Fẹ́rùárì – 15 Nọ́vẹ́m̀bà 2026                                                                      |
 | Docker pulls, àwòrán ìtàn                     |  2,167,893 | `diegosouzapw/omniroute`, Fẹ́rùárì – 29 Nọ́vẹ́m̀bà 2026                                                            |
 | Docker pulls, àwòrán àjọ                      |      7,906 | `cheaperinference/omniroute`, àwòrán òṣìṣẹ́, 16 – 29 Nọ́vẹ́m̀bà 2026                                               |
@@ -1428,12 +1428,12 @@ lórí port kan, nítorí náà kò sí package CLI-nìkan lọ́tọ̀ lónìí
 
 | <img width="2000" height="0" alt=""> Pẹpẹ |     Fídíò | Àwọn ìwòye tí a mọ̀ |
 | ----------------------------------------- | --------: | -----------------: |
-| YouTube                                   |     2,547 |         17,527,377 |
-| Instagram                                 |       680 |         18,210,203 |
-| TikTok                                    |       838 |         13,668,846 |
-| **Àpapọ̀**                                 | **4,065** |     **49,406,426** |
+| YouTube                                   |     2,622 |         17,527,377 |
+| Instagram                                 |       691 |         18,210,203 |
+| TikTok                                    |       866 |         13,668,846 |
+| **Àpapọ̀**                                 | **4,179** |     **49,406,426** |
 
-Àkójọpọ̀ ọjọ́ 2026-12-23: **fídíò aláìsí àtúnṣe 4,065** (YouTube 2,547 · TikTok 838 · Instagram 680), **àwọn ìwòye tí a mọ̀ 49,406,426**, **àwọn channel àti profaili 2,505**. A máa ń so àwọn àdàkọ pọ̀ nípasẹ̀ URL abínibí, a sì ń pa iye tó ga jù lọ mọ́; a kò ka àwọn fídíò tí kò tíì ní iye ìwòye. Àwọn àkókò ìkójọpọ̀ yàtọ̀ síra lórí pẹpẹ kọ̀ọ̀kan.
+Àkójọpọ̀ ọjọ́ 2026-12-23: **fídíò aláìsí àtúnṣe 4,179** (YouTube 2,622 · TikTok 866 · Instagram 691), **àwọn ìwòye tí a mọ̀ 49,406,426**, **àwọn channel àti profaili 2,588**. A máa ń so àwọn àdàkọ pọ̀ nípasẹ̀ URL abínibí, a sì ń pa iye tó ga jù lọ mọ́; a kò ka àwọn fídíò tí kò tíì ní iye ìwòye. Àwọn àkókò ìkójọpọ̀ yàtọ̀ síra lórí pẹpẹ kọ̀ọ̀kan.
 
 ### Tí o bá ṣe fídíò kan
 
@@ -1484,7 +1484,7 @@ Ohun tí a fi kọ OmniRoute, gẹ́gẹ́ bí a ti ṣàlàyé nínú [`package
   <tr><td nowrap><b>Àkókò ìṣiṣẹ́</b></td><td>Node.js <code>&gt;=22.22.2 &lt;23 || &gt;=24.0.0 &lt;27</code> (22.x láti 22.22.2, àti 24.x sí 26.x). Bun 1.4.5 jẹ́ pinned nìkan láti ṣiṣẹ́ àwọn script ìkọ́lé díẹ̀ àti ọ̀nà ìbámu tí ó dá lórí ìsapá tó dára jù; kì í ṣe àkókò ìṣiṣẹ́ tí a ń ṣe àtìlẹ́yìn</td></tr>
   <tr><td nowrap><b>Èdè</b></td><td>TypeScript 6 fún app àti ẹ́ńjìnnì ṣiṣàn (<code>src/</code> àti <code>open-sse/</code>); CLI <code>omniroute</code> nínú <code>bin/</code> jẹ́ JavaScript ES-module</td></tr>
   <tr><td nowrap><b>Framework</b></td><td>Next.js 16 + React 19 + Tailwind CSS 4, pẹ̀lú Keak CI UI Kit tí a ti kó sínú (<code>packages/ui-kit</code>)</td></tr>
-  <tr><td nowrap><b>Database</b></td><td>SQLite pẹ̀lú WAL journaling nípasẹ̀ better-sqlite3, pẹ̀lú ẹ̀wọ̀n fallback driver — modules 213 nínú <code>src/lib/db/</code>, migrations 281</td></tr>
+  <tr><td nowrap><b>Database</b></td><td>SQLite pẹ̀lú WAL journaling nípasẹ̀ better-sqlite3, pẹ̀lú ẹ̀wọ̀n fallback driver — modules 216 nínú <code>src/lib/db/</code>, migrations 283</td></tr>
   <tr><td nowrap><b>Ìrántí</b></td><td>Ìṣàwárí ọ̀rọ̀-kíkún SQLite FTS5 + vector embeddings tí a ti quantize sí int8 pẹ̀lú ìdíwọ́n tí ó ní irú; Qdrant jẹ́ àṣàyàn</td></tr>
   <tr><td nowrap><b>Àwọn schema</b></td><td>Zod 4 — àwọn àdéhùn API àti ìmúdájú àbájáde/àkópọ̀ irinṣẹ́ MCP</td></tr>
   <tr><td nowrap><b>Àwọn protocol</b></td><td>MCP (stdio / SSE / Streamable HTTP, irinṣẹ́ 129) + A2A v0.3 (JSON-RPC 2.0 + SSE) pẹ̀lú ìbámu client A2A v1.0</td></tr>

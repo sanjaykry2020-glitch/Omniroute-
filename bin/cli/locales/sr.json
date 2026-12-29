@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Ограничење мора бити позитиван цео број.",
     "starHint": "★ OmniRoute је бесплатан. Ако је помогло, звезда помаже другима да је пронађу: {url}"
   },
+  "localOnly": {
+    "refused": "омнироуте {command} ради само на овој машини, али циљ је {server}. Ништа није промењено.",
+    "useThere": "  За тај сервер покрените: омнироуте {alternative}",
+    "runOnThatMachine": "  За тај сервер, покрените га на тој машини.",
+    "runHere": "  За ову машину користите: --base-url {url}",
+    "actsHere": "омнироуте {command} делује на овој машини, а не на {server}.",
+    "needsValue": "--base-url и --context потребна је вредност. Ништа није промењено."
+  },
   "setup": {
     "title": "OmniRoute подешавање",
+    "database": "База података: {path}",
+    "askPassword": "Поставити администраторску лозинку сада?",
     "passwordPrompt": "Администраторска лозинка",
+    "confirmPassword": "Потврдите лозинку",
+    "passwordMismatch": "Лозинке се не поклапају.",
+    "passwordTooShort": "Лозинка мора имати најмање 8 знакова.",
+    "passwordSkipped": "Подешавање лозинке је прескочено. Пријава на контролну таблу остаје онемогућена.",
+    "askProvider": "Додајте свог првог провајдера сада?",
+    "chooseProvider": "Изаберите провајдера:",
+    "provider": "Провајдер",
+    "providerApiKey": "{name} API кључ",
+    "providerApiKeyRequired": "Потребан је API кључ провајдера. Положите --api-key или OMNIROUTE_API_KEY.",
     "providerPrompt": "Подразумевани провајдер (оставите празно да прескочите)",
     "done": "Подешавање завршено",
     "passwordSet": "Администраторска лозинка подешена",
@@ -27,8 +46,10 @@
     "testPassed": "Тест провајдера успешан",
     "testFailed": "Тест провајдера неуспешан: {error}",
     "loginEnabled": "Пријава: омогућена (лозинка ажурирана)",
+    "loginUnchanged": "Пријава: омогућено",
     "loginDisabled": "Пријава: онемогућена",
     "providerInfo": "Провајдер: {info}",
+    "providerSkipped": "Провајдер: прескочено",
     "opencode": "Инсталирајте и подесите приложени @omniroute/opencode-plugin за OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Управљај буџетима трошкова",
+      "unknownKey": "Ниједан API кључ нема име или ID \"{scope}\". Сваки буџет припада једном API кључу.",
+      "ambiguousKey": "Неколико API кључева се зове \"{scope}\". Користите један од ових IDs: {ids}",
       "set": {
-        "scope": "Опсег буџета (подразумевано: global)",
-        "period": "Период буџета: daily|weekly|monthly (подразумевано: monthly)"
+        "key": "Име или ID API кључа за ограничење",
+        "period": "Период буџета: daily|weekly|monthly (подразумевано: monthly)",
+        "invalidAmount": "Неважећи износ: {amount}. Користите број изнад 0 или „ресетовање буџета за коришћење <key>“ да бисте уклонили ограничења.",
+        "limitEnded": "Упозорење: {period} ограничење од ${limit} на \"{name}\" више не важи. Дошло је од дневног ограничења. Да бисте га поново поставили, покрените: омнироуте усаге будгет сет {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Уклонити свако ограничење буџета за „{name}“? Губе се и његов праг упозорења и време ресетовања."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Филтрирај логове по API кључу"
     },
     "utilization": {
-      "description": "Прикажи метрике коришћења API кључа",
-      "api_key": "Филтрирај по API кључу"
+      "description": "Прикажи метрике коришћења API кључа"
     },
     "history": {
       "description": "Прикажи историју захтева",
@@ -295,7 +322,6 @@
     "confirmRestore": "Преписати тренутне податке резервном копијом од {ts}?",
     "createDescription": "Направи резервну копију OmniRoute података",
     "nameOpt": "Прилагођено име резервне копије",
-    "cloudOpt": "Отпреми резервну копију у облак складиште",
     "encryptOpt": "Шифруј резервну копију помоћу AES-256-GCM",
     "keyFileOpt": "Путања до фајла који садржи лозинку за шифровање",
     "excludeOpt": "Изузми фајлове који одговарају шаблону (може се понављати)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Лозинка за шифровање:",
     "noPassphrase": "Лозинка је потребна за шифровану резервну копију.",
     "restoreDecryptFailed": "Резервна копија {name} није могла да се дешифрује (погрешна приступна фраза или оштећена датотека); ништа није промењено.",
-    "cloudFailed": "Упозорење: отпремање у облак није успело. Локална резервна копија је сачувана.",
-    "cloudUploaded": "Резервна копија отпремљена у облак: {url}",
+    "cloudRefused": "--cloud не ради и сада је одбијен. Ништа није урађено. Без тога, резервна копија се чува на овој машини.",
     "auto": {
       "title": "Распоред резервних копија",
       "enableDescription": "Омогући планиране аутоматске резервне копије",
@@ -357,6 +382,15 @@
     "noProviders": "Nema konfigurisanih provajdera. Dodajte jednog sa: omniroute keys add"
   },
   "update": {
+    "description": "Проверите или примените OmniRoute ажурирања",
+    "title": "OmniRoute Упдате",
+    "current": "Тренутна верзија: {version}",
+    "latest": "Најновија верзија: {version}",
+    "currentUnknown": "Није могуће утврдити тренутну верзију",
+    "latestUnknown": "Није могуће проверити најновију верзију. Да ли је нпм доступан?",
+    "applyHint": "Покрените `omniroute update --apply` за аутоматску инсталацију.",
+    "confirm": "Наставити са ажурирањем на {latest}?",
+    "backupFailed": "Прављење резервне копије није успело. Прекидање ажурирања.",
     "checking": "Provera ažuriranja...",
     "upToDate": "Već je ažurno ({version}).",
     "available": "Dostupno ažuriranje: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Broj linija loga za prikaz",
     "typeRequired": "Tip tunela je obavezan.",
     "noLogs": "Nema dostupnih logova.",
-    "notAvailable": "Informacije o tunelu nisu dostupne.",
-    "noTunnels": "Nema aktivnih tunela.",
+    "approveFirst": "Таилсцале треба прво ваше одобрење. Отворите {url} и покушајте поново.",
+    "notOpened": "Тунел се није отворио.",
+    "stillOpen": "Тунел је још увек отворен.",
     "infoTitle": "Informacije o tunelu: {type}",
     "rotated": "URL tunela je rotiran: {url}",
     "confirmRotate": "Rotirati tunel {type}? (biće generisan novi URL)"
@@ -583,8 +618,7 @@
       "description": "Прикажи инсталиране вештине",
       "type": "Филтрирај по типу (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Прикажи само омогућене вештине",
-      "disabled": "Прикажи само онемогућене вештине",
-      "api_key": "Филтрирај по API кључу"
+      "disabled": "Прикажи само онемогућене вештине"
     },
     "get": {
       "description": "Преузми детаље за вештину по ID-у"
@@ -1027,16 +1061,13 @@
       "provider": "Назив провајдера",
       "baseUrl": "Основни URL за чвор",
       "name": "Назив чвора",
-      "weight": "Тежина расподеле оптерећења",
-      "region": "Ознака региона",
+      "type": "Који API чвор говори",
+      "apiType": "OpenAI API који чвор опслужује (ћаскање, одговори, уграђивање, ...)",
       "authHeader": "Прилагођено заглавље за аутентикацију (key=value)"
     },
     "update": {
       "baseUrl": "Нови основни URL",
-      "name": "Нови назив",
-      "weight": "Нова тежина",
-      "region": "Нови регион",
-      "enabled": "Омогући или онемогући (true|false)"
+      "name": "Нови назив"
     },
     "remove": {
       "yes": "Прескочи потврду"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Predloži najbolju kombinaciju za zadatak koristeći AI ocenjivanje",
       "task": "Opis zadatka",
-      "maxCost": "Maksimalni trošak po zahtevu u USD",
-      "maxLatencyMs": "Maksimalna latencija u milisekundama",
-      "weights": "JSON ponderi za bodovanje, npr. {\"latency\":0.7,\"cost\":0.3}",
       "top": "Broj najboljih kandidata za prikaz (podrazumevano: 5)",
       "explain": "Ispiši obrazloženje u stderr",
       "switch": "Aktiviraj najbolje rangiranu kombinaciju"
@@ -1292,9 +1320,7 @@
     "filter": "Filtriranje po nivou (error,warn,info) — razdvojeno zapetama",
     "lines": "Broj linija za preuzimanje",
     "timeout": "Vreme isteka konekcije u ms",
-    "baseUrl": "Osnovni URL OmniRoute API-ja",
     "requestId": "Filtriranje po ID-u zahteva",
-    "apiKey": "Filtriranje po API ključu",
     "combo": "Filtriraj po nazivu kombinacije",
     "status": "Filtriraj po HTTP statusnom kodu",
     "durationMin": "Minimalno trajanje zahteva u ms",

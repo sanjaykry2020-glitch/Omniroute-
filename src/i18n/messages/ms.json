@@ -369,6 +369,8 @@
     "skipToContent": "Langkau ke kandungan",
     "maintenanceServerIssues": "Pelayan sedang mengalami masalah. Sesetengah ciri mungkin tidak tersedia.",
     "maintenanceServerUnreachable": "Pelayan tidak dapat dicapai. Menyambung semula...",
+    "sessionEnded": "Sesi anda telah tamat. Salin apa-apa yang anda belum simpan, kemudian log masuk semula.",
+    "signInAgain": "Log masuk semula",
     "accept": "Terima",
     "accountId": "ID Akaun",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Ketat",
     "queryPlaceholder": "Masukkan pertanyaan carian...",
     "providerAuto": "auto (termurah)",
+    "comboOption": "Kombo: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "berita",
     "optionAny": "mana-mana",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — armada ejen pengekodan yang dihoskan sendiri; satu profil auth menghalakan semuanya ke OmniRoute",
       "whycodes": "Ejen CLI autonomi WhyCodes dengan base URL yang serasi dengan OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & ejen pengekodan vibe-acp pembekal tersuai — melalui ~/.vibe/config.toml",
-      "zed": "Editor kod Zed — ejen terbina dalam melalui penyedia yang serasi dengan OpenAI"
+      "zed": "Editor kod Zed — ejen terbina dalam melalui penyedia yang serasi dengan OpenAI",
+      "atomcode": "ejen pengekodan terminal AtomCode dengan penyedia serasi OpenAI dalam config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro memerlukan akaun Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Pasang",
+            "desc": "npm pasang -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Dasar URL"
+          },
+          "3": {
+            "title": "API Key"
+          },
+          "4": {
+            "title": "Pilih Model"
+          },
+          "5": {
+            "title": "Tambah pembekal",
+            "desc": "Tambahkan blok di bawah pada config.toml. Jika fail sudah mempunyai akaun omniroute, edit entri itu sebaliknya: TOML tidak membenarkan jadual yang sama dua kali."
+          },
+          "6": {
+            "title": "Jadikan ia model lalai"
+          }
+        },
+        "notes": {
+          "0": "AtomCode membaca ~/.atomcode/config.toml, atau $ATOMCODE_HOME/config.toml apabila pembolehubah itu ditetapkan. Untuk model lain, tambah satu lagi [model.* ] jadual dengan akaun yang sama. AtomCode menganggap tetingkap konteks 128000-token; tetapkan context_window dalam jadual model apabila anda berbeza."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Carian model global (Gabungan tersuai)",
     "builderGlobalSearchPlaceholder": "Cari model di semua penyedia (contoh: opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Tambah semua",
+    "builderGlobalAddSelected": "Tambah yang dipilih ({count})",
+    "builderGlobalClearSelection": "Kosongkan pilihan",
+    "builderGlobalHiddenSelections": "{count} dipilih di luar keputusan ini",
+    "builderGlobalSelectModel": "Pilih {model} daripada {provider}",
     "builderGlobalShortcuts": "Pintasan:",
     "builderGlobalNoResults": "Tiada model ditemui untuk \"{query}\".",
     "builderGlobalProviderLabel": "Penyedia:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Ruang Letak Kuki Web Grok",
     "herokuBaseUrlHint": "Petunjuk URL Asas Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Kekalkan lalai untuk awan Firecrawl, atau masukkan URL pelayan Firecrawl yang dihoskan sendiri anda. Carian web menolak alamat tempatan dan peribadi melainkan tetapan pelayan membenarkannya.",
     "hideEmail": "Sembunyikan E-mel",
     "imageProviders": "Penyedia Imej",
     "videoProviders": "Penjanaan Video",
     "embeddingRerankProviders": "Pembenaman & Kedudukan Semula",
     "imagesShortLabel": "Label Ringkas Imej",
     "llmProviders": "Penyedia LLM",
-    "localProviderApiKeyOptionalHint": "Petunjuk Kunci API Pilihan bagi Penyedia Setempat",
-    "localProviderBaseUrlHint": "Petunjuk URL Asas Penyedia Setempat",
+    "localServerApiKeyOptionalHint": "Pilihan. Biarkan kosong jika pelayan {provider} anda tidak memerlukan kunci API.",
+    "localServerBaseUrlHint": "URL pelayan {provider} anda. Lalai: {baseUrl}",
     "localProviders": "Penyedia Setempat",
     "maxConcurrentWholeNumberError": "Bilangan Serentak Maksimum Mestilah Nombor Bulat",
     "m365TierLabel": "Tahap Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Sematkan penyedia ini ke tahap penghalaan dan bukannya membiarkan OmniRoute menentukannya daripada harga model.",
     "museSparkWebCookieHint": "Petunjuk Kuki Web Muse Spark",
     "museSparkWebCookiePlaceholder": "Ruang Letak Kuki Web Muse Spark",
+    "nativeJsonSchemaDescription": "Majukan respons_format json_schema tidak berubah dan bukannya menurunkan tarafnya kepada json_object.",
+    "nativeJsonSchemaLabel": "Sokongan skema JSON asli",
     "oauth": "OAuth",
     "openCliTools": "Buka Alat CLI",
     "openSettings": "Buka Tetapan",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Kesan tugas latar belakang secara automatik (tajuk, ringkasan) dan halakan ke model yang lebih murah",
     "enableDegradation": "Dayakan Degradasi Latar Belakang",
     "enableDegradationHint": "Apabila diaktifkan, tugas latar belakang seperti penjanaan tajuk dan ringkasan dihalakan ke model yang lebih murah secara automatik",
+    "taskRoutingTitle": "Penghalaan Sedar Tugas",
+    "taskRoutingDesc": "Halakan setiap permintaan kepada model yang anda pilih untuk jenis tugasnya",
+    "taskRoutingEnable": "Dayakan Penghalaan Sedar Tugas",
+    "taskRoutingEnableHint": "Semasa dihidupkan, model yang diminta pelanggan digantikan dengan model yang ditetapkan untuk jenis tugas permintaan. Mati secara lalai.",
+    "taskRoutingAnchorTitle": "Satu model setiap perbualan",
+    "taskRoutingAnchorHint": "Tentukan daripada gesaan pertama perbualan dan pastikan model itu pada setiap masa, supaya cache gesaan kekal hangat. Disyorkan untuk ejen pengekodan seperti Kod Claude dan Codex.",
+    "taskRoutingModelsTitle": "Model setiap jenis tugas",
+    "taskRoutingModelsHint": "Biarkan jenis tugasan kosong untuk mengekalkan model yang diminta oleh pelanggan.",
+    "taskRoutingKeepRequested": "Simpan model yang diminta",
+    "taskRoutingRestoreDefaults": "Pulihkan lalai",
+    "taskRoutingTaskCoding": "Pengekodan",
+    "taskRoutingTaskAnalysis": "Analisis",
+    "taskRoutingTaskSummarization": "Ringkasan",
+    "taskRoutingTaskBackground": "Tugas latar belakang",
+    "taskRoutingTaskVision": "Imej",
+    "taskRoutingTaskCreative": "Penulisan kreatif",
+    "taskRoutingTaskChat": "Sembang umum",
+    "taskRoutingComplexityTitle": "Hantar gesaan kompleks kepada model yang lebih kukuh",
+    "taskRoutingComplexityHint": "Menjaringkan gesaan daripada 0 hingga 100 (gesaan pertama apabila satu model bagi setiap perbualan dihidupkan). Permintaan ejen pada atau di atas ambang pergi ke model di bawah; permintaan tanpa alat, tugas latar belakang dan imej tidak pernah dilakukan.",
+    "taskRoutingComplexityModel": "Model yang lebih kuat",
+    "taskRoutingComplexityThreshold": "Ambang",
+    "taskRoutingComplexityModelRequired": "Pilih model yang lebih kukuh untuk menghidupkannya.",
+    "taskRoutingStats": "permintaan {detected} diperiksa, {routed} dihalakan",
+    "taskRoutingLoadFailed": "Tidak dapat memuatkan tetapan Penghalaan Task-Aware.",
+    "taskRoutingSaveFailed": "Perubahan tidak dapat disimpan. Cuba lagi.",
     "tasksDetected": "Tugas dikesan",
     "degradationMap": "Peta Degradasi Model",
     "premiumModel": "Model premium",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Tiada alias padanan tepat dikonfigurasikan.",
     "wildcardRulesTitle": "Peraturan Kad Bebas",
     "noWildcardAliasesConfigured": "Tiada alias kad bebas dikonfigurasikan.",
+    "dbAliasesTitle": "DB Alias",
+    "dbAliasesDesc": "Alias disimpan dalam ruang nama pangkalan data. Mereka mengambil bahagian dalam penghalaan walaupun tiada baris tetapan menunjukkan mereka di sini.",
+    "noDbAliasesConfigured": "Tiada alias DB disimpan.",
+    "dbAliasOrphaned": "yatim piatu",
+    "dbAliasOrphanedTitle": "Pembekal sasaran tidak lagi wujud permintaan padanan — gagal dengan 401.",
     "overview": "Gambaran Keseluruhan",
     "unknownError": "Ralat Tidak Diketahui",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Langkau tetapan semula 5 jam apabila tetingkap mingguan mempunyai kurang daripada peratusan ini.",
     "bankedResetAutoApplyExpiringHoursLabel": "Tetingkap kredit tamat tempoh (jam)",
     "bankedResetAutoApplyExpiringHoursHint": "Kredit yang tamat tempoh dalam masa beberapa jam ini boleh ditebus walaupun tanpa dinding had.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Tetingkap kredit tamat tempoh (minit)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Minit tambahan ditambahkan pada jam di atas: dengan jam 0 dan minit 10, kredit tamat tempoh dalam masa 10 minit atau kurang layak. Tetapkan minit kembali kepada 0 untuk terus menggunakan sepanjang jam.",
     "bankedResetAutoApplyExpiringUsedLabel": "Penggunaan minimum kredit tamat tempoh (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Untuk kredit tamat tempoh, akaun mesti telah menggunakan sekurang-kurangnya peratusan tetingkap tersibuknya ini.",
     "bankedResetAutoApplyPoolTitle": "Kolam",
@@ -10580,6 +10650,7 @@
         "usa": "AS",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Afrika Selatan)",
+        "russian": "bahasa Rusia",
         "full": "Penuh"
       },
       "builtinTypes": "Jenis terbina dalam",
@@ -10606,7 +10677,12 @@
         "za_id": "Nombor ID Afrika Selatan",
         "za_phone": "Nombor telefon Afrika Selatan",
         "za_vat": "Nombor VAT Afrika Selatan",
-        "za_tax_ref": "Rujukan cukai Afrika Selatan"
+        "za_tax_ref": "Rujukan cukai Afrika Selatan",
+        "phone_ru": "nombor telefon Rusia",
+        "passport_ru": "Pasport dalaman Rusia",
+        "snils_ru": "nombor SNILS Rusia",
+        "inn_ru": "INN Rusia IDs",
+        "vin": "Nombor Pengenalan Kenderaan (VIN)"
       },
       "customPatterns": "Corak tersuai",
       "customPatternsDesc": "Padanan digantikan dengan [CUSTOM_REDACTED]. Sehingga {max} corak. Corak yang berisiko penjejakan undur katastrofik akan ditolak.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Teks contoh untuk menguji corak",
       "test": "Uji",
       "testMatches": "{count} padanan",
+      "notMaskedInStream": "Dalam balasan yang distrim, sebahagian daripada sampel ini akan keluar sebelum corak sepadan.",
       "testFailed": "Corak ditolak: {message}",
       "add": "Tambah corak",
       "saved": "Disimpan",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Atau teruskan port papan pemuka melalui SSH dan muat semula OmniRoute melalui terowong:",
     "googleLoopbackTunnelNote": "Gantikan {userPlaceholder} dengan nama pengguna SSH anda, kekalkan terminal terbuka, kemudian buka {localUrl} dan sambung semula dari situ.",
     "googleLoopbackHeadlessAlt": "Untuk penggunaan sepenuhnya tanpa kepala dengan tiada panggilan balik tempatan, <a>konfigurasikan kelayakan Google OAuth anda sendiri</a> serta URL asas awam.",
+    "googlePublicCallbackNotice": "Google akan mengubah hala semula ke {redirectUri}, yang digunakan OmniRoute. Jika penyemak imbas tidak kembali ke dialog ini secara automatik, salin URL panggilan balik dari bar alamat dan tampalkannya di bawah.",
     "remoteAccessInfo": "Akses jauh: Memandangkan anda mengakses OmniRoute dari jauh, selepas kebenaran anda akan melihat halaman ralat (localhost tidak ditemui). Ini adalah perkara biasa — hanya salin URL penuh daripada bar alamat penyemak imbas anda dan tampalkannya di bawah.",
     "loopbackMismatchTitle": "Tandatangan tidak dapat diselesaikan dari alamat ini",
     "loopbackMismatchWhatHappened": "Apa yang sedang berlaku",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Hujung ke hujung",
     "throughputRate": "{value} token/saat",
     "throughputMeasuredExplanation": "Token pasca-pertama menggunakan masa antara penyedia pertama dan terakhir membaca membawa output dan mengecualikan token pertama. Hujung ke hujung menggunakan semua token output dan tempoh permintaan penuh. Penghantaran buffer boleh meningkatkan kadar yang diukur.",
-    "throughputExplanation": "Kedua-dua kadar menggunakan nilai yang lebih besar antara bilangan token output dan token penaakulan. Selepas-token-pertama mengecualikan TTFT yang sah; jika tidak, ia menggunakan tempoh penuh. Hujung ke hujung sentiasa menggunakan tempoh penuh. Respons yang dibufferkan boleh mempunyai kadar penghantaran semburan yang tinggi tanpa penjanaan model yang lebih pantas."
+    "throughputExplanation": "Kedua-dua kadar menggunakan nilai yang lebih besar antara bilangan token output dan token penaakulan. Selepas-token-pertama mengecualikan TTFT yang sah; jika tidak, ia menggunakan tempoh penuh. Hujung ke hujung sentiasa menggunakan tempoh penuh. Respons yang dibufferkan boleh mempunyai kadar penghantaran semburan yang tinggi tanpa penjanaan model yang lebih pantas.",
+    "hiddenRows": "{count} tersembunyi",
+    "hideInternal": "Sembunyikan dalaman",
+    "hideInternalTooltip": "Sembunyikan permintaan dalaman (model-sync, connection-test, model-test, combo-test)",
+    "hideEmbeddings": "Sembunyikan benam",
+    "hideEmbeddingsTooltip": "Sembunyikan permintaan pembenaman (/v1/embeddings)",
+    "hideCategories": "Kategori",
+    "hideCategoriesTitle": "Sembunyikan kategori permintaan",
+    "hideCategoriesShowAll": "Tunjukkan semua",
+    "hideCategoriesResetDefaults": "Tetapkan semula lalai",
+    "categoryEmbeddings": "Embeddings",
+    "categoryRerank": "Kedudukan semula",
+    "categorySearch": "Cari",
+    "categoryImages": "Imej",
+    "categoryVideos": "Video",
+    "categoryMusic": "Muzik",
+    "categoryChat": "Sembang",
+    "categoryResponses": "Jawapan",
+    "categoryMessages": "Mesej",
+    "categoryCompletions": "Penyiapan",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Semua",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Sijil tidak dipercayai",
     "investigatingNotice": "Ejen ini sedang dalam siasatan. Hos dan permukaan API masih disahkan. Persediaan akan tersedia sebaik sahaja API huluan didokumenkan.",
     "modelMappingsLabel": "Pemetaan model",
+    "captureOnlyNotice": "Tangkap sahaja: AgentBridge merekodkan permintaan ejen ini kepada hos di atas dalam Pemeriksa Trafik dan memajukannya tidak berubah. Pemetaan model tidak digunakan.",
     "sourceModel": "Model sumber (asli ejen)",
     "targetModel": "Model sasaran (OmniRoute)",
     "noMappings": "Tiada pemetaan model dikonfigurasikan. Jalankan wizard persediaan untuk mengesan model secara automatik.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigraviti CLI: Pergi crypto/tls HTTP/1.1 Pengangkutan",
         "description": "Halakan permintaan keluar CLI Antigraviti melalui kereta sampingan Go HTTP/1.1 pilihan. Kereta sampingan mesti tersedia semasa permulaan. Pengambilan standard digunakan apabila kereta sampingan tidak tersedia atau percubaan semula selamat. Mati secara lalai."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Teg Cache-Warm Permintaan",
+        "description": "Simpan jenis permintaan cache_warm dalam log panggilan untuk permintaan yang mengehadkan outputnya pada 1 token (maks_tokens, max_completion_tokens atau max_output_tokens) dan menamakan sesi pelanggan, bentuk main semula hangat cache segera, jadi trafik hangat boleh diberitahu selain daripada giliran pengguna. Teg log sahaja: penghalaan, kuota dan kaunter penggunaan tidak berubah. Mati secara lalai: baris tersebut menyimpan jenis permintaan kosong, seperti sebelum ini."
       }
     },
     "envOnlyHint": "Baca daripada persekitaran penempatan. Papan pemuka tidak boleh mengubahnya."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Berapa kerap senarai ini mengambil semula daripada pelayan.",
     "autoRefresh": "Semula automatik",
     "loading": "Memuat percakapan...",
+    "noConversations": "Belum ada perbualan berbilang pusingan.",
+    "generating": "Menjana…",
+    "turnsCount": "{count, plural, one {pusing #} other {# menoleh}}",
     "colConversation": "Perbualan",
     "colTurns": "Pusingan",
     "colContinuation": "Lanjutan",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Nyahaktif",
     "btnEnable": "Aktifkan",
     "btnEdit": "Sunting",
-    "btnDelete": "Padam"
+    "btnDelete": "Padam",
+    "fieldName": "Nama",
+    "fieldNamePlaceholder": "Gudang pengeluaran",
+    "fieldType": "Jenis destinasi",
+    "keepStoredValue": "Biarkan kosong untuk mengekalkan nilai yang disimpan",
+    "fieldBatchSize": "Saiz kelompok",
+    "fieldBatchSizeHint": "Baris setiap kelompok kursor",
+    "fieldMaxRows": "Maksimum baris setiap larian",
+    "fieldMaxRowsHint": "Caps satu larian setiap jam",
+    "fieldIncludeBodies": "Eksport gesaan dan respons",
+    "fieldIncludeBodiesNotice": "Menghantar muatan permintaan dan respons yang ditunjukkan dalam anak tetingkap perincian Log, termasuk pandangan klien dan pembekal bagi setiap panggilan. Medan kelayakan disunting. Kekunci yang ditampal ke dalam gesaan tidak. Data peribadi dalam gesaan dan balasan dihantar tanpa topeng melainkan PII masking (PII_RESPONSE_SANITIZATION, dimatikan secara lalai) dihidupkan semasa panggilan dilog. Panggilan yang dibuat dengan kunci API tanpa log menyimpan tanpa muatan, jadi mereka tidak membawa apa-apa.",
+    "fieldMaxBodyBytes": "Bait muatan maksimum setiap medan",
+    "fieldMaxBodyBytesHint": "Muatan yang lebih panjang dipotong, bukan digugurkan",
+    "fieldEnabled": "— yang didayakan termasuk dalam eksport setiap jam",
+    "saveChanges": "Simpan perubahan",
+    "createDestination": "Cipta destinasi",
+    "editDialogTitle": "Edit destinasi eksport",
+    "addDialogTitle": "Tambah destinasi eksport"
   },
   "cliproxyHealth": {
     "cardTitle": "Akaun CLIProxyAPI",

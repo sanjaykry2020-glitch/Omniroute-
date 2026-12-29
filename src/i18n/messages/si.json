@@ -369,6 +369,8 @@
     "skipToContent": "අන්තර්ගතයට යන්න",
     "maintenanceServerIssues": "සේවාදායකයේ ගැටලු පවතී. සමහර විශේෂාංග ලබා ගත නොහැකි විය හැක.",
     "maintenanceServerUnreachable": "සේවාදායකයට ළඟා විය නොහැක. නැවත සම්බන්ධ වෙමින්...",
+    "sessionEnded": "ඔබේ සැසිය අවසන් වී ඇත. ඔබ සුරැකි නැති ඕනෑම දෙයක් පිටපත් කර, පසුව නැවත පුරනය වන්න.",
+    "signInAgain": "නැවත පුරන්න",
     "accept": "පිළිගන්න",
     "accountId": "ගිණුම් හැඳුනුම්කාරකය",
     "alias": "අන්වර්ථ නාමය",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "දැඩි",
     "queryPlaceholder": "සෙවුම් විමසුම ඇතුළත් කරන්න...",
     "providerAuto": "ස්වයංක්රීය (අඩුම පිරිවැය)",
+    "comboOption": "සංයෝජනය: {name}",
     "searchTypeWeb": "වෙබ්",
     "searchTypeNews": "පුවත්",
     "optionAny": "ඕනෑම",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — ස්වයං-සත්කාරක කේතකරණ නියෝජිත සමූහයක්; එක් සත්යාපන පැතිකඩක් ඒ සියල්ල OmniRoute වෙත යොමු කරයි",
       "whycodes": "OpenAI-අනුකූල base URL සහිත WhyCodes ස්වාධීන CLI නියෝජිතයා",
       "mistral-vibe": "Mistral Vibe CLI සහ vibe-acp කේතීකරණ නියෝජිත — ~/.vibe/config.toml හරහා අභිරුචි සපයන්නා",
-      "zed": "Zed කේත සංස්කාරකය — OpenAI-අනුකූල සැපයුම්කරුවෙකු හරහා ගොඩනඟන ලද නියෝජිතයා"
+      "zed": "Zed කේත සංස්කාරකය — OpenAI-අනුකූල සැපයුම්කරුවෙකු හරහා ගොඩනඟන ලද නියෝජිතයා",
+      "atomcode": "config.toml හි OpenAI-අනුකූල සැපයුම්කරුවෙකු සමඟ AtomCode ටර්මිනල් කේතීකරණ නියෝජිතයා"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro සඳහා Amazon ගිණුමක් අවශ්ය වේ."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "ස්ථාපනය කරන්න",
+            "desc": "npm ස්ථාපනය -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "පදනම URL"
+          },
+          "3": {
+            "title": "API යතුර"
+          },
+          "4": {
+            "title": "ආකෘතිය තෝරන්න"
+          },
+          "5": {
+            "title": "සපයන්නා එක් කරන්න",
+            "desc": "පහත කොටස config.toml වෙත එක් කරන්න. ගොනුවට දැනටමත් omniroute ගිණුමක් තිබේ නම්, ඒ වෙනුවට එම ප්‍රවේශය සංස්කරණය කරන්න: TOML එකම වගුවට දෙවරක් ඉඩ නොදේ."
+          },
+          "6": {
+            "title": "එය පෙරනිමි ආකෘතිය බවට පත් කරන්න"
+          }
+        },
+        "notes": {
+          "0": "AtomCode ~/ කියවයි. එම විචල්‍යය සකසා ඇති විට atomcode/config.toml, හෝ $ATOMCODE_HOME/config.toml. වෙනත් ආකෘතියක් සඳහා, තවත් [ආකෘතියක් එකතු කරන්න.* ] එකම ගිණුම සහිත වගුව. AtomCode 128000-ටෝකන් සන්දර්භය කවුළුවක් උපකල්පනය කරයි; ඔබගේ එක වෙනස් වන විට ආදර්ශ වගුවේ සන්දර්භය_කවුළුව සකසන්න."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "ගෝලීය මොඩල් සෙවුම (අභිරුචි කොම්බෝව)",
     "builderGlobalSearchPlaceholder": "සියලු සපයන්නන් අතර මොඩල සොයන්න (උදා. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "සියල්ල එක් කරන්න",
+    "builderGlobalAddSelected": "තෝරාගත් ({count}) එකතු කරන්න",
+    "builderGlobalClearSelection": "පැහැදිලි තේරීම",
+    "builderGlobalHiddenSelections": "{count} මෙම ප්‍රතිඵල වලින් පිටත තෝරා ඇත",
+    "builderGlobalSelectModel": "{provider} වලින් {model} තෝරන්න",
     "builderGlobalShortcuts": "කෙටිමං:",
     "builderGlobalNoResults": "\"{query}\" සඳහා මොඩලයක් හමු නොවීය.",
     "builderGlobalProviderLabel": "සපයන්නා:",
@@ -7511,14 +7546,15 @@
     "grokWebCookiePlaceholder": "Grok වෙබ් කුකී ස්ථානධාරකය",
     "herokuBaseUrlHint": "Heroku මූලික URL ඉඟිය",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Firecrawl cloud සඳහා පෙරනිමිය තබා ගන්න, නැතහොත් ඔබේ ස්වයං-සත්කාරක Firecrawl සේවාදායකයේ URL ඇතුළු කරන්න. සේවාදායක සැකසුම් ඉඩ දෙන්නේ නම් මිස වෙබ් සෙවුම දේශීය සහ පුද්ගලික ලිපින ප්‍රතික්ෂේප කරයි.",
     "hideEmail": "විද්යුත් තැපෑල සඟවන්න",
     "imageProviders": "රූප සපයන්නන්",
     "videoProviders": "වීඩියෝ ජනනය",
     "embeddingRerankProviders": "Embeddings සහ යළි ශ්රේණිගත කිරීම",
     "imagesShortLabel": "රූප සඳහා කෙටි ලේබලය",
     "llmProviders": "LLM සපයන්නන්",
-    "localProviderApiKeyOptionalHint": "දේශීය සපයන්නාගේ API යතුර විකල්ප බව දැක්වෙන ඉඟිය",
-    "localProviderBaseUrlHint": "දේශීය සපයන්නාගේ මූලික URL ඉඟිය",
+    "localServerApiKeyOptionalHint": "විකල්ප. ඔබගේ {provider} සේවාදායකයට API යතුරක් අවශ්‍ය නොවේ නම් හිස්ව තබන්න.",
+    "localServerBaseUrlHint": "ඔබගේ {provider} සේවාදායකයේURL. පෙරනිමිය: {baseUrl}",
     "localProviders": "දේශීය සපයන්නන්",
     "maxConcurrentWholeNumberError": "උපරිම සමගාමී අගය පූර්ණ සංඛ්යාවක් විය යුතුය",
     "m365TierLabel": "Copilot මට්ටම",
@@ -7537,6 +7573,8 @@
     "tierOverrideHelpText": "ආකෘති මිලකරණයෙන් එය අනුමාන කිරීමට OmniRoute වෙත ඉඩ දීම වෙනුවට, මෙම සපයන්නා මාර්ගගත කිරීමේ මට්ටමකට ස්ථිර කරන්න.",
     "museSparkWebCookieHint": "Muse Spark වෙබ් කුකී ඉඟිය",
     "museSparkWebCookiePlaceholder": "Muse Spark වෙබ් කුකී ස්ථානධාරකය",
+    "nativeJsonSchemaDescription": "json_object වෙත පහත හෙලීම වෙනුවට ප්‍රතිචාර_ආකෘතිය json_schema නොවෙනස්ව ඉදිරියට යන්න.",
+    "nativeJsonSchemaLabel": "ස්වදේශික JSON යෝජනා ක්‍රම සහාය",
     "oauth": "OAuth",
     "openCliTools": "CLI මෙවලම් විවෘත කරන්න",
     "openSettings": "සැකසුම් විවෘත කරන්න",
@@ -8992,6 +9030,31 @@
     "backgroundDegradationDesc": "පසුබිම් කාර්ය (මාතෘකා, සාරාංශ) ස්වයංක්රීයව හඳුනාගෙන අඩු වියදම් මාදිලි වෙත මාර්ගගත කරන්න",
     "enableDegradation": "පසුබිම් පිරිහවීම සබල කරන්න",
     "enableDegradationHint": "සබල කළ විට, මාතෘකා ජනනය සහ සාරාංශකරණය වැනි පසුබිම් කාර්ය ස්වයංක්රීයව අඩු වියදම් මාදිලි වෙත මාර්ගගත කෙරේ",
+    "taskRoutingTitle": "කාර්ය-දැනුවත් මාර්ගගත කිරීම",
+    "taskRoutingDesc": "සෑම ඉල්ලීමක්ම එහි ආකාරයේ කාර්යය සඳහා ඔබ තෝරා ගන්නා ආකෘතියට යොමු කරන්න",
+    "taskRoutingEnable": "Task-Aware Routing සබල කරන්න",
+    "taskRoutingEnableHint": "ක්‍රියාත්මක වන විට, සේවාලාභියෙකු ඉල්ලා සිටින ආකෘතිය ඉල්ලීමේ කාර්ය වර්ගය සඳහා සකසා ඇති ආකෘතියෙන් ප්‍රතිස්ථාපනය වේ. පෙරනිමියෙන් අක්‍රියයි.",
+    "taskRoutingAnchorTitle": "සංවාදයකට එක් ආකෘතියක්",
+    "taskRoutingAnchorHint": "සංවාදයේ පළමු විමසුමෙන් තීරණය කර සෑම වාරයකදීම එම ආකෘතිය තබා ගන්න, එවිට ක්ෂණික හැඹිලිය උණුසුම්ව පවතී. Claude Code සහ Codex වැනි කේතීකරණ නියෝජිතයන් සඳහා නිර්දේශ කෙරේ.",
+    "taskRoutingModelsTitle": "කාර්ය වර්ගය අනුව ආකෘතිය",
+    "taskRoutingModelsHint": "සේවාලාභියා ඉල්ලා සිටින ආකෘතිය තබා ගැනීමට කාර්ය වර්ගයක් හිස්ව තබන්න.",
+    "taskRoutingKeepRequested": "ඉල්ලූ ආකෘතිය තබා ගන්න",
+    "taskRoutingRestoreDefaults": "පෙරනිමි ප්‍රතිසාධනය කරන්න",
+    "taskRoutingTaskCoding": "කේතනය කිරීම",
+    "taskRoutingTaskAnalysis": "විශ්ලේෂණය",
+    "taskRoutingTaskSummarization": "සාරාංශ",
+    "taskRoutingTaskBackground": "පසුබිම් කාර්යයන්",
+    "taskRoutingTaskVision": "රූප",
+    "taskRoutingTaskCreative": "නිර්මාණාත්මක ලිවීම",
+    "taskRoutingTaskChat": "සාමාන්ය කතාබස්",
+    "taskRoutingComplexityTitle": "ශක්තිමත් ආකෘතියකට සංකීර්ණ විමසුම් යවන්න",
+    "taskRoutingComplexityHint": "ප්‍රේරකය 0 සිට 100 දක්වා ලකුණු කරයි (සංවාදයකට එක් ආකෘතියක් ක්‍රියාත්මක වන විට පළමු විමසුම). එළිපත්ත හෝ ඊට ඉහළින් නියෝජිත ඉල්ලීම් පහත ආකෘතියට යන්න; මෙවලම්, පසුබිම් කාර්යයන් සහ පින්තූර නොමැතිව ඉල්ලීම් කිසි විටෙකත් සිදු නොවේ.",
+    "taskRoutingComplexityModel": "ශක්තිමත් ආකෘතිය",
+    "taskRoutingComplexityThreshold": "එළිපත්ත",
+    "taskRoutingComplexityModelRequired": "මෙය සක්‍රිය කිරීමට ශක්තිමත් ආකෘතියක් තෝරන්න.",
+    "taskRoutingStats": "{detected} ඉල්ලීම් පරීක්ෂා කරන ලදී, {routed} යොමු කරන ලදී",
+    "taskRoutingLoadFailed": "Task-Aware Routing සැකසුම් පූරණය කළ නොහැක.",
+    "taskRoutingSaveFailed": "වෙනස් කිරීම සුරැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න.",
     "tasksDetected": "හඳුනාගත් කාර්ය",
     "degradationMap": "මාදිලි පිරිහීමේ සිතියම",
     "premiumModel": "ප්රීමියම් මාදිලිය",
@@ -9331,6 +9394,11 @@
     "noExactAliasesConfigured": "නිශ්චිත ගැළපුම් අන්වර්ථ නාම කිසිවක් වින්යාස කර නැත.",
     "wildcardRulesTitle": "වයිල්ඩ්කාඩ් රීති",
     "noWildcardAliasesConfigured": "වයිල්ඩ්කාඩ් අන්වර්ථ නාම කිසිවක් වින්යාස කර නැත.",
+    "dbAliasesTitle": "DB අන්වර්ථ නාමයන්",
+    "dbAliasesDesc": "දත්ත සමුදා නාම අවකාශයේ ගබඩා කර ඇති අන්වර්ථ නාමයන්. කිසිදු සැකසීම් පේළියක් මෙහි නොපෙන්වන නමුත් ඔවුන් මාර්ගගත කිරීමට සහභාගී වේ.",
+    "noDbAliasesConfigured": "DB අන්වර්ථ ගබඩා කර නැත.",
+    "dbAliasOrphaned": "අනාථයි",
+    "dbAliasOrphanedTitle": "ඉලක්ක සපයන්නා තවදුරටත් නොපවතියි — ගැළපෙන ඉල්ලීම් 401 සමඟ අසාර්ථක වේ.",
     "overview": "දළ විශ්ලේෂණය",
     "unknownError": "නොදන්නා දෝෂයක්",
     "pricingSourceLiteLLM": "LiteLLM (ප්රජාව)",
@@ -9981,6 +10049,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "සතිපතා කවුළුවේ මෙම ප්‍රතිශතයට වඩා අඩුවෙන් ඉතිරිව ඇති විට පැය 5ක යළි පිහිටුවීමක් මඟ හරින්න.",
     "bankedResetAutoApplyExpiringHoursLabel": "කල් ඉකුත්වන ණය කවුළුව (පැය)",
     "bankedResetAutoApplyExpiringHoursHint": "මෙම පැය ගණනාවක් ඇතුළත කල් ඉකුත් වන ණයක් සීමා පවුරක් නොමැතිව වුවද මුදා හැරිය හැක.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "කල් ඉකුත්වන ණය කවුළුව (විනාඩි)",
+    "bankedResetAutoApplyExpiringMinutesHint": "ඉහත පැයවලට අමතර මිනිත්තු එකතු කර ඇත: පැය 0 සහ මිනිත්තු 10 සමඟ, මිනිත්තු 10කින් හෝ ඊට අඩු කාලයකින් කල් ඉකුත් වන ණයක් සුදුසුකම් ලබයි. මුළු පැය ගණන දිගටම භාවිතා කිරීමට මිනිත්තු 0 ට නැවත සකසන්න.",
     "bankedResetAutoApplyExpiringUsedLabel": "කල් ඉකුත්වන ණය අවම භාවිතය (%)",
     "bankedResetAutoApplyExpiringUsedHint": "කල් ඉකුත්වන බැර සඳහා, ගිණුම එහි කාර්යබහුලම කවුළුවෙන් අවම වශයෙන් මෙම ප්‍රතිශතය භාවිතා කර තිබිය යුතුය.",
     "bankedResetAutoApplyPoolTitle": "තටාකය",
@@ -10579,6 +10649,7 @@
         "usa": "ඇමරිකාව",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (දකුණු අප්‍රිකාව)",
+        "russian": "රුසියානු",
         "full": "සම්පූර්ණ"
       },
       "builtinTypes": "ගොඩනඟන ලද වර්ග",
@@ -10605,7 +10676,12 @@
         "za_id": "දකුණු අප්‍රිකානු ID අංක",
         "za_phone": "දකුණු අප්‍රිකානු දුරකථන අංක",
         "za_vat": "දකුණු අප්‍රිකානු VAT අංක",
-        "za_tax_ref": "දකුණු අප්‍රිකානු බදු යොමු කිරීම්"
+        "za_tax_ref": "දකුණු අප්‍රිකානු බදු යොමු කිරීම්",
+        "phone_ru": "රුසියානු දුරකථන අංක",
+        "passport_ru": "රුසියානු අභ්යන්තර ගමන් බලපත්ර",
+        "snils_ru": "රුසියානු SNILS අංක",
+        "inn_ru": "රුසියානු INN බදු IDs",
+        "vin": "වාහන හඳුනාගැනීමේ අංක (VIN)"
       },
       "customPatterns": "අභිරුචි රටා",
       "customPatternsDesc": "ගැළපීම් [CUSTOM_REDACTED] මගින් ප්‍රතිස්ථාපනය වේ. උපරිම රටා {max}. විනාශකාරී පසුගමන අවදානමක් ඇති රටා ප්‍රතික්ෂේප වේ.",
@@ -10616,6 +10692,7 @@
       "sampleText": "රටාව පරීක්ෂා කිරීමට නියැදි පෙළ",
       "test": "පරීක්ෂා කරන්න",
       "testMatches": "ගැළපීම් {count}",
+      "notMaskedInStream": "ප්‍රවාහ කළ පිළිතුරක, මෙම නියැදියේ කොටසක් රටාව ගැළපීමට පෙර පිටතට යනු ඇත.",
       "testFailed": "රටාව ප්‍රතික්ෂේප විය: {message}",
       "add": "රටාවක් එක් කරන්න",
       "saved": "සුරැකිණි",
@@ -13173,6 +13250,7 @@
     "googleLoopbackTunnelLabel": "නැතහොත් SSH හරහා උපකරණ පුවරුවේ පෝට් එක ඉදිරියට යොමු කර, උමඟ හරහා OmniRoute නැවත පූරණය කරන්න:",
     "googleLoopbackTunnelNote": "{userPlaceholder} වෙනුවට ඔබගේ SSH පරිශීලක නාමය යොදන්න, ටර්මිනලය විවෘතව තබා, පසුව {localUrl} විවෘත කර එතැනින් නැවත සම්බන්ධ කරන්න.",
     "googleLoopbackHeadlessAlt": "කිසිදු දේශීය ආපසු කැඳවීමකින් තොර සම්පූර්ණයෙන්ම headless භාවිතය සඳහා, පොදු මූලික URL එකක් සමඟ <a>ඔබගේම Google OAuth අක්තපත්ර වින්යාස කරන්න</a>.",
+    "googlePublicCallbackNotice": "Google නැවත {redirectUri} වෙත හරවා යවනු ඇත, එය OmniRoute සේවය කරයි. බ්‍රවුසරය ස්වයංක්‍රීයව මෙම සංවාදයට නොපැමිණෙන්නේ නම්, ලිපින තීරුවෙන් ආපසු ඇමතුම් URL පිටපත් කර පහත අලවන්න.",
     "remoteAccessInfo": "දුරස්ථ ප්රවේශය: ඔබ OmniRoute වෙත දුරස්ථව ප්රවේශ වන බැවින්, අවසර දීමෙන් පසු දෝෂ පිටුවක් (localhost හමු නොවීය) පෙනෙනු ඇත. මෙය සාමාන්ය දෙයකි — ඔබගේ බ්රවුසරයේ ලිපින තීරුවෙන් සම්පූර්ණ URL එක පිටපත් කර පහතින් අලවන්න.",
     "loopbackMismatchTitle": "මෙම ලිපිනයෙන් පුරනය වීම සම්පූර්ණ කළ නොහැක",
     "loopbackMismatchWhatHappened": "සිදුවන්නේ කුමක්ද",
@@ -14009,7 +14087,27 @@
     "throughputEndToEnd": "ආරම්භයේ සිට අවසානය දක්වා",
     "throughputRate": "{value} ටෝකන/තත්පරය",
     "throughputMeasuredExplanation": "පශ්චාත්-පළමු-ටෝකනය පළමු සහ අවසාන සපයන්නා අතර කාලය භාවිතා කරයි ප්‍රතිදානය රැගෙන යන අතර පළමු ටෝකනය බැහැර කරයි. අන්තයේ සිට අවසානය දක්වා සියලුම ප්‍රතිදාන ටෝකන සහ සම්පූර්ණ ඉල්ලීම් කාලය භාවිතා කරයි. බෆරගත බෙදාහැරීම මනින ලද අනුපාතය පුම්බාගත හැක.",
-    "throughputExplanation": "අනුපාත දෙකම ප්රතිදාන සහ අනුමාන ටෝකන ගණනින් වැඩි අගය භාවිතා කරයි. පළමු ටෝකනයෙන් පසු අනුපාතය වලංගු TTFT බැහැර කරයි; එසේ නොවේ නම් එය සම්පූර්ණ කාලය භාවිතා කරයි. ආරම්භයේ සිට අවසානය දක්වා අනුපාතය සැමවිටම සම්පූර්ණ කාලය භාවිතා කරයි. බෆර් කළ ප්රතිචාරයකට වේගවත් ආකෘති උත්පාදනයක් නොමැතිව ඉහළ බර්ස්ට් බෙදාහැරීමේ අනුපාතයක් තිබිය හැක."
+    "throughputExplanation": "අනුපාත දෙකම ප්රතිදාන සහ අනුමාන ටෝකන ගණනින් වැඩි අගය භාවිතා කරයි. පළමු ටෝකනයෙන් පසු අනුපාතය වලංගු TTFT බැහැර කරයි; එසේ නොවේ නම් එය සම්පූර්ණ කාලය භාවිතා කරයි. ආරම්භයේ සිට අවසානය දක්වා අනුපාතය සැමවිටම සම්පූර්ණ කාලය භාවිතා කරයි. බෆර් කළ ප්රතිචාරයකට වේගවත් ආකෘති උත්පාදනයක් නොමැතිව ඉහළ බර්ස්ට් බෙදාහැරීමේ අනුපාතයක් තිබිය හැක.",
+    "hiddenRows": "{count} සඟවා ඇත",
+    "hideInternal": "අභ්යන්තර සඟවන්න",
+    "hideInternalTooltip": "අභ්‍යන්තර ඉල්ලීම් සඟවන්න (ආදර්ශ-සමමුහුර්තකරණය, සම්බන්ධතා-පරීක්‍ෂණය, ආකෘති-පරීක්‍ෂණය, සංයුක්ත-පරීක්ෂණ)",
+    "hideEmbeddings": "කාවැද්දීම සඟවන්න",
+    "hideEmbeddingsTooltip": "කාවැද්දීමේ ඉල්ලීම් සඟවන්න (/v1/embeddings)",
+    "hideCategories": "වර්ග",
+    "hideCategoriesTitle": "ඉල්ලීම් කාණ්ඩ සඟවන්න",
+    "hideCategoriesShowAll": "සියල්ල පෙන්වන්න",
+    "hideCategoriesResetDefaults": "පෙරනිමි යළි පිහිටුවන්න",
+    "categoryEmbeddings": "කාවැද්දීම",
+    "categoryRerank": "Rerank",
+    "categorySearch": "සොයන්න",
+    "categoryImages": "රූප",
+    "categoryVideos": "වීඩියෝ",
+    "categoryMusic": "සංගීතය",
+    "categoryChat": "කතාබස් කරන්න",
+    "categoryResponses": "ප්‍රතිචාර",
+    "categoryMessages": "පණිවිඩ",
+    "categoryCompletions": "සම්පූර්ණ කිරීම්",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "සියල්ල",
@@ -14759,6 +14857,7 @@
     "certNotTrusted": "සහතිකය විශ්වාසදායක නොවේ",
     "investigatingNotice": "මෙම නියෝජිතයා විමර්ශනය යටතේ පවතී. සත්කාරක සහ API පරාසය තවමත් තහවුරු කෙරෙමින් පවතී. upstream API ලේඛනගත කළ පසු පිහිටුවීම ලබා ගත හැකි වනු ඇත.",
     "modelMappingsLabel": "මාදිලි සිතියම්ගත කිරීම්",
+    "captureOnlyNotice": "ග්‍රහණය කිරීම පමණි: AgentBridge මෙම නියෝජිතයාගේ ඉල්ලීම් රථවාහන පරීක්ෂක හි ඉහත සත්කාරකයන් වෙත වාර්තා කර ඒවා නොවෙනස්ව යොමු කරයි. ආකෘති සිතියම්ගත කිරීම් අදාළ නොවේ.",
     "sourceModel": "මූලාශ්ර මාදිලිය (නියෝජිතයාට ආවේණික)",
     "targetModel": "ඉලක්ක මාදිලිය (OmniRoute)",
     "noMappings": "මාදිලි සිතියම්ගත කිරීම් වින්යාස කර නොමැත. මාදිලි ස්වයංක්රීයව හඳුනා ගැනීමට පිහිටුවීම් විශාරදය ධාවනය කරන්න.",
@@ -16327,6 +16426,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: crypto/tls HTTP/1.1 ප්‍රවාහනයට යන්න",
         "description": "ඔප්ෂනල් Go HTTP/1.1 සයිඩ්කාර් හරහා මාර්ගය Antigravity CLI පිටතට යන ඉල්ලීම්. පැති රථය ආරම්භයේදීම තිබිය යුතුය. පැති රථය නොමැති විට හෝ නැවත උත්සාහයක් ආරක්ෂිත වන විට සම්මත ලබා ගැනීම භාවිතා වේ. පෙරනිමියෙන් අක්‍රියයි."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "ටැග් හැඹිලි-උණුසුම් ඉල්ලීම්",
+        "description": "එහි ප්‍රතිදානය 1 ටෝකනයකින් (max_tokens, max_completion_tokens හෝ max_output_tokens) සීමා කරන ඉල්ලීමක් සඳහා ඇමතුම් ලොගය තුළ ගබඩා ඉල්ලීම් වර්ගය cache_warm සහ සේවාදායක සැසියක් නම් කරයි, ක්ෂණික-හැඹිලි උණුසුම් නැවත ධාවනයක හැඩය, එබැවින් පරිශීලක හැරීම් හැර උණුසුම් ගමනාගමනය පැවසිය හැකිය. ලොග් ටැගය පමණි: මාර්ගගත කිරීම, කෝටා සහ භාවිත කවුන්ටර නොවෙනස්ව ඇත. පෙරනිමියෙන් අක්‍රියයි: එම පේළි පෙර පරිදි හිස් ඉල්ලීම් වර්ගයක් තබා ගන්න."
       }
     },
     "envOnlyHint": "යෙදවීමේ පරිසරයෙන් කියවන්න. උපකරණ පුවරුව එය වෙනස් කළ නොහැක."
@@ -17912,6 +18015,9 @@
     "autoRefreshTitle": "මෙම ලැයිස්තුව සේවාදායකයෙන් නැවත ලබා ගන්නේ කොපොලයක් විදේදින.",
     "autoRefresh": "වෙතුවලින් නැවත ලියවීම",
     "loading": "කතාවන් පැඟෙවී ගතවනව්න්...",
+    "noConversations": "තවම බහු වාර සංවාද නැත.",
+    "generating": "උත්පාදනය කරමින්...",
+    "turnsCount": "{count, plural, one {# හැරීම} other {# හැරෙනවා}}",
     "colConversation": "වාදය",
     "colTurns": "පෙරළීම්",
     "colContinuation": "දිගටම",
@@ -17972,7 +18078,24 @@
     "btnDisable": "අක්‍රීය කරන්න",
     "btnEnable": "ක්‍රීය කරන්න",
     "btnEdit": "සකස් කරන්න",
-    "btnDelete": "මකන්න"
+    "btnDelete": "මකන්න",
+    "fieldName": "නම",
+    "fieldNamePlaceholder": "නිෂ්පාදන ගබඩාව",
+    "fieldType": "ගමනාන්ත වර්ගය",
+    "keepStoredValue": "ගබඩා කළ අගය තබා ගැනීමට හිස්ව තබන්න",
+    "fieldBatchSize": "කණ්ඩායම් ප්රමාණය",
+    "fieldBatchSizeHint": "කර්සර කණ්ඩායමකට පේළි",
+    "fieldMaxRows": "එක් ධාවනයකට උපරිම පේළි",
+    "fieldMaxRowsHint": "එක් පැයක ධාවනයක් සීමා කරයි",
+    "fieldIncludeBodies": "ප්‍රේරක සහ ප්‍රතිචාර අපනයනය කරන්න",
+    "fieldIncludeBodiesNotice": "එක් එක් ඇමතුමේ සේවාලාභියා සහ සැපයුම්කරුගේ අදහස් ඇතුළුව, ලොග් විස්තර කවුළුවේ පෙන්වා ඇති ඉල්ලීම් සහ ප්‍රතිචාර ගෙවීමේ පැටවීම් නැව්ගත කරයි. අක්තපත්‍ර ක්ෂේත්‍ර නැවත සකස් කර ඇත. ප්‍රේරකයකට ඇලවූ යතුරු එසේ නොවේ. ඇමතුම ලොග් වූ විට PII මාස්ක් කිරීම (PII_RESPONSE_SANITIZATION, පෙරනිමියෙන් ක්‍රියා විරහිත) ක්‍රියාත්මක කර නොමැති නම් මිස ප්‍රේරක සහ පිළිතුරු නැව්වල පුද්ගලික දත්ත වෙස්මුහුණු කර නැත. ලොග් නොවන API යතුරකින් කරන ලද ඇමතුම් කිසිදු ගෙවීමක් ගබඩා නොකරයි, එබැවින් ඒවා කිසිවක් රැගෙන නොයයි.",
+    "fieldMaxBodyBytes": "එක් ක්ෂේත්‍රයකට උපරිම ගෙවීමේ බයිට්",
+    "fieldMaxBodyBytesHint": "දිගු බර පැටවීම් කපා හැර ඇත, අත් නොහරිනු ලැබේ",
+    "fieldEnabled": "සක්‍රීය — පැයක අපනයනයට ඇතුළත් වේ",
+    "saveChanges": "වෙනස්කම් සුරකින්න",
+    "createDestination": "ගමනාන්තයක් සාදන්න",
+    "editDialogTitle": "අපනයන ගමනාන්තය සංස්කරණය කරන්න",
+    "addDialogTitle": "අපනයන ගමනාන්තය එක් කරන්න"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI ගිනුම්",

@@ -12,11 +12,11 @@
 
 **[Diego Souza](https://github.com/diegosouzapw) tomonidan yaratilgan**
 
-<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Kod yozishni hech qachon to‘xtatmang. Har bir AI vositasi → 541 ta provayder — 140+ tasi bepul taklif bilan — bitta endpoint orqali. Claude Code, Codex, Cursor, Cline, Copilot va Antigravity’ni avtomatik qayta yo‘naltirish bilan BEPUL Claude / GPT / Gemini’ga ulang. RTK + Caveman qatlamli siqishi 15–95% tokenni (~89% o‘rtacha) tejaydi — limitlarga hech qachon yetib bormang. 541 ta AI provayder · 140+ tasi bepul taklif bilan · 22 ta yo‘naltirish strategiyasi · boshlash uchun $0. Katalogdagi har bir qator, yakunlangan takliflar ham hisobga olinganda, oyiga ~11.8B bepul token"/>
+<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Kod yozishni hech qachon to‘xtatmang. Har bir AI vositasi → 548 ta provayder — 140+ tasi bepul taklif bilan — bitta endpoint orqali. Claude Code, Codex, Cursor, Cline, Copilot va Antigravity’ni avtomatik qayta yo‘naltirish bilan BEPUL Claude / GPT / Gemini’ga ulang. RTK + Caveman qatlamli siqishi 15–95% tokenni (~89% o‘rtacha) tejaydi — limitlarga hech qachon yetib bormang. 548 ta AI provayder · 140+ tasi bepul taklif bilan · 22 ta yo‘naltirish strategiyasi · boshlash uchun $0. Katalogdagi har bir qator, yakunlangan takliflar ham hisobga olinganda, oyiga ~11.8B bepul token"/>
 
 <br/>
 
-**Oyiga ~11.8B\* bepul token. 541 ta provayder, 78 tasi bepul foydalanish imkoniyati bilan. 311 ta alohida bepul model.**
+**Oyiga ~11.8B\* bepul token. 548 ta provayder, 78 tasi bepul foydalanish imkoniyati bilan. 311 ta alohida bepul model.**
 
 OmniRoute o‘nlab AI provayderlarining bepul tariflarini yagona `/v1` API ortiga joylaydi, shuningdek pullik kalitlaringiz va istalgan maxsus OpenAI-compatible yoki Anthropic endpoint’ini ham qo‘llab-quvvatlaydi. U har bir so‘rov uchun yo‘nalishni tanlaydi va provayderlardan biri limitiga yetganda keyingisiga o‘tadi. Har bir kvotani kuzatib boradi, shuning uchun qancha qolgani ma’lum bo‘ladi, prompt siqilishi esa har bir kvotadan uzoqroq foydalanish imkonini beradi. Bularning barchasi bepul va ochiq manbali.
 
@@ -213,7 +213,7 @@ curl http://localhost:20128/v1/chat/completions \
 
 # Va’da
 
-<img src="../../diagrams/promise-pillars.svg" width="100%" alt="Va’da — bitta endpoint va 541 ta provayder. Avtomatik fallback boshqa sog‘lom nishon mavjud bo‘lganda yo‘naltirishni davom ettiradi. Oltita ustun: 541 ta provayder bo‘ylab chidamli fallback · mos ish yuklamalarida tokenlardan 95% gacha tejash · 140+ provayderda bepul taklif va doimiy bepul 59 ta recurring/keyless provayder bilan boshlash uchun $0 · bitta konfiguratsiya orqali 39 ta CLI/agent integratsiyasi · /v1 manzilida OpenAI, Claude, Gemini va Responses API bilan moslik · circuit breakerlar, TLS stealth, 129 ta MCP vositasi, A2A, xotira, guardrail’lar, eval’lar hamda 9 500+ ta kuzatiladigan test faylidagi 65 000+ ta statik test deklaratsiyasini o‘z ichiga olgan production boshqaruv vositalari."/>
+<img src="../../diagrams/promise-pillars.svg" width="100%" alt="Va’da — bitta endpoint va 548 ta provayder. Avtomatik fallback boshqa sog‘lom nishon mavjud bo‘lganda yo‘naltirishni davom ettiradi. Oltita ustun: 548 ta provayder bo‘ylab chidamli fallback · mos ish yuklamalarida tokenlardan 95% gacha tejash · 140+ provayderda bepul taklif va doimiy bepul 59 ta recurring/keyless provayder bilan boshlash uchun $0 · bitta konfiguratsiya orqali 39 ta CLI/agent integratsiyasi · /v1 manzilida OpenAI, Claude, Gemini va Responses API bilan moslik · circuit breakerlar, TLS stealth, 129 ta MCP vositasi, A2A, xotira, guardrail’lar, eval’lar hamda 9 500+ ta kuzatiladigan test faylidagi 65 000+ ta statik test deklaratsiyasini o‘z ichiga olgan production boshqaruv vositalari."/>
 
 <br/>
 <br/>
@@ -366,7 +366,7 @@ Banned, expired va out-of-credit ulanishlar cooldown emas, balki terminal holatl
 
 ## OmniRoute’ni ajratib turadigan jihatlar
 
-<img src="../../diagrams/comparison-table.svg" width="100%" alt="OmniRoute’ni ajratib turadigan jihatlar — 9router, OpenRouter, CLIProxyAPI va LiteLLM bilan 13 ta imkoniyat bo‘yicha sanasi ko‘rsatilgan xususiyatlar taqqoslanishi. OmniRoute: 541 ta provayder, bepul taklifga ega 140+ provayder, 22 ta yo‘naltirish strategiyasi, 13 ta dvigatelda tokenlarni siqish, 129 ta vositaga ega o‘rnatilgan MCP serveri, A2A agent protokoli, doimiy xotira, guardrail’lar, cloud agentlar, TLS fingerprint stealth, Desktop/Termux/PWA va 67 ta i18n UI lokali. OmniRoute MIT litsenziyasiga ega va o‘zingiz joylashtirishingiz mumkin. Raqobatchilar imkoniyatlari va sonlari o‘zgarishi mumkin; bog‘langan metodologiyaga qarang."/>
+<img src="../../diagrams/comparison-table.svg" width="100%" alt="OmniRoute’ni ajratib turadigan jihatlar — 9router, OpenRouter, CLIProxyAPI va LiteLLM bilan 13 ta imkoniyat bo‘yicha sanasi ko‘rsatilgan xususiyatlar taqqoslanishi. OmniRoute: 548 ta provayder, bepul taklifga ega 140+ provayder, 22 ta yo‘naltirish strategiyasi, 13 ta dvigatelda tokenlarni siqish, 129 ta vositaga ega o‘rnatilgan MCP serveri, A2A agent protokoli, doimiy xotira, guardrail’lar, cloud agentlar, TLS fingerprint stealth, Desktop/Termux/PWA va 67 ta i18n UI lokali. OmniRoute MIT litsenziyasiga ega va o‘zingiz joylashtirishingiz mumkin. Raqobatchilar imkoniyatlari va sonlari o‘zgarishi mumkin; bog‘langan metodologiyaga qarang."/>
 
 <sub>📊 To‘liq metodologiya va 9router, OpenRouter, CLIProxyAPI hamda LiteLLM bilan har bir xususiyat bo‘yicha batafsil taqqoslash → [`docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md)</sub>
 
@@ -728,11 +728,11 @@ deyin.ai va Zoo Code katalogda yoki CLI manifestida mavjud emas. Ularni umumiy O
 
 <a id="ai-providers"></a>
 
-## 541 ta AI provayderi, 78 tasi bepul foydalanish imkoniyati bilan
+## 548 ta AI provayderi, 78 tasi bepul foydalanish imkoniyati bilan
 
 Har bir raqam boshqa narsani hisoblaydi. Ularning hech biri boshqasiga qoʻshilmaydi.
 
-<img src="../../diagrams/provider-numbers.svg" width="100%" alt="Har bir raqam nimani hisoblaydi. 541 ta ro‘yxatdan o‘tgan provayder. 140+ tasi bepul taklif bilan belgilangan. 78 tasiga bepul kirish mumkin: 75 tasi API kaliti bilan, 1 tasi kalitsiz, 2 tasi vosita hisobi orqali va 0 tasi veb-chat orqali. Bepul kirish imkoniga ega 369 ta katalog qatori, 311 ta alohida bepul model, 40 ta takrorlanuvchi yoki kalitsiz provayder va e’lon qilingan quota’ga ega 34 ta pool. Katalogdagi har bir qatorni, tugagan takliflarni ham qo‘shib hisoblaganda, oyiga ~11.8B bepul token; har bir umumiy quota’ni bir marta hisoblaganda esa oyiga ~135M token."/>
+<img src="../../diagrams/provider-numbers.svg" width="100%" alt="Har bir raqam nimani hisoblaydi. 548 ta ro‘yxatdan o‘tgan provayder. 140+ tasi bepul taklif bilan belgilangan. 78 tasiga bepul kirish mumkin: 75 tasi API kaliti bilan, 1 tasi kalitsiz, 2 tasi vosita hisobi orqali va 0 tasi veb-chat orqali. Bepul kirish imkoniga ega 369 ta katalog qatori, 311 ta alohida bepul model, 40 ta takrorlanuvchi yoki kalitsiz provayder va e’lon qilingan quota’ga ega 34 ta pool. Katalogdagi har bir qatorni, tugagan takliflarni ham qo‘shib hisoblaganda, oyiga ~11.8B bepul token; har bir umumiy quota’ni bir marta hisoblaganda esa oyiga ~135M token."/>
 
 <sub>Chat katalogi: provayderlarning 255 tasidan olingan statik modellar roʻyxati, 3 335 ta provayder/model juftligi, 1 614 ta alohida xom model IDsi.</sub>
 
@@ -769,7 +769,7 @@ Har bir raqam boshqa narsani hisoblaydi. Ularning hech biri boshqasiga qoʻshilm
   </tr>
 </table>
 
-<sub>Roʻyxatdan oʻtgan 541 ta provayderdan 18 tasi koʻrsatilgan. Ularning barchasini [Provayderlar maʼlumotnomasida](docs/reference/PROVIDER_REFERENCE.md) koʻring.</sub>
+<sub>Roʻyxatdan oʻtgan 548 ta provayderdan 18 tasi koʻrsatilgan. Ularning barchasini [Provayderlar maʼlumotnomasida](docs/reference/PROVIDER_REFERENCE.md) koʻring.</sub>
 
 </div>
 
@@ -868,9 +868,9 @@ Provayder limitlari va foydalanish huquqi o‘zgarishi mumkin; kvotaga tayanishd
 | npm yuklamalari, so‘nggi 30 kun                |   249,000+ | `omniroute`, yig‘ish sanasidan oldingi 30 kun                                                                       |
 | Docker tortib olishlari, ikkala image          | 2,688,000+ | `diegosouzapw/omniroute` va `cheaperinference/omniroute`, 2026-yil fevralidan beri                                  |
 | GitHub’dagi barcha reliz assetlari yuklamalari |   775,000+ | Installerlar va yangilanish manifestlari, manba arxivlari, SBOM’lar hamda ixtiyoriy paketlar                        |
-| Discord a’zolari                               |      2,578 | Loyihaning Discord serveri a’zolari                                                                                 |
-| Telegram a’zolari                              |      2,414 | Loyihaning Telegram guruhi a’zolari                                                                                 |
-| WhatsApp kuzatuvchilari                        |        379 | Loyihaning WhatsApp kanali kuzatuvchilari                                                                           |
+| Discord a’zolari                               |      2,579 | Loyihaning Discord serveri a’zolari                                                                                 |
+| Telegram a’zolari                              |      2,415 | Loyihaning Telegram guruhi a’zolari                                                                                 |
+| WhatsApp kuzatuvchilari                        |        384 | Loyihaning WhatsApp kanali kuzatuvchilari                                                                           |
 | Birinchi nashrdan beri npm yuklamalari         | 1,450,000+ | `omniroute`, 14-fevral – 15-noyabr 2026                                                                             |
 | Docker tortib olishlari, tarixiy image         |  2,167,893 | `diegosouzapw/omniroute`, fevral – 29-noyabr 2026                                                                   |
 | Docker tortib olishlari, tashkilot image’i     |      7,906 | `cheaperinference/omniroute`, rasmiy image, 16 – 29-noyabr 2026                                                     |
@@ -1425,12 +1425,12 @@ Yaratuvchi nomlari va sarlavhalari ularning o‘ziga tegishli. Ayrimlari OmniRou
 
 | <img width="2000" height="0" alt=""> Platforma |  Videolar | Maʼlum ko‘rishlar |
 | ---------------------------------------------- | --------: | ----------------: |
-| YouTube                                        |     2,547 |        17,527,377 |
-| Instagram                                      |       680 |        18,210,203 |
-| TikTok                                         |       838 |        13,668,846 |
-| **Jami**                                       | **4,065** |    **49,406,426** |
+| YouTube                                        |     2,622 |        17,527,377 |
+| Instagram                                      |       691 |        18,210,203 |
+| TikTok                                         |       866 |        13,668,846 |
+| **Jami**                                       | **4,179** |    **49,406,426** |
 
-2026-12-23 holatidagi surat: **4,065 ta noyob video** (YouTube 2,547 · TikTok 838 · Instagram 680), **49,406,426 ta maʼlum ko‘rish**, **2,505 ta kanal va profil**. Dublikatlar kanonik URL bo‘yicha birlashtirilib, eng yuqori hisob saqlanadi; hali ko‘rishlar soni mavjud bo‘lmagan videolar hisobga olinmaydi. To‘plash vaqtlari platformaga qarab farq qiladi.
+2026-12-23 holatidagi surat: **4,179 ta noyob video** (YouTube 2,622 · TikTok 866 · Instagram 691), **49,406,426 ta maʼlum ko‘rish**, **2,588 ta kanal va profil**. Dublikatlar kanonik URL bo‘yicha birlashtirilib, eng yuqori hisob saqlanadi; hali ko‘rishlar soni mavjud bo‘lmagan videolar hisobga olinmaydi. To‘plash vaqtlari platformaga qarab farq qiladi.
 
 ### Agar video yaratgan bo‘lsangiz
 
@@ -1481,7 +1481,7 @@ OmniRoute [`package.json`](../../../package.json) faylida `release/v3.8.56` uchu
   <tr><td nowrap><b>Ishlash muhiti</b></td><td>Node.js <code>&gt;=22.22.2 &lt;23 || &gt;=24.0.0 &lt;27</code> (22.x — 22.22.2 dan boshlab, 24.x — 26.x gacha). Bun 1.4.5 faqat ayrim build skriptlarini ishga tushirish va imkon qadar moslik yo‘lini ta’minlash uchun mahkamlangan; u qo‘llab-quvvatlanadigan ishlash muhiti emas</td></tr>
   <tr><td nowrap><b>Til</b></td><td>Ilova va oqimlash dvigateli uchun TypeScript 6 (<code>src/</code> va <code>open-sse/</code>); <code>omniroute</code> CLI dasturi <code>bin/</code> ichida ES-modul JavaScript tilida yozilgan</td></tr>
   <tr><td nowrap><b>Freymvork</b></td><td>Next.js 16 + React 19 + Tailwind CSS 4, vendorga kiritilgan Keak CI UI Kit (<code>packages/ui-kit</code>) bilan</td></tr>
-  <tr><td nowrap><b>Ma’lumotlar bazasi</b></td><td>better-sqlite3 orqali WAL jurnal yuritishiga ega SQLite, drayver uchun zaxira zanjiri bilan — <code>src/lib/db/</code> ichida 213 ta modul, 281 ta migratsiya</td></tr>
+  <tr><td nowrap><b>Ma’lumotlar bazasi</b></td><td>better-sqlite3 orqali WAL jurnal yuritishiga ega SQLite, drayver uchun zaxira zanjiri bilan — <code>src/lib/db/</code> ichida 216 ta modul, 283 ta migratsiya</td></tr>
   <tr><td nowrap><b>Xotira</b></td><td>SQLite FTS5 to‘liq matnli qidiruvi + tiplangan so‘nishga ega int8-kvantlangan vektorli embeddinglar; ixtiyoriy Qdrant</td></tr>
   <tr><td nowrap><b>Sxemalar</b></td><td>Zod 4 — API shartnomalari hamda MCP vositalari kirish/chiqishini tekshirish</td></tr>
   <tr><td nowrap><b>Protokollar</b></td><td>MCP (stdio / SSE / Streamable HTTP, 129 ta vosita) + A2A v0.3 (JSON-RPC 2.0 + SSE), A2A v1.0 mijoz mosligi bilan</td></tr>

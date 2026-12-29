@@ -369,6 +369,8 @@
     "skipToContent": "Ruka hadi kwenye maudhui",
     "maintenanceServerIssues": "Seva inakumbwa na matatizo. Baadhi ya vipengele huenda visipatikane.",
     "maintenanceServerUnreachable": "Seva haipatikani. Inajaribu kuunganisha tena...",
+    "sessionEnded": "Kipindi chako kimeisha. Nakili chochote ambacho hujahifadhi, kisha ingia tena.",
+    "signInAgain": "Ingia tena",
     "accept": "Kubali",
     "accountId": "Kitambulisho cha Akaunti",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Mkali",
     "queryPlaceholder": "Weka hoja ya utafutaji...",
     "providerAuto": "otomatiki (ya bei nafuu zaidi)",
+    "comboOption": "Mchanganyiko: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "habari",
     "optionAny": "yoyote",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — kundi la mawakala wa uandishi wa msimbo unaojipangisha; wasifu mmoja wa auth huwaelekeza wote kwa OmniRoute",
       "whycodes": "Wakala wa CLI anayejitegemea wa WhyCodes mwenye base URL inayooana na OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp wakala wa usimbaji — mtoa huduma maalum kupitia ~/.vibe/config.toml",
-      "zed": "Kihariri cha msimbo cha Zed — wakala aliyejengewa ndani kupitia mtoa huduma anayeendana na OpenAI"
+      "zed": "Kihariri cha msimbo cha Zed — wakala aliyejengewa ndani kupitia mtoa huduma anayeendana na OpenAI",
+      "atomcode": "wakala wa usimbaji wa AtomCode na mtoa huduma anayeoana na OpenAI katika config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro inahitaji akaunti ya Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Sakinisha",
+            "desc": "npm kufunga -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Msingi URL"
+          },
+          "3": {
+            "title": "API muhimu"
+          },
+          "4": {
+            "title": "Chagua Mfano"
+          },
+          "5": {
+            "title": "Ongeza mtoaji",
+            "desc": "Ongeza kizuizi kilicho hapa chini kwa config.toml. Ikiwa faili tayari ina akaunti ya omniroute, hariri ingizo hilo badala yake: TOML hairuhusu jedwali moja mara mbili."
+          },
+          "6": {
+            "title": "Ifanye iwe mfano wa kawaida"
+          }
+        },
+        "notes": {
+          "0": "AtomCode anasoma ~/.atomcode/config.toml, au $ATOMCODE_HOME/config.toml wakati utofauti huo umewekwa. Kwa mfano mwingine, ongeza moja zaidi [mifano.* ] jedwali lenye akaunti sawa. AtomCode inachukua dirisha la muktadha wa ishara 128000; weka context_window kwenye jedwali la mfano wakati yako inatofautiana."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Utafutaji wa mfano wa kimataifa (Mchanganyiko wa kawaida)",
     "builderGlobalSearchPlaceholder": "Tafuta mifano katika watoa huduma wote (mfano: opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Ongeza yote",
+    "builderGlobalAddSelected": "Ongeza iliyochaguliwa ({count})",
+    "builderGlobalClearSelection": "Futa uteuzi",
+    "builderGlobalHiddenSelections": "{count} iliyochaguliwa nje ya matokeo haya",
+    "builderGlobalSelectModel": "Chagua {model} kutoka {provider}",
     "builderGlobalShortcuts": "Mifupisho:",
     "builderGlobalNoResults": "Hakuna mfano uliopatikana kwa \"{query}\".",
     "builderGlobalProviderLabel": "Mtoa huduma:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Kishikilia Nafasi cha Kidakuzi cha Wavuti cha Grok",
     "herokuBaseUrlHint": "Kidokezo cha URL ya msingi ya Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Weka chaguomsingi kwa wingu la Firecrawl, au weka URL ya seva yako ya Firecrawl inayojipangisha. Utafutaji wa wavuti unakataa anwani za ndani na za kibinafsi isipokuwa mipangilio ya seva inaruhusu.",
     "hideEmail": "Ficha Barua Pepe",
     "imageProviders": "Watoa Huduma za Picha",
     "videoProviders": "Kizazi cha Video",
     "embeddingRerankProviders": "Upachikaji & Weka Nafasi",
     "imagesShortLabel": "Lebo Fupi ya Picha",
     "llmProviders": "Watoa Huduma za LLM",
-    "localProviderApiKeyOptionalHint": "Kidokezo cha Ufunguo wa API wa Hiari wa Mtoa Huduma wa Ndani",
-    "localProviderBaseUrlHint": "Kidokezo cha URL ya msingi ya mtoa huduma wa ndani",
+    "localServerApiKeyOptionalHint": "Hiari. Acha wazi ikiwa seva yako {provider} haihitaji kitufe cha API.",
+    "localServerBaseUrlHint": "URL ya seva yako {provider}. Chaguomsingi: {baseUrl}",
     "localProviders": "Watoa Huduma wa Ndani",
     "maxConcurrentWholeNumberError": "Hitilafu ya nambari nzima ya kiwango cha juu cha miunganisho sambamba",
     "m365TierLabel": "Kiwango cha Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Bandika mtoa huduma huyu kwenye kiwango cha uelekezaji badala ya kuruhusu OmniRoute kuamua kutoka kwa bei ya mfano.",
     "museSparkWebCookieHint": "Kidokezo cha Kidakuzi cha Wavuti cha Muse Spark",
     "museSparkWebCookiePlaceholder": "Kishikilia Nafasi cha Kidakuzi cha Wavuti cha Muse Spark",
+    "nativeJsonSchemaDescription": "Forward response_format json_schema haijabadilishwa badala ya kuishusha hadi json_object.",
+    "nativeJsonSchemaLabel": "Usaidizi wa schema ya asili JSON",
     "oauth": "OAuth",
     "openCliTools": "Fungua Zana za CLI",
     "openSettings": "Fungua Mipangilio",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Gundua kiotomatiki kazi za chinichini (vichwa, muhtasari) na uzielekeze kwenye modeli za gharama nafuu",
     "enableDegradation": "Washa Upunguzaji wa Uwezo wa Chinichini",
     "enableDegradationHint": "Ikiwashwa, kazi za chinichini kama kutengeneza vichwa na kufanya muhtasari huelekezwa kiotomatiki kwenye modeli za gharama nafuu",
+    "taskRoutingTitle": "Task-Aware Routing",
+    "taskRoutingDesc": "Elekeza kila ombi kwa mtindo utakaochagua kwa aina yake ya kazi",
+    "taskRoutingEnable": "Washa Uelekezaji wa Task-Aware",
+    "taskRoutingEnableHint": "Ukiwasha, kielelezo anachouliza mteja kinabadilishwa na kielelezo kilichowekwa kwa aina ya kazi ya ombi. Imezimwa kwa chaguo-msingi.",
+    "taskRoutingAnchorTitle": "Mfano mmoja kwa mazungumzo",
+    "taskRoutingAnchorHint": "Amua kutoka kwa kidokezo cha kwanza cha mazungumzo na uweke muundo huo kila kukicha, ili akiba ya papo hapo ibaki joto. Imependekezwa kwa mawakala wa usimbaji kama vile Claude Code na Codex.",
+    "taskRoutingModelsTitle": "Mfano kwa aina ya kazi",
+    "taskRoutingModelsHint": "Acha aina ya kazi iwe tupu ili kuweka kielelezo ambacho mteja aliuliza.",
+    "taskRoutingKeepRequested": "Weka mfano ulioombwa",
+    "taskRoutingRestoreDefaults": "Rejesha chaguomsingi",
+    "taskRoutingTaskCoding": "Kuweka msimbo",
+    "taskRoutingTaskAnalysis": "Uchambuzi",
+    "taskRoutingTaskSummarization": "Muhtasari",
+    "taskRoutingTaskBackground": "Kazi za usuli",
+    "taskRoutingTaskVision": "Picha",
+    "taskRoutingTaskCreative": "Uandishi wa ubunifu",
+    "taskRoutingTaskChat": "Gumzo la jumla",
+    "taskRoutingComplexityTitle": "Tuma vidokezo tata kwa muundo thabiti zaidi",
+    "taskRoutingComplexityHint": "Huweka kidokezo kutoka 0 hadi 100 (kidokezo cha kwanza wakati mtindo mmoja kwa kila mazungumzo umewashwa). Maombi ya wakala yaliyo juu au juu ya kizingiti yanaenda kwa modeli iliyo hapa chini; maombi bila zana, kazi za usuli na picha hazifanyi kamwe.",
+    "taskRoutingComplexityModel": "Mfano wenye nguvu zaidi",
+    "taskRoutingComplexityThreshold": "Kizingiti",
+    "taskRoutingComplexityModelRequired": "Chagua muundo thabiti zaidi ili kuwasha hii.",
+    "taskRoutingStats": "{detected} maombi yamekaguliwa, {routed} kupitishwa",
+    "taskRoutingLoadFailed": "Haiwezi kupakia mipangilio ya Uelekezaji wa Task-Aware.",
+    "taskRoutingSaveFailed": "Mabadiliko hayakuweza kuhifadhiwa. Jaribu tena.",
     "tasksDetected": "Kazi zilizogunduliwa",
     "degradationMap": "Ramani ya Upunguzaji wa Uwezo wa Modeli",
     "premiumModel": "Modeli ya kiwango cha juu",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Hakuna lakabu za ulinganifu kamili zilizosanidiwa.",
     "wildcardRulesTitle": "Kanuni za Vibambo-Mbadala",
     "noWildcardAliasesConfigured": "Hakuna lakabu za vibambo-mbadala zilizosanidiwa.",
+    "dbAliasesTitle": "DB Majina ya utani",
+    "dbAliasesDesc": "Lakabu zilizohifadhiwa katika nafasi ya majina ya hifadhidata. Wanashiriki katika kuelekeza ingawa hakuna safu mlalo ya mipangilio inayowaonyesha hapa.",
+    "noDbAliasesConfigured": "Hakuna lakabu DB zilizohifadhiwa.",
+    "dbAliasOrphaned": "yatima",
+    "dbAliasOrphanedTitle": "Mtoa huduma anayelengwa hayupo tena — maombi ya kulinganisha yanashindikana na 401.",
     "overview": "Muhtasari",
     "unknownError": "Hitilafu Isiyojulikana",
     "pricingSourceLiteLLM": "LiteLLM (Jumuiya)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Ruka uwekaji upya wa saa 5 wakati dirisha la kila wiki limesalia chini ya asilimia hii.",
     "bankedResetAutoApplyExpiringHoursLabel": "Dirisha la mkopo linaloisha (saa)",
     "bankedResetAutoApplyExpiringHoursHint": "Muda wa mkopo unaoisha ndani ya saa nyingi hizi unaweza kutumika hata bila kikomo.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Dirisha la mkopo linaisha (dakika)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Dakika za ziada zimeongezwa kwa saa zilizo hapo juu: kwa saa 0 na dakika 10, muda wa mkopo unaoisha baada ya dakika 10 au chini ya hapo utahitimu. Weka dakika nyuma hadi 0 ili uendelee kutumia saa nzima.",
     "bankedResetAutoApplyExpiringUsedLabel": "Kiwango cha chini cha matumizi ya mkopo kinachoisha (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Kwa mikopo inayoisha muda wake, ni lazima akaunti iwe imetumia angalau asilimia hii ya dirisha lake lenye shughuli nyingi zaidi.",
     "bankedResetAutoApplyPoolTitle": "Bwawa",
@@ -10580,6 +10650,7 @@
         "usa": "Marekani",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Afrika Kusini)",
+        "russian": "Kirusi",
         "full": "Kamili"
       },
       "builtinTypes": "Aina zilizojengwa ndani",
@@ -10606,7 +10677,12 @@
         "za_id": "Nambari za ID Afrika Kusini",
         "za_phone": "Nambari za simu za Afrika Kusini",
         "za_vat": "Nambari za VAT Afrika Kusini",
-        "za_tax_ref": "Marejeleo ya ushuru ya Afrika Kusini"
+        "za_tax_ref": "Marejeleo ya ushuru ya Afrika Kusini",
+        "phone_ru": "Nambari za simu za Kirusi",
+        "passport_ru": "Pasipoti za ndani za Kirusi",
+        "snils_ru": "Nambari SNILS za Kirusi",
+        "inn_ru": "INN ya Kirusi IDs",
+        "vin": "Nambari za Utambulisho wa Gari (VIN)"
       },
       "customPatterns": "Ruwaza maalum",
       "customPatternsDesc": "Zinazolingana hubadilishwa na [CUSTOM_REDACTED]. Hadi ruwaza {max}. Ruwaza zenye hatari ya urudishaji nyuma wa maafa hukataliwa.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Maandishi ya mfano ya kujaribu ruwaza",
       "test": "Jaribu",
       "testMatches": "Zinazolingana: {count}",
+      "notMaskedInStream": "Katika jibu lililotiririshwa, sehemu ya sampuli hii itatoka kabla ya mchoro ufanane.",
       "testFailed": "Ruwaza imekataliwa: {message}",
       "add": "Ongeza ruwaza",
       "saved": "Imehifadhiwa",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Au peleka bandari ya dashibodi kupitia SSH na upakie tena OmniRoute kupitia handaki:",
     "googleLoopbackTunnelNote": "Badilisha {userPlaceholder} na jina lako la mtumiaji wa SSH, shika terminal wazi, kisha fungua {localUrl} na uungane tena kutoka hapo.",
     "googleLoopbackHeadlessAlt": "Kwa matumizi ya kichwa kisicho na chochote kabisa na hakuna mwitikio wa ndani, <a>sanidi akiba yako ya Google OAuth</a> pamoja na URL ya msingi ya umma.",
+    "googlePublicCallbackNotice": "Google itaelekeza tena kwa {redirectUri}, ambayo OmniRoute hutumikia. Ikiwa kivinjari hakirudi kwenye kidirisha hiki kiotomatiki, nakili URL ya kurudi nyuma kutoka kwa upau wa anwani na ubandike hapa chini.",
     "remoteAccessInfo": "Ufikiaji wa mbali: Kwa kuwa unafikia OmniRoute ukiwa mbali, baada ya kuidhinisha utaona ukurasa wa hitilafu (localhost haikupatikana). Hili ni jambo la kawaida — nakili tu URL kamili kutoka kwenye upau wa anwani wa kivinjari chako na uibandike hapa chini.",
     "loopbackMismatchTitle": "Kujiandikisha haiwezi kukamilika kutoka anwani hii",
     "loopbackMismatchWhatHappened": "Ninachofanyika",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Mwanzo hadi mwisho",
     "throughputRate": "{value} tokeni/sek",
     "throughputMeasuredExplanation": "Tokeni ya baada ya kwanza hutumia muda kati ya mtoaji wa kwanza na wa mwisho kusoma matokeo na haijumuishi tokeni ya kwanza. Mwisho-hadi-mwisho hutumia tokeni zote za kutoa na muda kamili wa ombi. Uwasilishaji uliokingwa unaweza kuongeza kasi iliyopimwa.",
-    "throughputExplanation": "Viwango vyote viwili hutumia idadi kubwa zaidi kati ya tokeni za matokeo na tokeni za ufikiri. Baada-ya-tokeni-ya-kwanza haijumuishi TTFT halali; vinginevyo hutumia muda kamili. Mwanzo-hadi-mwisho hutumia muda kamili kila wakati. Jibu lililohifadhiwa linaweza kuwa na kiwango cha juu cha uwasilishaji wa mlipuko bila uzalishaji wa modeli wa haraka zaidi."
+    "throughputExplanation": "Viwango vyote viwili hutumia idadi kubwa zaidi kati ya tokeni za matokeo na tokeni za ufikiri. Baada-ya-tokeni-ya-kwanza haijumuishi TTFT halali; vinginevyo hutumia muda kamili. Mwanzo-hadi-mwisho hutumia muda kamili kila wakati. Jibu lililohifadhiwa linaweza kuwa na kiwango cha juu cha uwasilishaji wa mlipuko bila uzalishaji wa modeli wa haraka zaidi.",
+    "hiddenRows": "{count} siri",
+    "hideInternal": "Ficha ya ndani",
+    "hideInternalTooltip": "Ficha maombi ya ndani (usawazishaji wa modeli, jaribio la muunganisho, jaribio la modeli, jaribio la mchanganyiko)",
+    "hideEmbeddings": "Ficha upachikaji",
+    "hideEmbeddingsTooltip": "Ficha maombi ya kupachika (/v1/embeddings)",
+    "hideCategories": "Kategoria",
+    "hideCategoriesTitle": "Ficha kategoria za ombi",
+    "hideCategoriesShowAll": "Onyesha yote",
+    "hideCategoriesResetDefaults": "Weka upya chaguomsingi",
+    "categoryEmbeddings": "Upachikaji",
+    "categoryRerank": "Weka upya",
+    "categorySearch": "Tafuta",
+    "categoryImages": "Picha",
+    "categoryVideos": "Video",
+    "categoryMusic": "Muziki",
+    "categoryChat": "Soga",
+    "categoryResponses": "Majibu",
+    "categoryMessages": "Ujumbe",
+    "categoryCompletions": "Ukamilishaji",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Zote",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Cheti hakiaminiki",
     "investigatingNotice": "Wakala huyu anachunguzwa. Vipangishi na kiolesura cha API bado vinathibitishwa. Usanidi utapatikana pindi API ya juu itakapowekewa nyaraka.",
     "modelMappingsLabel": "Ulinganishaji wa modeli",
+    "captureOnlyNotice": "Piga picha pekee: AgentBridge hurekodi maombi ya wakala huyu kwa wapangishi walio hapa juu katika Kikaguzi cha Trafiki na kuyasambaza bila kubadilika. Mipangilio ya mifano haitumiki.",
     "sourceModel": "Modeli chanzo (asili ya wakala)",
     "targetModel": "Modeli lengwa (OmniRoute)",
     "noMappings": "Hakuna ulinganishaji wa modeli uliosanidiwa. Endesha msaidizi wa usanidi ili kutambua modeli kiotomatiki.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Nenda crypto/tls HTTP/1.1 Usafiri",
         "description": "Njia ya Antigravity CLI maombi ya nje kupitia kando ya hiari ya Go HTTP/1.1. Gari la kando lazima lipatikane wakati wa kuanza. Uletaji wa kawaida hutumika wakati gari la kando halipatikani au kujaribu tena ni salama. Imezimwa kwa chaguo-msingi."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag Cache-Joto Maombi",
+        "description": "Aina ya ombi la kuhifadhi kache_joto kwenye rekodi ya simu kwa ombi ambalo linaweka tokeni 1 (max_tokens, max_completion_tokens au max_output_tokens) na kutaja kipindi cha mteja, umbo la uchezaji tena wa joto wa akiba, ili trafiki joto inaweza kutofautishwa na zamu za watumiaji. Lebo ya kumbukumbu pekee: vihesabu vya uelekezaji, kiasi na matumizi havijabadilika. Imezimwa kwa chaguo-msingi: safu mlalo hizo huweka aina tupu ya ombi, kama hapo awali."
       }
     },
     "envOnlyHint": "Soma kutoka kwa mazingira ya kupeleka. Dashibodi haiwezi kuibadilisha."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Maradipi ya orodha hii kutoka kwa seva.",
     "autoRefresh": "Usawa wa otomatiki",
     "loading": "Inapakia mazungumzo...",
+    "noConversations": "Bado hakuna mazungumzo ya pande nyingi.",
+    "generating": "Inazalisha...",
+    "turnsCount": "{count, plural, one {# zamu} other {# inageuka}}",
     "colConversation": "mazungumzo",
     "colTurns": "Zunguko",
     "colContinuation": "Uendeleo",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Zima",
     "btnEnable": "Washa",
     "btnEdit": "Hariri",
-    "btnDelete": "Futa"
+    "btnDelete": "Futa",
+    "fieldName": "Jina",
+    "fieldNamePlaceholder": "Ghala la uzalishaji",
+    "fieldType": "Aina ya lengwa",
+    "keepStoredValue": "Acha wazi ili kuweka thamani iliyohifadhiwa",
+    "fieldBatchSize": "Ukubwa wa kundi",
+    "fieldBatchSizeHint": "Safu mlalo kwa kila bechi ya mshale",
+    "fieldMaxRows": "Upeo wa safu mlalo kwa kila kukimbia",
+    "fieldMaxRowsHint": "Kofia kukimbia kwa saa moja",
+    "fieldIncludeBodies": "Hamisha vidokezo na majibu",
+    "fieldIncludeBodiesNotice": "Husafirisha ombi na malipo ya majibu yaliyoonyeshwa kwenye kidirisha cha maelezo ya Kumbukumbu, ikijumuisha maoni ya mteja na mtoaji wa kila simu. Sehemu za kitambulisho zimerekebishwa. Vifunguo vilivyobandikwa kwenye kidokezo sivyo. Data ya kibinafsi katika meli za maongozi na majibu imefichuliwa isipokuwa PII masking (PII_RESPONSE_SANITIZATION, imezimwa kwa chaguo-msingi) ilikuwa imewashwa wakati simu ilipoingia. Simu zinazopigwa bila logi API muhimu kuhifadhi hakuna malipo, hivyo kubeba yoyote.",
+    "fieldMaxBodyBytes": "Upeo wa baiti za upakiaji kwa kila sehemu",
+    "fieldMaxBodyBytesHint": "Mizigo mirefu zaidi hupunguzwa, sio kupunguzwa",
+    "fieldEnabled": "— iliyowezeshwa inajumuisha katika usafirishaji wa kila saa",
+    "saveChanges": "Hifadhi mabadiliko",
+    "createDestination": "Unda marudio",
+    "editDialogTitle": "Hariri lengwa la kutuma",
+    "addDialogTitle": "Ongeza lengwa la kutuma"
   },
   "cliproxyHealth": {
     "cardTitle": "Akaunti za CLIProxyAPI",

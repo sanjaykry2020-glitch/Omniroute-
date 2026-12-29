@@ -12,11 +12,11 @@
 
 **Skapad av [Diego Souza](https://github.com/diegosouzapw)**
 
-<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Sluta aldrig koda. Varje AI-verktyg → 541 leverantörer — 140+ med ett gratiserbjudande — via en enda endpoint. Claude Code, Codex, Cursor, Cline, Copilot & Antigravity till GRATIS Claude / GPT / Gemini med automatisk reservväxling. RTK + Caveman-staplad komprimering sparar 15–95 % tokens (~89 % i genomsnitt) — nå aldrig gränserna. 541 AI-leverantörer · 140+ med ett gratiserbjudande · 22 routningsstrategier · $0 för att komma igång. ~11,8B gratis tokens i månaden genom att summera varje katalograd, inklusive avslutade erbjudanden"/>
+<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Sluta aldrig koda. Varje AI-verktyg → 548 leverantörer — 140+ med ett gratiserbjudande — via en enda endpoint. Claude Code, Codex, Cursor, Cline, Copilot & Antigravity till GRATIS Claude / GPT / Gemini med automatisk reservväxling. RTK + Caveman-staplad komprimering sparar 15–95 % tokens (~89 % i genomsnitt) — nå aldrig gränserna. 548 AI-leverantörer · 140+ med ett gratiserbjudande · 22 routningsstrategier · $0 för att komma igång. ~11,8B gratis tokens i månaden genom att summera varje katalograd, inklusive avslutade erbjudanden"/>
 
 <br/>
 
-**~11,8B\* gratis tokens i månaden. 541 leverantörer, 78 med gratis åtkomst. 311 distinkta gratismodeller.**
+**~11,8B\* gratis tokens i månaden. 548 leverantörer, 78 med gratis åtkomst. 311 distinkta gratismodeller.**
 
 OmniRoute samlar gratisnivåerna från dussintals AI-leverantörer bakom ett enda `/v1`-API, tillsammans med dina betalda nycklar och valfri anpassad OpenAI-kompatibel eller Anthropic-endpoint. Den väljer en route för varje begäran och går vidare till nästa leverantör när en når sin gräns. Den spårar varje kvot, så att du vet hur mycket som återstår, och promptkomprimering gör att varje kvot räcker längre. Allt är gratis och öppen källkod.
 
@@ -213,7 +213,7 @@ curl http://localhost:20128/v1/chat/completions \
 
 # Löftet
 
-<img src="../../diagrams/promise-pillars.svg" width="100%" alt="The Promise — en slutpunkt och 541 leverantörer. Automatisk fallback håller routningen igång så länge ett annat friskt mål är tillgängligt. Sex pelare: robust fallback över 541 leverantörer · upp till 95 % tokenbesparingar på berättigade arbetsbelastningar · $0 för att komma igång med 140+ leverantörer med ett gratiserbjudande och 59 återkommande/keyless-leverantörer som alltid är gratis · 39 CLI-/agentintegreringar genom en konfiguration · kompatibilitet med OpenAI, Claude, Gemini och Responses API på /v1 · produktionskontroller inklusive circuit breakers, TLS-stealth, MCP med 129 verktyg, A2A, minne, guardrails, evals och över 65 000 statiska testdeklarationer i över 9 500 spårade testfiler."/>
+<img src="../../diagrams/promise-pillars.svg" width="100%" alt="The Promise — en slutpunkt och 548 leverantörer. Automatisk fallback håller routningen igång så länge ett annat friskt mål är tillgängligt. Sex pelare: robust fallback över 548 leverantörer · upp till 95 % tokenbesparingar på berättigade arbetsbelastningar · $0 för att komma igång med 140+ leverantörer med ett gratiserbjudande och 59 återkommande/keyless-leverantörer som alltid är gratis · 39 CLI-/agentintegreringar genom en konfiguration · kompatibilitet med OpenAI, Claude, Gemini och Responses API på /v1 · produktionskontroller inklusive circuit breakers, TLS-stealth, MCP med 129 verktyg, A2A, minne, guardrails, evals och över 65 000 statiska testdeklarationer i över 9 500 spårade testfiler."/>
 
 <br/>
 <br/>
@@ -366,7 +366,7 @@ Avstängda anslutningar, anslutningar med utgången giltighet och anslutningar u
 
 ## Vad som särskiljer OmniRoute
 
-<img src="../../diagrams/comparison-table.svg" width="100%" alt="Vad som skiljer OmniRoute åt — en daterad ögonblicksbild av funktioner jämfört med 9router, OpenRouter, CLIProxyAPI och LiteLLM över 13 funktioner. OmniRoute: 541 leverantörer, 140+ leverantörer med ett gratiserbjudande, 22 routningsstrategier, tokenkomprimering med 13 motorer, inbyggd MCP-server med 129 verktyg, A2A-agentprotokoll, beständigt minne, guardrails, molnagenter, TLS-fingeravtrycksstealth, Desktop/Termux/PWA och 67 i18n-gränssnittslokaler. OmniRoute är MIT-licensierat och kan hostas själv. Konkurrenternas funktioner och antal kan ändras; se den länkade metodiken."/>
+<img src="../../diagrams/comparison-table.svg" width="100%" alt="Vad som skiljer OmniRoute åt — en daterad ögonblicksbild av funktioner jämfört med 9router, OpenRouter, CLIProxyAPI och LiteLLM över 13 funktioner. OmniRoute: 548 leverantörer, 140+ leverantörer med ett gratiserbjudande, 22 routningsstrategier, tokenkomprimering med 13 motorer, inbyggd MCP-server med 129 verktyg, A2A-agentprotokoll, beständigt minne, guardrails, molnagenter, TLS-fingeravtrycksstealth, Desktop/Termux/PWA och 67 i18n-gränssnittslokaler. OmniRoute är MIT-licensierat och kan hostas själv. Konkurrenternas funktioner och antal kan ändras; se den länkade metodiken."/>
 
 <sub>📊 Fullständig metodbeskrivning och detalj per funktion jämfört med 9router, OpenRouter, CLIProxyAPI och LiteLLM → [`docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md)</sub>
 
@@ -728,11 +728,11 @@ deyin.ai och Zoo Code finns inte i katalogen eller CLI-manifestet. Konfigurera d
 
 <a id="ai-providers"></a>
 
-## 541 AI-leverantörer, 78 med fri åtkomst
+## 548 AI-leverantörer, 78 med fri åtkomst
 
 Varje nummer räknar något annorlunda. Inget av dem läggs till något annat.
 
-<img src="../../diagrams/provider-numbers.svg" width="100%" alt="Vad varje nummer räknar. 541 registrerade leverantörer. 140+ markerade med ett kostnadsfritt erbjudande. 78 med kostnadsfri åtkomst: 75 med en API-nyckel, 1 utan nyckel, 2 via ett verktygskonto och 0 via en webbchatt. 369 katalograder med kostnadsfri åtkomst, 311 distinkta kostnadsfria modeller, 40 återkommande eller nyckellösa leverantörer och 34 pooler med en publicerad kvot. ~11,8 miljarder kostnadsfria tokens per månad när varje katalograd räknas, inklusive avslutade erbjudanden; ~135 miljoner per månad när varje delad kvot räknas en gång."/>
+<img src="../../diagrams/provider-numbers.svg" width="100%" alt="Vad varje nummer räknar. 548 registrerade leverantörer. 140+ markerade med ett kostnadsfritt erbjudande. 78 med kostnadsfri åtkomst: 75 med en API-nyckel, 1 utan nyckel, 2 via ett verktygskonto och 0 via en webbchatt. 369 katalograder med kostnadsfri åtkomst, 311 distinkta kostnadsfria modeller, 40 återkommande eller nyckellösa leverantörer och 34 pooler med en publicerad kvot. ~11,8 miljarder kostnadsfria tokens per månad när varje katalograd räknas, inklusive avslutade erbjudanden; ~135 miljoner per månad när varje delad kvot räknas en gång."/>
 
 <sub>Chattkatalog: statiska modellistor från 255 av leverantörerna, 3 335 leverantör/modell-par, 1 614 distinkta råmodell-ID:n.</sub>
 
@@ -769,7 +769,7 @@ Varje nummer räknar något annorlunda. Inget av dem läggs till något annat.
   </tr>
 </table>
 
-<sub>18 av 541 registrerade leverantörer visas. Se alla i [leverantörsreferensen](docs/reference/PROVIDER_REFERENCE.md).</sub>
+<sub>18 av 548 registrerade leverantörer visas. Se alla i [leverantörsreferensen](docs/reference/PROVIDER_REFERENCE.md).</sub>
 
 </div>
 
@@ -868,9 +868,9 @@ Insamlad 2026-12-23.
 | npm-nedladdningar, senaste 30 dagarna           |   249,000+ | `omniroute`, de 30 dagarna före insamlingsdatumet                                                       |
 | Docker-pullningar, båda avbildningarna          | 2,688,000+ | `diegosouzapw/omniroute` och `cheaperinference/omniroute`, sedan februari 2026                          |
 | Alla nedladdningar av GitHub-releasefiler       |   775,000+ | Installationsprogram samt uppdateringsmanifest, källarkiv, SBOM:er och valfria paket                    |
-| Discord-medlemmar                               |      2,578 | Medlemmar i projektets Discord-server                                                                   |
-| Telegram-medlemmar                              |      2,414 | Medlemmar i projektets Telegram-grupp                                                                   |
-| WhatsApp-följare                                |        379 | Följare av projektets WhatsApp-kanal                                                                    |
+| Discord-medlemmar                               |      2,579 | Medlemmar i projektets Discord-server                                                                   |
+| Telegram-medlemmar                              |      2,415 | Medlemmar i projektets Telegram-grupp                                                                   |
+| WhatsApp-följare                                |        384 | Följare av projektets WhatsApp-kanal                                                                    |
 | npm-nedladdningar sedan första publiceringen    | 1,450,000+ | `omniroute`, 14 februari – 15 november 2026                                                             |
 | Docker-pullningar, historisk avbildning         |  2,167,893 | `diegosouzapw/omniroute`, februari – 29 november 2026                                                   |
 | Docker-pullningar, organisationens avbildning   |      7,906 | `cheaperinference/omniroute`, den officiella avbildningen, 16 – 29 november 2026                        |
@@ -1428,12 +1428,12 @@ Skaparnas titlar och bildtexter är deras egna. Vissa lovar mer än OmniRoute ga
 
 | <img width="2000" height="0" alt=""> Plattform |    Videor | Kända visningar |
 | ---------------------------------------------- | --------: | --------------: |
-| YouTube                                        |     2,547 |      17,527,377 |
-| Instagram                                      |       680 |      18,210,203 |
-| TikTok                                         |       838 |      13,668,846 |
-| **Totalt**                                     | **4,065** |  **49,406,426** |
+| YouTube                                        |     2,622 |      17,527,377 |
+| Instagram                                      |       691 |      18,210,203 |
+| TikTok                                         |       866 |      13,668,846 |
+| **Totalt**                                     | **4,179** |  **49,406,426** |
 
-Ögonblicksbild från 2026-12-23: **4,065 unika videor** (YouTube 2,547 · TikTok 838 · Instagram 680), **49,406,426 kända visningar**, **2,505 kanaler och profiler**. Dubbletter slås samman efter kanonisk URL, varvid det högsta antalet behålls; videor som ännu saknar visningsantal räknas inte med. Insamlingstiderna varierar mellan plattformarna.
+Ögonblicksbild från 2026-12-23: **4,179 unika videor** (YouTube 2,622 · TikTok 866 · Instagram 691), **49,406,426 kända visningar**, **2,588 kanaler och profiler**. Dubbletter slås samman efter kanonisk URL, varvid det högsta antalet behålls; videor som ännu saknar visningsantal räknas inte med. Insamlingstiderna varierar mellan plattformarna.
 
 ### Om du har gjort en video
 
@@ -1484,7 +1484,7 @@ Vad OmniRoute är byggt med, enligt [`package.json`](../../../package.json) på 
   <tr><td nowrap><b>Körmiljö</b></td><td>Node.js <code>&gt;=22.22.2 &lt;23 || &gt;=24.0.0 &lt;27</code> (22.x från 22.22.2 och 24.x till 26.x). Bun 1.4.5 är låst enbart för att köra några byggskript och en kompatibilitetsväg som används i mån av möjlighet; det är inte en körmiljö som stöds</td></tr>
   <tr><td nowrap><b>Språk</b></td><td>TypeScript 6 för appen och strömningsmotorn (<code>src/</code> och <code>open-sse/</code>); <code>omniroute</code>-CLI:t i <code>bin/</code> är JavaScript med ES-moduler</td></tr>
   <tr><td nowrap><b>Ramverk</b></td><td>Next.js 16 + React 19 + Tailwind CSS 4, med det leverantörsincheckade Keak CI UI Kit (<code>packages/ui-kit</code>)</td></tr>
-  <tr><td nowrap><b>Databas</b></td><td>SQLite med WAL-journalföring via better-sqlite3, med en reservkedja för drivrutiner — 213 moduler i <code>src/lib/db/</code>, 281 migreringar</td></tr>
+  <tr><td nowrap><b>Databas</b></td><td>SQLite med WAL-journalföring via better-sqlite3, med en reservkedja för drivrutiner — 216 moduler i <code>src/lib/db/</code>, 283 migreringar</td></tr>
   <tr><td nowrap><b>Minne</b></td><td>SQLite FTS5-fulltextsökning + int8-kvantiserade vektorinbäddningar med typad avklingning; valfritt Qdrant</td></tr>
   <tr><td nowrap><b>Schema</b></td><td>Zod 4 — API-kontrakt och validering av in- och utdata för MCP-verktyg</td></tr>
   <tr><td nowrap><b>Protokoll</b></td><td>MCP (stdio / SSE / Streamable HTTP, 129 verktyg) + A2A v0.3 (JSON-RPC 2.0 + SSE) med klientkompatibilitet för A2A v1.0</td></tr>

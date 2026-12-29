@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Iye ààlà gbọ́dọ̀ jẹ́ odidi nọ́ńbà rere.",
     "starHint": "★ OmniRoute jẹ ọfẹ. Ti o ba ṣe iranlọwọ, irawọ kan ṣe iranlọwọ fun awọn miiran lati wa: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} ṣiṣẹ nikan lori ẹrọ yii, ṣugbọn ibi-afẹde jẹ {server}. Ko si ohun ti a yipada.",
+    "useThere": "  Fun olupin yẹn, ṣiṣe: omniroute {alternative}",
+    "runOnThatMachine": "  Fun olupin yẹn, ṣiṣẹ lori ẹrọ yẹn.",
+    "runHere": "  Fun ẹrọ yii, lo: --base-url {url}",
+    "actsHere": "omniroute {command} ṣiṣẹ lori ẹrọ yii, kii ṣe lori {server}.",
+    "needsValue": "--base-url ati --context nilo iye kan. Ko si ohun ti a yipada."
+  },
   "setup": {
     "title": "Ìṣètò OmniRoute",
+    "database": "Aaye data: {path}",
+    "askPassword": "Ṣeto ọrọ igbaniwọle abojuto ni bayi?",
     "passwordPrompt": "Ọ̀rọ̀ aṣínà alákóso",
+    "confirmPassword": "So ni pato orukoabawole re",
+    "passwordMismatch": "Awọn ọrọ igbaniwọle ko baramu.",
+    "passwordTooShort": "Ọrọigbaniwọle gbọdọ jẹ o kere ju awọn ohun kikọ 8.",
+    "passwordSkipped": "Iṣeto ọrọ igbaniwọle fo. Wiwọle Dasibodu wa ni alaabo.",
+    "askProvider": "Ṣafikun olupese akọkọ rẹ ni bayi?",
+    "chooseProvider": "Yan olupese kan:",
+    "provider": "Olupese",
+    "providerApiKey": "{name} API bọtini",
+    "providerApiKeyRequired": "O nilo bọtini API olupese. Kọja --api-key tabi OMNIROUTE_API_KEY.",
     "providerPrompt": "Olùpèsè àiyípò (fi sílẹ̀ láìkọ nǹkan láti fò ó)",
     "done": "Ìṣètò ti pé",
     "passwordSet": "A ti ṣètò ọ̀rọ̀ aṣínà alákóso",
@@ -27,8 +46,10 @@
     "testPassed": "Ìdánwò olùpèsè yege",
     "testFailed": "Ìdánwò olùpèsè kùnà: {error}",
     "loginEnabled": "Ìwọlé: ti ṣiṣẹ́ (a ti ṣe àfikún ọ̀rọ̀ aṣínà)",
+    "loginUnchanged": "Wọle: ṣiṣẹ",
     "loginDisabled": "Ìwọlé: kò ṣiṣẹ́",
     "providerInfo": "Olùpèsè: {info}",
+    "providerSkipped": "Olupese: skipped",
     "opencode": "Fi @omniroute/opencode-plugin tí a kó mọ́ ọn sílẹ̀ kí o sì ṣètò rẹ̀ fún OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Ṣàkóso àwọn ètò ìnáwó",
+      "unknownKey": "Ko si bọtini API ti o ni orukọ tabi ID \"{scope}\". Isuna kọọkan jẹ ti bọtini API kan.",
+      "ambiguousKey": "Orisirisi awọn bọtini API jẹ orukọ \"{scope}\". Lo ọkan ninu IDs wọnyi: {ids}",
       "set": {
-        "scope": "Ààlà ètò ìnáwó (àìyípadà: global)",
-        "period": "Àkókò ètò ìnáwó: daily|weekly|monthly (àìyípadà: monthly)"
+        "key": "Orukọ tabi ID ti bọtini API lati fi opin si",
+        "period": "Àkókò ètò ìnáwó: daily|weekly|monthly (àìyípadà: monthly)",
+        "invalidAmount": "Iye aitọ: {amount}. Lo nọmba kan ti o wa loke 0, tabi \"tunto isuna lilo <key>\" lati yọ awọn ifilelẹ kuro.",
+        "limitEnded": "Ikilọ: opin {period} ti ${limit} lori \"{name}\" ko wulo mọ. O wa lati opin ojoojumọ. Lati ṣeto lẹẹkansi, ṣiṣe: eto isuna lilo omniroute {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Yọ gbogbo opin isuna ti \"{name}\" kuro? Ipese ikilọ ati akoko atunto ti sọnu paapaa."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Ṣe àlẹ̀mọ́ àwọn àkọsílẹ̀ nípasẹ̀ kọ́kọ́rọ́ API"
     },
     "utilization": {
-      "description": "Ṣàfihàn àwọn òṣùwọ̀n lílò kọ́kọ́rọ́ API",
-      "api_key": "Ṣe àlẹ̀mọ́ nípasẹ̀ kọ́kọ́rọ́ API"
+      "description": "Ṣàfihàn àwọn òṣùwọ̀n lílò kọ́kọ́rọ́ API"
     },
     "history": {
       "description": "Ṣàfihàn ìtàn àwọn ìbéèrè",
@@ -295,7 +322,6 @@
     "confirmRestore": "Ṣé kí a fi afẹ́yìntì láti {ts} kọ bo dátà tó wà lọ́wọ́lọ́wọ́?",
     "createDescription": "Ṣẹ̀dá afẹ́yìntì dátà OmniRoute",
     "nameOpt": "Orúkọ àdáni fún afẹ́yìntì",
-    "cloudOpt": "Gbé afẹ́yìntì sókè sí ibi ìpamọ́ àwọsánmà",
     "encryptOpt": "Fi AES-256-GCM parọ́ afẹ́yìntì",
     "keyFileOpt": "Ọ̀nà sí fáìlì tó ní gbólóhùn ìkọjá ìparọ́",
     "excludeOpt": "Yọ fáìlì tó bá àpẹẹrẹ mu kúrò (ó ṣeé tún ṣe)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Gbólóhùn ìkọjá ìparọ́:",
     "noPassphrase": "Gbólóhùn ìkọjá jẹ́ dandan fún afẹ́yìntì tí a parọ́.",
     "restoreDecryptFailed": "Afẹyinti {name} ko le ṣe idinku (gbolohun ọrọ igbaniwọle ti ko tọ tabi faili ti bajẹ); ko si ohun ti a yipada.",
-    "cloudFailed": "Ìkìlọ̀: gbígbé sókè sí àwọsánmà kùnà. A ti fi afẹ́yìntì agbègbè pamọ́.",
-    "cloudUploaded": "A ti gbé afẹ́yìntì àwọsánmà sókè: {url}",
+    "cloudRefused": "--cloud ko ṣiṣẹ ati pe o kọ bayi. Ko si ohun ti a ṣe. Laisi rẹ, afẹyinti ti wa ni ipamọ lori ẹrọ yii.",
     "auto": {
       "title": "Àkókò Afẹ́yìntì",
       "enableDescription": "Mú àwọn afẹ́yìntì aládàáṣiṣẹ́ tí a ṣètò àkókò fún ṣiṣẹ́",
@@ -357,6 +382,15 @@
     "noProviders": "Kò sí olùpèsè tí a ti ṣètò. Ṣàfikún ọ̀kan pẹ̀lú: omniroute keys add"
   },
   "update": {
+    "description": "Ṣayẹwo fun tabi lo awọn imudojuiwọn OmniRoute",
+    "title": "OmniRoute imudojuiwọn",
+    "current": "Ẹya lọwọlọwọ: {version}",
+    "latest": "Titun ti ikede: {version}",
+    "currentUnknown": "Ko le pinnu ẹya lọwọlọwọ",
+    "latestUnknown": "Ko le ṣayẹwo titun ti ikede. Njẹ npm wa bi?",
+    "applyHint": "Ṣiṣe `omniroute update --apply` lati fi sori ẹrọ laifọwọyi.",
+    "confirm": "Tẹsiwaju pẹlu imudojuiwọn si {latest}?",
+    "backupFailed": "Kuna lati ṣẹda afẹyinti. Aborting imudojuiwọn.",
     "checking": "Ń ṣàyẹ̀wò àwọn àfikún tuntun...",
     "upToDate": "Ó ti jẹ́ ẹ̀yà tuntun jù lọ ({version}).",
     "available": "Àfikún tuntun wà: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Iye àwọn ìlà àkọsílẹ̀ láti ṣàfihàn",
     "typeRequired": "A nílò irú túúnẹ́lì.",
     "noLogs": "Kò sí àkọsílẹ̀ kankan.",
-    "notAvailable": "Àlàyé túúnẹ́lì kò sí.",
-    "noTunnels": "Kò sí túúnẹ́lì tó ń ṣiṣẹ́.",
+    "approveFirst": "Tailscale nilo ifọwọsi rẹ ni akọkọ. Ṣii {url} ki o gbiyanju lẹẹkansi.",
+    "notOpened": "Oju eefin naa ko ṣii.",
+    "stillOpen": "Oju eefin naa ṣi silẹ.",
     "infoTitle": "Àlàyé túúnẹ́lì: {type}",
     "rotated": "A ti yí URL túúnẹ́lì padà: {url}",
     "confirmRotate": "Yí túúnẹ́lì {type} padà? (a ó ṣẹ̀dá URL tuntun)"
@@ -583,8 +618,7 @@
       "description": "Ṣe àkójọ àwọn ọgbọ́n tí a ti fi sílẹ̀",
       "type": "Ṣe àlẹ̀mọ́ nípasẹ̀ irú (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Ṣàfihàn àwọn ọgbọ́n tí a ti mú ṣiṣẹ́ nìkan",
-      "disabled": "Ṣàfihàn àwọn ọgbọ́n tí a ti pa nìkan",
-      "api_key": "Ṣe àlẹ̀mọ́ nípasẹ̀ kọ́kọ́rọ́ API"
+      "disabled": "Ṣàfihàn àwọn ọgbọ́n tí a ti pa nìkan"
     },
     "get": {
       "description": "Gba àwọn àlàyé ọgbọ́n kan nípasẹ̀ ID"
@@ -1027,16 +1061,13 @@
       "provider": "Orúkọ olùpèsè",
       "baseUrl": "URL ìpìlẹ̀ fún node náà",
       "name": "Orúkọ node",
-      "weight": "Ìwọ̀n ìpín ẹrù",
-      "region": "Ààmì ẹkùn",
+      "type": "Eyi API ipade sọrọ",
+      "apiType": "OpenAI API ti ipade naa nṣe (iwiregbe, awọn idahun, awọn ifibọ, ...)",
       "authHeader": "Àkọlé ìfàṣẹsí àkànṣe (key=value)"
     },
     "update": {
       "baseUrl": "URL ìpìlẹ̀ tuntun",
-      "name": "Orúkọ tuntun",
-      "weight": "Ìwọ̀n tuntun",
-      "region": "Ẹkùn tuntun",
-      "enabled": "Mú ṣiṣẹ́ tàbí mú kúrò ní ṣíṣe (true|false)"
+      "name": "Orúkọ tuntun"
     },
     "remove": {
       "yes": "Fo ìmúdájú kọjá"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Dábàá combo tó dára jù fún iṣẹ́ kan nípa lílo ìṣírò AI",
       "task": "Àpèjúwe iṣẹ́",
-      "maxCost": "Iye owó tó pọ̀ jù fún ìbéèrè kọ̀ọ̀kan ní USD",
-      "maxLatencyMs": "Àkókò ìdádúró tó pọ̀ jù ní ìṣẹ́jú-àáyá ẹgbẹ̀rún",
-      "weights": "Àwọn ìwọ̀n ìṣírò JSON, fún àpẹẹrẹ {\"latency\":0.7,\"cost\":0.3}",
       "top": "Iye àwọn olùdíje tó ga jù láti ṣàfihàn (àìyípadà: 5)",
       "explain": "Tẹ ìdí jáde sí stderr",
       "switch": "Mú combo tó wà ní ipò àkọ́kọ́ ṣiṣẹ́"
@@ -1292,9 +1320,7 @@
     "filter": "Ṣàsẹ̀ nípa ìpele (error,warn,info) — fi kọ́mà yà wọ́n",
     "lines": "Iye àwọn ìlà láti gba",
     "timeout": "Àkókò ìparí àsopọ̀ ní ms",
-    "baseUrl": "URL ìpìlẹ̀ API OmniRoute",
     "requestId": "Ṣàsẹ̀ nípa ID ìbéèrè",
-    "apiKey": "Ṣàsẹ̀ nípa kọ́kọ́rọ́ API",
     "combo": "Ṣe àlẹ̀mọ́ pẹ̀lú orúkọ combo",
     "status": "Ṣe àlẹ̀mọ́ pẹ̀lú kóòdù ipò HTTP",
     "durationMin": "Àkókò ìbéèrè tó kéré jù ní ms",

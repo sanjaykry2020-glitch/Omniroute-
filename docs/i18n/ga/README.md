@@ -12,11 +12,11 @@
 
 **Cruthaithe ag [Diego Souza](https://github.com/diegosouzapw)**
 
-<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Ná stop ag códú riamh. Gach uirlis AI → 541 soláthraí — 140+ le tairiscint saor in aisce — trí phointe deiridh amháin. Claude Code, Codex, Cursor, Cline, Copilot & Antigravity isteach i Claude / GPT / Gemini SAOR IN AISCE le hathrú uathoibríoch nuair a theipeann ar cheann acu. Sábhálann comhbhrú cruachta RTK + Caveman 15–95% de na comharthaí (~89% ar an meán) — ná sroich na teorainneacha riamh. 541 soláthraí AI · 140+ le tairiscint saor in aisce · 22 straitéis ródaithe · $0 chun tosú. ~11.8B comhartha saor in aisce in aghaidh na míosa agus gach sraith sa chatalóg á cur san áireamh, tairiscintí críochnaithe san áireamh"/>
+<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Ná stop ag códú riamh. Gach uirlis AI → 548 soláthraí — 140+ le tairiscint saor in aisce — trí phointe deiridh amháin. Claude Code, Codex, Cursor, Cline, Copilot & Antigravity isteach i Claude / GPT / Gemini SAOR IN AISCE le hathrú uathoibríoch nuair a theipeann ar cheann acu. Sábhálann comhbhrú cruachta RTK + Caveman 15–95% de na comharthaí (~89% ar an meán) — ná sroich na teorainneacha riamh. 548 soláthraí AI · 140+ le tairiscint saor in aisce · 22 straitéis ródaithe · $0 chun tosú. ~11.8B comhartha saor in aisce in aghaidh na míosa agus gach sraith sa chatalóg á cur san áireamh, tairiscintí críochnaithe san áireamh"/>
 
 <br/>
 
-**~11.8B\* comhartha saor in aisce in aghaidh na míosa. 541 soláthraí, 78 le rochtain saor in aisce. 311 samhail shaor ar leith.**
+**~11.8B\* comhartha saor in aisce in aghaidh na míosa. 548 soláthraí, 78 le rochtain saor in aisce. 311 samhail shaor ar leith.**
 
 Cuireann OmniRoute sraitheanna saor in aisce na ndeicheanna soláthraithe AI taobh thiar d’API `/v1` amháin, mar aon le d’eochracha íoctha agus aon phointe deiridh saincheaptha atá comhoiriúnach le OpenAI nó Anthropic. Roghnaíonn sé bealach do gach iarratas agus bogann sé chuig an chéad soláthraí eile nuair a shroicheann ceann acu a theorainn. Rianaíonn sé gach cuóta, ionas go mbeidh a fhios agat cé mhéad atá fágtha, agus cuireann comhbhrú leideanna le gach cuóta maireachtáil níos faide. Tá sé seo ar fad saor in aisce agus foinse oscailte.
 
@@ -213,7 +213,7 @@ curl http://localhost:20128/v1/chat/completions \
 
 # An Gealltanas
 
-<img src="../../diagrams/promise-pillars.svg" width="100%" alt="An Gealltanas — Críochphointe amháin agus 541 soláthraí. Coinníonn cúltaca uathoibríoch an ródáil ar bun fad is atá sprioc shláintiúil eile ar fáil. Sé philéar: cúltaca athléimneach thar 541 soláthraí · suas le 95% de shábháil chomharthaí ar ualaí oibre incháilithe · $0 le tosú le 140+ soláthraí a bhfuil tairiscint shaor acu agus 59 soláthraí saor in aisce go deo ar bhonn athfhillteach/gan eochair · 39 gcomhtháthú CLI/gníomhaire trí chumraíocht amháin · comhoiriúnacht le OpenAI, Claude, Gemini agus an Responses API ag /v1 · rialuithe táirgeachta lena n-áirítear scoradáin chiorcaid, stealth TLS, 129 uirlis MCP, A2A, cuimhne, ráillí cosanta, meastóireachtaí agus 65,000+ dearbhú tástála statacha thar 9,500+ comhad tástála a ndéantar rianú orthu."/>
+<img src="../../diagrams/promise-pillars.svg" width="100%" alt="An Gealltanas — Críochphointe amháin agus 548 soláthraí. Coinníonn cúltaca uathoibríoch an ródáil ar bun fad is atá sprioc shláintiúil eile ar fáil. Sé philéar: cúltaca athléimneach thar 548 soláthraí · suas le 95% de shábháil chomharthaí ar ualaí oibre incháilithe · $0 le tosú le 140+ soláthraí a bhfuil tairiscint shaor acu agus 59 soláthraí saor in aisce go deo ar bhonn athfhillteach/gan eochair · 39 gcomhtháthú CLI/gníomhaire trí chumraíocht amháin · comhoiriúnacht le OpenAI, Claude, Gemini agus an Responses API ag /v1 · rialuithe táirgeachta lena n-áirítear scoradáin chiorcaid, stealth TLS, 129 uirlis MCP, A2A, cuimhne, ráillí cosanta, meastóireachtaí agus 65,000+ dearbhú tástála statacha thar 9,500+ comhad tástála a ndéantar rianú orthu."/>
 
 <br/>
 <br/>
@@ -366,7 +366,7 @@ Is stáit chríochnaitheacha iad naisc atá cosctha, imithe in éag nó gan chre
 
 ## Cad a Dhéanann OmniRoute Éagsúil
 
-<img src="../../diagrams/comparison-table.svg" width="100%" alt="Cad a fhágann go seasann OmniRoute amach — léargas gnéithe dátaithe i gcomparáid le 9router, OpenRouter, CLIProxyAPI agus LiteLLM thar 13 chumas. OmniRoute: 541 soláthraí, 140+ soláthraí le tairiscint saor in aisce, 22 straitéis ródaithe, comhbhrú tóicín le 13 inneall, freastalaí MCP ionsuite le 129 uirlis, prótacal gníomhairí A2A, cuimhne bhuan, ráillí cosanta, gníomhairí néil, ceilteacht méarloirg TLS, Desktop/Termux/PWA agus 67 logánú Chomhéadain i18n. Tá OmniRoute ceadúnaithe faoin MIT agus is féidir é a óstáil tú féin. D’fhéadfadh cumais agus comhairimh na n-iomaitheoirí athrú; féach ar an modheolaíocht nasctha."/>
+<img src="../../diagrams/comparison-table.svg" width="100%" alt="Cad a fhágann go seasann OmniRoute amach — léargas gnéithe dátaithe i gcomparáid le 9router, OpenRouter, CLIProxyAPI agus LiteLLM thar 13 chumas. OmniRoute: 548 soláthraí, 140+ soláthraí le tairiscint saor in aisce, 22 straitéis ródaithe, comhbhrú tóicín le 13 inneall, freastalaí MCP ionsuite le 129 uirlis, prótacal gníomhairí A2A, cuimhne bhuan, ráillí cosanta, gníomhairí néil, ceilteacht méarloirg TLS, Desktop/Termux/PWA agus 67 logánú Chomhéadain i18n. Tá OmniRoute ceadúnaithe faoin MIT agus is féidir é a óstáil tú féin. D’fhéadfadh cumais agus comhairimh na n-iomaitheoirí athrú; féach ar an modheolaíocht nasctha."/>
 
 <sub>📊 Modheolaíocht iomlán &amp; sonraí de réir gné i gcomparáid le 9router, OpenRouter, CLIProxyAPI &amp; LiteLLM → [`docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md)</sub>
 
@@ -728,11 +728,11 @@ Níl deyin.ai ná Zoo Code sa chatalóg ná i léiriú an CLI. Cumraigh iad mar 
 
 <a id="ai-providers"></a>
 
-## 541 Soláthraí AI, 78 Le Rochtain Shaor in Aisce
+## 548 Soláthraí AI, 78 Le Rochtain Shaor in Aisce
 
 Áiríonn gach uimhir rud difriúil. Ní chuirtear aon cheann acu le ceann eile.
 
-<img src="../../diagrams/provider-numbers.svg" width="100%" alt="An rud a áiríonn gach uimhir. 541 soláthraí cláraithe. 140+ marcáilte le tairiscint shaor in aisce. 78 le rochtain shaor in aisce: 75 le heochair API, 1 gan eochair, 2 trí chuntas uirlise agus 0 trí chomhrá gréasáin. 369 ró sa chatalóg le rochtain shaor in aisce, 311 samhail shaor éagsúil, 40 soláthraí athfhillteacha nó gan eochair, agus 34 linn le cuóta foilsithe. ~11.8B comhartha saor in aisce in aghaidh na míosa, ag suimiú gach ró sa chatalóg, tairiscintí críochnaithe san áireamh; ~135M in aghaidh na míosa agus gach cuóta comhroinnte á áireamh uair amháin."/>
+<img src="../../diagrams/provider-numbers.svg" width="100%" alt="An rud a áiríonn gach uimhir. 548 soláthraí cláraithe. 140+ marcáilte le tairiscint shaor in aisce. 78 le rochtain shaor in aisce: 75 le heochair API, 1 gan eochair, 2 trí chuntas uirlise agus 0 trí chomhrá gréasáin. 369 ró sa chatalóg le rochtain shaor in aisce, 311 samhail shaor éagsúil, 40 soláthraí athfhillteacha nó gan eochair, agus 34 linn le cuóta foilsithe. ~11.8B comhartha saor in aisce in aghaidh na míosa, ag suimiú gach ró sa chatalóg, tairiscintí críochnaithe san áireamh; ~135M in aghaidh na míosa agus gach cuóta comhroinnte á áireamh uair amháin."/>
 
 <sub>Is catalóg chomhrá é: liostaí statacha samhlacha ó 255 de na soláthraithe, 3,335 péire soláthraí/samhail, 1,614 ID samhla amh éagsúil.</sub>
 
@@ -769,7 +769,7 @@ Níl deyin.ai ná Zoo Code sa chatalóg ná i léiriú an CLI. Cumraigh iad mar 
   </tr>
 </table>
 
-<sub>Taispeántar 18 de na 541 soláthraí cláraithe. Féach orthu go léir sa [Tagairt Soláthraithe](docs/reference/PROVIDER_REFERENCE.md).</sub>
+<sub>Taispeántar 18 de na 548 soláthraí cláraithe. Féach orthu go léir sa [Tagairt Soláthraithe](docs/reference/PROVIDER_REFERENCE.md).</sub>
 
 </div>
 
@@ -868,9 +868,9 @@ Bailithe ar 2026-12-23.
 | Íoslódálacha npm, na 30 lá seo caite     |   249,000+ | `omniroute`, na 30 lá roimh dháta an bhailiúcháin                                                                    |
 | Tarraingtí Docker, an dá íomhá           | 2,688,000+ | `diegosouzapw/omniroute` agus `cheaperinference/omniroute`, ó mhí Feabhra 2026                                       |
 | Gach íoslódáil sócmhainne eisiúna GitHub |   775,000+ | Suiteálaithe móide forléargais nuashonraithe, cartlanna foinseachóid, SBOManna agus pacáistí roghnacha               |
-| Baill Discord                            |      2,578 | Baill de fhreastalaí Discord an tionscadail                                                                          |
-| Baill Telegram                           |      2,414 | Baill de ghrúpa Telegram an tionscadail                                                                              |
-| Leantóirí WhatsApp                       |        379 | Leantóirí chainéal WhatsApp an tionscadail                                                                           |
+| Baill Discord                            |      2,579 | Baill de fhreastalaí Discord an tionscadail                                                                          |
+| Baill Telegram                           |      2,415 | Baill de ghrúpa Telegram an tionscadail                                                                              |
+| Leantóirí WhatsApp                       |        384 | Leantóirí chainéal WhatsApp an tionscadail                                                                           |
 | Íoslódálacha npm ón gcéad fhoilsiú       | 1,450,000+ | `omniroute`, 14 Feabhra – 15 Samhain 2026                                                                            |
 | Tarraingtí Docker, íomhá stairiúil       |  2,167,893 | `diegosouzapw/omniroute`, Feabhra – 29 Samhain 2026                                                                  |
 | Tarraingtí Docker, íomhá na heagraíochta |      7,906 | `cheaperinference/omniroute`, an íomhá oifigiúil, 16 – 29 Samhain 2026                                               |
@@ -1427,12 +1427,12 @@ Is leo féin teidil agus fotheidil na gcruthaitheoirí. Geallann cuid acu níos 
 
 | <img width="2000" height="0" alt=""> Ardán |   Físeáin | Amhairc aitheanta |
 | ------------------------------------------ | --------: | ----------------: |
-| YouTube                                    |     2,547 |        17,527,377 |
-| Instagram                                  |       680 |        18,210,203 |
-| TikTok                                     |       838 |        13,668,846 |
-| **Iomlán**                                 | **4,065** |    **49,406,426** |
+| YouTube                                    |     2,622 |        17,527,377 |
+| Instagram                                  |       691 |        18,210,203 |
+| TikTok                                     |       866 |        13,668,846 |
+| **Iomlán**                                 | **4,179** |    **49,406,426** |
 
-Pictiúr den 2026-12-23: **4,065 físeán uathúil** (YouTube 2,547 · TikTok 838 · Instagram 680), **49,406,426 amharc aitheanta**, **2,505 cainéal agus próifíl**. Cuirtear dúblaigh le chéile de réir URL canónach, agus coinnítear an líon is airde; ní áirítear físeáin nach bhfuil líon amharc acu fós. Athraíonn amanna bailithe de réir an ardáin.
+Pictiúr den 2026-12-23: **4,179 físeán uathúil** (YouTube 2,622 · TikTok 866 · Instagram 691), **49,406,426 amharc aitheanta**, **2,588 cainéal agus próifíl**. Cuirtear dúblaigh le chéile de réir URL canónach, agus coinnítear an líon is airde; ní áirítear físeáin nach bhfuil líon amharc acu fós. Athraíonn amanna bailithe de réir an ardáin.
 
 ### Más tusa a rinne físeán
 
@@ -1483,7 +1483,7 @@ An méid a tógadh OmniRoute leis, mar atá dearbhaithe in [`package.json`](../.
   <tr><td nowrap><b>Amrite</b></td><td>Node.js <code>&gt;=22.22.2 &lt;23 || &gt;=24.0.0 &lt;27</code> (22.x ó 22.22.2, agus 24.x go 26.x). Tá Bun 1.4.5 pionnáilte chun cúpla script tógála a rith agus cosán comhoiriúnachta ar an iarracht is fearr amháin; ní amrite tacaithe é</td></tr>
   <tr><td nowrap><b>Teanga</b></td><td>TypeScript 6 don aip agus don inneall sruthaithe (<code>src/</code> agus <code>open-sse/</code>); is JavaScript modúl ES é an CLI <code>omniroute</code> in <code>bin/</code></td></tr>
   <tr><td nowrap><b>Creat</b></td><td>Next.js 16 + React 19 + Tailwind CSS 4, le Keak CI UI Kit a cuireadh isteach sa stór (<code>packages/ui-kit</code>)</td></tr>
-  <tr><td nowrap><b>Bunachar sonraí</b></td><td>SQLite le dialannú WAL trí better-sqlite3, le slabhra cúltaca tiománaithe — 213 modúl in <code>src/lib/db/</code>, 281 imirce</td></tr>
+  <tr><td nowrap><b>Bunachar sonraí</b></td><td>SQLite le dialannú WAL trí better-sqlite3, le slabhra cúltaca tiománaithe — 216 modúl in <code>src/lib/db/</code>, 283 imirce</td></tr>
   <tr><td nowrap><b>Cuimhne</b></td><td>Cuardach téacs iomlán SQLite FTS5 + leabuithe veicteora cainníochtaithe int8 le meath clóscríofa; Qdrant roghnach</td></tr>
   <tr><td nowrap><b>Scéimeanna</b></td><td>Zod 4 — conarthaí API agus bailíochtú ionchuir/aschuir uirlisí MCP</td></tr>
   <tr><td nowrap><b>Prótacail</b></td><td>MCP (stdio / SSE / Streamable HTTP, 129 uirlis) + A2A v0.3 (JSON-RPC 2.0 + SSE) le comhoiriúnacht cliaint A2A v1.0</td></tr>

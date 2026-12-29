@@ -12,11 +12,11 @@
 
 **由 [Diego Souza](https://github.com/diegosouzapw) 创建**
 
-<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — 永不停歇地编程。每个 AI 工具 → 541 个提供者 — 其中 140+ 个提供免费方案 — 通过一个端点接入。Claude Code、Codex、Cursor、Cline、Copilot 和 Antigravity 接入免费的 Claude / GPT / Gemini，并支持自动故障转移。RTK + Caveman 叠加压缩可节省 15–95% 的 token（平均约 89%）— 永不触及限制。541 个 AI 提供者 · 140+ 个提供免费方案 · 22 种路由策略 · $0 起步。每月约 11.8B 个免费 token，包含目录中的每一行，已结束的方案也计入其中"/>
+<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — 永不停歇地编程。每个 AI 工具 → 548 个提供者 — 其中 140+ 个提供免费方案 — 通过一个端点接入。Claude Code、Codex、Cursor、Cline、Copilot 和 Antigravity 接入免费的 Claude / GPT / Gemini，并支持自动故障转移。RTK + Caveman 叠加压缩可节省 15–95% 的 token（平均约 89%）— 永不触及限制。548 个 AI 提供者 · 140+ 个提供免费方案 · 22 种路由策略 · $0 起步。每月约 11.8B 个免费 token，包含目录中的每一行，已结束的方案也计入其中"/>
 
 <br/>
 
-**每月约 11.8B\* 个免费 token。541 个提供者，其中 78 个提供免费访问权限。311 个不同的免费模型。**
+**每月约 11.8B\* 个免费 token。548 个提供者，其中 78 个提供免费访问权限。311 个不同的免费模型。**
 
 OmniRoute 将数十个 AI 提供者的免费层级置于单一 `/v1` API 之后，同时支持你的付费密钥，以及任何自定义的 OpenAI 兼容或 Anthropic 端点。它会为每个请求选择一条路由，并在某个提供者达到限制时切换到下一个提供者。它会跟踪每个配额，让你知道还剩多少；提示词压缩则让每个配额持续更久。所有这一切都是免费且开源的。
 
@@ -213,7 +213,7 @@ curl http://localhost:20128/v1/chat/completions \
 
 # 我们的承诺
 
-<img src="../../diagrams/promise-pillars.svg" width="100%" alt="The Promise — 一个端点和 541 个提供者。自动回退功能会在另一个健康目标可用时保持路由。六大支柱：跨 541 个提供者的弹性回退 · 符合条件的工作负载最高可节省 95% 的令牌成本 · $0 起步，140+ 个提供者提供免费方案，59 个提供者永久免费且无需重复付费/密钥 · 通过一个配置支持 39 个 CLI/代理集成 · 在 /v1 提供 OpenAI、Claude、Gemini 和 Responses API 兼容性 · 生产控制包括断路器、TLS 隐身、包含 129 个工具的 MCP、A2A、记忆、护栏、评估，以及覆盖 9,500+ 个受跟踪测试文件的 65,000+ 个静态测试声明。"/>
+<img src="../../diagrams/promise-pillars.svg" width="100%" alt="The Promise — 一个端点和 548 个提供者。自动回退功能会在另一个健康目标可用时保持路由。六大支柱：跨 548 个提供者的弹性回退 · 符合条件的工作负载最高可节省 95% 的令牌成本 · $0 起步，140+ 个提供者提供免费方案，59 个提供者永久免费且无需重复付费/密钥 · 通过一个配置支持 39 个 CLI/代理集成 · 在 /v1 提供 OpenAI、Claude、Gemini 和 Responses API 兼容性 · 生产控制包括断路器、TLS 隐身、包含 129 个工具的 MCP、A2A、记忆、护栏、评估，以及覆盖 9,500+ 个受跟踪测试文件的 65,000+ 个静态测试声明。"/>
 
 <br/>
 <br/>
@@ -366,7 +366,7 @@ CLI 接受 22 种策略中的 15 种。控制面板和 combos API 接受全部 2
 
 ## OmniRoute 的独特之处
 
-<img src="../../diagrams/comparison-table.svg" width="100%" alt="OmniRoute 的差异化优势 — 与 9router、OpenRouter、CLIProxyAPI 和 LiteLLM 在 13 项能力上的截至当前日期的功能快照对比。OmniRoute：541 个提供者，140+ 个提供者提供免费方案，22 种路由策略，13 引擎令牌压缩，内置包含 129 个工具的 MCP 服务器，A2A 代理协议，持久化记忆，护栏，云代理，TLS 指纹隐身，Desktop/Termux/PWA 以及 67 个 i18n UI 本地化语言。OmniRoute 采用 MIT 许可证并支持自行托管。竞争者的能力和数量可能会发生变化；请参阅链接的方法说明。"/>
+<img src="../../diagrams/comparison-table.svg" width="100%" alt="OmniRoute 的差异化优势 — 与 9router、OpenRouter、CLIProxyAPI 和 LiteLLM 在 13 项能力上的截至当前日期的功能快照对比。OmniRoute：548 个提供者，140+ 个提供者提供免费方案，22 种路由策略，13 引擎令牌压缩，内置包含 129 个工具的 MCP 服务器，A2A 代理协议，持久化记忆，护栏，云代理，TLS 指纹隐身，Desktop/Termux/PWA 以及 67 个 i18n UI 本地化语言。OmniRoute 采用 MIT 许可证并支持自行托管。竞争者的能力和数量可能会发生变化；请参阅链接的方法说明。"/>
 
 <sub>📊 与 9router、OpenRouter、CLIProxyAPI 和 LiteLLM 的完整方法说明及逐项功能详情 → [`docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md)</sub>
 
@@ -728,11 +728,11 @@ deyin.ai 和 Zoo Code 不在目录或 CLI 清单中。请将它们配置为通�
 
 <a id="ai-providers"></a>
 
-## 541 个 AI 提供者，其中 78 个提供免费访问
+## 548 个 AI 提供者，其中 78 个提供免费访问
 
 每个数字统计的对象不同，彼此不会相加。
 
-<img src="../../diagrams/provider-numbers.svg" width="100%" alt="每个数字统计的内容。541 个已注册的提供者。140+ 个标记为提供免费服务。78 个提供免费访问：其中 75 个需要 API 密钥，1 个无需密钥，2 个通过工具帐户提供，0 个通过网页聊天提供。369 个提供免费访问的目录条目，311 个不同的免费模型，40 个定期提供或无需密钥的提供者，以及 34 个公布配额的资源池。每月约 11.8B 个免费令牌，合计计算目录中的每个条目，包括已结束的服务；如果每个共享配额只计算一次，则每月约 135M 个。"/>
+<img src="../../diagrams/provider-numbers.svg" width="100%" alt="每个数字统计的内容。548 个已注册的提供者。140+ 个标记为提供免费服务。78 个提供免费访问：其中 75 个需要 API 密钥，1 个无需密钥，2 个通过工具帐户提供，0 个通过网页聊天提供。369 个提供免费访问的目录条目，311 个不同的免费模型，40 个定期提供或无需密钥的提供者，以及 34 个公布配额的资源池。每月约 11.8B 个免费令牌，合计计算目录中的每个条目，包括已结束的服务；如果每个共享配额只计算一次，则每月约 135M 个。"/>
 
 <sub>聊天目录：来自 255 个提供者的静态模型列表，3,335 个提供者/模型对，1,614 个不同的原始模型 ID。</sub>
 
@@ -769,7 +769,7 @@ deyin.ai 和 Zoo Code 不在目录或 CLI 清单中。请将它们配置为通�
   </tr>
 </table>
 
-<sub>显示了 541 个已注册提供者中的 18 个。请在[提供者参考](docs/reference/PROVIDER_REFERENCE.md)中查看全部提供者。</sub>
+<sub>显示了 548 个已注册提供者中的 18 个。请在[提供者参考](docs/reference/PROVIDER_REFERENCE.md)中查看全部提供者。</sub>
 
 </div>
 
@@ -868,9 +868,9 @@ deyin.ai 和 Zoo Code 不在目录或 CLI 清单中。请将它们配置为通�
 | npm 下载量，最近 30 天           |   249,000+ | `omniroute`，采集日期前的 30 天                                                                   |
 | Docker 拉取次数，两个镜像        | 2,688,000+ | `diegosouzapw/omniroute` 和 `cheaperinference/omniroute`，自 2026 年 2 月起                       |
 | 所有 GitHub 发布资源下载量       |   775,000+ | 安装程序及更新清单、源代码归档、SBOM 和可选资源包                                                 |
-| Discord 成员数                   |      2,578 | 项目 Discord 服务器的成员                                                                         |
-| Telegram 成员数                  |      2,414 | 项目 Telegram 群组的成员                                                                          |
-| WhatsApp 关注者数                |        379 | 项目 WhatsApp 频道的关注者                                                                        |
+| Discord 成员数                   |      2,579 | 项目 Discord 服务器的成员                                                                         |
+| Telegram 成员数                  |      2,415 | 项目 Telegram 群组的成员                                                                          |
+| WhatsApp 关注者数                |        384 | 项目 WhatsApp 频道的关注者                                                                        |
 | npm 下载量，自首次发布以来       | 1,450,000+ | `omniroute`，2026 年 2 月 14 日至 11 月 15 日                                                     |
 | Docker 拉取量，历史镜像          |  2,167,893 | `diegosouzapw/omniroute`，2026 年 2 月至 11 月 29 日                                              |
 | Docker 拉取量，组织镜像          |      7,906 | `cheaperinference/omniroute`，官方镜像，2026 年 11 月 16 日至 29 日                               |
@@ -1422,12 +1422,12 @@ Linux/systemd Quadlet 设置。
 
 | <img width="2000" height="0" alt=""> 平台 |    视频数 |   已知观看次数 |
 | ----------------------------------------- | --------: | -------------: |
-| YouTube                                   |     2,547 |     17,527,377 |
-| Instagram                                 |       680 |     18,210,203 |
-| TikTok                                    |       838 |     13,668,846 |
-| **总计**                                  | **4,065** | **49,406,426** |
+| YouTube                                   |     2,622 |     17,527,377 |
+| Instagram                                 |       691 |     18,210,203 |
+| TikTok                                    |       866 |     13,668,846 |
+| **总计**                                  | **4,179** | **49,406,426** |
 
-截至 2026-12-23 的快照：**4,065 个唯一视频**（YouTube 2,547 · TikTok 838 · Instagram 680）、**49,406,426 次已知观看**、**2,505 个频道和个人资料**。重复项按规范 URL 合并，并保留最高观看次数；尚无观看次数的视频不计入统计。各平台的收集时间有所不同。
+截至 2026-12-23 的快照：**4,179 个唯一视频**（YouTube 2,622 · TikTok 866 · Instagram 691）、**49,406,426 次已知观看**、**2,588 个频道和个人资料**。重复项按规范 URL 合并，并保留最高观看次数；尚无观看次数的视频不计入统计。各平台的收集时间有所不同。
 
 ### 如果你制作了视频
 
@@ -1478,7 +1478,7 @@ Linux/systemd Quadlet 设置。
   <tr><td nowrap><b>运行时</b></td><td>Node.js <code>&gt;=22.22.2 &lt;23 || &gt;=24.0.0 &lt;27</code>（22.x 从 22.22.2 开始，24.x 至 26.x）。Bun 1.4.5 仅固定用于运行少量构建脚本和尽力而为的兼容路径；它不是受支持的运行时</td></tr>
   <tr><td nowrap><b>语言</b></td><td>用于应用和流式引擎的 TypeScript 6（<code>src/</code> 和 <code>open-sse/</code>）；<code>omniroute</code> CLI 位于 <code>bin/</code> 中，使用 ES 模块 JavaScript</td></tr>
   <tr><td nowrap><b>框架</b></td><td>Next.js 16 + React 19 + Tailwind CSS 4，以及随附的 Keak CI UI Kit（<code>packages/ui-kit</code>）</td></tr>
-  <tr><td nowrap><b>数据库</b></td><td>通过 better-sqlite3 使用 WAL 日志记录的 SQLite，并采用驱动回退链 — <code>src/lib/db/</code> 中有 213 个模块，281 个迁移</td></tr>
+  <tr><td nowrap><b>数据库</b></td><td>通过 better-sqlite3 使用 WAL 日志记录的 SQLite，并采用驱动回退链 — <code>src/lib/db/</code> 中有 216 个模块，283 个迁移</td></tr>
   <tr><td nowrap><b>内存</b></td><td>SQLite FTS5 全文搜索 + 带类型衰减的 int8 量化向量嵌入；可选 Qdrant</td></tr>
   <tr><td nowrap><b>模式</b></td><td>Zod 4——用于 API 契约以及 MCP 工具输入/输出验证</td></tr>
   <tr><td nowrap><b>协议</b></td><td>MCP（stdio / SSE / Streamable HTTP，129 个工具）+ A2A v0.3（JSON-RPC 2.0 + SSE），并兼容 A2A v1.0 客户端</td></tr>

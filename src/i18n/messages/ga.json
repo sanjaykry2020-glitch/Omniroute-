@@ -369,6 +369,8 @@
     "skipToContent": "Léim go dtí an t-ábhar",
     "maintenanceServerIssues": "Tá fadhbanna leis an bhfreastalaí. Seans nach mbeidh roinnt gnéithe ar fáil.",
     "maintenanceServerUnreachable": "Ní féidir an freastalaí a bhaint amach. Ag athcheangal...",
+    "sessionEnded": "Tá deireadh tagtha le do sheisiún. Cóipeáil aon rud nach bhfuil sábháilte agat, ansin sínigh isteach arís.",
+    "signInAgain": "Sínigh isteach arís",
     "accept": "Glac",
     "accountId": "Aitheantas Cuntais",
     "alias": "Leasainm",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Dian",
     "queryPlaceholder": "Iontráil ceist chuardaigh...",
     "providerAuto": "uathoibríoch (is saoire)",
+    "comboOption": "Teaglama: {name}",
     "searchTypeWeb": "gréasán",
     "searchTypeNews": "nuacht",
     "optionAny": "Ceann ar bith",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — cabhlach féinóstáilte de ghníomhairí códaithe; díríonn próifíl fíordheimhnithe amháin iad go léir ar OmniRoute",
       "whycodes": "Gníomhaire CLI uathrialach WhyCodes le bun-URL atá comhoiriúnach le OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & gníomhaire códaithe vibe-acp soláthraí saincheaptha — via ~/.vibe/config.toml",
-      "zed": "Eagarthóir cóid Zed — gníomhaire ionsuite trí sholáthraí atá comhoiriúnach le OpenAI"
+      "zed": "Eagarthóir cóid Zed — gníomhaire ionsuite trí sholáthraí atá comhoiriúnach le OpenAI",
+      "atomcode": "gníomhaire códaithe críochfoirt AtomCode le soláthraí atá comhoiriúnach le OpenAI i config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Éilíonn Kiro cuntas Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Suiteáil",
+            "desc": "npm shuiteáil -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Bonn URL"
+          },
+          "3": {
+            "title": "API eochair"
+          },
+          "4": {
+            "title": "Roghnaigh Múnla"
+          },
+          "5": {
+            "title": "Cuir an soláthraí leis",
+            "desc": "Cuir an bloc thíos le config.toml. Má tá cuntas omniroute ag an gcomhad cheana féin, cuir an iontráil sin in eagar ina ionad sin: ní cheadaíonn TOML an tábla céanna faoi dhó."
+          },
+          "6": {
+            "title": "Déan é an tsamhail réamhshocraithe"
+          }
+        },
+        "notes": {
+          "0": "AtomCode léann ~/.atomcode/config.toml, nó $ATOMCODE_HOME/config.toml nuair a shocraítear an athróg sin. Le haghaidh múnla eile, cuir ceann amháin eile leis [múnlaí.* ] tábla leis an gcuntas céanna. glacann AtomCode le fuinneog chomhthéacs 128000-token; socraigh comhthéacs_fuinneog sa tábla samhail nuair a bheidh do cheann difriúil."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Cuardach domhanda múnlaí (Combo saincheaptha)",
     "builderGlobalSearchPlaceholder": "Cuardaigh múnlaí ar fud na soláthraithe go léir (m.sh. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Cuir iad go léir leis",
+    "builderGlobalAddSelected": "Cuir leis roghnaithe ({count})",
+    "builderGlobalClearSelection": "Roghnú soiléir",
+    "builderGlobalHiddenSelections": "{count} roghnaithe lasmuigh de na torthaí seo",
+    "builderGlobalSelectModel": "Roghnaigh {model} ó {provider}",
     "builderGlobalShortcuts": "Aicearraí:",
     "builderGlobalNoResults": "Níor aimsíodh aon mhúnla le haghaidh \"{query}\".",
     "builderGlobalProviderLabel": "Soláthraí:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Áitchoimeádóir fianáin gréasáin Grok",
     "herokuBaseUrlHint": "Leid maidir le bun-URL Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Coinnigh an réamhshocrú le haghaidh scamall Firecrawl, nó cuir isteach URL do fhreastalaí Firecrawl féin-óstach. Diúltaíonn cuardach Gréasáin seoltaí áitiúla agus príobháideacha mura gceadaíonn socruithe an fhreastalaí iad.",
     "hideEmail": "Folaigh an seoladh ríomhphoist",
     "imageProviders": "Soláthraithe íomhánna",
     "videoProviders": "Giniúint físeán",
     "embeddingRerankProviders": "Leabuithe agus athrangú",
     "imagesShortLabel": "Lipéad gearr íomhánna",
     "llmProviders": "Soláthraithe LLM",
-    "localProviderApiKeyOptionalHint": "Leid: Eochair API roghnach do sholáthraí áitiúil",
-    "localProviderBaseUrlHint": "Leid: Bun-URL do sholáthraí áitiúil",
+    "localServerApiKeyOptionalHint": "Roghnach. Fág bán mura bhfuil eochair API ag teastáil ó do fhreastalaí {provider}.",
+    "localServerBaseUrlHint": "URL de do fhreastalaí {provider}. Réamhshocrú: {baseUrl}",
     "localProviders": "Soláthraithe áitiúla",
     "maxConcurrentWholeNumberError": "Earráid: Ní mór don uaslíon comhthráthach a bheith ina shlánuimhir.",
     "m365TierLabel": "Leibhéal Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Socraigh an soláthraí seo ag leibhéal ródaithe ar leith seachas ligean do OmniRoute é a thátal ó phraghsáil an mhúnla.",
     "museSparkWebCookieHint": "Leid: Fianán gréasáin Muse Spark",
     "museSparkWebCookiePlaceholder": "Áitchoimeádóir fianáin gréasáin Muse Spark",
+    "nativeJsonSchemaDescription": "Ar aghaidh response_format json_schema gan athrú seachas é a íosghrádú go json_object.",
+    "nativeJsonSchemaLabel": "Tacaíocht scéimre JSON dúchais",
     "oauth": "OAuth",
     "openCliTools": "Oscail Uirlisí CLI",
     "openSettings": "Oscail na Socruithe",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Braith tascanna cúlra (teidil, achoimrí) go huathoibríoch agus ródaigh chuig múnlaí níos saoire iad",
     "enableDegradation": "Cumasaigh ísghrádú tascanna cúlra",
     "enableDegradationHint": "Nuair atá sé cumasaithe, déantar tascanna cúlra amhail giniúint teideal agus achoimriú a ródú go huathoibríoch chuig múnlaí níos saoire",
+    "taskRoutingTitle": "Ródú Tasc-Aware",
+    "taskRoutingDesc": "Bealach gach iarratas chuig an tsamhail a roghnaíonn tú dá chineál taisc",
+    "taskRoutingEnable": "Cumasaigh Ródú Tasc-Feasach",
+    "taskRoutingEnableHint": "Agus é ar siúl, cuirtear an tsamhail atá leagtha síos do chineál tasc an iarratais in ionad na samhla a iarrann cliant. Off de réir réamhshocraithe.",
+    "taskRoutingAnchorTitle": "Múnla amháin in aghaidh an chomhrá",
+    "taskRoutingAnchorHint": "Déan cinneadh ó chéad leid an chomhrá agus coinnigh an tsamhail sin ar gach cas, ionas go bhfanann an taisce pras te. Moltar do ghníomhairí códaithe ar nós Claude Code agus Codex.",
+    "taskRoutingModelsTitle": "Múnla in aghaidh an chineáil taisc",
+    "taskRoutingModelsHint": "Fág cineál taisc folamh chun an tsamhail a d'iarr an cliant a choinneáil.",
+    "taskRoutingKeepRequested": "Coinnigh an tsamhail iarrtha",
+    "taskRoutingRestoreDefaults": "Athchóirigh réamhshocruithe",
+    "taskRoutingTaskCoding": "Códú",
+    "taskRoutingTaskAnalysis": "Anailís",
+    "taskRoutingTaskSummarization": "Achoimrí",
+    "taskRoutingTaskBackground": "Tascanna cúlra",
+    "taskRoutingTaskVision": "Íomhánna",
+    "taskRoutingTaskCreative": "Scríbhneoireacht chruthaitheach",
+    "taskRoutingTaskChat": "Comhrá ginearálta",
+    "taskRoutingComplexityTitle": "Seol leideanna casta chuig samhail níos láidre",
+    "taskRoutingComplexityHint": "Scórálann sé an leid ó 0 go 100 (an chéad leid nuair a bhíonn múnla amháin in aghaidh an chomhrá ar siúl). Téann iarratais ó ghníomhairí ag an tairseach nó os a chionn go dtí an tsamhail thíos; iarratais gan uirlisí, tascanna cúlra agus íomhánna a dhéanamh riamh.",
+    "taskRoutingComplexityModel": "Múnla níos láidre",
+    "taskRoutingComplexityThreshold": "Tairseach",
+    "taskRoutingComplexityModelRequired": "Roghnaigh múnla níos láidre chun é seo a chur ar siúl.",
+    "taskRoutingStats": "iarratais {detected} seiceáilte, treoraithe {routed}",
+    "taskRoutingLoadFailed": "Ní féidir socruithe Ródúcháin Task-Aware a lódáil.",
+    "taskRoutingSaveFailed": "Níorbh fhéidir an t-athrú a shábháil. Bain triail eile as.",
     "tasksDetected": "Tascanna braite",
     "degradationMap": "Léarscáil ísghrádaithe múnlaí",
     "premiumModel": "Múnla préimhe",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Níl aon ailiasanna beachta cumraithe.",
     "wildcardRulesTitle": "Rialacha Saoróige",
     "noWildcardAliasesConfigured": "Níl aon ailiasanna saoróige cumraithe.",
+    "dbAliasesTitle": "ailiasanna DB",
+    "dbAliasesDesc": "Ailiasanna atá stóráilte in ainmspás an bhunachair shonraí. Glacann siad páirt i ródú cé nach dtaispeánann aon ró socruithe anseo iad.",
+    "noDbAliasesConfigured": "Níl aon ailiasanna DB stóráilte.",
+    "dbAliasOrphaned": "dílleachtaí",
+    "dbAliasOrphanedTitle": "Níl 401 iarratas meaitseála — ann a thuilleadh ag soláthraí na sprice.",
     "overview": "Forbhreathnú",
     "unknownError": "Earráid Anaithnid",
     "pricingSourceLiteLLM": "LiteLLM (Pobal)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Scipeáil ar athshocrú 5 uaire nuair a bhíonn níos lú ná an céatadán seo fágtha ag an bhfuinneog sheachtainiúil.",
     "bankedResetAutoApplyExpiringHoursLabel": "Fuinneog chreidmheasa ag dul in éag (uaireanta)",
     "bankedResetAutoApplyExpiringHoursHint": "Féadfar creidmheas a théann in éag laistigh den iliomad uaireanta seo a fhuascailt fiú gan balla teorann.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Fuinneog chreidmheasa ag dul in éag (nóiméid)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Miontuairiscí breise a chuirtear leis na huaireanta thuas: le huaireanta 0 agus nóiméad 10, tá creidmheas ag dul in éag i 10 nóiméad nó níos lú cáilithe. Socraigh nóiméad siar go dtí 0 chun leanúint ar aghaidh ag úsáid uaireanta iomlána.",
     "bankedResetAutoApplyExpiringUsedLabel": "Úsáid íosta creidmheasa ag dul in éag (%)",
     "bankedResetAutoApplyExpiringUsedHint": "I gcás creidmheasanna atá ag dul in éag, ní mór gur bhain an cuntas úsáid as an gcéatadán seo den fhuinneog is gnóthaí ar a laghad.",
     "bankedResetAutoApplyPoolTitle": "linn snámha",
@@ -10580,6 +10650,7 @@
         "usa": "SAM",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (An Afraic Theas)",
+        "russian": "Rúisis",
         "full": "Iomlán"
       },
       "builtinTypes": "Cineálacha ionsuite",
@@ -10606,7 +10677,12 @@
         "za_id": "Uimhreacha ID Afraic Theas",
         "za_phone": "Uimhreacha gutháin na hAfraice Theas",
         "za_vat": "Uimhreacha VAT Afraic Theas",
-        "za_tax_ref": "Tagairtí cánach na hAfraice Theas"
+        "za_tax_ref": "Tagairtí cánach na hAfraice Theas",
+        "phone_ru": "Uimhreacha fón na rúise",
+        "passport_ru": "Pasanna inmheánacha na rúise",
+        "snils_ru": "Uimhreacha SNILS na rúise",
+        "inn_ru": "Rúisis INN cánach IDs",
+        "vin": "Uimhreacha Aitheantais Feithicle (VIN)"
       },
       "customPatterns": "Patrúin shaincheaptha",
       "customPatternsDesc": "Cuirtear [CUSTOM_REDACTED] in ionad na meaitseálacha. Suas le {max} patrún. Diúltaítear do phatrúin a bhfuil baol cúlrianaithe tubaistigh ag baint leo.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Téacs samplach chun an patrún a thástáil",
       "test": "Tástáil",
       "testMatches": "{count} meaitseáil",
+      "notMaskedInStream": "I bhfreagra sruthaithe, rachadh cuid den sampla seo amach sula n-oireann an patrún.",
       "testFailed": "Diúltaíodh don phatrún: {message}",
       "add": "Cuir patrún leis",
       "saved": "Sábháilte",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Nó cuir port an deais ar aghaidh thar SSH agus athlódáil OmniRoute tríd an tollán:",
     "googleLoopbackTunnelNote": "Cuir {userPlaceholder} in ionad d'ainm úsáideora SSH, coinnigh an teirminéal ar oscailt, ansin oscail {localUrl} agus ceangail arís as sin.",
     "googleLoopbackHeadlessAlt": "Le haghaidh úsáid iomlán gan chomhéadan grafach ná aisghlao áitiúil ar bith, <a>cumraigh do dhintiúir Google OAuth féin</a> mar aon le URL bonn poiblí.",
+    "googlePublicCallbackNotice": "Déanfaidh Google atreorú ar ais go {redirectUri}, a fhreastalaíonn OmniRoute. Mura bhfilleann an brabhsálaí ar an dialóg seo go huathoibríoch, cóipeáil an glao ar ais URL ón mbarra seoltaí agus greamaigh thíos é.",
     "remoteAccessInfo": "Cianrochtain: Ós rud é go bhfuil tú ag rochtain OmniRoute go cianda, feicfidh tú leathanach earráide tar éis an údaraithe (localhost gan aimsiú). Is gnách é seo — níl le déanamh ach an URL iomlán a chóipeáil ó bharra seoltaí do bhrabhsálaí agus é a ghreamú thíos.",
     "loopbackMismatchTitle": "Ní féidir síniú isteach a chríochnú ón seoladh seo",
     "loopbackMismatchWhatHappened": "Cad atá ag tarlú",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Ó cheann go ceann",
     "throughputRate": "{value} token in aghaidh an tsoicind",
     "throughputMeasuredExplanation": "Úsáideann iar-chéadchomhartha an t-am idir an chéad agus an léitheoir deiridh a iompraíonn an t-aschur agus ní áirítear leis an gcéad chomhartha. Úsáideann ceann go ceann gach comhartha aschuir agus fad iomlán an iarratais. Is féidir le seachadadh maolánach an ráta tomhaiste a insileadh.",
-    "throughputExplanation": "Úsáideann an dá ráta an ceann is mó de líon na dtoken aschuir agus réasúnaíochta. Fágann an ráta tar éis an chéad token TTFT bailí as an áireamh; murach sin úsáideann sé an fhad iomlán. Úsáideann ó cheann go ceann an fhad iomlán i gcónaí. Is féidir le freagra maolánach ráta seachadta pléasctha ard a bheith aige gan giniúint samhail níos tapúla."
+    "throughputExplanation": "Úsáideann an dá ráta an ceann is mó de líon na dtoken aschuir agus réasúnaíochta. Fágann an ráta tar éis an chéad token TTFT bailí as an áireamh; murach sin úsáideann sé an fhad iomlán. Úsáideann ó cheann go ceann an fhad iomlán i gcónaí. Is féidir le freagra maolánach ráta seachadta pléasctha ard a bheith aige gan giniúint samhail níos tapúla.",
+    "hiddenRows": "{count} i bhfolach",
+    "hideInternal": "Folaigh inmheánach",
+    "hideInternalTooltip": "Folaigh iarratais inmheánacha (samhail-shioncronú, tástáil nasctha, tástáil mhúnla, tástáil teaglama)",
+    "hideEmbeddings": "Folaigh leabaithe",
+    "hideEmbeddingsTooltip": "Folaigh iarratais leabaithe (/v1/embeddings)",
+    "hideCategories": "Catagóirí",
+    "hideCategoriesTitle": "Folaigh na catagóirí iarratais",
+    "hideCategoriesShowAll": "Taispeáin go léir",
+    "hideCategoriesResetDefaults": "Athshocraigh réamhshocruithe",
+    "categoryEmbeddings": "Leabaithe",
+    "categoryRerank": "Athrang",
+    "categorySearch": "Cuardach",
+    "categoryImages": "Íomhánna",
+    "categoryVideos": "Físeáin",
+    "categoryMusic": "Ceol",
+    "categoryChat": "Comhrá",
+    "categoryResponses": "Freagraí",
+    "categoryMessages": "Teachtaireachtaí",
+    "categoryCompletions": "Críochnaithe",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Go léir",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Teastas neamhiontaofa",
     "investigatingNotice": "Tá an gníomhaire seo faoi imscrúdú. Tá na hóstaigh agus an dromchla API fós á ndeimhniú. Beidh an socrú ar fáil a luaithe a bheidh doiciméadú déanta ar an API upstream.",
     "modelMappingsLabel": "Mapálacha samhlacha",
+    "captureOnlyNotice": "Gabháil amháin: taifeadann AgentBridge iarratais an ghníomhaire seo chuig na hóstach thuas sa Chigire Tráchta agus cuireann sé ar aghaidh iad gan athrú. Ní bhaineann mapálacha samhlacha.",
     "sourceModel": "Samhail foinseach (dúchasach don ghníomhaire)",
     "targetModel": "Samhail sprice (OmniRoute)",
     "noMappings": "Níl aon mhapálacha samhlacha cumraithe. Rith an draoi socraithe chun samhlacha a bhrath go huathoibríoch.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Téigh crypto/tls HTTP/1.1 Iompar",
         "description": "Iarratais Bealach Antigravity CLI amach tríd an taobhcharr Go HTTP/1.1 roghnach. Caithfidh an taobhcharr a bheith ar fáil ag am tosaithe. Úsáidtear beir caighdeánach nuair nach bhfuil an taobhcharr ar fáil nó nuair a bhíonn athiarracht sábháilte. Off de réir réamhshocraithe."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag Iarratais Taisce-Te",
+        "description": "Cineál iarratais stórála cache_warm sa loga glaonna le haghaidh iarratais a chuireann teorainn lena aschur ag 1 chomhartha (max_tokens, max_completion_tokens nó max_output_tokens) agus a n-ainmníonn seisiún cliant, cruth athimirt te pras-taisce, ionas gur féidir trácht te a insint seachas casadh úsáideora. Clib loga amháin: níl aon athrú ar ródú, cuóta agus áiritheoirí úsáide. As de réir réamhshocraithe: coinníonn na sraitheanna sin cineál iarratais folamh, mar a rinneadh roimhe seo."
       }
     },
     "envOnlyHint": "Léigh ón timpeallacht imscartha. Ní féidir leis an deais é a athrú."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Cad é an tréimhse ina athghinseáilte an liosta seo ón sraithéir.",
     "autoRefresh": "Athnuaigh go huathoibríneach",
     "loading": "Ag lódáil comhráite...",
+    "noConversations": "Níl aon chomhráite iliompaithe fós.",
+    "generating": "Ag giniúint…",
+    "turnsCount": "{count, plural, one {#} other {casadh #}}",
     "colConversation": "Comhrá",
     "colTurns": "Imirsinn",
     "colContinuation": "Leanúint",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Díchumasaigh",
     "btnEnable": "Cumas",
     "btnEdit": "Cuir in eagar",
-    "btnDelete": "Scrios"
+    "btnDelete": "Scrios",
+    "fieldName": "Ainm",
+    "fieldNamePlaceholder": "Stóras táirgeachta",
+    "fieldType": "Cineál cinn scríbe",
+    "keepStoredValue": "Fág bán chun an luach stóráilte a choinneáil",
+    "fieldBatchSize": "Méid bhaisc",
+    "fieldBatchSizeHint": "Sraitheanna in aghaidh an bhaisc cúrsóra",
+    "fieldMaxRows": "Sraitheanna uasta in aghaidh an rith",
+    "fieldMaxRowsHint": "Caps a rith uair an chloig amháin",
+    "fieldIncludeBodies": "Easpórtáil leideanna agus freagraí",
+    "fieldIncludeBodiesNotice": "Seoltar na hualaí pála iarratais agus freagartha a thaispeántar sa phána sonraí Logchomhaid, lena n-áirítear tuairimí an chliaint agus an tsoláthraí ar gach glao. Athraítear réimsí creidiúnaithe. Ní dhéantar eochracha a ghreamú isteach i leid. Sonraí pearsanta i leideanna agus freagraí longa gan mharcáil mura raibh an chumhdach PII (PII_RESPONSE_SANITIZATION, múchta de réir réamhshocraithe) ar siúl nuair a logáileadh an glao. Níl aon ualach pá ar ghlaonna a dhéantar le heochrach API gan logáil, agus mar sin ní iompraíonn siad aon cheann.",
+    "fieldMaxBodyBytes": "Uasmhéid beart pá in aghaidh an réimse",
+    "fieldMaxBodyBytesHint": "Gearrtar ualaí pála níos faide, ní laghdaítear iad",
+    "fieldEnabled": "Áiríonn — cumasaithe san onnmhairiú in aghaidh na huaire",
+    "saveChanges": "Sábháil athruithe",
+    "createDestination": "Cruthaigh ceann scríbe",
+    "editDialogTitle": "Cuir ceann scríbe easpórtála in eagar",
+    "addDialogTitle": "Cuir ceann scríbe easpórtála leis"
   },
   "cliproxyHealth": {
     "cardTitle": "Cuntais CLIProxyAPI",

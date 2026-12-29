@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Batas harus berupa bilangan bulat positif.",
     "starHint": "★ OmniRoute gratis. Jika membantu, bintang membantu orang lain menemukannya: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} hanya berfungsi pada mesin ini, tetapi targetnya adalah {server}. Tidak ada yang berubah.",
+    "useThere": "  Untuk server itu, jalankan: omniroute {alternative}",
+    "runOnThatMachine": "  Untuk server itu, jalankan di mesin itu.",
+    "runHere": "  Untuk mesin ini, gunakan: --base-url {url}",
+    "actsHere": "omniroute {command} bekerja pada mesin ini, bukan pada {server}.",
+    "needsValue": "--base-url dan --context membutuhkan nilai. Tidak ada yang berubah."
+  },
   "setup": {
     "title": "Penyiapan OmniRoute",
+    "database": "Basis data: {path}",
+    "askPassword": "Tetapkan kata sandi admin sekarang?",
     "passwordPrompt": "Kata sandi admin",
+    "confirmPassword": "Konfirmasikan kata sandi",
+    "passwordMismatch": "Kata sandi tidak cocok.",
+    "passwordTooShort": "Kata sandi minimal harus 8 karakter.",
+    "passwordSkipped": "Penyiapan kata sandi dilewati. Login dasbor tetap dinonaktifkan.",
+    "askProvider": "Tambahkan penyedia pertama Anda sekarang?",
+    "chooseProvider": "Pilih penyedia:",
+    "provider": "Penyedia",
+    "providerApiKey": "kunci {name} API",
+    "providerApiKeyRequired": "Kunci API penyedia diperlukan. Lewati --api-key atau OMNIROUTE_API_KEY.",
     "providerPrompt": "Penyedia default (biarkan kosong untuk melewati)",
     "done": "Penyiapan selesai",
     "passwordSet": "Kata sandi admin telah dikonfigurasi",
@@ -27,8 +46,10 @@
     "testPassed": "Pengujian penyedia berhasil",
     "testFailed": "Pengujian penyedia gagal: {error}",
     "loginEnabled": "Login: diaktifkan (kata sandi diperbarui)",
+    "loginUnchanged": "Masuk: diaktifkan",
     "loginDisabled": "Login: dinonaktifkan",
     "providerInfo": "Penyedia: {info}",
+    "providerSkipped": "Penyedia: dilewati",
     "opencode": "Instal dan konfigurasikan @omniroute/opencode-plugin bawaan untuk OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Kelola anggaran biaya",
+      "unknownKey": "Tidak ada kunci API yang memiliki nama atau ID \"{scope}\". Setiap anggaran dimiliki oleh satu kunci API.",
+      "ambiguousKey": "Beberapa kunci API diberi nama \"{scope}\". Gunakan salah satu dari IDs ini : {ids}",
       "set": {
-        "scope": "Cakupan anggaran (default: global)",
-        "period": "Periode anggaran: daily|weekly|monthly (default: monthly)"
+        "key": "Nama atau ID dari kunci API yang akan dibatasi",
+        "period": "Periode anggaran: daily|weekly|monthly (default: monthly)",
+        "invalidAmount": "Jumlah tidak valid: {amount}. Gunakan angka di atas 0, atau \"penggunaan anggaran reset <key>\" untuk menghilangkan batas.",
+        "limitEnded": "Peringatan: batas {period} ${limit} pada \"{name}\" tidak berlaku lagi. Itu berasal dari batas harian. Untuk mengaturnya lagi, jalankan: set anggaran penggunaan omniroute {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Hapus setiap batas anggaran \"{name}\"? Ambang batas peringatan dan waktu resetnya juga hilang."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Filter log berdasarkan kunci API"
     },
     "utilization": {
-      "description": "Tampilkan metrik penggunaan kunci API",
-      "api_key": "Filter berdasarkan kunci API"
+      "description": "Tampilkan metrik penggunaan kunci API"
     },
     "history": {
       "description": "Tampilkan riwayat permintaan",
@@ -295,7 +322,6 @@
     "confirmRestore": "Timpa data saat ini dengan cadangan dari {ts}?",
     "createDescription": "Buat cadangan data OmniRoute",
     "nameOpt": "Nama cadangan khusus",
-    "cloudOpt": "Unggah cadangan ke penyimpanan cloud",
     "encryptOpt": "Enkripsi cadangan dengan AES-256-GCM",
     "keyFileOpt": "Jalur ke file yang berisi frasa sandi enkripsi",
     "excludeOpt": "Kecualikan file yang cocok dengan pola (dapat diulangi)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Frasa sandi enkripsi:",
     "noPassphrase": "Frasa sandi diperlukan untuk cadangan terenkripsi.",
     "restoreDecryptFailed": "{name} cadangan tidak dapat didekripsi (frasa sandi salah atau file rusak); tidak ada yang berubah.",
-    "cloudFailed": "Peringatan: pengunggahan ke cloud gagal. Cadangan lokal telah disimpan.",
-    "cloudUploaded": "Cadangan cloud telah diunggah: {url}",
+    "cloudRefused": "--cloud tidak berfungsi dan sekarang ditolak. Tidak ada yang dilakukan. Tanpanya, cadangan disimpan di mesin ini.",
     "auto": {
       "title": "Jadwal Pencadangan",
       "enableDescription": "Aktifkan pencadangan otomatis terjadwal",
@@ -357,6 +382,15 @@
     "noProviders": "Tidak ada penyedia yang dikonfigurasi. Tambahkan dengan: omniroute keys add"
   },
   "update": {
+    "description": "Periksa atau terapkan pembaruan OmniRoute",
+    "title": "pembaruan OmniRoute",
+    "current": "Versi saat ini: {version}",
+    "latest": "Versi terbaru: {version}",
+    "currentUnknown": "Tidak dapat menentukan versi saat ini",
+    "latestUnknown": "Tidak dapat memeriksa versi terbaru. Apakah npm tersedia?",
+    "applyHint": "Jalankan `omniroute update --apply` untuk menginstal secara otomatis.",
+    "confirm": "Lanjutkan dengan pembaruan ke {latest}?",
+    "backupFailed": "Gagal membuat cadangan. Membatalkan pembaruan.",
     "checking": "Memeriksa pembaruan...",
     "upToDate": "Sudah menggunakan versi terbaru ({version}).",
     "available": "Pembaruan tersedia: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Jumlah baris log yang akan ditampilkan",
     "typeRequired": "Jenis terowongan wajib diisi.",
     "noLogs": "Tidak ada log yang tersedia.",
-    "notAvailable": "Informasi terowongan tidak tersedia.",
-    "noTunnels": "Tidak ada terowongan aktif.",
+    "approveFirst": "Tailscale memerlukan persetujuan Anda terlebih dahulu. Buka {url} dan coba lagi.",
+    "notOpened": "Terowongan itu tidak terbuka.",
+    "stillOpen": "Terowongan masih terbuka.",
     "infoTitle": "Informasi terowongan: {type}",
     "rotated": "URL terowongan dirotasi: {url}",
     "confirmRotate": "Rotasi terowongan {type}? (URL baru akan dibuat)"
@@ -583,8 +618,7 @@
       "description": "Cantumkan skill yang terinstal",
       "type": "Filter berdasarkan jenis (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Tampilkan hanya skill yang diaktifkan",
-      "disabled": "Tampilkan hanya skill yang dinonaktifkan",
-      "api_key": "Filter berdasarkan kunci API"
+      "disabled": "Tampilkan hanya skill yang dinonaktifkan"
     },
     "get": {
       "description": "Dapatkan detail skill berdasarkan ID"
@@ -1027,16 +1061,13 @@
       "provider": "Nama penyedia",
       "baseUrl": "URL dasar untuk node",
       "name": "Nama node",
-      "weight": "Bobot penyeimbangan beban",
-      "region": "Tag wilayah",
+      "type": "Yang mana API yang diucapkan simpul",
+      "apiType": "OpenAI API yang dilayani oleh node (obrolan, tanggapan, penyematan, ...)",
       "authHeader": "Header autentikasi khusus (key=value)"
     },
     "update": {
       "baseUrl": "URL dasar baru",
-      "name": "Nama baru",
-      "weight": "Bobot baru",
-      "region": "Wilayah baru",
-      "enabled": "Aktifkan atau nonaktifkan (true|false)"
+      "name": "Nama baru"
     },
     "remove": {
       "yes": "Lewati konfirmasi"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Sarankan kombinasi terbaik untuk suatu tugas menggunakan penilaian AI",
       "task": "Deskripsi tugas",
-      "maxCost": "Biaya maksimum per permintaan dalam USD",
-      "maxLatencyMs": "Latensi maksimum dalam milidetik",
-      "weights": "Bobot penilaian JSON, mis. {\"latency\":0.7,\"cost\":0.3}",
       "top": "Jumlah kandidat teratas yang ditampilkan (default: 5)",
       "explain": "Cetak alasan ke stderr",
       "switch": "Aktifkan kombinasi berperingkat teratas"
@@ -1292,9 +1320,7 @@
     "filter": "Filter berdasarkan level (error,warn,info) — dipisahkan koma",
     "lines": "Jumlah baris yang akan diambil",
     "timeout": "Batas waktu koneksi dalam milidetik",
-    "baseUrl": "URL dasar API OmniRoute",
     "requestId": "Filter berdasarkan ID permintaan",
-    "apiKey": "Filter berdasarkan kunci API",
     "combo": "Filter berdasarkan nama kombinasi",
     "status": "Filter berdasarkan kode status HTTP",
     "durationMin": "Durasi minimum permintaan dalam milidetik",

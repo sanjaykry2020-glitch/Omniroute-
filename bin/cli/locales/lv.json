@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Ierobežojumam ir jābūt pozitīvam veselam skaitlim.",
     "starHint": "★ OmniRoute ir bezmaksas. Ja tas palīdzēja, zvaigzne palīdz citiem to atrast: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} darbojas tikai šajā mašīnā, bet mērķis ir {server}. Nekas netika mainīts.",
+    "useThere": "  Šim serverim palaidiet: omniroute {alternative}",
+    "runOnThatMachine": "  Šim serverim palaidiet to šajā datorā.",
+    "runHere": "  Šai mašīnai izmantojiet: --base-url {url}",
+    "actsHere": "omniroute {command} darbojas šajā mašīnā, nevis {server}.",
+    "needsValue": "--base-url un --context ir nepieciešama vērtība. Nekas netika mainīts."
+  },
   "setup": {
     "title": "OmniRoute iestatīšana",
+    "database": "Datu bāze: {path}",
+    "askPassword": "Vai tagad iestatīt administratora paroli?",
     "passwordPrompt": "Administrēšanas parole",
+    "confirmPassword": "Apstipriniet paroli",
+    "passwordMismatch": "Paroles nesakrīt.",
+    "passwordTooShort": "Parolei ir jābūt vismaz 8 rakstzīmēm.",
+    "passwordSkipped": "Paroles iestatīšana ir izlaista. Pieteikšanās informācijas panelī joprojām ir atspējota.",
+    "askProvider": "Vai pievienot savu pirmo pakalpojumu sniedzēju tūlīt?",
+    "chooseProvider": "Izvēlieties pakalpojumu sniedzēju:",
+    "provider": "Pakalpojumu sniedzējs",
+    "providerApiKey": "{name} API atslēga",
+    "providerApiKeyRequired": "Nepieciešama nodrošinātāja API atslēga. Iziet --api-key vai OMNIROUTE_API_KEY.",
     "providerPrompt": "Noklusējuma pakalpojumu sniedzējs (atstājiet tukšu, lai izlaistu)",
     "done": "Iestatīšana pabeigta",
     "passwordSet": "Administrēšanas parole konfigurēta",
@@ -27,8 +46,10 @@
     "testPassed": "Pakalpojumu sniedzēja tests veiksmīgs",
     "testFailed": "Pakalpojumu sniedzēja tests neveiksmīgs: {error}",
     "loginEnabled": "Pieteikšanās: iespējota ( parole atjaunināta)",
+    "loginUnchanged": "Pieteikšanās: iespējots",
     "loginDisabled": "Pieteikšanās: atspējota",
     "providerInfo": "Pakalpojumu sniedzējs: {info}",
+    "providerSkipped": "Pakalpojumu sniedzējs: izlaists",
     "opencode": "Instalēt un konfigurēt iekļauto @omniroute/opencode-plugin OpenCode lietošanai"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Pārvaldīt izmaksu budžetus",
+      "unknownKey": "Nevienai API atslēgai nav nosaukuma vai ID \"{scope}\". Katrs budžets pieder vienai API atslēgai.",
+      "ambiguousKey": "Vairāki API taustiņi ir nosaukti par \"{scope}\". Izmantojiet vienu no šiem IDs: {ids}",
       "set": {
-        "scope": "Budžeta mērogs (noklusējums: globāls)",
-        "period": "Budžeta periods: dienas|nedēļas|mēneša (noklusējums: mēneša)"
+        "key": "Ierobežojamās API atslēgas nosaukums vai ID",
+        "period": "Budžeta periods: dienas|nedēļas|mēneša (noklusējums: mēneša)",
+        "invalidAmount": "Nederīga summa: {amount}. Izmantojiet skaitli, kas pārsniedz 0, vai \"izmantojuma budžeta atiestatīšana <key>\", lai noņemtu ierobežojumus.",
+        "limitEnded": "Brīdinājums: {period} ierobežojums ${limit} uz \"{name}\" vairs neattiecas. Tas nāca no dienas limita. Lai to iestatītu vēlreiz, palaidiet: omniroute usage budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Vai noņemt katru budžeta ierobežojumu “{name}”? Tiek zaudēts arī tā brīdinājuma slieksnis un atiestatīšanas laiks."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Filtrēt žurnālus pēc API atslēgas"
     },
     "utilization": {
-      "description": "Rādīt API atslēgas izmantojuma metrikas",
-      "api_key": "Filtrēt pēc API atslēgas"
+      "description": "Rādīt API atslēgas izmantojuma metrikas"
     },
     "history": {
       "description": "Rādīt pieprasījumu vēsturi",
@@ -295,7 +322,6 @@
     "confirmRestore": "Pārrakstīt pašreizējos datus ar dublējumu no {ts}?",
     "createDescription": "Izveidot OmniRoute datu dublējumu",
     "nameOpt": "Pielāgots dublējuma nosaukums",
-    "cloudOpt": "Augšupielādēt dublējumu mākoņkrātuvē",
     "encryptOpt": "Šifrēt dublējumu ar AES-256-GCM",
     "keyFileOpt": "Ceļš uz failu, kas satur šifrēšanas paroli",
     "excludeOpt": "Izslēgt failu, kas atbilst modelim (atkārtojams)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Šifrēšanas parole:",
     "noPassphrase": "Parole ir nepieciešama šifrētam dublējumam.",
     "restoreDecryptFailed": "{name} dublējumu nevarēja atšifrēt (nepareiza ieejas frāze vai bojāts fails); nekas netika mainīts.",
-    "cloudFailed": "Brīdinājums: mākoņa augšupielāde neizdevās. Lokālais dublējums tika saglabāts.",
-    "cloudUploaded": "Mākoņa dublējums augšupielādēts: {url}",
+    "cloudRefused": "--cloud nedarbojas un tagad tiek atteikts. Nekas netika darīts. Bez tā dublējums tiek glabāts šajā mašīnā.",
     "auto": {
       "title": "Dublēšanas grafiks",
       "enableDescription": "Iespējot plānototās automātiskās dublēšanas",
@@ -357,6 +382,15 @@
     "noProviders": "Nav konfigurētu pakalpojumu sniedzēju. Pievienojiet vienu ar: omniroute keys add"
   },
   "update": {
+    "description": "Pārbaudiet vai lietojiet OmniRoute atjauninājumus",
+    "title": "OmniRoute atjauninājums",
+    "current": "Pašreizējā versija: {version}",
+    "latest": "Jaunākā versija: {version}",
+    "currentUnknown": "Nevarēja noteikt pašreizējo versiju",
+    "latestUnknown": "Nevarēja pārbaudīt jaunāko versiju. Vai npm ir pieejams?",
+    "applyHint": "Palaidiet `omniroute update --apply`, lai instalētu automātiski.",
+    "confirm": "Vai turpināt atjaunināšanu uz {latest}?",
+    "backupFailed": "Neizdevās izveidot dublējumu. Atjaunināšanas pārtraukšana.",
     "checking": "Pārbaudu atjauninājumus...",
     "upToDate": "Jau ir aktuāls ({version}).",
     "available": "Pieejams atjauninājums: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Rādāmo žurnāla rindu skaits",
     "typeRequired": "Tuneļa tips ir obligāts.",
     "noLogs": "Nav pieejamu žurnālu.",
-    "notAvailable": "Tuneļa informācija nav pieejama.",
-    "noTunnels": "Nav aktīvu tuneļu.",
+    "approveFirst": "Tailscale vispirms ir nepieciešams jūsu apstiprinājums. Atveriet {url} un mēģiniet vēlreiz.",
+    "notOpened": "Tunelis neatvērās.",
+    "stillOpen": "Tunelis joprojām ir atvērts.",
     "infoTitle": "Tuneļa informācija: {type}",
     "rotated": "Tuneļa URL mainīts: {url}",
     "confirmRotate": "Mainīt tuneļu {type}? (tiks ģenerēts jauns URL)"
@@ -583,8 +618,7 @@
       "description": "Uzskaitīt instalētās prasmes",
       "type": "Filtrēt pēc veida (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Rādīt tikai iespējotās prasmes",
-      "disabled": "Rādīt tikai atspējotās prasmes",
-      "api_key": "Filtrēt pēc API atslēgas"
+      "disabled": "Rādīt tikai atspējotās prasmes"
     },
     "get": {
       "description": "Iegūt informāciju par prasmi pēc ID"
@@ -1027,16 +1061,13 @@
       "provider": "Pakalpojuma sniedzēja nosaukums",
       "baseUrl": "Mezgla bāzes URL",
       "name": "Mezgla nosaukums",
-      "weight": "Slodzes līdzsvarošanas svars",
-      "region": "Reģiona birka",
+      "type": "Kuru API mezgls runā",
+      "apiType": "OpenAI API, ko apkalpo mezgls (tērzēšana, atbildes, iegulšana utt.)",
       "authHeader": "Pielāgots autentifikācijas galvene (key=value)"
     },
     "update": {
       "baseUrl": "Jauna bāzes URL",
-      "name": "Jauns nosaukums",
-      "weight": "Jauns svars",
-      "region": "Jauns reģions",
-      "enabled": "Iespējot vai atspējot (true|false)"
+      "name": "Jauns nosaukums"
     },
     "remove": {
       "yes": "Izlaist apstiprinājumu"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Ieteikt labāko kombināciju uzdevumam, izmantojot AI vērtēšanu",
       "task": "Uzdevuma apraksts",
-      "maxCost": "Maksimālā izmaksas par pieprasījumu ASV dolāros",
-      "maxLatencyMs": "Maksimālā latentuma laiks milisekundēs",
-      "weights": "JSON vērtēšanas svari, piem., {\"latency\":0.7,\"cost\":0.3}",
       "top": "Rādāmo augstāko kandidātu skaits (noklusējums: 5)",
       "explain": "Izdrukāt pamatojumu uz stderr",
       "switch": "Aktivizēt visaugstāk novērtēto kombināciju"
@@ -1292,9 +1320,7 @@
     "filter": "Filtrēt pēc līmeņa (error,warn,info) — atdalīts ar komatu",
     "lines": "Ielādējamo rindu skaits",
     "timeout": "Savienojuma taimauts milisekundēs",
-    "baseUrl": "OmniRoute API bāzes URL",
     "requestId": "Filtrēt pēc pieprasījuma ID",
-    "apiKey": "Filtrēt pēc API atslēgas",
     "combo": "Filtrēt pēc kombo nosaukuma",
     "status": "Filtrēt pēc HTTP statusa koda",
     "durationMin": "Minimālais pieprasījuma ilgums ms",

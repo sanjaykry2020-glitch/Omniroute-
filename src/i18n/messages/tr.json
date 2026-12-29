@@ -369,6 +369,8 @@
     "skipToContent": "İçeriğe atla",
     "maintenanceServerIssues": "Sunucuda sorunlar yaşanıyor. Bazı özellikler kullanılamayabilir.",
     "maintenanceServerUnreachable": "Sunucuya ulaşılamıyor. Yeniden bağlanılıyor...",
+    "sessionEnded": "Oturumunuz sona erdi. Kaydetmediğiniz her şeyi kopyalayın ve tekrar oturum açın.",
+    "signInAgain": "Tekrar oturum açın",
     "accept": "Kabul et",
     "accountId": "Hesap Kimliği",
     "alias": "Takma ad",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Katı",
     "queryPlaceholder": "Arama sorgusunu girin...",
     "providerAuto": "otomatik (en ucuz)",
+    "comboOption": "Kombinasyon: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "haberler",
     "optionAny": "Fark etmez",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — kendi sunucunuzda çalışan kodlama aracıları filosu; tek bir auth profili hepsini OmniRoute'a yönlendirir",
       "whycodes": "OpenAI uyumlu temel URL'ye sahip WhyCodes otonom CLI aracısı",
       "mistral-vibe": "Mistral Vibe CLI ve vibe-acp kodlama aracısı — ~/.vibe/config.toml üzerinden özel sağlayıcı",
-      "zed": "Zed kod düzenleyicisi — OpenAI uyumlu bir sağlayıcı üzerinden yerleşik ajan"
+      "zed": "Zed kod düzenleyicisi — OpenAI uyumlu bir sağlayıcı üzerinden yerleşik ajan",
+      "atomcode": "config.toml OpenAI uyumlu bir sağlayıcıyla AtomCode terminal kodlama aracısı"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro, Amazon hesabı gerektirir."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Düzenlemek",
+            "desc": "npm -g yükleyin @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Temel URL"
+          },
+          "3": {
+            "title": "API Anahtarı"
+          },
+          "4": {
+            "title": "Modeli Seçin"
+          },
+          "5": {
+            "title": "Sağlayıcıyı ekleyin",
+            "desc": "Aşağıdaki bloğu config.toml ekleyin. Dosyada zaten bir omniroute hesabı varsa bunun yerine bu girişi düzenleyin: TOML aynı tabloya iki kez izin vermez."
+          },
+          "6": {
+            "title": "Varsayılan model yap"
+          }
+        },
+        "notes": {
+          "0": "AtomCode ~/ okur.atomcode/config.toml veya bu değişken ayarlandığında $ATOMCODE_HOME/config.toml. Başka bir model için bir tane daha [models.txt] ekleyin.* ] tablosu aynı hesapla. AtomCode 128000 jetonluk bir bağlam penceresini varsayar; sizinki farklı olduğunda model tablosunda context_window'u ayarlayın."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Küresel model arama (Özel kombinasyon)",
     "builderGlobalSearchPlaceholder": "Tüm sağlayıcılar arasında modelleri ara (örn. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Hepsini Ekle",
+    "builderGlobalAddSelected": "Seçilenleri ekle ({count})",
+    "builderGlobalClearSelection": "Seçimi temizle",
+    "builderGlobalHiddenSelections": "{count} bu sonuçların dışında seçildi",
+    "builderGlobalSelectModel": "{provider}{model} seçin",
     "builderGlobalShortcuts": "Kısayollar:",
     "builderGlobalNoResults": "\"{query}\" için model bulunamadı.",
     "builderGlobalProviderLabel": "Sağlayıcı:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok Web Çerezi Yer Tutucusu",
     "herokuBaseUrlHint": "Heroku Temel URL'siyle İlgili İpucu",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Firecrawl bulutu için varsayılanı koruyun veya şirket içinde barındırılan Firecrawl sunucunuzun URL girin. Web araması, sunucu ayarları izin vermediği sürece yerel ve özel adresleri reddeder.",
     "hideEmail": "E-postayı Gizle",
     "imageProviders": "Görsel Sağlayıcıları",
     "videoProviders": "Video Oluşturma",
     "embeddingRerankProviders": "Yerleştirmeler ve Yeniden Sıralama",
     "imagesShortLabel": "Görseller için Kısa Etiket",
     "llmProviders": "LLM Sağlayıcıları",
-    "localProviderApiKeyOptionalHint": "Yerel Sağlayıcı API Anahtarının İsteğe Bağlı Olduğuna Dair İpucu",
-    "localProviderBaseUrlHint": "Yerel Sağlayıcı Temel URL'siyle İlgili İpucu",
+    "localServerApiKeyOptionalHint": "İsteğe bağlı. {provider} sunucunuz API anahtarı gerektirmiyorsa boş bırakın.",
+    "localServerBaseUrlHint": "{provider} sunucunuzun URL. Varsayılan: {baseUrl}",
     "localProviders": "Yerel Sağlayıcılar",
     "maxConcurrentWholeNumberError": "Maksimum Eşzamanlılık Değerinin Tam Sayı Olması Gerektiği Hatası",
     "m365TierLabel": "Copilot katmanı",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "OmniRoute'un model fiyatlandırmasından çıkarmasına izin vermek yerine bu sağlayıcıyı bir yönlendirme katmanına sabitleyin.",
     "museSparkWebCookieHint": "Muse Spark Web Çerezi İpucu",
     "museSparkWebCookiePlaceholder": "Muse Spark Web Çerezi Yer Tutucusu",
+    "nativeJsonSchemaDescription": "Response_format json_schema'yı json_object'e düşürmek yerine değiştirmeden iletin.",
+    "nativeJsonSchemaLabel": "Yerel JSON şeması desteği",
     "oauth": "OAuth",
     "openCliTools": "CLI Araçlarını Aç",
     "openSettings": "Ayarları Aç",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Arka plan görevlerini (başlıklar, özetler) otomatik olarak algılayın ve daha ucuz modellere yönlendirin",
     "enableDegradation": "Arka Plan Düşürmesini Etkinleştir",
     "enableDegradationHint": "Etkinleştirildiğinde, başlık oluşturma ve özetleme gibi arka plan görevleri otomatik olarak daha ucuz modellere yönlendirilir",
+    "taskRoutingTitle": "Görev Bilinçli Yönlendirme",
+    "taskRoutingDesc": "Her isteği, kendi türü için seçtiğiniz modele yönlendirin",
+    "taskRoutingEnable": "Görev Bilinçli Yönlendirmeyi Etkinleştir",
+    "taskRoutingEnableHint": "Açıkken, istemcinin istediği model, isteğin görev türü için ayarlanan modelle değiştirilir. Varsayılan olarak kapalıdır.",
+    "taskRoutingAnchorTitle": "Görüşme başına bir model",
+    "taskRoutingAnchorHint": "Konuşmanın ilk isteminden karar verin ve bu modeli her fırsatta koruyun, böylece bilgi istemi önbelleği sıcak kalır. Claude Code ve Codex gibi kodlama aracıları için önerilir.",
+    "taskRoutingModelsTitle": "Görev türüne göre model",
+    "taskRoutingModelsHint": "İstemcinin istediği modeli korumak için görev türünü boş bırakın.",
+    "taskRoutingKeepRequested": "İstenilen modeli saklayın",
+    "taskRoutingRestoreDefaults": "Varsayılanları geri yükle",
+    "taskRoutingTaskCoding": "Kodlama",
+    "taskRoutingTaskAnalysis": "Analiz",
+    "taskRoutingTaskSummarization": "Özetler",
+    "taskRoutingTaskBackground": "Arka plan görevleri",
+    "taskRoutingTaskVision": "Görseller",
+    "taskRoutingTaskCreative": "Yaratıcı yazarlık",
+    "taskRoutingTaskChat": "Genel sohbet",
+    "taskRoutingComplexityTitle": "Daha güçlü bir modele karmaşık istemler gönderin",
+    "taskRoutingComplexityHint": "İstemi 0'dan 100'e kadar puanlar (konuşma başına bir model açık olduğunda ilk istem). Eşikteki veya üzerindeki aracı istekleri aşağıdaki modele gider; Araçsız istekler, arka plan görevleri ve görseller asla işe yaramaz.",
+    "taskRoutingComplexityModel": "Daha güçlü model",
+    "taskRoutingComplexityThreshold": "Eşik",
+    "taskRoutingComplexityModelRequired": "Bunu açmak için daha güçlü bir model seçin.",
+    "taskRoutingStats": "{detected} istekleri kontrol edildi, {routed} yönlendirildi",
+    "taskRoutingLoadFailed": "Göreve Duyarlı Yönlendirme ayarları yüklenemiyor.",
+    "taskRoutingSaveFailed": "Değişiklik kaydedilemedi. Tekrar deneyin.",
     "tasksDetected": "Görevler algılandı",
     "degradationMap": "Model Düşürme Haritası",
     "premiumModel": "Premium Model",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Yapılandırılmış tam eşleşen takma ad yok.",
     "wildcardRulesTitle": "Joker Karakter Kuralları",
     "noWildcardAliasesConfigured": "Yapılandırılmış joker karakterli takma ad yok.",
+    "dbAliasesTitle": "DB Takma Adları",
+    "dbAliasesDesc": "Veritabanı ad alanında saklanan takma adlar. Burada hiçbir ayar satırı gösterilmese bile yönlendirmeye katılırlar.",
+    "noDbAliasesConfigured": "Saklanan DB takma adı yok.",
+    "dbAliasOrphaned": "yetim",
+    "dbAliasOrphanedTitle": "Hedefin sağlayıcısı artık mevcut değil — eşleştirme istekleri 401 ile başarısız oluyor.",
     "overview": "Genel Bakış",
     "unknownError": "Bilinmeyen Hata",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Haftalık pencerede bu yüzdeden daha az süre kaldığında 5 saatlik sıfırlamayı atlayın.",
     "bankedResetAutoApplyExpiringHoursLabel": "Kredi penceresinin süresi doluyor (saat)",
     "bankedResetAutoApplyExpiringHoursHint": "Bu kadar saat içinde süresi dolan bir kredi, limit duvarı olmadan da kullanılabilir.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Kredi penceresinin süresi doluyor (dakika)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Yukarıdaki saatlere ekstra dakikalar eklenir: Saat 0 ve dakika 10 olduğunda süresi 10 dakika veya daha kısa sürede dolacak bir kredi geçerli sayılır. Tüm saatleri kullanmaya devam etmek için dakikaları tekrar 0'a ayarlayın.",
     "bankedResetAutoApplyExpiringUsedLabel": "Süresi dolan kredi minimum kullanımı (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Kredilerin süresinin dolması için hesabın en yoğun penceresinin en azından bu yüzdesini kullanmış olması gerekir.",
     "bankedResetAutoApplyPoolTitle": "Havuz",
@@ -10580,6 +10650,7 @@
         "usa": "ABD",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Güney Afrika)",
+        "russian": "Rusça",
         "full": "Tam"
       },
       "builtinTypes": "Yerleşik türler",
@@ -10606,7 +10677,12 @@
         "za_id": "Güney Afrika ID numaraları",
         "za_phone": "Güney Afrika telefon numaraları",
         "za_vat": "Güney Afrika VAT numaraları",
-        "za_tax_ref": "Güney Afrika vergi referansları"
+        "za_tax_ref": "Güney Afrika vergi referansları",
+        "phone_ru": "Rus telefon numaraları",
+        "passport_ru": "Rus iç pasaportları",
+        "snils_ru": "Rus SNILS numaraları",
+        "inn_ru": "Rus INN vergisi IDs",
+        "vin": "Araç Kimlik Numaraları (VIN)"
       },
       "customPatterns": "Özel desenler",
       "customPatternsDesc": "Eşleşmeler [CUSTOM_REDACTED] ile değiştirilir. En fazla {max} desen. Felaket düzeyinde geri izleme riski taşıyan desenler reddedilir.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Deseni test etmek için örnek metin",
       "test": "Test et",
       "testMatches": "{count} eşleşme",
+      "notMaskedInStream": "Akışlı yanıtta bu örneğin bir kısmı, kalıp eşleşmeden önce kaybolur.",
       "testFailed": "Desen reddedildi: {message}",
       "add": "Desen ekle",
       "saved": "Kaydedildi",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Veya panonun portunu SSH üzerinden iletin ve OmniRoute'u tünel üzerinden yeniden yükleyin:",
     "googleLoopbackTunnelNote": "{userPlaceholder} yerine SSH kullanıcı adınızı yazın, terminali açık tutun, ardından {localUrl} adresini açın ve oradan tekrar bağlanın.",
     "googleLoopbackHeadlessAlt": "Tamamen başsız kullanım için, <a>kendi Google OAuth kimlik bilgilerinizi</a> ve bir genel temel URL'yi yapılandırın.",
+    "googlePublicCallbackNotice": "Google, OmniRoute hizmet verdiği {redirectUri} geri yönlendirilecektir. Tarayıcı bu iletişim kutusuna otomatik olarak dönmezse, adres çubuğundan geri çağırma URL kopyalayıp aşağıya yapıştırın.",
     "remoteAccessInfo": "Uzaktan erişim: OmniRoute'a uzaktan eriştiğiniz için, yetkilendirme sonrasında bir hata sayfası göreceksiniz (localhost bulunamadı). Bu normaldir; tarayıcınızın adres çubuğundan tam URL'yi kopyalayıp aşağıya yapıştırmanız yeterlidir.",
     "loopbackMismatchTitle": "Bu adresten oturum açma tamamlanamıyor",
     "loopbackMismatchWhatHappened": "Neler oluyor",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Uçtan uca",
     "throughputRate": "{value} token/sn",
     "throughputMeasuredExplanation": "Post-first-token, ilk ve son sağlayıcının taşıma çıktısını okuması arasındaki süreyi kullanır ve ilk jetonu hariç tutar. Uçtan uca tüm çıktı jetonlarını ve tam istek süresini kullanır. Tamponlanmış dağıtım ölçülen hızı şişirebilir.",
-    "throughputExplanation": "Her iki oran da çıktı ve akıl yürütme token sayılarından büyük olanını kullanır. İlk token sonrası, geçerli bir TTFT'yi hariç tutar; aksi durumda tam süreyi kullanır. Uçtan uca her zaman tam süreyi kullanır. Tamponlanmış bir yanıt, daha hızlı model üretimi olmadan yüksek ani teslim hızına sahip olabilir."
+    "throughputExplanation": "Her iki oran da çıktı ve akıl yürütme token sayılarından büyük olanını kullanır. İlk token sonrası, geçerli bir TTFT'yi hariç tutar; aksi durumda tam süreyi kullanır. Uçtan uca her zaman tam süreyi kullanır. Tamponlanmış bir yanıt, daha hızlı model üretimi olmadan yüksek ani teslim hızına sahip olabilir.",
+    "hiddenRows": "{count} gizli",
+    "hideInternal": "Dahiliyi gizle",
+    "hideInternalTooltip": "Dahili istekleri gizle (model senkronizasyonu, bağlantı testi, model testi, birleşik test)",
+    "hideEmbeddings": "Yerleştirmeleri gizle",
+    "hideEmbeddingsTooltip": "Yerleştirme isteklerini gizle (/v1/embeddings)",
+    "hideCategories": "Kategoriler",
+    "hideCategoriesTitle": "İstek kategorilerini gizle",
+    "hideCategoriesShowAll": "Tümünü göster",
+    "hideCategoriesResetDefaults": "Varsayılanları sıfırla",
+    "categoryEmbeddings": "Gömmeler",
+    "categoryRerank": "Yeniden Sırala",
+    "categorySearch": "Aramak",
+    "categoryImages": "Görseller",
+    "categoryVideos": "Videolar",
+    "categoryMusic": "Müzik",
+    "categoryChat": "Sohbet",
+    "categoryResponses": "Yanıtlar",
+    "categoryMessages": "Mesajlar",
+    "categoryCompletions": "Tamamlamalar",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Tümü",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Sertifika güvenilir değil",
     "investigatingNotice": "Bu ajan inceleniyor. Ana bilgisayarlar ve API yüzeyi hâlâ doğrulanıyor. Upstream API belgelendiğinde kurulum kullanılabilir olacaktır.",
     "modelMappingsLabel": "Model eşlemeleri",
+    "captureOnlyNotice": "Yalnızca yakalama: AgentBridge bu aracının isteklerini Traffic Inspector'da yukarıdaki ana bilgisayarlara kaydeder ve bunları değiştirmeden iletir. Model eşlemeleri geçerli değildir.",
     "sourceModel": "Kaynak model (ajan yerel)",
     "targetModel": "Hedef model (OmniRoute)",
     "noMappings": "Yapılandırılmış model eşlemesi yok. Modelleri otomatik algılamak için kurulum sihirbazını çalıştırın.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "Antigravity CLI giden isteklerini isteğe bağlı Go HTTP/1.1 sepeti aracılığıyla yönlendirin. Sepet başlangıçta mevcut olmalıdır. Sepet kullanılamadığında veya yeniden deneme güvenli olduğunda standart getirme kullanılır. Varsayılan olarak kapalıdır."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Önbellek Isıtma İsteklerini Etiketleyin",
+        "description": "Çıkışını 1 jeton (max_tokens, max_completion_tokens veya max_output_tokens) ile sınırlayan ve bir istemci oturumunu, istem-önbellek sıcak tekrar oynatma şeklinde adlandıran bir istek için çağrı günlüğünde istek türünü önbellek_warm olarak saklayın; böylece sıcak trafik, kullanıcı dönüşlerinden ayrı olarak anlatılabilir. Yalnızca günlük etiketi: yönlendirme, kota ve kullanım sayaçları değişmez. Varsayılan olarak kapalı: bu satırlar daha önce olduğu gibi boş bir istek türünü tutar."
       }
     },
     "envOnlyHint": "Dağıtım ortamından okuyun. Kontrol paneli bunu değiştiremez."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Bu listenin sunucudan ne sıklıkla yeniden alındığı.",
     "autoRefresh": "Otomatik yenileme",
     "loading": "Sohbetler yükleniyor...",
+    "noConversations": "Henüz çok turlu görüşme yok.",
+    "generating": "Oluşturuluyor…",
+    "turnsCount": "{count, plural, one {# dönüşü} other {# dönüşleri}}",
     "colConversation": "Sohbet",
     "colTurns": "Turlar",
     "colContinuation": "Devam",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Devre dışı bırak",
     "btnEnable": "Etkinleştir",
     "btnEdit": "Düzenle",
-    "btnDelete": "Sil"
+    "btnDelete": "Sil",
+    "fieldName": "İsim",
+    "fieldNamePlaceholder": "Üretim deposu",
+    "fieldType": "Hedef türü",
+    "keepStoredValue": "Saklanan değeri korumak için boş bırakın",
+    "fieldBatchSize": "Parti boyutu",
+    "fieldBatchSizeHint": "İmleç grubu başına satır sayısı",
+    "fieldMaxRows": "Çalıştırma başına maksimum satır",
+    "fieldMaxRowsHint": "Tek bir saatlik çalışmayı kapsıyor",
+    "fieldIncludeBodies": "İstemleri ve yanıtları dışa aktar",
+    "fieldIncludeBodiesNotice": "Her çağrının istemci ve sağlayıcı görünümleri de dahil olmak üzere, Günlükler ayrıntı bölmesinde gösterilen istek ve yanıt yüklerini gönderir. Kimlik bilgileri alanları düzenlendi. İsteme yapıştırılan anahtarlar geçerli değildir. Arama günlüğe kaydedildiğinde PII maskeleme (PII_RESPONSE_SANITIZATION, varsayılan olarak kapalı) açık olmadığı sürece, istem ve yanıtlardaki kişisel veriler maskesiz olarak gönderilir. Günlüğe kaydetmeyen bir API anahtarıyla yapılan çağrılar hiçbir yük depolamaz, dolayısıyla hiçbir yük taşımazlar.",
+    "fieldMaxBodyBytes": "Alan başına maksimum yük baytı",
+    "fieldMaxBodyBytesHint": "Daha uzun yükler kısaltılır, düşürülmez",
+    "fieldEnabled": "Saatlik dışa aktarmaya — dahil edilmesi etkinleştirildi",
+    "saveChanges": "Değişiklikleri kaydet",
+    "createDestination": "Hedef oluştur",
+    "editDialogTitle": "Dışa aktarma hedefini düzenle",
+    "addDialogTitle": "Dışa aktarma hedefi ekle"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI hesapları",

@@ -369,6 +369,8 @@
     "skipToContent": "Treci la conținut",
     "maintenanceServerIssues": "Serverul întâmpină probleme. Este posibil ca unele funcții să fie indisponibile.",
     "maintenanceServerUnreachable": "Serverul nu poate fi contactat. Se reconectează...",
+    "sessionEnded": "Sesiunea dvs. s-a încheiat. Copiați orice nu ați salvat, apoi conectați-vă din nou.",
+    "signInAgain": "Conectați-vă din nou",
     "accept": "Acceptați",
     "accountId": "ID contului",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Strictă",
     "queryPlaceholder": "Introduceți interogarea de căutare...",
     "providerAuto": "automat (cel mai ieftin)",
+    "comboOption": "Combo: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "știri",
     "optionAny": "oricând",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — flotă auto-găzduită de agenți de codare; un profil de autentificare îi îndreaptă pe toți către OmniRoute",
       "whycodes": "Agent CLI autonom WhyCodes cu URL de bază compatibil OpenAI",
       "mistral-vibe": "Mistral Vibe CLI și agent de codare vibe-acp — furnizor personalizat prin ~/.vibe/config.toml",
-      "zed": "Editorul de cod Zed — agent integrat printr-un furnizor compatibil cu OpenAI"
+      "zed": "Editorul de cod Zed — agent integrat printr-un furnizor compatibil cu OpenAI",
+      "atomcode": "Agent de codare a terminalului AtomCode cu un furnizor compatibil OpenAI în config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro necesită un cont Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Instala",
+            "desc": "npm instalează -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Baza URL"
+          },
+          "3": {
+            "title": "API Cheie"
+          },
+          "4": {
+            "title": "Selectați Model"
+          },
+          "5": {
+            "title": "Adăugați furnizorul",
+            "desc": "Adăugați blocul de mai jos la config.toml. Dacă fișierul are deja un cont omniroute, editați acea intrare: TOML nu permite același tabel de două ori."
+          },
+          "6": {
+            "title": "Faceți din acesta modelul implicit"
+          }
+        },
+        "notes": {
+          "0": "AtomCode citește ~/.atomcode/config.toml, sau $ATOMCODE_HOME/config.toml când acea variabilă este setată. Pentru un alt model, adăugați încă unul [modele.* ] tabel cu același cont. AtomCode presupune o fereastră de context de 128000 de jetoane; setați context_window în tabelul model atunci când al dvs. diferă."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Căutare model global (Combinație personalizată)",
     "builderGlobalSearchPlaceholder": "Caută modele în toate furnizorii (de exemplu, opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Adaugă tot",
+    "builderGlobalAddSelected": "Adăugați selectat ({count})",
+    "builderGlobalClearSelection": "Ștergeți selecția",
+    "builderGlobalHiddenSelections": "{count} selectat în afara acestor rezultate",
+    "builderGlobalSelectModel": "Selectați {model} din {provider}",
     "builderGlobalShortcuts": "Scurtături:",
     "builderGlobalNoResults": "Nu a fost găsit niciun model pentru \"{query}\".",
     "builderGlobalProviderLabel": "Furnizor:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Substituent pentru cookie-ul web Grok",
     "herokuBaseUrlHint": "Sugestie pentru URL-ul de bază Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Păstrați valoarea implicită pentru Firecrawl cloud sau introduceți URL serverului Firecrawl găzduit de dvs. Căutarea pe web refuză adresele locale și private, cu excepția cazului în care setările serverului le permit.",
     "hideEmail": "Ascunde adresa de e-mail",
     "imageProviders": "Furnizori de imagini",
     "videoProviders": "Generare video",
     "embeddingRerankProviders": "Încorporări și reclasificare",
     "imagesShortLabel": "Etichetă scurtă pentru imagini",
     "llmProviders": "Furnizori LLM",
-    "localProviderApiKeyOptionalHint": "Sugestie pentru cheia API opțională a furnizorului local",
-    "localProviderBaseUrlHint": "Sugestie pentru URL-ul de bază al furnizorului local",
+    "localServerApiKeyOptionalHint": "Opțional. Lăsați necompletat dacă serverul dvs. {provider} nu necesită o cheie API.",
+    "localServerBaseUrlHint": "URL al serverului dvs. {provider}. Implicit: {baseUrl}",
     "localProviders": "Furnizori locali",
     "maxConcurrentWholeNumberError": "Eroare: numărul maxim de solicitări simultane trebuie să fie un număr întreg",
     "m365TierLabel": "Nivel Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Fixați acest furnizor la un nivel de rutare în loc să lăsați OmniRoute să îl deducă din prețul modelului.",
     "museSparkWebCookieHint": "Indiciu privind cookie-ul web Muse Spark",
     "museSparkWebCookiePlaceholder": "Substituent pentru cookie-ul web Muse Spark",
+    "nativeJsonSchemaDescription": "Redirecționați response_format json_schema neschimbat în loc să îl deplasați la json_object.",
+    "nativeJsonSchemaLabel": "Suport nativ pentru schema JSON",
     "oauth": "OAuth",
     "openCliTools": "Deschide instrumentele CLI",
     "openSettings": "Deschide setările",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Detectează automat sarcinile în fundal (titluri, rezumate) și redirecționează către modele mai ieftine",
     "enableDegradation": "Activează degradarea sarcinilor în fundal",
     "enableDegradationHint": "Când este activat, sarcinile în fundal precum generarea de titluri și rezumate sunt redirecționate automat către modele mai ieftine",
+    "taskRoutingTitle": "Rutare în funcție de sarcini",
+    "taskRoutingDesc": "Direcționați fiecare solicitare către modelul pe care îl alegeți pentru tipul ei de sarcină",
+    "taskRoutingEnable": "Activați rutarea în funcție de sarcini",
+    "taskRoutingEnableHint": "Când este activat, modelul solicitat de un client este înlocuit cu modelul setat pentru tipul de sarcină al solicitării. Oprit implicit.",
+    "taskRoutingAnchorTitle": "Un model pe conversație",
+    "taskRoutingAnchorHint": "Decide de la primul prompt al conversației și păstrează acel model la fiecare pas, astfel încât memoria cache a promptului să rămână caldă. Recomandat pentru agenți de codificare precum Claude Code și Codex.",
+    "taskRoutingModelsTitle": "Model pe tip de sarcină",
+    "taskRoutingModelsHint": "Lăsați un tip de sarcină necompletat pentru a păstra modelul cerut de client.",
+    "taskRoutingKeepRequested": "Păstrați modelul solicitat",
+    "taskRoutingRestoreDefaults": "Restabiliți valorile implicite",
+    "taskRoutingTaskCoding": "Codificarea",
+    "taskRoutingTaskAnalysis": "Analiză",
+    "taskRoutingTaskSummarization": "Rezumate",
+    "taskRoutingTaskBackground": "Sarcini de fundal",
+    "taskRoutingTaskVision": "Imagini",
+    "taskRoutingTaskCreative": "Scriere creativă",
+    "taskRoutingTaskChat": "Chat general",
+    "taskRoutingComplexityTitle": "Trimiteți solicitări complexe către un model mai puternic",
+    "taskRoutingComplexityHint": "Punctează promptul de la 0 la 100 (primul prompt când este activat un model per conversație). Solicitările agenților la sau peste prag merg la modelul de mai jos; solicitările fără instrumente, sarcinile de fundal și imaginile nu fac niciodată.",
+    "taskRoutingComplexityModel": "Model mai puternic",
+    "taskRoutingComplexityThreshold": "Prag",
+    "taskRoutingComplexityModelRequired": "Alegeți un model mai puternic pentru a activa acest lucru.",
+    "taskRoutingStats": "Solicitări {detected} verificate, {routed} direcționat",
+    "taskRoutingLoadFailed": "Nu se pot încărca setările de rutare în funcție de sarcini.",
+    "taskRoutingSaveFailed": "Modificarea nu a putut fi salvată. Încearcă din nou.",
     "tasksDetected": "Sarcini detectate",
     "degradationMap": "Hartă de degradare a modelelor",
     "premiumModel": "Model premium",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Nu sunt configurate aliasuri cu potrivire exactă.",
     "wildcardRulesTitle": "Reguli wildcard",
     "noWildcardAliasesConfigured": "Nu sunt configurate aliasuri wildcard.",
+    "dbAliasesTitle": "DB Aliasuri",
+    "dbAliasesDesc": "Aliasuri stocate în spațiul de nume al bazei de date. Ei participă la rutare, chiar dacă niciun rând de setări nu le arată aici.",
+    "noDbAliasesConfigured": "Nu au fost stocate aliasuri DB.",
+    "dbAliasOrphaned": "orfan",
+    "dbAliasOrphanedTitle": "Furnizorul țintei nu mai există — cererile de potrivire eșuează cu 401.",
     "overview": "Prezentare generală",
     "unknownError": "Eroare necunoscută",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Omiteți o resetare de 5 ore atunci când fereastra săptămânală mai are mai puțin decât acest procent.",
     "bankedResetAutoApplyExpiringHoursLabel": "Fereastră de credit care expiră (ore)",
     "bankedResetAutoApplyExpiringHoursHint": "Un credit care expiră în aceste ore poate fi valorificat chiar și fără limită.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Fereastră de credit care expiră (minute)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Minute suplimentare adăugate orelor de mai sus: cu ore 0 și minute 10, se califică un credit care expiră în 10 minute sau mai puțin. Setați minutele înapoi la 0 pentru a continua să folosiți ore întregi.",
     "bankedResetAutoApplyExpiringUsedLabel": "Utilizarea minimă a creditului care expiră (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Pentru creditele care expiră, contul trebuie să fi utilizat cel puțin acest procent din fereastra cea mai aglomerată.",
     "bankedResetAutoApplyPoolTitle": "Piscină",
@@ -10580,6 +10650,7 @@
         "usa": "SUA",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Africa de Sud)",
+        "russian": "rusă",
         "full": "Complet"
       },
       "builtinTypes": "Tipuri încorporate",
@@ -10606,7 +10677,12 @@
         "za_id": "Numerele ID din Africa de Sud",
         "za_phone": "numere de telefon din Africa de Sud",
         "za_vat": "Numerele VAT din Africa de Sud",
-        "za_tax_ref": "Referințe fiscale din Africa de Sud"
+        "za_tax_ref": "Referințe fiscale din Africa de Sud",
+        "phone_ru": "numere de telefon rusești",
+        "passport_ru": "pașapoarte interne rusești",
+        "snils_ru": "numere SNILS rusești",
+        "inn_ru": "Taxa rusă INN IDs",
+        "vin": "Numere de identificare a vehiculelor (VIN)"
       },
       "customPatterns": "Modele personalizate",
       "customPatternsDesc": "Potrivirile sunt înlocuite cu [CUSTOM_REDACTED]. Până la {max} modele. Modelele cu risc de backtracking catastrofal sunt refuzate.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Text de exemplu pentru testarea modelului",
       "test": "Testează",
       "testMatches": "{count} potriviri",
+      "notMaskedInStream": "Într-un răspuns transmis în flux, o parte din acest eșantion ar ieși înainte ca modelul să se potrivească.",
       "testFailed": "Model refuzat: {message}",
       "add": "Adaugă model",
       "saved": "Salvat",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Sau redirecționați portul tabloului de bord prin SSH și reîncărcați OmniRoute prin tunel:",
     "googleLoopbackTunnelNote": "Înlocuiește {userPlaceholder} cu numele tău de utilizator SSH, menține terminalul deschis, apoi deschide {localUrl} și conectează-te din nou de acolo.",
     "googleLoopbackHeadlessAlt": "Pentru utilizarea complet headless fără niciun callback local, <a>configurează-ți propriile acreditive Google OAuth</a> plus un URL de bază public.",
+    "googlePublicCallbackNotice": "Google va redirecționa înapoi către {redirectUri}, care servește OmniRoute. Dacă browserul nu revine automat la acest dialog, copiați URL de apel invers din bara de adrese și inserați-l mai jos.",
     "remoteAccessInfo": "Acces de la distanță: deoarece accesați OmniRoute de la distanță, după autorizare veți vedea o pagină de eroare (localhost nu a fost găsită). Acest lucru este normal - doar copiați adresa URL completă din bara de adrese a browserului și lipiți-o mai jos.",
     "loopbackMismatchTitle": "Autentificarea nu se poate finaliza de la această adresă",
     "loopbackMismatchWhatHappened": "Ce se întâmplă",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "De la un capăt la altul",
     "throughputRate": "{value} tokeni/sec",
     "throughputMeasuredExplanation": "Post-first-token folosește timpul dintre prima și ultima citire a furnizorului care transportă ieșirea și exclude primul token. De la capăt la capăt folosește toate jetoanele de ieșire și durata completă a cererii. Livrarea tamponată poate umfla rata măsurată.",
-    "throughputExplanation": "Ambele rate folosesc valoarea mai mare dintre numărul de tokeni de ieșire și cel de raționament. Rata după primul token exclude un TTFT valid; în caz contrar, folosește durata completă. Rata de la un capăt la altul folosește întotdeauna durata completă. Un răspuns tamponat poate avea o rată de livrare în rafală ridicată fără o generare mai rapidă a modelului."
+    "throughputExplanation": "Ambele rate folosesc valoarea mai mare dintre numărul de tokeni de ieșire și cel de raționament. Rata după primul token exclude un TTFT valid; în caz contrar, folosește durata completă. Rata de la un capăt la altul folosește întotdeauna durata completă. Un răspuns tamponat poate avea o rată de livrare în rafală ridicată fără o generare mai rapidă a modelului.",
+    "hiddenRows": "{count} ascuns",
+    "hideInternal": "Ascundeți intern",
+    "hideInternalTooltip": "Ascundeți solicitările interne (model-sync, connection-test, model-test, combo-test)",
+    "hideEmbeddings": "Ascunde înglobările",
+    "hideEmbeddingsTooltip": "Ascunde solicitările de încorporare (/v1/embeddings)",
+    "hideCategories": "Categorii",
+    "hideCategoriesTitle": "Ascundeți categoriile de solicitări",
+    "hideCategoriesShowAll": "Arată tot",
+    "hideCategoriesResetDefaults": "Resetați valorile implicite",
+    "categoryEmbeddings": "Înglobări",
+    "categoryRerank": "Reclasează",
+    "categorySearch": "Căutare",
+    "categoryImages": "Imagini",
+    "categoryVideos": "Videoclipuri",
+    "categoryMusic": "Muzică",
+    "categoryChat": "Chat",
+    "categoryResponses": "Răspunsuri",
+    "categoryMessages": "Mesaje",
+    "categoryCompletions": "Completari",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Toate",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Certificat fără încredere",
     "investigatingNotice": "Acest agent este în curs de investigare. Hosturile și suprafața API sunt încă în curs de confirmare. Configurarea va fi disponibilă odată ce API-ul upstream va fi documentat.",
     "modelMappingsLabel": "Mapări de modele",
+    "captureOnlyNotice": "Numai captură: AgentBridge înregistrează cererile acestui agent către gazdele de mai sus în Traffic Inspector și le transmite neschimbate. Mapările modelului nu se aplică.",
     "sourceModel": "Model sursă (nativ agent)",
     "targetModel": "Model țintă (OmniRoute)",
     "noMappings": "Nicio mapare de modele configurată. Rulați asistentul de configurare pentru a detecta automat modelele.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravitație CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "Rutați solicitările de ieșire CLI Antigravity prin sidecarul opțional Go HTTP/1.1. Vehiculul secundar trebuie să fie disponibil la pornire. Preluarea standard este utilizată atunci când sidecar-ul nu este disponibil sau o reîncercare este sigură. Oprit implicit."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag Cache-Warm Requests",
+        "description": "Stocați tipul de cerere cache_warm în jurnalul de apeluri pentru o solicitare care limitează ieșirea la 1 token (max_tokens, max_completion_tokens sau max_output_tokens) și denumește o sesiune client, forma unei reluări calde prompt-cache, astfel încât traficul cald să poată fi separat de rândurile utilizatorului. Numai o etichetă de jurnal: contoarele de rutare, cotă și utilizare sunt neschimbate. Dezactivat în mod implicit: acele rânduri păstrează un tip de cerere gol, ca înainte."
       }
     },
     "envOnlyHint": "Citiți din mediul de implementare. Tabloul de bord nu îl poate schimba."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Frecvența la care această listă se reîncarcă de pe server.",
     "autoRefresh": "Reîmprospătare automată",
     "loading": "Se încarcă conversațiile...",
+    "noConversations": "Nu există încă conversații în mai multe rânduri.",
+    "generating": "Se generează…",
+    "turnsCount": "{count, plural, one {# turn} other {# se întoarce}}",
     "colConversation": "Conversație",
     "colTurns": "Ture",
     "colContinuation": "Continuare",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Dezactivează",
     "btnEnable": "Activează",
     "btnEdit": "Editează",
-    "btnDelete": "Șterge"
+    "btnDelete": "Șterge",
+    "fieldName": "Nume",
+    "fieldNamePlaceholder": "Depozit de productie",
+    "fieldType": "Tip de destinație",
+    "keepStoredValue": "Lăsați necompletat pentru a păstra valoarea stocată",
+    "fieldBatchSize": "Dimensiunea lotului",
+    "fieldBatchSizeHint": "Rânduri pe lot de cursor",
+    "fieldMaxRows": "Max rânduri pe run",
+    "fieldMaxRowsHint": "Limitează o singură rulare orară",
+    "fieldIncludeBodies": "Exportați solicitări și răspunsuri",
+    "fieldIncludeBodiesNotice": "Livrează sarcinile utile de solicitare și răspuns afișate în panoul de detalii Jurnal, inclusiv vizualizările clientului și furnizorului pentru fiecare apel. Câmpurile de acreditări sunt redactate. Cheile lipite într-un prompt nu sunt. Datele personale din solicitări și răspunsuri sunt livrate demascate, cu excepția cazului în care mascarea PII (PII_RESPONSE_SANITIZATION, dezactivată în mod implicit) a fost activată când apelul a fost înregistrat. Apelurile efectuate cu o cheie API fără jurnal nu stochează încărcături utile, deci nu transportă niciuna.",
+    "fieldMaxBodyBytes": "Sarcina utilă maximă de octeți per câmp",
+    "fieldMaxBodyBytesHint": "Sarcinile utile mai lungi sunt trunchiate, nu abandonate",
+    "fieldEnabled": "Activat include — în exportul orar",
+    "saveChanges": "Salvați modificările",
+    "createDestination": "Creați destinația",
+    "editDialogTitle": "Editați destinația de export",
+    "addDialogTitle": "Adăugați destinația de export"
   },
   "cliproxyHealth": {
     "cardTitle": "Conturi CLIProxyAPI",

@@ -369,6 +369,8 @@
     "skipToContent": "Lọ tààrà sí àkóónú",
     "maintenanceServerIssues": "Sáfà ń ní àwọn ìṣòro. Ó ṣeé ṣe kí àwọn ẹ̀ya kan má ṣiṣẹ́.",
     "maintenanceServerUnreachable": "A kò lè dé ọ̀dọ̀ sáfà. A ń tún sopọ̀...",
+    "sessionEnded": "Apejọ rẹ ti pari. Daakọ ohunkohun ti o ko ti fipamọ, lẹhinna wọle lẹẹkansi.",
+    "signInAgain": "Wọle lẹẹkansi",
     "accept": "Gbà",
     "accountId": "ID Àkọọ́lẹ̀",
     "alias": "Orúkọ ìnagijẹ",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Tó Le",
     "queryPlaceholder": "Tẹ ọ̀rọ̀ ìṣàwárí síbí...",
     "providerAuto": "àdáṣe (tó din owó jù)",
+    "comboOption": "Konbo: {name}",
     "searchTypeWeb": "wẹ́ẹ̀bù",
     "searchTypeNews": "ìròyìn",
     "optionAny": "èyíkéyìí",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — agbo àwọn aṣojú kíkó kóòdù tí o ń gbàlejò fúnra rẹ; prófáìlì ìfàṣẹsí kan ń darí gbogbo wọn sí OmniRoute",
       "whycodes": "Aṣojú CLI adáṣe WhyCodes pẹ̀lú base URL tó bá OpenAI mu",
       "mistral-vibe": "Mistral Vibe CLI & oluranlowo ifaminsi vibe-acp — olupese aṣa nipasẹ ~/.vibe/config.toml",
-      "zed": "Olùṣàtúnṣe kóòdù Zed — aṣojú tí a kọ́ sínú rẹ̀ nípasẹ̀ olùpèsè tí ó bá OpenAI mu"
+      "zed": "Olùṣàtúnṣe kóòdù Zed — aṣojú tí a kọ́ sínú rẹ̀ nípasẹ̀ olùpèsè tí ó bá OpenAI mu",
+      "atomcode": "aṣoju ifaminsi ebute AtomCode pẹlu olupese ibaramu OpenAI ni config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro nílò àkọọ́lẹ̀ Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Fi sori ẹrọ",
+            "desc": "npm fi sori ẹrọ -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Ipilẹ URL"
+          },
+          "3": {
+            "title": "API Key"
+          },
+          "4": {
+            "title": "Yan Awoṣe"
+          },
+          "5": {
+            "title": "Fi olupese sii",
+            "desc": "Fi ohun amorindun ni isalẹ si config.toml. Ti faili naa ba ti ni akọọlẹ omniroute tẹlẹ, ṣatunkọ titẹ sii dipo: TOML ko gba tabili kanna laaye lẹẹmeji."
+          },
+          "6": {
+            "title": "Ṣe o jẹ awoṣe aiyipada"
+          }
+        },
+        "notes": {
+          "0": "AtomCode ka ~/ .atomcode/config.toml, tabi $ATOMCODE_HOME/config.toml nigbati a ṣeto oniyipada naa. Fun awoṣe miiran, ṣafikun ọkan diẹ sii [awọn awoṣe.* ] tabili pẹlu kanna iroyin. AtomCode dawọle a 128000-àmi o tọ window; ṣeto context_window ninu tabili awoṣe nigbati tirẹ yatọ."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Ìṣàwárí módẹ́lì àgbáyé (Àpapọ̀ àdáni)",
     "builderGlobalSearchPlaceholder": "Ṣàwárí àwọn módẹ́lì káàkiri gbogbo àwọn olùpèsè (f.à. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Ṣàfikún gbogbo rẹ̀",
+    "builderGlobalAddSelected": "Ṣafikun ti a ti yan ({count})",
+    "builderGlobalClearSelection": "Ko yiyan",
+    "builderGlobalHiddenSelections": "{count} ti yan ni ita awọn abajade wọnyi",
+    "builderGlobalSelectModel": "Yan {model} lati {provider}",
     "builderGlobalShortcuts": "Àwọn ọ̀nà abuja:",
     "builderGlobalNoResults": "A kò rí módẹ́lì kankan fún \"{query}\".",
     "builderGlobalProviderLabel": "Olùpèsè:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Àyè àpẹẹrẹ Kúkì Wẹ́ẹ̀bù Grok",
     "herokuBaseUrlHint": "Ìtọ́kasí URL Ìpìlẹ̀ Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Jeki aiyipada fun awọsanma Firecrawl, tabi tẹ URL ti olupin Firecrawl ti ara rẹ ti gbalejo. Wiwa wẹẹbu kọ awọn adirẹsi agbegbe ati ikọkọ ayafi ti eto olupin gba wọn laaye.",
     "hideEmail": "Fi Í-meèlì Pamọ́",
     "imageProviders": "Àwọn Olùpèsè Àwòrán",
     "videoProviders": "Ṣíṣe Fídíò",
     "embeddingRerankProviders": "Àwọn Ìfibọ̀ àti Àtúntò Ìpele",
     "imagesShortLabel": "Àmì Kúkúrú Àwọn Àwòrán",
     "llmProviders": "Àwọn Olùpèsè LLM",
-    "localProviderApiKeyOptionalHint": "Ìtọ́kasí Kọ́kọ́rọ́ API Olùpèsè Agbègbè Tí Kò Pọn Dandan",
-    "localProviderBaseUrlHint": "Ìtọ́kasí URL Ìpìlẹ̀ Olùpèsè Agbègbè",
+    "localServerApiKeyOptionalHint": "iyan. Fi silẹ ni ofifo ti olupin {provider} rẹ ko ba nilo bọtini API kan.",
+    "localServerBaseUrlHint": "URL ti olupin {provider} rẹ. Aiyipada: {baseUrl}",
     "localProviders": "Àwọn Olùpèsè Agbègbè",
     "maxConcurrentWholeNumberError": "Àṣìṣe Nọ́ńbà Odidi fún Iye Ìṣiṣẹ́ Lẹ́ẹ̀kan Náà Tó Pọ̀ Jù",
     "m365TierLabel": "Ìpele Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Sọ olùpèsè yìí mọ́ ìpele ìdarí ipa-ọ̀nà kan dípò jíjẹ́ kí OmniRoute pinnu rẹ̀ láti inú ìdíyelé awoṣe.",
     "museSparkWebCookieHint": "Ìtọ́kasí Kúkì Wẹ́ẹ̀bù Muse Spark",
     "museSparkWebCookiePlaceholder": "Àyè àpẹẹrẹ Kúkì Wẹ́ẹ̀bù Muse Spark",
+    "nativeJsonSchemaDescription": "Siwaju respond_format json_schema ko yipada dipo ti idinku rẹ si json_object.",
+    "nativeJsonSchemaLabel": "Atilẹyin eto JSON abinibi",
     "oauth": "OAuth",
     "openCliTools": "Ṣí Àwọn Irinṣẹ́ CLI",
     "openSettings": "Ṣí Àwọn Ètò",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Ṣàwárí àwọn iṣẹ́ abẹ́lẹ̀ fúnra rẹ̀ (àwọn àkọlé, àwọn àkótán), kí o sì darí wọn sí àwọn àwòṣe tí kò náwó púpọ̀",
     "enableDegradation": "Mú Ìdínkù Iṣẹ́ Abẹ́lẹ̀ ṣiṣẹ́",
     "enableDegradationHint": "Nígbà tí ó bá ṣiṣẹ́, àwọn iṣẹ́ abẹ́lẹ̀ bí ìṣẹ̀dá àkọlé àti ṣíṣe àkótán ni a máa darí sí àwọn àwòṣe tí kò gbówó púpọ̀ láìfọwọ́ṣe",
+    "taskRoutingTitle": "Iṣẹ-Ṣiṣe afisona",
+    "taskRoutingDesc": "Yi ibeere kọọkan lọ si awoṣe ti o yan fun iru iṣẹ-ṣiṣe rẹ",
+    "taskRoutingEnable": "Jeki Ipa ọna-Ṣiṣe-ṣiṣe",
+    "taskRoutingEnableHint": "Lakoko ti o wa, awoṣe ti alabara beere fun ni rọpo nipasẹ awoṣe ti a ṣeto fun iru iṣẹ ṣiṣe ti ibeere naa. Paa nipa aiyipada.",
+    "taskRoutingAnchorTitle": "Ọkan awoṣe fun ibaraẹnisọrọ",
+    "taskRoutingAnchorHint": "Ṣe ipinnu lati itọsi akọkọ ibaraẹnisọrọ ki o tọju awoṣe yẹn ni gbogbo awọn titan, nitorinaa kaṣe iyara naa wa gbona. Iṣeduro fun awọn aṣoju ifaminsi gẹgẹbi koodu Claude ati Codex.",
+    "taskRoutingModelsTitle": "Awoṣe fun iru iṣẹ-ṣiṣe",
+    "taskRoutingModelsHint": "Fi iru iṣẹ-ṣiṣe silẹ ni ofo lati tọju awoṣe ti alabara beere fun.",
+    "taskRoutingKeepRequested": "Jeki awoṣe ti a beere",
+    "taskRoutingRestoreDefaults": "Mu awọn aiyipada pada",
+    "taskRoutingTaskCoding": "Ifaminsi",
+    "taskRoutingTaskAnalysis": "Onínọmbà",
+    "taskRoutingTaskSummarization": "Awọn akojọpọ",
+    "taskRoutingTaskBackground": "Awọn iṣẹ abẹlẹ",
+    "taskRoutingTaskVision": "Awọn aworan",
+    "taskRoutingTaskCreative": "Creative kikọ",
+    "taskRoutingTaskChat": "Iwiregbe gbogbogbo",
+    "taskRoutingComplexityTitle": "Fi idiju ranṣẹ si awoṣe ti o lagbara sii",
+    "taskRoutingComplexityHint": "Ṣe iṣiro itọka lati 0 si 100 (ibẹrẹ akọkọ nigbati awoṣe kan fun ibaraẹnisọrọ ba wa ni titan). Awọn ibeere aṣoju ni tabi loke ala lọ si awoṣe ni isalẹ; awọn ibeere laisi awọn irinṣẹ, awọn iṣẹ abẹlẹ ati awọn aworan ko ṣe rara.",
+    "taskRoutingComplexityModel": "Ni okun awoṣe",
+    "taskRoutingComplexityThreshold": "Ipele",
+    "taskRoutingComplexityModelRequired": "Yan awoṣe to lagbara lati tan eyi.",
+    "taskRoutingStats": "{detected} ibeere ẹnikeji, {routed} routed",
+    "taskRoutingLoadFailed": "Ko le ṣe fifuye awọn eto ipa-iṣẹ-Ṣiṣe.",
+    "taskRoutingSaveFailed": "Ayipada ko le wa ni fipamọ. Gbiyanju lẹẹkansi.",
     "tasksDetected": "Àwọn iṣẹ́ tí a ṣàwárí",
     "degradationMap": "Máàpù Ìdínkù Àwòṣe",
     "premiumModel": "Àwòṣe onípele-gíga",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Kò sí àwọn orúkọ-àpèjẹ ìbámu-gangan tí a ti ṣètò.",
     "wildcardRulesTitle": "Àwọn Òfin Àmì-Àpapọ̀",
     "noWildcardAliasesConfigured": "Kò sí àwọn orúkọ-àpèjẹ àmì-àpapọ̀ tí a ti ṣètò.",
+    "dbAliasesTitle": "DB Aliases",
+    "dbAliasesDesc": "Awọn inagijẹ ti a fipamọ sinu aaye orukọ data data. Wọn kopa ninu ipa-ọna botilẹjẹpe ko si laini eto ti o fihan wọn nibi.",
+    "noDbAliasesConfigured": "Ko si awọn inagijẹ DB ti o fipamọ.",
+    "dbAliasOrphaned": "orukan",
+    "dbAliasOrphanedTitle": "Olupese ibi-afẹde naa ko si awọn ibeere ibaramu — mọ pẹlu 401.",
     "overview": "Àkótán",
     "unknownError": "Àṣìṣe Àìmọ̀",
     "pricingSourceLiteLLM": "LiteLLM (Àwùjọ)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Rekọja atunto wakati 5 nigbati window ọsẹ ba kere ju ipin ogorun yii lọ.",
     "bankedResetAutoApplyExpiringHoursLabel": "Ferese kirẹditi ti pari (wakati)",
     "bankedResetAutoApplyExpiringHoursHint": "Kirẹditi ti o pari laarin awọn wakati pupọ yii le jẹ irapada paapaa laisi odi opin.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Ferese kirẹditi ti pari (iṣẹju)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Awọn iṣẹju afikun ti a ṣafikun si awọn wakati loke: pẹlu awọn wakati 0 ati iṣẹju 10, kirẹditi kan ti o pari ni iṣẹju mẹwa 10 tabi kere si yẹ. Ṣeto awọn iṣẹju pada si 0 lati tọju lilo awọn wakati gbogbo.",
     "bankedResetAutoApplyExpiringUsedLabel": "Ipari lilo kirẹditi to kere julọ (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Fun awọn kirẹditi ipari, akọọlẹ naa gbọdọ ti lo o kere ju ipin ogorun yii ti window ti o ṣiṣẹ julọ.",
     "bankedResetAutoApplyPoolTitle": "Adágún omi",
@@ -10580,6 +10650,7 @@
         "usa": "Amẹ́ríkà",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Súúsù Áfíríkà)",
+        "russian": "Russian",
         "full": "Kíkún"
       },
       "builtinTypes": "Àwọn irú tí a kọ́ sínú",
@@ -10606,7 +10677,12 @@
         "za_id": "South African ID awọn nọmba",
         "za_phone": "Awọn nọmba foonu South Africa",
         "za_vat": "South African VAT awọn nọmba",
-        "za_tax_ref": "South African-ori to jo"
+        "za_tax_ref": "South African-ori to jo",
+        "phone_ru": "Awọn nọmba foonu Russian",
+        "passport_ru": "Russian ti abẹnu iwe irinna",
+        "snils_ru": "Russian SNILS awọn nọmba",
+        "inn_ru": "Russian INN ori IDs",
+        "vin": "Awọn nọmba Idanimọ ọkọ (VIN)"
       },
       "customPatterns": "Àwọn àpẹẹrẹ àdáni",
       "customPatternsDesc": "A ó fi [CUSTOM_REDACTED] rọ́pò àwọn tí ó bá mu. Títí dé àpẹẹrẹ {max}. A ó kọ àwọn àpẹẹrẹ tí ó ní ewu ìpadàsẹ́yìn burúkú.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Ọ̀rọ̀ àpẹẹrẹ láti dán àpẹẹrẹ wò",
       "test": "Dán wò",
       "testMatches": "Àwọn tí ó mu: {count}",
+      "notMaskedInStream": "Ni idahun ṣiṣan, apakan ti ayẹwo yii yoo jade ṣaaju ki apẹrẹ naa baamu.",
       "testFailed": "A kọ àpẹẹrẹ náà: {message}",
       "add": "Ṣàfikún àpẹẹrẹ",
       "saved": "Ti fipamọ́",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Tàbí, darí port dashboard náà nípasẹ̀ SSH, kí o sì tún OmniRoute ṣí nípasẹ̀ tunnel náà:",
     "googleLoopbackTunnelNote": "Fi orúkọ oníṣe SSH rẹ rọ́pò {userPlaceholder}, jẹ́ kí terminal náà ṣí sílẹ̀, lẹ́yìn náà ṣí {localUrl}, kí o sì tún sopọ̀ láti ibẹ̀.",
     "googleLoopbackHeadlessAlt": "Fún lílò headless pátápátá láìsí ìpèpadà agbègbè rárá, <a>ṣètò àwọn ẹ̀rí Google OAuth tirẹ</a> pẹ̀lú URL ìpìlẹ̀ gbangba kan.",
+    "googlePublicCallbackNotice": "Google yoo darí pada si {redirectUri}, eyi ti OmniRoute sìn. Ti ẹrọ aṣawakiri ko ba pada si ajọsọsọ yii laifọwọyi, daakọ ipe pada URL lati ọpa adirẹsi ki o si lẹẹmọ si isalẹ.",
     "remoteAccessInfo": "Ìwọlé láti ọ̀nà jíjìn: Nítorí pé o ń wọ OmniRoute láti ọ̀nà jíjìn, lẹ́yìn ìfúniláṣẹ, ìwọ yóò rí ojú ìṣàṣìṣe kan (a kò rí localhost). Èyí jẹ́ ohun tó wọ́pọ̀ — kan ṣe àdàkọ gbogbo URL láti ọ̀pá àdírẹ́sì aṣàwákiri rẹ, kí o sì lẹ̀ ẹ́ sí ìsàlẹ̀.",
     "loopbackMismatchTitle": "Wíwọlé kò lè parí láti àdírẹ́sì yìí",
     "loopbackMismatchWhatHappened": "Ohun tó ń ṣẹlẹ̀",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Láti ìbẹ̀rẹ̀ dé ìparí",
     "throughputRate": "{value} tọ́kẹ̀nì/sẹ́kọ̀ndì",
     "throughputMeasuredExplanation": "Post-akọkọ-àmi nlo awọn akoko laarin awọn akọkọ ati ki o kẹhin olupese Say gbejade ati ki o ifesi akọkọ àmi. Ipari-si-opin nlo gbogbo awọn ami itẹjade ati iye akoko ibeere ni kikun. Ifijiṣẹ buffered le fa iwọnwọnwọn sii.",
-    "throughputExplanation": "Àwọn ìwọ̀n méjèèjì ń lo èyí tó tóbi jù nínú iye tọ́kẹ̀nì ìjáde àti ìrònú. Lẹ́yìn àkọ́kọ́ tọ́kẹ̀nì kò ní TTFT tó wúlò; bí bẹ́ẹ̀ kọ́, ó ń lo gbogbo àkókò. Láti ìbẹ̀rẹ̀ dé ìparí ń lo gbogbo àkókò nígbà gbogbo. Ìdáhùn tí a kó jọ lè ní ìwọ̀n ìfijíṣẹ́ gíga láìsí ìpilẹ̀ṣẹ̀ àwòkọ́ tó yára jù."
+    "throughputExplanation": "Àwọn ìwọ̀n méjèèjì ń lo èyí tó tóbi jù nínú iye tọ́kẹ̀nì ìjáde àti ìrònú. Lẹ́yìn àkọ́kọ́ tọ́kẹ̀nì kò ní TTFT tó wúlò; bí bẹ́ẹ̀ kọ́, ó ń lo gbogbo àkókò. Láti ìbẹ̀rẹ̀ dé ìparí ń lo gbogbo àkókò nígbà gbogbo. Ìdáhùn tí a kó jọ lè ní ìwọ̀n ìfijíṣẹ́ gíga láìsí ìpilẹ̀ṣẹ̀ àwòkọ́ tó yára jù.",
+    "hiddenRows": "{count} farasin",
+    "hideInternal": "Tọju ti abẹnu",
+    "hideInternalTooltip": "Tọju awọn ibeere inu (awoṣe-amuṣiṣẹpọ, idanwo-isopọ, idanwo-awoṣe, idanwo konbo)",
+    "hideEmbeddings": "Tọju awọn ifibọ",
+    "hideEmbeddingsTooltip": "Tọju awọn ibeere ifibọ (/v1/embeddings)",
+    "hideCategories": "Awọn ẹka",
+    "hideCategoriesTitle": "Tọju awọn ẹka ibeere",
+    "hideCategoriesShowAll": "Ṣe afihan gbogbo rẹ",
+    "hideCategoriesResetDefaults": "Tun awọn aiyipada pada",
+    "categoryEmbeddings": "Awọn ifibọ",
+    "categoryRerank": "Rerank",
+    "categorySearch": "Wa",
+    "categoryImages": "Awọn aworan",
+    "categoryVideos": "Awọn fidio",
+    "categoryMusic": "Orin",
+    "categoryChat": "Wiregbe",
+    "categoryResponses": "Awọn idahun",
+    "categoryMessages": "Awọn ifiranṣẹ",
+    "categoryCompletions": "Awọn ipari",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Gbogbo rẹ̀",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "A kò fọkàn tán ìjẹ́rìí náà",
     "investigatingNotice": "Aṣojú yìí wà lábẹ́ ìwádìí. A ṣì ń fìdí àwọn host àti API surface rẹ̀ múlẹ̀. Ìṣètò yóò wà ní kété tí a bá ti ṣàkọsílẹ̀ upstream API náà.",
     "modelMappingsLabel": "Àwọn ìbámu awoṣe",
+    "captureOnlyNotice": "Yaworan nikan: AgentBridge ṣe igbasilẹ awọn ibeere aṣoju yii si awọn ọmọ-ogun ti o wa loke ni Oluyewo Ijabọ ati siwaju wọn ko yipada. Awọn aworan aworan awoṣe ko lo.",
     "sourceModel": "Awoṣe orísun (ti aṣojú fúnra rẹ̀)",
     "targetModel": "Awoṣe ìfojúsùn (OmniRoute)",
     "noMappings": "Kò sí ìbámu awoṣe tí a ṣètò. Lo olùrànlọ́wọ́ ìṣètò láti ṣàwárí àwọn awoṣe láìfọwọ́ṣe.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Lọ crypto/tls HTTP/1.1 Transport",
         "description": "Ipa ọna Antigravity CLI awọn ibeere ti o njade lo nipasẹ iyan Go HTTP/1.1 sidecar. Ọkọ ayọkẹlẹ ẹgbẹ gbọdọ wa ni ibẹrẹ. Imujade boṣewa jẹ lilo nigbati ọkọ ẹgbẹ ko si tabi tun gbiyanju jẹ ailewu. Paa nipa aiyipada."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag Kaṣe-Awọn ibeere Gbona",
+        "description": "Itaja ìbéèrè iru cache_warm ninu awọn ipe log fun a ìbéèrè awọn oniwe-o wu ni 1 àmi (max_tokens, max_completion_tokens tabi max_output_tokens) ati awọn orukọ a ni ose igba, awọn apẹrẹ ti a tọ-kaṣe gbona tun, ki gbona ijabọ le so fun yato si lati olumulo yipada. Aami log nikan: ipa ọna, ipin ati awọn iṣiro lilo ko yipada. Paa nipasẹ aiyipada: awọn ori ila wọnyẹn tọju iru ibeere ṣofo, bi tẹlẹ."
       }
     },
     "envOnlyHint": "Ka lati agbegbe imuṣiṣẹ. Dasibodu ko le yi pada."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Báwo ni kókó yìí ṣe ń tún ṣàgbéjáde láti ọ̀wọ́ síséré fúnra rẹ̀.",
     "autoRefresh": "Ìdáhùn àfoṣoṣu",
     "loading": "Ìṣàpẹẹrẹ àwọn ìwádìí...",
+    "noConversations": "Ko si awọn ibaraẹnisọrọ olona-pada sibẹsibẹ.",
+    "generating": "Ṣiṣẹda…",
+    "turnsCount": "{count, plural, one {# yipada} other {# yipada}}",
     "colConversation": "Ìwádìí",
     "colTurns": "Ìgbésí",
     "colContinuation": "Títoro",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Àfikún",
     "btnEnable": "Mú ṣiṣẹ",
     "btnEdit": "Ṣàyẹ̀wò",
-    "btnDelete": "Pa ṣi"
+    "btnDelete": "Pa ṣi",
+    "fieldName": "Oruko",
+    "fieldNamePlaceholder": "Ibi ipamọ iṣelọpọ",
+    "fieldType": "Nlo iru",
+    "keepStoredValue": "Fi òfo silẹ lati tọju iye ti o fipamọ",
+    "fieldBatchSize": "Iwọn ipele",
+    "fieldBatchSizeHint": "Awọn ori ila fun ipele kọsọ",
+    "fieldMaxRows": "Awọn ori ila ti o pọju fun ṣiṣe",
+    "fieldMaxRowsHint": "Fila kan nikan wakati run",
+    "fieldIncludeBodies": "Gbejade awọn ibeere ati awọn idahun",
+    "fieldIncludeBodiesNotice": "Firanṣẹ ibeere ati awọn fifuye isanwo idahun ti o han ninu iwe alaye Awọn log, pẹlu alabara ati awọn iwo olupese ti ipe kọọkan. Awọn aaye iwe-ẹri ti tunṣe. Awọn bọtini ti a fi si inu itọsi kii ṣe. Awọn data ti ara ẹni ninu awọn itọsi ati awọn idahun awọn ọkọ oju omi ti ko boju-boju ayafi ti PII masking (PII_RESPONSE_SANITIZATION, pipa nipasẹ aiyipada) wa ni titan nigbati ipe naa ti wọle. Awọn ipe ti a ṣe pẹlu ile-itaja bọtini API no-log ko si awọn ẹru isanwo, nitorina wọn ko gbe kankan.",
+    "fieldMaxBodyBytes": "Awọn baiti sisanwo ti o pọju fun aaye",
+    "fieldMaxBodyBytesHint": "Awọn ẹru isanwo ti o gun ju ti ge, kii ṣe silẹ",
+    "fieldEnabled": "Ti ṣiṣẹ — pẹlu ninu okeere wakati",
+    "saveChanges": "Fi awọn ayipada pamọ",
+    "createDestination": "Ṣẹda ibi-afẹde",
+    "editDialogTitle": "Ṣatunkọ ibi-okeere",
+    "addDialogTitle": "Fi okeere nlo"
   },
   "cliproxyHealth": {
     "cardTitle": "Àwọn akáǹtí CLIProxyAPI",

@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Limit pozitif bir tam sayı olmalıdır.",
     "starHint": "★ OmniRoute ücretsizdir. Yardımcı olduysa, bir yıldız başkalarının onu bulmasına yardımcı olur: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} yalnızca bu makinede çalışır, ancak hedef {server}. Hiçbir şey değişmedi.",
+    "useThere": "  Bu sunucu için şunu çalıştırın: omniroute {alternative}",
+    "runOnThatMachine": "  Bu sunucu için, o makinede çalıştırın.",
+    "runHere": "  Bu makine için şunu kullanın: --base-url {url}",
+    "actsHere": "omniroute {command} {server} değil bu makineye etki eder.",
+    "needsValue": "--base-url ve --context bir değere ihtiyacı vardır. Hiçbir şey değişmedi."
+  },
   "setup": {
     "title": "OmniRoute Kurulumu",
+    "database": "Veritabanı: {path}",
+    "askPassword": "Şimdi bir yönetici şifresi ayarlansın mı?",
     "passwordPrompt": "Yönetici parolası",
+    "confirmPassword": "Şifreyi onayla",
+    "passwordMismatch": "Şifreler eşleşmiyor.",
+    "passwordTooShort": "Şifre en az 8 karakter olmalıdır.",
+    "passwordSkipped": "Şifre kurulumu atlandı. Kontrol paneline giriş devre dışı kalır.",
+    "askProvider": "İlk sağlayıcınız şimdi eklensin mi?",
+    "chooseProvider": "Bir sağlayıcı seçin:",
+    "provider": "sağlayıcı",
+    "providerApiKey": "{name} API anahtarı",
+    "providerApiKeyRequired": "Sağlayıcı API anahtarı gerekli. --api-key veya OMNIROUTE_API_KEY iletin.",
     "providerPrompt": "Varsayılan sağlayıcı (atlamak için boş bırakın)",
     "done": "Kurulum tamamlandı",
     "passwordSet": "Yönetici parolası yapılandırıldı",
@@ -27,8 +46,10 @@
     "testPassed": "Sağlayıcı testi başarılı",
     "testFailed": "Sağlayıcı testi başarısız: {error}",
     "loginEnabled": "Oturum açma: etkin (parola güncellendi)",
+    "loginUnchanged": "Giriş: etkin",
     "loginDisabled": "Oturum açma: devre dışı",
     "providerInfo": "Sağlayıcı: {info}",
+    "providerSkipped": "Sağlayıcı: atlandı",
     "opencode": "OpenCode için paketle birlikte gelen @omniroute/opencode-plugin eklentisini yükleyip yapılandırın"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Maliyet bütçelerini yönet",
+      "unknownKey": "API anahtarının adı veya ID \"{scope}\" yoktur. Her bütçe bir API anahtarına aittir.",
+      "ambiguousKey": "Birkaç API anahtarı \"{scope}\" olarak adlandırılır. Şu IDs birini kullanın: {ids}",
       "set": {
-        "scope": "Bütçe kapsamı (varsayılan: global)",
-        "period": "Bütçe dönemi: daily|weekly|monthly (varsayılan: monthly)"
+        "key": "Sınırlanacak API anahtarının adı veya ID",
+        "period": "Bütçe dönemi: daily|weekly|monthly (varsayılan: monthly)",
+        "invalidAmount": "Geçersiz tutar: {amount}. Sınırları kaldırmak için 0'ın üzerinde bir sayı veya \"kullanım bütçesi sıfırlama <key>\" kullanın.",
+        "limitEnded": "Uyarı: \"{name}\" üzerindeki ${limit} {period} sınırı artık geçerli değil. Günlük limitten geldi. Tekrar ayarlamak için şunu çalıştırın: çok yönlü kullanım bütçesi seti {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "\"{name}\"nın tüm bütçe limitleri kaldırılsın mı? Uyarı eşiği ve sıfırlama süresi de kaybolur."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Günlükleri API anahtarına göre filtrele"
     },
     "utilization": {
-      "description": "API anahtarı kullanım metriklerini göster",
-      "api_key": "API anahtarına göre filtrele"
+      "description": "API anahtarı kullanım metriklerini göster"
     },
     "history": {
       "description": "İstek geçmişini göster",
@@ -295,7 +322,6 @@
     "confirmRestore": "Mevcut verilerin üzerine {ts} tarihli yedek yazılsın mı?",
     "createDescription": "OmniRoute verilerinin yedeğini oluştur",
     "nameOpt": "Özel yedek adı",
-    "cloudOpt": "Yedeği bulut depolama alanına yükle",
     "encryptOpt": "Yedeği AES-256-GCM ile şifrele",
     "keyFileOpt": "Şifreleme parolasını içeren dosyanın yolu",
     "excludeOpt": "Desenle eşleşen dosyaları hariç tut (tekrarlanabilir)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Şifreleme parolası:",
     "noPassphrase": "Şifrelenmiş yedek için parola gereklidir.",
     "restoreDecryptFailed": "Yedek {name} çözülemedi (yanlış parola veya hasarlı dosya); hiçbir şey değişmedi.",
-    "cloudFailed": "Uyarı: Buluta yükleme başarısız oldu. Yerel yedek kaydedildi.",
-    "cloudUploaded": "Bulut yedeği yüklendi: {url}",
+    "cloudRefused": "--cloud çalışmıyor ve artık reddediliyor. Hiçbir şey yapılmadı. Bu olmadan yedekleme bu makinede tutulur.",
     "auto": {
       "title": "Yedekleme Zamanlaması",
       "enableDescription": "Zamanlanmış otomatik yedeklemeleri etkinleştir",
@@ -357,6 +382,15 @@
     "noProviders": "Yapılandırılmış sağlayıcı yok. Şununla bir tane ekleyin: omniroute keys add"
   },
   "update": {
+    "description": "OmniRoute güncellemelerini kontrol edin veya uygulayın",
+    "title": "OmniRoute Güncellemesi",
+    "current": "Güncel sürüm: {version}",
+    "latest": "En son sürüm: {version}",
+    "currentUnknown": "Geçerli sürüm belirlenemedi",
+    "latestUnknown": "En son sürüm kontrol edilemedi. Npm mevcut mu?",
+    "applyHint": "Otomatik olarak yüklemek için `omniroute update --apply` çalıştırın.",
+    "confirm": "{latest} güncellemesine devam edilsin mi?",
+    "backupFailed": "Yedekleme oluşturulamadı. Güncelleme iptal ediliyor.",
     "checking": "Güncellemeler kontrol ediliyor...",
     "upToDate": "Zaten güncel ({version}).",
     "available": "Güncelleme mevcut: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Gösterilecek günlük satırı sayısı",
     "typeRequired": "Tünel türü gereklidir.",
     "noLogs": "Kullanılabilir günlük yok.",
-    "notAvailable": "Tünel bilgisi kullanılamıyor.",
-    "noTunnels": "Etkin tünel yok.",
+    "approveFirst": "Tailscale'in öncelikle onayınıza ihtiyacı var. {url} açın ve tekrar deneyin.",
+    "notOpened": "Tünel açılmadı.",
+    "stillOpen": "Tünel hâlâ açık.",
     "infoTitle": "Tünel bilgisi: {type}",
     "rotated": "Tünel URL'si yenilendi: {url}",
     "confirmRotate": "{type} tüneli yenilensin mi? (yeni bir URL oluşturulacak)"
@@ -583,8 +618,7 @@
       "description": "Yüklü becerileri listele",
       "type": "Türe göre filtrele (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Yalnızca etkin becerileri göster",
-      "disabled": "Yalnızca devre dışı becerileri göster",
-      "api_key": "API anahtarına göre filtrele"
+      "disabled": "Yalnızca devre dışı becerileri göster"
     },
     "get": {
       "description": "Kimliğe göre bir becerinin ayrıntılarını al"
@@ -1027,16 +1061,13 @@
       "provider": "Sağlayıcı adı",
       "baseUrl": "Düğümün temel URL'si",
       "name": "Düğüm adı",
-      "weight": "Yük dengeleme ağırlığı",
-      "region": "Bölge etiketi",
+      "type": "Düğümün hangi API konuştuğu",
+      "apiType": "Düğümün hizmet verdiği OpenAI API (sohbet, yanıtlar, yerleştirmeler, ...)",
       "authHeader": "Özel kimlik doğrulama başlığı (key=value)"
     },
     "update": {
       "baseUrl": "Yeni temel URL",
-      "name": "Yeni ad",
-      "weight": "Yeni ağırlık",
-      "region": "Yeni bölge",
-      "enabled": "Etkinleştir veya devre dışı bırak (true|false)"
+      "name": "Yeni ad"
     },
     "remove": {
       "yes": "Onayı atla"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Yapay zekâ puanlamasını kullanarak bir görev için en iyi kombinasyonu öner",
       "task": "Görev açıklaması",
-      "maxCost": "İstek başına USD cinsinden maksimum maliyet",
-      "maxLatencyMs": "Milisaniye cinsinden maksimum gecikme",
-      "weights": "JSON puanlama ağırlıkları, örn. {\"latency\":0.7,\"cost\":0.3}",
       "top": "Gösterilecek en iyi adayların sayısı (varsayılan: 5)",
       "explain": "Gerekçeyi stderr'e yazdır",
       "switch": "En yüksek sıralamalı kombinasyonu etkinleştir"
@@ -1292,9 +1320,7 @@
     "filter": "Düzeye göre filtrele (error,warn,info) — virgülle ayrılmış",
     "lines": "Getirilecek satır sayısı",
     "timeout": "Bağlantı zaman aşımı (ms)",
-    "baseUrl": "OmniRoute API temel URL'si",
     "requestId": "İstek kimliğine göre filtrele",
-    "apiKey": "API anahtarına göre filtrele",
     "combo": "Kombinasyon adına göre filtrele",
     "status": "HTTP durum koduna göre filtrele",
     "durationMin": "Minimum istek süresi (ms)",

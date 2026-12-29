@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "મર્યાદા સકારાત્મક પૂર્ણાંક હોવી જોઈએ.",
     "starHint": "★ OmniRoute મફત છે. જો તે મદદ કરે છે, તો સ્ટાર અન્ય લોકોને તે શોધવામાં મદદ કરે છે: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} ફક્ત આ મશીન પર જ કામ કરે છે, પરંતુ લક્ષ્ય {server} છે. કશું બદલાયું ન હતું.",
+    "useThere": "  તે સર્વર માટે, ચલાવો: omniroute {alternative}",
+    "runOnThatMachine": "  તે સર્વર માટે, તેને તે મશીન પર ચલાવો.",
+    "runHere": "  આ મશીન માટે, ઉપયોગ કરો: --base-url {url}",
+    "actsHere": "omniroute {command} આ મશીન પર કાર્ય કરે છે, {server} પર નહીં.",
+    "needsValue": "--base-url અને --context મૂલ્યની જરૂર છે. કશું બદલાયું ન હતું."
+  },
   "setup": {
     "title": "OmniRoute સેટઅપ",
+    "database": "ડેટાબેઝ: {path}",
+    "askPassword": "હવે એડમિન પાસવર્ડ સેટ કરીએ?",
     "passwordPrompt": "એડમિન પાસવર્ડ",
+    "confirmPassword": "પાસવર્ડની પુષ્ટિ કરો",
+    "passwordMismatch": "પાસવર્ડ મેળ ખાતા નથી.",
+    "passwordTooShort": "પાસવર્ડ ઓછામાં ઓછો 8 અક્ષરનો હોવો જોઈએ.",
+    "passwordSkipped": "પાસવર્ડ સેટઅપ છોડ્યું. ડેશબોર્ડ લૉગિન અક્ષમ રહે છે.",
+    "askProvider": "હવે તમારા પ્રથમ પ્રદાતાને ઉમેરો?",
+    "chooseProvider": "પ્રદાતા પસંદ કરો:",
+    "provider": "પ્રદાતા",
+    "providerApiKey": "{name} API કી",
+    "providerApiKeyRequired": "પ્રદાતા API કી જરૂરી છે. --api-key અથવા OMNIROUTE_API_KEY પાસ કરો.",
     "providerPrompt": "ડિફૉલ્ટ પ્રદાતા (છોડવા માટે ખાલી રાખો)",
     "done": "સેટઅપ પૂર્ણ થયું",
     "passwordSet": "એડમિન પાસવર્ડ ગોઠવાયો",
@@ -27,8 +46,10 @@
     "testPassed": "પ્રદાતાનું પરીક્ષણ સફળ થયું",
     "testFailed": "પ્રદાતાનું પરીક્ષણ નિષ્ફળ ગયું: {error}",
     "loginEnabled": "લૉગિન: સક્ષમ (પાસવર્ડ અપડેટ થયો)",
+    "loginUnchanged": "લૉગિન: સક્ષમ",
     "loginDisabled": "લૉગિન: અક્ષમ",
     "providerInfo": "પ્રદાતા: {info}",
+    "providerSkipped": "પ્રદાતા: છોડ્યું",
     "opencode": "OpenCode માટે બંડલ કરેલ @omniroute/opencode-plugin ઇન્સ્ટૉલ અને ગોઠવો"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "ખર્ચના બજેટ મેનેજ કરો",
+      "unknownKey": "કોઈ API કીનું નામ અથવા ID \"{scope}\" નથી. દરેક બજેટ એક API કીનું છે.",
+      "ambiguousKey": "કેટલીક API કીને \"{scope}\" નામ આપવામાં આવ્યું છે. આમાંથી એકનો ઉપયોગ કરો IDs: {ids}",
       "set": {
-        "scope": "બજેટનો વ્યાપ (ડિફૉલ્ટ: global)",
-        "period": "બજેટ અવધિ: daily|weekly|monthly (ડિફૉલ્ટ: monthly)"
+        "key": "મર્યાદા માટે API કીનું નામ અથવા ID",
+        "period": "બજેટ અવધિ: daily|weekly|monthly (ડિફૉલ્ટ: monthly)",
+        "invalidAmount": "અમાન્ય રકમ: {amount}. મર્યાદા દૂર કરવા માટે 0 થી ઉપરની સંખ્યા અથવા \"ઉપયોગ બજેટ રીસેટ <key>\" નો ઉપયોગ કરો.",
+        "limitEnded": "ચેતવણી: \"{name}\" પર ${limit} ની {period} મર્યાદા હવે લાગુ પડતી નથી. તે દૈનિક મર્યાદામાંથી આવ્યો હતો. તેને ફરીથી સેટ કરવા માટે, ચલાવો: સર્વ માર્ગ વપરાશ બજેટ સેટ {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "\"{name}\" ની દરેક બજેટ મર્યાદા દૂર કરીએ? તેની ચેતવણી થ્રેશોલ્ડ અને રીસેટ સમય પણ ખોવાઈ ગયો છે."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "API કી દ્વારા લૉગ્સ ફિલ્ટર કરો"
     },
     "utilization": {
-      "description": "API કીના ઉપયોગના મેટ્રિક્સ બતાવો",
-      "api_key": "API કી દ્વારા ફિલ્ટર કરો"
+      "description": "API કીના ઉપયોગના મેટ્રિક્સ બતાવો"
     },
     "history": {
       "description": "વિનંતી ઇતિહાસ બતાવો",
@@ -295,7 +322,6 @@
     "confirmRestore": "{ts}ના બૅકઅપ વડે વર્તમાન ડેટાને ઓવરરાઇટ કરવો છે?",
     "createDescription": "OmniRoute ડેટાનો બૅકઅપ બનાવો",
     "nameOpt": "કસ્ટમ બૅકઅપ નામ",
-    "cloudOpt": "બૅકઅપને ક્લાઉડ સ્ટોરેજ પર અપલોડ કરો",
     "encryptOpt": "AES-256-GCM વડે બૅકઅપ એન્ક્રિપ્ટ કરો",
     "keyFileOpt": "એન્ક્રિપ્શન પાસફ્રેઝ ધરાવતી ફાઇલનો પાથ",
     "excludeOpt": "પૅટર્ન સાથે મેળ ખાતી ફાઇલને બાકાત રાખો (પુનરાવર્તિત)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "એન્ક્રિપ્શન પાસફ્રેઝ:",
     "noPassphrase": "એન્ક્રિપ્ટેડ બૅકઅપ માટે પાસફ્રેઝ જરૂરી છે.",
     "restoreDecryptFailed": "બેકઅપ {name} ને ડિક્રિપ્ટ કરી શકાયું નથી (ખોટો પાસફ્રેઝ અથવા ક્ષતિગ્રસ્ત ફાઇલ); કંઈપણ બદલાયું ન હતું.",
-    "cloudFailed": "ચેતવણી: ક્લાઉડ અપલોડ નિષ્ફળ ગયું. સ્થાનિક બૅકઅપ સાચવવામાં આવ્યો.",
-    "cloudUploaded": "ક્લાઉડ બૅકઅપ અપલોડ થયો: {url}",
+    "cloudRefused": "--cloud કામ કરતું નથી અને હવે તેનો ઇનકાર કરવામાં આવ્યો છે. કશું કરવામાં આવ્યું ન હતું. તેના વિના, આ મશીન પર બેકઅપ રાખવામાં આવે છે.",
     "auto": {
       "title": "બૅકઅપ સમયપત્રક",
       "enableDescription": "નિર્ધારિત સ્વચાલિત બૅકઅપ્સ સક્ષમ કરો",
@@ -357,6 +382,15 @@
     "noProviders": "કોઈ પ્રદાતા રૂપરેખાંકિત નથી. આની મદદથી એક ઉમેરો: omniroute keys add"
   },
   "update": {
+    "description": "OmniRoute અપડેટ્સ માટે તપાસો અથવા લાગુ કરો",
+    "title": "OmniRoute અપડેટ",
+    "current": "વર્તમાન સંસ્કરણ: {version}",
+    "latest": "નવીનતમ સંસ્કરણ: {version}",
+    "currentUnknown": "વર્તમાન સંસ્કરણ નક્કી કરી શકાયું નથી",
+    "latestUnknown": "નવીનતમ સંસ્કરણ તપાસી શકાયું નથી. શું npm ઉપલબ્ધ છે?",
+    "applyHint": "આપમેળે ઇન્સ્ટોલ કરવા માટે `omniroute update --apply` ચલાવો.",
+    "confirm": "{latest} માં અપડેટ સાથે આગળ વધો?",
+    "backupFailed": "બેકઅપ બનાવવામાં નિષ્ફળ. અપડેટ રદ કરી રહ્યાં છીએ.",
     "checking": "અપડેટ્સ માટે તપાસ થઈ રહી છે...",
     "upToDate": "પહેલેથી જ અદ્યતન છે ({version}).",
     "available": "અપડેટ ઉપલબ્ધ છે: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "બતાવવાની લૉગ લાઇનોની સંખ્યા",
     "typeRequired": "ટનલનો પ્રકાર આવશ્યક છે.",
     "noLogs": "કોઈ લૉગ્સ ઉપલબ્ધ નથી.",
-    "notAvailable": "ટનલની માહિતી ઉપલબ્ધ નથી.",
-    "noTunnels": "કોઈ સક્રિય ટનલ્સ નથી.",
+    "approveFirst": "ટેલસ્કેલને પહેલા તમારી મંજૂરીની જરૂર છે. {url} ખોલો અને ફરી પ્રયાસ કરો.",
+    "notOpened": "ટનલ ખુલી ન હતી.",
+    "stillOpen": "ટનલ હજુ પણ ખુલ્લી છે.",
     "infoTitle": "ટનલની માહિતી: {type}",
     "rotated": "ટનલ URL બદલાયું: {url}",
     "confirmRotate": "ટનલ {type}નું URL બદલવું છે? (નવું URL જનરેટ થશે)"
@@ -583,8 +618,7 @@
       "description": "ઇન્સ્ટોલ કરેલી સ્કિલ્સની યાદી બતાવો",
       "type": "પ્રકાર દ્વારા ફિલ્ટર કરો (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "ફક્ત સક્ષમ સ્કિલ્સ બતાવો",
-      "disabled": "ફક્ત અક્ષમ સ્કિલ્સ બતાવો",
-      "api_key": "API કી દ્વારા ફિલ્ટર કરો"
+      "disabled": "ફક્ત અક્ષમ સ્કિલ્સ બતાવો"
     },
     "get": {
       "description": "ID દ્વારા સ્કિલની વિગતો મેળવો"
@@ -1027,16 +1061,13 @@
       "provider": "પ્રદાતાનું નામ",
       "baseUrl": "નોડ માટેનો મૂળ URL",
       "name": "નોડનું નામ",
-      "weight": "લોડ બેલેન્સિંગ વજન",
-      "region": "પ્રદેશ ટૅગ",
+      "type": "જે API બોલે છે",
+      "apiType": "OpenAI API કે જે નોડ સેવા આપે છે (ચેટ, પ્રતિસાદો, એમ્બેડિંગ્સ, ...)",
       "authHeader": "કસ્ટમ ઑથ હેડર (key=value)"
     },
     "update": {
       "baseUrl": "નવો મૂળ URL",
-      "name": "નવું નામ",
-      "weight": "નવું વજન",
-      "region": "નવો પ્રદેશ",
-      "enabled": "સક્ષમ અથવા અક્ષમ કરો (true|false)"
+      "name": "નવું નામ"
     },
     "remove": {
       "yes": "પુષ્ટિ છોડો"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "AI સ્કોરિંગનો ઉપયોગ કરીને કાર્ય માટે શ્રેષ્ઠ કોમ્બો સૂચવો",
       "task": "કાર્યનું વર્ણન",
-      "maxCost": "USDમાં પ્રતિ વિનંતી મહત્તમ ખર્ચ",
-      "maxLatencyMs": "મિલિસેકન્ડમાં મહત્તમ વિલંબ",
-      "weights": "JSON સ્કોરિંગ વેઇટ્સ, દા.ત. {\"latency\":0.7,\"cost\":0.3}",
       "top": "દર્શાવવા માટેના ટોચના ઉમેદવારોની સંખ્યા (ડિફૉલ્ટ: 5)",
       "explain": "તર્ક stderr પર પ્રિન્ટ કરો",
       "switch": "સર્વોચ્ચ ક્રમાંકિત કોમ્બો સક્રિય કરો"
@@ -1292,9 +1320,7 @@
     "filter": "લેવલ દ્વારા ફિલ્ટર કરો (error,warn,info) — અલ્પવિરામથી અલગ કરેલ",
     "lines": "મેળવવાની લાઇનોની સંખ્યા",
     "timeout": "કનેક્શન સમયસમાપ્તિ ms માં",
-    "baseUrl": "OmniRoute API બેઝ URL",
     "requestId": "રિક્વેસ્ટ ID દ્વારા ફિલ્ટર કરો",
-    "apiKey": "API કી દ્વારા ફિલ્ટર કરો",
     "combo": "કોમ્બો નામ દ્વારા ફિલ્ટર કરો",
     "status": "HTTP સ્ટેટસ કોડ દ્વારા ફિલ્ટર કરો",
     "durationMin": "ન્યૂનતમ રિક્વેસ્ટ અવધિ ms માં",

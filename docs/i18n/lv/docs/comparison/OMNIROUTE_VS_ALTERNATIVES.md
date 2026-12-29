@@ -38,7 +38,7 @@ Objektīvs funkciju salīdzinājums ar populāriem atvērtā AI maršrutētājie
 
 ## Kad izvēlēties OmniRoute
 
-- Jūs pats saimniekojat un vēlaties** maksimālais pakalpojumu sniedzēja pārklājums** (541 pakalpojumu sniedzējs, 78 ar bezmaksas piekļuvi)
+- Jūs pats saimniekojat un vēlaties** maksimālais pakalpojumu sniedzēja pārklājums** (548 pakalpojumu sniedzējs, 78 ar bezmaksas piekļuvi)
 - Jums ir nepieciešams a** iebūvēts MCP serveris** (LLM rīki, atmiņa, prasmes, kas parādītas kā rīki)
 - Tev vajag**A2A protokols** aģents-aģents darbplūsmām
 - Jūs vēlaties** pirkstu nospiedumu slēpšana** (JA3/JA4), lai izvairītos no atklāšanas ar augšpus CAPTCHAs

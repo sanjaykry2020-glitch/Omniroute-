@@ -369,6 +369,8 @@
     "skipToContent": "Преминете към съдържанието",
     "maintenanceServerIssues": "Сървърът изпитва затруднения. Някои функции може да не са достъпни.",
     "maintenanceServerUnreachable": "Сървърът е недостъпен. Повторно свързване...",
+    "sessionEnded": "Вашата сесия приключи. Копирайте всичко, което не сте запазили, след което влезте отново.",
+    "signInAgain": "Влезте отново",
     "accept": "Приеми",
     "accountId": "ID на акаунта",
     "alias": "Псевдоним",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Строго",
     "queryPlaceholder": "Въведете заявка за търсене...",
     "providerAuto": "автоматично (най-евтино)",
+    "comboOption": "Комбо: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "новини",
     "optionAny": "Без значение",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — самостоятелно хостван флот от кодиращи агенти; един auth профил насочва всички към OmniRoute",
       "whycodes": "WhyCodes автономен CLI агент с OpenAI-съвместим base URL",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp кодиращ агент — потребителски доставчик чрез ~/.vibe/config.toml",
-      "zed": "Редактор на код Zed — вграден агент чрез OpenAI-съвместим доставчик"
+      "zed": "Редактор на код Zed — вграден агент чрез OpenAI-съвместим доставчик",
+      "atomcode": "агент за кодиране на терминали AtomCode със съвместим с OpenAI доставчик в config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Киро изисква акаунт в Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Инсталирайте",
+            "desc": "npm инсталира -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "База URL"
+          },
+          "3": {
+            "title": "ключ API"
+          },
+          "4": {
+            "title": "Изберете Модел"
+          },
+          "5": {
+            "title": "Добавете доставчика",
+            "desc": "Добавете блока по-долу към config.toml. Ако файлът вече има акаунт за omniroute, вместо това редактирайте този запис: TOML не позволява една и съща таблица два пъти."
+          },
+          "6": {
+            "title": "Направете го модел по подразбиране"
+          }
+        },
+        "notes": {
+          "0": "AtomCode се чете ~/.atomcode/config.toml или $ATOMCODE_HOME/config.toml, когато тази променлива е зададена. За друг модел добавете още един [модели.* ] таблица със същия акаунт. AtomCode приема контекстен прозорец от 128 000 токена; задайте context_window в таблицата на модела, когато вашият се различава."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Глобално търсене на модел (Персонализирана комбинация)",
     "builderGlobalSearchPlaceholder": "Търсене на модели сред всички доставчици (напр. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Добави всичко",
+    "builderGlobalAddSelected": "Добавяне на избрани ({count})",
+    "builderGlobalClearSelection": "Изчистване на селекцията",
+    "builderGlobalHiddenSelections": "{count} избран извън тези резултати",
+    "builderGlobalSelectModel": "Изберете {model} от {provider}",
     "builderGlobalShortcuts": "Преките пътища:",
     "builderGlobalNoResults": "Не е намерен модел за \"{query}\".",
     "builderGlobalProviderLabel": "Доставчик:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Въведете бисквитката за Grok Web",
     "herokuBaseUrlHint": "Подсказка за основния URL адрес на Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Запазете настройката по подразбиране за Firecrawl cloud или въведете URL на вашия самостоятелно хостван Firecrawl сървър. Уеб търсенето отказва локални и лични адреси, освен ако настройките на сървъра не ги позволяват.",
     "hideEmail": "Скриване на имейла",
     "imageProviders": "Доставчици на изображения",
     "videoProviders": "Генериране на видео",
     "embeddingRerankProviders": "Вграждания и прекласиране",
     "imagesShortLabel": "Изображения",
     "llmProviders": "Доставчици на LLM",
-    "localProviderApiKeyOptionalHint": "Незадължителен API ключ за локалния доставчик",
-    "localProviderBaseUrlHint": "Подсказка за базовия URL на локалния доставчик",
+    "localServerApiKeyOptionalHint": "Не е задължително. Оставете празно, ако вашият {provider} сървър не изисква API ключ.",
+    "localServerBaseUrlHint": "URL на вашия {provider} сървър. По подразбиране: {baseUrl}",
     "localProviders": "Локални доставчици",
     "maxConcurrentWholeNumberError": "Максималният брой едновременни заявки трябва да е цяло число",
     "m365TierLabel": "Ниво на Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Фиксиране на този доставчик към ниво на маршрутизиране, вместо да се оставя OmniRoute да го определи от ценообразуването на модела.",
     "museSparkWebCookieHint": "Подсказка за уеб бисквитката на Muse Spark",
     "museSparkWebCookiePlaceholder": "Уеб бисквитка на Muse Spark",
+    "nativeJsonSchemaDescription": "Препратете response_format json_schema непроменен, вместо да го понижавате до json_object.",
+    "nativeJsonSchemaLabel": "Вградена поддръжка на JSON схема",
     "oauth": "OAuth",
     "openCliTools": "Отваряне на CLI инструментите",
     "openSettings": "Отваряне на настройките",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Автоматично открива фонови задачи (заглавия, резюмета) и пренасочва към по-евтини модели",
     "enableDegradation": "Активирай деградация на фонови задачи",
     "enableDegradationHint": "Когато е активирано, фоновите задачи като генериране на заглавия и резюмета се пренасочват автоматично към по-евтини модели",
+    "taskRoutingTitle": "Маршрутизиране в зависимост от задачите",
+    "taskRoutingDesc": "Насочете всяка заявка към избрания от вас модел за вида на задачата",
+    "taskRoutingEnable": "Активирайте маршрутизирането, съобразено със задачите",
+    "taskRoutingEnableHint": "Докато е включен, моделът, поискан от клиента, се заменя от модела, зададен за типа задача на заявката. Изключено по подразбиране.",
+    "taskRoutingAnchorTitle": "Един модел на разговор",
+    "taskRoutingAnchorHint": "Вземете решение от първата подкана на разговора и запазете този модел на всеки ход, така че кешът на подканите да остане топъл. Препоръчва се за кодиращи агенти като Claude Code и Codex.",
+    "taskRoutingModelsTitle": "Модел за тип задача",
+    "taskRoutingModelsHint": "Оставете тип задача празен, за да запазите модела, поискан от клиента.",
+    "taskRoutingKeepRequested": "Запазете желания модел",
+    "taskRoutingRestoreDefaults": "Възстановяване на настройките по подразбиране",
+    "taskRoutingTaskCoding": "Кодиране",
+    "taskRoutingTaskAnalysis": "Анализ",
+    "taskRoutingTaskSummarization": "Резюмета",
+    "taskRoutingTaskBackground": "Фонови задачи",
+    "taskRoutingTaskVision": "Изображения",
+    "taskRoutingTaskCreative": "Творческо писане",
+    "taskRoutingTaskChat": "Общ чат",
+    "taskRoutingComplexityTitle": "Изпратете сложни подкани към по-силен модел",
+    "taskRoutingComplexityHint": "Оценява подканата от 0 до 100 (първата подкана, когато един модел на разговор е включен). Заявките на агента на или над прага отиват към модела по-долу; заявки без инструменти, фонови задачи и изображения никога не стават.",
+    "taskRoutingComplexityModel": "По-здрав модел",
+    "taskRoutingComplexityThreshold": "Праг",
+    "taskRoutingComplexityModelRequired": "Изберете по-силен модел, за да включите това.",
+    "taskRoutingStats": "{detected} заявките са проверени, {routed} маршрутизирани",
+    "taskRoutingLoadFailed": "Не може да се заредят настройките за маршрутизиране, съобразено със задачите.",
+    "taskRoutingSaveFailed": "Промяната не можа да бъде запазена. Опитайте отново.",
     "tasksDetected": "Открити задачи",
     "degradationMap": "Карта на деградация на модели",
     "premiumModel": "Премиум модел",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Няма конфигурирани псевдоними с точно съвпадение.",
     "wildcardRulesTitle": "Правила със заместващи знаци",
     "noWildcardAliasesConfigured": "Няма конфигурирани псевдоними със заместващи знаци.",
+    "dbAliasesTitle": "DB псевдоними",
+    "dbAliasesDesc": "Псевдоними, съхранени в пространството на имената на базата данни. Те участват в маршрутизирането, въпреки че нито един ред с настройки не ги показва тук.",
+    "noDbAliasesConfigured": "Няма съхранени DB псевдоними.",
+    "dbAliasOrphaned": "осиротяла",
+    "dbAliasOrphanedTitle": "Доставчикът на целта вече не съществува, заявките за съвпадение на — са неуспешни с 401.",
     "overview": "Общ преглед",
     "unknownError": "Неизвестна грешка",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Пропуснете 5-часово нулиране, когато седмичният прозорец е останал по-малко от този процент.",
     "bankedResetAutoApplyExpiringHoursLabel": "Изтичащ кредитен прозорец (часове)",
     "bankedResetAutoApplyExpiringHoursHint": "Кредит, изтичащ в рамките на толкова много часове, може да бъде осребрен дори без лимитна стена.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Изтичащ кредитен прозорец (минути)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Допълнителни минути, добавени към часовете по-горе: с часове 0 и минути 10, кредит, изтичащ след 10 минути или по-малко, отговаря на изискванията. Задайте минути обратно на 0, за да продължите да използвате цели часове.",
     "bankedResetAutoApplyExpiringUsedLabel": "Минимално използване на изтичащ кредит (%)",
     "bankedResetAutoApplyExpiringUsedHint": "За изтичащи кредити акаунтът трябва да е използвал поне този процент от най-натоварения си прозорец.",
     "bankedResetAutoApplyPoolTitle": "Басейн",
@@ -10580,6 +10650,7 @@
         "usa": "САЩ",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Южна Африка)",
+        "russian": "руски",
         "full": "Пълен"
       },
       "builtinTypes": "Вградени типове",
@@ -10606,7 +10677,12 @@
         "za_id": "Южноафрикански ID номера",
         "za_phone": "Южноафрикански телефонни номера",
         "za_vat": "Южноафрикански VAT номера",
-        "za_tax_ref": "Южноафрикански данъчни справки"
+        "za_tax_ref": "Южноафрикански данъчни справки",
+        "phone_ru": "Руски телефонни номера",
+        "passport_ru": "Руски вътрешни паспорти",
+        "snils_ru": "Руски SNILS номера",
+        "inn_ru": "Руски INN данък IDs",
+        "vin": "Идентификационни номера на превозни средства (VIN)"
       },
       "customPatterns": "Персонализирани шаблони",
       "customPatternsDesc": "Съвпаденията се заменят с [CUSTOM_REDACTED]. До {max} шаблона. Шаблоните с риск от катастрофално връщане се отхвърлят.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Примерен текст за тестване на шаблона",
       "test": "Тествай",
       "testMatches": "Съвпадения: {count}",
+      "notMaskedInStream": "При поточен отговор част от тази проба ще изчезне, преди моделът да съвпадне.",
       "testFailed": "Шаблонът е отхвърлен: {message}",
       "add": "Добави шаблон",
       "saved": "Запазено",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Или пренасочете порта на таблото през SSH и презаредете OmniRoute през тунела:",
     "googleLoopbackTunnelNote": "Заменете {userPlaceholder} с вашето SSH потребителско име, оставете терминала отворен, след това отворете {localUrl} и се свържете отново оттам.",
     "googleLoopbackHeadlessAlt": "За напълно безглаво използване без никакви локални обратни повиквания, <a>конфигурирайте собствените си Google OAuth идентификационни данни</a> плюс публичен базов URL.",
+    "googlePublicCallbackNotice": "Google ще пренасочи обратно към {redirectUri}, който OmniRoute обслужва. Ако браузърът не се върне автоматично към този диалогов прозорец, копирайте обратното извикване URL от адресната лента и го поставете по-долу.",
     "remoteAccessInfo": "Отдалечен достъп: Тъй като осъществявате достъп до OmniRoute дистанционно, след упълномощаване ще видите страница за грешка (localhost не е намерен). Това е нормално — просто копирайте пълния URL адрес от адресната лента на браузъра си и го поставете по-долу.",
     "loopbackMismatchTitle": "Входът не може да бъде завършен от този адрес",
     "loopbackMismatchWhatHappened": "Какво се случва",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "От край до край",
     "throughputRate": "{value} токена/сек",
     "throughputMeasuredExplanation": "Post-first-token използва времето между първото и последното четене на доставчика, носещ изход и изключва първия token. От край до край се използват всички изходни токени и пълната продължителност на заявката. Буферираната доставка може да увеличи измерената скорост.",
-    "throughputExplanation": "И двете скорости използват по-голямата стойност от броя на изходните и разсъждаващите токени. „След първия токен“ изключва валидно TTFT; в противен случай използва пълната продължителност. „От край до край“ винаги използва пълната продължителност. Буфериран отговор може да има висока скорост на доставяне на порции, без моделът да генерира по-бързо."
+    "throughputExplanation": "И двете скорости използват по-голямата стойност от броя на изходните и разсъждаващите токени. „След първия токен“ изключва валидно TTFT; в противен случай използва пълната продължителност. „От край до край“ винаги използва пълната продължителност. Буфериран отговор може да има висока скорост на доставяне на порции, без моделът да генерира по-бързо.",
+    "hiddenRows": "{count} скрит",
+    "hideInternal": "Скриване на вътрешното",
+    "hideInternalTooltip": "Скриване на вътрешните заявки (model-sync, connection-test, model-test, combo-test)",
+    "hideEmbeddings": "Скриване на вграждания",
+    "hideEmbeddingsTooltip": "Скриване на заявки за вграждане (/v1/embeddings)",
+    "hideCategories": "Категории",
+    "hideCategoriesTitle": "Скриване на категории заявки",
+    "hideCategoriesShowAll": "Покажи всички",
+    "hideCategoriesResetDefaults": "Нулирайте настройките по подразбиране",
+    "categoryEmbeddings": "Вграждания",
+    "categoryRerank": "Прекласиране",
+    "categorySearch": "Търсене",
+    "categoryImages": "Изображения",
+    "categoryVideos": "Видеоклипове",
+    "categoryMusic": "Музика",
+    "categoryChat": "Чат",
+    "categoryResponses": "Отговори",
+    "categoryMessages": "Съобщения",
+    "categoryCompletions": "Завършвания",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Всички",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Сертификатът не е доверен",
     "investigatingNotice": "Този агент се проучва. Хостовете и API повърхността все още се потвърждават. Настройката ще бъде налична, след като upstream API бъде документирано.",
     "modelMappingsLabel": "Съпоставяния на модели",
+    "captureOnlyNotice": "Само прихващане: AgentBridge записва заявките на този агент към хостовете по-горе в Traffic Inspector и ги препраща непроменени. Съпоставянията на модели не се прилагат.",
     "sourceModel": "Изходен модел (нативен за агента)",
     "targetModel": "Целеви модел (OmniRoute)",
     "noMappings": "Няма конфигурирани съпоставяния на модели. Стартирайте съветника за настройка за автоматично откриване на модели.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Антигравитация CLI: Отидете crypto/tls HTTP/1.1 Транспорт",
         "description": "Насочвайте изходящите заявки на Antigravity CLI през опционалния Go HTTP/1.1 sidecar. Кошицата трябва да е налична при стартиране. Стандартното извличане се използва, когато кошът не е наличен или повторният опит е безопасен. Изключено по подразбиране."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag Cache-Warm Requests",
+        "description": "Съхранявайте тип заявка cache_warm в регистъра на повикванията за заявка, която ограничава изхода си до 1 токен (max_tokens, max_completion_tokens или max_output_tokens) и наименува клиентска сесия, формата на топло възпроизвеждане на промпт-кеш, така че топлият трафик може да бъде разграничен от ходовете на потребителя. Само регистрационен етикет: броячите за маршрутизиране, квота и използване са непроменени. Изключено по подразбиране: тези редове запазват празен тип заявка, както преди."
       }
     },
     "envOnlyHint": "Прочетете от средата за разполагане. Таблото не може да го промени."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "На колко често този списък се обновява от сървъра.",
     "autoRefresh": "Автоматично обновяване",
     "loading": "Зареждане на разговори...",
+    "noConversations": "Все още няма многооборотни разговори.",
+    "generating": "Генериране...",
+    "turnsCount": "{count, plural, one {# завой} other {# се обръща}}",
     "colConversation": "Разговор",
     "colTurns": "Ходове",
     "colContinuation": "Продължение",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Деактивиране",
     "btnEnable": "Активиране",
     "btnEdit": "Редактиране",
-    "btnDelete": "Изтриване"
+    "btnDelete": "Изтриване",
+    "fieldName": "Име",
+    "fieldNamePlaceholder": "Производствен склад",
+    "fieldType": "Тип дестинация",
+    "keepStoredValue": "Оставете празно, за да запазите съхранената стойност",
+    "fieldBatchSize": "Размер на партидата",
+    "fieldBatchSizeHint": "Редове на група курсори",
+    "fieldMaxRows": "Макс. редове на изпълнение",
+    "fieldMaxRowsHint": "Ограничава едночасово изпълнение",
+    "fieldIncludeBodies": "Експортирайте подкани и отговори",
+    "fieldIncludeBodiesNotice": "Изпраща полезните натоварвания на заявката и отговора, показани в панела с подробности за регистрационните файлове, включително изгледите на клиента и доставчика на всяко повикване. Полетата за идентификационни данни са редактирани. Ключовете, поставени в подкана, не са. Личните данни в подканите и отговорите се изпращат демаскирани, освен ако PII маскирането (PII_RESPONSE_SANITIZATION, изключено по подразбиране) е било включено, когато повикването е регистрирано. Обажданията, направени с API ключ без регистрация, не съхраняват полезни товари, така че не носят никакви.",
+    "fieldMaxBodyBytes": "Максимален полезен товар байтове на поле",
+    "fieldMaxBodyBytesHint": "По-дългите полезни товари се съкращават, а не се изпускат",
+    "fieldEnabled": "Активираният — включва в почасовия експорт",
+    "saveChanges": "Запазете промените",
+    "createDestination": "Създайте дестинация",
+    "editDialogTitle": "Редактиране на дестинацията за експортиране",
+    "addDialogTitle": "Добавете дестинация за експортиране"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI акаунти",

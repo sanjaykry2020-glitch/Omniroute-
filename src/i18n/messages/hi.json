@@ -369,6 +369,8 @@
     "skipToContent": "सामग्री पर जाएं",
     "maintenanceServerIssues": "सर्वर में समस्याएँ आ रही हैं। कुछ सुविधाएँ अनुपलब्ध हो सकती हैं।",
     "maintenanceServerUnreachable": "सर्वर से संपर्क नहीं हो पा रहा है। पुनः कनेक्ट किया जा रहा है...",
+    "sessionEnded": "आपका सत्र समाप्त हो गया है. जो कुछ भी आपने सहेजा नहीं है उसे कॉपी करें, फिर दोबारा साइन इन करें।",
+    "signInAgain": "पुनः साइन इन करें",
     "accept": "स्वीकार करें",
     "accountId": "खाता ID",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "सख़्त",
     "queryPlaceholder": "खोज क्वेरी दर्ज करें...",
     "providerAuto": "स्वतः (सबसे सस्ता)",
+    "comboOption": "कॉम्बो: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "समाचार",
     "optionAny": "कोई भी",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — स्व-होस्टेड कोडिंग एजेंट्स का बेड़ा; एक auth प्रोफ़ाइल सभी को OmniRoute की ओर इंगित करती है",
       "whycodes": "OpenAI-संगत base URL के साथ WhyCodes स्वायत्त CLI एजेंट",
       "mistral-vibe": "Mistral Vibe CLI और vibe-acp कोडिंग एजेंट — ~/.vibe/config.toml के माध्यम से कस्टम प्रदाता",
-      "zed": "Zed कोड एडिटर — OpenAI-संगत प्रदाता के माध्यम से बिल्ट-इन एजेंट"
+      "zed": "Zed कोड एडिटर — OpenAI-संगत प्रदाता के माध्यम से बिल्ट-इन एजेंट",
+      "atomcode": "config.toml में OpenAI-संगत प्रदाता के साथ AtomCode टर्मिनल कोडिंग एजेंट"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro CLI uses YAML config."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "स्थापित करना",
+            "desc": "npm -g @atomgit.com/atomcode स्थापित करें"
+          },
+          "2": {
+            "title": "आधार URL"
+          },
+          "3": {
+            "title": "API कुंजी"
+          },
+          "4": {
+            "title": "मॉडल का चयन करें"
+          },
+          "5": {
+            "title": "प्रदाता जोड़ें",
+            "desc": "नीचे दिए गए ब्लॉक को config.toml में जोड़ें। यदि फ़ाइल में पहले से ही एक सर्वव्यापी खाता है, तो इसके बजाय उस प्रविष्टि को संपादित करें: TOML एक ही तालिका को दो बार अनुमति नहीं देता है।"
+          },
+          "6": {
+            "title": "इसे डिफ़ॉल्ट मॉडल बनाएं"
+          }
+        },
+        "notes": {
+          "0": "AtomCode ~/ पढ़ता है।atomcode/config.toml, या $ATOMCODE_HOME/config.toml जब वह वेरिएबल सेट हो। दूसरे मॉडल के लिए, एक और [मॉडल जोड़ें।* ] उसी खाते के साथ तालिका। AtomCode एक 128000-टोकन संदर्भ विंडो मानता है; जब आपकी तालिका भिन्न हो तो मॉडल तालिका में context_window सेट करें।"
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "वैश्विक मॉडल खोज (कस्टम कॉम्बो)",
     "builderGlobalSearchPlaceholder": "सभी प्रदाताओं (जैसे opus, sonnet, deepseek, kimi, qwen) में मॉडल खोजें...",
     "builderGlobalAddAll": "सभी जोड़ें",
+    "builderGlobalAddSelected": "चयनित जोड़ें ({count})",
+    "builderGlobalClearSelection": "स्पष्ट चयन",
+    "builderGlobalHiddenSelections": "इन परिणामों के बाहर {count} का चयन किया गया",
+    "builderGlobalSelectModel": "{provider} से {model} चुनें",
     "builderGlobalShortcuts": "शॉर्टकट्स:",
     "builderGlobalNoResults": "\"{query}\" के लिए कोई मॉडल नहीं मिला।",
     "builderGlobalProviderLabel": "प्रदाता:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok वेब कुकी प्लेसहोल्डर",
     "herokuBaseUrlHint": "Heroku बेस URL संकेत",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "फ़ायरक्रॉल क्लाउड के लिए डिफ़ॉल्ट रखें, या अपने स्व-होस्ट किए गए फ़ायरक्रॉल सर्वर का URL दर्ज करें। वेब खोज स्थानीय और निजी पतों को तब तक अस्वीकार करती है जब तक कि सर्वर सेटिंग्स उन्हें अनुमति न दें।",
     "hideEmail": "ईमेल छिपाएँ",
     "imageProviders": "इमेज प्रदाता",
     "videoProviders": "वीडियो जनरेशन",
     "embeddingRerankProviders": "एंबेडिंग्स और रीरैंक",
     "imagesShortLabel": "इमेज का संक्षिप्त लेबल",
     "llmProviders": "LLM प्रदाता",
-    "localProviderApiKeyOptionalHint": "स्थानीय प्रदाता की API कुंजी के वैकल्पिक होने का संकेत",
-    "localProviderBaseUrlHint": "स्थानीय प्रदाता के बेस URL का संकेत",
+    "localServerApiKeyOptionalHint": "वैकल्पिक। यदि आपके {provider} सर्वर को API कुंजी की आवश्यकता नहीं है तो खाली छोड़ दें।",
+    "localServerBaseUrlHint": "आपके {provider} सर्वर काURL । डिफ़ॉल्ट: {baseUrl}",
     "localProviders": "स्थानीय प्रदाता",
     "maxConcurrentWholeNumberError": "अधिकतम समवर्ती मान एक पूर्णांक होना चाहिए",
     "m365TierLabel": "Copilot टियर",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "OmniRoute को मॉडल मूल्य निर्धारण से इसका अनुमान लगाने देने के बजाय इस प्रदाता को एक राउटिंग टियर पर पिन करें।",
     "museSparkWebCookieHint": "Muse Spark वेब कुकी का संकेत",
     "museSparkWebCookiePlaceholder": "Muse Spark वेब कुकी का प्लेसहोल्डर",
+    "nativeJsonSchemaDescription": "प्रतिक्रिया स्वरूप json_schema को json_object में डाउनग्रेड करने के बजाय अपरिवर्तित अग्रेषित करें।",
+    "nativeJsonSchemaLabel": "मूल JSON स्कीमा समर्थन",
     "oauth": "OAuth",
     "openCliTools": "CLI टूल खोलें",
     "openSettings": "सेटिंग्स खोलें",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "पृष्ठभूमि कार्यों (शीर्षक, सारांश) को स्वचालित रूप से पहचानें और सस्ते मॉडल पर रूट करें",
     "enableDegradation": "बैकग्राउंड डिग्रेडेशन सक्षम करें",
     "enableDegradationHint": "जब सक्षम होता है, तो शीर्षक निर्माण और सारांश जैसे पृष्ठभूमि कार्य स्वचालित रूप से सस्ते मॉडल पर रूट किए जाते हैं",
+    "taskRoutingTitle": "टास्क-अवेयर रूटिंग",
+    "taskRoutingDesc": "प्रत्येक अनुरोध को उस मॉडल पर रूट करें जिसे आपने उसके प्रकार के कार्य के लिए चुना है",
+    "taskRoutingEnable": "टास्क-अवेयर रूटिंग सक्षम करें",
+    "taskRoutingEnableHint": "चालू रहते हुए, ग्राहक जिस मॉडल की मांग करता है उसे अनुरोध के कार्य प्रकार के लिए सेट किए गए मॉडल से बदल दिया जाता है। डिफ़ॉल्ट रूप से बंद.",
+    "taskRoutingAnchorTitle": "प्रति वार्तालाप एक मॉडल",
+    "taskRoutingAnchorHint": "बातचीत के पहले संकेत से निर्णय लें और उस मॉडल को हर मोड़ पर रखें, ताकि संकेत कैश गर्म रहे। क्लाउड कोड और Codex जैसे कोडिंग एजेंटों के लिए अनुशंसित।",
+    "taskRoutingModelsTitle": "प्रति कार्य प्रकार मॉडल",
+    "taskRoutingModelsHint": "क्लाइंट द्वारा मांगे गए मॉडल को बनाए रखने के लिए कार्य प्रकार को खाली छोड़ दें।",
+    "taskRoutingKeepRequested": "अनुरोधित मॉडल रखें",
+    "taskRoutingRestoreDefaults": "डिफॉल्ट्स का पुनःस्थापन",
+    "taskRoutingTaskCoding": "कोडन",
+    "taskRoutingTaskAnalysis": "विश्लेषण",
+    "taskRoutingTaskSummarization": "सारांश",
+    "taskRoutingTaskBackground": "नेपथ्य कार्य",
+    "taskRoutingTaskVision": "इमेजिस",
+    "taskRoutingTaskCreative": "रचनात्मक लेखन",
+    "taskRoutingTaskChat": "सामान्य बातचीत",
+    "taskRoutingComplexityTitle": "एक मजबूत मॉडल को जटिल संकेत भेजें",
+    "taskRoutingComplexityHint": "प्रॉम्प्ट को 0 से 100 तक स्कोर करता है (पहला प्रॉम्प्ट जब प्रति वार्तालाप एक मॉडल चालू होता है)। सीमा से ऊपर या उससे ऊपर के एजेंट के अनुरोध नीचे दिए गए मॉडल पर जाते हैं; टूल, पृष्ठभूमि कार्यों और छवियों के बिना अनुरोध कभी पूरा नहीं होता।",
+    "taskRoutingComplexityModel": "मजबूत मॉडल",
+    "taskRoutingComplexityThreshold": "सीमा",
+    "taskRoutingComplexityModelRequired": "इसे चालू करने के लिए एक मजबूत मॉडल चुनें।",
+    "taskRoutingStats": "{detected} अनुरोधों की जाँच की गई, {routed} रूट किया गया",
+    "taskRoutingLoadFailed": "टास्क-अवेयर रूटिंग सेटिंग्स लोड करने में असमर्थ.",
+    "taskRoutingSaveFailed": "परिवर्तन सहेजा नहीं जा सका. पुनः प्रयास करें।",
     "tasksDetected": "पता लगाए गए कार्य",
     "degradationMap": "मॉडल अवनमन मानचित्र",
     "premiumModel": "प्रीमियम मॉडल",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "कोई सटीक-मिलान उपनाम कॉन्फ़िगर नहीं किया गया है।",
     "wildcardRulesTitle": "वाइल्डकार्ड नियम",
     "noWildcardAliasesConfigured": "कोई वाइल्डकार्ड उपनाम कॉन्फ़िगर नहीं किया गया है।",
+    "dbAliasesTitle": "DB उपनाम",
+    "dbAliasesDesc": "डेटाबेस नेमस्पेस में संग्रहीत उपनाम। वे रूटिंग में भाग लेते हैं, भले ही कोई सेटिंग पंक्ति उन्हें यहां नहीं दिखाती है।",
+    "noDbAliasesConfigured": "कोई DB उपनाम संग्रहीत नहीं है।",
+    "dbAliasOrphaned": "अनाथ",
+    "dbAliasOrphanedTitle": "लक्ष्य का प्रदाता अब मौजूद नहीं है — मिलान अनुरोध 401 के साथ विफल हो जाते हैं।",
     "overview": "अवलोकन",
     "unknownError": "अज्ञात त्रुटि",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "जब साप्ताहिक विंडो इस प्रतिशत से कम बचे तो 5 घंटे का रीसेट छोड़ दें।",
     "bankedResetAutoApplyExpiringHoursLabel": "समाप्त हो रही क्रेडिट विंडो (घंटे)",
     "bankedResetAutoApplyExpiringHoursHint": "इतने घंटों के भीतर समाप्त होने वाले क्रेडिट को बिना किसी सीमा दीवार के भी भुनाया जा सकता है।",
+    "bankedResetAutoApplyExpiringMinutesLabel": "समाप्त हो रही क्रेडिट विंडो (मिनट)",
+    "bankedResetAutoApplyExpiringMinutesHint": "उपरोक्त घंटों में अतिरिक्त मिनट जोड़े गए: घंटे 0 और मिनट 10 के साथ, 10 मिनट या उससे कम समय में समाप्त होने वाला क्रेडिट योग्य होता है। पूरे घंटों का उपयोग जारी रखने के लिए मिनटों को वापस 0 पर सेट करें।",
     "bankedResetAutoApplyExpiringUsedLabel": "समाप्ति क्रेडिट न्यूनतम उपयोग (%)",
     "bankedResetAutoApplyExpiringUsedHint": "समाप्त होने वाले क्रेडिट के लिए, खाते ने अपनी व्यस्ततम विंडो के कम से कम इस प्रतिशत का उपयोग किया होगा।",
     "bankedResetAutoApplyPoolTitle": "पूल",
@@ -10580,6 +10650,7 @@
         "usa": "अमेरिका",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (दक्षिण अफ़्रीका)",
+        "russian": "रूसी",
         "full": "पूर्ण"
       },
       "builtinTypes": "अंतर्निहित प्रकार",
@@ -10606,7 +10677,12 @@
         "za_id": "दक्षिण अफ़्रीकी ID संख्याएँ",
         "za_phone": "दक्षिण अफ़्रीकी फ़ोन नंबर",
         "za_vat": "दक्षिण अफ़्रीकी VAT संख्याएँ",
-        "za_tax_ref": "दक्षिण अफ़्रीकी कर संदर्भ"
+        "za_tax_ref": "दक्षिण अफ़्रीकी कर संदर्भ",
+        "phone_ru": "रूसी फ़ोन नंबर",
+        "passport_ru": "रूसी आंतरिक पासपोर्ट",
+        "snils_ru": "रूसी SNILS संख्याएँ",
+        "inn_ru": "रूसी INN कर IDs",
+        "vin": "वाहन पहचान संख्या (VIN)"
       },
       "customPatterns": "कस्टम पैटर्न",
       "customPatternsDesc": "मिलान [CUSTOM_REDACTED] से बदल दिए जाते हैं। अधिकतम {max} पैटर्न। विनाशकारी बैकट्रैकिंग के जोखिम वाले पैटर्न अस्वीकार किए जाते हैं।",
@@ -10617,6 +10693,7 @@
       "sampleText": "पैटर्न जाँचने के लिए नमूना पाठ",
       "test": "जाँचें",
       "testMatches": "{count} मिलान",
+      "notMaskedInStream": "एक स्ट्रीम किए गए उत्तर में, इस नमूने का कुछ हिस्सा पैटर्न से मेल खाने से पहले ही बाहर चला जाएगा।",
       "testFailed": "पैटर्न अस्वीकृत: {message}",
       "add": "पैटर्न जोड़ें",
       "saved": "सहेजा गया",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "या SSH के माध्यम से डैशबोर्ड पोर्ट को अग्रेषित करें और टनल के माध्यम से OmniRoute को पुनः लोड करें:",
     "googleLoopbackTunnelNote": "{userPlaceholder} को अपने SSH उपयोगकर्ता नाम से बदलें, टर्मिनल खुला रखें, फिर {localUrl} खोलें और वहां से फिर से कनेक्ट करें।",
     "googleLoopbackHeadlessAlt": "पूर्ण रूप से हेडलेस उपयोग के लिए बिना किसी स्थानीय कॉलबैक के, <a>अपने स्वयं के Google OAuth क्रेडेंशियल्स</a> और एक सार्वजनिक बेस URL कॉन्फ़िगर करें।",
+    "googlePublicCallbackNotice": "Google वापस {redirectUri} पर रीडायरेक्ट करेगा, जो OmniRoute कार्य करता है। यदि ब्राउज़र स्वचालित रूप से इस डायलॉग पर वापस नहीं आता है, तो एड्रेस बार से कॉलबैक URL को कॉपी करें और नीचे पेस्ट करें।",
     "remoteAccessInfo": "रिमोट एक्सेस: चूंकि आप ओमनीरूट को दूरस्थ रूप से एक्सेस कर रहे हैं, प्राधिकरण के बाद आपको एक त्रुटि पृष्ठ दिखाई देगा (लोकलहोस्ट नहीं मिला)। यह सामान्य है - बस अपने ब्राउज़र एड्रेस बार से पूरा यूआरएल कॉपी करें और नीचे पेस्ट करें।",
     "loopbackMismatchTitle": "इस पते से साइन-इन पूरा नहीं हो सकता",
     "loopbackMismatchWhatHappened": "क्या हो रहा है",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "एंड-टू-एंड",
     "throughputRate": "{value} टोकन/सेकंड",
     "throughputMeasuredExplanation": "पोस्ट-फर्स्ट-टोकन पहले और आखिरी प्रदाता के बीच के समय का उपयोग करके आउटपुट पढ़ता है और पहले टोकन को बाहर कर देता है। एंड-टू-एंड सभी आउटपुट टोकन और पूर्ण अनुरोध अवधि का उपयोग करता है। बफ़र्ड डिलीवरी मापी गई दर को बढ़ा सकती है।",
-    "throughputExplanation": "दोनों दरें आउटपुट और रीज़निंग टोकन गणनाओं में से बड़ी का उपयोग करती हैं। पहले टोकन के बाद की दर किसी वैध TTFT को शामिल नहीं करती; अन्यथा यह पूरी अवधि का उपयोग करती है। एंड-टू-एंड हमेशा पूरी अवधि का उपयोग करता है। बफ़र की गई प्रतिक्रिया की बर्स्ट डिलीवरी दर ऊँची हो सकती है, भले ही मॉडल जनरेशन तेज़ न हो।"
+    "throughputExplanation": "दोनों दरें आउटपुट और रीज़निंग टोकन गणनाओं में से बड़ी का उपयोग करती हैं। पहले टोकन के बाद की दर किसी वैध TTFT को शामिल नहीं करती; अन्यथा यह पूरी अवधि का उपयोग करती है। एंड-टू-एंड हमेशा पूरी अवधि का उपयोग करता है। बफ़र की गई प्रतिक्रिया की बर्स्ट डिलीवरी दर ऊँची हो सकती है, भले ही मॉडल जनरेशन तेज़ न हो।",
+    "hiddenRows": "{count} छिपा हुआ",
+    "hideInternal": "आंतरिक छिपाएँ",
+    "hideInternalTooltip": "आंतरिक अनुरोध छिपाएँ (मॉडल-सिंक, कनेक्शन-परीक्षण, मॉडल-परीक्षण, कॉम्बो-परीक्षण)",
+    "hideEmbeddings": "एम्बेडिंग छिपाएँ",
+    "hideEmbeddingsTooltip": "एम्बेडिंग अनुरोध छुपाएं (/v1/embeddings)",
+    "hideCategories": "श्रेणियाँ",
+    "hideCategoriesTitle": "अनुरोध श्रेणियां छुपाएं",
+    "hideCategoriesShowAll": "सब दिखाएं",
+    "hideCategoriesResetDefaults": "डिफ़ॉल्ट रीसेट करें",
+    "categoryEmbeddings": "एंबेडिंग",
+    "categoryRerank": "पुनः रैंक करें",
+    "categorySearch": "खोज",
+    "categoryImages": "इमेजिस",
+    "categoryVideos": "वीडियो",
+    "categoryMusic": "संगीत",
+    "categoryChat": "बात करना",
+    "categoryResponses": "जवाब",
+    "categoryMessages": "संदेशों",
+    "categoryCompletions": "प्राप्तियां",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "सभी",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "प्रमाणपत्र विश्वसनीय नहीं है",
     "investigatingNotice": "इस एजेंट की जांच की जा रही है। होस्ट और API सरफ़ेस की पुष्टि अभी भी की जा रही है। अपस्ट्रीम API के प्रलेखित होने के बाद सेटअप उपलब्ध होगा।",
     "modelMappingsLabel": "मॉडल मैपिंग",
+    "captureOnlyNotice": "केवल कैप्चर करें: AgentBridge इस एजेंट के अनुरोधों को ट्रैफ़िक इंस्पेक्टर में उपरोक्त होस्ट को रिकॉर्ड करता है और उन्हें अपरिवर्तित अग्रेषित करता है। मॉडल मैपिंग लागू नहीं होती.",
     "sourceModel": "स्रोत मॉडल (एजेंट मूल)",
     "targetModel": "लक्ष्य मॉडल (OmniRoute)",
     "noMappings": "कोई मॉडल मैपिंग कॉन्फ़िगर नहीं की गई है। मॉडल का स्वचालित रूप से पता लगाने के लिए सेटअप विज़ार्ड चलाएं।",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "एंटीग्रेविटी CLI: जाओ crypto/tls HTTP/1.1 ट्रांसपोर्ट",
         "description": "वैकल्पिक गो HTTP/1.1 साइडकार के माध्यम से एंटीग्रेविटी CLI आउटबाउंड अनुरोधों को रूट करें। स्टार्टअप पर साइडकार उपलब्ध होनी चाहिए। मानक फ़ेच का उपयोग तब किया जाता है जब साइडकार अनुपलब्ध हो या पुनः प्रयास सुरक्षित हो। डिफ़ॉल्ट रूप से बंद."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "कैश-वार्म अनुरोध टैग करें",
+        "description": "स्टोर अनुरोध के लिए कॉल लॉग में कैश_वार्म टाइप करें जो इसके आउटपुट को 1 टोकन (मैक्स_टोकन, मैक्स_कंप्लीशन_टोकेंस या मैक्स_आउटपुट_टोकेंस) पर सीमित करता है और एक क्लाइंट सत्र को नाम देता है, प्रॉम्प्ट-कैश वार्म रीप्ले का आकार, ताकि वार्म ट्रैफिक को उपयोगकर्ता के बदलावों के अलावा बताया जा सके। केवल एक लॉग टैग: रूटिंग, कोटा और उपयोग काउंटर अपरिवर्तित हैं। डिफ़ॉल्ट रूप से बंद: वे पंक्तियाँ पहले की तरह एक खाली अनुरोध प्रकार रखती हैं।"
       }
     },
     "envOnlyHint": "परिनियोजन परिवेश से पढ़ें. डैशबोर्ड इसे बदल नहीं सकता."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "यह सूची कितनी बार सर्वर से पुनर्प्राप्त की जाती है।",
     "autoRefresh": "ऑटो-रिफ्रेश",
     "loading": "कॉन्वर्सेशन लोड हो रहे हैं...",
+    "noConversations": "अभी तक कोई बहु-मोड़ वार्तालाप नहीं।",
+    "generating": "उत्पन्न हो रहा है...",
+    "turnsCount": "{count, plural, one {# मोड़} other {# बदल जाता है}}",
     "colConversation": "बाधा",
     "colTurns": "टर्न",
     "colContinuation": "अनंत",
@@ -17973,7 +18079,24 @@
     "btnDisable": "निष्क्रिय करें",
     "btnEnable": "सक्रिय करें",
     "btnEdit": "संपादित करें",
-    "btnDelete": "हटाएं"
+    "btnDelete": "हटाएं",
+    "fieldName": "नाम",
+    "fieldNamePlaceholder": "उत्पादन गोदाम",
+    "fieldType": "गंतव्य प्रकार",
+    "keepStoredValue": "संग्रहीत मूल्य को बनाए रखने के लिए खाली छोड़ दें",
+    "fieldBatchSize": "बैच का आकार",
+    "fieldBatchSizeHint": "प्रति कर्सर बैच पंक्तियाँ",
+    "fieldMaxRows": "प्रति रन अधिकतम पंक्तियाँ",
+    "fieldMaxRowsHint": "कैप्स एक घंटे की दौड़",
+    "fieldIncludeBodies": "निर्यात संकेत और प्रतिक्रियाएँ",
+    "fieldIncludeBodiesNotice": "लॉग विवरण फलक में दिखाए गए अनुरोध और प्रतिक्रिया पेलोड को शिप करता है, जिसमें प्रत्येक कॉल के क्लाइंट और प्रदाता दृश्य शामिल होते हैं। क्रेडेंशियल फ़ील्ड संपादित किए गए हैं. प्रॉम्प्ट में चिपकाई गई कुंजियाँ नहीं हैं। संकेतों और उत्तरों में व्यक्तिगत डेटा तब तक बेनकाब हो जाता है जब तक कि कॉल लॉग होने पर PII मास्किंग (PII_RESPONSE_SANITIZATION, डिफ़ॉल्ट रूप से बंद) चालू न हो। नो-लॉग API कुंजी स्टोर के साथ की गई कॉल में कोई पेलोड नहीं होता है, इसलिए उनमें कुछ भी नहीं होता है।",
+    "fieldMaxBodyBytes": "प्रति फ़ील्ड अधिकतम पेलोड बाइट्स",
+    "fieldMaxBodyBytesHint": "लंबे पेलोड को छोटा किया जाता है, गिराया नहीं जाता",
+    "fieldEnabled": "सक्षम — प्रति घंटा निर्यात में शामिल है",
+    "saveChanges": "परिवर्तनों को सुरक्षित करें",
+    "createDestination": "गंतव्य बनाएँ",
+    "editDialogTitle": "निर्यात गंतव्य संपादित करें",
+    "addDialogTitle": "निर्यात गंतव्य जोड़ें"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI खाते",

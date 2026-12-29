@@ -12,11 +12,11 @@
 
 **Vytvořil [Diego Souza](https://github.com/diegosouzapw)**
 
-<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Nikdy nepřestávejte programovat. Každý AI nástroj → 541 poskytovatelů — 140+ s bezplatnou nabídkou — přes jediný endpoint. Claude Code, Codex, Cursor, Cline, Copilot a Antigravity do BEZPLATNÝCH Claude / GPT / Gemini s automatickým přepnutím. Skládaná komprese RTK + Caveman šetří 15–95 % tokenů (v průměru ~89 %) — nikdy nenarazíte na limity. 541 AI poskytovatelů · 140+ s bezplatnou nabídkou · 22 strategií routování · začněte za $0. ~11,8B bezplatných tokenů měsíčně po započtení každého řádku katalogu, včetně ukončených nabídek"/>
+<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Nikdy nepřestávejte programovat. Každý AI nástroj → 548 poskytovatelů — 140+ s bezplatnou nabídkou — přes jediný endpoint. Claude Code, Codex, Cursor, Cline, Copilot a Antigravity do BEZPLATNÝCH Claude / GPT / Gemini s automatickým přepnutím. Skládaná komprese RTK + Caveman šetří 15–95 % tokenů (v průměru ~89 %) — nikdy nenarazíte na limity. 548 AI poskytovatelů · 140+ s bezplatnou nabídkou · 22 strategií routování · začněte za $0. ~11,8B bezplatných tokenů měsíčně po započtení každého řádku katalogu, včetně ukončených nabídek"/>
 
 <br/>
 
-**~11,8B\* bezplatných tokenů měsíčně. 541 poskytovatelů, 78 s bezplatným přístupem. 311 různých bezplatných modelů.**
+**~11,8B\* bezplatných tokenů měsíčně. 548 poskytovatelů, 78 s bezplatným přístupem. 311 různých bezplatných modelů.**
 
 OmniRoute zpřístupňuje bezplatné tarify desítek AI poskytovatelů prostřednictvím jediného API `/v1`, spolu s vašimi placenými klíči a libovolným vlastním endpointem kompatibilním s OpenAI nebo Anthropic. Pro každý požadavek vybere trasu a při dosažení limitu jednoho poskytovatele přejde k dalšímu. Sleduje každou kvótu, takže víte, kolik vám zbývá, a komprese promptů umožňuje využít každou kvótu déle. To vše je zdarma a s otevřeným zdrojovým kódem.
 
@@ -213,7 +213,7 @@ curl http://localhost:20128/v1/chat/completions \
 
 # Příslib
 
-<img src="../../diagrams/promise-pillars.svg" width="100%" alt="The Promise — Jeden koncový bod a 541 poskytovatelů. Automatické záložní směrování udržuje provoz, dokud je k dispozici jiný zdravý cíl. Šest pilířů: odolné záložní směrování napříč 541 poskytovateli · až 95% úspora tokenů u způsobilých úloh · začněte za $0 se 140+ poskytovateli s bezplatnou nabídkou a 59 poskytovateli s opakovanou nebo bezklíčovou nabídkou zdarma navždy · 39 integrací CLI/agentů prostřednictvím jediné konfigurace · kompatibilita s OpenAI, Claude, Gemini a Responses API na /v1 · produkční řízení včetně jističů, utajení TLS, 129 nástrojů MCP, A2A, paměti, ochranných mechanismů, evaluací a více než 65 000 statických deklarací testů napříč více než 9 500 sledovanými testovacími soubory."/>
+<img src="../../diagrams/promise-pillars.svg" width="100%" alt="The Promise — Jeden koncový bod a 548 poskytovatelů. Automatické záložní směrování udržuje provoz, dokud je k dispozici jiný zdravý cíl. Šest pilířů: odolné záložní směrování napříč 548 poskytovateli · až 95% úspora tokenů u způsobilých úloh · začněte za $0 se 140+ poskytovateli s bezplatnou nabídkou a 59 poskytovateli s opakovanou nebo bezklíčovou nabídkou zdarma navždy · 39 integrací CLI/agentů prostřednictvím jediné konfigurace · kompatibilita s OpenAI, Claude, Gemini a Responses API na /v1 · produkční řízení včetně jističů, utajení TLS, 129 nástrojů MCP, A2A, paměti, ochranných mechanismů, evaluací a více než 65 000 statických deklarací testů napříč více než 9 500 sledovanými testovacími soubory."/>
 
 <br/>
 <br/>
@@ -366,7 +366,7 @@ Zablokovaná, vypršelá a kreditově vyčerpaná připojení jsou terminální 
 
 ## Čím se OmniRoute odlišuje
 
-<img src="../../diagrams/comparison-table.svg" width="100%" alt="Čím se OmniRoute odlišuje — aktuální snímek funkcí ve srovnání s 9router, OpenRouter, CLIProxyAPI a LiteLLM napříč 13 schopnostmi. OmniRoute: 541 poskytovatelů, 140+ poskytovatelů s bezplatnou nabídkou, 22 strategií směrování, komprese tokenů pomocí 13 enginů, vestavěný server MCP se 129 nástroji, protokol agentů A2A, perzistentní paměť, ochranné mechanismy, cloudoví agenti, utajení otisku TLS, Desktop/Termux/PWA a 67 lokalizací uživatelského rozhraní i18n. OmniRoute je licencován pod MIT a lze jej hostovat samostatně. Schopnosti a počty konkurentů se mohou měnit; viz odkazovaná metodika."/>
+<img src="../../diagrams/comparison-table.svg" width="100%" alt="Čím se OmniRoute odlišuje — aktuální snímek funkcí ve srovnání s 9router, OpenRouter, CLIProxyAPI a LiteLLM napříč 13 schopnostmi. OmniRoute: 548 poskytovatelů, 140+ poskytovatelů s bezplatnou nabídkou, 22 strategií směrování, komprese tokenů pomocí 13 enginů, vestavěný server MCP se 129 nástroji, protokol agentů A2A, perzistentní paměť, ochranné mechanismy, cloudoví agenti, utajení otisku TLS, Desktop/Termux/PWA a 67 lokalizací uživatelského rozhraní i18n. OmniRoute je licencován pod MIT a lze jej hostovat samostatně. Schopnosti a počty konkurentů se mohou měnit; viz odkazovaná metodika."/>
 
 <sub>📊 Kompletní metodika a podrobnosti o jednotlivých funkcích ve srovnání s 9router, OpenRouter, CLIProxyAPI a LiteLLM → [`docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md)</sub>
 
@@ -728,11 +728,11 @@ deyin.ai a Zoo Code nejsou v katalogu ani v manifestu CLI. Nakonfigurujte je jak
 
 <a id="ai-providers"></a>
 
-## 541 poskytovatelů AI, 78 s bezplatným přístupem
+## 548 poskytovatelů AI, 78 s bezplatným přístupem
 
 Každé číslo počítá něco jiného. Žádné z nich se nepřičítá k jinému.
 
-<img src="../../diagrams/provider-numbers.svg" width="100%" alt="Co jednotlivá čísla počítají. 541 registrovaných poskytovatelů. Více než 140 označených nabídkou zdarma. 78 s bezplatným přístupem: 75 s klíčem API, 1 bez klíče, 2 prostřednictvím účtu nástroje a 0 prostřednictvím webového chatu. 369 řádků katalogu s bezplatným přístupem, 311 různých bezplatných modelů, 40 opakujících se nebo bezklíčových poskytovatelů a 34 fondů s publikovanou kvótou. Přibližně 11,8 miliardy bezplatných tokenů měsíčně při započtení každého řádku katalogu včetně ukončených nabídek; přibližně 135 milionů měsíčně při započtení každé sdílené kvóty pouze jednou."/>
+<img src="../../diagrams/provider-numbers.svg" width="100%" alt="Co jednotlivá čísla počítají. 548 registrovaných poskytovatelů. Více než 140 označených nabídkou zdarma. 78 s bezplatným přístupem: 75 s klíčem API, 1 bez klíče, 2 prostřednictvím účtu nástroje a 0 prostřednictvím webového chatu. 369 řádků katalogu s bezplatným přístupem, 311 různých bezplatných modelů, 40 opakujících se nebo bezklíčových poskytovatelů a 34 fondů s publikovanou kvótou. Přibližně 11,8 miliardy bezplatných tokenů měsíčně při započtení každého řádku katalogu včetně ukončených nabídek; přibližně 135 milionů měsíčně při započtení každé sdílené kvóty pouze jednou."/>
 
 <sub>Katalog chatu: statické seznamy modelů od 255 poskytovatelů, 3 335 dvojic poskytovatel/model, 1 614 různých nezpracovaných ID modelů.</sub>
 
@@ -769,7 +769,7 @@ Každé číslo počítá něco jiného. Žádné z nich se nepřičítá k jin�
   </tr>
 </table>
 
-<sub>Zobrazeno je 18 ze 541 registrovaných poskytovatelů. Všechny najdete v [referenci poskytovatelů](docs/reference/PROVIDER_REFERENCE.md).</sub>
+<sub>Zobrazeno je 18 ze 548 registrovaných poskytovatelů. Všechny najdete v [referenci poskytovatelů](docs/reference/PROVIDER_REFERENCE.md).</sub>
 
 </div>
 
@@ -868,9 +868,9 @@ Shromážděno 2026-12-23.
 | stažení npm za posledních 30 dní             |   249,000+ | `omniroute`, 30 dní před datem sběru                                                                   |
 | stažení Dockeru, oba obrazy                  | 2,688,000+ | `diegosouzapw/omniroute` a `cheaperinference/omniroute`, od února 2026                                 |
 | všechna stažení prostředků vydání na GitHubu |   775,000+ | Instalační programy a manifesty aktualizací, zdrojové archivy, SBOM a volitelné balíčky                |
-| Členové Discordu                             |      2,578 | Členové serveru Discord tohoto projektu                                                                |
-| Členové Telegramu                            |      2,414 | Členové skupiny Telegramu tohoto projektu                                                              |
-| Sledující na WhatsAppu                       |        379 | Sledující kanálu WhatsApp tohoto projektu                                                              |
+| Členové Discordu                             |      2,579 | Členové serveru Discord tohoto projektu                                                                |
+| Členové Telegramu                            |      2,415 | Členové skupiny Telegramu tohoto projektu                                                              |
+| Sledující na WhatsAppu                       |        384 | Sledující kanálu WhatsApp tohoto projektu                                                              |
 | stažení npm od prvního zveřejnění            | 1,450,000+ | `omniroute`, 14. února – 15. listopadu 2026                                                            |
 | historická stažení obrazu Dockeru            |  2,167,893 | `diegosouzapw/omniroute`, únor – 29. listopadu 2026                                                    |
 | stažení obrazu organizace v Dockeru          |      7,906 | `cheaperinference/omniroute`, oficiální obraz, 16.–29. listopadu 2026                                  |
@@ -1428,12 +1428,12 @@ Názvy a popisky videí jsou dílem jejich autorů. Některé slibují více, ne
 
 | <img width="2000" height="0" alt=""> Platforma |     Videa | Známá zhlédnutí |
 | ---------------------------------------------- | --------: | --------------: |
-| YouTube                                        |     2,547 |      17,527,377 |
-| Instagram                                      |       680 |      18,210,203 |
-| TikTok                                         |       838 |      13,668,846 |
-| **Celkem**                                     | **4,065** |  **49,406,426** |
+| YouTube                                        |     2,622 |      17,527,377 |
+| Instagram                                      |       691 |      18,210,203 |
+| TikTok                                         |       866 |      13,668,846 |
+| **Celkem**                                     | **4,179** |  **49,406,426** |
 
-Stav k 2026-12-23: **4,065 jedinečných videí** (YouTube 2,547 · TikTok 838 · Instagram 680), **49,406,426 známých zhlédnutí**, **2,505 kanálů a profilů**. Duplicitní záznamy se slučují podle kanonické URL a zachovává se nejvyšší počet; videa, u kterých zatím není počet zhlédnutí k dispozici, se nezapočítávají. Časy sběru dat se liší podle platformy.
+Stav k 2026-12-23: **4,179 jedinečných videí** (YouTube 2,622 · TikTok 866 · Instagram 691), **49,406,426 známých zhlédnutí**, **2,588 kanálů a profilů**. Duplicitní záznamy se slučují podle kanonické URL a zachovává se nejvyšší počet; videa, u kterých zatím není počet zhlédnutí k dispozici, se nezapočítávají. Časy sběru dat se liší podle platformy.
 
 ### Pokud jste vytvořili video
 
@@ -1484,7 +1484,7 @@ S čím je OmniRoute vytvořen, jak je deklarováno v [`package.json`](../../../
   <tr><td nowrap><b>Runtime</b></td><td>Node.js <code>&gt;=22.22.2 &lt;23 || &gt;=24.0.0 &lt;27</code> (22.x od 22.22.2 a 24.x až 26.x). Bun 1.4.5 je připnutý pouze ke spuštění několika sestavovacích skriptů a pro cestu kompatibility typu best-effort; nejde o podporovaný runtime</td></tr>
   <tr><td nowrap><b>Jazyk</b></td><td>TypeScript 6 pro aplikaci a streamovací engine (<code>src/</code> a <code>open-sse/</code>); CLI <code>omniroute</code> v <code>bin/</code> je JavaScript v ES modulech</td></tr>
   <tr><td nowrap><b>Framework</b></td><td>Next.js 16 + React 19 + Tailwind CSS 4 s dodávanou sadou UI komponent Keak CI (<code>packages/ui-kit</code>)</td></tr>
-  <tr><td nowrap><b>Databáze</b></td><td>SQLite s žurnálováním WAL prostřednictvím better-sqlite3, s řetězcem záložních ovladačů — 213 modulů v <code>src/lib/db/</code>, 281 migrací</td></tr>
+  <tr><td nowrap><b>Databáze</b></td><td>SQLite s žurnálováním WAL prostřednictvím better-sqlite3, s řetězcem záložních ovladačů — 216 modulů v <code>src/lib/db/</code>, 283 migrací</td></tr>
   <tr><td nowrap><b>Paměť</b></td><td>Fulltextové vyhledávání SQLite FTS5 + vektory embeddingů kvantizované na int8 s typovaným úbytkem; volitelně Qdrant</td></tr>
   <tr><td nowrap><b>Schémata</b></td><td>Zod 4 — kontrakty API a validace vstupů/výstupů nástrojů MCP</td></tr>
   <tr><td nowrap><b>Protokoly</b></td><td>MCP (stdio / SSE / Streamable HTTP, 129 nástrojů) + A2A v0.3 (JSON-RPC 2.0 + SSE) s kompatibilitou klienta A2A v1.0</td></tr>

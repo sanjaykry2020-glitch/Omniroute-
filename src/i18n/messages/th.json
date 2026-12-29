@@ -369,6 +369,8 @@
     "skipToContent": "ข้ามไปที่เนื้อหา",
     "maintenanceServerIssues": "เซิร์ฟเวอร์กำลังประสบปัญหา คุณลักษณะบางอย่างอาจไม่พร้อมใช้งาน",
     "maintenanceServerUnreachable": "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กำลังเชื่อมต่อใหม่...",
+    "sessionEnded": "เซสชั่นของคุณสิ้นสุดลงแล้ว คัดลอกสิ่งที่คุณยังไม่ได้บันทึก จากนั้นลงชื่อเข้าใช้อีกครั้ง",
+    "signInAgain": "ลงชื่อเข้าใช้อีกครั้ง",
     "accept": "ยอมรับ",
     "accountId": "รหัสบัญชี",
     "alias": "นามแฝง",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "เข้มงวด",
     "queryPlaceholder": "ป้อนคำค้นหา...",
     "providerAuto": "อัตโนมัติ (ถูกที่สุด)",
+    "comboOption": "คอมโบ: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "ข่าว",
     "optionAny": "ใดก็ได้",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — ฟลีตเอเจนต์เขียนโค้ดที่โฮสต์เอง; โปรไฟล์ auth เดียวชี้ทั้งหมดไปที่ OmniRoute",
       "whycodes": "เอเจนต์ CLI อัตโนมัติ WhyCodes พร้อม base URL ที่เข้ากันได้กับ OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & เอเจนต์เขียนโค้ด vibe-acp — ผู้ให้บริการแบบกำหนดเองผ่าน ~/.vibe/config.toml",
-      "zed": "โปรแกรมแก้ไขโค้ด Zed — เอเจนต์ในตัวผ่านผู้ให้บริการที่เข้ากันได้กับ OpenAI"
+      "zed": "โปรแกรมแก้ไขโค้ด Zed — เอเจนต์ในตัวผ่านผู้ให้บริการที่เข้ากันได้กับ OpenAI",
+      "atomcode": "เอเจนต์การเข้ารหัสเทอร์มินัล AtomCode พร้อมผู้ให้บริการที่เข้ากันได้กับ OpenAI ใน config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro ต้องการบัญชี Amazon"
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "ติดตั้ง",
+            "desc": "npm ติดตั้ง -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "ฐาน URL"
+          },
+          "3": {
+            "title": "คีย์API"
+          },
+          "4": {
+            "title": "เลือกรุ่น"
+          },
+          "5": {
+            "title": "เพิ่มผู้ให้บริการ",
+            "desc": "ผนวกบล็อกด้านล่างเข้ากับ config.toml หากไฟล์มีบัญชี Omniroute อยู่แล้ว ให้แก้ไขรายการนั้นแทน: TOML ไม่อนุญาตให้ใช้ตารางเดียวกันสองครั้ง"
+          },
+          "6": {
+            "title": "ทำให้เป็นรูปแบบเริ่มต้น"
+          }
+        },
+        "notes": {
+          "0": "AtomCode อ่าน ~/.atomcode/config.toml หรือ $ATOMCODE_HOME/config.toml เมื่อตั้งค่าตัวแปรนั้น สำหรับรุ่นอื่นเพิ่มอีก [models.* ] ตารางที่มีบัญชีเดียวกัน AtomCode ถือว่าหน้าต่างบริบทโทเค็น 128000 ตั้งค่า context_window ในตารางโมเดลเมื่อคุณแตกต่าง"
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "การค้นหาโมเดลทั่วโลก (การรวมแบบกำหนดเอง)",
     "builderGlobalSearchPlaceholder": "ค้นหารูปแบบจากผู้ให้บริการทั้งหมด (เช่น opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "เพิ่มทั้งหมด",
+    "builderGlobalAddSelected": "เพิ่มรายการที่เลือก ({count})",
+    "builderGlobalClearSelection": "ล้างการเลือก",
+    "builderGlobalHiddenSelections": "{count} ถูกเลือกไว้นอกผลลัพธ์เหล่านี้",
+    "builderGlobalSelectModel": "เลือก {model} จาก {provider}",
     "builderGlobalShortcuts": "ทางลัด:",
     "builderGlobalNoResults": "ไม่พบโมเดลสำหรับ \"{query}\".",
     "builderGlobalProviderLabel": "ผู้ให้บริการ:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "ตัวยึดตำแหน่งคุกกี้เว็บ Grok",
     "herokuBaseUrlHint": "คำแนะนำ URL ฐานของ Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "คงค่าเริ่มต้นไว้สำหรับ Firecrawl cloud หรือป้อน URL ของเซิร์ฟเวอร์ Firecrawl ที่โฮสต์เอง การค้นหาเว็บปฏิเสธที่อยู่ในท้องถิ่นและส่วนตัว เว้นแต่การตั้งค่าเซิร์ฟเวอร์จะอนุญาต",
     "hideEmail": "ซ่อนอีเมล",
     "imageProviders": "ผู้ให้บริการรูปภาพ",
     "videoProviders": "การสร้างวิดีโอ",
     "embeddingRerankProviders": "การฝังและการจัดอันดับใหม่",
     "imagesShortLabel": "ป้ายชื่อแบบสั้นสำหรับรูปภาพ",
     "llmProviders": "ผู้ให้บริการ LLM",
-    "localProviderApiKeyOptionalHint": "คำแนะนำคีย์ API ของผู้ให้บริการภายในเครื่อง (ไม่บังคับ)",
-    "localProviderBaseUrlHint": "คำแนะนำ URL ฐานของผู้ให้บริการภายในเครื่อง",
+    "localServerApiKeyOptionalHint": "ไม่จำเป็น. เว้นว่างไว้หากเซิร์ฟเวอร์ {provider} ของคุณไม่จำเป็นต้องใช้คีย์ API",
+    "localServerBaseUrlHint": "URL ของเซิร์ฟเวอร์ {provider} ของคุณ ค่าเริ่มต้น: {baseUrl}",
     "localProviders": "ผู้ให้บริการภายในเครื่อง",
     "maxConcurrentWholeNumberError": "ข้อผิดพลาด: จำนวนการทำงานพร้อมกันสูงสุดต้องเป็นจำนวนเต็ม",
     "m365TierLabel": "ระดับ Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "ปักหมุดผู้ให้บริการนี้ไว้กับระดับการกำหนดเส้นทาง แทนที่จะปล่อยให้ OmniRoute คาดเดาจากราคาของโมเดล",
     "museSparkWebCookieHint": "คำแนะนำคุกกี้เว็บ Muse Spark",
     "museSparkWebCookiePlaceholder": "ตัวยึดตำแหน่งคุกกี้เว็บ Muse Spark",
+    "nativeJsonSchemaDescription": "ส่งต่อ response_format json_schema ไม่เปลี่ยนแปลงแทนที่จะดาวน์เกรดเป็น json_object",
+    "nativeJsonSchemaLabel": "รองรับสคีมา JSON ดั้งเดิม",
     "oauth": "OAuth",
     "openCliTools": "เปิดเครื่องมือ CLI",
     "openSettings": "เปิดการตั้งค่า",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "ตรวจจับงานพื้นหลังโดยอัตโนมัติ (ชื่อเรื่อง, สรุป) และเปลี่ยนเส้นทางไปยังโมเดลที่ถูกกว่า",
     "enableDegradation": "เปิดใช้งานการลดระดับงานพื้นหลัง",
     "enableDegradationHint": "เมื่อเปิดใช้งาน งานพื้นหลังเช่นการสร้างชื่อเรื่องและสรุปจะถูกเปลี่ยนเส้นทางไปยังโมเดลที่ถูกกว่าโดยอัตโนมัติ",
+    "taskRoutingTitle": "การกำหนดเส้นทางแบบรับรู้งาน",
+    "taskRoutingDesc": "กำหนดเส้นทางคำขอแต่ละรายการไปยังโมเดลที่คุณเลือกตามประเภทของงาน",
+    "taskRoutingEnable": "เปิดใช้งานการกำหนดเส้นทาง Task-Aware",
+    "taskRoutingEnableHint": "ในขณะที่เปิดอยู่ แบบจำลองที่ลูกค้าขอจะถูกแทนที่ด้วยแบบจำลองที่ตั้งไว้สำหรับประเภทงานของคำขอ ปิดโดยค่าเริ่มต้น",
+    "taskRoutingAnchorTitle": "หนึ่งรุ่นต่อการสนทนา",
+    "taskRoutingAnchorHint": "ตัดสินใจจากพรอมต์แรกของการสนทนาและเก็บโมเดลนั้นไว้ทุกเทิร์น เพื่อให้แคชของพรอมต์ยังคงอุ่นอยู่ แนะนำสำหรับเอเจนต์การเขียนโค้ด เช่น Claude Code และ Codex",
+    "taskRoutingModelsTitle": "รุ่นต่อประเภทงาน",
+    "taskRoutingModelsHint": "เว้นประเภทงานว่างไว้เพื่อคงแบบจำลองที่ลูกค้าขอไว้",
+    "taskRoutingKeepRequested": "เก็บรุ่นที่ขอไว้",
+    "taskRoutingRestoreDefaults": "คืนค่าเริ่มต้น",
+    "taskRoutingTaskCoding": "การเข้ารหัส",
+    "taskRoutingTaskAnalysis": "การวิเคราะห์",
+    "taskRoutingTaskSummarization": "สรุป",
+    "taskRoutingTaskBackground": "งานเบื้องหลัง",
+    "taskRoutingTaskVision": "รูปภาพ",
+    "taskRoutingTaskCreative": "การเขียนเชิงสร้างสรรค์",
+    "taskRoutingTaskChat": "แชททั่วไป",
+    "taskRoutingComplexityTitle": "ส่งข้อความพร้อมท์ที่ซับซ้อนไปยังโมเดลที่แข็งแกร่งกว่า",
+    "taskRoutingComplexityHint": "ให้คะแนนพร้อมท์ตั้งแต่ 0 ถึง 100 (พร้อมต์แรกเมื่อเปิดหนึ่งโมเดลต่อการสนทนา) คำขอของตัวแทนที่หรือสูงกว่าเกณฑ์จะเป็นไปที่โมเดลด้านล่าง คำขอที่ไม่มีเครื่องมือ งานพื้นหลัง และรูปภาพไม่เคยทำ",
+    "taskRoutingComplexityModel": "รุ่นที่แข็งแกร่งยิ่งขึ้น",
+    "taskRoutingComplexityThreshold": "เกณฑ์",
+    "taskRoutingComplexityModelRequired": "เลือกรุ่นที่แข็งแกร่งกว่านี้เพื่อเปิดใช้งาน",
+    "taskRoutingStats": "ตรวจสอบคำขอ {detected} แล้ว กำหนดเส้นทาง {routed}",
+    "taskRoutingLoadFailed": "โหลดการตั้งค่าการกำหนดเส้นทาง Task-Aware ไม่ได้",
+    "taskRoutingSaveFailed": "ไม่สามารถบันทึกการเปลี่ยนแปลงได้ ลองอีกครั้ง",
     "tasksDetected": "งานที่ตรวจพบ",
     "degradationMap": "แผนผังการลดระดับโมเดล",
     "premiumModel": "โมเดลพรีเมียม",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "ยังไม่ได้กำหนดค่านามแฝงแบบตรงกันทุกประการ",
     "wildcardRulesTitle": "กฎไวลด์การ์ด",
     "noWildcardAliasesConfigured": "ยังไม่ได้กำหนดค่านามแฝงแบบไวลด์การ์ด",
+    "dbAliasesTitle": "นามแฝง DB",
+    "dbAliasesDesc": "นามแฝงที่จัดเก็บไว้ในเนมสเปซฐานข้อมูล พวกเขามีส่วนร่วมในการกำหนดเส้นทางแม้ว่าจะไม่มีแถวการตั้งค่าแสดงที่นี่ก็ตาม",
+    "noDbAliasesConfigured": "ไม่มีนามแฝง DB เก็บไว้",
+    "dbAliasOrphaned": "เด็กกำพร้า",
+    "dbAliasOrphanedTitle": "ผู้ให้บริการเป้าหมายไม่มีอยู่อีกต่อไป คำขอจับคู่ — ล้มเหลวด้วย 401",
     "overview": "ภาพรวม",
     "unknownError": "ข้อผิดพลาดที่ไม่ทราบสาเหตุ",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "ข้ามการรีเซ็ต 5 ชั่วโมงเมื่อกรอบเวลารายสัปดาห์เหลือน้อยกว่าเปอร์เซ็นต์นี้",
     "bankedResetAutoApplyExpiringHoursLabel": "กรอบเวลาเครดิตที่กำลังจะหมดอายุ (ชั่วโมง)",
     "bankedResetAutoApplyExpiringHoursHint": "เครดิตที่จะหมดอายุภายในหลายชั่วโมงนี้สามารถแลกได้แม้จะไม่มีขีดจำกัดก็ตาม",
+    "bankedResetAutoApplyExpiringMinutesLabel": "กรอบเวลาเครดิตที่กำลังจะหมดอายุ (นาที)",
+    "bankedResetAutoApplyExpiringMinutesHint": "นาทีพิเศษที่เพิ่มเข้าไปในชั่วโมงข้างต้น: โดยชั่วโมง 0 และนาทีที่ 10 เครดิตจะหมดอายุใน 10 นาทีหรือน้อยกว่านั้นจึงจะถือว่าเข้าเกณฑ์ ตั้งค่านาทีกลับเป็น 0 เพื่อให้ใช้เวลาเต็มชั่วโมงต่อไป",
     "bankedResetAutoApplyExpiringUsedLabel": "การใช้เครดิตขั้นต่ำที่หมดอายุ (%)",
     "bankedResetAutoApplyExpiringUsedHint": "สำหรับเครดิตที่หมดอายุ บัญชีจะต้องใช้หน้าต่างที่ยุ่งที่สุดอย่างน้อยเปอร์เซ็นต์นี้",
     "bankedResetAutoApplyPoolTitle": "สระน้ำ",
@@ -10580,6 +10650,7 @@
         "usa": "สหรัฐฯ",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (แอฟริกาใต้)",
+        "russian": "ภาษารัสเซีย",
         "full": "ทั้งหมด"
       },
       "builtinTypes": "ประเภทในตัว",
@@ -10606,7 +10677,12 @@
         "za_id": "หมายเลข ID ของแอฟริกาใต้",
         "za_phone": "หมายเลขโทรศัพท์ของแอฟริกาใต้",
         "za_vat": "หมายเลข VAT ของแอฟริกาใต้",
-        "za_tax_ref": "การอ้างอิงภาษีของแอฟริกาใต้"
+        "za_tax_ref": "การอ้างอิงภาษีของแอฟริกาใต้",
+        "phone_ru": "หมายเลขโทรศัพท์ของรัสเซีย",
+        "passport_ru": "หนังสือเดินทางภายในของรัสเซีย",
+        "snils_ru": "ตัวเลข SNILS ของรัสเซีย",
+        "inn_ru": "ภาษี INN ของรัสเซีย IDs",
+        "vin": "หมายเลขประจำตัวยานพาหนะ (VIN)"
       },
       "customPatterns": "รูปแบบที่กำหนดเอง",
       "customPatternsDesc": "ส่วนที่ตรงกันจะถูกแทนที่ด้วย [CUSTOM_REDACTED] ได้สูงสุด {max} รูปแบบ รูปแบบที่เสี่ยงต่อการย้อนรอยแบบหายนะจะถูกปฏิเสธ",
@@ -10617,6 +10693,7 @@
       "sampleText": "ข้อความตัวอย่างสำหรับทดสอบรูปแบบ",
       "test": "ทดสอบ",
       "testMatches": "ตรงกัน {count} รายการ",
+      "notMaskedInStream": "ในการตอบกลับแบบสตรีม ส่วนหนึ่งของตัวอย่างนี้จะถูกแสดงก่อนที่รูปแบบจะตรงกัน",
       "testFailed": "รูปแบบถูกปฏิเสธ: {message}",
       "add": "เพิ่มรูปแบบ",
       "saved": "บันทึกแล้ว",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "หรือส่งพอร์ตแดชบอร์ดผ่าน SSH และโหลด OmniRoute ใหม่ผ่านอุโมงค์:",
     "googleLoopbackTunnelNote": "แทนที่ {userPlaceholder} ด้วยชื่อผู้ใช้ SSH ของคุณ รักษาเทอร์มินัลให้เปิดอยู่ จากนั้นเปิด {localUrl} และเชื่อมต่ออีกครั้งจากที่นั่น",
     "googleLoopbackHeadlessAlt": "สำหรับการใช้งานแบบไม่มีหัวอย่างสมบูรณ์โดยไม่มีการเรียกกลับในเครื่องเลย <a>กำหนดค่า Google OAuth credentials ของคุณเอง</a> พร้อมกับ URL พื้นฐานสาธารณะ",
+    "googlePublicCallbackNotice": "Google จะเปลี่ยนเส้นทางกลับไปที่ {redirectUri} ซึ่ง OmniRoute ให้บริการ หากเบราว์เซอร์ไม่กลับสู่กล่องโต้ตอบนี้โดยอัตโนมัติ ให้คัดลอก callback URL จากแถบที่อยู่และวางไว้ด้านล่าง",
     "remoteAccessInfo": "การเข้าถึงระยะไกล: เนื่องจากคุณเข้าถึง OmniRoute จากระยะไกล หลังจากได้รับอนุญาต คุณจะเห็นหน้าข้อผิดพลาด (ไม่พบ localhost) นี่เป็นเรื่องปกติ — เพียงคัดลอก URL แบบเต็มจากแถบที่อยู่ของเบราว์เซอร์แล้ววางไว้ด้านล่าง",
     "loopbackMismatchTitle": "ไม่สามารถลงชื่อเข้าใช้จากที่อยู่นี้ได้",
     "loopbackMismatchWhatHappened": "เกิดอะไรขึ้น",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "ตั้งแต่ต้นจนจบ",
     "throughputRate": "{value} โทเคน/วินาที",
     "throughputMeasuredExplanation": "Post-first-token ใช้เวลาระหว่างผู้ให้บริการรายแรกและรายสุดท้ายในการอ่านเอาต์พุตและไม่รวมโทเค็นแรก จากต้นทางถึงปลายทางใช้โทเค็นเอาต์พุตทั้งหมดและระยะเวลาคำขอทั้งหมด การนำส่งแบบบัฟเฟอร์สามารถเพิ่มอัตราที่วัดได้",
-    "throughputExplanation": "อัตราทั้งสองใช้จำนวนที่มากกว่าระหว่างจำนวนโทเคนเอาต์พุตและจำนวนโทเคนการให้เหตุผล อัตราหลังโทเคนแรกจะหัก TTFT ที่ถูกต้องออก มิฉะนั้นจะใช้ระยะเวลาทั้งหมด ส่วนอัตราตั้งแต่ต้นจนจบจะใช้ระยะเวลาทั้งหมดเสมอ การตอบกลับแบบบัฟเฟอร์อาจมีอัตราการส่งแบบเบิร์สต์สูงได้โดยที่โมเดลไม่ได้สร้างเร็วขึ้น"
+    "throughputExplanation": "อัตราทั้งสองใช้จำนวนที่มากกว่าระหว่างจำนวนโทเคนเอาต์พุตและจำนวนโทเคนการให้เหตุผล อัตราหลังโทเคนแรกจะหัก TTFT ที่ถูกต้องออก มิฉะนั้นจะใช้ระยะเวลาทั้งหมด ส่วนอัตราตั้งแต่ต้นจนจบจะใช้ระยะเวลาทั้งหมดเสมอ การตอบกลับแบบบัฟเฟอร์อาจมีอัตราการส่งแบบเบิร์สต์สูงได้โดยที่โมเดลไม่ได้สร้างเร็วขึ้น",
+    "hiddenRows": "{count} ซ่อนอยู่",
+    "hideInternal": "ซ่อนภายใน",
+    "hideInternalTooltip": "ซ่อนคำขอภายใน (การซิงค์โมเดล การทดสอบการเชื่อมต่อ การทดสอบโมเดล การทดสอบคอมโบ)",
+    "hideEmbeddings": "ซ่อนการฝัง",
+    "hideEmbeddingsTooltip": "ซ่อนคำขอฝัง (/v1/embeddings)",
+    "hideCategories": "หมวดหมู่",
+    "hideCategoriesTitle": "ซ่อนหมวดหมู่คำขอ",
+    "hideCategoriesShowAll": "แสดงทั้งหมด",
+    "hideCategoriesResetDefaults": "รีเซ็ตค่าเริ่มต้น",
+    "categoryEmbeddings": "การฝัง",
+    "categoryRerank": "จัดอันดับใหม่",
+    "categorySearch": "ค้นหา",
+    "categoryImages": "รูปภาพ",
+    "categoryVideos": "วิดีโอ",
+    "categoryMusic": "ดนตรี",
+    "categoryChat": "แชท",
+    "categoryResponses": "คำตอบ",
+    "categoryMessages": "ข้อความ",
+    "categoryCompletions": "สำเร็จ",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "ทั้งหมด",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "ใบรับรองไม่ได้รับความเชื่อถือ",
     "investigatingNotice": "เอเจนต์นี้อยู่ระหว่างการตรวจสอบ กำลังยืนยันโฮสต์และ API surface การตั้งค่าจะพร้อมใช้งานเมื่อมีการจัดทำเอกสาร API ต้นน้ำแล้ว",
     "modelMappingsLabel": "การจับคู่โมเดล",
+    "captureOnlyNotice": "จับภาพเท่านั้น: AgentBridge บันทึกคำขอของตัวแทนนี้ไปยังโฮสต์ด้านบนในตัวตรวจสอบการรับส่งข้อมูลและส่งต่อโดยไม่มีการเปลี่ยนแปลง การแม็ปโมเดลใช้ไม่ได้",
     "sourceModel": "โมเดลต้นทาง (เนทีฟของเอเจนต์)",
     "targetModel": "โมเดลปลายทาง (OmniRoute)",
     "noMappings": "ไม่ได้กำหนดค่าการจับคู่โมเดล เรียกใช้ตัวช่วยตั้งค่าเพื่อตรวจหาโมเดลโดยอัตโนมัติ",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "ต้านแรงโน้มถ่วง CLI: ไป crypto/tls HTTP/1.1 ขนส่ง",
         "description": "กำหนดเส้นทางคำขอต้านแรงโน้มถ่วง CLI ขาออกผ่านตัวเลือก Go HTTP/1.1 sidecar รถเทียมข้างรถจักรยานยนต์จะต้องพร้อมใช้งานเมื่อสตาร์ทรถ การดึงข้อมูลแบบมาตรฐานจะใช้เมื่อรถเทียมข้างรถจักรยานยนต์ไม่พร้อมใช้งานหรือการลองใหม่อีกครั้งอย่างปลอดภัย ปิดโดยค่าเริ่มต้น"
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "แท็กคำขอแคชอุ่น",
+        "description": "จัดเก็บประเภทคำขอ cache_warm ในบันทึกการโทรสำหรับคำขอที่จำกัดเอาต์พุตไว้ที่ 1 โทเค็น (max_tokens, max_completion_tokens หรือ max_output_tokens) และตั้งชื่อเซสชันของไคลเอ็นต์ ซึ่งเป็นรูปร่างของการเล่นซ้ำแบบ warm-cache พร้อมต์ ดังนั้นการรับส่งข้อมูลแบบ warm จึงสามารถบอกได้นอกเหนือจากการเปลี่ยนผู้ใช้ แท็กบันทึกเท่านั้น: การกำหนดเส้นทาง โควต้า และตัวนับการใช้งานจะไม่เปลี่ยนแปลง ปิดตามค่าเริ่มต้น: แถวเหล่านั้นคงประเภทคำขอว่างไว้เหมือนเมื่อก่อน"
       }
     },
     "envOnlyHint": "อ่านจากสภาพแวดล้อมการปรับใช้ แดชบอร์ดไม่สามารถเปลี่ยนแปลงได้"
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "ความถี่ที่รายการนี้ดึงข้อมูลใหม่จากเซิร์ฟเวอร์",
     "autoRefresh": "รีเฟรชอัตโนมัติ",
     "loading": "กำลังโหลดบทสนทนา...",
+    "noConversations": "ยังไม่มีการสนทนาหลายรอบ",
+    "generating": "กำลังสร้าง...",
+    "turnsCount": "{count, plural, one {# เลย} other {# เปลี่ยน}}",
     "colConversation": "การสนทนา",
     "colTurns": "รอบการสนทนา",
     "colContinuation": "การสนทนาต่อเนื่อง",
@@ -17973,7 +18079,24 @@
     "btnDisable": "ปิดใช้งาน",
     "btnEnable": "เปิดใช้งาน",
     "btnEdit": "แก้ไข",
-    "btnDelete": "ลบ"
+    "btnDelete": "ลบ",
+    "fieldName": "ชื่อ",
+    "fieldNamePlaceholder": "โกดังผลิต",
+    "fieldType": "ประเภทปลายทาง",
+    "keepStoredValue": "เว้นว่างไว้เพื่อเก็บค่าที่เก็บไว้",
+    "fieldBatchSize": "ขนาดชุด",
+    "fieldBatchSizeHint": "แถวต่อชุดเคอร์เซอร์",
+    "fieldMaxRows": "แถวสูงสุดต่อการวิ่ง",
+    "fieldMaxRowsHint": "แคปการทำงานรายชั่วโมงเดียว",
+    "fieldIncludeBodies": "ส่งออกพร้อมท์และการตอบกลับ",
+    "fieldIncludeBodiesNotice": "จัดส่งเพย์โหลดคำขอและการตอบกลับที่แสดงในบานหน้าต่างรายละเอียดบันทึก รวมถึงมุมมองไคลเอ็นต์และผู้ให้บริการของการโทรแต่ละครั้ง ช่องข้อมูลรับรองจะถูกปกปิด ปุ่มที่วางลงในพรอมต์ไม่ได้ ข้อมูลส่วนบุคคลในการแจ้งเตือนและการตอบกลับจะถูกเปิดเผย เว้นแต่ว่าการมาสก์ PII (PII_RESPONSE_SANITIZATION ปิดโดยค่าเริ่มต้น) จะเปิดอยู่เมื่อมีการบันทึกการโทร การโทรที่ทำโดยใช้คีย์ API ที่ไม่บันทึกจะไม่เก็บเพย์โหลด ดังนั้นจึงไม่มีการดำเนินการใด ๆ",
+    "fieldMaxBodyBytes": "เพย์โหลดไบต์สูงสุดต่อฟิลด์",
+    "fieldMaxBodyBytesHint": "เพย์โหลดที่ยาวขึ้นจะถูกตัดทอน ไม่ทิ้ง",
+    "fieldEnabled": "เปิดใช้งาน — แล้วในการส่งออกรายชั่วโมง",
+    "saveChanges": "บันทึกการเปลี่ยนแปลง",
+    "createDestination": "สร้างจุดหมายปลายทาง",
+    "editDialogTitle": "แก้ไขปลายทางการส่งออก",
+    "addDialogTitle": "เพิ่มปลายทางการส่งออก"
   },
   "cliproxyHealth": {
     "cardTitle": "บัญชี CLIProxyAPI",

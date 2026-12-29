@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Rajan on oltava positiivinen kokonaisluku.",
     "starHint": "★ OmniRoute on ilmainen. Jos se auttoi, tähti auttaa muita löytämään sen: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} toimii vain tällä koneella, mutta kohde on {server}. Mitään ei muutettu.",
+    "useThere": "  Suorita kyseiselle palvelimelle: omniroute {alternative}",
+    "runOnThatMachine": "  Suorita se kyseiselle palvelimelle kyseisessä koneessa.",
+    "runHere": "  Käytä tälle koneelle: --base-url {url}",
+    "actsHere": "omniroute {command} vaikuttaa tähän koneeseen, ei {server} hen.",
+    "needsValue": "--base-url ja --context tarvitsevat arvon. Mitään ei muutettu."
+  },
   "setup": {
     "title": "OmniRoute-asennus",
+    "database": "Tietokanta: {path}",
+    "askPassword": "Asetetaanko järjestelmänvalvojan salasana nyt?",
     "passwordPrompt": "Ylläpitäjän salasana",
+    "confirmPassword": "Vahvista salasana",
+    "passwordMismatch": "Salasanat eivät täsmää.",
+    "passwordTooShort": "Salasanassa on oltava vähintään 8 merkkiä.",
+    "passwordSkipped": "Salasanan asetus ohitettu. Kojelautaan kirjautuminen pysyy poissa käytöstä.",
+    "askProvider": "Lisätäänkö ensimmäinen palveluntarjoajasi nyt?",
+    "chooseProvider": "Valitse palveluntarjoaja:",
+    "provider": "Palveluntarjoaja",
+    "providerApiKey": "{name} API avain",
+    "providerApiKeyRequired": "Tarjoajan API avain vaaditaan. Ohita --api-key tai OMNIROUTE_API_KEY.",
     "providerPrompt": "Oletuspalveluntarjoaja (jätä tyhjäksi ohittaaksesi)",
     "done": "Asennus valmis",
     "passwordSet": "Ylläpitäjän salasana määritetty",
@@ -27,8 +46,10 @@
     "testPassed": "Palveluntarjoajan testi onnistui",
     "testFailed": "Palveluntarjoajan testi epäonnistui: {error}",
     "loginEnabled": "Kirjautuminen: käytössä (salasana päivitetty)",
+    "loginUnchanged": "Kirjautuminen: käytössä",
     "loginDisabled": "Kirjautuminen: poistettu käytöstä",
     "providerInfo": "Palveluntarjoaja: {info}",
+    "providerSkipped": "Palveluntarjoaja: ohitettu",
     "opencode": "Asenna ja määritä mukana toimitettu @omniroute/opencode-plugin OpenCodea varten"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Hallinnoi kustannusbudjetteja",
+      "unknownKey": "Millään API -näppäimellä ei ole nimeä tai ID \"{scope}\". Jokainen budjetti kuuluu yhteen API avaimeen.",
+      "ambiguousKey": "Useita API -näppäimiä kutsutaan nimellä \"{scope}\". Käytä jotakin näistä IDs: {ids}",
       "set": {
-        "scope": "Budjetin laajuus (oletus: global)",
-        "period": "Budjettijakso: daily|weekly|monthly (oletus: monthly)"
+        "key": "Rajoitavan API -näppäimen nimi tai ID",
+        "period": "Budjettijakso: daily|weekly|monthly (oletus: monthly)",
+        "invalidAmount": "Virheellinen summa: {amount}. Poista rajoitukset käyttämällä numeroa, joka on suurempi kuin 0, tai \"käyttöbudjetin nollaus <key>\".",
+        "limitEnded": "Varoitus: \"{name}\":n {period} raja ${limit} ei ole enää voimassa. Se tuli päivittäisestä rajasta. Aseta se uudelleen suorittamalla: omniroute usage budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Poistetaanko kaikki budjettirajat \"{name}\"? Myös sen varoituskynnys ja palautusaika menetetään."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Suodata lokit API-avaimen mukaan"
     },
     "utilization": {
-      "description": "Näytä API-avaimen käyttöastemittarit",
-      "api_key": "Suodata API-avaimen mukaan"
+      "description": "Näytä API-avaimen käyttöastemittarit"
     },
     "history": {
       "description": "Näytä pyyntöhistoria",
@@ -295,7 +322,6 @@
     "confirmRestore": "Korvataanko nykyiset tiedot varmuuskopiolla ajankohdalta {ts}?",
     "createDescription": "Luo varmuuskopio OmniRoute-tiedoista",
     "nameOpt": "Mukautettu varmuuskopion nimi",
-    "cloudOpt": "Lataa varmuuskopio pilvitallennustilaan",
     "encryptOpt": "Salaa varmuuskopio AES-256-GCM-salauksella",
     "keyFileOpt": "Salauslausetta sisältävän tiedoston polku",
     "excludeOpt": "Ohita tiedostot, jotka vastaavat kuviota (voidaan toistaa)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Salauslause:",
     "noPassphrase": "Salauslause vaaditaan salattua varmuuskopiota varten.",
     "restoreDecryptFailed": "Varmuuskopion {name} salausta ei voitu purkaa (väärä tunnuslause tai vahingoittunut tiedosto); mikään ei muuttunut.",
-    "cloudFailed": "Varoitus: lataus pilveen epäonnistui. Paikallinen varmuuskopio tallennettiin.",
-    "cloudUploaded": "Varmuuskopio ladattu pilveen: {url}",
+    "cloudRefused": "--cloud ei toimi ja on nyt hylätty. Mitään ei tehty. Ilman sitä varmuuskopio säilyy tällä koneella.",
     "auto": {
       "title": "Varmuuskopiointiaikataulu",
       "enableDescription": "Ota ajastetut automaattiset varmuuskopiot käyttöön",
@@ -357,6 +382,15 @@
     "noProviders": "Palveluntarjoajia ei ole määritetty. Lisää palveluntarjoaja komennolla: omniroute keys add"
   },
   "update": {
+    "description": "Tarkista OmniRoute päivitykset tai ota ne käyttöön",
+    "title": "OmniRoute päivitys",
+    "current": "Nykyinen versio: {version}",
+    "latest": "Uusin versio: {version}",
+    "currentUnknown": "Nykyistä versiota ei voitu määrittää",
+    "latestUnknown": "Uusinta versiota ei voitu tarkistaa. Onko npm saatavilla?",
+    "applyHint": "Suorita `omniroute update --apply` asentaaksesi automaattisesti.",
+    "confirm": "Jatketaanko päivitystä {latest}?",
+    "backupFailed": "Varmuuskopion luominen epäonnistui. Peruutetaan päivitys.",
     "checking": "Tarkistetaan päivityksiä...",
     "upToDate": "Käytössä on jo uusin versio ({version}).",
     "available": "Päivitys saatavilla: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Näytettävien lokirivien määrä",
     "typeRequired": "Tunnelin tyyppi vaaditaan.",
     "noLogs": "Lokeja ei ole saatavilla.",
-    "notAvailable": "Tunnelin tietoja ei ole saatavilla.",
-    "noTunnels": "Ei aktiivisia tunneleita.",
+    "approveFirst": "Tailscale tarvitsee ensin hyväksynnän. Avaa {url} ja yritä uudelleen.",
+    "notOpened": "Tunneli ei avautunut.",
+    "stillOpen": "Tunneli on edelleen auki.",
     "infoTitle": "Tunnelin tiedot: {type}",
     "rotated": "Tunnelin URL-osoite vaihdettu: {url}",
     "confirmRotate": "Vaihdetaanko tunnelin {type} URL-osoite? (uusi URL-osoite luodaan)"
@@ -583,8 +618,7 @@
       "description": "Luettele asennetut taidot",
       "type": "Suodata tyypin perusteella (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Näytä vain käytössä olevat taidot",
-      "disabled": "Näytä vain käytöstä poistetut taidot",
-      "api_key": "Suodata API-avaimen perusteella"
+      "disabled": "Näytä vain käytöstä poistetut taidot"
     },
     "get": {
       "description": "Hae taidon tiedot tunnuksen perusteella"
@@ -1027,16 +1061,13 @@
       "provider": "Palveluntarjoajan nimi",
       "baseUrl": "Solmun perus-URL",
       "name": "Solmun nimi",
-      "weight": "Kuormantasauksen painoarvo",
-      "region": "Aluetunniste",
+      "type": "Mitä API solmu puhuu",
+      "apiType": "OpenAI API, jota solmu palvelee (chat, vastaukset, upotukset, ...)",
       "authHeader": "Mukautettu todennusotsake (key=value)"
     },
     "update": {
       "baseUrl": "Uusi perus-URL",
-      "name": "Uusi nimi",
-      "weight": "Uusi painotus",
-      "region": "Uusi alue",
-      "enabled": "Ota käyttöön tai poista käytöstä (true|false)"
+      "name": "Uusi nimi"
     },
     "remove": {
       "yes": "Ohita vahvistus"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Ehdota tehtävään parasta yhdistelmää tekoälypisteytyksen avulla",
       "task": "Tehtävän kuvaus",
-      "maxCost": "Enimmäiskustannus pyyntöä kohden Yhdysvaltain dollareina",
-      "maxLatencyMs": "Enimmäisviive millisekunteina",
-      "weights": "JSON-pisteytyspainot, esim. {\"latency\":0.7,\"cost\":0.3}",
       "top": "Näytettävien parhaiden ehdokkaiden määrä (oletus: 5)",
       "explain": "Tulosta perustelut vakiovirhetulosteeseen",
       "switch": "Aktivoi parhaaksi sijoittunut yhdistelmä"
@@ -1292,9 +1320,7 @@
     "filter": "Suodata tason mukaan (error,warn,info) — pilkuilla eroteltuina",
     "lines": "Haettavien rivien määrä",
     "timeout": "Yhteyden aikakatkaisu millisekunteina",
-    "baseUrl": "OmniRoute API:n perus-URL-osoite",
     "requestId": "Suodata pyynnön tunnuksen mukaan",
-    "apiKey": "Suodata API-avaimen mukaan",
     "combo": "Suodata yhdistelmän nimen mukaan",
     "status": "Suodata HTTP-tilakoodin mukaan",
     "durationMin": "Pyynnön vähimmäiskesto millisekunteina",

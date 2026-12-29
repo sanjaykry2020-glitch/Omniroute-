@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Grensen må være et positivt heltall.",
     "starHint": "★ OmniRoute er gratis. Hvis det hjalp, hjelper en stjerne andre med å finne den: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} fungerer bare på denne maskinen, men målet er {server}. Ingenting ble endret.",
+    "useThere": "  For den serveren, kjør: omniroute {alternative}",
+    "runOnThatMachine": "  For den serveren, kjør den på den maskinen.",
+    "runHere": "  For denne maskinen, bruk: --base-url {url}",
+    "actsHere": "omniroute {command} virker på denne maskinen, ikke på {server}.",
+    "needsValue": "--base-url og --context trenger en verdi. Ingenting ble endret."
+  },
   "setup": {
     "title": "Oppsett av OmniRoute",
+    "database": "Database: {path}",
+    "askPassword": "Vil du angi et administratorpassord nå?",
     "passwordPrompt": "Administratorpassord",
+    "confirmPassword": "Bekreft passord",
+    "passwordMismatch": "Passord stemmer ikke.",
+    "passwordTooShort": "Passordet må være på minst 8 tegn.",
+    "passwordSkipped": "Passordoppsett hoppet over. Dashboard-pålogging forblir deaktivert.",
+    "askProvider": "Vil du legge til din første leverandør nå?",
+    "chooseProvider": "Velg en leverandør:",
+    "provider": "Leverandør",
+    "providerApiKey": "{name} API nøkkel",
+    "providerApiKeyRequired": "Leverandørens API nøkkel kreves. Pass --api-key eller OMNIROUTE_API_KEY.",
     "providerPrompt": "Standardleverandør (la stå tomt for å hoppe over)",
     "done": "Oppsett fullført",
     "passwordSet": "Administratorpassord konfigurert",
@@ -27,8 +46,10 @@
     "testPassed": "Leverandørtesten var vellykket",
     "testFailed": "Leverandørtesten mislyktes: {error}",
     "loginEnabled": "Innlogging: aktivert (passord oppdatert)",
+    "loginUnchanged": "Pålogging: aktivert",
     "loginDisabled": "Innlogging: deaktivert",
     "providerInfo": "Leverandør: {info}",
+    "providerSkipped": "Leverandør: hoppet over",
     "opencode": "Installer og konfigurer den medfølgende @omniroute/opencode-plugin for OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Administrer kostnadsbudsjetter",
+      "unknownKey": "Ingen API nøkkel har navnet eller ID \"{scope}\". Hvert budsjett tilhører én API nøkkel.",
+      "ambiguousKey": "Flere API -nøkler heter \"{scope}\". Bruk en av disse IDs: {ids}",
       "set": {
-        "scope": "Budsjettomfang (standard: globalt)",
-        "period": "Budsjettperiode: daily|weekly|monthly (standard: monthly)"
+        "key": "Navn eller ID på API -tasten for å begrense",
+        "period": "Budsjettperiode: daily|weekly|monthly (standard: monthly)",
+        "invalidAmount": "Ugyldig beløp: {amount}. Bruk et tall over 0, eller \"bruksbudsjett tilbakestill <key>\" for å fjerne grensene.",
+        "limitEnded": "Advarsel: {period} grensen på ${limit} på \"{name}\" gjelder ikke lenger. Det kom fra den daglige grensen. For å sette den på nytt, kjør: omniroute bruksbudsjett sett {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Vil du fjerne hver budsjettgrense på \"{name}\"? Dens advarselsterskel og tilbakestillingstid går også tapt."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Filtrer logger etter API-nøkkel"
     },
     "utilization": {
-      "description": "Vis måledata for bruk av API-nøkler",
-      "api_key": "Filtrer etter API-nøkkel"
+      "description": "Vis måledata for bruk av API-nøkler"
     },
     "history": {
       "description": "Vis forespørselshistorikk",
@@ -295,7 +322,6 @@
     "confirmRestore": "Vil du overskrive gjeldende data med sikkerhetskopien fra {ts}?",
     "createDescription": "Opprett en sikkerhetskopi av OmniRoute-data",
     "nameOpt": "Egendefinert navn på sikkerhetskopi",
-    "cloudOpt": "Last opp sikkerhetskopien til skylagring",
     "encryptOpt": "Krypter sikkerhetskopien med AES-256-GCM",
     "keyFileOpt": "Bane til filen som inneholder passordfrasen for kryptering",
     "excludeOpt": "Ekskluder filer som samsvarer med mønsteret (kan gjentas)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Passordfrase for kryptering:",
     "noPassphrase": "Passordfrase er påkrevd for krypterte sikkerhetskopier.",
     "restoreDecryptFailed": "Backup {name} kunne ikke dekrypteres (feil passordfrase eller skadet fil); ingenting ble endret.",
-    "cloudFailed": "Advarsel: Opplasting til skyen mislyktes. Den lokale sikkerhetskopien ble lagret.",
-    "cloudUploaded": "Sikkerhetskopi lastet opp til skyen: {url}",
+    "cloudRefused": "--cloud fungerer ikke og er nå nektet. Ingenting ble gjort. Uten den beholdes sikkerhetskopien på denne maskinen.",
     "auto": {
       "title": "Tidsplan for sikkerhetskopiering",
       "enableDescription": "Aktiver planlagte automatiske sikkerhetskopier",
@@ -357,6 +382,15 @@
     "noProviders": "Ingen leverandører er konfigurert. Legg til en med: omniroute keys add"
   },
   "update": {
+    "description": "Se etter eller bruk OmniRoute -oppdateringer",
+    "title": "OmniRoute Oppdatering",
+    "current": "Gjeldende versjon: {version}",
+    "latest": "Siste versjon: {version}",
+    "currentUnknown": "Kunne ikke fastslå gjeldende versjon",
+    "latestUnknown": "Kunne ikke sjekke siste versjon. Er npm tilgjengelig?",
+    "applyHint": "Kjør `omniroute update --apply` for å installere automatisk.",
+    "confirm": "Fortsette med oppdateringen til {latest}?",
+    "backupFailed": "Kunne ikke opprette sikkerhetskopi. Avbryter oppdatering.",
     "checking": "Ser etter oppdateringer...",
     "upToDate": "Allerede oppdatert ({version}).",
     "available": "Oppdatering tilgjengelig: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Antall logglinjer som skal vises",
     "typeRequired": "Tunneltype er påkrevd.",
     "noLogs": "Ingen logger er tilgjengelige.",
-    "notAvailable": "Tunnelinformasjon er ikke tilgjengelig.",
-    "noTunnels": "Ingen aktive tunneler.",
+    "approveFirst": "Tailscale trenger din godkjenning først. Åpne {url} og prøv igjen.",
+    "notOpened": "Tunnelen åpnet ikke.",
+    "stillOpen": "Tunnelen er fortsatt åpen.",
     "infoTitle": "Tunnelinformasjon: {type}",
     "rotated": "Tunnel-URL rotert: {url}",
     "confirmRotate": "Rotere tunnelen {type}? (en ny URL blir generert)"
@@ -583,8 +618,7 @@
       "description": "Vis installerte ferdigheter",
       "type": "Filtrer etter type (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Vis bare aktiverte ferdigheter",
-      "disabled": "Vis bare deaktiverte ferdigheter",
-      "api_key": "Filtrer etter API-nøkkel"
+      "disabled": "Vis bare deaktiverte ferdigheter"
     },
     "get": {
       "description": "Hent detaljer om en ferdighet etter ID"
@@ -1027,16 +1061,13 @@
       "provider": "Leverandørnavn",
       "baseUrl": "Basis-URL for noden",
       "name": "Nodenavn",
-      "weight": "Vekt for lastbalansering",
-      "region": "Regionkode",
+      "type": "Hvilken API noden snakker",
+      "apiType": "OpenAI API som noden betjener (chat, svar, innebygging, ...)",
       "authHeader": "Egendefinert autentiseringshode (key=value)"
     },
     "update": {
       "baseUrl": "Ny basis-URL",
-      "name": "Nytt navn",
-      "weight": "Ny vekt",
-      "region": "Ny region",
-      "enabled": "Aktiver eller deaktiver (true|false)"
+      "name": "Nytt navn"
     },
     "remove": {
       "yes": "Hopp over bekreftelse"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Foreslå den beste kombinasjonen for en oppgave ved hjelp av AI-poengberegning",
       "task": "Oppgavebeskrivelse",
-      "maxCost": "Maksimal kostnad per forespørsel i USD",
-      "maxLatencyMs": "Maksimal ventetid i millisekunder",
-      "weights": "JSON-vekter for poengberegning, f.eks. {\"latency\":0.7,\"cost\":0.3}",
       "top": "Antall toppkandidater som skal vises (standard: 5)",
       "explain": "Skriv begrunnelsen til stderr",
       "switch": "Aktiver den høyest rangerte kombinasjonen"
@@ -1292,9 +1320,7 @@
     "filter": "Filtrer etter nivå (error,warn,info) – kommaseparert",
     "lines": "Antall linjer som skal hentes",
     "timeout": "Tidsavbrudd for tilkobling i ms",
-    "baseUrl": "Basis-URL for OmniRoute API",
     "requestId": "Filtrer etter forespørsels-ID",
-    "apiKey": "Filtrer etter API-nøkkel",
     "combo": "Filtrer etter kombinasjonsnavn",
     "status": "Filtrer etter HTTP-statuskode",
     "durationMin": "Minste forespørselsvarighet i ms",

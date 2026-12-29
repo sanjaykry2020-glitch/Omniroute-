@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Oke ga-abụrịrị ọnụọgụ zuru ezu karịrị efu.",
     "starHint": "★ OmniRoute bụ n'efu. Ọ bụrụ na o nyere aka, kpakpando na-enyere ndị ọzọ aka ịchọta ya: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} na-arụ ọrụ naanị na igwe a, mana ebumnuche bụ {server}. Ọ dịghị ihe gbanwere.",
+    "useThere": "  Maka sava ahụ, gbaa ọsọ: omniroute {alternative}",
+    "runOnThatMachine": "  Maka ihe nkesa ahụ, gbanye ya na igwe ahụ.",
+    "runHere": "  Maka igwe a, jiri: --base-url {url}",
+    "actsHere": "omniroute {command} na-arụ ọrụ na igwe a, ọ bụghị na {server}.",
+    "needsValue": "--base-url na --context chọrọ uru. Ọ dịghị ihe gbanwere."
+  },
   "setup": {
     "title": "Ntọala OmniRoute",
+    "database": "Ebe nchekwa data: {path}",
+    "askPassword": "Tọọ paswọọdụ admin ugbu a?",
     "passwordPrompt": "Okwuntughe onye nchịkwa",
+    "confirmPassword": "Kwenye Na Okwuntughe",
+    "passwordMismatch": "Okwuntughe adabaghị.",
+    "passwordTooShort": "Okwuntughe ga-abụrịrị opekata mpe mkpụrụedemede 8.",
+    "passwordSkipped": "Mwube okwuntughe. Nbanye dashboard ka nwere nkwarụ.",
+    "askProvider": "Tinye onye na-eweta mbụ gị ugbu a?",
+    "chooseProvider": "Họrọ onye na-eweta:",
+    "provider": "Onye na-enye",
+    "providerApiKey": "{name} API",
+    "providerApiKeyRequired": "Achọrọ igodo API onye na-eweta. Gafe --api-key ma ọ bụ OMNIROUTE_API_KEY.",
     "providerPrompt": "Onye na-enye ọrụ ndabara (hapụ oghere ka ịwụfee)",
     "done": "Emechaala ntọala",
     "passwordSet": "Ahazila okwuntughe onye nchịkwa",
@@ -27,8 +46,10 @@
     "testPassed": "Nnwale onye na-enye ọrụ gara nke ọma",
     "testFailed": "Nnwale onye na-enye ọrụ dara: {error}",
     "loginEnabled": "Nbanye: agbanyere (emelitela okwuntughe)",
+    "loginUnchanged": "Nbanye: agbanyere",
     "loginDisabled": "Nbanye: agbanyụrụ",
     "providerInfo": "Onye na-enye ọrụ: {info}",
+    "providerSkipped": "Onye na-enye: mafere",
     "opencode": "Wụnye ma hazie @omniroute/opencode-plugin e jikọtara ọnụ maka OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Jikwaa mmefu ego",
+      "unknownKey": "Enweghị igodo API nwere aha ma ọ bụ ID \"{scope}\". Ego mmefu ọ bụla bụ nke otu igodo API.",
+      "ambiguousKey": "A na-akpọ ọtụtụ igodo API \"{scope}\". Jiri otu n'ime ndị a IDs: {ids}",
       "set": {
-        "scope": "Oke mmefu ego (ndabara: global)",
-        "period": "Oge mmefu ego: daily|weekly|monthly (ndabara: monthly)"
+        "key": "Aha ma ọ bụ ID nke igodo API ka amachi",
+        "period": "Oge mmefu ego: daily|weekly|monthly (ndabara: monthly)",
+        "invalidAmount": "Ego na-ezighi ezi: {amount}. Jiri nọmba dị n'elu 0, ma ọ bụ \"mgbanwe mmefu ego ojiji <key>\" iji wepụ oke.",
+        "limitEnded": "Ịdọ aka ná ntị: oke {period} nke ${limit} na \"{name}\" adịghịzi emetụta. O sitere na oke ụbọchị. Iji tọọ ya ọzọ, gbaa ọsọ: omniroute usage budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Wepu oke mmefu ego nke \"{name}\"? Ogologo ịdọ aka ná ntị ya na oge nrụpụta na-efunahụkwa."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Jiri API key nyochaa ndekọ"
     },
     "utilization": {
-      "description": "Gosi metrik ojiji API key",
-      "api_key": "Jiri API key nyochaa"
+      "description": "Gosi metrik ojiji API key"
     },
     "history": {
       "description": "Gosi akụkọ arịrịọ",
@@ -295,7 +322,6 @@
     "confirmRestore": "Jiri ndabere sitere na {ts} dochie data dị ugbu a?",
     "createDescription": "Mepụta ndabere nke data OmniRoute",
     "nameOpt": "Aha ndabere ahaziri iche",
-    "cloudOpt": "Bulite ndabere na nchekwa igwe ojii",
     "encryptOpt": "Jiri AES-256-GCM zoo ndabere",
     "keyFileOpt": "Ụzọ gaa na faịlụ nwere okwuntughe izochi data",
     "excludeOpt": "Wepụ faịlụ dabara na ụkpụrụ (enwere ike ikwugharị)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Okwuntughe izochi data:",
     "noPassphrase": "A chọrọ okwuntughe maka ndabere ezoro ezo.",
     "restoreDecryptFailed": "Enweghị ike ibelata {name} ndabere (passphrase na-ezighi ezi ma ọ bụ faịlụ mebiri emebi); ọ dịghị ihe gbanwere.",
-    "cloudFailed": "Ịdọ aka ná ntị: nbulite na igwe ojii dara. Echekwara ndabere mpaghara.",
-    "cloudUploaded": "Ebulitela ndabere igwe ojii: {url}",
+    "cloudRefused": "--cloud anaghị arụ ọrụ ma ugbu a jụrụ. Ọ dịghị ihe e mere. Enweghị ya, a na-edobe nkwado ndabere na mpaghara igwe a.",
     "auto": {
       "title": "Nhazi Oge Ndabere",
       "enableDescription": "Gbanye ndabere akpaaka a haziri oge",
@@ -357,6 +382,15 @@
     "noProviders": "Enweghị ndị na-eweta ọrụ ahaziri. Tinye otu na: omniroute keys add"
   },
   "update": {
+    "description": "Lelee maka ma ọ bụ tinye mmelite OmniRoute",
+    "title": "OmniRoute",
+    "current": "Ụdị dị ugbu a: {version}",
+    "latest": "Ụdị kachasị ọhụrụ: {version}",
+    "currentUnknown": "Enweghị ike ikpebi ụdị dị ugbu a",
+    "latestUnknown": "Enweghị ike ịlele ụdị kachasị ọhụrụ. Ọ dị npm?",
+    "applyHint": "Gbaa `omniroute update --apply` ka ịwụnye na-akpaghị aka.",
+    "confirm": "Gaa n'ihu na mmelite na {latest}?",
+    "backupFailed": "Ịmepụta ndabere adaghị. Imelite mmelite.",
     "checking": "Na-enyocha mmelite...",
     "upToDate": "Ọ dịlarị ọhụrụ ({version}).",
     "available": "Mmelite dị: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Ọnụọgụ ahịrị ndekọ a ga-egosi",
     "typeRequired": "Ụdị ọwara dị mkpa.",
     "noLogs": "Enweghị ndekọ dị.",
-    "notAvailable": "Ozi ọwara adịghị.",
-    "noTunnels": "Enweghị ọwara na-arụ ọrụ.",
+    "approveFirst": "Tailscale chọrọ nkwado gị nke mbụ. Mepee {url} wee nwaa ọzọ.",
+    "notOpened": "Ọwara ahụ emegheghị.",
+    "stillOpen": "Ọwara ka na-emeghe.",
     "infoTitle": "Ozi ọwara: {type}",
     "rotated": "Agbanweela URL ọwara: {url}",
     "confirmRotate": "Gbanwee ọwara {type}? (a ga-emepụta URL ọhụrụ)"
@@ -583,8 +618,7 @@
       "description": "Depụta nkà arụnyere",
       "type": "Nyochaa site n'ụdị (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Gosi naanị nkà enyere ikike",
-      "disabled": "Gosi naanị nkà agbanyụrụ",
-      "api_key": "Nyochaa site na API key"
+      "disabled": "Gosi naanị nkà agbanyụrụ"
     },
     "get": {
       "description": "Nweta nkọwa nkà site na ID"
@@ -1027,16 +1061,13 @@
       "provider": "Aha provider",
       "baseUrl": "URL ntọala maka ọnụ ahụ",
       "name": "Aha ọnụ",
-      "weight": "Ibu maka ikesa ibu",
-      "region": "Mkpado mpaghara",
+      "type": "Kedu API ọnụ na-ekwu",
+      "apiType": "OpenAI API nke ọnụ na-eje ozi ( nkata, nzaghachi, ntinye, ...)",
       "authHeader": "Auth header ahaziri (key=value)"
     },
     "update": {
       "baseUrl": "URL ntọala ọhụrụ",
-      "name": "Aha ọhụrụ",
-      "weight": "Ibu ọhụrụ",
-      "region": "Mpaghara ọhụrụ",
-      "enabled": "Gbanye ma ọ bụ gbanyụọ (true|false)"
+      "name": "Aha ọhụrụ"
     },
     "remove": {
       "yes": "Mafee nkwenye"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Jiri akara AI tụọ aro combo kacha mma maka otu ọrụ",
       "task": "Nkọwa ọrụ",
-      "maxCost": "Ọnụ ahịa kachasị elu maka arịrịọ ọ bụla na USD",
-      "maxLatencyMs": "Oge nchere kachasị elu na milisekọnd",
-      "weights": "Arọ akara JSON dịka {\"latency\":0.7,\"cost\":0.3}",
       "top": "Ọnụọgụ ndị ndọrọndọrọ kacha elu a ga-egosi (ndabara: 5)",
       "explain": "Bipụta ihe kpatara ya na stderr",
       "switch": "Mee ka combo nke nọ n'ọkwa kachasị elu rụọ ọrụ"
@@ -1292,9 +1320,7 @@
     "filter": "Họrọ site n'ọkwa (error,warn,info) — jiri rikọm kewaa ha",
     "lines": "Ọnụọgụ ahịrị a ga-eweta",
     "timeout": "Oge njikọ ga-akwụsị na ms",
-    "baseUrl": "URL ntọala OmniRoute API",
     "requestId": "Họrọ site na ID arịrịọ",
-    "apiKey": "Họrọ site na API key",
     "combo": "Jiri aha combo mee nzacha",
     "status": "Jiri koodu ọnọdụ HTTP mee nzacha",
     "durationMin": "Oge kacha nta arịrịọ ga-ewe na ms",

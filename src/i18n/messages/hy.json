@@ -369,6 +369,8 @@
     "skipToContent": "Անցնել բովանդակությանը",
     "maintenanceServerIssues": "Սերվերում խնդիրներ են առաջացել։ Որոշ գործառույթներ կարող են անհասանելի լինել։",
     "maintenanceServerUnreachable": "Սերվերն անհասանելի է։ Կապը վերականգնվում է...",
+    "sessionEnded": "Ձեր նիստն ավարտվել է: Պատճենեք այն ամենը, ինչ չեք պահել, ապա նորից մուտք գործեք:",
+    "signInAgain": "Նորից մուտք գործեք",
     "accept": "Ընդունել",
     "accountId": "Հաշվի ID",
     "alias": "Այլանուն",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Խիստ",
     "queryPlaceholder": "Մուտքագրեք որոնման հարցումը...",
     "providerAuto": "ավտոմատ (ամենաէժանը)",
+    "comboOption": "Կոմբոն՝ {name}",
     "searchTypeWeb": "վեբ",
     "searchTypeNews": "նորություններ",
     "optionAny": "ցանկացած",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — ինքնուրույն հոսթավորվող կոդավորման գործակալների խումբ․ նույնականացման մեկ պրոֆիլը բոլորին ուղղորդում է դեպի OmniRoute",
       "whycodes": "WhyCodes ինքնավար CLI գործակալ՝ OpenAI-համատեղելի հիմնական URL-ով",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp կոդավորման գործակալ — հատուկ մատակարար ~/.vibe/config.toml ֆայլի միջոցով",
-      "zed": "Zed կոդի խմբագիր — ներկառուցված գործակալ OpenAI-համատեղելի մատակարարի միջոցով"
+      "zed": "Zed կոդի խմբագիր — ներկառուցված գործակալ OpenAI-համատեղելի մատակարարի միջոցով",
+      "atomcode": "AtomCode տերմինալի կոդավորման գործակալ OpenAI-ի հետ համատեղելի մատակարարի հետ config.toml ում"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro-ն պահանջում է Amazon հաշիվ։"
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Տեղադրեք",
+            "desc": "npm տեղադրել -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Հիմք URL"
+          },
+          "3": {
+            "title": "API բանալի"
+          },
+          "4": {
+            "title": "Ընտրեք մոդել"
+          },
+          "5": {
+            "title": "Ավելացնել մատակարարին",
+            "desc": "Ներքևի բլոկը ավելացրեք config.toml ին: Եթե ֆայլն արդեն ունի omniroute հաշիվ, փոխարենը խմբագրեք այդ գրառումը. TOML թույլ չի տալիս նույն աղյուսակը երկու անգամ:"
+          },
+          "6": {
+            "title": "Դարձրեք այն լռելյայն մոդել"
+          }
+        },
+        "notes": {
+          "0": "AtomCode կարդում է ~/.atomcode/config.toml, կամ $ATOMCODE_HOME/config.toml, երբ այդ փոփոխականը սահմանված է: Մեկ այլ մոդելի համար ավելացրեք ևս մեկը [models.* ] աղյուսակ նույն հաշիվով։ AtomCode ենթադրում է 128000-նիշանոց համատեքստային պատուհան; սահմանեք context_window-ը մոդելային աղյուսակում, երբ ձերը տարբերվում է:"
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Մոդելների համընդհանուր որոնում (Անհատական կոմբո)",
     "builderGlobalSearchPlaceholder": "Որոնեք մոդելներ բոլոր մատակարարներում (օր.՝ opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Ավելացնել բոլորը",
+    "builderGlobalAddSelected": "Ավելացնել ընտրված ({count})",
+    "builderGlobalClearSelection": "Մաքրել ընտրությունը",
+    "builderGlobalHiddenSelections": "{count} ընտրվել է այս արդյունքներից դուրս",
+    "builderGlobalSelectModel": "Ընտրեք {model} {provider} ից",
     "builderGlobalShortcuts": "Դյուրանցումներ․",
     "builderGlobalNoResults": "«{query}» հարցման համար մոդել չի գտնվել։",
     "builderGlobalProviderLabel": "Մատակարար՝",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok Web Cookie-ի տեղապահ",
     "herokuBaseUrlHint": "Heroku-ի բազային URL-ի հուշում",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Պահպանեք լռելյայն Firecrawl ամպի համար, կամ մուտքագրեք ձեր ինքնակառավարվող Firecrawl սերվերի URL : Վեբ որոնումը մերժում է տեղական և մասնավոր հասցեները, քանի դեռ սերվերի կարգավորումները թույլ չեն տալիս դրանք:",
     "hideEmail": "Թաքցնել էլփոստը",
     "imageProviders": "Պատկերների մատակարարներ",
     "videoProviders": "Տեսանյութերի ստեղծում",
     "embeddingRerankProviders": "Էմբեդինգներ և վերադասակարգում",
     "imagesShortLabel": "Պատկերների կարճ պիտակ",
     "llmProviders": "LLM մատակարարներ",
-    "localProviderApiKeyOptionalHint": "Տեղային մատակարարի ընտրովի API բանալու հուշում",
-    "localProviderBaseUrlHint": "Տեղային մատակարարի բազային URL-ի հուշում",
+    "localServerApiKeyOptionalHint": "Ընտրովի: Թողեք դատարկ, եթե ձեր {provider} սերվերը չի պահանջում API բանալի:",
+    "localServerBaseUrlHint": "URL ձեր {provider} սերվերի. Կանխադրված՝ {baseUrl}",
     "localProviders": "Տեղային մատակարարներ",
     "maxConcurrentWholeNumberError": "Առավելագույն միաժամանակյա քանակը պետք է լինի ամբողջ թիվ",
     "m365TierLabel": "Copilot մակարդակ",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Ամրակցեք այս մատակարարին երթուղավորման որոշակի մակարդակին՝ թույլ չտալով OmniRoute-ին այն որոշել մոդելի գնագոյացման հիման վրա։",
     "museSparkWebCookieHint": "Muse Spark Web Cookie-ի հուշում",
     "museSparkWebCookiePlaceholder": "Muse Spark Web Cookie-ի տեղապահ",
+    "nativeJsonSchemaDescription": "Փոխանցել answer_format json_schema-ն անփոփոխ՝ այն json_object-ի իջեցնելու փոխարեն:",
+    "nativeJsonSchemaLabel": "Մայրենի JSON սխեմայի աջակցություն",
     "oauth": "OAuth",
     "openCliTools": "Բացել CLI գործիքները",
     "openSettings": "Բացել կարգավորումները",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Ինքնաբերաբար հայտնաբերել ֆոնային առաջադրանքները (վերնագրեր, ամփոփագրեր) և ուղղորդել դրանք դեպի ավելի էժան մոդելներ",
     "enableDegradation": "Միացնել ֆոնային առաջադրանքների մակարդակի իջեցումը",
     "enableDegradationHint": "Միացնելու դեպքում ֆոնային առաջադրանքները, ինչպիսիք են վերնագրերի ստեղծումը և ամփոփումը, ավտոմատ կերպով ուղղորդվում են դեպի ավելի էժան մոդելներ",
+    "taskRoutingTitle": "Task-Aware Routing",
+    "taskRoutingDesc": "Ուղղեք յուրաքանչյուր հարցում դեպի այն մոդելը, որը դուք ընտրում եք իր տեսակի համար",
+    "taskRoutingEnable": "Միացնել Task-Aware Routing-ը",
+    "taskRoutingEnableHint": "Մինչև միացված լինելը, հաճախորդի պահանջած մոդելը փոխարինվում է հարցման առաջադրանքի տեսակի համար սահմանված մոդելով: Լռելյայն անջատված է:",
+    "taskRoutingAnchorTitle": "Մեկ զրույցի մեկ մոդել",
+    "taskRoutingAnchorHint": "Որոշեք խոսակցության առաջին հուշումից և պահեք այդ մոդելը ամեն քայլափոխի, այնպես որ հուշման քեշը տաք մնա: Առաջարկվում է կոդավորման գործակալների համար, ինչպիսիք են Claude Code-ը և Codex:",
+    "taskRoutingModelsTitle": "Մոդել ըստ առաջադրանքի տեսակի",
+    "taskRoutingModelsHint": "Առաջադրանքի տեսակը դատարկ թողեք՝ հաճախորդի պահանջած մոդելը պահելու համար:",
+    "taskRoutingKeepRequested": "Պահպանեք պահանջվող մոդելը",
+    "taskRoutingRestoreDefaults": "Վերականգնել կանխադրվածները",
+    "taskRoutingTaskCoding": "Կոդավորում",
+    "taskRoutingTaskAnalysis": "Վերլուծություն",
+    "taskRoutingTaskSummarization": "Ամփոփումներ",
+    "taskRoutingTaskBackground": "Ֆոնային առաջադրանքներ",
+    "taskRoutingTaskVision": "Պատկերներ",
+    "taskRoutingTaskCreative": "Ստեղծագործական գրություն",
+    "taskRoutingTaskChat": "Ընդհանուր զրույց",
+    "taskRoutingComplexityTitle": "Ուղարկեք բարդ հուշումներ ավելի ուժեղ մոդելի",
+    "taskRoutingComplexityHint": "Հուշումը տալիս է 0-ից 100 (առաջին հուշումը, երբ յուրաքանչյուր խոսակցության մեկ մոդելը միացված է): Գործակալների խնդրանքները շեմից բարձր կամ ավելի բարձր գնում են ստորև ներկայացված մոդելին. հարցումներն առանց գործիքների, ֆոնային առաջադրանքներն ու պատկերները երբեք չեն անում:",
+    "taskRoutingComplexityModel": "Ավելի ուժեղ մոդել",
+    "taskRoutingComplexityThreshold": "շեմ",
+    "taskRoutingComplexityModelRequired": "Սա միացնելու համար ընտրեք ավելի ուժեղ մոդել:",
+    "taskRoutingStats": "{detected} հարցումները ստուգված են, {routed} ուղղորդված",
+    "taskRoutingLoadFailed": "Հնարավոր չէ բեռնել Task-Aware Routing կարգավորումները:",
+    "taskRoutingSaveFailed": "Փոփոխությունը չհաջողվեց պահել: Նորից փորձեք:",
     "tasksDetected": "Հայտնաբերված առաջադրանքներ",
     "degradationMap": "Մոդելների մակարդակի իջեցման քարտեզ",
     "premiumModel": "Պրեմիում մոդել",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Ճշգրիտ համընկնման կեղծանուններ կազմաձևված չեն։",
     "wildcardRulesTitle": "Փոխարինման նշաններով կանոններ",
     "noWildcardAliasesConfigured": "Փոխարինման նշաններով կեղծանուններ կազմաձևված չեն։",
+    "dbAliasesTitle": "DB Aliases",
+    "dbAliasesDesc": "Տվյալների բազայի անվանումների տարածքում պահվող անունները: Նրանք մասնակցում են երթուղիներին, թեև կարգավորումների ոչ մի տող չի ցուցադրում դրանք այստեղ:",
+    "noDbAliasesConfigured": "DB կեղծանուններ չեն պահվում:",
+    "dbAliasOrphaned": "որբացած",
+    "dbAliasOrphanedTitle": "Թիրախի մատակարարն այլևս գոյություն չունի — համապատասխան հարցումները ձախողվում են 401-ով:",
     "overview": "Ընդհանուր ակնարկ",
     "unknownError": "Անհայտ սխալ",
     "pricingSourceLiteLLM": "LiteLLM (Համայնք)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Բաց թողեք 5-ժամյա վերականգնումը, երբ շաբաթական պատուհանում այս տոկոսից քիչ է մնացել:",
     "bankedResetAutoApplyExpiringHoursLabel": "Ժամկետանց վարկային պատուհան (ժամ)",
     "bankedResetAutoApplyExpiringHoursHint": "Այսքան ժամերի ընթացքում ժամկետանց վարկը կարող է մարվել նույնիսկ առանց սահմանային պատի:",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Վարկի ժամկետը լրանում է (րոպե)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Լրացուցիչ րոպեներ ավելացվել են վերը նշված ժամերին. 0 ժամերի և 10 րոպեների դեպքում վարկի ժամկետը լրանում է 10 րոպեից կամ պակասից: Ամբողջ ժամերը շարունակելու համար րոպեները հետ դարձրեք 0-ի:",
     "bankedResetAutoApplyExpiringUsedLabel": "Վարկերի նվազագույն օգտագործման ժամկետը լրանում է (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Ժամկետանց վարկերի համար հաշիվը պետք է օգտագործած լինի իր ամենազբաղված պատուհանի առնվազն այս տոկոսը:",
     "bankedResetAutoApplyPoolTitle": "Լողավազան",
@@ -10580,6 +10650,7 @@
         "usa": "ԱՄՆ",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Հարավային Աֆրիկա)",
+        "russian": "ռուսերեն",
         "full": "Ամբողջական"
       },
       "builtinTypes": "Ներկառուցված տեսակներ",
@@ -10606,7 +10677,12 @@
         "za_id": "Հարավաֆրիկյան ID համարներ",
         "za_phone": "Հարավային Աֆրիկայի հեռախոսահամարներ",
         "za_vat": "Հարավաֆրիկյան VAT համարներ",
-        "za_tax_ref": "Հարավաֆրիկյան հարկային տեղեկանքներ"
+        "za_tax_ref": "Հարավաֆրիկյան հարկային տեղեկանքներ",
+        "phone_ru": "Ռուսական հեռախոսահամարներ",
+        "passport_ru": "Ռուսաստանի ներքին անձնագրեր",
+        "snils_ru": "Ռուսական SNILS համարներ",
+        "inn_ru": "Ռուսական INN հարկ IDs",
+        "vin": "Տրանսպորտային միջոցների նույնականացման համարներ (VIN)"
       },
       "customPatterns": "Հատուկ նմուշներ",
       "customPatternsDesc": "Համընկնումները փոխարինվում են [CUSTOM_REDACTED]-ով։ Մինչև {max} նմուշ։ Աղետալի հետընթացի ռիսկ ունեցող նմուշները մերժվում են։",
@@ -10617,6 +10693,7 @@
       "sampleText": "Նմուշը ստուգելու օրինակ տեքստ",
       "test": "Ստուգել",
       "testMatches": "Համընկնումներ՝ {count}",
+      "notMaskedInStream": "Հոսքային պատասխանում այս նմուշի մի մասը դուրս կգա նախքան նախշի համընկնումը:",
       "testFailed": "Նմուշը մերժվեց՝ {message}",
       "add": "Ավելացնել նմուշ",
       "saved": "Պահպանված է",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Կամ SSH-ի միջոցով վերահասցեագրեք կառավարման վահանակի պորտը և թունելի միջով վերաբեռնեք OmniRoute-ը․",
     "googleLoopbackTunnelNote": "Փոխարինեք {userPlaceholder}-ը ձեր SSH օգտանունով, տերմինալը բաց պահեք, ապա բացեք {localUrl}-ը և այնտեղից կրկին միացեք։",
     "googleLoopbackHeadlessAlt": "Առանց տեղային հետադարձ կանչի՝ լիովին առանց ինտերֆեյսի օգտագործման համար <a>կարգավորեք ձեր սեփական Google OAuth հավատարմագրերը</a> և հանրային բազային URL։",
+    "googlePublicCallbackNotice": "Google կվերաուղղորդի դեպի {redirectUri}, որը ծառայում է OmniRoute : Եթե զննարկիչը ինքնաբերաբար չի վերադառնում այս երկխոսությանը, պատճենեք հետադարձ զանգը URL հասցեի տողից և տեղադրեք այն ներքևում:",
     "remoteAccessInfo": "Հեռավար հասանելիություն․ քանի որ OmniRoute-ին հասանելիություն եք ստանում հեռավար, թույլտվությունից հետո կտեսնեք սխալի էջ (localhost-ը չի գտնվել)։ Սա նորմալ է․ պարզապես պատճենեք ամբողջ URL-ը ձեր դիտարկիչի հասցեագոտուց և տեղադրեք այն ստորև։",
     "loopbackMismatchTitle": "Այս հասցեից հնարավոր չէ ավարտել մուտքը",
     "loopbackMismatchWhatHappened": "Ինչ է տեղի ունենում",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Ծայրից ծայր",
     "throughputRate": "{value} թոքեն/վրկ",
     "throughputMeasuredExplanation": "Post-first-token-ը օգտագործում է առաջին և վերջին մատակարարի ընթերցումների միջև եղած ժամանակը և բացառում է առաջին նշանը: End-to-end օգտագործում է բոլոր ելքային նշանները և հարցման ամբողջական տևողությունը: Բուֆերացված առաքումը կարող է մեծացնել չափված արագությունը:",
-    "throughputExplanation": "Երկու արագություններն էլ հիմնվում են ելքի և դատողության թոքենների քանակներից ավելի մեծի վրա։ «Առաջին թոքենից հետո» ցուցանիշը բացառում է վավեր TTFT-ն. հակառակ դեպքում օգտագործվում է ամբողջ տևողությունը։ «Ծայրից ծայր» ցուցանիշը միշտ օգտագործում է ամբողջ տևողությունը։ Բուֆերացված պատասխանը կարող է ունենալ առաքման բարձր պոռթկային արագություն՝ առանց մոդելի ավելի արագ գեներացիայի։"
+    "throughputExplanation": "Երկու արագություններն էլ հիմնվում են ելքի և դատողության թոքենների քանակներից ավելի մեծի վրա։ «Առաջին թոքենից հետո» ցուցանիշը բացառում է վավեր TTFT-ն. հակառակ դեպքում օգտագործվում է ամբողջ տևողությունը։ «Ծայրից ծայր» ցուցանիշը միշտ օգտագործում է ամբողջ տևողությունը։ Բուֆերացված պատասխանը կարող է ունենալ առաքման բարձր պոռթկային արագություն՝ առանց մոդելի ավելի արագ գեներացիայի։",
+    "hiddenRows": "{count} թաքնված",
+    "hideInternal": "Թաքցնել ներքինը",
+    "hideInternalTooltip": "Թաքցնել ներքին հարցումները (model-sync, Connect-test, Model-test, Combo-test)",
+    "hideEmbeddings": "Թաքցնել ներդիրները",
+    "hideEmbeddingsTooltip": "Թաքցնել ներկառուցման հարցումները (/v1/embeddings)",
+    "hideCategories": "Կատեգորիաներ",
+    "hideCategoriesTitle": "Թաքցնել հարցումների կատեգորիաները",
+    "hideCategoriesShowAll": "Ցույց տալ բոլորը",
+    "hideCategoriesResetDefaults": "Վերականգնել կանխադրվածները",
+    "categoryEmbeddings": "Ներդրումներ",
+    "categoryRerank": "Վերադասակարգում",
+    "categorySearch": "Որոնում",
+    "categoryImages": "Պատկերներ",
+    "categoryVideos": "Տեսանյութեր",
+    "categoryMusic": "Երաժշտություն",
+    "categoryChat": "Զրուցարան",
+    "categoryResponses": "Պատասխաններ",
+    "categoryMessages": "Հաղորդագրություններ",
+    "categoryCompletions": "Ավարտումներ",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Բոլորը",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Վկայագիրը վստահելի չէ",
     "investigatingNotice": "Այս գործակալն ուսումնասիրման փուլում է։ Հոսթերը և API-ի ընդգրկույթը դեռ ճշտվում են։ Կարգավորումը հասանելի կլինի սկզբնաղբյուր API-ի փաստաթղթավորումից հետո։",
     "modelMappingsLabel": "Մոդելների համապատասխանեցումներ",
+    "captureOnlyNotice": "Միայն նկարել. AgentBridge գրանցում է այս գործակալի խնդրանքները վերը նշված տանտերերին Ճանապարհային տեսուչում և դրանք փոխանցում անփոփոխ: Մոդելի քարտեզագրումները չեն կիրառվում:",
     "sourceModel": "Սկզբնաղբյուր մոդել (գործակալի սեփական)",
     "targetModel": "Թիրախային մոդել (OmniRoute)",
     "noMappings": "Մոդելների համապատասխանեցումներ կազմաձևված չեն։ Գործարկեք կարգավորման օգնականը՝ մոդելներն ավտոմատ հայտնաբերելու համար։",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Հակագրավիտացիա CLI. Go crypto/tls HTTP/1.1 Տրանսպորտ",
         "description": "Երթուղի Antigravity CLI ելքային հարցումները կամընտիր Go HTTP/1.1 կողային սայլի միջոցով: Կողքը պետք է հասանելի լինի գործարկման պահին: Ստանդարտ առբերումն օգտագործվում է, երբ կողային սայլն անհասանելի է կամ նորից փորձն անվտանգ է: Լռելյայն անջատված է:"
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag Cache-Warm Requests",
+        "description": "Պահպանեք հարցումների տեսակը cache_warm զանգերի մատյանում այն հարցումը, որը սահմանում է իր ելքը 1 նշանով (max_tokens, max_completion_tokens կամ max_output_tokens) և անվանում է հաճախորդի նստաշրջանը, որը հուշում է քեշի ջերմ կրկնօրինակման ձևը, այնպես որ ջերմ երթևեկությունը կարող է տարբերվել օգտվողի հերթափոխից: Միայն գրանցամատյանի պիտակը. երթուղիները, քվոտաները և օգտագործման հաշվիչներն անփոփոխ են: Լռելյայն անջատված է. այդ տողերը պահում են հարցման դատարկ տեսակ, ինչպես նախկինում:"
       }
     },
     "envOnlyHint": "Կարդացեք տեղակայման միջավայրից: Վահանակը չի կարող փոխել այն:"
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Ինչքան հաճախ է այս ցուցակը Վերափոխվում սերվերից։",
     "autoRefresh": "Ավտո-նորոգում",
     "loading": "Կարգապահացումները բեռնվում են...",
+    "noConversations": "Բազմակողմանի խոսակցություններ դեռ չկան:",
+    "generating": "Ստեղծվում է…",
+    "turnsCount": "{count, plural, one {# հերթ} other {# դառնում}}",
     "colConversation": "Իրականացում",
     "colTurns": "Փոխանցումներ",
     "colContinuation": "Շարունակություն",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Անջատել",
     "btnEnable": "Միացնել",
     "btnEdit": "Խմբագրել",
-    "btnDelete": "Հեռացնել"
+    "btnDelete": "Հեռացնել",
+    "fieldName": "Անուն",
+    "fieldNamePlaceholder": "Արտադրական պահեստ",
+    "fieldType": "Նպատակակետի տեսակը",
+    "keepStoredValue": "Պահպանված արժեքը պահպանելու համար թողեք դատարկ",
+    "fieldBatchSize": "Խմբաքանակի չափը",
+    "fieldBatchSizeHint": "Տողեր մեկ կուրսորի խմբաքանակի համար",
+    "fieldMaxRows": "Առավելագույն տողեր մեկ վազքի համար",
+    "fieldMaxRowsHint": "Կափարիչներով մեկ ժամյա վազք",
+    "fieldIncludeBodies": "Արտահանել հուշումներ և պատասխաններ",
+    "fieldIncludeBodiesNotice": "Առաքում է հարցումների և պատասխանների օգտակար բեռները, որոնք ցուցադրված են Տեղեկամատյանների մանրամասների վահանակում, ներառյալ յուրաքանչյուր զանգի հաճախորդի և մատակարարի տեսակետները: Հավատարմագրերի դաշտերը խմբագրված են: Հուշումի մեջ փակցված բանալիները չեն: Անձնական տվյալները հուշումներում և պատասխաններում ուղարկվում են դիմակազերծված, բացառությամբ այն դեպքերի, երբ PII masking-ը (PII_RESPONSE_SANITIZATION, լռելյայն անջատված) միացված է, երբ զանգը գրանցվել է: Զանգերը, որոնք կատարվում են ոչ լոգարիթմական API բանալիով, չեն պահում օգտակար բեռներ, ուստի դրանք չեն կրում:",
+    "fieldMaxBodyBytes": "Առավելագույն ծանրաբեռնված բայթ յուրաքանչյուր դաշտում",
+    "fieldMaxBodyBytesHint": "Ավելի երկար օգտակար բեռները կտրված են, չեն ընկնում",
+    "fieldEnabled": "Միացված — ներառվում է ժամային արտահանման մեջ",
+    "saveChanges": "Պահպանել փոփոխությունները",
+    "createDestination": "Ստեղծել նպատակակետ",
+    "editDialogTitle": "Խմբագրել արտահանման նպատակակետը",
+    "addDialogTitle": "Ավելացնել արտահանման նպատակակետ"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI հաշվետվություններ",

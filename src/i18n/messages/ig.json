@@ -369,6 +369,8 @@
     "skipToContent": "Gafee gaa na ọdịnaya",
     "maintenanceServerIssues": "Sava na-enwe nsogbu. Ụfọdụ atụmatụ nwere ike ọ gaghị adị.",
     "maintenanceServerUnreachable": "Enweghị ike iru sava. Na-ejikọgharị...",
+    "sessionEnded": "Oge gị agwụla. Detuo ihe ọ bụla ị na-echekwabeghị, wee banye ọzọ.",
+    "signInAgain": "Banye ọzọ",
     "accept": "Nabata",
     "accountId": "ID akaụntụ",
     "alias": "Aha ọzọ",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Nke Siri Ike",
     "queryPlaceholder": "Tinye ajụjụ ọchụchọ...",
     "providerAuto": "akpaghị aka (nke kacha ọnụ ala)",
+    "comboOption": "Ngwakọta: {name}",
     "searchTypeWeb": "weebụ",
     "searchTypeNews": "ozi",
     "optionAny": "nke ọ bụla",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — ìgwè ndị nnọchi anya ide koodu a na-akwado n'onwe gị; otu profaịlụ nkwenye na-ejikọ ha niile na OmniRoute",
       "whycodes": "WhyCodes, onye nnọchi anya CLI na-arụ ọrụ n'onwe ya nwere base URL dakọtara na OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp nzuzo onye na-eweta — omenala site na ~/.vibe/config.toml",
-      "zed": "Ihe ndezi koodu Zed — onye nnọchi anya arụnyere n'ime site n'aka onye na-enye ọrụ dakọtara na OpenAI"
+      "zed": "Ihe ndezi koodu Zed — onye nnọchi anya arụnyere n'ime site n'aka onye na-enye ọrụ dakọtara na OpenAI",
+      "atomcode": "AtomCode ọdụ koodu onye na-eweta OpenAI dakọtara na config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro chọrọ akaụntụ Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Wụnye",
+            "desc": "npm tinye -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Base URL"
+          },
+          "3": {
+            "title": "API Key"
+          },
+          "4": {
+            "title": "Họrọ Ụdị"
+          },
+          "5": {
+            "title": "Tinye onye na-eweta ya",
+            "desc": "Tinye ngọngọ n'okpuru na config.toml. Ọ bụrụ na faịlụ ahụ enweelarị akaụntụ omniroute, dezie ntinye ahụ kama: TOML anaghị anabata otu tebụl ugboro abụọ."
+          },
+          "6": {
+            "title": "Mee ya ka ọ bụrụ ihe nlereanya"
+          }
+        },
+        "notes": {
+          "0": "AtomCode na-agụ ~/ .atomcode/config.toml, ma ọ bụ $ATOMCODE_HOME/config.toml mgbe agbanwere mgbanwe ahụ. Maka ihe nlereanya ọzọ, tinye otu ọzọ [ụdị.* ] table nwere otu akaụntụ. AtomCode na-ewere windo gburugburu 128000-token; tọọ context_window na tebụl nlereanya mgbe nke gị dị iche."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Ọchụchọ model zuru ụwa ọnụ (Custom combo)",
     "builderGlobalSearchPlaceholder": "Chọọ models n'ofe providers niile (dịka opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Tinye ha niile",
+    "builderGlobalAddSelected": "Tinye ahọpụtara ({count})",
+    "builderGlobalClearSelection": "Kpochapụ nhọrọ",
+    "builderGlobalHiddenSelections": "{count} ahọpụtara na mpụga nsonaazụ ndị a",
+    "builderGlobalSelectModel": "Họrọ {model} na {provider}",
     "builderGlobalShortcuts": "Ụzọ mkpirisi:",
     "builderGlobalNoResults": "Achọtaghị model maka \"{query}\".",
     "builderGlobalProviderLabel": "Onye na-eweta ọrụ:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Ebe ndokwa kuki Weebụ Grok",
     "herokuBaseUrlHint": "Ntụziaka URL ntọala Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Debe ndabara maka igwe ojii Firecrawl, ma ọ bụ tinye URL nke ihe nkesa Firecrawl nke gị kwadoro. Ọchịchọ Weebụ na-ajụ adreesị mpaghara na nkeonwe ọ gwụla ma ntọala nkesa na-enye ha ohere.",
     "hideEmail": "Zoo ozi-e",
     "imageProviders": "Ndị na-eweta onyonyo",
     "videoProviders": "Mmepụta vidiyo",
     "embeddingRerankProviders": "Embeddings na nhazigharị ọkwa",
     "imagesShortLabel": "Aha mkpirisi onyonyo",
     "llmProviders": "Ndị na-eweta LLM",
-    "localProviderApiKeyOptionalHint": "Ntụziaka igodo API nhọrọ nke onye na-eweta mpaghara",
-    "localProviderBaseUrlHint": "Ntụziaka URL ntọala nke onye na-eweta mpaghara",
+    "localServerApiKeyOptionalHint": "Nhọrọ. Hapụ oghere ma ọ bụrụ na nkesa {provider} gị achọghị igodo API.",
+    "localServerBaseUrlHint": "URL nke ihe nkesa {provider} gị. Emepụtara: {baseUrl}",
     "localProviders": "Ndị na-eweta mpaghara",
     "maxConcurrentWholeNumberError": "Njehie: ọnụ ọgụgụ kacha elu nke ọrụ n'otu oge ga-abụrịrị ọnụọgụ zuru ezu",
     "m365TierLabel": "Ọkwa Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Debe onye na-eweta a n'otu ọkwa nhazi ụzọ kama ikwe ka OmniRoute chọpụta ọkwa ya site n'ọnụahịa model.",
     "museSparkWebCookieHint": "Ntụziaka kuki Weebụ Muse Spark",
     "museSparkWebCookiePlaceholder": "Ebe ndokwa kuki Weebụ Muse Spark",
+    "nativeJsonSchemaDescription": "Ntugharị nzaghachi_format json_schema agbanwebeghị kama iwetu ya ka ọ bụrụ json_object.",
+    "nativeJsonSchemaLabel": "JSON schema nwa afọ",
     "oauth": "Oauth",
     "openCliTools": "Mepee Ngwaọrụ CLI",
     "openSettings": "Mepee Ntọala",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Chọpụta ọrụ ndabere na-akpaghị aka (aha, nchịkọta) ma duru ha gaa na ụdịdị dị ọnụ ala",
     "enableDegradation": "Kwado iweda ọkwa ọrụ ndabere",
     "enableDegradationHint": "Mgbe akwadoro ya, a na-ebuga ọrụ ndabere dịka imepụta aha na nchịkọta na ụdịdị dị ọnụ ala na akpaghị aka",
+    "taskRoutingTitle": "Ntugharị ọrụ-Aware",
+    "taskRoutingDesc": "Nyefee arịrịọ ọ bụla na ụdị ị họọrọ maka ụdị ọrụ ya",
+    "taskRoutingEnable": "Kwado Ntugharị Task-Aware",
+    "taskRoutingEnableHint": "Ka ọ na-aga, a na-eji ihe nlereanya edobere maka ụdị ọrụ arịrịọ ahụ dochie ihe nlereanya onye ahịa na-arịọ. Gbanyụọ na ndabara.",
+    "taskRoutingAnchorTitle": "Otu ihe nlereanya kwa mkparịta ụka",
+    "taskRoutingAnchorHint": "Kpebie site na mkparịta ụka mbụ nke mbụ wee dowe ihe nlereanya ahụ n'oge ọ bụla, ka cache ozugbo na-ekpo ọkụ. Akwadoro maka ndị nnọchite koodu dịka Claude Code na Codex.",
+    "taskRoutingModelsTitle": "Ụdị kwa ụdị ọrụ",
+    "taskRoutingModelsHint": "Hapụ ụdị ọrụ efu ka idowe ihe nlereanya onye ahịa rịọrọ.",
+    "taskRoutingKeepRequested": "Debe ihe nlereanya achọrọ",
+    "taskRoutingRestoreDefaults": "Weghachite ndabara",
+    "taskRoutingTaskCoding": "Ndokwa",
+    "taskRoutingTaskAnalysis": "Nyocha",
+    "taskRoutingTaskSummarization": "Nchịkọta",
+    "taskRoutingTaskBackground": "Ọrụ ndabere",
+    "taskRoutingTaskVision": "Onyonyo",
+    "taskRoutingTaskCreative": "Ederede okike",
+    "taskRoutingTaskChat": "Mkparịta ụka izugbe",
+    "taskRoutingComplexityTitle": "Ziga mkpali dị mgbagwoju anya gaa na ụdị siri ike",
+    "taskRoutingComplexityHint": "Na-enweta akara ngosi site na 0 ruo 100 (mgbasa ozi mbụ mgbe otu ihe nlereanya kwa mkparịta ụka dị). Arịrịọ onye nnọchite anya na ma ọ bụ karịa ọnụ ụzọ gaa na ụdị dị n'okpuru; arịrịọ na-enweghị ngwaọrụ, ọrụ ndabere na onyonyo anaghị eme.",
+    "taskRoutingComplexityModel": "Ihe nlereanya siri ike",
+    "taskRoutingComplexityThreshold": "Ọnụ ụzọ",
+    "taskRoutingComplexityModelRequired": "Họrọ ụdị siri ike ka ịgbanwuo nke a.",
+    "taskRoutingStats": "a na-enyocha arịrịọ {detected}, chụpụrụ {routed}",
+    "taskRoutingLoadFailed": "Enweghị ike ibunye ntọala nhazi ọrụ Task-Aware.",
+    "taskRoutingSaveFailed": "Enweghị ike ịchekwa mgbanwe ahụ. Nwaa ọzọ.",
     "tasksDetected": "Ọrụ achọpụtara",
     "degradationMap": "Maapụ Iweda Ọkwa Ụdịdị",
     "premiumModel": "Ụdịdị Ọkwa Elu",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Enweghị aha nnọchi ndakọrịta kpọmkwem ahaziri.",
     "wildcardRulesTitle": "Iwu Wildcard",
     "noWildcardAliasesConfigured": "Enweghị aha nnọchi wildcard ahaziri.",
+    "dbAliasesTitle": "DB aha",
+    "dbAliasesDesc": "Aha aha echekwara na ebe nchekwa data. Ha na-eso na-ebugharị n'agbanyeghị na enweghị ahịrị ntọala gosiri ha ebe a.",
+    "noDbAliasesConfigured": "Enweghị utu aha DB echekwara.",
+    "dbAliasOrphaned": "umu mgbei",
+    "dbAliasOrphanedTitle": "Onye na-eweta ihe ebumnobi adịkwaghị arịrịọ — dabara na 401 dara.",
     "overview": "Nchịkọta",
     "unknownError": "Njehie Amaghị Ama",
     "pricingSourceLiteLLM": "LiteLLM (Ndị Ọha)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Mafere nrụpụta elekere 5 mgbe mpio izu nwere ihe na-erughị pasentị a fọdụrụ.",
     "bankedResetAutoApplyExpiringHoursLabel": "Window kredit na-agwụ agwụ (awa)",
     "bankedResetAutoApplyExpiringHoursHint": "Enwere ike ịgbapụta kredit na-agwụ n'ime ọtụtụ awa a ọbụlagodi na-enweghị oke mgbidi.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Window kredit na-agwụ ike (nkeji)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Nkeji mgbakwunye agbakwunyere na elekere ndị dị n'elu: na awa 0 na nkeji 10, kredit na-agwụ na nkeji iri ma ọ bụ obere tozuru oke. Tọọ nkeji azụ na 0 ka ị nọgide na-eji oge niile.",
     "bankedResetAutoApplyExpiringUsedLabel": "Ojiji kacha nta kredit na-agwụ (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Maka kredit na-agwụ agwụ, akaụntụ ahụ ga-abụrịrị na ejirila pasentị nke mpio ya kacha arụ ọrụ.",
     "bankedResetAutoApplyPoolTitle": "Ọdọ mmiri",
@@ -10580,6 +10650,7 @@
         "usa": "Amerịka",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (South Africa)",
+        "russian": "Russian",
         "full": "Zuru oke"
       },
       "builtinTypes": "Ụdị arụnyere",
@@ -10606,7 +10677,12 @@
         "za_id": "South African ID nọmba",
         "za_phone": "Nọmba ekwentị South Africa",
         "za_vat": "South African VAT nọmba",
-        "za_tax_ref": "Ntuziaka ụtụ isi South Africa"
+        "za_tax_ref": "Ntuziaka ụtụ isi South Africa",
+        "phone_ru": "Nọmba ekwentị Russian",
+        "passport_ru": "Akwụkwọ ikike ngafe nke Russia",
+        "snils_ru": "Nọmba SNILS Russia",
+        "inn_ru": "Russian INN tax IDs",
+        "vin": "Nọmba njirimara ụgbọ ala (VIN)"
       },
       "customPatterns": "Usoro ahaziri",
       "customPatternsDesc": "A na-eji [CUSTOM_REDACTED] dochie ihe dabara. Ruo usoro {max}. A na-ajụ usoro nwere ihe ize ndụ nke ịlaghachi azụ ọdachi.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Ederede atụ iji nwalee usoro",
       "test": "Nwalee",
       "testMatches": "Ndakọrịta: {count}",
+      "notMaskedInStream": "Na nzaghachi a na-asọ asọ, akụkụ nke ihe nlele a ga-apụ tupu ụkpụrụ ahụ adabakọ.",
       "testFailed": "Ajụrụ usoro: {message}",
       "add": "Tinye usoro",
       "saved": "Echekwara",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Ma ọ bụ bufee port dashboard site na SSH ma bugharịa ibe OmniRoute ọzọ site na tunnel ahụ:",
     "googleLoopbackTunnelNote": "Jiri aha njirimara SSH gị dochie {userPlaceholder}, hapụ terminal ahụ ka ọ ghe oghe, wee mepee {localUrl} ma jikọọ ọzọ site n'ebe ahụ.",
     "googleLoopbackHeadlessAlt": "Maka ojiji headless zuru oke na-enweghị callback mpaghara ọ bụla, <a>hazie nzere Google OAuth nke gị</a> tinyere URL ntọala ọha.",
+    "googlePublicCallbackNotice": "Google ga-atụgharị azụ na {redirectUri}, nke OmniRoute na-eje ozi. Ọ bụrụ na ihe nchọgharị ahụ agaghị alaghachi na mkparịta ụka a na-akpaghị aka, detuo URL azụghachi azụ site na ogwe adreesị wee mado ya n'okpuru.",
     "remoteAccessInfo": "Nnweta ime anya: Ebe ị na-enweta OmniRoute site n'ebe dị anya, mgbe inye ikike gachara, ị ga-ahụ ibe njehie (ahụghị localhost). Nke a bụ ihe nkịtị — naanị depụta URL zuru ezu dị n'ogwe adreesị ihe nchọgharị gị ma mado ya n'okpuru.",
     "loopbackMismatchTitle": "Enweghị ike mezue nbanye site na adreesị a",
     "loopbackMismatchWhatHappened": "Ihe na-eme",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Site ná mmalite ruo ná ngwụcha",
     "throughputRate": "{value} token kwa sekọnd",
     "throughputMeasuredExplanation": "Post-first-token na-eji oge dị n'etiti onye na-eweta nke mbụ na nke ikpeazụ na-agụpụta mmepụta ma wepụrụ akara mbụ. Ọgwụgwụ ruo ọgwụgwụ na-eji akara mmepụta niile yana ogologo oge arịrịọ zuru oke. Nbufe echekwabara nwere ike ibuli ọnụego atụnyere.",
-    "throughputExplanation": "Ọnụego abụọ a na-eji nke ka ukwuu n'ime ọnụ ọgụgụ token mmepụta na token ntụgharị uche. Mgbe token mbụ gasịrị anaghị agụnye TTFT ziri ezi; ma ọ bụghị ya, ọ na-eji oge zuru ezu. Site ná mmalite ruo ná ngwụcha na-eji oge zuru ezu mgbe niile. Nzaghachi echekwara nwere ike inwe ọnụego nnyefe dị elu n'otu ntabi na-enweghị mmepụta model ọsọ ọsọ."
+    "throughputExplanation": "Ọnụego abụọ a na-eji nke ka ukwuu n'ime ọnụ ọgụgụ token mmepụta na token ntụgharị uche. Mgbe token mbụ gasịrị anaghị agụnye TTFT ziri ezi; ma ọ bụghị ya, ọ na-eji oge zuru ezu. Site ná mmalite ruo ná ngwụcha na-eji oge zuru ezu mgbe niile. Nzaghachi echekwara nwere ike inwe ọnụego nnyefe dị elu n'otu ntabi na-enweghị mmepụta model ọsọ ọsọ.",
+    "hiddenRows": "{count} zoro ezo",
+    "hideInternal": "Zoo ime",
+    "hideInternalTooltip": "Zoo arịrịọ ime (ụdị-mmekọrịta, njikọ-ule, nlereanya-ule, combo-ule)",
+    "hideEmbeddings": "Zoo ihe ntinye",
+    "hideEmbeddingsTooltip": "Zoo arịrịọ ntinye (/v1/embeddings)",
+    "hideCategories": "Otu",
+    "hideCategoriesTitle": "Zoo ngalaba arịrịọ",
+    "hideCategoriesShowAll": "Gosi ihe niile",
+    "hideCategoriesResetDefaults": "Tọgharịa ndabara",
+    "categoryEmbeddings": "Ntinye",
+    "categoryRerank": "Rerank",
+    "categorySearch": "Chọọ",
+    "categoryImages": "Onyonyo",
+    "categoryVideos": "Vidiyo",
+    "categoryMusic": "Egwu",
+    "categoryChat": "Kpaa nkata",
+    "categoryResponses": "Azịza ya",
+    "categoryMessages": "Ozi",
+    "categoryCompletions": "Emecha",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Ha niile",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "A tụkwasịghị asambodo obi",
     "investigatingNotice": "A na-enyocha agent a. A ka na-akwado hosts na API surface ya. Nhazi ga-adị ozugbo e depụtara API upstream n'akwụkwọ.",
     "modelMappingsLabel": "Njikọ models",
+    "captureOnlyNotice": "Were naanị: AgentBridge na-edekọ arịrịọ onye nnọchi anya a n'aka ndị ọbịa nọ n'elu na Inspector Traffic ma ziga ha na-agbanweghị agbanwe. Maapụ ụdị anaghị etinye.",
     "sourceModel": "Model isi mmalite (nke agent n'onwe ya)",
     "targetModel": "Model ebumnuche (OmniRoute)",
     "noMappings": "Ahazibeghị njikọ models ọ bụla. Gbaa setup wizard iji chọpụta models na-akpaghị aka.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Gaa crypto/tls HTTP/1.1 njem",
         "description": "Route Antigravity CLI arịrịọ ọpụpụ site na nhọrọ Go HTTP/1.1 sidecar. Ụgbọ ala ahụ ga-adịrịrị na mmalite. A na-eji mbute ọkọlọtọ mgbe ụgbọ ala akụkụ ahụ adịghị ma ọ bụ nrụgharị adịghị mma. Gbanyụọ na ndabara."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Kpido Cache-Arịrịọ dị ọkụ",
+        "description": "Chekwaa arịrịọ ụdị cache_warm na ndekọ oku maka arịrịọ nke na-ekpuchi mmepụta ya na 1 token (max_tokens, max_completion_tokens ma ọ bụ max_output_tokens) na aha nnọkọ ndị ahịa, ọdịdị nke ngwa ngwa-cache na-ekpo ọkụ na-ekpo ọkụ, n'ihi ya, enwere ike ịgwa okporo ụzọ ọkụ ma e wezụga onye ọrụ ntụgharị. Mkpado ndekọ naanị: ụzọ ụzọ, oke na ọnụ ọgụgụ ojiji agbanwebeghị. Gbanyụọ na ndabara: ahịrị ndị ahụ na-edobe ụdị arịrịọ efu, dị ka ọ dị na mbụ."
       }
     },
     "envOnlyHint": "Gụọ site na gburugburu ebe ebunye ya. Dashboard enweghị ike ịgbanwe ya."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Ugboro ole ndepụta a na-ebudata ọzọ site na sava.",
     "autoRefresh": "Mmegharị akpaka",
     "loading": "Na-ebunye mkparịta ụka...",
+    "noConversations": "Enweghị mkparịta ụka ọtụtụ ntụgharị ma.",
+    "generating": "Na-emepụta…",
+    "turnsCount": "{count, plural, one {# ntụgharị} other {# tụgharịa}}",
     "colConversation": "Mkparịta ụka",
     "colTurns": "Ntụgharị",
     "colContinuation": "Ngaa n'ihu",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Gbanyụọ",
     "btnEnable": "Gbanye",
     "btnEdit": "Dezie",
-    "btnDelete": "Hichapụ"
+    "btnDelete": "Hichapụ",
+    "fieldName": "Aha",
+    "fieldNamePlaceholder": "Ụlọ nkwakọba ihe mmepụta ihe",
+    "fieldType": "Ụdị ebe",
+    "keepStoredValue": "Hapụ oghere ka idobe uru echekwara",
+    "fieldBatchSize": "Nha ogbe",
+    "fieldBatchSizeHint": "Ahịrị maka ogbe cursor",
+    "fieldMaxRows": "Ahịrị kacha elu kwa ọsọ",
+    "fieldMaxRowsHint": "Na-agba ọsọ otu elekere",
+    "fieldIncludeBodies": "Mbupụ mkpasasị na nzaghachi",
+    "fieldIncludeBodiesNotice": "Na-ebufe arịrịọ na nzaghachi nzaghachi egosiri na pane nkọwa ndekọ ndekọ, gụnyere echiche onye ahịa na onye na-eweta oku ọ bụla. Agbanwegharịrị ngalaba nzere. Igodo ndị mapaara n'ime ngwa ngwa abụghị. Data nkeonwe na mkpali na nzaghachi ụgbọ mmiri ekpuchighị mkpuchi belụsọ ma nkpuchi PII (PII_RESPONSE_SANITIZATION, gbanyụọ na ndabara) dị mgbe abanyenyere oku. Oku emere na ụlọ ahịa igodo no-log API enweghị ibu akwụ ụgwọ, yabụ na ha anaghị ebu nke ọ bụla.",
+    "fieldMaxBodyBytes": "Obere bytes kacha akwụ ụgwọ kwa ubi",
+    "fieldMaxBodyBytesHint": "A na-agbajikwa ibu ndị dị ogologo ogologo, anaghị atụtu ya",
+    "fieldEnabled": "Gbanye — agbanyere na mbupụ kwa elekere",
+    "saveChanges": "Chekwa mgbanwe",
+    "createDestination": "Mepụta ebe ị ga-aga",
+    "editDialogTitle": "Dezie ebe mbupu",
+    "addDialogTitle": "Tinye ebe mbupu"
   },
   "cliproxyHealth": {
     "cardTitle": "ụgwọ CLIProxyAPI",

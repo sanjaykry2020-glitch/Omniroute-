@@ -369,6 +369,8 @@
     "skipToContent": "Перейти до вмісту",
     "maintenanceServerIssues": "Сервер працює нестабільно. Деякі функції можуть бути недоступні.",
     "maintenanceServerUnreachable": "Сервер недоступний. Перепідключення...",
+    "sessionEnded": "Ваш сеанс закінчився. Скопіюйте все, що ви не зберегли, а потім увійдіть знову.",
+    "signInAgain": "Увійдіть знову",
     "accept": "прийняти",
     "accountId": "ID облікового запису",
     "alias": "Псевдонім",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Суворий",
     "queryPlaceholder": "Введіть пошуковий запит...",
     "providerAuto": "авто (найдешевший)",
+    "comboOption": "Комбінація: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "новини",
     "optionAny": "будь-який",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — самостійно розміщений флот агентів для коду; один auth-профіль спрямовує їх усіх на OmniRoute",
       "whycodes": "Автономний CLI-агент WhyCodes з базовим URL, сумісним з OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp агент кодування — спеціальний постачальник через ~/.vibe/config.toml",
-      "zed": "Редактор коду Zed — вбудований агент через OpenAI-сумісного провайдера"
+      "zed": "Редактор коду Zed — вбудований агент через OpenAI-сумісного провайдера",
+      "atomcode": "агент термінального кодування AtomCode з OpenAI-сумісним провайдером у config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro потрібен обліковий запис Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "встановити",
+            "desc": "npm встановити -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "База URL"
+          },
+          "3": {
+            "title": "ключ API"
+          },
+          "4": {
+            "title": "Виберіть Модель"
+          },
+          "5": {
+            "title": "Додайте провайдера",
+            "desc": "Додайте наведений нижче блок до config.toml. Якщо файл уже має обліковий запис omniroute, замість цього відредагуйте цей запис: TOML не дозволяє використовувати ту саму таблицю двічі."
+          },
+          "6": {
+            "title": "Зробіть це моделлю за замовчуванням"
+          }
+        },
+        "notes": {
+          "0": "AtomCode читається ~/.atomcode/config.toml або $ATOMCODE_HOME/config.toml, якщо ця змінна встановлена. Для іншої моделі додайте ще одну [моделі.* ] таблиця з тим самим рахунком. AtomCode припускає контекстне вікно 128000 маркерів; встановіть context_window у таблиці моделі, якщо ваша відрізняється."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Глобальний пошук моделі (Користувацька комбінація)",
     "builderGlobalSearchPlaceholder": "Шукати моделі серед усіх постачальників (наприклад, opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Додати все",
+    "builderGlobalAddSelected": "Додати вибране ({count})",
+    "builderGlobalClearSelection": "Очистити вибір",
+    "builderGlobalHiddenSelections": "{count} вибрано поза цими результатами",
+    "builderGlobalSelectModel": "Виберіть {model} з {provider}",
     "builderGlobalShortcuts": "Скорочення:",
     "builderGlobalNoResults": "Модель не знайдена для \"{query}\".",
     "builderGlobalProviderLabel": "Постачальник:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Заповнювач файлу cookie Grok Web",
     "herokuBaseUrlHint": "Підказка щодо базової URL-адреси Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Залиште значення за замовчуванням для хмари Firecrawl або введіть URL вашого сервера Firecrawl, розміщеного на вашому сервері. Веб-пошук відмовляється використовувати локальні та приватні адреси, якщо це не дозволено налаштуваннями сервера.",
     "hideEmail": "Приховати електронну адресу",
     "imageProviders": "Провайдери зображень",
     "videoProviders": "Генерація відео",
     "embeddingRerankProviders": "Вбудовування та зміна рейтингу",
     "imagesShortLabel": "Коротка мітка зображень",
     "llmProviders": "Провайдери LLM",
-    "localProviderApiKeyOptionalHint": "Підказка щодо необов’язкового ключа API локального провайдера",
-    "localProviderBaseUrlHint": "Підказка щодо базової URL-адреси локального провайдера",
+    "localServerApiKeyOptionalHint": "Додатково. Залиште поле порожнім, якщо для вашого сервера {provider} не потрібен ключ API.",
+    "localServerBaseUrlHint": "URL вашого сервера {provider}. За замовчуванням: {baseUrl}",
     "localProviders": "Локальні провайдери",
     "maxConcurrentWholeNumberError": "Максимальна кількість одночасних запитів має бути цілим числом",
     "m365TierLabel": "Рівень Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Закріпити цього провайдера за рівнем маршрутизації замість того, щоб дозволити OmniRoute визначати його на основі цін на моделі.",
     "museSparkWebCookieHint": "Підказка щодо файлу cookie Muse Spark Web",
     "museSparkWebCookiePlaceholder": "Заповнювач файлу cookie Muse Spark Web",
+    "nativeJsonSchemaDescription": "Перенаправляти response_format json_schema без змін замість зниження його версії до json_object.",
+    "nativeJsonSchemaLabel": "Вбудована підтримка схеми JSON",
     "oauth": "OAuth",
     "openCliTools": "Відкрити інструменти CLI",
     "openSettings": "Відкрити налаштування",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Автоматично виявляє фонові завдання (заголовки, резюме) і перенаправляє на дешевші моделі",
     "enableDegradation": "Увімкнути деградацію фонових завдань",
     "enableDegradationHint": "Коли увімкнено, фонові завдання, такі як генерація заголовків і підсумування, автоматично перенаправляються на дешевші моделі",
+    "taskRoutingTitle": "Маршрутизація з урахуванням завдань",
+    "taskRoutingDesc": "Направляйте кожен запит до моделі, яку ви виберете для відповідного типу завдання",
+    "taskRoutingEnable": "Увімкнути маршрутизацію з урахуванням завдань",
+    "taskRoutingEnableHint": "Коли ввімкнено, модель, яку запитує клієнт, замінюється моделлю, встановленою для типу завдання запиту. За замовчуванням вимкнено.",
+    "taskRoutingAnchorTitle": "Одна модель на розмову",
+    "taskRoutingAnchorHint": "Вирішуйте з першої підказки розмови та зберігайте цю модель кожного разу, щоб кеш підказок залишався теплим. Рекомендовано для агентів кодування, таких як Claude Code та Codex.",
+    "taskRoutingModelsTitle": "Модель за типом завдання",
+    "taskRoutingModelsHint": "Залиште тип завдання порожнім, щоб зберегти модель, яку запитав клієнт.",
+    "taskRoutingKeepRequested": "Зберігайте потрібну модель",
+    "taskRoutingRestoreDefaults": "Відновити налаштування за замовчуванням",
+    "taskRoutingTaskCoding": "Кодування",
+    "taskRoutingTaskAnalysis": "Аналіз",
+    "taskRoutingTaskSummarization": "Резюме",
+    "taskRoutingTaskBackground": "Фонові завдання",
+    "taskRoutingTaskVision": "Зображення",
+    "taskRoutingTaskCreative": "Творче письмо",
+    "taskRoutingTaskChat": "Загальний чат",
+    "taskRoutingComplexityTitle": "Надсилайте складні підказки сильнішій моделі",
+    "taskRoutingComplexityHint": "Оцінює підказку від 0 до 100 (перша підказка, коли ввімкнено одну модель для розмови). Запити агента на рівні або вище порога переходять до моделі нижче; запити без інструментів, фонових завдань і зображень ніколи не обходяться.",
+    "taskRoutingComplexityModel": "Сильніша модель",
+    "taskRoutingComplexityThreshold": "Поріг",
+    "taskRoutingComplexityModelRequired": "Щоб увімкнути це, виберіть потужнішу модель.",
+    "taskRoutingStats": "запити {detected} перевірено, {routed} маршрутизовано",
+    "taskRoutingLoadFailed": "Не вдалося завантажити налаштування маршрутизації з урахуванням завдань.",
+    "taskRoutingSaveFailed": "Не вдалося зберегти зміну. Спробуйте знову.",
     "tasksDetected": "Виявлено завдань",
     "degradationMap": "Карта деградації моделей",
     "premiumModel": "Преміум-модель",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Псевдоніми з точним збігом не налаштовано.",
     "wildcardRulesTitle": "Правила із символами підстановки",
     "noWildcardAliasesConfigured": "Псевдоніми із символами підстановки не налаштовано.",
+    "dbAliasesTitle": "DB псевдоніми",
+    "dbAliasesDesc": "Псевдоніми, що зберігаються в просторі імен бази даних. Вони беруть участь у маршрутизації, хоча жоден рядок налаштувань їх тут не відображає.",
+    "noDbAliasesConfigured": "Немає псевдонімів DB.",
+    "dbAliasOrphaned": "осиротіли",
+    "dbAliasOrphanedTitle": "Цільовий постачальник більше не існує. Запити на відповідність — завершуються помилкою 401.",
     "overview": "Огляд",
     "unknownError": "Невідома помилка",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Пропустіть 5-годинний скидання, коли тижневе вікно залишилося менше, ніж цей відсоток.",
     "bankedResetAutoApplyExpiringHoursLabel": "Кредитне вікно, що закінчується (години)",
     "bankedResetAutoApplyExpiringHoursHint": "Кредит, термін дії якого закінчується протягом стількох годин, можна використати навіть без лімітної стіни.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Кредитне вікно, що закінчується (хвилини)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Додаткові хвилини додано до годин вище: з годинами 0 і хвилинами 10 кредит, термін дії якого закінчується через 10 хвилин або менше, відповідає вимогам. Поверніть хвилини до 0, щоб використовувати цілі години.",
     "bankedResetAutoApplyExpiringUsedLabel": "Мінімальне використання кредиту, що закінчується (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Для кредитів, термін дії яких закінчується, обліковий запис має використати принаймні цей відсоток свого найактивнішого вікна.",
     "bankedResetAutoApplyPoolTitle": "Басейн",
@@ -10580,6 +10650,7 @@
         "usa": "США",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Південна Африка)",
+        "russian": "російська",
         "full": "Повний"
       },
       "builtinTypes": "Вбудовані типи",
@@ -10606,7 +10677,12 @@
         "za_id": "Південноафриканські номери ID",
         "za_phone": "Номери телефонів Південної Африки",
         "za_vat": "Південноафриканські номери VAT",
-        "za_tax_ref": "Податкові довідки Південної Африки"
+        "za_tax_ref": "Податкові довідки Південної Африки",
+        "phone_ru": "Російські номери телефонів",
+        "passport_ru": "Російські внутрішні паспорти",
+        "snils_ru": "Російські номери SNILS",
+        "inn_ru": "Російський податок INN IDs",
+        "vin": "Ідентифікаційні номери транспортних засобів (VIN)"
       },
       "customPatterns": "Власні шаблони",
       "customPatternsDesc": "Збіги замінюються на [CUSTOM_REDACTED]. До {max} шаблонів. Шаблони з ризиком катастрофічного бектрекінгу відхиляються.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Приклад тексту для перевірки шаблону",
       "test": "Перевірити",
       "testMatches": "Збігів: {count}",
+      "notMaskedInStream": "У потоковій відповіді частина цього зразка зникне до того, як шаблон збігається.",
       "testFailed": "Шаблон відхилено: {message}",
       "add": "Додати шаблон",
       "saved": "Збережено",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Або перенаправте порт панелі управління через SSH і перезавантажте OmniRoute через тунель:",
     "googleLoopbackTunnelNote": "Замініть {userPlaceholder} на ваше SSH ім'я користувача, залиште термінал відкритим, потім відкрийте {localUrl} і підключіться знову звідти.",
     "googleLoopbackHeadlessAlt": "Для повністю безголовного використання без локального зворотного виклику, <a>налаштуйте свої власні облікові дані Google OAuth</a> та публічну базову URL-адресу.",
+    "googlePublicCallbackNotice": "Google перенаправить назад до {redirectUri}, який обслуговує OmniRoute. Якщо браузер не повертається до цього діалогового вікна автоматично, скопіюйте зворотний виклик URL з адресного рядка та вставте його нижче.",
     "remoteAccessInfo": "Віддалений доступ: оскільки ви отримуєте доступ до OmniRoute віддалено, після авторизації ви побачите сторінку помилки (localhost не знайдено). Це нормально — просто скопіюйте повну URL-адресу з адресного рядка браузера та вставте її нижче.",
     "loopbackMismatchTitle": "Увійти не вдається з цієї адреси",
     "loopbackMismatchWhatHappened": "Що відбувається",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Наскрізна",
     "throughputRate": "{value} токенів/с",
     "throughputMeasuredExplanation": "Post-first-token використовує час між першим і останнім читанням постачальника, що переносить вихідні дані, і виключає перший маркер. Наскрізне використання всіх вихідних маркерів і повної тривалості запиту. Буферизована доставка може збільшити виміряну швидкість.",
-    "throughputExplanation": "Обидва показники використовують більшу з кількостей токенів виводу та міркування. «Після першого токена» не враховує дійсний TTFT; інакше використовується повна тривалість. «Наскрізна» завжди використовує повну тривалість. Буферизована відповідь може мати високу швидкість пакетної доставки без швидшої генерації моделі."
+    "throughputExplanation": "Обидва показники використовують більшу з кількостей токенів виводу та міркування. «Після першого токена» не враховує дійсний TTFT; інакше використовується повна тривалість. «Наскрізна» завжди використовує повну тривалість. Буферизована відповідь може мати високу швидкість пакетної доставки без швидшої генерації моделі.",
+    "hiddenRows": "{count} приховано",
+    "hideInternal": "Приховати внутрішні",
+    "hideInternalTooltip": "Приховати внутрішні запити (model-sync, connection-test, model-test, combo-test)",
+    "hideEmbeddings": "Приховати вбудовування",
+    "hideEmbeddingsTooltip": "Приховати запити на вбудовування (/v1/embeddings)",
+    "hideCategories": "Категорії",
+    "hideCategoriesTitle": "Приховати категорії запитів",
+    "hideCategoriesShowAll": "Показати все",
+    "hideCategoriesResetDefaults": "Скинути налаштування за замовчуванням",
+    "categoryEmbeddings": "Вбудовування",
+    "categoryRerank": "Змінити ранг",
+    "categorySearch": "Пошук",
+    "categoryImages": "Зображення",
+    "categoryVideos": "Відео",
+    "categoryMusic": "музика",
+    "categoryChat": "Чат",
+    "categoryResponses": "Відповіді",
+    "categoryMessages": "Повідомлення",
+    "categoryCompletions": "Доробки",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Усі",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Сертифікат не є довіреним",
     "investigatingNotice": "Цей агент досліджується. Хости та інтерфейс API все ще підтверджуються. Налаштування буде доступне після документування висхідного API.",
     "modelMappingsLabel": "Мапування моделей",
+    "captureOnlyNotice": "Лише захоплення: AgentBridge записує запити цього агента до хостів вище в Traffic Inspector і пересилає їх без змін. Зіставлення моделей не застосовуються.",
     "sourceModel": "Вихідна модель (власна для агента)",
     "targetModel": "Цільова модель (OmniRoute)",
     "noMappings": "Не налаштовано жодного мапування моделей. Запустіть майстер налаштування для автоматичного виявлення моделей.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Антигравітація CLI: Go crypto/tls HTTP/1.1 Транспорт",
         "description": "Направляйте вихідні запити Antigravity CLI через додаткову коляску Go HTTP/1.1. Коляска повинна бути доступна під час запуску. Стандартна вибірка використовується, коли коляска недоступна або повторна спроба безпечна. За замовчуванням вимкнено."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Запити тегів Cache-Warm",
+        "description": "Зберігайте тип запиту cache_warm у журналі викликів для запиту, який обмежує свій вихід 1 маркером (max_tokens, max_completion_tokens або max_output_tokens) і називає сеанс клієнта, форму гарячого відтворення кешу підказок, щоб теплий трафік можна було відрізнити від ходів користувачів. Лише тег журналу: лічильники маршрутизації, квоти та використання не змінюються. За замовчуванням вимкнено: ці рядки зберігають порожній тип запиту, як і раніше."
       }
     },
     "envOnlyHint": "Читання із середовища розгортання. Приладова панель не може це змінити."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Як часто цей список оновлюється з сервера.",
     "autoRefresh": "Автоматичне оновлення",
     "loading": "Завантаження розмов...",
+    "noConversations": "Багаточергових розмов ще немає.",
+    "generating": "Створення…",
+    "turnsCount": "{count, plural, one {# поворот} other {# обертається}}",
     "colConversation": "Розмова",
     "colTurns": "Ходи",
     "colContinuation": "Продовження",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Вимкнути",
     "btnEnable": "Увімкнути",
     "btnEdit": "Редагувати",
-    "btnDelete": "Видалити"
+    "btnDelete": "Видалити",
+    "fieldName": "Ім'я",
+    "fieldNamePlaceholder": "Виробничий склад",
+    "fieldType": "Тип призначення",
+    "keepStoredValue": "Залиште поле порожнім, щоб зберегти збережене значення",
+    "fieldBatchSize": "Розмір партії",
+    "fieldBatchSizeHint": "Рядків на пакет курсора",
+    "fieldMaxRows": "Максимальна кількість рядків за запуск",
+    "fieldMaxRowsHint": "Обмежує один годинний пробіг",
+    "fieldIncludeBodies": "Експорт підказок і відповідей",
+    "fieldIncludeBodiesNotice": "Доставляє корисне навантаження запитів і відповідей, які відображаються на панелі деталей журналів, включаючи перегляди клієнта та постачальника кожного виклику. Поля облікових даних відредаговано. Ключі, вставлені в підказку, не є. Особисті дані в підказках і відповідях розкриваються, якщо під час реєстрації виклику не було ввімкнено маскування PII (PII_RESPONSE_SANITIZATION, вимкнено за замовчуванням). Дзвінки, здійснені за допомогою ключа API без журналу, не зберігають жодного корисного навантаження, тому вони його не передають.",
+    "fieldMaxBodyBytes": "Максимальна кількість байтів корисного навантаження на поле",
+    "fieldMaxBodyBytesHint": "Довші корисні навантаження скорочуються, а не відкидаються",
+    "fieldEnabled": "Увімкнений — включає в погодинний експорт",
+    "saveChanges": "Зберегти зміни",
+    "createDestination": "Створити пункт призначення",
+    "editDialogTitle": "Редагувати призначення експорту",
+    "addDialogTitle": "Додати призначення експорту"
   },
   "cliproxyHealth": {
     "cardTitle": "Облікові записи CLIProxyAPI",

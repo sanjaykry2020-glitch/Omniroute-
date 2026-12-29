@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Ang limitasyon ay dapat na isang positibong integer.",
     "starHint": "★ OmniRoute ay libre. Kung nakatulong ito, tinutulungan ng isang bituin ang iba na mahanap ito: {url}"
   },
+  "localOnly": {
+    "refused": "Ang omniroute {command} ay gumagana lamang sa makinang ito, ngunit ang target ay {server}. Walang pinagbago.",
+    "useThere": "  Para sa server na iyon, patakbuhin ang: omniroute {alternative}",
+    "runOnThatMachine": "  Para sa server na iyon, patakbuhin ito sa machine na iyon.",
+    "runHere": "  Para sa makinang ito, gamitin ang: --base-url {url}",
+    "actsHere": "Ang omniroute {command} ay kumikilos sa makinang ito, hindi sa {server}.",
+    "needsValue": "--base-url at --context ay nangangailangan ng isang halaga. Walang pinagbago."
+  },
   "setup": {
     "title": "Pag-setup ng OmniRoute",
+    "database": "Database: {path}",
+    "askPassword": "Magtakda ng password ng admin ngayon?",
     "passwordPrompt": "Password ng admin",
+    "confirmPassword": "Kumpirmahin ang password",
+    "passwordMismatch": "Hindi tugma ang mga password.",
+    "passwordTooShort": "Dapat na hindi bababa sa 8 character ang password.",
+    "passwordSkipped": "Nilaktawan ang pag-setup ng password. Ang pag-login sa dashboard ay nananatiling hindi pinagana.",
+    "askProvider": "Idagdag ang iyong unang provider ngayon?",
+    "chooseProvider": "Pumili ng provider:",
+    "provider": "Provider",
+    "providerApiKey": "{name} API na susi",
+    "providerApiKeyRequired": "Kinakailangan ang API key ng provider. Ipasa --api-key o OMNIROUTE_API_KEY.",
     "providerPrompt": "Default na provider (iwanang blangko para laktawan)",
     "done": "Kumpleto na ang pag-setup",
     "passwordSet": "Na-configure na ang password ng admin",
@@ -27,8 +46,10 @@
     "testPassed": "Pumasa ang pagsubok sa provider",
     "testFailed": "Nabigo ang pagsubok sa provider: {error}",
     "loginEnabled": "Pag-login: naka-enable (na-update ang password)",
+    "loginUnchanged": "Pag-login: pinagana",
     "loginDisabled": "Pag-login: naka-disable",
     "providerInfo": "Provider: {info}",
+    "providerSkipped": "Provider: nilaktawan",
     "opencode": "I-install at i-configure ang kasamang @omniroute/opencode-plugin para sa OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Pamahalaan ang mga badyet sa gastos",
+      "unknownKey": "Walang API key ang may pangalan o ID \"{scope}\". Ang bawat badyet ay kabilang sa isang API key.",
+      "ambiguousKey": "Ang ilang mga API key ay pinangalanang \"{scope}\". Gamitin ang isa sa IDs na ito : {ids}",
       "set": {
-        "scope": "Saklaw ng badyet (default: global)",
-        "period": "Panahon ng badyet: daily|weekly|monthly (default: monthly)"
+        "key": "Pangalan o ID ng API key upang limitahan",
+        "period": "Panahon ng badyet: daily|weekly|monthly (default: monthly)",
+        "invalidAmount": "Di-wastong halaga: {amount}. Gumamit ng numerong mas mataas sa 0, o \"usage budget reset <key>\" para alisin ang mga limitasyon.",
+        "limitEnded": "Babala: ang limitasyon ng {period} na ${limit} sa \"{name}\" ay hindi na nalalapat. Nagmula ito sa pang-araw-araw na limitasyon. Upang itakda itong muli, patakbuhin ang: omniroute set ng badyet sa paggamit {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Alisin ang bawat limitasyon sa badyet ng \"{name}\"? Ang threshold ng babala nito at oras ng pag-reset ay mawawala rin."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "I-filter ang mga log ayon sa API key"
     },
     "utilization": {
-      "description": "Ipakita ang mga sukatan ng paggamit ng API key",
-      "api_key": "I-filter ayon sa API key"
+      "description": "Ipakita ang mga sukatan ng paggamit ng API key"
     },
     "history": {
       "description": "Ipakita ang kasaysayan ng mga request",
@@ -295,7 +322,6 @@
     "confirmRestore": "I-overwrite ang kasalukuyang data gamit ang backup mula noong {ts}?",
     "createDescription": "Gumawa ng backup ng data ng OmniRoute",
     "nameOpt": "Custom na pangalan ng backup",
-    "cloudOpt": "I-upload ang backup sa cloud storage",
     "encryptOpt": "I-encrypt ang backup gamit ang AES-256-GCM",
     "keyFileOpt": "Path patungo sa file na naglalaman ng encryption passphrase",
     "excludeOpt": "Ibukod ang file na tumutugma sa pattern (maaaring ulitin)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Encryption passphrase:",
     "noPassphrase": "Kailangan ang passphrase para sa naka-encrypt na backup.",
     "restoreDecryptFailed": "Hindi ma-decrypt ang backup na {name} (maling passphrase o nasirang file); walang pinagbago.",
-    "cloudFailed": "Babala: nabigo ang pag-upload sa cloud. Na-save ang lokal na backup.",
-    "cloudUploaded": "Na-upload ang cloud backup: {url}",
+    "cloudRefused": "--cloud ay hindi gumagana at ngayon ay tinanggihan. Walang nagawa. Kung wala ito, ang backup ay pinananatili sa makinang ito.",
     "auto": {
       "title": "Iskedyul ng Backup",
       "enableDescription": "I-enable ang mga nakaiskedyul na awtomatikong backup",
@@ -357,6 +382,15 @@
     "noProviders": "Walang naka-configure na provider. Magdagdag gamit ang: omniroute keys add"
   },
   "update": {
+    "description": "Tingnan o ilapat ang mga update OmniRoute",
+    "title": "OmniRoute Update",
+    "current": "Kasalukuyang bersyon: {version}",
+    "latest": "Pinakabagong bersyon: {version}",
+    "currentUnknown": "Hindi matukoy ang kasalukuyang bersyon",
+    "latestUnknown": "Hindi masuri ang pinakabagong bersyon. Available ba ang npm?",
+    "applyHint": "Patakbuhin `omniroute update --apply` upang awtomatikong mai-install.",
+    "confirm": "Magpatuloy sa pag-update sa {latest}?",
+    "backupFailed": "Nabigong gumawa ng backup. Ipinaabort ang pag-update.",
     "checking": "Sinusuri kung may mga update...",
     "upToDate": "Napapanahon na ({version}).",
     "available": "May available na update: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Bilang ng mga linya ng log na ipapakita",
     "typeRequired": "Kinakailangan ang uri ng tunnel.",
     "noLogs": "Walang available na log.",
-    "notAvailable": "Hindi available ang impormasyon ng tunnel.",
-    "noTunnels": "Walang aktibong tunnel.",
+    "approveFirst": "Kailangan muna ng Tailscale ang iyong pag-apruba. Buksan {url} at subukang muli.",
+    "notOpened": "Hindi bumukas ang lagusan.",
+    "stillOpen": "Bukas pa rin ang lagusan.",
     "infoTitle": "Impormasyon ng tunnel: {type}",
     "rotated": "Napalitan ang tunnel URL: {url}",
     "confirmRotate": "I-rotate ang tunnel na {type}? (gagawa ng bagong URL)"
@@ -583,8 +618,7 @@
       "description": "Ilista ang mga naka-install na skill",
       "type": "I-filter ayon sa uri (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Ipakita lamang ang mga naka-enable na skill",
-      "disabled": "Ipakita lamang ang mga naka-disable na skill",
-      "api_key": "I-filter ayon sa API key"
+      "disabled": "Ipakita lamang ang mga naka-disable na skill"
     },
     "get": {
       "description": "Kunin ang mga detalye ng isang skill ayon sa ID"
@@ -1027,16 +1061,13 @@
       "provider": "Pangalan ng provider",
       "baseUrl": "Base URL para sa node",
       "name": "Pangalan ng node",
-      "weight": "Timbang sa load balancing",
-      "region": "Tag ng rehiyon",
+      "type": "Aling API ang nagsasalita ng node",
+      "apiType": "OpenAI API na inihahatid ng node (chat, mga tugon, pag-embed, ...)",
       "authHeader": "Custom na auth header (key=value)"
     },
     "update": {
       "baseUrl": "Bagong base URL",
-      "name": "Bagong pangalan",
-      "weight": "Bagong timbang",
-      "region": "Bagong rehiyon",
-      "enabled": "I-enable o i-disable (true|false)"
+      "name": "Bagong pangalan"
     },
     "remove": {
       "yes": "Laktawan ang kumpirmasyon"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Magmungkahi ng pinakamahusay na combo para sa isang gawain gamit ang pagmamarka ng AI",
       "task": "Paglalarawan ng gawain",
-      "maxCost": "Pinakamataas na gastos sa bawat request sa USD",
-      "maxLatencyMs": "Pinakamataas na latency sa millisecond",
-      "weights": "Mga timbang sa pagmamarka na JSON, hal. {\"latency\":0.7,\"cost\":0.3}",
       "top": "Bilang ng mga nangungunang kandidato na ipapakita (default: 5)",
       "explain": "I-print ang paliwanag sa stderr",
       "switch": "I-activate ang combo na may pinakamataas na ranggo"
@@ -1292,9 +1320,7 @@
     "filter": "I-filter ayon sa antas (error,warn,info) — pinaghihiwalay ng kuwit",
     "lines": "Bilang ng mga linyang kukunin",
     "timeout": "Timeout ng koneksyon sa ms",
-    "baseUrl": "Base URL ng OmniRoute API",
     "requestId": "I-filter ayon sa request ID",
-    "apiKey": "I-filter ayon sa API key",
     "combo": "I-filter ayon sa pangalan ng combo",
     "status": "I-filter ayon sa HTTP status code",
     "durationMin": "Pinakamababang tagal ng request sa ms",

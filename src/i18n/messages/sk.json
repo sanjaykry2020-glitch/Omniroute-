@@ -369,6 +369,8 @@
     "skipToContent": "Preskočiť na obsah",
     "maintenanceServerIssues": "Server má problémy. Niektoré funkcie nemusia byť dostupné.",
     "maintenanceServerUnreachable": "Server je nedostupný. Opätovne sa pripája...",
+    "sessionEnded": "Vaša relácia sa skončila. Skopírujte všetko, čo ste neuložili, a potom sa znova prihláste.",
+    "signInAgain": "Prihláste sa znova",
     "accept": "Prijať",
     "accountId": "ID účtu",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Prísne",
     "queryPlaceholder": "Zadajte vyhľadávací dopyt...",
     "providerAuto": "automaticky (najlacnejšie)",
+    "comboOption": "Kombinácia: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "správy",
     "optionAny": "ľubovoľné",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — vlastná flotila kódovacích agentov; jeden auth profil nasmeruje všetkých na OmniRoute",
       "whycodes": "Autonómny CLI agent WhyCodes so základnou URL kompatibilnou s OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp kódovací agent — vlastný poskytovateľ cez ~/.vibe/config.toml",
-      "zed": "Editor kódu Zed — vstavaný agent cez poskytovateľa kompatibilného s OpenAI"
+      "zed": "Editor kódu Zed — vstavaný agent cez poskytovateľa kompatibilného s OpenAI",
+      "atomcode": "AtomCode terminálový kódovací agent s poskytovateľom kompatibilným s OpenAI v config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro vyžaduje účet Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Inštalovať",
+            "desc": "npm install -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Základňa URL"
+          },
+          "3": {
+            "title": "API kľúč"
+          },
+          "4": {
+            "title": "Vyberte Model"
+          },
+          "5": {
+            "title": "Pridajte poskytovateľa",
+            "desc": "Pripojte blok nižšie k config.toml. Ak už súbor má účet omniroute, upravte namiesto toho túto položku: TOML nepovoľuje rovnakú tabuľku dvakrát."
+          },
+          "6": {
+            "title": "Nastaviť ako predvolený model"
+          }
+        },
+        "notes": {
+          "0": "AtomCode číta ~/.atomcode/config.toml alebo $ATOMCODE_HOME/config.toml, keď je táto premenná nastavená. Pre ďalší model pridajte ešte jeden [modely.* ] tabuľky s rovnakým účtom. AtomCode predpokladá kontextové okno s 128 000 tokenmi; nastavte kontextové okno v modelovej tabuľke, keď sa vaše líši."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Globálne vyhľadávanie modelov (Vlastná kombinácia)",
     "builderGlobalSearchPlaceholder": "Hľadať modely naprieč všetkými poskytovateľmi (napr. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Pridať všetko",
+    "builderGlobalAddSelected": "Pridať vybraté ({count})",
+    "builderGlobalClearSelection": "Vymazať výber",
+    "builderGlobalHiddenSelections": "{count} vybraté mimo týchto výsledkov",
+    "builderGlobalSelectModel": "Vyberte {model} z {provider}",
     "builderGlobalShortcuts": "Klávesové skratky:",
     "builderGlobalNoResults": "Nenašiel sa žiadny model pre \"{query}\".",
     "builderGlobalProviderLabel": "Poskytovateľ:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Zástupný text súboru cookie Grok Web",
     "herokuBaseUrlHint": "Pomocný text pre základnú URL adresu Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Ponechajte predvolené nastavenie pre cloud Firecrawl alebo zadajte URL svojho servera Firecrawl, ktorý je hosťovaný sám. Vyhľadávanie na webe odmieta lokálne a súkromné adresy, pokiaľ to nastavenia servera nepovoľujú.",
     "hideEmail": "Skryť e-mail",
     "imageProviders": "Poskytovatelia obrázkov",
     "videoProviders": "Generovanie videa",
     "embeddingRerankProviders": "Vloženie a prehodnotenie",
     "imagesShortLabel": "Krátky názov obrázkov",
     "llmProviders": "Poskytovatelia LLM",
-    "localProviderApiKeyOptionalHint": "Pomocný text k voliteľnému kľúču API lokálneho poskytovateľa",
-    "localProviderBaseUrlHint": "Pomocný text k základnej URL adrese lokálneho poskytovateľa",
+    "localServerApiKeyOptionalHint": "Voliteľné. Ak váš server {provider} nevyžaduje kľúč API, nechajte pole prázdne.",
+    "localServerBaseUrlHint": "URL vášho servera {provider}. Predvolená hodnota: {baseUrl}",
     "localProviders": "Lokálni poskytovatelia",
     "maxConcurrentWholeNumberError": "Maximálny počet súbežných požiadaviek musí byť celé číslo",
     "m365TierLabel": "Úroveň Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Pripnúť tohto poskytovateľa k úrovni smerovania namiesto toho, aby ju OmniRoute odvodil z cien modelov.",
     "museSparkWebCookieHint": "Pomocný text k webovému súboru cookie Muse Spark",
     "museSparkWebCookiePlaceholder": "Zástupný text pre webový súbor cookie Muse Spark",
+    "nativeJsonSchemaDescription": "Forward response_format json_schema nezmenený namiesto jeho downgradu na json_object.",
+    "nativeJsonSchemaLabel": "Natívna podpora schémy JSON",
     "oauth": "OAuth",
     "openCliTools": "Otvoriť nástroje CLI",
     "openSettings": "Otvoriť nastavenia",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Automaticky detekuje úlohy na pozadí (titulky, súhrny) a presmeruje na lacnejšie modely",
     "enableDegradation": "Povoliť degradáciu úloh na pozadí",
     "enableDegradationHint": "Keď je povolené, úlohy na pozadí, ako generovanie titukov a súhrnov, sú automaticky presmerované na lacnejšie modely",
+    "taskRoutingTitle": "Smerovanie podľa úloh",
+    "taskRoutingDesc": "Nasmerujte každú požiadavku na model, ktorý si vyberiete pre daný druh úlohy",
+    "taskRoutingEnable": "Povoliť smerovanie podľa úloh",
+    "taskRoutingEnableHint": "Keď je zapnutý, model, ktorý klient požaduje, je nahradený modelom nastaveným pre typ úlohy požiadavky. Predvolene vypnuté.",
+    "taskRoutingAnchorTitle": "Jeden model na rozhovor",
+    "taskRoutingAnchorHint": "Rozhodnite sa na základe prvej výzvy konverzácie a ponechajte tento model na každom kroku, aby sa vyrovnávacia pamäť výzvy udržala teplá. Odporúča sa pre kódovacích agentov, ako sú Claude Code a Codex.",
+    "taskRoutingModelsTitle": "Model podľa typu úlohy",
+    "taskRoutingModelsHint": "Ak chcete zachovať model, ktorý klient požadoval, ponechajte typ úlohy prázdny.",
+    "taskRoutingKeepRequested": "Ponechajte si požadovaný model",
+    "taskRoutingRestoreDefaults": "Obnoviť predvolené nastavenia",
+    "taskRoutingTaskCoding": "Kódovanie",
+    "taskRoutingTaskAnalysis": "Analýza",
+    "taskRoutingTaskSummarization": "Súhrny",
+    "taskRoutingTaskBackground": "Úlohy na pozadí",
+    "taskRoutingTaskVision": "Obrázky",
+    "taskRoutingTaskCreative": "Tvorivé písanie",
+    "taskRoutingTaskChat": "Všeobecný chat",
+    "taskRoutingComplexityTitle": "Posielajte komplexné výzvy silnejšiemu modelu",
+    "taskRoutingComplexityHint": "Hodnotí výzvu od 0 do 100 (prvá výzva, keď je zapnutý jeden model na konverzáciu). Žiadosti agentov na prahu alebo nad ním idú na model uvedený nižšie; požiadavky bez nástrojov, úlohy na pozadí a obrázky nikdy nerobia.",
+    "taskRoutingComplexityModel": "Silnejší model",
+    "taskRoutingComplexityThreshold": "Prahová hodnota",
+    "taskRoutingComplexityModelRequired": "Ak chcete túto funkciu zapnúť, vyberte silnejší model.",
+    "taskRoutingStats": "{detected} požiadavky skontrolované, {routed} smerované",
+    "taskRoutingLoadFailed": "Nie je možné načítať nastavenia smerovania podľa úloh.",
+    "taskRoutingSaveFailed": "Zmenu nebolo možné uložiť. Skúste to znova.",
     "tasksDetected": "Zistené úlohy",
     "degradationMap": "Mapa degradácie modelov",
     "premiumModel": "Prémiový model",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Nie sú nakonfigurované žiadne aliasy s presnou zhodou.",
     "wildcardRulesTitle": "Pravidlá so zástupnými znakmi",
     "noWildcardAliasesConfigured": "Nie sú nakonfigurované žiadne aliasy so zástupnými znakmi.",
+    "dbAliasesTitle": "DB prezývky",
+    "dbAliasesDesc": "Aliasy uložené v mennom priestore databázy. Zúčastňujú sa smerovania, aj keď ich tu neukazuje žiadny riadok nastavení.",
+    "noDbAliasesConfigured": "Nie sú uložené žiadne aliasy DB.",
+    "dbAliasOrphaned": "osirelý",
+    "dbAliasOrphanedTitle": "Cieľový poskytovateľ už neexistuje, požiadavky na zhodu — zlyhajú s 401.",
     "overview": "Prehľad",
     "unknownError": "Neznáma chyba",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Preskočte 5-hodinový reset, keď v týždennom okne zostáva menej ako toto percento.",
     "bankedResetAutoApplyExpiringHoursLabel": "Konečný kreditný interval (hodiny)",
     "bankedResetAutoApplyExpiringHoursHint": "Kredit, ktorý vyprší v rámci tohto počtu hodín, je možné uplatniť aj bez obmedzenia limitu.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Doba platnosti kreditu (minúty)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Ďalšie minúty pridané k hodinám vyššie: s hodinami 0 a 10 sa kvalifikuje kredit, ktorý vyprší o 10 minút alebo menej. Ak chcete používať celé hodiny, nastavte minúty späť na 0.",
     "bankedResetAutoApplyExpiringUsedLabel": "Minimálne využitie kreditu s vypršanou platnosťou (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Pre končiace kredity musí účet využiť aspoň toto percento svojho najvyťaženejšieho okna.",
     "bankedResetAutoApplyPoolTitle": "bazén",
@@ -10580,6 +10650,7 @@
         "usa": "USA",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Južná Afrika)",
+        "russian": "ruský",
         "full": "Úplná"
       },
       "builtinTypes": "Vstavané typy",
@@ -10606,7 +10677,12 @@
         "za_id": "Juhoafrické čísla ID",
         "za_phone": "telefónne čísla v Južnej Afrike",
         "za_vat": "Juhoafrické čísla VAT",
-        "za_tax_ref": "Daňové referencie v Južnej Afrike"
+        "za_tax_ref": "Daňové referencie v Južnej Afrike",
+        "phone_ru": "Ruské telefónne čísla",
+        "passport_ru": "Ruské vnútorné pasy",
+        "snils_ru": "Ruské čísla SNILS",
+        "inn_ru": "ruská daň INN IDs",
+        "vin": "Identifikačné čísla vozidla (VIN)"
       },
       "customPatterns": "Vlastné vzory",
       "customPatternsDesc": "Zhody sa nahrádzajú za [CUSTOM_REDACTED]. Najviac {max} vzorov. Vzory s rizikom katastrofického backtrackingu sa odmietajú.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Ukážkový text na otestovanie vzoru",
       "test": "Otestovať",
       "testMatches": "Počet zhôd: {count}",
+      "notMaskedInStream": "V streamovanej odpovedi časť tejto vzorky zhasne skôr, ako sa vzor zhoduje.",
       "testFailed": "Vzor odmietnutý: {message}",
       "add": "Pridať vzor",
       "saved": "Uložené",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Alebo preposlať port panela cez SSH a znovu načítať OmniRoute cez tunel:",
     "googleLoopbackTunnelNote": "Nahraďte {userPlaceholder} svojím SSH používateľským menom, nechajte terminál otvorený, potom otvorte {localUrl} a znova sa odtiaľ pripojte.",
     "googleLoopbackHeadlessAlt": "Pre úplne bezhlavé použitie bez miestneho spätného volania, <a>konfigurujte si vlastné Google OAuth poverenia</a> a verejnú základnú URL.",
+    "googlePublicCallbackNotice": "Google presmeruje späť na {redirectUri}, ktorému slúži OmniRoute. Ak sa prehliadač automaticky nevráti do tohto dialógového okna, skopírujte spätné volanie URL z panela s adresou a vložte ho nižšie.",
     "remoteAccessInfo": "Vzdialený prístup: Keďže k OmniRoute pristupujete vzdialene, po autorizácii sa vám zobrazí chybová stránka (localhost not found). Je to normálne – stačí skopírovať celú adresu URL z panela s adresou prehliadača a prilepiť ju nižšie.",
     "loopbackMismatchTitle": "Prihlásenie sa nedá dokončiť z tejto adresy",
     "loopbackMismatchWhatHappened": "Čo sa deje",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Od začiatku do konca",
     "throughputRate": "{value} tokenov/s",
     "throughputMeasuredExplanation": "Post-first-token používa čas medzi prvým a posledným poskytovateľom načítava výstup a vylučuje prvý token. End-to-end používa všetky výstupné tokeny a celé trvanie požiadavky. Podávanie vo vyrovnávacej pamäti môže zvýšiť nameranú rýchlosť.",
-    "throughputExplanation": "Obe rýchlosti používajú väčší z počtov výstupných tokenov a tokenov uvažovania. Hodnota Po prvom tokene nezahŕňa platný TTFT; inak používa celkové trvanie. Hodnota Od začiatku do konca vždy používa celkové trvanie. Odpoveď vo vyrovnávacej pamäti môže mať vysokú rýchlosť doručenia v dávke bez toho, aby model generoval rýchlejšie."
+    "throughputExplanation": "Obe rýchlosti používajú väčší z počtov výstupných tokenov a tokenov uvažovania. Hodnota Po prvom tokene nezahŕňa platný TTFT; inak používa celkové trvanie. Hodnota Od začiatku do konca vždy používa celkové trvanie. Odpoveď vo vyrovnávacej pamäti môže mať vysokú rýchlosť doručenia v dávke bez toho, aby model generoval rýchlejšie.",
+    "hiddenRows": "{count} skryté",
+    "hideInternal": "Skryť vnútorné",
+    "hideInternalTooltip": "Skryť interné požiadavky (model-sync, connection-test, model-test, combo-test)",
+    "hideEmbeddings": "Skryť vloženia",
+    "hideEmbeddingsTooltip": "Skryť požiadavky na vloženie (/v1/embeddings)",
+    "hideCategories": "kategórie",
+    "hideCategoriesTitle": "Skryť kategórie žiadostí",
+    "hideCategoriesShowAll": "Zobraziť všetky",
+    "hideCategoriesResetDefaults": "Obnoviť predvolené nastavenia",
+    "categoryEmbeddings": "Vloženie",
+    "categoryRerank": "Prehodnotiť",
+    "categorySearch": "Hľadať",
+    "categoryImages": "Obrázky",
+    "categoryVideos": "Videá",
+    "categoryMusic": "Hudba",
+    "categoryChat": "Chat",
+    "categoryResponses": "Odpovede",
+    "categoryMessages": "Správy",
+    "categoryCompletions": "Dokončenia",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Všetko",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Certifikát nie je dôveryhodný",
     "investigatingNotice": "Tento agent sa momentálne skúma. Hostitelia a rozhranie API sa stále potvrdzujú. Nastavenie bude k dispozícii po zdokumentovaní upstream API.",
     "modelMappingsLabel": "Mapovania modelov",
+    "captureOnlyNotice": "Iba zachytiť: AgentBridge zaznamená požiadavky tohto agenta na hostiteľov vyššie v Traffic Inspector a prepošle ich nezmenené. Neaplikujú sa modelové mapovania.",
     "sourceModel": "Zdrojový model (natívny pre agenta)",
     "targetModel": "Cieľový model (OmniRoute)",
     "noMappings": "Nie sú nakonfigurované žiadne mapovania modelov. Spustite sprievodcu nastavením na automatickú detekciu modelov.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "Smerujte odchádzajúce požiadavky Antigravity CLI prostredníctvom voliteľného postranného vozíka Go HTTP/1.1. Postranný vozík musí byť k dispozícii pri spustení. Štandardné aportovanie sa používa, keď je postranný vozík nedostupný alebo je bezpečný opakovaný pokus. Predvolene vypnuté."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Označte požiadavky na zahriatie vyrovnávacej pamäte",
+        "description": "Uložte požiadavku typu cache_warm do denníka hovorov pre požiadavku, ktorá obmedzí svoj výstup na 1 token (max_tokens, max_completion_tokens alebo max_output_tokens) a pomenuje reláciu klienta, čo je tvar rýchleho opakovaného prehrávania rýchlej vyrovnávacej pamäte, takže teplú premávku možno rozlíšiť od zmien používateľa. Len log tag: smerovanie, kvóta a počítadlá využitia sú nezmenené. Predvolene vypnuté: tieto riadky majú prázdny typ požiadavky ako predtým."
       }
     },
     "envOnlyHint": "Prečítajte si z prostredia nasadenia. Prístrojová doska to nemôže zmeniť."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Ako často sa tento zoznam opätovne načíta zo servera.",
     "autoRefresh": "Automatické obnova",
     "loading": "Načítanie konverzácií...",
+    "noConversations": "Zatiaľ žiadne konverzácie s viacerými odbočkami.",
+    "generating": "Generuje sa…",
+    "turnsCount": "{count, plural, one {# obrat} other {# otočí}}",
     "colConversation": "Rozhovor",
     "colTurns": "Kolo",
     "colContinuation": "Pokračovanie",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Zakázať",
     "btnEnable": "Povoliť",
     "btnEdit": "Upraviť",
-    "btnDelete": "Zmazať"
+    "btnDelete": "Zmazať",
+    "fieldName": "Meno",
+    "fieldNamePlaceholder": "Výrobný sklad",
+    "fieldType": "Typ destinácie",
+    "keepStoredValue": "Ak chcete zachovať uloženú hodnotu, nechajte prázdne",
+    "fieldBatchSize": "Veľkosť dávky",
+    "fieldBatchSizeHint": "Riadky na dávku kurzora",
+    "fieldMaxRows": "Maximálny počet riadkov na spustenie",
+    "fieldMaxRowsHint": "Uzatvára jeden hodinový chod",
+    "fieldIncludeBodies": "Exportujte výzvy a odpovede",
+    "fieldIncludeBodiesNotice": "Odošle dáta požiadaviek a odpovedí zobrazené na table s podrobnosťami denníkov vrátane zobrazenia klienta a poskytovateľa každého hovoru. Polia poverení sú redigované. Kľúče vložené do výzvy nie sú. Osobné údaje vo výzvach a odpovediach sa odosielajú odmaskované, pokiaľ maskovanie PII (PII_RESPONSE_SANITIZATION, predvolene vypnuté) nebolo zapnuté, keď bol hovor prihlásený. Hovory uskutočnené pomocou kľúča API bez prihlásenia neukladajú žiadne užitočné zaťaženie, takže ho nenesú.",
+    "fieldMaxBodyBytes": "Maximálne užitočné zaťaženie bajtov na pole",
+    "fieldMaxBodyBytesHint": "Dlhšie užitočné zaťaženia sú skrátené, nie vypustené",
+    "fieldEnabled": "Povolené — zahrnúť do hodinového exportu",
+    "saveChanges": "Uložiť zmeny",
+    "createDestination": "Vytvorte cieľ",
+    "editDialogTitle": "Upravte cieľ exportu",
+    "addDialogTitle": "Pridať cieľ exportu"
   },
   "cliproxyHealth": {
     "cardTitle": "Účty CLIProxyAPI",

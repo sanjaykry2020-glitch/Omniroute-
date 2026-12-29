@@ -369,6 +369,8 @@
     "skipToContent": "ସିଧାସଳଖ ବିଷୟବସ୍ତୁକୁ ଯାଆନ୍ତୁ",
     "maintenanceServerIssues": "ସର୍ଭରରେ ସମସ୍ୟା ଦେଖାଦେଇଛି। କିଛି ବୈଶିଷ୍ଟ୍ୟ ଉପଲବ୍ଧ ନ ହୋଇପାରେ।",
     "maintenanceServerUnreachable": "ସର୍ଭର୍ ସହ ସଂଯୋଗ ହୋଇପାରୁନାହିଁ। ପୁନଃ ସଂଯୋଗ କରାଯାଉଛି...",
+    "sessionEnded": "ତୁମର ଅଧିବେଶନ ସମାପ୍ତ ହୋଇଛି \\| ଆପଣ ସଞ୍ଚୟ କରିନଥିବା କ anything ଣସି ଜିନିଷକୁ କପି କରନ୍ତୁ, ତାପରେ ପୁନର୍ବାର ସାଇନ୍ ଇନ୍ କରନ୍ତୁ \\|",
+    "signInAgain": "ପୁନର୍ବାର ସାଇନ୍ ଇନ୍ କରନ୍ତୁ \\|",
     "accept": "ଗ୍ରହଣ କରନ୍ତୁ",
     "accountId": "ଆକାଉଣ୍ଟ ID",
     "alias": "ଉପନାମ",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "କଠୋର",
     "queryPlaceholder": "ସନ୍ଧାନ କ୍ୱେରୀ ଲେଖନ୍ତୁ...",
     "providerAuto": "ସ୍ୱୟଂଚାଳିତ (ସବୁଠାରୁ ଶସ୍ତା)",
+    "comboOption": "କମ୍ବୋ: {name}",
     "searchTypeWeb": "ୱେବ୍",
     "searchTypeNews": "ସମ୍ବାଦ",
     "optionAny": "ଯେକୌଣସି",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — ସ୍ୱୟଂ-ହୋଷ୍ଟ କରାଯାଇଥିବା କୋଡିଂ ଏଜେଣ୍ଟମାନଙ୍କର ଏକ ସମୂହ; ଗୋଟିଏ ପ୍ରମାଣୀକରଣ ପ୍ରୋଫାଇଲ୍ ସେମାନଙ୍କୁ OmniRoute ଆଡ଼କୁ ନିର୍ଦ୍ଦେଶ କରେ",
       "whycodes": "OpenAI-ସୁସଙ୍ଗତ base URL ସହିତ WhyCodes ସ୍ୱୟଂଶାସିତ CLI ଏଜେଣ୍ଟ",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp କୋଡିଂ ଏଜେଣ୍ଟ — ~/.vibe/config.toml ମାଧ୍ୟମରେ କଷ୍ଟମ୍ ପ୍ରଦାନକାରୀ",
-      "zed": "Zed କୋଡ୍ ଏଡିଟର — OpenAI-ସୁସଙ୍ଗତ ପ୍ରଦାତା ମାଧ୍ୟମରେ ବିଲ୍ଟ-ଇନ୍ ଏଜେଣ୍ଟ"
+      "zed": "Zed କୋଡ୍ ଏଡିଟର — OpenAI-ସୁସଙ୍ଗତ ପ୍ରଦାତା ମାଧ୍ୟମରେ ବିଲ୍ଟ-ଇନ୍ ଏଜେଣ୍ଟ",
+      "atomcode": "config.toml ରେ ଏକ OpenAI- ସୁସଙ୍ଗତ ପ୍ରଦାନକାରୀ ସହିତ AtomCode ଟର୍ମିନାଲ୍ କୋଡିଂ ଏଜେଣ୍ଟ \\|"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro ପାଇଁ Amazon ଆକାଉଣ୍ଟ ଆବଶ୍ୟକ।"
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "ସଂସ୍ଥାପନ କରନ୍ତୁ \\|",
+            "desc": "npm -g @atomgit.com/atomcode ସଂସ୍ଥାପନ କରନ୍ତୁ \\|"
+          },
+          "2": {
+            "title": "ଆଧାର URL"
+          },
+          "3": {
+            "title": "API କି"
+          },
+          "4": {
+            "title": "ମଡେଲ୍ ଚୟନ କରନ୍ତୁ \\|"
+          },
+          "5": {
+            "title": "ପ୍ରଦାନକାରୀକୁ ଯୋଡନ୍ତୁ \\|",
+            "desc": "ନିମ୍ନରେ ଥିବା ବ୍ଲକକୁ config.toml ରେ ଯୋଡନ୍ତୁ \\| ଯଦି ଫାଇଲରେ ପୂର୍ବରୁ ଏକ omniroute ଆକାଉଣ୍ଟ ଅଛି, ତାହା ବଦଳରେ ସେହି ଏଣ୍ଟ୍ରି ସଂପାଦନ କରନ୍ତୁ: TOML ସମାନ ଟେବୁଲକୁ ଦୁଇଥର ଅନୁମତି ଦିଏ ନାହିଁ \\|"
+          },
+          "6": {
+            "title": "ଏହାକୁ ଡିଫଲ୍ଟ ମଡେଲ୍ କରନ୍ତୁ \\|"
+          }
+        },
+        "notes": {
+          "0": "AtomCode ~/ ପ read େ \\|atomcode/config.toml, କିମ୍ବା $ATOMCODE_HOME/config.toml ଯେତେବେଳେ ସେହି ଭେରିଏବଲ୍ ସେଟ୍ ହୁଏ \\| ଅନ୍ୟ ଏକ ମଡେଲ୍ ପାଇଁ, ଆଉ ଏକ [ମଡେଲ୍ ଯୋଡନ୍ତୁ \\|* ସମାନ ଆକାଉଣ୍ଟ୍ ସହିତ ଟେବୁଲ୍ \\| AtomCode ଏକ 128000-ଟୋକନ୍ ପ୍ରସଙ୍ଗ ୱିଣ୍ଡୋ ଅନୁମାନ କରେ; ଯେତେବେଳେ ତୁମର ଭିନ୍ନତା ମଡେଲ ଟେବୁଲରେ ପ୍ରସଙ୍ଗ_ ୱିଣ୍ଡୋ ସେଟ୍ କର \\|"
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "ଗ୍ଲୋବାଲ୍ ମଡେଲ୍ ସନ୍ଧାନ (କଷ୍ଟମ୍ କମ୍ବୋ)",
     "builderGlobalSearchPlaceholder": "ସମସ୍ତ ପ୍ରଦାନକାରୀଙ୍କ ମଧ୍ୟରେ ମଡେଲ୍ ଖୋଜନ୍ତୁ (ଯଥା opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "ସବୁ ଯୋଡ଼ନ୍ତୁ",
+    "builderGlobalAddSelected": "ମନୋନୀତ ({count}) ଯୋଡନ୍ତୁ \\|",
+    "builderGlobalClearSelection": "ଚୟନ ସଫା କରନ୍ତୁ \\|",
+    "builderGlobalHiddenSelections": "{count} ଏହି ଫଳାଫଳଗୁଡିକ ବାହାରେ ମନୋନୀତ \\|",
+    "builderGlobalSelectModel": "{provider} ରୁ {model} ଚୟନ କରନ୍ତୁ \\|",
     "builderGlobalShortcuts": "ସର୍ଟକଟ୍ଗୁଡ଼ିକ:",
     "builderGlobalNoResults": "\"{query}\" ପାଇଁ କୌଣସି ମଡେଲ୍ ମିଳିଲା ନାହିଁ।",
     "builderGlobalProviderLabel": "ପ୍ରଦାନକାରୀ:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok ୱେବ୍ କୁକି ପ୍ଲେସହୋଲ୍ଡର୍",
     "herokuBaseUrlHint": "Heroku ବେସ୍ URL ସଙ୍କେତ",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "ଫାୟାର୍କ୍ରାଲ୍ କ୍ଲାଉଡ୍ ପାଇଁ ଡିଫଲ୍ଟ ରଖନ୍ତୁ, କିମ୍ବା ଆପଣଙ୍କର ସ୍ୱ-ହୋଷ୍ଟ ହୋଇଥିବା ଫାୟାର୍କ୍ରାଲ୍ ସର୍ଭରର URL ପ୍ରବେଶ କରନ୍ତୁ \\| ସର୍ଭର ସେଟିଂସମୂହ ସେମାନଙ୍କୁ ଅନୁମତି ନକଲେ ୱେବ୍ ସନ୍ଧାନ ସ୍ଥାନୀୟ ଏବଂ ବ୍ୟକ୍ତିଗତ ଠିକଣାକୁ ପ୍ରତ୍ୟାଖ୍ୟାନ କରେ \\|",
     "hideEmail": "ଇମେଲ୍ ଲୁଚାନ୍ତୁ",
     "imageProviders": "ଛବି ପ୍ରଦାନକାରୀମାନେ",
     "videoProviders": "ଭିଡିଓ ସୃଷ୍ଟି",
     "embeddingRerankProviders": "ଏମ୍ବେଡିଂ ଏବଂ ପୁନଃରାଙ୍କିଂ",
     "imagesShortLabel": "ଛବିର ସଂକ୍ଷିପ୍ତ ଲେବଲ୍",
     "llmProviders": "LLM ପ୍ରଦାନକାରୀମାନେ",
-    "localProviderApiKeyOptionalHint": "ସ୍ଥାନୀୟ ପ୍ରଦାନକାରୀ API କୀ ପାଇଁ ଇଚ୍ଛାଧୀନ ସଙ୍କେତ",
-    "localProviderBaseUrlHint": "ସ୍ଥାନୀୟ ପ୍ରଦାନକାରୀ ବେସ୍ URL ସଙ୍କେତ",
+    "localServerApiKeyOptionalHint": "ବ tion କଳ୍ପିକ ଯଦି ଆପଣଙ୍କର {provider} ସର୍ଭର API କି ଆବଶ୍ୟକ କରେ ନାହିଁ ତେବେ ଖାଲି ରଖନ୍ତୁ \\|",
+    "localServerBaseUrlHint": "ତୁମର {provider} ସର୍ଭରର URL ଡିଫଲ୍ଟ: {baseUrl}",
     "localProviders": "ସ୍ଥାନୀୟ ପ୍ରଦାନକାରୀମାନେ",
     "maxConcurrentWholeNumberError": "ସର୍ବାଧିକ ସମକାଳୀନ ମୂଲ୍ୟ ପୂର୍ଣ୍ଣ ସଂଖ୍ୟା ହେବା ଆବଶ୍ୟକ",
     "m365TierLabel": "Copilot ସ୍ତର",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "ମଡେଲ୍ ମୂଲ୍ୟ ଆଧାରରେ OmniRouteକୁ ଏହା ଅନୁମାନ କରିବାକୁ ଦେବା ପରିବର୍ତ୍ତେ, ଏହି ପ୍ରଦାନକାରୀଙ୍କୁ ଏକ ରାଉଟିଂ ସ୍ତରରେ ପିନ୍ କରନ୍ତୁ।",
     "museSparkWebCookieHint": "Muse Spark ୱେବ୍ କୁକି ସଙ୍କେତ",
     "museSparkWebCookiePlaceholder": "Muse Spark ୱେବ୍ କୁକି ପ୍ଲେସହୋଲ୍ଡର୍",
+    "nativeJsonSchemaDescription": "ଏହାକୁ json_object କୁ ଡାଉନଗ୍ରେଡ୍ କରିବା ପରିବର୍ତ୍ତେ ପ୍ରତିକ୍ରିୟା_ଫର୍ମାଟ୍ json_schema ଅପରିବର୍ତ୍ତିତ \\|",
+    "nativeJsonSchemaLabel": "ଦେଶୀ JSON ସ୍କିମା ସମର୍ଥନ \\|",
     "oauth": "OAuth",
     "openCliTools": "CLI ଟୁଲ୍ଗୁଡ଼ିକ ଖୋଲନ୍ତୁ",
     "openSettings": "ସେଟିଂସ୍ ଖୋଲନ୍ତୁ",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "ପୃଷ୍ଠଭୂମି ଟାସ୍କଗୁଡ଼ିକୁ (ଶୀର୍ଷକ, ସାରାଂଶ) ସ୍ୱୟଂଚାଳିତ ଭାବେ ଚିହ୍ନଟ କରି କମ୍ ଖର୍ଚ୍ଚର ମଡେଲ୍କୁ ରାଉଟ୍ କରନ୍ତୁ",
     "enableDegradation": "ପୃଷ୍ଠଭୂମି ଅବନତି ସକ୍ଷମ କରନ୍ତୁ",
     "enableDegradationHint": "ସକ୍ଷମ ଥିଲେ, ଶୀର୍ଷକ ସୃଷ୍ଟି ଏବଂ ସାରାଂଶ ପ୍ରସ୍ତୁତି ଭଳି ପୃଷ୍ଠଭୂମି ଟାସ୍କଗୁଡ଼ିକ ସ୍ୱୟଂଚାଳିତ ଭାବେ କମ୍ ଖର୍ଚ୍ଚର ମଡେଲ୍କୁ ରାଉଟ୍ ହୁଏ",
+    "taskRoutingTitle": "ଟାସ୍କ-ସଚେତନ ମାର୍ଗ",
+    "taskRoutingDesc": "ଏହାର ଅନୁରୋଧ ପାଇଁ ଆପଣ ବାଛିଥିବା ମଡେଲକୁ ପ୍ରତ୍ୟେକ ଅନୁରୋଧକୁ ମାର୍ଗ ଦିଅନ୍ତୁ \\|",
+    "taskRoutingEnable": "ଟାସ୍କ-ସଚେତନ ମାର୍ଗକୁ ସକ୍ଷମ କରନ୍ତୁ \\|",
+    "taskRoutingEnableHint": "ଚାଲୁଥିବା ସମୟରେ, ଏକ କ୍ଲାଏଣ୍ଟ ମାଗୁଥିବା ମଡେଲକୁ ଅନୁରୋଧର କାର୍ଯ୍ୟ ପ୍ରକାର ପାଇଁ ମଡେଲ ସେଟ୍ ଦ୍ୱାରା ବଦଳାଯାଇଥାଏ \\| ଡିଫଲ୍ଟ ଭାବରେ ବନ୍ଦ \\|",
+    "taskRoutingAnchorTitle": "ବାର୍ତ୍ତାଳାପ ପାଇଁ ଗୋଟିଏ ମଡେଲ୍ \\|",
+    "taskRoutingAnchorHint": "ବାର୍ତ୍ତାଳାପର ପ୍ରଥମ ପ୍ରମ୍ପ୍ଟରୁ ନିଷ୍ପତ୍ତି ନିଅ ଏବଂ ସେହି ମଡେଲକୁ ପ୍ରତ୍ୟେକ ପର୍ଯ୍ୟାୟରେ ରଖ, ତେଣୁ ପ୍ରମ୍ପ୍ଟ କ୍ୟାଚ୍ ଗରମ ରହେ \\| କ୍ଲାଉଡ୍ କୋଡ୍ ଏବଂ Codex ପରି କୋଡିଂ ଏଜେଣ୍ଟଗୁଡିକ ପାଇଁ ସୁପାରିଶ କରାଯାଇଛି \\|",
+    "taskRoutingModelsTitle": "ଟାସ୍କ ପ୍ରକାର ପାଇଁ ମଡେଲ୍ \\|",
+    "taskRoutingModelsHint": "ଗ୍ରାହକ ପଚାରିଥିବା ମଡେଲକୁ ରଖିବା ପାଇଁ ଏକ ଟାସ୍କ ପ୍ରକାର ଖାଲି ରଖନ୍ତୁ \\|",
+    "taskRoutingKeepRequested": "ଅନୁରୋଧ କରାଯାଇଥିବା ମଡେଲକୁ ରଖନ୍ତୁ \\|",
+    "taskRoutingRestoreDefaults": "ଡିଫଲ୍ଟଗୁଡିକ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ \\|",
+    "taskRoutingTaskCoding": "କୋଡିଂ",
+    "taskRoutingTaskAnalysis": "ବିଶ୍ଳେଷଣ \\|",
+    "taskRoutingTaskSummarization": "ସାରାଂଶ",
+    "taskRoutingTaskBackground": "ପୃଷ୍ଠଭୂମି କାର୍ଯ୍ୟଗୁଡ଼ିକ \\|",
+    "taskRoutingTaskVision": "ପ୍ରତିଛବିଗୁଡିକ",
+    "taskRoutingTaskCreative": "ସୃଜନଶୀଳ ଲେଖା \\|",
+    "taskRoutingTaskChat": "ସାଧାରଣ ଚାଟ୍ \\|",
+    "taskRoutingComplexityTitle": "ଏକ ଶକ୍ତିଶାଳୀ ମଡେଲକୁ ଜଟିଳ ପ୍ରମ୍ପ୍ଟ ପଠାନ୍ତୁ \\|",
+    "taskRoutingComplexityHint": "0 ରୁ 100 ପର୍ଯ୍ୟନ୍ତ ପ୍ରମ୍ପ୍ଟ ସ୍କୋର କରେ (ଯେତେବେଳେ ବାର୍ତ୍ତାଳାପରେ ଗୋଟିଏ ମଡେଲ୍ ଚାଲୁଥାଏ ପ୍ରଥମ ପ୍ରମ୍ପ୍ଟ) \\| ଥ୍ରେସହୋଲ୍ଡରେ କିମ୍ବା ଉପରେ ଏଜେଣ୍ଟ ଅନୁରୋଧ ନିମ୍ନ ମଡେଲକୁ ଯାଆନ୍ତୁ; ସାଧନ, ପୃଷ୍ଠଭୂମି କାର୍ଯ୍ୟ ଏବଂ ପ୍ରତିଛବି ବିନା ଅନୁରୋଧ କଦାପି କରେ ନାହିଁ \\|",
+    "taskRoutingComplexityModel": "ଶକ୍ତିଶାଳୀ ମଡେଲ୍ \\|",
+    "taskRoutingComplexityThreshold": "ଥ୍ରେସହୋଲ୍ଡ",
+    "taskRoutingComplexityModelRequired": "ଏହାକୁ ଟର୍ନ୍ ଅନ୍ କରିବାକୁ ଏକ ଶକ୍ତିଶାଳୀ ମଡେଲ୍ ବାଛନ୍ତୁ \\|",
+    "taskRoutingStats": "{detected} ଅନୁରୋଧ ଯାଞ୍ଚ କରାଯାଇଛି, {routed} ରାଉଟ୍ ହୋଇଛି \\|",
+    "taskRoutingLoadFailed": "ଟାସ୍କ-ସଚେତନ ରାଉଟିଙ୍ଗ୍ ସେଟିଂସମୂହ ଲୋଡ୍ କରିବାରେ ଅସମର୍ଥ \\|",
+    "taskRoutingSaveFailed": "ପରିବର୍ତ୍ତନ ସଞ୍ଚୟ ହୋଇପାରିଲା ନାହିଁ \\| ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ \\|",
     "tasksDetected": "ଚିହ୍ନଟ ହୋଇଥିବା ଟାସ୍କ",
     "degradationMap": "ମଡେଲ୍ ଅବନତି ମାନଚିତ୍ର",
     "premiumModel": "ପ୍ରିମିୟମ୍ ମଡେଲ୍",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "ହୁବହୁ ମେଳ ପାଇଁ କୌଣସି ଉପନାମ ବିନ୍ୟାସ କରାଯାଇନାହିଁ।",
     "wildcardRulesTitle": "ୱାଇଲ୍ଡକାର୍ଡ ନିୟମ",
     "noWildcardAliasesConfigured": "କୌଣସି ୱାଇଲ୍ଡକାର୍ଡ ଉପନାମ ବିନ୍ୟାସ କରାଯାଇନାହିଁ।",
+    "dbAliasesTitle": "DB ଛଦ୍ମନାମ \\|",
+    "dbAliasesDesc": "ଡାଟାବେସ୍ ନାମସ୍ଥାନରେ ସଂରକ୍ଷିତ ଛଦ୍ମନାମ \\| ସେମାନେ ରାଉଟିଙ୍ଗରେ ଅଂଶଗ୍ରହଣ କରନ୍ତି ଯଦିଓ କ settings ଣସି ସେଟିଙ୍ଗ୍ ଧାଡି ସେମାନଙ୍କୁ ଏଠାରେ ଦେଖାଏ ନାହିଁ \\|",
+    "noDbAliasesConfigured": "DB ଛଦ୍ମନାମ ଗଚ୍ଛିତ ନାହିଁ \\|",
+    "dbAliasOrphaned": "ଅନାଥ",
+    "dbAliasOrphanedTitle": "ଟାର୍ଗେଟର ପ୍ରଦାନକାରୀ — ମେଳଣ ଅନୁରୋଧଗୁଡିକ 401 ସହିତ ବିଫଳ ହୁଏ ନାହିଁ \\|",
     "overview": "ସାରାଂଶ",
     "unknownError": "ଅଜଣା ତ୍ରୁଟି",
     "pricingSourceLiteLLM": "LiteLLM (ସମୁଦାୟ)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "ସାପ୍ତାହିକ ୱିଣ୍ଡୋରେ ଏହି ପ୍ରତିଶତ କମ୍ ଥିବାବେଳେ 5 ଘଣ୍ଟିଆ ପୁନ et ସେଟ୍ ଛାଡିଦିଅ \\|",
     "bankedResetAutoApplyExpiringHoursLabel": "ମିଆଦ ପୂର୍ଣ୍ଣ କ୍ରେଡିଟ୍ ୱିଣ୍ଡୋ (ଘଣ୍ଟା)",
     "bankedResetAutoApplyExpiringHoursHint": "ଏହି ଅନେକ ଘଣ୍ଟା ମଧ୍ୟରେ ମିଆଦ ପୂର୍ଣ୍ଣ ହେଉଥିବା କ୍ରେଡିଟ୍ ଏକ ସୀମା କାନ୍ଥ ବିନା ମଧ୍ୟ ମୁକ୍ତ ହୋଇପାରେ \\|",
+    "bankedResetAutoApplyExpiringMinutesLabel": "ମିଆଦ ପୂର୍ଣ୍ଣ କ୍ରେଡିଟ୍ ୱିଣ୍ଡୋ (ମିନିଟ୍)",
+    "bankedResetAutoApplyExpiringMinutesHint": "ଉପରୋକ୍ତ ଘଣ୍ଟା ସହିତ ଅତିରିକ୍ତ ମିନିଟ୍ ଯୋଡା ଯାଇଛି: ଘଣ୍ଟା 0 ଏବଂ ମିନିଟ୍ 10 ସହିତ, ଏକ କ୍ରେଡିଟ୍ 10 ମିନିଟ୍ କିମ୍ବା ତା’ଠାରୁ କମ୍ ଯୋଗ୍ୟତା ମଧ୍ୟରେ ସମାପ୍ତ ହେବ \\| ପୂରା ଘଣ୍ଟା ବ୍ୟବହାର ଜାରି ରଖିବାକୁ ମିନିଟ୍ କୁ 0 କୁ ସେଟ୍ କରନ୍ତୁ \\|",
     "bankedResetAutoApplyExpiringUsedLabel": "କ୍ରେଡିଟ୍ ସର୍ବନିମ୍ନ ବ୍ୟବହାର ସମାପ୍ତ (%)",
     "bankedResetAutoApplyExpiringUsedHint": "କ୍ରେଡିଟ୍ ସମାପ୍ତି ପାଇଁ, ଆକାଉଣ୍ଟ୍ ନିଶ୍ଚିତ ଭାବରେ ଏହାର ବ୍ୟସ୍ତବହୁଳ ୱିଣ୍ଡୋର ଅତିକମରେ ଏହି ଶତକଡ଼ା ବ୍ୟବହାର କରିଛି \\|",
     "bankedResetAutoApplyPoolTitle": "ପୁଲ୍",
@@ -10580,6 +10650,7 @@
         "usa": "ଯୁକ୍ତରାଷ୍ଟ୍ର",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (ଦକ୍ଷିଣ ଆଫ୍ରିକା)",
+        "russian": "Russian ଷିୟ \\|",
         "full": "ସମ୍ପୂର୍ଣ୍ଣ"
       },
       "builtinTypes": "ଅନ୍ତର୍ନିର୍ମିତ ପ୍ରକାର",
@@ -10606,7 +10677,12 @@
         "za_id": "ଦକ୍ଷିଣ ଆଫ୍ରିକୀୟ ID ସଂଖ୍ୟା \\|",
         "za_phone": "ଦକ୍ଷିଣ ଆଫ୍ରିକାର ଫୋନ୍ ନମ୍ବର \\|",
         "za_vat": "ଦକ୍ଷିଣ ଆଫ୍ରିକୀୟ VAT ସଂଖ୍ୟା \\|",
-        "za_tax_ref": "ଦକ୍ଷିଣ ଆଫ୍ରିକାର ଟିକସ ସନ୍ଦର୍ଭ \\|"
+        "za_tax_ref": "ଦକ୍ଷିଣ ଆଫ୍ରିକାର ଟିକସ ସନ୍ଦର୍ଭ \\|",
+        "phone_ru": "Russian ଷିଆର ଫୋନ୍ ନମ୍ବର \\|",
+        "passport_ru": "Russian ଷର ଆଭ୍ୟନ୍ତରୀଣ ପାସପୋର୍ଟ \\|",
+        "snils_ru": "Russian ଷୀୟ SNILS ସଂଖ୍ୟାଗୁଡିକ \\|",
+        "inn_ru": "Russian ଷୀୟ INN ଟ୍ୟାକ୍ସ IDs",
+        "vin": "ଯାନ ପରିଚୟ ସଂଖ୍ୟା (VIN)"
       },
       "customPatterns": "କଷ୍ଟମ୍ ପ୍ୟାଟର୍ନ",
       "customPatternsDesc": "ମେଳଗୁଡ଼ିକ [CUSTOM_REDACTED] ଦ୍ୱାରା ବଦଳାଯାଏ। ସର୍ବାଧିକ {max}ଟି ପ୍ୟାଟର୍ନ। ବିପର୍ଯ୍ୟୟକାରୀ ବ୍ୟାକଟ୍ରାକିଂ ବିପଦ ଥିବା ପ୍ୟାଟର୍ନ ପ୍ରତ୍ୟାଖ୍ୟାନ କରାଯାଏ।",
@@ -10617,6 +10693,7 @@
       "sampleText": "ପ୍ୟାଟର୍ନ ପରୀକ୍ଷା ପାଇଁ ନମୁନା ପାଠ୍ୟ",
       "test": "ପରୀକ୍ଷା କରନ୍ତୁ",
       "testMatches": "{count}ଟି ମେଳ",
+      "notMaskedInStream": "ଏକ ଷ୍ଟ୍ରିମିଡ୍ ଉତ୍ତରରେ, ଏହି ନମୁନାର କିଛି ଅଂଶ ପ୍ୟାଟର୍ ମେଳ ହେବା ପୂର୍ବରୁ ବାହାରକୁ ଯିବ \\|",
       "testFailed": "ପ୍ୟାଟର୍ନ ପ୍ରତ୍ୟାଖ୍ୟାତ: {message}",
       "add": "ପ୍ୟାଟର୍ନ ଯୋଗ କରନ୍ତୁ",
       "saved": "ସଞ୍ଚୟ ହେଲା",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "କିମ୍ବା SSH ମାଧ୍ୟମରେ ଡ୍ୟାସ୍ବୋର୍ଡ ପୋର୍ଟକୁ ଫରୱାର୍ଡ କରି ଟନେଲ୍ ମାଧ୍ୟମରେ OmniRouteକୁ ପୁନଃଲୋଡ୍ କରନ୍ତୁ:",
     "googleLoopbackTunnelNote": "{userPlaceholder}କୁ ଆପଣଙ୍କ SSH ବ୍ୟବହାରକାରୀ ନାମରେ ବଦଳାନ୍ତୁ, ଟର୍ମିନାଲ୍କୁ ଖୋଲା ରଖନ୍ତୁ, ତା’ପରେ {localUrl} ଖୋଲି ସେଠାରୁ ପୁଣି ସଂଯୋଗ କରନ୍ତୁ।",
     "googleLoopbackHeadlessAlt": "କୌଣସି ସ୍ଥାନୀୟ କଲ୍ବ୍ୟାକ୍ ବିନା ସମ୍ପୂର୍ଣ୍ଣ ହେଡ୍ଲେସ୍ ବ୍ୟବହାର ପାଇଁ, ଏକ ସାର୍ବଜନୀନ ବେସ୍ URL ସହିତ <a>ଆପଣଙ୍କ ନିଜ Google OAuth କ୍ରେଡେନ୍ସିଆଲ୍ ବିନ୍ୟାସ କରନ୍ତୁ</a>।",
+    "googlePublicCallbackNotice": "Google {redirectUri} କୁ ପୁନ ir ନିର୍ଦ୍ଦେଶ କରିବ, ଯାହା OmniRoute ସେବା କରେ \\| ଯଦି ବ୍ରାଉଜର୍ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଏହି ସଂଳାପକୁ ଫେରି ନଥାଏ, ତେବେ ଠିକଣା ଦଣ୍ଡରୁ କଲବ୍ୟାକ୍ URL କୁ କପି କରନ୍ତୁ ଏବଂ ଏହାକୁ ତଳେ ଲେପନ କରନ୍ତୁ \\|",
     "remoteAccessInfo": "ଦୂରସ୍ଥ ପ୍ରବେଶ: ଆପଣ OmniRouteକୁ ଦୂରରୁ ଆକ୍ସେସ୍ କରୁଥିବାରୁ, ପ୍ରାଧିକରଣ ପରେ ଏକ ତ୍ରୁଟି ପୃଷ୍ଠା ଦେଖିବେ (localhost ମିଳିଲା ନାହିଁ)। ଏହା ସ୍ୱାଭାବିକ — କେବଳ ଆପଣଙ୍କ ବ୍ରାଉଜରର ଠିକଣା ବାର୍ରୁ ସମ୍ପୂର୍ଣ୍ଣ URL କପି କରି ନିମ୍ନରେ ପେଷ୍ଟ କରନ୍ତୁ।",
     "loopbackMismatchTitle": "ଏହି ଠିକଣାରୁ ସାଇନ୍-ଇନ୍ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇପାରିବ ନାହିଁ",
     "loopbackMismatchWhatHappened": "କ’ଣ ଘଟୁଛି",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "ଆରମ୍ଭରୁ ଶେଷ ପର୍ଯ୍ୟନ୍ତ",
     "throughputRate": "{value} ଟୋକନ୍/ସେକେଣ୍ଡ",
     "throughputMeasuredExplanation": "ପ୍ରଥମ-ଶେଷ-ଟୋକନ୍ ପ୍ରଥମ ଏବଂ ଶେଷ ପ୍ରଦାନକାରୀ ମଧ୍ୟରେ ସମୟ ବ୍ୟବହାର କରେ ଯାହା ଆଉଟପୁଟ୍ ବହନ କରେ ଏବଂ ପ୍ରଥମ ଟୋକେନ୍ କୁ ବାଦ ଦେଇଥାଏ \\| ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ସମସ୍ତ ଆଉଟପୁଟ୍ ଟୋକେନ୍ ଏବଂ ପୂର୍ଣ୍ଣ ଅନୁରୋଧ ଅବଧି ବ୍ୟବହାର କରେ \\| ବଫର୍ଡ ବିତରଣ ମାପ ହାରକୁ ବ ate ାଇପାରେ \\|",
-    "throughputExplanation": "ଉଭୟ ହାର ଆଉଟପୁଟ୍ ଏବଂ ରିଜନିଂ ଟୋକନ୍ ସଂଖ୍ୟା ମଧ୍ୟରୁ ବଡ଼ଟିକୁ ବ୍ୟବହାର କରନ୍ତି। ପ୍ରଥମ ଟୋକନ୍ ପରେ ଏକ ବୈଧ TTFT ବାଦ ଦିଏ; ନଚେତ୍ ଏହା ସମ୍ପୂର୍ଣ୍ଣ ଅବଧି ବ୍ୟବହାର କରେ। ଆରମ୍ଭରୁ ଶେଷ ପର୍ଯ୍ୟନ୍ତ ସର୍ବଦା ସମ୍ପୂର୍ଣ୍ଣ ଅବଧି ବ୍ୟବହାର କରେ। ଏକ ବଫର୍ଡ ପ୍ରତିକ୍ରିୟାରେ ମଡେଲ ଉତ୍ପାଦନ ଶୀଘ୍ର ନହେଲେ ମଧ୍ୟ ଉଚ୍ଚ ବର୍ଷ୍ଟ ଡେଲିଭରି ହାର ରହିପାରେ।"
+    "throughputExplanation": "ଉଭୟ ହାର ଆଉଟପୁଟ୍ ଏବଂ ରିଜନିଂ ଟୋକନ୍ ସଂଖ୍ୟା ମଧ୍ୟରୁ ବଡ଼ଟିକୁ ବ୍ୟବହାର କରନ୍ତି। ପ୍ରଥମ ଟୋକନ୍ ପରେ ଏକ ବୈଧ TTFT ବାଦ ଦିଏ; ନଚେତ୍ ଏହା ସମ୍ପୂର୍ଣ୍ଣ ଅବଧି ବ୍ୟବହାର କରେ। ଆରମ୍ଭରୁ ଶେଷ ପର୍ଯ୍ୟନ୍ତ ସର୍ବଦା ସମ୍ପୂର୍ଣ୍ଣ ଅବଧି ବ୍ୟବହାର କରେ। ଏକ ବଫର୍ଡ ପ୍ରତିକ୍ରିୟାରେ ମଡେଲ ଉତ୍ପାଦନ ଶୀଘ୍ର ନହେଲେ ମଧ୍ୟ ଉଚ୍ଚ ବର୍ଷ୍ଟ ଡେଲିଭରି ହାର ରହିପାରେ।",
+    "hiddenRows": "{count} ଲୁକ୍କାୟିତ \\|",
+    "hideInternal": "ଆଭ୍ୟନ୍ତରୀଣ ଲୁଚାନ୍ତୁ \\|",
+    "hideInternalTooltip": "ଆଭ୍ୟନ୍ତରୀଣ ଅନୁରୋଧଗୁଡିକ ଲୁଚାନ୍ତୁ (ମଡେଲ୍-ସିଙ୍କ୍, ସଂଯୋଗ-ପରୀକ୍ଷା, ମଡେଲ୍-ପରୀକ୍ଷା, କମ୍ବୋ-ଟେଷ୍ଟ)",
+    "hideEmbeddings": "ଏମ୍ବେଡିଂ ଲୁଚାନ୍ତୁ \\|",
+    "hideEmbeddingsTooltip": "ଏମ୍ବେଡିଂ ଅନୁରୋଧ ଲୁଚାନ୍ତୁ (/v1/embeddings)",
+    "hideCategories": "ବର୍ଗଗୁଡିକ",
+    "hideCategoriesTitle": "ଅନୁରୋଧ ବର୍ଗଗୁଡିକ ଲୁଚାନ୍ତୁ \\|",
+    "hideCategoriesShowAll": "ସମସ୍ତ ଦେଖାନ୍ତୁ \\|",
+    "hideCategoriesResetDefaults": "ଡିଫଲ୍ଟଗୁଡିକ ପୁନ Res ସେଟ୍ କରନ୍ତୁ \\|",
+    "categoryEmbeddings": "ଏମ୍ବେଡିଂ",
+    "categoryRerank": "ରେରାନ୍କ \\|",
+    "categorySearch": "ସନ୍ଧାନ କର \\|",
+    "categoryImages": "ପ୍ରତିଛବିଗୁଡିକ",
+    "categoryVideos": "ଭିଡିଓଗୁଡିକ",
+    "categoryMusic": "ସଙ୍ଗୀତ",
+    "categoryChat": "ଚାଟ୍ କରନ୍ତୁ \\|",
+    "categoryResponses": "ପ୍ରତିକ୍ରିୟା",
+    "categoryMessages": "ବାର୍ତ୍ତାଗୁଡିକ",
+    "categoryCompletions": "ସମାପ୍ତି",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "ସବୁ",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "ସାର୍ଟିଫିକେଟ୍ ବିଶ୍ୱସ୍ତ ନୁହେଁ",
     "investigatingNotice": "ଏହି ଏଜେଣ୍ଟଟି ତଦନ୍ତାଧୀନ ଅଛି। ହୋଷ୍ଟ ଏବଂ API ପରିସର ଏବେ ମଧ୍ୟ ନିଶ୍ଚିତ କରାଯାଉଛି। ଅପ୍ଷ୍ଟ୍ରିମ୍ API ଡକ୍ୟୁମେଣ୍ଟ ହେବା ପରେ ସେଟଅପ୍ ଉପଲବ୍ଧ ହେବ।",
     "modelMappingsLabel": "ମଡେଲ୍ ମ୍ୟାପିଂଗୁଡ଼ିକ",
+    "captureOnlyNotice": "କେବଳ କ୍ୟାପଚର୍: AgentBridge ଟ୍ରାଫିକ୍ ଇନ୍ସପେକ୍ଟରରେ ଉପରୋକ୍ତ ହୋଷ୍ଟମାନଙ୍କୁ ଏହି ଏଜେଣ୍ଟର ଅନୁରୋଧଗୁଡ଼ିକୁ ରେକର୍ଡ କରେ ଏବଂ ସେଗୁଡ଼ିକୁ ଅପରିବର୍ତ୍ତିତ କରେ \\| ମଡେଲ୍ ମ୍ୟାପିଂ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ \\|",
     "sourceModel": "ଉତ୍ସ ମଡେଲ୍ (ଏଜେଣ୍ଟର ନିଜସ୍ୱ)",
     "targetModel": "ଲକ୍ଷ୍ୟ ମଡେଲ୍ (OmniRoute)",
     "noMappings": "କୌଣସି ମଡେଲ୍ ମ୍ୟାପିଂ ବିନ୍ୟାସ କରାଯାଇନାହିଁ। ମଡେଲ୍ଗୁଡ଼ିକୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଚିହ୍ନଟ କରିବା ପାଇଁ ସେଟଅପ୍ ୱିଜାର୍ଡ ଚଲାନ୍ତୁ।",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "ଆଣ୍ଟିଗ୍ରାଭିଟି CLI: crypto/tls HTTP/1.1 ପରିବହନକୁ ଯାଆନ୍ତୁ \\|",
         "description": "ଇଚ୍ଛାଧୀନ Go HTTP/1.1 ସାଇଡେକାର୍ ମାଧ୍ୟମରେ ମାର୍ଗ ଆଣ୍ଟିଗ୍ରାଭିଟି CLI ଆଉଟବାଉଣ୍ଡ ଅନୁରୋଧ \\| ସାଇଡକାର ଷ୍ଟାର୍ଟଅପ୍ ରେ ଉପଲବ୍ଧ ହେବା ଜରୁରୀ \\| ସାଇଡେକାର୍ ଅନୁପଲବ୍ଧ କିମ୍ବା ପୁନ ry ଚେଷ୍ଟା ସୁରକ୍ଷିତ ଥିବାବେଳେ ଷ୍ଟାଣ୍ଡାର୍ଡ ଫେଚ୍ ବ୍ୟବହୃତ ହୁଏ \\| ଡିଫଲ୍ଟ ଭାବରେ ବନ୍ଦ \\|"
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "ଟ୍ୟାଗ୍ କ୍ୟାଚ୍-ଉଷ୍ମ ଅନୁରୋଧ \\|",
+        "description": "ଏକ ଅନୁରୋଧ ପାଇଁ କଲ୍ ଲଗ୍ ରେ କ୍ୟାଚ୍_ୱାର୍ମ ଟାଇପ୍ କରନ୍ତୁ ଯାହା ଏହାର ଆଉଟପୁଟ୍ କୁ 1 ଟୋକେନ୍ (max_tokens, max_completion_tokens କିମ୍ବା max_output_tokens) ରେ କ୍ୟାପ୍ କରେ ଏବଂ ଏକ କ୍ଲାଏଣ୍ଟ ଅଧିବେଶନ ନାମ କରେ, ଏକ ପ୍ରମ୍ପ୍ଟ-କ୍ୟାଚ୍ ଉଷ୍ମ ରିପ୍ଲେ ର ଆକୃତି, ତେଣୁ ଉଷ୍ମ ଟ୍ରାଫିକ୍ ଉପଭୋକ୍ତା ଟର୍ନ ବ୍ୟତୀତ କୁହାଯାଇପାରେ \\| କେବଳ ଏକ ଲଗ୍ ଟ୍ୟାଗ୍: ରାଉଟିଙ୍ଗ୍, କୋଟା ଏବଂ ବ୍ୟବହାର କାଉଣ୍ଟରଗୁଡ଼ିକ ଅପରିବର୍ତ୍ତିତ \\| ଡିଫଲ୍ଟ ଭାବରେ ଅଫ୍: ସେହି ଧାଡିଗୁଡ଼ିକ ପୂର୍ବ ପରି ଏକ ଖାଲି ଅନୁରୋଧ ପ୍ରକାର ରଖେ \\|"
       }
     },
     "envOnlyHint": "ନିୟୋଜନ ପରିବେଶରୁ ପ .ନ୍ତୁ \\| ଡ୍ୟାସବୋର୍ଡ ଏହାକୁ ପରିବର୍ତ୍ତନ କରିପାରିବ ନାହିଁ \\|"
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "ଏହି ତାଲିକା ସର୍ଭରରୁ କେତେ ସମୟରେ ନୂଆ କରି ଅର୍ଜିତ ହୁଏ।",
     "autoRefresh": "ସ୍ୱୟଂଚାଳିତ ରିଫ୍ରେସ୍",
     "loading": "କଥାବାର୍ତ୍ତା ଧାରଣ କରାଯାଉଛି...",
+    "noConversations": "ଏପର୍ଯ୍ୟନ୍ତ କ multi ଣସି ମଲ୍ଟି ଟର୍ନ ବାର୍ତ୍ତାଳାପ ନାହିଁ \\|",
+    "generating": "ଉତ୍ପାଦନ…",
+    "turnsCount": "{count, plural, one {# ଟର୍ନ୍} other {# ଟର୍ନ୍ \\|}}",
     "colConversation": "ମୃଦାନୁ‌ବଦ୍ଧ",
     "colTurns": "ପରିବର୍ତ୍ତନ",
     "colContinuation": "ବୃଦ୍ଧାନ୍ତ",
@@ -17973,7 +18079,24 @@
     "btnDisable": "ଚାଳୁ ରଖିବା",
     "btnEnable": "ଚାଳୁ କରିବା",
     "btnEdit": "ସମ୍ପାଦନା",
-    "btnDelete": "ବିଲୋପ କରନ୍ତୁ"
+    "btnDelete": "ବିଲୋପ କରନ୍ତୁ",
+    "fieldName": "ନାମ",
+    "fieldNamePlaceholder": "ଉତ୍ପାଦନ ଗୋଦାମ \\|",
+    "fieldType": "ଗନ୍ତବ୍ୟସ୍ଥଳ ପ୍ରକାର",
+    "keepStoredValue": "ଗଚ୍ଛିତ ମୂଲ୍ୟ ରଖିବା ପାଇଁ ଖାଲି ଛାଡିଦିଅ \\|",
+    "fieldBatchSize": "ବ୍ୟାଚ୍ ଆକାର \\|",
+    "fieldBatchSizeHint": "କର୍ସର୍ ବ୍ୟାଚ୍ ପ୍ରତି ଧାଡି \\|",
+    "fieldMaxRows": "ପ୍ରତି ରନ୍ରେ ସର୍ବାଧିକ ଧାଡି \\|",
+    "fieldMaxRowsHint": "ଗୋଟିଏ ଘଣ୍ଟା ରନ୍ କ୍ୟାପ୍ କରେ \\|",
+    "fieldIncludeBodies": "ରପ୍ତାନି ପ୍ରମ୍ପ୍ଟ ଏବଂ ପ୍ରତିକ୍ରିୟା \\|",
+    "fieldIncludeBodiesNotice": "ପ୍ରତ୍ୟେକ କଲ୍ ର କ୍ଲାଏଣ୍ଟ ଏବଂ ପ୍ରଦାନକାରୀ ଦୃଶ୍ୟକୁ ଅନ୍ତର୍ଭୁକ୍ତ କରି ଲଗ୍ ସବିଶେଷ ପେନ୍ ରେ ପ୍ରଦର୍ଶିତ ଅନୁରୋଧ ଏବଂ ପ୍ରତିକ୍ରିୟା ପେଲୋଡ୍ ପଠାଏ \\| ପରିଚୟ କ୍ଷେତ୍ରଗୁଡ଼ିକ ପୁନ da ନିର୍ମାଣ କରାଯାଇଛି \\| ଏକ ପ୍ରମ୍ପ୍ଟରେ ଲେପନ ହୋଇଥିବା କିଗୁଡ଼ିକ ନୁହେଁ \\| କଲ୍ ଲଗ୍ ହୋଇଥିବାବେଳେ PII ମାସ୍କିଂ (PII_RESPONSE_SANITIZATION, ଡିଫଲ୍ଟ ଭାବରେ ଅଫ୍) ନହେବା ପର୍ଯ୍ୟନ୍ତ ପ୍ରୋମ୍ପ୍ଟରେ ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ପ୍ରମ୍ପ୍ଟ ଏବଂ ଜବାବ ଦେଇଥାଏ \\| ନୋ-ଲଗ୍ API କି ଷ୍ଟୋରରେ କଲଗୁଡ଼ିକ କ pay ଣସି ଦେୟ ଧାରଣ କରେ ନାହିଁ, ତେଣୁ ସେମାନେ କ carry ଣସି ବହନ କରନ୍ତି ନାହିଁ \\|",
+    "fieldMaxBodyBytes": "କ୍ଷେତ୍ର ପ୍ରତି ସର୍ବାଧିକ ପେଲୋଡ୍ ବାଇଟ୍ \\|",
+    "fieldMaxBodyBytesHint": "ଲମ୍ବା ପେଡ୍ ଲୋଡ୍ ହୋଇଛି, ଡ୍ରପ୍ ହୋଇନାହିଁ \\|",
+    "fieldEnabled": "ସକ୍ଷମ — ଘଣ୍ଟା ରପ୍ତାନିରେ ଅନ୍ତର୍ଭୂକ୍ତ କରେ \\|",
+    "saveChanges": "ପରିବର୍ତ୍ତନଗୁଡିକ ସଞ୍ଚୟ କରନ୍ତୁ \\|",
+    "createDestination": "ଗନ୍ତବ୍ୟସ୍ଥଳ ସୃଷ୍ଟି କରନ୍ତୁ \\|",
+    "editDialogTitle": "ରପ୍ତାନି ଲକ୍ଷ୍ୟସ୍ଥଳ ସଂପାଦନ କରନ୍ତୁ \\|",
+    "addDialogTitle": "ରପ୍ତାନି ଲକ୍ଷ୍ୟସ୍ଥଳ ଯୋଡନ୍ତୁ \\|"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI ଆକାଉଣ୍ଟଗୁଡ଼ିକ",

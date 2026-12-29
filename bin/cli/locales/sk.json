@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Limit musí byť kladné celé číslo.",
     "starHint": "★ OmniRoute je zadarmo. Ak to pomohlo, hviezda pomáha ostatným nájsť to: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} funguje iba na tomto počítači, ale cieľom je {server}. Nič sa nezmenilo.",
+    "useThere": "  Pre tento server spustite: omniroute {alternative}",
+    "runOnThatMachine": "  Pre tento server ho spustite na tomto počítači.",
+    "runHere": "  Pre tento stroj použite: --base-url {url}",
+    "actsHere": "omniroute {command} pôsobí na tomto stroji, nie na {server}.",
+    "needsValue": "--base-url a --context potrebujú hodnotu. Nič sa nezmenilo."
+  },
   "setup": {
     "title": "Nastavenie OmniRoute",
+    "database": "Databáza: {path}",
+    "askPassword": "Chcete teraz nastaviť heslo správcu?",
     "passwordPrompt": "Heslo správcu",
+    "confirmPassword": "Potvrďte heslo",
+    "passwordMismatch": "Heslá sa nezhodujú.",
+    "passwordTooShort": "Heslo musí mať aspoň 8 znakov.",
+    "passwordSkipped": "Nastavenie hesla bolo preskočené. Prihlásenie do ovládacieho panela zostáva zakázané.",
+    "askProvider": "Chcete teraz pridať svojho prvého poskytovateľa?",
+    "chooseProvider": "Vyberte si poskytovateľa:",
+    "provider": "Poskytovateľ",
+    "providerApiKey": "kľúč {name} API",
+    "providerApiKeyRequired": "Vyžaduje sa kľúč API poskytovateľa. Prejdite --api-key alebo OMNIROUTE_API_KEY.",
     "providerPrompt": "Predvolený poskytovateľ (ak chcete preskočiť, nechajte prázdne)",
     "done": "Nastavenie dokončené",
     "passwordSet": "Heslo správcu nakonfigurované",
@@ -27,8 +46,10 @@
     "testPassed": "Test poskytovateľa bol úspešný",
     "testFailed": "Test poskytovateľa zlyhal: {error}",
     "loginEnabled": "Prihlásenie: povolené (heslo aktualizované)",
+    "loginUnchanged": "Prihlásenie: povolené",
     "loginDisabled": "Prihlásenie: zakázané",
     "providerInfo": "Poskytovateľ: {info}",
+    "providerSkipped": "Poskytovateľ: preskočené",
     "opencode": "Nainštalovať a nakonfigurovať pribalený doplnok @omniroute/opencode-plugin pre OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Spravovať rozpočty nákladov",
+      "unknownKey": "Žiadny kľúč API nemá názov alebo ID \"{scope}\". Každý rozpočet patrí jednému kľúču API.",
+      "ambiguousKey": "Niekoľko klávesov API má názov „{scope}“. Použite jeden z týchto IDs: {ids}",
       "set": {
-        "scope": "Rozsah rozpočtu (predvolené: global)",
-        "period": "Obdobie rozpočtu: daily|weekly|monthly (predvolené: monthly)"
+        "key": "Názov alebo ID kľúča API na obmedzenie",
+        "period": "Obdobie rozpočtu: daily|weekly|monthly (predvolené: monthly)",
+        "invalidAmount": "Neplatná suma: {amount}. Na odstránenie limitov použite číslo vyššie ako 0 alebo „resetovanie rozpočtu <key>“.",
+        "limitEnded": "Upozornenie: Limit {period} ${limit} na \"{name}\" už neplatí. Išlo to z denného limitu. Ak ho chcete znova nastaviť, spustite: omniroute use budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Odstrániť každý rozpočtový limit „{name}“? Stratí sa aj prah varovania a čas resetovania."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Filtrovať protokoly podľa kľúča API"
     },
     "utilization": {
-      "description": "Zobraziť metriky využitia kľúča API",
-      "api_key": "Filtrovať podľa kľúča API"
+      "description": "Zobraziť metriky využitia kľúča API"
     },
     "history": {
       "description": "Zobraziť históriu požiadaviek",
@@ -295,7 +322,6 @@
     "confirmRestore": "Prepísať aktuálne údaje zálohou z {ts}?",
     "createDescription": "Vytvoriť zálohu údajov OmniRoute",
     "nameOpt": "Vlastný názov zálohy",
-    "cloudOpt": "Nahrať zálohu do cloudového úložiska",
     "encryptOpt": "Zašifrovať zálohu pomocou AES-256-GCM",
     "keyFileOpt": "Cesta k súboru obsahujúcemu šifrovacie heslo",
     "excludeOpt": "Vylúčiť súbor zodpovedajúci vzoru (možno opakovať)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Šifrovacie heslo:",
     "noPassphrase": "Pre šifrovanú zálohu sa vyžaduje heslo.",
     "restoreDecryptFailed": "Zálohu {name} nebolo možné dešifrovať (nesprávna prístupová fráza alebo poškodený súbor); nič sa nezmenilo.",
-    "cloudFailed": "Upozornenie: nahrávanie do cloudu zlyhalo. Lokálna záloha bola uložená.",
-    "cloudUploaded": "Cloudová záloha bola nahraná: {url}",
+    "cloudRefused": "--cloud nefunguje a teraz je odmietnutá. Nič sa neurobilo. Bez neho sa záloha uchováva na tomto počítači.",
     "auto": {
       "title": "Plán zálohovania",
       "enableDescription": "Povoliť plánované automatické zálohovanie",
@@ -357,6 +382,15 @@
     "noProviders": "Nie sú nakonfigurovaní žiadni poskytovatelia. Pridajte jedného pomocou: omniroute keys add"
   },
   "update": {
+    "description": "Skontrolujte alebo použite aktualizácie OmniRoute",
+    "title": "Aktualizácia OmniRoute",
+    "current": "Aktuálna verzia: {version}",
+    "latest": "Najnovšia verzia: {version}",
+    "currentUnknown": "Nepodarilo sa určiť aktuálnu verziu",
+    "latestUnknown": "Nepodarilo sa skontrolovať najnovšiu verziu. Je k dispozícii npm?",
+    "applyHint": "Spustite `omniroute update --apply` na automatickú inštaláciu.",
+    "confirm": "Pokračovať v aktualizácii na {latest}?",
+    "backupFailed": "Vytvorenie zálohy zlyhalo. Prerušenie aktualizácie.",
     "checking": "Kontrolujú sa aktualizácie...",
     "upToDate": "Už používate najnovšiu verziu ({version}).",
     "available": "Je dostupná aktualizácia: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Počet riadkov protokolu, ktoré sa majú zobraziť",
     "typeRequired": "Typ tunela je povinný.",
     "noLogs": "Nie sú k dispozícii žiadne protokoly.",
-    "notAvailable": "Informácie o tuneli nie sú k dispozícii.",
-    "noTunnels": "Žiadne aktívne tunely.",
+    "approveFirst": "Tailscale potrebuje najprv váš súhlas. Otvorte {url} a skúste to znova.",
+    "notOpened": "Tunel sa neotvoril.",
+    "stillOpen": "Tunel je stále otvorený.",
     "infoTitle": "Informácie o tuneli: {type}",
     "rotated": "Adresa URL tunela bola zmenená: {url}",
     "confirmRotate": "Zmeniť adresu URL tunela {type}? (vygeneruje sa nová adresa URL)"
@@ -583,8 +618,7 @@
       "description": "Zobraziť zoznam nainštalovaných zručností",
       "type": "Filtrovať podľa typu (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Zobraziť iba povolené zručnosti",
-      "disabled": "Zobraziť iba zakázané zručnosti",
-      "api_key": "Filtrovať podľa kľúča API"
+      "disabled": "Zobraziť iba zakázané zručnosti"
     },
     "get": {
       "description": "Získať podrobnosti o zručnosti podľa ID"
@@ -1027,16 +1061,13 @@
       "provider": "Názov poskytovateľa",
       "baseUrl": "Základná URL adresa uzla",
       "name": "Názov uzla",
-      "weight": "Váha vyvažovania záťaže",
-      "region": "Značka regiónu",
+      "type": "Ktoré API uzol hovorí",
+      "apiType": "OpenAI API ktorý uzol obsluhuje (chat, odpovede, vkladanie, ...)",
       "authHeader": "Vlastná autorizačná hlavička (key=value)"
     },
     "update": {
       "baseUrl": "Nová základná URL adresa",
-      "name": "Nový názov",
-      "weight": "Nová váha",
-      "region": "Nový región",
-      "enabled": "Povoliť alebo zakázať (true|false)"
+      "name": "Nový názov"
     },
     "remove": {
       "yes": "Preskočiť potvrdenie"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Navrhnúť najlepšiu kombináciu pre úlohu pomocou hodnotenia AI",
       "task": "Opis úlohy",
-      "maxCost": "Maximálne náklady na požiadavku v USD",
-      "maxLatencyMs": "Maximálna latencia v milisekundách",
-      "weights": "Váhy hodnotenia vo formáte JSON, napr. {\"latency\":0.7,\"cost\":0.3}",
       "top": "Počet najlepších kandidátov na zobrazenie (predvolené: 5)",
       "explain": "Vypísať odôvodnenie na štandardný chybový výstup",
       "switch": "Aktivovať najvyššie hodnotenú kombináciu"
@@ -1292,9 +1320,7 @@
     "filter": "Filtrovať podľa úrovne (error,warn,info) — hodnoty oddelené čiarkami",
     "lines": "Počet riadkov na načítanie",
     "timeout": "Časový limit pripojenia v ms",
-    "baseUrl": "Základná URL adresa API OmniRoute",
     "requestId": "Filtrovať podľa ID požiadavky",
-    "apiKey": "Filtrovať podľa kľúča API",
     "combo": "Filtrovať podľa názvu kombinácie",
     "status": "Filtrovať podľa stavového kódu HTTP",
     "durationMin": "Minimálne trvanie požiadavky v ms",

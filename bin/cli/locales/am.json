@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "ገደቡ አዎንታዊ ኢንቲጀር መሆን አለበት።",
     "starHint": "★ OmniRoute ነፃ ነው። ከረዳው፣ ኮከብ ሌሎች እንዲያገኟቸው ይረዳል {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} የሚሰራው በዚህ ማሽን ላይ ብቻ ነው፣ ዒላማው ግን {server} ነው። ምንም አልተለወጠም።",
+    "useThere": "  ለዚያ አገልጋይ፣ አሂድ፡ omniroute {alternative}",
+    "runOnThatMachine": "  ለዚያ አገልጋይ በዚያ ማሽን ላይ ያሂዱት።",
+    "runHere": "  ለዚህ ማሽን፡- --base-url {url} ይጠቀሙ",
+    "actsHere": "omniroute {command} የሚሰራው በዚህ ማሽን ላይ እንጂ በ {server} ላይ አይደለም።",
+    "needsValue": "--base-url እና --context ዋጋ ያስፈልጋቸዋል። ምንም አልተለወጠም።"
+  },
   "setup": {
     "title": "የOmniRoute ማዋቀር",
+    "database": "ዳታቤዝ {path}",
+    "askPassword": "የአስተዳዳሪ ይለፍ ቃል አሁን ይዘጋጅ?",
     "passwordPrompt": "የአስተዳዳሪ የይለፍ ቃል",
+    "confirmPassword": "የይለፍ ቃል ያረጋግጡ",
+    "passwordMismatch": "የይለፍ ቃሎች አይዛመዱም።",
+    "passwordTooShort": "የይለፍ ቃል ቢያንስ 8 ቁምፊዎች መሆን አለበት።",
+    "passwordSkipped": "የይለፍ ቃል ማዋቀር ተዘሏል ዳሽቦርድ መግባት እንደተሰናከለ ይቆያል።",
+    "askProvider": "የመጀመሪያ አቅራቢዎን አሁን ያክሉ?",
+    "chooseProvider": "አቅራቢ ይምረጡ፡-",
+    "provider": "አቅራቢ",
+    "providerApiKey": "{name} API ቁልፍ",
+    "providerApiKeyRequired": "አቅራቢ API ቁልፍ ያስፈልጋል። --api-key ወይም OMNIROUTE_API_KEY ይለፉ።",
     "providerPrompt": "ነባሪ አቅራቢ (ለመዝለል ባዶ ይተዉት)",
     "done": "ማዋቀሩ ተጠናቋል",
     "passwordSet": "የአስተዳዳሪ የይለፍ ቃል ተዋቅሯል",
@@ -27,8 +46,10 @@
     "testPassed": "የአቅራቢው ሙከራ ተሳክቷል",
     "testFailed": "የአቅራቢው ሙከራ አልተሳካም፦ {error}",
     "loginEnabled": "መግቢያ፦ ነቅቷል (የይለፍ ቃሉ ዘምኗል)",
+    "loginUnchanged": "መግባት፡ ነቅቷል።",
     "loginDisabled": "መግቢያ፦ ቦዝኗል",
     "providerInfo": "አቅራቢ፦ {info}",
+    "providerSkipped": "አቅራቢ፡ ተዘለለ",
     "opencode": "ከOpenCode ጋር የተካተተውን @omniroute/opencode-plugin ጫን እና አዋቅር"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "የወጪ በጀቶችን ያስተዳድሩ",
+      "unknownKey": "ምንም API ቁልፍ ስም ወይም ID \"{scope}\" የለውም። እያንዳንዱ በጀት የአንድ API ቁልፍ ነው።",
+      "ambiguousKey": "በርካታ API ቁልፎች \"{scope}\" ተሰይመዋል። ከእነዚህ IDs አንዱን ተጠቀም: {ids}",
       "set": {
-        "scope": "የበጀት ወሰን (ነባሪ፦ global)",
-        "period": "የበጀት ጊዜ፦ daily|weekly|monthly (ነባሪ፦ monthly)"
+        "key": "ለመገደብ የ API ቁልፍ ስም ወይም ID",
+        "period": "የበጀት ጊዜ፦ daily|weekly|monthly (ነባሪ፦ monthly)",
+        "invalidAmount": "ልክ ያልሆነ መጠን {amount}. ገደቦቹን ለማስወገድ ከ0 በላይ የሆነ ቁጥር ወይም \"የአጠቃቀም በጀት ዳግም ማስጀመር <key>\" ይጠቀሙ።",
+        "limitEnded": "ማስጠንቀቂያ፡ የ${limit} በ\"{name}\" ላይ ያለው {period} ገደብ ከአሁን በኋላ አይተገበርም። የመጣው ከዕለታዊ ገደብ ነው። እንደገና ለማዘጋጀት፣ አሂድ፡ ሁለንተናዊ አጠቃቀም ባጀት አዘጋጅ {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "እያንዳንዱ የ\"{name}\" የበጀት ገደብ ይወገድ? የማስጠንቀቂያ ጣራው እና ዳግም ማስጀመሪያ ጊዜው እንዲሁ ጠፍቷል።"
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "ምዝግቦችን በAPI ቁልፍ አጣራ"
     },
     "utilization": {
-      "description": "የAPI ቁልፍ አጠቃቀም መለኪያዎችን አሳይ",
-      "api_key": "በAPI ቁልፍ አጣራ"
+      "description": "የAPI ቁልፍ አጠቃቀም መለኪያዎችን አሳይ"
     },
     "history": {
       "description": "የጥያቄ ታሪክን አሳይ",
@@ -295,7 +322,6 @@
     "confirmRestore": "የአሁኑ ውሂብ በ{ts} ምትኬ እንዲተካ ይደረግ?",
     "createDescription": "የOmniRoute ውሂብ ምትኬ ፍጠር",
     "nameOpt": "ብጁ የምትኬ ስም",
-    "cloudOpt": "ምትኬውን ወደ ደመና ማከማቻ ስቀል",
     "encryptOpt": "ምትኬውን በAES-256-GCM አመስጥር",
     "keyFileOpt": "የማመስጠሪያ የይለፍ ሐረግ የያዘው ፋይል ዱካ",
     "excludeOpt": "ከስርዓተ ጥለቱ ጋር የሚዛመድ ፋይልን አያካትት (ሊደገም ይችላል)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "የማመስጠሪያ የይለፍ ሐረግ፦",
     "noPassphrase": "ለተመሰጠረ ምትኬ የይለፍ ሐረግ ያስፈልጋል።",
     "restoreDecryptFailed": "ምትኬ {name} ሊፈታ አልቻለም (የተሳሳተ የይለፍ ሐረግ ወይም የተበላሸ ፋይል)። ምንም አልተለወጠም።",
-    "cloudFailed": "ማስጠንቀቂያ፦ ወደ ደመና መስቀሉ አልተሳካም። አካባቢያዊው ምትኬ ተቀምጧል።",
-    "cloudUploaded": "የደመና ምትኬው ተሰቅሏል፦ {url}",
+    "cloudRefused": "--cloud አይሰራም እና አሁን ውድቅ ተደርጓል. ምንም አልተደረገም። ያለሱ, መጠባበቂያው በዚህ ማሽን ላይ ይቀመጣል.",
     "auto": {
       "title": "የምትኬ መርሐግብር",
       "enableDescription": "መርሐግብር የተያዘላቸውን ራስ-ሰር ምትኬዎች አንቃ",
@@ -357,6 +382,15 @@
     "noProviders": "ምንም አቅራቢ አልተዋቀረም። በዚህ አንድ ያክሉ፦ omniroute keys add"
   },
   "update": {
+    "description": "OmniRoute ዝመናዎችን ይመልከቱ ወይም ይተግብሩ",
+    "title": "OmniRoute አዘምን",
+    "current": "የአሁኑ ስሪት {version}",
+    "latest": "የቅርብ ጊዜ ስሪት: {version}",
+    "currentUnknown": "የአሁኑን ስሪት ማወቅ አልተቻለም",
+    "latestUnknown": "የቅርብ ጊዜውን ስሪት ማረጋገጥ አልተቻለም። npm ይገኛል?",
+    "applyHint": "በራስ ሰር ለመጫን `omniroute update --apply` ያሂዱ።",
+    "confirm": "ወደ {latest} በማዘመን ይቀጥሉ?",
+    "backupFailed": "ምትኬን መፍጠር አልተሳካም። ዝማኔን በማስወገድ ላይ።",
     "checking": "ዝማኔዎችን በመፈለግ ላይ...",
     "upToDate": "አስቀድሞ የዘመነ ነው ({version})።",
     "available": "ዝማኔ አለ፦ {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "የሚታዩ የምዝግብ መስመሮች ብዛት",
     "typeRequired": "የቱነል ዓይነት ያስፈልጋል።",
     "noLogs": "ምንም ምዝግቦች አይገኙም።",
-    "notAvailable": "የቱነል መረጃ አይገኝም።",
-    "noTunnels": "ምንም ንቁ ቱነሎች የሉም።",
+    "approveFirst": "Tailscale መጀመሪያ የእርስዎን ማጽደቅ ይፈልጋል። {url} ይክፈቱ እና እንደገና ይሞክሩ።",
+    "notOpened": "ዋሻው አልተከፈተም።",
+    "stillOpen": "ዋሻው አሁንም ክፍት ነው።",
     "infoTitle": "የቱነል መረጃ፦ {type}",
     "rotated": "የቱነል URL ተቀይሯል፦ {url}",
     "confirmRotate": "ቱነል {type} ይቀየር? (አዲስ URL ይፈጠራል)"
@@ -583,8 +618,7 @@
       "description": "የተጫኑ ክህሎቶችን ዘርዝር",
       "type": "በዓይነት አጣራ (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "የነቁ ክህሎቶችን ብቻ አሳይ",
-      "disabled": "የቦዘኑ ክህሎቶችን ብቻ አሳይ",
-      "api_key": "በAPI ቁልፍ አጣራ"
+      "disabled": "የቦዘኑ ክህሎቶችን ብቻ አሳይ"
     },
     "get": {
       "description": "የአንድን ክህሎት ዝርዝር በID አግኝ"
@@ -1027,16 +1061,13 @@
       "provider": "የአቅራቢ ስም",
       "baseUrl": "የኖዱ Base URL",
       "name": "የኖድ ስም",
-      "weight": "የጭነት ማመጣጠኛ ክብደት",
-      "region": "የክልል መለያ",
+      "type": "የትኛው API መስቀለኛ መንገድ ይናገራል",
+      "apiType": "መስቀለኛ መንገድ የሚያገለግለው OpenAI API (ቻት፣ ምላሾች፣ መክተት፣ ...)",
       "authHeader": "ብጁ የማረጋገጫ ራስጌ (key=value)"
     },
     "update": {
       "baseUrl": "አዲስ base URL",
-      "name": "አዲስ ስም",
-      "weight": "አዲስ ክብደት",
-      "region": "አዲስ ክልል",
-      "enabled": "አንቃ ወይም አሰናክል (true|false)"
+      "name": "አዲስ ስም"
     },
     "remove": {
       "yes": "ማረጋገጫውን ዝለል"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "የAI ውጤት አሰጣጥን በመጠቀም ለአንድ ተግባር ምርጡን ጥምረት ጠቁም",
       "task": "የተግባር መግለጫ",
-      "maxCost": "ለእያንዳንዱ ጥያቄ በUSD የሚፈቀደው ከፍተኛ ወጪ",
-      "maxLatencyMs": "ከፍተኛው የመዘግየት ጊዜ በሚሊሰከንድ",
-      "weights": "የJSON የውጤት አሰጣጥ ክብደቶች፣ ለምሳሌ {\"latency\":0.7,\"cost\":0.3}",
       "top": "የሚታዩ ከፍተኛ እጩዎች ብዛት (ነባሪ፦ 5)",
       "explain": "ምክንያቱን ወደ stderr አትም",
       "switch": "ከፍተኛ ደረጃ ያገኘውን ጥምረት አግብር"
@@ -1292,9 +1320,7 @@
     "filter": "በደረጃ አጣራ (error,warn,info) — በኮማ የተለዩ",
     "lines": "የሚመጡ መስመሮች ብዛት",
     "timeout": "የግንኙነት የጊዜ ገደብ በms",
-    "baseUrl": "የOmniRoute API መሠረታዊ URL",
     "requestId": "በጥያቄ ID አጣራ",
-    "apiKey": "በAPI ቁልፍ አጣራ",
     "combo": "በኮምቦ ስም አጣራ",
     "status": "በHTTP ሁኔታ ኮድ አጣራ",
     "durationMin": "ዝቅተኛው የጥያቄ ቆይታ በms",

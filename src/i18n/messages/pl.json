@@ -369,6 +369,8 @@
     "skipToContent": "Przejdź do treści",
     "maintenanceServerIssues": "Serwer napotkał problemy. Niektóre funkcje mogą być niedostępne.",
     "maintenanceServerUnreachable": "Serwer jest nieosiągalny. Ponowne łączenie...",
+    "sessionEnded": "Twoja sesja dobiegła końca. Skopiuj wszystko, czego nie zapisałeś, a następnie zaloguj się ponownie.",
+    "signInAgain": "Zaloguj się ponownie",
     "accept": "Akceptuj",
     "accountId": "ID konta",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Restrykcyjne",
     "queryPlaceholder": "Wpisz zapytanie...",
     "providerAuto": "auto (najtańszy)",
+    "comboOption": "Kombinacja: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "wiadomości",
     "optionAny": "dowolny",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — samodzielnie hostowana flota agentów kodujących; jeden profil auth kieruje je wszystkie do OmniRoute",
       "whycodes": "Autonomiczny agent CLI WhyCodes z bazowym URL zgodnym z OpenAI",
       "mistral-vibe": "Mistral Vibe CLI i vibe-acp agent kodujący — dostawca niestandardowy za pośrednictwem ~/.vibe/config.toml",
-      "zed": "Edytor kodu Zed — wbudowany agent przez dostawcę zgodnego z OpenAI"
+      "zed": "Edytor kodu Zed — wbudowany agent przez dostawcę zgodnego z OpenAI",
+      "atomcode": "agent kodujący terminal AtomCode z dostawcą kompatybilnym z OpenAI w config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro wymaga konta Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Zainstalować",
+            "desc": "npm zainstaluj -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Baza URL"
+          },
+          "3": {
+            "title": "API Klucz"
+          },
+          "4": {
+            "title": "Wybierz Model"
+          },
+          "5": {
+            "title": "Dodaj dostawcę",
+            "desc": "Dołącz poniższy blok do config.toml. Jeśli plik ma już konto omniroute, edytuj zamiast tego ten wpis: TOML nie pozwala na dwukrotne użycie tej samej tabeli."
+          },
+          "6": {
+            "title": "Ustaw go jako model domyślny"
+          }
+        },
+        "notes": {
+          "0": "AtomCode czyta ~/.atomcode/config.toml lub $ATOMCODE_HOME/config.toml, gdy ta zmienna jest ustawiona. W przypadku innego modelu dodaj jeszcze jeden [models.* ] tabeli z tym samym kontem. AtomCode zakłada okno kontekstowe o pojemności 128 000 tokenów; ustaw Context_window w tabeli modelu, jeśli Twój jest inny."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Globalne wyszukiwanie modelu (Niestandardowa kombinacja)",
     "builderGlobalSearchPlaceholder": "Szukaj modeli we wszystkich dostawcach (np. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Dodaj wszystko",
+    "builderGlobalAddSelected": "Dodaj wybrane ({count})",
+    "builderGlobalClearSelection": "Wyczyść wybór",
+    "builderGlobalHiddenSelections": "{count} wybrane poza tymi wynikami",
+    "builderGlobalSelectModel": "Wybierz {model} z {provider}",
     "builderGlobalShortcuts": "Skróty:",
     "builderGlobalNoResults": "Nie znaleziono modelu dla \"{query}\".",
     "builderGlobalProviderLabel": "Dostawca:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Wpisz ciasteczko sieciowe Grok",
     "herokuBaseUrlHint": "Wskazówka dotycząca bazowego URL Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Zachowaj ustawienie domyślne dla chmury Firecrawl lub wprowadź URL własnego serwera Firecrawl. Wyszukiwarka internetowa odrzuca adresy lokalne i prywatne, chyba że pozwalają na to ustawienia serwera.",
     "hideEmail": "Ukryj adres e-mail",
     "imageProviders": "Dostawcy obrazów",
     "videoProviders": "Generowanie wideo",
     "embeddingRerankProviders": "Embeddings i Rerank",
     "imagesShortLabel": "Obrazy",
     "llmProviders": "LLM Providers",
-    "localProviderApiKeyOptionalHint": "Wskazówka: klucz API dla lokalnego provider jest opcjonalny",
-    "localProviderBaseUrlHint": "Wskazówka dotycząca bazowego URL lokalnego provider",
+    "localServerApiKeyOptionalHint": "Fakultatywny. Pozostaw puste, jeśli Twój serwer {provider} nie wymaga klucza API.",
+    "localServerBaseUrlHint": "URL twojego serwera {provider}. Wartość domyślna: {baseUrl}",
     "localProviders": "Dostawcy lokalni",
     "maxConcurrentWholeNumberError": "Błąd: maksymalna współbieżność musi być liczbą całkowitą",
     "m365TierLabel": "Klasa usług (tier) Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Przypnij tego dostawcę do poziomu routingu, zamiast pozwalać OmniRoute na wnioskowanie go na podstawie cennika modeli.",
     "museSparkWebCookieHint": "Wskazówka dotycząca ciasteczka sieciowego Muse Spark",
     "museSparkWebCookiePlaceholder": "Wpisz ciasteczko sieciowe Muse Spark",
+    "nativeJsonSchemaDescription": "Prześlij dalej odpowiedź_format json_schema bez zmian zamiast obniżać go do json_object.",
+    "nativeJsonSchemaLabel": "Natywna obsługa schematu JSON",
     "oauth": "OAuth",
     "openCliTools": "Otwórz narzędzia CLI",
     "openSettings": "Otwórz ustawienia",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Automatycznie wykrywaj zadania w tle (tytuły, podsumowania) i kieruj do tańszych models",
     "enableDegradation": "Włącz degradację zadań w tle",
     "enableDegradationHint": "Po włączeniu, zadania w tle, takie jak generowanie tytułów i podsumowań, są automatycznie kierowane do tańszych models",
+    "taskRoutingTitle": "Routing uwzględniający zadania",
+    "taskRoutingDesc": "Kieruj każde żądanie do modelu wybranego ze względu na rodzaj zadania",
+    "taskRoutingEnable": "Włącz routing uwzględniający zadania",
+    "taskRoutingEnableHint": "Gdy jest włączony, model, o który prosi klient, jest zastępowany modelem ustawionym dla typu zadania żądania. Domyślnie wyłączone.",
+    "taskRoutingAnchorTitle": "Jeden model na rozmowę",
+    "taskRoutingAnchorHint": "Zdecyduj na podstawie pierwszego monitu w rozmowie i zachowuj ten model w każdej turze, aby pamięć podręczna podpowiedzi pozostawała ciepła. Zalecane dla agentów kodujących, takich jak Claude Code i Codex.",
+    "taskRoutingModelsTitle": "Model według typu zadania",
+    "taskRoutingModelsHint": "Pozostaw typ zadania pusty, aby zachować model, o który prosił klient.",
+    "taskRoutingKeepRequested": "Zachowaj żądany model",
+    "taskRoutingRestoreDefaults": "Przywróć ustawienia domyślne",
+    "taskRoutingTaskCoding": "Kodowanie",
+    "taskRoutingTaskAnalysis": "Analiza",
+    "taskRoutingTaskSummarization": "Podsumowania",
+    "taskRoutingTaskBackground": "Zadania w tle",
+    "taskRoutingTaskVision": "Obrazy",
+    "taskRoutingTaskCreative": "Twórcze pisanie",
+    "taskRoutingTaskChat": "Czat ogólny",
+    "taskRoutingComplexityTitle": "Wysyłaj złożone podpowiedzi do silniejszego modelu",
+    "taskRoutingComplexityHint": "Ocenia monit od 0 do 100 (pierwszy monit, gdy włączony jest jeden model na konwersację). Żądania agentów na poziomie progu lub powyżej niego są kierowane do poniższego modelu; żądania bez narzędzi, zadań w tle i obrazów nigdy się nie sprawdzają.",
+    "taskRoutingComplexityModel": "Mocniejszy model",
+    "taskRoutingComplexityThreshold": "Próg",
+    "taskRoutingComplexityModelRequired": "Wybierz mocniejszy model, aby to włączyć.",
+    "taskRoutingStats": "Sprawdzono żądania {detected}, przekierowano {routed}",
+    "taskRoutingLoadFailed": "Nie można załadować ustawień routingu zależnego od zadań.",
+    "taskRoutingSaveFailed": "Nie udało się zapisać zmiany. Spróbuj ponownie.",
     "tasksDetected": "Wykryte zadania",
     "degradationMap": "Mapa degradacji model",
     "premiumModel": "Model premium",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Brak skonfigurowanych aliasów dokładnego dopasowania.",
     "wildcardRulesTitle": "Reguły Wildcard",
     "noWildcardAliasesConfigured": "Brak skonfigurowanych aliasów wildcard.",
+    "dbAliasesTitle": "DB Aliasy",
+    "dbAliasesDesc": "Aliasy przechowywane w przestrzeni nazw bazy danych. Uczestniczą w routingu, mimo że żaden wiersz ustawień ich tutaj nie pokazuje.",
+    "noDbAliasesConfigured": "Nie zapisano żadnych aliasów DB.",
+    "dbAliasOrphaned": "osierocony",
+    "dbAliasOrphanedTitle": "Dostawca celu już nie istnieje. Żądania dopasowywania — kończą się niepowodzeniem i wyświetlają się komunikat 401.",
     "overview": "Przegląd",
     "unknownError": "Nieznany błąd",
     "pricingSourceLiteLLM": "LiteLLM (Społeczność)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Pomiń 5-godzinny reset, jeśli w oknie tygodniowym pozostało mniej niż ten procent.",
     "bankedResetAutoApplyExpiringHoursLabel": "Wygasające okno kredytowe (godziny)",
     "bankedResetAutoApplyExpiringHoursHint": "Kredyt wygasający w ciągu tych wielu godzin można wykorzystać nawet bez limitu.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Wygasające okno kredytowe (minuty)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Dodatkowe minuty dodane do powyższych godzin: w godzinach 0 i minutach 10 kwalifikuje się kredyt wygasający za 10 minut lub szybciej. Ustaw minuty z powrotem na 0, aby nadal używać pełnych godzin.",
     "bankedResetAutoApplyExpiringUsedLabel": "Minimalne wykorzystanie wygasającego kredytu (%)",
     "bankedResetAutoApplyExpiringUsedHint": "W przypadku środków wygasających konto musi wykorzystać co najmniej ten procent najbardziej obciążonego okna.",
     "bankedResetAutoApplyPoolTitle": "Basen",
@@ -10580,6 +10650,7 @@
         "usa": "USA",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Afryka Południowa)",
+        "russian": "rosyjski",
         "full": "Pełny"
       },
       "builtinTypes": "Typy wbudowane",
@@ -10606,7 +10677,12 @@
         "za_id": "Numery ID Republiki Południowej Afryki",
         "za_phone": "Numery telefonów w Republice Południowej Afryki",
         "za_vat": "Numery VAT Republiki Południowej Afryki",
-        "za_tax_ref": "Referencje podatkowe z Republiki Południowej Afryki"
+        "za_tax_ref": "Referencje podatkowe z Republiki Południowej Afryki",
+        "phone_ru": "Rosyjskie numery telefonów",
+        "passport_ru": "Rosyjskie paszporty wewnętrzne",
+        "snils_ru": "Rosyjskie numery SNILS",
+        "inn_ru": "Rosyjski podatek INN IDs",
+        "vin": "Numery identyfikacyjne pojazdów (VIN)"
       },
       "customPatterns": "Własne wzorce",
       "customPatternsDesc": "Dopasowania są zastępowane przez [CUSTOM_REDACTED]. Maksymalnie {max} wzorców. Wzorce grożące katastrofalnym backtrackingiem są odrzucane.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Przykładowy tekst do przetestowania wzorca",
       "test": "Testuj",
       "testMatches": "Dopasowania: {count}",
+      "notMaskedInStream": "W odpowiedzi przesyłanej strumieniowo część tej próbki zniknie, zanim wzorzec zostanie dopasowany.",
       "testFailed": "Wzorzec odrzucony: {message}",
       "add": "Dodaj wzorzec",
       "saved": "Zapisano",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Lub przekieruj port pulpitu przez SSH i przeładuj OmniRoute przez tunel:",
     "googleLoopbackTunnelNote": "Zamień {userPlaceholder} na swoją nazwę użytkownika SSH, pozostaw terminal otwarty, a następnie otwórz {localUrl} i połącz się ponownie stamtąd.",
     "googleLoopbackHeadlessAlt": "Aby w pełni korzystać z trybu headless bez lokalnego callbacku, <a>skonfiguruj swoje własne dane uwierzytelniające Google OAuth</a> oraz publiczny adres URL.",
+    "googlePublicCallbackNotice": "Google przekieruje z powrotem do {redirectUri}, który obsługuje OmniRoute. Jeśli przeglądarka nie powróci automatycznie do tego okna dialogowego, skopiuj wywołanie zwrotne URL z paska adresu i wklej je poniżej.",
     "remoteAccessInfo": "Zdalny dostęp: Ponieważ uzyskujesz dostęp do OmniRoute zdalnie, po autoryzacji pojawi się strona błędu (nie znaleziono localhost). Jest to normalne — skopiuj pełny URL z paska adresu przeglądarki i wklej go poniżej.",
     "loopbackMismatchTitle": "Logowanie nie może zostać zakończone z tego adresu",
     "loopbackMismatchWhatHappened": "Co się dzieje",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Od początku do końca",
     "throughputRate": "{value} tokenów/s",
     "throughputMeasuredExplanation": "Post-first-token wykorzystuje czas między pierwszym i ostatnim dostawcą odczyta dane wyjściowe i wyklucza pierwszy token. Kompleksowo wykorzystuje wszystkie tokeny wyjściowe i pełny czas trwania żądania. Dostawa buforowana może zawyżać zmierzoną szybkość.",
-    "throughputExplanation": "Obie wartości tempa wykorzystują większą z liczb tokenów wyjściowych i tokenów rozumowania. Tempo po pierwszym tokenie pomija prawidłowy TTFT; w przeciwnym razie używa pełnego czasu trwania. Tempo od początku do końca zawsze używa pełnego czasu trwania. Buforowana odpowiedź może mieć wysokie chwilowe tempo dostarczania bez szybszego generowania przez model."
+    "throughputExplanation": "Obie wartości tempa wykorzystują większą z liczb tokenów wyjściowych i tokenów rozumowania. Tempo po pierwszym tokenie pomija prawidłowy TTFT; w przeciwnym razie używa pełnego czasu trwania. Tempo od początku do końca zawsze używa pełnego czasu trwania. Buforowana odpowiedź może mieć wysokie chwilowe tempo dostarczania bez szybszego generowania przez model.",
+    "hiddenRows": "{count} ukryte",
+    "hideInternal": "Ukryj wewnętrzne",
+    "hideInternalTooltip": "Ukryj żądania wewnętrzne (synchronizacja modelu, test połączenia, test modelu, test combo)",
+    "hideEmbeddings": "Ukryj elementy osadzone",
+    "hideEmbeddingsTooltip": "Ukryj prośby o osadzenie (/v1/embeddings)",
+    "hideCategories": "Kategorie",
+    "hideCategoriesTitle": "Ukryj kategorie żądań",
+    "hideCategoriesShowAll": "Pokaż wszystko",
+    "hideCategoriesResetDefaults": "Zresetuj ustawienia domyślne",
+    "categoryEmbeddings": "Osadzenia",
+    "categoryRerank": "Zmień rangę",
+    "categorySearch": "Szukaj",
+    "categoryImages": "Obrazy",
+    "categoryVideos": "Filmy",
+    "categoryMusic": "Muzyka",
+    "categoryChat": "Pogawędzić",
+    "categoryResponses": "Odpowiedzi",
+    "categoryMessages": "Wiadomości",
+    "categoryCompletions": "Uzupełnienia",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Wszystkie",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Certyfikat niezaufany",
     "investigatingNotice": "Ten agent jest w trakcie badania. Hosty i obszar API są nadal potwierdzane. Setup będzie dostępny po udokumentowaniu nadrzędnego API.",
     "modelMappingsLabel": "Mapowania model",
+    "captureOnlyNotice": "Tylko przechwytywanie: AgentBridge rejestruje żądania tego agenta do powyższych hostów w Inspektorze ruchu i przekazuje je bez zmian. Mapowania modeli nie mają zastosowania.",
     "sourceModel": "Model źródłowy (natywny dla agenta)",
     "targetModel": "Model docelowy (OmniRoute)",
     "noMappings": "Brak skonfigurowanych mapowań model. Uruchom kreator konfiguracji, aby automatycznie wykryć models.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antygrawitacja CLI: Idź crypto/tls HTTP/1.1 Transport",
         "description": "Kieruj żądania wychodzące CLI Antigravity za pośrednictwem opcjonalnego wózka bocznego Go HTTP/1.1. Wózek boczny musi być dostępny przy uruchomieniu. Pobieranie standardowe jest stosowane, gdy wózek boczny jest niedostępny lub ponowna próba jest bezpieczna. Domyślnie wyłączone."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Oznacz żądania buforowania pamięci podręcznej",
+        "description": "Przechowuj typ żądania cache_warm w dzienniku połączeń dla żądania, które ogranicza swoje wyjście do 1 tokena (max_tokens, max_completion_tokens lub max_output_tokens) i nadaje nazwę sesji klienta, kształt ciepłego odtwarzania w pamięci podręcznej podpowiedzi, dzięki czemu ciepły ruch może zostać odróżniony od tur użytkowników. Tylko znacznik dziennika: liczniki routingu, przydziału i użycia pozostają niezmienione. Domyślnie wyłączone: te wiersze zachowują pusty typ żądania, tak jak poprzednio."
       }
     },
     "envOnlyHint": "Odczyt ze środowiska wdrażania. Panel nie może tego zmienić."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Jak często ta lista jest pobierana ponownie z serwera.",
     "autoRefresh": "Automatyczne odświeżanie",
     "loading": "Ładowanie rozmów...",
+    "noConversations": "Nie ma jeszcze rozmów wieloobrotowych.",
+    "generating": "Generowanie…",
+    "turnsCount": "{count, plural, one {# kolei} other {# odwraca}}",
     "colConversation": "Rozmowa",
     "colTurns": "Tury",
     "colContinuation": "Kontynuacja",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Wyłącz",
     "btnEnable": "Włącz",
     "btnEdit": "Edytuj",
-    "btnDelete": "Usuń"
+    "btnDelete": "Usuń",
+    "fieldName": "Nazwa",
+    "fieldNamePlaceholder": "Magazyn produkcyjny",
+    "fieldType": "Typ miejsca docelowego",
+    "keepStoredValue": "Pozostaw puste, aby zachować zapisaną wartość",
+    "fieldBatchSize": "Rozmiar partii",
+    "fieldBatchSizeHint": "Wiersze na partię kursora",
+    "fieldMaxRows": "Maksymalna liczba rzędów na przebieg",
+    "fieldMaxRowsHint": "Ogranicza pojedynczy bieg godzinowy",
+    "fieldIncludeBodies": "Eksportuj podpowiedzi i odpowiedzi",
+    "fieldIncludeBodiesNotice": "Wysyła ładunki żądań i odpowiedzi wyświetlane w okienku szczegółów dzienników, w tym widoki klienta i dostawcy każdego połączenia. Pola danych uwierzytelniających zostały zredagowane. Klawisze wklejone do podpowiedzi nie są. Dane osobowe w monitach i odpowiedziach są zdemaskowane, chyba że maskowanie PII (PII_RESPONSE_SANITIZATION, domyślnie wyłączone) było włączone podczas rejestrowania połączenia. Połączenia wykonane przy użyciu klucza API bez dziennika nie przechowują żadnych ładunków, więc ich nie przenoszą.",
+    "fieldMaxBodyBytes": "Maksymalna liczba bajtów ładunku na pole",
+    "fieldMaxBodyBytesHint": "Dłuższe ładunki są obcinane, a nie upuszczane",
+    "fieldEnabled": "Włączono — w eksporcie godzinowym",
+    "saveChanges": "Zapisz zmiany",
+    "createDestination": "Utwórz miejsce docelowe",
+    "editDialogTitle": "Edytuj miejsce docelowe eksportu",
+    "addDialogTitle": "Dodaj miejsce docelowe eksportu"
   },
   "cliproxyHealth": {
     "cardTitle": "Konta CLIProxyAPI",

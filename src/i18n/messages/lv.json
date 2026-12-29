@@ -369,6 +369,8 @@
     "skipToContent": "Pāriet uz saturu",
     "maintenanceServerIssues": "Servera darbībā radušās problēmas. Dažas funkcijas var būt nepieejamas.",
     "maintenanceServerUnreachable": "Serveris nav sasniedzams. Notiek atkārtota savienojuma izveide...",
+    "sessionEnded": "Jūsu sesija ir beigusies. Kopējiet visu, ko neesat saglabājis, un pēc tam pierakstieties vēlreiz.",
+    "signInAgain": "Pierakstieties vēlreiz",
     "accept": "Pieņemt",
     "accountId": "Konta ID",
     "alias": "Aizstājvārds",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Stingra",
     "queryPlaceholder": "Ievadiet meklēšanas pieprasījumu...",
     "providerAuto": "automātiski (lētākais)",
+    "comboOption": "Kombinācija: {name}",
     "searchTypeWeb": "tīmeklis",
     "searchTypeNews": "ziņas",
     "optionAny": "jebkurš",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — pašmitināta kodēšanas aģentu flote; viens autentifikācijas profils tos visus novirza uz OmniRoute",
       "whycodes": "WhyCodes autonoms CLI aģents ar OpenAI saderīgu bāzes URL",
       "mistral-vibe": "Mistral Vibe CLI un vibe-acp kodēšanas aģents — pielāgots pakalpojumu sniedzējs, izmantojot ~/.vibe/config.toml",
-      "zed": "Zed koda redaktors — iebūvēts aģents, izmantojot ar OpenAI saderīgu nodrošinātāju"
+      "zed": "Zed koda redaktors — iebūvēts aģents, izmantojot ar OpenAI saderīgu nodrošinātāju",
+      "atomcode": "AtomCode termināļa kodēšanas aģents ar OpenAI saderīgu nodrošinātāju config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro ir nepieciešams Amazon konts."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Instalējiet",
+            "desc": "npm instalējiet -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Bāzes URL"
+          },
+          "3": {
+            "title": "API atslēga"
+          },
+          "4": {
+            "title": "Izvēlieties modeli"
+          },
+          "5": {
+            "title": "Pievienojiet pakalpojumu sniedzēju",
+            "desc": "Pievienojiet zemāk esošo bloku config.toml. Ja failam jau ir omniroute konts, tā vietā rediģējiet šo ierakstu: TOML neatļauj vienu un to pašu tabulu divas reizes."
+          },
+          "6": {
+            "title": "Padariet to par noklusējuma modeli"
+          }
+        },
+        "notes": {
+          "0": "AtomCode skan ~/.atomcode/config.toml vai $ATOMCODE_HOME/config.toml, ja šis mainīgais ir iestatīts. Citam modelim pievienojiet vēl vienu [modeļi.* ] tabula ar to pašu kontu. AtomCode pieņem 128000 marķieru konteksta logu; iestatiet konteksta_logu modeļu tabulā, ja jūsu logs atšķiras."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Globālā modeļu meklēšana (pielāgota kombinācija)",
     "builderGlobalSearchPlaceholder": "Meklējiet modeļus visos nodrošinātājos (piemēram, opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Pievienot visus",
+    "builderGlobalAddSelected": "Pievienot atlasīto ({count})",
+    "builderGlobalClearSelection": "Notīrīt atlasi",
+    "builderGlobalHiddenSelections": "{count} atlasīts ārpus šiem rezultātiem",
+    "builderGlobalSelectModel": "Izvēlieties {model} no {provider}",
     "builderGlobalShortcuts": "Saīsnes:",
     "builderGlobalNoResults": "Nav atrasts modelis \"{query}\".",
     "builderGlobalProviderLabel": "Nodrošinātājs:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok Web sīkdatnes vietturis",
     "herokuBaseUrlHint": "Norāde par Heroku bāzes URL",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Saglabājiet Firecrawl mākoņa noklusējuma iestatījumu vai ievadiet sava paša mitinātā Firecrawl servera URL. Meklēšana tīmeklī noraida vietējās un privātās adreses, ja vien servera iestatījumi to neatļauj.",
     "hideEmail": "Slēpt e-pastu",
     "imageProviders": "Attēlu nodrošinātāji",
     "videoProviders": "Video generēšana",
     "embeddingRerankProviders": "Iegultnes un pārkārtošana",
     "imagesShortLabel": "Attēlu īsais nosaukums",
     "llmProviders": "LLM nodrošinātāji",
-    "localProviderApiKeyOptionalHint": "Norāde par vietējā nodrošinātāja neobligāto API atslēgu",
-    "localProviderBaseUrlHint": "Norāde par vietējā nodrošinātāja bāzes URL",
+    "localServerApiKeyOptionalHint": "Pēc izvēles. Atstājiet tukšu, ja jūsu {provider} serverim nav nepieciešama API atslēga.",
+    "localServerBaseUrlHint": "URL jūsu {provider} serverī. Noklusējums: {baseUrl}",
     "localProviders": "Vietējie nodrošinātāji",
     "maxConcurrentWholeNumberError": "Maksimālajam vienlaicīgo pieprasījumu skaitam jābūt veselam skaitlim",
     "m365TierLabel": "Copilot līmenis",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Piesaistiet šo nodrošinātāju noteiktam maršrutēšanas līmenim, nevis ļaujiet OmniRoute to noteikt pēc modeļa cenas.",
     "museSparkWebCookieHint": "Muse Spark Web sīkfaila norāde",
     "museSparkWebCookiePlaceholder": "Muse Spark Web sīkfaila vietturis",
+    "nativeJsonSchemaDescription": "Pārsūtiet atbildes_formātu json_schema nemainīgu, nevis pazeminātu to uz json_object.",
+    "nativeJsonSchemaLabel": "Vietējās JSON shēmas atbalsts",
     "oauth": "OAuth",
     "openCliTools": "Atvērt CLI rīkus",
     "openSettings": "Atvērt iestatījumus",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Automātiski noteikt fona uzdevumus (virsrakstu ģenerēšanu, kopsavilkumu veidošanu) un maršrutēt tos uz lētākiem modeļiem",
     "enableDegradation": "Iespējot fona uzdevumu modeļu pazemināšanu",
     "enableDegradationHint": "Kad šī funkcija ir iespējota, fona uzdevumi, piemēram, virsrakstu ģenerēšana un kopsavilkumu veidošana, tiek automātiski maršrutēti uz lētākiem modeļiem",
+    "taskRoutingTitle": "Uzdevumu apzinoša maršrutēšana",
+    "taskRoutingDesc": "Novirziet katru pieprasījumu uz modeli, kuru izvēlaties tā veida uzdevumam",
+    "taskRoutingEnable": "Iespējot uzdevumu apzinošu maršrutēšanu",
+    "taskRoutingEnableHint": "Kamēr ir ieslēgts, klienta pieprasītais modelis tiek aizstāts ar pieprasījuma uzdevuma veidam iestatīto modeli. Pēc noklusējuma izslēgts.",
+    "taskRoutingAnchorTitle": "Viens modelis katrai sarunai",
+    "taskRoutingAnchorHint": "Izlemiet pēc pirmās sarunas uzvednes un saglabājiet šo modeli ik uz soļa, lai uzvednes kešatmiņa paliktu silta. Ieteicams kodēšanas aģentiem, piemēram, Claude Code un Codex.",
+    "taskRoutingModelsTitle": "Modelis katram uzdevuma veidam",
+    "taskRoutingModelsHint": "Atstājiet uzdevuma veidu tukšu, lai saglabātu klienta pieprasīto modeli.",
+    "taskRoutingKeepRequested": "Saglabājiet pieprasīto modeli",
+    "taskRoutingRestoreDefaults": "Atjaunot noklusējuma iestatījumus",
+    "taskRoutingTaskCoding": "Kodēšana",
+    "taskRoutingTaskAnalysis": "Analīze",
+    "taskRoutingTaskSummarization": "Kopsavilkumi",
+    "taskRoutingTaskBackground": "Fona uzdevumi",
+    "taskRoutingTaskVision": "Attēli",
+    "taskRoutingTaskCreative": "Radoša rakstīšana",
+    "taskRoutingTaskChat": "Vispārēja tērzēšana",
+    "taskRoutingComplexityTitle": "Nosūtiet sarežģītas uzvednes uz spēcīgāku modeli",
+    "taskRoutingComplexityHint": "Novērtē uzvedni no 0 līdz 100 (pirmā uzvedne, ja ir ieslēgts viens modelis katrai sarunai). Aģenta pieprasījumi, kas atbilst vai pārsniedz slieksni, tiek nosūtīti uz tālāk norādīto modeli; pieprasījumus bez rīkiem, fona uzdevumiem un attēliem nekad nedara.",
+    "taskRoutingComplexityModel": "Spēcīgāks modelis",
+    "taskRoutingComplexityThreshold": "Slieksnis",
+    "taskRoutingComplexityModelRequired": "Izvēlieties spēcīgāku modeli, lai to ieslēgtu.",
+    "taskRoutingStats": "{detected} pieprasījumi pārbaudīti, {routed} maršrutēti",
+    "taskRoutingLoadFailed": "Nevar ielādēt Task-Aware Routing iestatījumus.",
+    "taskRoutingSaveFailed": "Izmaiņas nevarēja saglabāt. Mēģiniet vēlreiz.",
     "tasksDetected": "Konstatētie uzdevumi",
     "degradationMap": "Modeļu pazemināšanas karte",
     "premiumModel": "Premium modelis",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Nav konfigurēti precīzas sakritības aizstājvārdi.",
     "wildcardRulesTitle": "Aizstājējzīmju noteikumi",
     "noWildcardAliasesConfigured": "Nav konfigurēti aizstājējzīmju aizstājvārdi.",
+    "dbAliasesTitle": "DB aizstājvārdi",
+    "dbAliasesDesc": "Pseidonīmi, kas tiek glabāti datu bāzes nosaukumvietā. Viņi piedalās maršrutēšanā, lai gan šeit tie netiek rādīti nevienā iestatījumu rindā.",
+    "noDbAliasesConfigured": "Nav saglabāti DB aizstājvārdi.",
+    "dbAliasOrphaned": "bāreņi",
+    "dbAliasOrphanedTitle": "Mērķa nodrošinātājs vairs nepastāv — atbilstības pieprasījumi neizdodas ar 401.",
     "overview": "Pārskats",
     "unknownError": "Nezināma kļūda",
     "pricingSourceLiteLLM": "LiteLLM (kopiena)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Izlaidiet 5 stundu atiestatīšanu, ja nedēļas logā ir atlicis mazāk par šo procentuālo daļu.",
     "bankedResetAutoApplyExpiringHoursLabel": "Beidzas kredīta periods (stundas)",
     "bankedResetAutoApplyExpiringHoursHint": "Kredīts, kura termiņš beidzas šo stundu laikā, var tikt izpirkts pat bez limita sienas.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Beidzas kredīta periods (minūtēs)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Iepriekš norādītajām stundām tiek pievienotas papildu minūtes: ar 0 stundām un 10 minūtēm kvalificējas kredīts, kura termiņš beidzas pēc 10 minūtēm vai mazāk. Iestatiet minūtes atpakaļ uz 0, lai turpinātu izmantot visas stundas.",
     "bankedResetAutoApplyExpiringUsedLabel": "Beidzas kredīta minimālais izlietojums (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Kredītiem, kuriem beidzas derīguma termiņš, kontā ir jābūt izmantotam vismaz šim procentam no tā noslogotākā perioda.",
     "bankedResetAutoApplyPoolTitle": "Baseins",
@@ -10580,6 +10650,7 @@
         "usa": "ASV",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Dienvidāfrika)",
+        "russian": "krievu valoda",
         "full": "Pilnā"
       },
       "builtinTypes": "Iebūvētie veidi",
@@ -10606,7 +10677,12 @@
         "za_id": "Dienvidāfrikas ID skaitļi",
         "za_phone": "Dienvidāfrikas tālruņu numuri",
         "za_vat": "Dienvidāfrikas VAT skaitļi",
-        "za_tax_ref": "Dienvidāfrikas nodokļu atsauces"
+        "za_tax_ref": "Dienvidāfrikas nodokļu atsauces",
+        "phone_ru": "Krievijas tālruņu numuri",
+        "passport_ru": "Krievijas iekšējās pases",
+        "snils_ru": "Krievu SNILS cipari",
+        "inn_ru": "Krievijas INN nodoklis IDs",
+        "vin": "Transportlīdzekļa identifikācijas numuri (VIN)"
       },
       "customPatterns": "Pielāgoti šabloni",
       "customPatternsDesc": "Atbilstības tiek aizstātas ar [CUSTOM_REDACTED]. Līdz {max} šabloniem. Šabloni ar katastrofālas atkāpšanās risku tiek noraidīti.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Parauga teksts šablona pārbaudei",
       "test": "Pārbaudīt",
       "testMatches": "Atbilstības: {count}",
+      "notMaskedInStream": "Straumētā atbildē daļa no šī parauga izzustu, pirms sakrīt modelis.",
       "testFailed": "Šablons noraidīts: {message}",
       "add": "Pievienot šablonu",
       "saved": "Saglabāts",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Vai arī pārsūtiet informācijas paneļa portu, izmantojot SSH, un atkārtoti ielādējiet OmniRoute caur tuneli:",
     "googleLoopbackTunnelNote": "Aizstājiet {userPlaceholder} ar savu SSH lietotājvārdu, atstājiet termināli atvērtu, pēc tam atveriet {localUrl} un vēlreiz izveidojiet savienojumu no turienes.",
     "googleLoopbackHeadlessAlt": "Lietošanai pilnībā bez displeja (headless) režīmā un bez lokāla atgriezeniskā izsaukuma <a>konfigurējiet savus Google OAuth akreditācijas datus</a> un publisku bāzes URL.",
+    "googlePublicCallbackNotice": "Google novirzīs atpakaļ uz {redirectUri}, kuru apkalpo OmniRoute. Ja pārlūkprogramma automātiski neatgriežas šajā dialoglodziņā, kopējiet atzvanīšanas URL no adreses joslas un ielīmējiet to tālāk.",
     "remoteAccessInfo": "Attālinātā piekļuve: tā kā piekļūstat OmniRoute attālināti, pēc autorizācijas redzēsiet kļūdas lapu (localhost nav atrasts). Tas ir normāli — vienkārši nokopējiet pilno URL no pārlūka adreses joslas un ielīmējiet to zemāk.",
     "loopbackMismatchTitle": "Pierakstīšanos nevar pabeigt no šīs adreses",
     "loopbackMismatchWhatHappened": "Kas notiek",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "No sākuma līdz beigām",
     "throughputRate": "{value} marķieri/s",
     "throughputMeasuredExplanation": "Pēc pirmās pilnvaras izmanto laiku starp pirmo un pēdējo nodrošinātāja nolasījumu, kas veic izvadi, un izslēdz pirmo marķieri. No gala līdz galam tiek izmantoti visi izvades marķieri un viss pieprasījuma ilgums. Buferizētā piegāde var palielināt izmērīto ātrumu.",
-    "throughputExplanation": "Abas likmes izmanto lielāko no izvades un spriešanas marķieru skaita. Rādītājs “Pēc pirmā marķiera” neietver derīgu TTFT; pretējā gadījumā tiek izmantots pilns ilgums. Rādītājs “No sākuma līdz beigām” vienmēr izmanto pilnu ilgumu. Buferētai atbildei var būt augsta brāzmaina piegādes likme bez ātrākas modeļa ģenerēšanas."
+    "throughputExplanation": "Abas likmes izmanto lielāko no izvades un spriešanas marķieru skaita. Rādītājs “Pēc pirmā marķiera” neietver derīgu TTFT; pretējā gadījumā tiek izmantots pilns ilgums. Rādītājs “No sākuma līdz beigām” vienmēr izmanto pilnu ilgumu. Buferētai atbildei var būt augsta brāzmaina piegādes likme bez ātrākas modeļa ģenerēšanas.",
+    "hiddenRows": "{count} paslēpts",
+    "hideInternal": "Paslēpt iekšējo",
+    "hideInternalTooltip": "Slēpt iekšējos pieprasījumus (modeļa sinhronizācija, savienojuma pārbaude, modeļa pārbaude, kombinētā pārbaude)",
+    "hideEmbeddings": "Slēpt iegulumus",
+    "hideEmbeddingsTooltip": "Slēpt iegulšanas pieprasījumus (/v1/embeddings)",
+    "hideCategories": "Kategorijas",
+    "hideCategoriesTitle": "Slēpt pieprasījumu kategorijas",
+    "hideCategoriesShowAll": "Rādīt visu",
+    "hideCategoriesResetDefaults": "Atiestatīt noklusējuma iestatījumus",
+    "categoryEmbeddings": "Iegulumi",
+    "categoryRerank": "Pārrindot",
+    "categorySearch": "Meklēt",
+    "categoryImages": "Attēli",
+    "categoryVideos": "Videoklipi",
+    "categoryMusic": "Mūzika",
+    "categoryChat": "Tērzēšana",
+    "categoryResponses": "Atbildes",
+    "categoryMessages": "Ziņojumi",
+    "categoryCompletions": "Pabeigumi",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Visi",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Sertifikātam neuzticas",
     "investigatingNotice": "Šis aģents tiek izpētīts. Resursdatori un API saskarne vēl tiek precizēti. Iestatīšana būs pieejama, tiklīdz būs dokumentēta augšupējā API.",
     "modelMappingsLabel": "Modeļu kartējumi",
+    "captureOnlyNotice": "Tikai tveršana: AgentBridge reģistrē šī aģenta pieprasījumus iepriekš esošajiem saimniekiem programmā Satiksmes inspektors un pārsūta tos nemainītus. Modeļu kartējumi netiek piemēroti.",
     "sourceModel": "Avota modelis (aģenta vietējais)",
     "targetModel": "Mērķa modelis (OmniRoute)",
     "noMappings": "Nav konfigurēts neviens modeļa kartējums. Palaidiet iestatīšanas vedni, lai automātiski noteiktu modeļus.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravitācija CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "Novirziet Antigravity CLI izejošos pieprasījumus, izmantojot izvēles Go HTTP/1.1 blakusvāģi. Blakusvāģim jābūt pieejamam palaišanas brīdī. Standarta ielāde tiek izmantota, ja blakusvāģis nav pieejams vai atkārtots mēģinājums ir drošs. Pēc noklusējuma izslēgts."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tagu kešatmiņas iesildīšanas pieprasījumi",
+        "description": "Saglabājiet pieprasījuma veidu cache_warm zvanu žurnālā pieprasījumam, kas ierobežo tā izvadi ar 1 marķieri (max_tokens, max_completion_tokens vai max_output_tokens) un nosauc klienta sesiju, uzvednes kešatmiņas siltās atkārtošanas formu, lai silto trafiku varētu atšķirt no lietotāja pagriezieniem. Tikai žurnāla tags: maršrutēšanas, kvotu un lietojuma skaitītāji nemainās. Pēc noklusējuma izslēgts: šajās rindās, tāpat kā iepriekš, tiek saglabāts tukšs pieprasījuma veids."
       }
     },
     "envOnlyHint": "Lasīt no izvietošanas vides. Informācijas panelis to nevar mainīt."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Ar kādu biežumu šis saraksts tiek atkārtoti pārlādēts no servera.",
     "autoRefresh": "Automātiska atjaunošana",
     "loading": "Sarunu ielādēšana...",
+    "noConversations": "Pagaidām nav sarunu ar vairākiem apgriezieniem.",
+    "generating": "Notiek ģenerēšana…",
+    "turnsCount": "{count, plural, one {# pagrieziens} other {# pagriežas}}",
     "colConversation": "Saruna",
     "colTurns": "Kārta",
     "colContinuation": "Turpinājums",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Atspējot",
     "btnEnable": "Ieslēgt",
     "btnEdit": "Rediģēt",
-    "btnDelete": "Dzēst"
+    "btnDelete": "Dzēst",
+    "fieldName": "Vārds",
+    "fieldNamePlaceholder": "Ražošanas noliktava",
+    "fieldType": "Galamērķa veids",
+    "keepStoredValue": "Atstājiet tukšu, lai saglabātu saglabāto vērtību",
+    "fieldBatchSize": "Partijas lielums",
+    "fieldBatchSizeHint": "Rindas katrā kursora grupā",
+    "fieldMaxRows": "Maksimālais rindu skaits vienā skrējienā",
+    "fieldMaxRowsHint": "Ierobežo vienu stundu skrējienu",
+    "fieldIncludeBodies": "Eksportējiet uzvednes un atbildes",
+    "fieldIncludeBodiesNotice": "Nosūta pieprasījumu un atbilžu lietderīgās slodzes, kas parādītas žurnālu informācijas rūtī, tostarp katra zvana klienta un pakalpojumu sniedzēja skatījumi. Akreditācijas datu lauki ir rediģēti. Uzvednē ielīmētās atslēgas nav. Personas dati uzvednēs un atbildēs tiek atmaskoti, ja vien zvana reģistrēšanas laikā nebija ieslēgta PII maskēšana (PII_RESPONSE_SANITIZATION, pēc noklusējuma izslēgta). Zvani, kas veikti, izmantojot bezreģistrācijas API atslēgu, nesaglabā lietderīgās slodzes, tāpēc tās nenes.",
+    "fieldMaxBodyBytes": "Maksimālais derīgās slodzes baiti katrā laukā",
+    "fieldMaxBodyBytesHint": "Garākas kravnesības tiek saīsinātas, nevis nomestas",
+    "fieldEnabled": "Iespējots — iekļaut stundas eksportā",
+    "saveChanges": "Saglabāt izmaiņas",
+    "createDestination": "Izveidot galamērķi",
+    "editDialogTitle": "Rediģēt eksporta galamērķi",
+    "addDialogTitle": "Pievienojiet eksporta galamērķi"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI konti",

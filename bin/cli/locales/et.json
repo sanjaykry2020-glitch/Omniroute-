@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Limiit peab olema positiivne täisarv.",
     "starHint": "★ OmniRoute on tasuta. Kui see aitas, aitab täht teistel seda leida: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} töötab ainult sellel masinal, kuid sihtmärk on {server}. Midagi ei muudetud.",
+    "useThere": "  Selle serveri jaoks käivitage: omniroute {alternative}",
+    "runOnThatMachine": "  Selle serveri jaoks käivitage see selles masinas.",
+    "runHere": "  Selle masina jaoks kasutage: --base-url {url}",
+    "actsHere": "omniroute {command} toimib sellel masinal, mitte {server}.",
+    "needsValue": "--base-url ja --context vajavad väärtust. Midagi ei muudetud."
+  },
   "setup": {
     "title": "OmniRoute seadistus",
+    "database": "Andmebaas: {path}",
+    "askPassword": "Kas määrata kohe administraatori parool?",
     "passwordPrompt": "Administraatori parool",
+    "confirmPassword": "Kinnitage parool",
+    "passwordMismatch": "Paroolid ei ühti.",
+    "passwordTooShort": "Parool peab koosnema vähemalt 8 tähemärgist.",
+    "passwordSkipped": "Parooli seadistamine jäeti vahele. Armatuurlauale sisselogimine jääb keelatuks.",
+    "askProvider": "Kas lisada oma esimene teenusepakkuja kohe?",
+    "chooseProvider": "Valige teenusepakkuja:",
+    "provider": "Pakkuja",
+    "providerApiKey": "{name} API võti",
+    "providerApiKeyRequired": "Nõutav on teenusepakkuja API võti. Pass --api-key või OMNIROUTE_API_KEY.",
     "providerPrompt": "Vaikepakkuja (jäta tühjaks, et vahele jätta)",
     "done": "Seadistamine on lõpetatud",
     "passwordSet": "Administraatori parool on seadistatud",
@@ -27,8 +46,10 @@
     "testPassed": "Pakkuja test läbis edukalt",
     "testFailed": "Pakkuja test ebaõnnestus: {error}",
     "loginEnabled": "Sisselogimine: lubatud (parool on uuendatud)",
+    "loginUnchanged": "Sisselogimine: lubatud",
     "loginDisabled": "Sisselogimine: keelatud",
     "providerInfo": "Pakkuja: {info}",
+    "providerSkipped": "Pakkuja: vahele jäetud",
     "opencode": "Installi ja seadista OpenCode'i jaoks kaasas olev @omniroute/opencode-plugin"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Halda kuluüelarveid",
+      "unknownKey": "Ühelgi API klahvil pole nime ega ID \"{scope}\". Iga eelarve kuulub ühele API klahvile.",
+      "ambiguousKey": "Mitmed API klahvid kannavad nime \"{scope}\". Kasutage ühte neist IDs: {ids}",
       "set": {
-        "scope": "Eelarve ulatus (vaikimisi: global)",
-        "period": "Eelarve periood: daily|weekly|monthly (vaikimisi: monthly)"
+        "key": "Piiratava API -klahvi nimi või ID",
+        "period": "Eelarve periood: daily|weekly|monthly (vaikimisi: monthly)",
+        "invalidAmount": "Kehtetu summa: {amount}. Kasutage piirangute eemaldamiseks numbrit, mis on suurem kui 0, või \"kasutuseelarve lähtestamine <key>\".",
+        "limitEnded": "Hoiatus: {period} limiit ${limit} \"{name}\" ei kehti enam. See tuli päevasest limiidist. Uuesti seadistamiseks käivitage: omniroute usage budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Kas eemaldada kõik \"{name}\" eelarvelimiidid? Kaotsi lähevad ka selle hoiatuslävi ja lähtestamisaeg."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Filtreeri logisid API võtme järgi"
     },
     "utilization": {
-      "description": "Kuva API võtme kasutusmõõdikud",
-      "api_key": "Filtreeri API võtme järgi"
+      "description": "Kuva API võtme kasutusmõõdikud"
     },
     "history": {
       "description": "Kuva päringute ajalugu",
@@ -295,7 +322,6 @@
     "confirmRestore": "Kirjutada praegused andmed üle varukoopiaga ajast {ts}?",
     "createDescription": "Loo OmniRoute andmete varukoopia",
     "nameOpt": "Kohandatud varukoopia nimi",
-    "cloudOpt": "Laadi varukoopia pilvesalvestusse",
     "encryptOpt": "Krüpteeri varukoopia AES-256-GCM-iga",
     "keyFileOpt": "Krüpteerimise salafraasi sisaldava faili tee",
     "excludeOpt": "Jäta välja mustrile vastavad failid (korratav)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Krüpteerimise salafraas:",
     "noPassphrase": "Krüpteeritud varukoopia jaoks on vajalik salafraas.",
     "restoreDecryptFailed": "Varukoopiat {name} ei saanud dekrüpteerida (vale parool või kahjustatud fail); midagi ei muudetud.",
-    "cloudFailed": "Hoiatus: pilvesalvestusse üleslaadimine ebaõnnestus. Kohalik varukoopia salvestati.",
-    "cloudUploaded": "Pilve varukoopia üles laaditud: {url}",
+    "cloudRefused": "--cloud ei tööta ja nüüd keeldutakse. Midagi ei tehtud. Ilma selleta hoitakse varukoopiat selles masinas.",
     "auto": {
       "title": "Varundamise ajakava",
       "enableDescription": "Luba ajastatud automaatsed varukoopiad",
@@ -357,6 +382,15 @@
     "noProviders": "Teenusepakkujaid ei ole seadistatud. Lisa üks käsuga: omniroute keys add"
   },
   "update": {
+    "description": "Kontrollige OmniRoute värskendusi või rakendage neid",
+    "title": "OmniRoute värskendus",
+    "current": "Praegune versioon: {version}",
+    "latest": "Viimane versioon: {version}",
+    "currentUnknown": "Praegust versiooni ei õnnestunud määrata",
+    "latestUnknown": "Uusimat versiooni ei saanud kontrollida. Kas npm on saadaval?",
+    "applyHint": "Automaatseks installimiseks käivitage `omniroute update --apply`.",
+    "confirm": "Kas jätkata {latest} värskendamisega?",
+    "backupFailed": "Varukoopia loomine ebaõnnestus. Värskenduse katkestamine.",
     "checking": "Uuenduste kontrollimine...",
     "upToDate": "Juba ajakohane ({version}).",
     "available": "Uuendus saadaval: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Kuvatavate logiridade arv",
     "typeRequired": "Tunneli tüüp on kohustuslik.",
     "noLogs": "Logid puuduvad.",
-    "notAvailable": "Tunneli teave pole saadaval.",
-    "noTunnels": "Aktiivseid tunneleid ei ole.",
+    "approveFirst": "Tailscale vajab esmalt teie kinnitust. Avage {url} ja proovige uuesti.",
+    "notOpened": "Tunnel ei avanenud.",
+    "stillOpen": "Tunnel on endiselt avatud.",
     "infoTitle": "Tunneli teave: {type}",
     "rotated": "Tunneli URL vahetatud: {url}",
     "confirmRotate": "Vaheta tunneli {type} URL? (genereeritakse uus URL)"
@@ -583,8 +618,7 @@
       "description": "Loetle installitud oskused",
       "type": "Filtreeri tüübi alusel (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Näita ainult lubatud oskusi",
-      "disabled": "Näita ainult keelatud oskusi",
-      "api_key": "Filtreeri API võtme alusel"
+      "disabled": "Näita ainult keelatud oskusi"
     },
     "get": {
       "description": "Hangi oskuse üksikasjad ID alusel"
@@ -1027,16 +1061,13 @@
       "provider": "Pakkuja nimi",
       "baseUrl": "Sõlme baas-URL",
       "name": "Sõlme nimi",
-      "weight": "Koormuse jaotuse kaal",
-      "region": "Piirkonna märgend",
+      "type": "Millist API sõlm räägib",
+      "apiType": "OpenAI API, mida sõlm teenindab (vestlus, vastused, manustamine jne)",
       "authHeader": "Kohandatud autentimispäis (võti=väärtus)"
     },
     "update": {
       "baseUrl": "Uus baas-URL",
-      "name": "Uus nimi",
-      "weight": "Uus kaal",
-      "region": "Uus piirkond",
-      "enabled": "Luba või keela (true|false)"
+      "name": "Uus nimi"
     },
     "remove": {
       "yes": "Jäta kinnitus vahele"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Soovita AI-hindamise põhjal ülesande jaoks parim kombo",
       "task": "Ülesande kirjeldus",
-      "maxCost": "Maksimaalne kulu päringu kohta USD-s",
-      "maxLatencyMs": "Maksimaalne latentsus millisekundites",
-      "weights": "JSON-vormingus skoorimiskaalud, nt {\"latency\":0.7,\"cost\":0.3}",
       "top": "Kuvatavate parimate kandidaatide arv (vaikimisi: 5)",
       "explain": "Kuva põhjendus stderr-is",
       "switch": "Aktiveeri parim komboarvestus"
@@ -1292,9 +1320,7 @@
     "filter": "Filtreeri tasemete järgi (error,warn,info) — komadega eraldatud",
     "lines": "Toodavate ridade arv",
     "timeout": "Ühenduse aegumine millisekundites",
-    "baseUrl": "OmniRoute API baas-URL",
     "requestId": "Filtreeri päringu ID järgi",
-    "apiKey": "Filtreeri API võtme järgi",
     "combo": "Filtreeri combo nime järgi",
     "status": "Filtreeri HTTP olekukoodi järgi",
     "durationMin": "Minimaalne päringu kestus millisekundites",

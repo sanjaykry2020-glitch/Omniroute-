@@ -38,7 +38,7 @@ Objektivna usporedba značajki s popularnim open-source AI usmjerivačima.
 
 ## Kada odabrati OmniRoute
 
-- Vi sami domaćin i želite** maksimalnu pokrivenost pružatelja usluga** (541 pružatelj usluga, 78 s besplatnim pristupom)
+- Vi sami domaćin i želite** maksimalnu pokrivenost pružatelja usluga** (548 pružatelj usluga, 78 s besplatnim pristupom)
 - Trebate a** ugrađeni MCP poslužitelj** (LLM alati, memorija, vještine izložene kao alati)
 - Vama treba**A2A protokol** za tijekove rada između agenta
 - želite** skriveni otisak prsta** (JA3/JA4) kako bi se izbjeglo otkrivanje od strane uzvodnog CAPTCHAs

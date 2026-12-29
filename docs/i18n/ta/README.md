@@ -12,11 +12,11 @@
 
 **[Diego Souza](https://github.com/diegosouzapw) உருவாக்கியது**
 
-<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — குறியீட்டாக்கத்தை ஒருபோதும் நிறுத்த வேண்டாம். ஒவ்வொரு AI கருவியும் → 541 வழங்குநர்கள் — 140+ இலவச சலுகையுடன் — ஒரே endpoint வழியாக. Claude Code, Codex, Cursor, Cline, Copilot & Antigravity ஆகியவற்றை தானியங்கி fallback உடன் இலவச Claude / GPT / Gemini-க்கு இணைக்கிறது. RTK + Caveman அடுக்கப்பட்ட சுருக்கம் 15–95% டோக்கன்களை (~89% சராசரி) சேமிக்கிறது — வரம்புகளை ஒருபோதும் எட்ட வேண்டாம். 541 AI வழங்குநர்கள் · 140+ இலவச சலுகையுடன் · 22 routing strategies · தொடங்க $0. அட்டவணையின் ஒவ்வொரு வரியையும் சேர்த்து மாதத்திற்கு ~11.8B இலவச டோக்கன்கள், முடிவடைந்த சலுகைகளும் உட்பட"/>
+<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — குறியீட்டாக்கத்தை ஒருபோதும் நிறுத்த வேண்டாம். ஒவ்வொரு AI கருவியும் → 548 வழங்குநர்கள் — 140+ இலவச சலுகையுடன் — ஒரே endpoint வழியாக. Claude Code, Codex, Cursor, Cline, Copilot & Antigravity ஆகியவற்றை தானியங்கி fallback உடன் இலவச Claude / GPT / Gemini-க்கு இணைக்கிறது. RTK + Caveman அடுக்கப்பட்ட சுருக்கம் 15–95% டோக்கன்களை (~89% சராசரி) சேமிக்கிறது — வரம்புகளை ஒருபோதும் எட்ட வேண்டாம். 548 AI வழங்குநர்கள் · 140+ இலவச சலுகையுடன் · 22 routing strategies · தொடங்க $0. அட்டவணையின் ஒவ்வொரு வரியையும் சேர்த்து மாதத்திற்கு ~11.8B இலவச டோக்கன்கள், முடிவடைந்த சலுகைகளும் உட்பட"/>
 
 <br/>
 
-**மாதத்திற்கு ~11.8B\* இலவச டோக்கன்கள். 541 வழங்குநர்கள், 78 இலவச அணுகலுடன். 311 தனித்துவமான இலவச மாதிரிகள்.**
+**மாதத்திற்கு ~11.8B\* இலவச டோக்கன்கள். 548 வழங்குநர்கள், 78 இலவச அணுகலுடன். 311 தனித்துவமான இலவச மாதிரிகள்.**
 
 OmniRoute, பல டஜன் AI வழங்குநர்களின் இலவச அடுக்குகளை ஒரே `/v1` API-க்குப் பின்னால் வழங்குகிறது; அதனுடன் உங்கள் கட்டண விசைகள் மற்றும் தனிப்பயன் OpenAI-compatible அல்லது Anthropic endpoint-களையும் இணைக்கலாம். ஒவ்வொரு கோரிக்கைக்கும் ஒரு route-ஐத் தேர்ந்தெடுத்து, ஒரு வழங்குநர் தனது வரம்பை எட்டும்போது அடுத்த வழங்குநருக்குச் செல்கிறது. ஒவ்வொரு quota-வையும் கண்காணிப்பதால், எவ்வளவு மீதமுள்ளது என்பதை நீங்கள் அறிந்துகொள்ளலாம்; prompt compression ஒவ்வொரு quota-வும் நீண்ட நேரம் நீடிக்கச் செய்கிறது. இவை அனைத்தும் இலவசமும் open source-உம் ஆகும்.
 
@@ -213,7 +213,7 @@ curl http://localhost:20128/v1/chat/completions \
 
 # வாக்குறுதி
 
-<img src="../../diagrams/promise-pillars.svg" width="100%" alt="வாக்குறுதி — ஒரே endpoint மற்றும் 541 வழங்குநர்கள். மற்றொரு ஆரோக்கியமான இலக்கு கிடைக்கும் வரை தானியங்கி fallback வழிமாற்றத்தைத் தொடரச் செய்கிறது. ஆறு தூண்கள்: 541 வழங்குநர்களில் resilient fallback · தகுதியான பணிச்சுமைகளில் 95% வரை token சேமிப்பு · தொடங்க $0; இலவச சலுகையுடன் 140+ வழங்குநர்கள் மற்றும் மீண்டும் கிடைக்கும்/keyless இலவசமாக எப்போதும் வழங்கப்படும் 59 வழங்குநர்கள் · ஒரே config மூலம் 39 CLI/agent ஒருங்கிணைப்புகள் · /v1-ல் OpenAI, Claude, Gemini மற்றும் Responses API compatibility · circuit breakers, TLS stealth, MCP 129 tools, A2A, memory, guardrails, evals மற்றும் 9,500+ கண்காணிக்கப்படும் test files முழுவதும் 65,000+ static test declarations உள்ளிட்ட production controls."/>
+<img src="../../diagrams/promise-pillars.svg" width="100%" alt="வாக்குறுதி — ஒரே endpoint மற்றும் 548 வழங்குநர்கள். மற்றொரு ஆரோக்கியமான இலக்கு கிடைக்கும் வரை தானியங்கி fallback வழிமாற்றத்தைத் தொடரச் செய்கிறது. ஆறு தூண்கள்: 548 வழங்குநர்களில் resilient fallback · தகுதியான பணிச்சுமைகளில் 95% வரை token சேமிப்பு · தொடங்க $0; இலவச சலுகையுடன் 140+ வழங்குநர்கள் மற்றும் மீண்டும் கிடைக்கும்/keyless இலவசமாக எப்போதும் வழங்கப்படும் 59 வழங்குநர்கள் · ஒரே config மூலம் 39 CLI/agent ஒருங்கிணைப்புகள் · /v1-ல் OpenAI, Claude, Gemini மற்றும் Responses API compatibility · circuit breakers, TLS stealth, MCP 129 tools, A2A, memory, guardrails, evals மற்றும் 9,500+ கண்காணிக்கப்படும் test files முழுவதும் 65,000+ static test declarations உள்ளிட்ட production controls."/>
 
 <br/>
 <br/>
@@ -366,7 +366,7 @@ Banned, expired மற்றும் credits இல்லாத connection-க�
 
 ## OmniRoute-ஐ வேறுபடுத்துவது என்ன
 
-<img src="../../diagrams/comparison-table.svg" width="100%" alt="OmniRoute-ஐ வேறுபடுத்துவது என்ன — 13 திறன்களில் 9router, OpenRouter, CLIProxyAPI மற்றும் LiteLLM-உடனான தேதியிட்ட அம்சச் snapshot. OmniRoute: 541 வழங்குநர்கள், இலவச சலுகை வழங்கும் 140+ வழங்குநர்கள், 22 வழிமுறைத் திட்டங்கள், 13-engine token compression, 129 கருவிகளுடன் உள்ளமைந்த MCP server, A2A agent protocol, நிலையான memory, guardrails, cloud agents, TLS fingerprint stealth, Desktop/Termux/PWA மற்றும் 67 i18n UI locales. OmniRoute MIT உரிமம் பெற்றது, மேலும் self-host செய்யலாம். போட்டியாளர்களின் திறன்களும் எண்ணிக்கைகளும் மாறக்கூடும்; இணைக்கப்பட்ட methodology-ஐப் பார்க்கவும்."/>
+<img src="../../diagrams/comparison-table.svg" width="100%" alt="OmniRoute-ஐ வேறுபடுத்துவது என்ன — 13 திறன்களில் 9router, OpenRouter, CLIProxyAPI மற்றும் LiteLLM-உடனான தேதியிட்ட அம்சச் snapshot. OmniRoute: 548 வழங்குநர்கள், இலவச சலுகை வழங்கும் 140+ வழங்குநர்கள், 22 வழிமுறைத் திட்டங்கள், 13-engine token compression, 129 கருவிகளுடன் உள்ளமைந்த MCP server, A2A agent protocol, நிலையான memory, guardrails, cloud agents, TLS fingerprint stealth, Desktop/Termux/PWA மற்றும் 67 i18n UI locales. OmniRoute MIT உரிமம் பெற்றது, மேலும் self-host செய்யலாம். போட்டியாளர்களின் திறன்களும் எண்ணிக்கைகளும் மாறக்கூடும்; இணைக்கப்பட்ட methodology-ஐப் பார்க்கவும்."/>
 
 <sub>📊 9router, OpenRouter, CLIProxyAPI &amp; LiteLLM உடனான முழு வழிமுறை மற்றும் ஒவ்வொரு அம்சத்தின் விவரங்கள் → [`docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md)</sub>
 
@@ -728,11 +728,11 @@ deyin.ai மற்றும் Zoo Code ஆகியவை பட்டியல
 
 <a id="ai-providers"></a>
 
-## 541 AI வழங்குநர்கள், இலவச அணுகலுடன் 78
+## 548 AI வழங்குநர்கள், இலவச அணுகலுடன் 78
 
 ஒவ்வொரு எண்ணும் வெவ்வேறு ஒன்றைக் கணக்கிடுகிறது. அவற்றில் எதுவும் மற்றொன்றுடன் சேர்க்கப்படவில்லை.
 
-<img src="../../diagrams/provider-numbers.svg" width="100%" alt="ஒவ்வொரு எண்ணும் எதைக் கணக்கிடுகிறது. 541 பதிவுசெய்யப்பட்ட வழங்குநர்கள். 140+ பேர் இலவச சலுகையுடன் குறிக்கப்பட்டுள்ளனர். இலவச அணுகலுடன் 78 பேர்: API key உடன் 75, key இல்லாமல் 1, ஒரு tool account மூலம் 2, web chat மூலம் 0. இலவச அணுகலுடன் 369 catalog rows, 311 தனித்துவமான இலவச models, தொடர்ச்சியான அல்லது keyless வழங்குநர்கள் 40, வெளியிடப்பட்ட quota கொண்ட pools 34. ஒவ்வொரு catalog row-ஐயும் சேர்த்துக் கணக்கிடும்போது மாதத்திற்கு ~11.8B இலவச tokens, முடிவடைந்த offers உட்பட; ஒவ்வொரு shared quota-வையும் ஒருமுறை மட்டுமே கணக்கிடும்போது மாதத்திற்கு ~135M."/>
+<img src="../../diagrams/provider-numbers.svg" width="100%" alt="ஒவ்வொரு எண்ணும் எதைக் கணக்கிடுகிறது. 548 பதிவுசெய்யப்பட்ட வழங்குநர்கள். 140+ பேர் இலவச சலுகையுடன் குறிக்கப்பட்டுள்ளனர். இலவச அணுகலுடன் 78 பேர்: API key உடன் 75, key இல்லாமல் 1, ஒரு tool account மூலம் 2, web chat மூலம் 0. இலவச அணுகலுடன் 369 catalog rows, 311 தனித்துவமான இலவச models, தொடர்ச்சியான அல்லது keyless வழங்குநர்கள் 40, வெளியிடப்பட்ட quota கொண்ட pools 34. ஒவ்வொரு catalog row-ஐயும் சேர்த்துக் கணக்கிடும்போது மாதத்திற்கு ~11.8B இலவச tokens, முடிவடைந்த offers உட்பட; ஒவ்வொரு shared quota-வையும் ஒருமுறை மட்டுமே கணக்கிடும்போது மாதத்திற்கு ~135M."/>
 
 <sub>Chat catalog: 255 வழங்குநர்களின் static model lists, 3,335 provider/model pairs, 1,614 தனித்துவமான raw model IDs.</sub>
 
@@ -769,7 +769,7 @@ deyin.ai மற்றும் Zoo Code ஆகியவை பட்டியல
   </tr>
 </table>
 
-<sub>பதிவுசெய்யப்பட்ட 541 வழங்குநர்களில் 18 பேர் காட்டப்பட்டுள்ளனர். அனைவரையும் [Provider Reference](docs/reference/PROVIDER_REFERENCE.md)-ல் காண்க.</sub>
+<sub>பதிவுசெய்யப்பட்ட 548 வழங்குநர்களில் 18 பேர் காட்டப்பட்டுள்ளனர். அனைவரையும் [Provider Reference](docs/reference/PROVIDER_REFERENCE.md)-ல் காண்க.</sub>
 
 </div>
 
@@ -868,9 +868,9 @@ deyin.ai மற்றும் Zoo Code ஆகியவை பட்டியல
 | கடந்த 30 நாட்களின் npm பதிவிறக்கங்கள்          |   249,000+ | `omniroute`, சேகரிப்பு தேதிக்கு முந்தைய 30 நாட்கள்                                                                |
 | இரு படங்களின் Docker pull-கள்               | 2,688,000+ | `diegosouzapw/omniroute` மற்றும் `cheaperinference/omniroute`, பிப்ரவரி 2026 முதல்                               |
 | அனைத்து GitHub வெளியீட்டு சொத்து பதிவிறக்கங்கள் |   775,000+ | நிறுவிகள் மற்றும் புதுப்பிப்பு மேனிஃபெஸ்ட்கள், மூலக் காப்பகங்கள், SBOM-கள் மற்றும் விருப்பத் தொகுப்புகள்                        |
-| Discord உறுப்பினர்கள்                       |      2,578 | திட்டத்தின் Discord சேவையகத்தின் உறுப்பினர்கள்                                                                       |
-| Telegram உறுப்பினர்கள்                      |      2,414 | திட்டத்தின் Telegram குழுவின் உறுப்பினர்கள்                                                                         |
-| WhatsApp பின்தொடர்பவர்கள்                    |        379 | திட்டத்தின் WhatsApp சேனலைப் பின்தொடர்பவர்கள்                                                                        |
+| Discord உறுப்பினர்கள்                       |      2,579 | திட்டத்தின் Discord சேவையகத்தின் உறுப்பினர்கள்                                                                       |
+| Telegram உறுப்பினர்கள்                      |      2,415 | திட்டத்தின் Telegram குழுவின் உறுப்பினர்கள்                                                                         |
+| WhatsApp பின்தொடர்பவர்கள்                    |        384 | திட்டத்தின் WhatsApp சேனலைப் பின்தொடர்பவர்கள்                                                                        |
 | முதல் வெளியீட்டிலிருந்து npm பதிவிறக்கங்கள்     | 1,450,000+ | `omniroute`, 14 பிப்ரவரி – 15 நவம்பர் 2026                                                                      |
 | வரலாற்றுப் படத்தின் Docker pull-கள்           |  2,167,893 | `diegosouzapw/omniroute`, பிப்ரவரி – 29 நவம்பர் 2026                                                            |
 | நிறுவனப் படத்தின் Docker pull-கள்            |      7,906 | `cheaperinference/omniroute`, அதிகாரப்பூர்வப் படம், 16 – 29 நவம்பர் 2026                                           |
@@ -1425,12 +1425,12 @@ Linux/systemd Quadlet அமைப்பு.
 
 | <img width="2000" height="0" alt=""> தளம் |  வீடியோக்கள் | அறியப்பட்ட பார்வைகள் |
 | ---------------------------------------- | --------: | ---------------: |
-| YouTube                                  |     2,547 |       17,527,377 |
-| Instagram                                |       680 |       18,210,203 |
-| TikTok                                   |       838 |       13,668,846 |
-| **மொத்தம்**                                | **4,065** |   **49,406,426** |
+| YouTube                                  |     2,622 |       17,527,377 |
+| Instagram                                |       691 |       18,210,203 |
+| TikTok                                   |       866 |       13,668,846 |
+| **மொத்தம்**                                | **4,179** |   **49,406,426** |
 
-2026-12-23 நிலவரப் பதிவு: **4,065 தனித்துவமான வீடியோக்கள்** (YouTube 2,547 · TikTok 838 · Instagram 680), **49,406,426 அறியப்பட்ட பார்வைகள்**, **2,505 சேனல்கள் மற்றும் சுயவிவரங்கள்**. நகல்கள் canonical URL அடிப்படையில் ஒன்றிணைக்கப்பட்டு, அதிகபட்ச எண்ணிக்கை வைத்துக்கொள்ளப்படுகிறது; இதுவரை பார்வை எண்ணிக்கை இல்லாத வீடியோக்கள் கணக்கில் சேர்க்கப்படவில்லை. சேகரிப்பு நேரங்கள் தளத்திற்கு ஏற்ப மாறுபடும்.
+2026-12-23 நிலவரப் பதிவு: **4,179 தனித்துவமான வீடியோக்கள்** (YouTube 2,622 · TikTok 866 · Instagram 691), **49,406,426 அறியப்பட்ட பார்வைகள்**, **2,588 சேனல்கள் மற்றும் சுயவிவரங்கள்**. நகல்கள் canonical URL அடிப்படையில் ஒன்றிணைக்கப்பட்டு, அதிகபட்ச எண்ணிக்கை வைத்துக்கொள்ளப்படுகிறது; இதுவரை பார்வை எண்ணிக்கை இல்லாத வீடியோக்கள் கணக்கில் சேர்க்கப்படவில்லை. சேகரிப்பு நேரங்கள் தளத்திற்கு ஏற்ப மாறுபடும்.
 
 ### நீங்கள் ஒரு வீடியோவை உருவாக்கியிருந்தால்
 
@@ -1481,7 +1481,7 @@ Linux/systemd Quadlet அமைப்பு.
   <tr><td nowrap><b>இயக்க நேரம்</b></td><td>Node.js <code>&gt;=22.22.2 &lt;23 || &gt;=24.0.0 &lt;27</code> (22.x ஆனது 22.22.2 முதல், 24.x ஆனது 26.x வரை). சில உருவாக்க ஸ்கிரிப்ட்களை இயக்கவும், சிறந்த முயற்சியிலான இணக்கத்தன்மைப் பாதைக்காகவும் மட்டும் Bun 1.4.5 pin செய்யப்பட்டுள்ளது; இது ஆதரிக்கப்படும் இயக்க நேரம் அல்ல</td></tr>
   <tr><td nowrap><b>மொழி</b></td><td>பயன்பாடு மற்றும் ஸ்ட்ரீமிங் என்ஜினுக்கான TypeScript 6 (<code>src/</code> மற்றும் <code>open-sse/</code>); <code>omniroute</code> CLI ஆனது <code>bin/</code> இல் உள்ள ES-module JavaScript</td></tr>
   <tr><td nowrap><b>கட்டமைப்பு</b></td><td>Next.js 16 + React 19 + Tailwind CSS 4, vendored Keak CI UI Kit (<code>packages/ui-kit</code>) உடன்</td></tr>
-  <tr><td nowrap><b>Database</b></td><td>better-sqlite3 மூலம் WAL journaling கொண்ட SQLite, driver fallback chain உடன் — <code>src/lib/db/</code>-ல் 213 modules, 281 migrations</td></tr>
+  <tr><td nowrap><b>Database</b></td><td>better-sqlite3 மூலம் WAL journaling கொண்ட SQLite, driver fallback chain உடன் — <code>src/lib/db/</code>-ல் 216 modules, 283 migrations</td></tr>
   <tr><td nowrap><b>நினைவகம்</b></td><td>SQLite FTS5 முழு உரைத் தேடல் + typed decay கொண்ட int8-quantized vector embeddings; விருப்பத்தேர்வாக Qdrant</td></tr>
   <tr><td nowrap><b>ஸ்கீமாக்கள்</b></td><td>Zod 4 — API ஒப்பந்தங்கள் மற்றும் MCP tool உள்ளீடு/வெளியீட்டு சரிபார்ப்பு</td></tr>
   <tr><td nowrap><b>நெறிமுறைகள்</b></td><td>MCP (stdio / SSE / Streamable HTTP, 129 tools) + A2A v0.3 (JSON-RPC 2.0 + SSE), A2A v1.0 client compatibility உடன்</td></tr>

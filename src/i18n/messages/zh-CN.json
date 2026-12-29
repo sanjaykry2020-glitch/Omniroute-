@@ -369,6 +369,8 @@
     "skipToContent": "跳至内容",
     "maintenanceServerIssues": "服务器当前存在异常，部分功能可能暂时不可用。",
     "maintenanceServerUnreachable": "服务器暂时无法连接，正在重新连接...",
+    "sessionEnded": "您的会话已结束。复制您未保存的所有内容，然后重新登录。",
+    "signInAgain": "重新登录",
     "accept": "接受",
     "accountId": "账户 ID",
     "alias": "别名",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "严格",
     "queryPlaceholder": "输入搜索词...",
     "providerAuto": "自动（最低成本）",
+    "comboOption": "组合： {name}",
     "searchTypeWeb": "网页",
     "searchTypeNews": "新闻",
     "optionAny": "任意",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — 自托管的编码智能体集群；一个认证配置即可将全部指向 OmniRoute",
       "whycodes": "WhyCodes 自主 CLI 智能体,使用兼容 OpenAI 的 Base URL",
       "mistral-vibe": "Mistral Vibe CLI 和 vibe-acp 编码智能体 — 通过 ~/.vibe/config.toml 使用自定义提供者",
-      "zed": "Zed 代码编辑器 — 通过 OpenAI 兼容提供者使用内置智能体"
+      "zed": "Zed 代码编辑器 — 通过 OpenAI 兼容提供者使用内置智能体",
+      "atomcode": "AtomCode终端编码代理与config.toml中兼容 OpenAI 的提供程序"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro 需要 Amazon 账户。"
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "安装",
+            "desc": "npm 安装-g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "基地URL"
+          },
+          "3": {
+            "title": "API密钥"
+          },
+          "4": {
+            "title": "选择型号"
+          },
+          "5": {
+            "title": "添加提供者",
+            "desc": "将下面的块附加到config.toml。如果文件已有一个全路由帐户，请编辑该条目： TOML不允许同一个表出现两次。"
+          },
+          "6": {
+            "title": "使其成为默认模型"
+          }
+        },
+        "notes": {
+          "0": "AtomCode读取~/。atomcode/config.toml或$ATOMCODE_HOME/config.toml当设置该变量时。对于另一个模型，再添加一个 [models.* ] 表具有相同的帐户。 AtomCode假设上下文窗口有 128000 个令牌；当您的模型表不同时，在模型表中设置 context_window 。"
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "全局模型搜索（自定义组合）",
     "builderGlobalSearchPlaceholder": "在所有提供者中搜索模型（例如 opus、sonnet、deepseek、kimi、qwen）...",
     "builderGlobalAddAll": "添加全部",
+    "builderGlobalAddSelected": "添加选定的 ({count})",
+    "builderGlobalClearSelection": "清除选择",
+    "builderGlobalHiddenSelections": "{count}在这些结果之外选择了",
+    "builderGlobalSelectModel": "从{provider}中选择{model}",
     "builderGlobalShortcuts": "快捷键：",
     "builderGlobalNoResults": "未找到\"{query}\"的模型。",
     "builderGlobalProviderLabel": "提供者：",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok 网页 Cookie",
     "herokuBaseUrlHint": "Heroku 部署的 Base URL。",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "保留 Firecrawl 云的默认值，或输入自托管 Firecrawl 服务器的URL 。 Web 搜索拒绝本地和私人地址，除非服务器设置允许。",
     "hideEmail": "隐藏邮箱",
     "imageProviders": "图像 Provider",
     "videoProviders": "视频生成",
     "embeddingRerankProviders": "嵌入与重排序",
     "imagesShortLabel": "图像",
     "llmProviders": "LLM 提供者",
-    "localProviderApiKeyOptionalHint": "本地提供者的 API 密钥通常是可选的。",
-    "localProviderBaseUrlHint": "输入本地提供者的 Base URL。",
+    "localServerApiKeyOptionalHint": "选修的。如果您的{provider}服务器不需要API密钥，请保留空白。",
+    "localServerBaseUrlHint": "{provider}服务器的URL 。默认值： {baseUrl}",
     "localProviders": "本地 Provider",
     "maxConcurrentWholeNumberError": "最大并发必须是整数",
     "m365TierLabel": "Copilot 层级",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "将此提供者固定到特定的路由层级，而不是让 OmniRoute 根据模型定价进行推断。",
     "museSparkWebCookieHint": "从 Muse Spark Web 会话复制 Cookie。",
     "museSparkWebCookiePlaceholder": "Muse Spark 网页 Cookie",
+    "nativeJsonSchemaDescription": "转发response_format json_schema不变，而不是将其降级为json_object。",
+    "nativeJsonSchemaLabel": "原生JSON模式支持",
     "oauth": "OAuth",
     "openCliTools": "打开 CLI Tools",
     "openSettings": "打开设置",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "自动检测后台任务（标题、摘要）并路由到更便宜的模型",
     "enableDegradation": "启用后台任务降级",
     "enableDegradationHint": "启用后，标题生成和摘要等后台任务会自动路由到更便宜的模型",
+    "taskRoutingTitle": "任务感知路由",
+    "taskRoutingDesc": "将每个请求路由到您为其任务类型选择的模型",
+    "taskRoutingEnable": "启用任务感知路由",
+    "taskRoutingEnableHint": "打开时，客户端请求的模型将被为请求的任务类型设置的模型替换。默认关闭。",
+    "taskRoutingAnchorTitle": "每个对话一个模型",
+    "taskRoutingAnchorHint": "从对话的第一个提示中决定，并在每个回合中保持该模型，以便提示缓存保持温暖。推荐用于 Claude Code 和Codex等编码代理。",
+    "taskRoutingModelsTitle": "每个任务类型的模型",
+    "taskRoutingModelsHint": "将任务类型留空以保留客户要求的模型。",
+    "taskRoutingKeepRequested": "保留所要求的型号",
+    "taskRoutingRestoreDefaults": "恢复默认设置",
+    "taskRoutingTaskCoding": "编码",
+    "taskRoutingTaskAnalysis": "分析",
+    "taskRoutingTaskSummarization": "摘要",
+    "taskRoutingTaskBackground": "后台任务",
+    "taskRoutingTaskVision": "图片",
+    "taskRoutingTaskCreative": "创意写作",
+    "taskRoutingTaskChat": "一般聊天",
+    "taskRoutingComplexityTitle": "将复杂的提示发送到更强大的模型",
+    "taskRoutingComplexityHint": "对提示进行评分，范围为 0 到 100（每个对话打开一个模型时的第一个提示）。等于或高于阈值的代理请求将进入以下模型；没有工具、后台任务和图像的请求永远无法实现。",
+    "taskRoutingComplexityModel": "更强的模型",
+    "taskRoutingComplexityThreshold": "临界点",
+    "taskRoutingComplexityModelRequired": "选择更强大的型号来打开此功能。",
+    "taskRoutingStats": "检查{detected}请求，路由{routed}",
+    "taskRoutingLoadFailed": "无法加载任务感知路由设置。",
+    "taskRoutingSaveFailed": "无法保存更改。再试一次。",
     "tasksDetected": "检测到的任务",
     "degradationMap": "模型降级映射",
     "premiumModel": "高级模型",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "未配置精确匹配别名。",
     "wildcardRulesTitle": "通配符规则",
     "noWildcardAliasesConfigured": "未配置通配符别名。",
+    "dbAliasesTitle": "DB别名",
+    "dbAliasesDesc": "别名存储在数据库命名空间中。即使此处没有设置行显示它们，它们也会参与路由。",
+    "noDbAliasesConfigured": "未存储DB别名。",
+    "dbAliasOrphaned": "成为孤儿",
+    "dbAliasOrphanedTitle": "目标的提供程序不再存在—匹配请求失败，返回 401。",
     "overview": "概览",
     "unknownError": "未知错误",
     "pricingSourceLiteLLM": "LiteLLM 定价来源",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "当每周窗口剩余时间少于此百分比时，跳过 5 小时重置。",
     "bankedResetAutoApplyExpiringHoursLabel": "即将到期的信用窗口（小时）",
     "bankedResetAutoApplyExpiringHoursHint": "即使没有限制墙，在这么多小时内到期的信用也可以被兑换。",
+    "bankedResetAutoApplyExpiringMinutesLabel": "即将到期的信用窗口（分钟）",
+    "bankedResetAutoApplyExpiringMinutesHint": "在上述小时数中添加额外的分钟数：如果时间为 0 小时，时间为 10 分钟，则积分在 10 分钟或更短的时间内到期即可。将分钟设置回 0 以继续使用整个小时。",
     "bankedResetAutoApplyExpiringUsedLabel": "即将到期的信用最低使用量 (%)",
     "bankedResetAutoApplyExpiringUsedHint": "对于即将到期的积分，该帐户必须至少使用其最繁忙窗口的这个百分比。",
     "bankedResetAutoApplyPoolTitle": "水池",
@@ -10580,6 +10650,7 @@
         "usa": "美国",
         "gdpr": "GDPR（欧盟）",
         "popia": "POPIA（南非）",
+        "russian": "俄语",
         "full": "全部"
       },
       "builtinTypes": "内置类型",
@@ -10606,7 +10677,12 @@
         "za_id": "南非身份证号码",
         "za_phone": "南非电话号码",
         "za_vat": "南非增值税号",
-        "za_tax_ref": "南非税务参考号"
+        "za_tax_ref": "南非税务参考号",
+        "phone_ru": "俄罗斯电话号码",
+        "passport_ru": "俄罗斯内部护照",
+        "snils_ru": "俄罗斯SNILS号码",
+        "inn_ru": "俄罗斯INN税IDs",
+        "vin": "车辆识别号 (VIN)"
       },
       "customPatterns": "自定义模式",
       "customPatternsDesc": "匹配项会被替换为 [CUSTOM_REDACTED]。最多 {max} 个模式。存在灾难性回溯风险的模式会被拒绝。",
@@ -10617,6 +10693,7 @@
       "sampleText": "用于测试模式的示例文本",
       "test": "测试",
       "testMatches": "{count} 个匹配",
+      "notMaskedInStream": "在流式回复中，该示例的一部分将在模式匹配之前消失。",
       "testFailed": "模式被拒绝：{message}",
       "add": "添加模式",
       "saved": "已保存",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "或者通过 SSH 转发仪表板端口，然后通过隧道重新加载 OmniRoute：",
     "googleLoopbackTunnelNote": "将 {userPlaceholder} 替换为您的 SSH 用户名，保持终端打开，然后从那里打开 {localUrl} 重新连接。",
     "googleLoopbackHeadlessAlt": "对于完全没有本地回调的纯无头使用，<a>配置您自己的 Google OAuth 凭据</a>加上一个公共基础 URL。",
+    "googlePublicCallbackNotice": "Google将重定向回{redirectUri}，由OmniRoute提供服务。如果浏览器没有自动返回此对话框，请从地址栏中复制回调URL并将其粘贴到下面。",
     "remoteAccessInfo": "远程访问：由于您是远程访问 OmniRoute，授权后您会看到一个错误页面（localhost 未找到）。这是正常的 — 只需从浏览器地址栏复制完整 URL 并粘贴到下方。",
     "loopbackMismatchTitle": "登录无法从此地址完成",
     "loopbackMismatchWhatHappened": "发生了什么",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "端到端",
     "throughputRate": "{value} 个令牌/秒",
     "throughputMeasuredExplanation": "Post-first-token 使用第一个和最后一个提供者读取携带输出之间的时间并排除第一个令牌。端到端使用所有输出令牌和完整请求持续时间。缓冲传送可能会使测量的速率升高。",
-    "throughputExplanation": "两种速率均使用输出令牌数和推理令牌数中的较大值。首个令牌后速率会排除有效的 TTFT；否则使用完整时长。端到端速率始终使用完整时长。缓冲响应可能具有较高的突发传输速率，但这并不意味着模型生成速度更快。"
+    "throughputExplanation": "两种速率均使用输出令牌数和推理令牌数中的较大值。首个令牌后速率会排除有效的 TTFT；否则使用完整时长。端到端速率始终使用完整时长。缓冲响应可能具有较高的突发传输速率，但这并不意味着模型生成速度更快。",
+    "hiddenRows": "{count}的",
+    "hideInternal": "隐藏内部",
+    "hideInternalTooltip": "隐藏内部请求（模型同步、连接测试、模型测试、组合测试）",
+    "hideEmbeddings": "隐藏嵌入",
+    "hideEmbeddingsTooltip": "隐藏嵌入请求 (/v1/embeddings)",
+    "hideCategories": "类别",
+    "hideCategoriesTitle": "隐藏请求类别",
+    "hideCategoriesShowAll": "显示全部",
+    "hideCategoriesResetDefaults": "重置默认值",
+    "categoryEmbeddings": "嵌入",
+    "categoryRerank": "重新排序",
+    "categorySearch": "搜索",
+    "categoryImages": "图片",
+    "categoryVideos": "视频",
+    "categoryMusic": "音乐",
+    "categoryChat": "聊天",
+    "categoryResponses": "回应",
+    "categoryMessages": "留言",
+    "categoryCompletions": "竣工数量",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "全部",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "证书不受信任",
     "investigatingNotice": "该代理正在接受调查。主机和 API 接口仍在确认中。一旦上游 API 文档完成，设置将可用。",
     "modelMappingsLabel": "模型映射",
+    "captureOnlyNotice": "仅捕获： AgentBridge在 Traffic Inspector 中记录此代理对上述主机的请求，并原封不动地转发它们。模型映射不适用。",
     "sourceModel": "源模型（代理原生）",
     "targetModel": "目标模型 (OmniRoute)",
     "noMappings": "未配置模型映射。运行设置向导以自动检测模型。",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "反重力CLI: Go crypto/tls HTTP/1.1运输",
         "description": "通过可选的 Go HTTP/1.1 sidecar 路由 Antigravity CLI出站请求。 Sidecar 必须在启动时可用。当 sidecar 不可用或重试安全时，使用标准获取。默认关闭。"
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "标记缓存热请求",
+        "description": "将请求类型cache_warm存储在请求的调用日志中，该请求将其输出上限限制为1个令牌（max_tokens、max_completion_tokens或max_output_tokens），并命名客户端会话（提示缓存热重播的形状），以便可以将热流量与用户轮次区分开来。仅日志标记：路由、配额和使用计数器未更改。默认关闭：这些行像以前一样保留空请求类型。"
       }
     },
     "envOnlyHint": "从部署环境中读取。仪表板无法更改它。"
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "列表从服务器重新拉取的频率。",
     "autoRefresh": "自动刷新",
     "loading": "正在加载对话…",
+    "noConversations": "还没有多回合对话。",
+    "generating": "生成…",
+    "turnsCount": "{count, plural, one {#转} other {#转}}",
     "colConversation": "对话",
     "colTurns": "轮次",
     "colContinuation": "续接",
@@ -17973,7 +18079,24 @@
     "btnDisable": "禁用",
     "btnEnable": "启用",
     "btnEdit": "编辑",
-    "btnDelete": "删除"
+    "btnDelete": "删除",
+    "fieldName": "姓名",
+    "fieldNamePlaceholder": "生产仓库",
+    "fieldType": "目的地类型",
+    "keepStoredValue": "留空以保留储值",
+    "fieldBatchSize": "批量大小",
+    "fieldBatchSizeHint": "每个游标批次的行数",
+    "fieldMaxRows": "每次运行的最大行数",
+    "fieldMaxRowsHint": "单次每小时运行上限",
+    "fieldIncludeBodies": "导出提示和响应",
+    "fieldIncludeBodiesNotice": "发送日志详细信息窗格中显示的请求和响应负载，包括每个调用的客户端和提供者视图。凭证字段已被编辑。粘贴到提示中的键则不是。除非在记录呼叫时启用PII屏蔽（PII_RESPONSE_SANITIZATION，默认情况下关闭），否则提示和回复中的个人数据不会被屏蔽。使用无日志API密钥进行的调用不存储有效负载，因此它们不携带任何有效负载。",
+    "fieldMaxBodyBytes": "每个字段的最大有效负载字节数",
+    "fieldMaxBodyBytesHint": "较长的有效负载会被截断，而不是丢弃",
+    "fieldEnabled": "启用—包含在每小时导出中",
+    "saveChanges": "保存更改",
+    "createDestination": "创建目的地",
+    "editDialogTitle": "编辑导出目的地",
+    "addDialogTitle": "添加导出目的地"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI 账号",

@@ -12,11 +12,11 @@
 
 **በ [Diego Souza](https://github.com/diegosouzapw) የተፈጠረ**
 
-<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — ኮድ መጻፍን በፍጹም አታቁም። እያንዳንዱ የAI መሣሪያ → 541 አቅራቢዎች — 140+ ነፃ አማራጭ ያላቸው — በአንድ endpoint። Claude Code፣ Codex፣ Cursor፣ Cline፣ Copilot እና Antigravity ወደ FREE Claude / GPT / Gemini በራስ-ሰር fallback። RTK + Caveman የተደራረበ መጭመቂያ 15–95% ቶከኖችን (~89% በአማካይ) ይቆጥባል — ገደቦችን በፍጹም አትመታም። 541 የAI አቅራቢዎች · 140+ ነፃ አማራጭ ያላቸው · 22 የማዞሪያ ስልቶች · ለመጀመር $0። በካታሎግ ረድፍ ሁሉ በመደመር በወር ~11.8B ነፃ ቶከኖች፣ ያበቁ አማራጮችንም ጨምሮ"/>
+<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — ኮድ መጻፍን በፍጹም አታቁም። እያንዳንዱ የAI መሣሪያ → 548 አቅራቢዎች — 140+ ነፃ አማራጭ ያላቸው — በአንድ endpoint። Claude Code፣ Codex፣ Cursor፣ Cline፣ Copilot እና Antigravity ወደ FREE Claude / GPT / Gemini በራስ-ሰር fallback። RTK + Caveman የተደራረበ መጭመቂያ 15–95% ቶከኖችን (~89% በአማካይ) ይቆጥባል — ገደቦችን በፍጹም አትመታም። 548 የAI አቅራቢዎች · 140+ ነፃ አማራጭ ያላቸው · 22 የማዞሪያ ስልቶች · ለመጀመር $0። በካታሎግ ረድፍ ሁሉ በመደመር በወር ~11.8B ነፃ ቶከኖች፣ ያበቁ አማራጮችንም ጨምሮ"/>
 
 <br/>
 
-**በወር ~11.8B\* ነፃ ቶከኖች። 541 አቅራቢዎች፣ 78 ነፃ መዳረሻ ያላቸው። 311 የተለያዩ ነፃ ሞዴሎች።**
+**በወር ~11.8B\* ነፃ ቶከኖች። 548 አቅራቢዎች፣ 78 ነፃ መዳረሻ ያላቸው። 311 የተለያዩ ነፃ ሞዴሎች።**
 
 OmniRoute የበርካታ የAI አቅራቢዎችን ነፃ ደረጃዎች ከክፍያ ቁልፎችዎ እና ከማንኛውም ብጁ OpenAI-compatible ወይም Anthropic endpoint ጋር በአንድ `/v1` API ጀርባ ያቀርባል። ለእያንዳንዱ ጥያቄ መንገድ ይመርጣል፤ አንድ አቅራቢ ገደቡን ሲደርስም ወደ ቀጣዩ ይሻገራል። እያንዳንዱን ኮታ ይከታተላል፣ ስለዚህ ምን ያህል እንደቀረ ያውቃሉ፤ የprompt መጭመቂያም እያንዳንዱ ኮታ ረዘም እንዲቆይ ያደርጋል። ይህ ሁሉ ነፃ እና ክፍት ምንጭ ነው።
 
@@ -213,7 +213,7 @@ curl http://localhost:20128/v1/chat/completions \
 
 # ተስፋው
 
-<img src="../../diagrams/promise-pillars.svg" width="100%" alt="ተስፋው — አንድ ኤንድፖይንት እና 541 አቅራቢዎች። ሌላ ጤናማ መዳረሻ እስካለ ድረስ ራስ-ሰር መተካት መላኪያውን ያስቀጥላል። ስድስት ምሰሶዎች፦ በ541 አቅራቢዎች መካከል የሚደረግ ጠንካራ መተካት · ብቁ በሆኑ የስራ ጫናዎች ላይ እስከ 95% የቶከን ቁጠባ · በነፃ አማራጭ ከ140+ አቅራቢዎች ጋር ለመጀመር $0 እና 59 ተደጋጋሚ/ከቁልፍ ነፃ ለዘላለም ነፃ አቅራቢዎች · በአንድ ቅንብር በኩል 39 CLI/agent ውህደቶች · በ /v1 ላይ ከOpenAI፣ Claude፣ Gemini እና Responses API ጋር ተኳኋኝነት · circuit breakers፣ TLS stealth፣ MCP 129 tools፣ A2A፣ memory፣ guardrails፣ evals እና በ9,500+ በተከታተሉ የሙከራ ፋይሎች ውስጥ ከ65,000+ የማይለዋወጡ የሙከራ መግለጫዎችን ያካተቱ የምርት አካባቢ ቁጥጥሮች።"/>
+<img src="../../diagrams/promise-pillars.svg" width="100%" alt="ተስፋው — አንድ ኤንድፖይንት እና 548 አቅራቢዎች። ሌላ ጤናማ መዳረሻ እስካለ ድረስ ራስ-ሰር መተካት መላኪያውን ያስቀጥላል። ስድስት ምሰሶዎች፦ በ548 አቅራቢዎች መካከል የሚደረግ ጠንካራ መተካት · ብቁ በሆኑ የስራ ጫናዎች ላይ እስከ 95% የቶከን ቁጠባ · በነፃ አማራጭ ከ140+ አቅራቢዎች ጋር ለመጀመር $0 እና 59 ተደጋጋሚ/ከቁልፍ ነፃ ለዘላለም ነፃ አቅራቢዎች · በአንድ ቅንብር በኩል 39 CLI/agent ውህደቶች · በ /v1 ላይ ከOpenAI፣ Claude፣ Gemini እና Responses API ጋር ተኳኋኝነት · circuit breakers፣ TLS stealth፣ MCP 129 tools፣ A2A፣ memory፣ guardrails፣ evals እና በ9,500+ በተከታተሉ የሙከራ ፋይሎች ውስጥ ከ65,000+ የማይለዋወጡ የሙከራ መግለጫዎችን ያካተቱ የምርት አካባቢ ቁጥጥሮች።"/>
 
 <br/>
 <br/>
@@ -366,7 +366,7 @@ CLI ከ22 ስትራቴጂዎች ውስጥ 15ቱን ይቀበላል። ዳሽቦ�
 
 ## OmniRouteን የሚለየው ምንድን ነው?
 
-<img src="../../diagrams/comparison-table.svg" width="100%" alt="OmniRouteን የሚለየው ምንድን ነው — በ13 ችሎታዎች ላይ ከ9router፣ OpenRouter፣ CLIProxyAPI እና LiteLLM ጋር የተደረገ የቀን ማህተም ያለው የባህሪያት ንጽጽር። OmniRoute፦ 541 አቅራቢዎች፣ ነፃ አቅርቦት ያላቸው ከ140 በላይ አቅራቢዎች፣ 22 የማዘዋወሪያ ስልቶች፣ 13-ሞተር የቶከን ጭመቃ፣ 129 መሳሪያዎች ያለው አብሮ የተሰራ MCP አገልጋይ፣ A2A የወኪል ፕሮቶኮል፣ ዘላቂ ማህደረ ትውስታ፣ የጥበቃ መመሪያዎች፣ የደመና ወኪሎች፣ የTLS አሻራ ስውርነት፣ Desktop/Termux/PWA እና 67 የi18n UI አካባቢያዊ ቋንቋዎች። OmniRoute በMIT ፈቃድ የተሰጠ እና በራስዎ ማስተናገድ የሚችሉት ነው። የተወዳዳሪዎች ችሎታዎችና ቁጥሮች ሊለወጡ ይችላሉ፤ የተገናኘውን የአሰራር ዘዴ ይመልከቱ።"/>
+<img src="../../diagrams/comparison-table.svg" width="100%" alt="OmniRouteን የሚለየው ምንድን ነው — በ13 ችሎታዎች ላይ ከ9router፣ OpenRouter፣ CLIProxyAPI እና LiteLLM ጋር የተደረገ የቀን ማህተም ያለው የባህሪያት ንጽጽር። OmniRoute፦ 548 አቅራቢዎች፣ ነፃ አቅርቦት ያላቸው ከ140 በላይ አቅራቢዎች፣ 22 የማዘዋወሪያ ስልቶች፣ 13-ሞተር የቶከን ጭመቃ፣ 129 መሳሪያዎች ያለው አብሮ የተሰራ MCP አገልጋይ፣ A2A የወኪል ፕሮቶኮል፣ ዘላቂ ማህደረ ትውስታ፣ የጥበቃ መመሪያዎች፣ የደመና ወኪሎች፣ የTLS አሻራ ስውርነት፣ Desktop/Termux/PWA እና 67 የi18n UI አካባቢያዊ ቋንቋዎች። OmniRoute በMIT ፈቃድ የተሰጠ እና በራስዎ ማስተናገድ የሚችሉት ነው። የተወዳዳሪዎች ችሎታዎችና ቁጥሮች ሊለወጡ ይችላሉ፤ የተገናኘውን የአሰራር ዘዴ ይመልከቱ።"/>
 
 <sub>📊 ሙሉ የአሰራር ዘዴ እና በእያንዳንዱ ባህሪ ላይ ዝርዝር ንጽጽር ከ9router፣ OpenRouter፣ CLIProxyAPI እና LiteLLM ጋር → [`docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md)</sub>
 
@@ -728,11 +728,11 @@ deyin.ai እና Zoo Code በካታሎጉ ወይም በCLI ማኒፌስቱ ውስ
 
 <a id="ai-providers"></a>
 
-## 541 የAI አቅራቢዎች፣ 78 ነፃ መዳረሻ ያላቸው
+## 548 የAI አቅራቢዎች፣ 78 ነፃ መዳረሻ ያላቸው
 
 እያንዳንዱ ቁጥር የተለየ ነገር ይቆጥራል። ከሌላ ቁጥር ጋር አንድ ላይ አይደመርም።
 
-<img src="../../diagrams/provider-numbers.svg" width="100%" alt="እያንዳንዱ ቁጥር የሚቆጥረው። 541 የተመዘገቡ አቅራቢዎች። ከ140 በላይ ነፃ አማራጭ እንዳላቸው የተመለከቱ። 78 ነፃ መዳረሻ ያላቸው፦ 75 በAPI ቁልፍ፣ 1 ያለ ቁልፍ፣ 2 በመሣሪያ መለያ እና 0 በድር ውይይት። 369 ካታሎግ ረድፎች ነፃ መዳረሻ ያላቸው፣ 311 የተለያዩ ነፃ ሞዴሎች፣ 40 ተደጋጋሚ ወይም ቁልፍ የማያስፈልጋቸው አቅራቢዎች እና የታተመ ኮታ ያላቸው 34 ፑሎች። በየወሩ ወደ 11.8B ነፃ ቶከኖች፣ እያንዳንዱን የካታሎግ ረድፍ በመደመር፣ ያበቁ አማራጮችን ጨምሮ፤ የተጋራ ኮታን እያንዳንዱን አንድ ጊዜ ብቻ ሲቆጥሩ በየወሩ ወደ 135M ያህል።"/>
+<img src="../../diagrams/provider-numbers.svg" width="100%" alt="እያንዳንዱ ቁጥር የሚቆጥረው። 548 የተመዘገቡ አቅራቢዎች። ከ140 በላይ ነፃ አማራጭ እንዳላቸው የተመለከቱ። 78 ነፃ መዳረሻ ያላቸው፦ 75 በAPI ቁልፍ፣ 1 ያለ ቁልፍ፣ 2 በመሣሪያ መለያ እና 0 በድር ውይይት። 369 ካታሎግ ረድፎች ነፃ መዳረሻ ያላቸው፣ 311 የተለያዩ ነፃ ሞዴሎች፣ 40 ተደጋጋሚ ወይም ቁልፍ የማያስፈልጋቸው አቅራቢዎች እና የታተመ ኮታ ያላቸው 34 ፑሎች። በየወሩ ወደ 11.8B ነፃ ቶከኖች፣ እያንዳንዱን የካታሎግ ረድፍ በመደመር፣ ያበቁ አማራጮችን ጨምሮ፤ የተጋራ ኮታን እያንዳንዱን አንድ ጊዜ ብቻ ሲቆጥሩ በየወሩ ወደ 135M ያህል።"/>
 
 <sub>የውይይት ካታሎግ፦ ከ255 አቅራቢዎች የተውጣጡ የማይለዋወጡ የሞዴል ዝርዝሮች፣ 3,335 የአቅራቢ/ሞዴል ጥንዶች፣ 1,614 የተለያዩ ጥሬ የሞዴል መለያዎች።</sub>
 
@@ -769,7 +769,7 @@ deyin.ai እና Zoo Code በካታሎጉ ወይም በCLI ማኒፌስቱ ውስ
   </tr>
 </table>
 
-<sub>ከተመዘገቡት 541 አቅራቢዎች ውስጥ 18 ታይተዋል። ሁሉንም በ[የአቅራቢዎች ማጣቀሻ](docs/reference/PROVIDER_REFERENCE.md) ይመልከቱ።</sub>
+<sub>ከተመዘገቡት 548 አቅራቢዎች ውስጥ 18 ታይተዋል። ሁሉንም በ[የአቅራቢዎች ማጣቀሻ](docs/reference/PROVIDER_REFERENCE.md) ይመልከቱ።</sub>
 
 </div>
 
@@ -868,9 +868,9 @@ deyin.ai እና Zoo Code በካታሎጉ ወይም በCLI ማኒፌስቱ ውስ
 | npm ማውረዶች፣ ባለፉት 30 ቀናት           |   249,000+ | `omniroute`፣ ከመሰብሰቢያው ቀን በፊት ያሉት 30 ቀናት                                                  |
 | Docker መሳቢያዎች፣ ሁለቱም ምስሎች         | 2,688,000+ | `diegosouzapw/omniroute` እና `cheaperinference/omniroute`፣ ከFebruary 2026 ጀምሮ             |
 | ሁሉም የGitHub ልቀት ንብረት ማውረዶች       |   775,000+ | ጫኚዎች እንዲሁም የዝማኔ ማኒፌስቶች፣ የምንጭ ማህደሮች፣ SBOMዎች እና አማራጭ ጥቅሎች                                  |
-| የDiscord አባላት                    |      2,578 | የፕሮጀክቱ የDiscord አገልጋይ አባላት                                                               |
-| የTelegram አባላት                   |      2,414 | የፕሮጀክቱ የTelegram ቡድን አባላት                                                                |
-| የWhatsApp ተከታዮች                  |        379 | የፕሮጀክቱ የWhatsApp ቻናል ተከታዮች                                                               |
+| የDiscord አባላት                    |      2,579 | የፕሮጀክቱ የDiscord አገልጋይ አባላት                                                               |
+| የTelegram አባላት                   |      2,415 | የፕሮጀክቱ የTelegram ቡድን አባላት                                                                |
+| የWhatsApp ተከታዮች                  |        384 | የፕሮጀክቱ የWhatsApp ቻናል ተከታዮች                                                               |
 | npm ማውረዶች ከመጀመሪያ ህትመት ጀምሮ        | 1,450,000+ | `omniroute`፣ 14 February – 15 November 2026                                              |
 | Docker መሳቢያዎች፣ ታሪካዊ ምስል          |  2,167,893 | `diegosouzapw/omniroute`፣ February – 29 November 2026                                    |
 | Docker መሳቢያዎች፣ የድርጅት ምስል         |      7,906 | `cheaperinference/omniroute`፣ ይፋዊው ምስል፣ 16 – 29 November 2026                            |
@@ -1423,12 +1423,12 @@ podman compose --profile base up -d --build
 
 | <img width="2000" height="0" alt=""> መድረክ |     ቪዲዮዎች |     የታወቁ እይታዎች |
 | ----------------------------------------- | --------: | -------------: |
-| YouTube                                   |     2,547 |     17,527,377 |
-| Instagram                                 |       680 |     18,210,203 |
-| TikTok                                    |       838 |     13,668,846 |
-| **ጠቅላላ**                                  | **4,065** | **49,406,426** |
+| YouTube                                   |     2,622 |     17,527,377 |
+| Instagram                                 |       691 |     18,210,203 |
+| TikTok                                    |       866 |     13,668,846 |
+| **ጠቅላላ**                                  | **4,179** | **49,406,426** |
 
-የ2026-12-23 ቅጽበታዊ መረጃ፦ **4,065 ልዩ ቪዲዮዎች** (YouTube 2,547 · TikTok 838 · Instagram 680)፣ **49,406,426 የታወቁ እይታዎች**፣ **2,505 ቻናሎች እና መገለጫዎች**። የተደጋገሙ ነገሮች በመደበኛ URL መሠረት ይዋሃዳሉ፤ ከፍተኛው ቆጠራ ይጠበቃል። እስካሁን የእይታ ቆጠራ የሌላቸው ቪዲዮዎች አይቆጠሩም። የስብስብ ጊዜዎች እንደ መድረኩ ይለያያሉ።
+የ2026-12-23 ቅጽበታዊ መረጃ፦ **4,179 ልዩ ቪዲዮዎች** (YouTube 2,622 · TikTok 866 · Instagram 691)፣ **49,406,426 የታወቁ እይታዎች**፣ **2,588 ቻናሎች እና መገለጫዎች**። የተደጋገሙ ነገሮች በመደበኛ URL መሠረት ይዋሃዳሉ፤ ከፍተኛው ቆጠራ ይጠበቃል። እስካሁን የእይታ ቆጠራ የሌላቸው ቪዲዮዎች አይቆጠሩም። የስብስብ ጊዜዎች እንደ መድረኩ ይለያያሉ።
 
 ### ቪዲዮ ከሠሩ
 
@@ -1479,7 +1479,7 @@ podman compose --profile base up -d --build
   <tr><td nowrap><b>የማስኬጃ አካባቢ</b></td><td>Node.js <code>&gt;=22.22.2 &lt;23 || &gt;=24.0.0 &lt;27</code> (22.x ከ 22.22.2 ጀምሮ፣ እና 24.x እስከ 26.x)። Bun 1.4.5 የተወሰኑ የግንባታ ስክሪፕቶችን ለማስኬድ እና ምርጥ-ጥረት የተኳኋኝነት መንገድን ለማቅረብ ብቻ ተወስኗል፤ የሚደገፍ የማስኬጃ አካባቢ አይደለም</td></tr>
   <tr><td nowrap><b>ቋንቋ</b></td><td>TypeScript 6 ለመተግበሪያው እና ለዥረት ሞተሩ (<code>src/</code> እና <code>open-sse/</code>)፤ በ <code>bin/</code> ውስጥ ያለው <code>omniroute</code> CLI ደግሞ ES-module JavaScript ነው</td></tr>
   <tr><td nowrap><b>ፍሬምወርክ</b></td><td>Next.js 16 + React 19 + Tailwind CSS 4፣ ከተካተተው Keak CI UI Kit (<code>packages/ui-kit</code>) ጋር</td></tr>
-  <tr><td nowrap><b>የውሂብ ጎታ</b></td><td>SQLite ከWAL journaling ጋር በbetter-sqlite3፣ የdriver fallback chain ያለው — በ<code>src/lib/db/</code> ውስጥ 213 modules፣ 281 migrations</td></tr>
+  <tr><td nowrap><b>የውሂብ ጎታ</b></td><td>SQLite ከWAL journaling ጋር በbetter-sqlite3፣ የdriver fallback chain ያለው — በ<code>src/lib/db/</code> ውስጥ 216 modules፣ 283 migrations</td></tr>
   <tr><td nowrap><b>ማስታወሻ</b></td><td>SQLite FTS5 ሙሉ-ጽሑፍ ፍለጋ + int8-quantized የቬክተር ኢምቤዲንጎች ከተየበ መቀነስ ጋር፤ Qdrant እንደ አማራጭ</td></tr>
   <tr><td nowrap><b>ስኪማዎች</b></td><td>Zod 4 — የ API ኮንትራቶች እና የ MCP መሣሪያ ግቤት/ውጤት ማረጋገጫ</td></tr>
   <tr><td nowrap><b>ፕሮቶኮሎች</b></td><td>MCP (stdio / SSE / Streamable HTTP፣ 129 መሣሪያዎች) + A2A v0.3 (JSON-RPC 2.0 + SSE) ከ A2A v1.0 የደንበኛ ተኳኋኝነት ጋር</td></tr>

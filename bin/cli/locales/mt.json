@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Il-limitu għandu jkun numru sħiħ pożittiv.",
     "starHint": "★ OmniRoute huwa b'xejn. Jekk għenet, stilla tgħin lil ħaddieħor isibha: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} jaħdem biss fuq din il-magna, iżda l-mira hija {server}. Xejn ma nbidel.",
+    "useThere": "  Għal dak is-server, mexxi: omniroute {alternative}",
+    "runOnThatMachine": "  Għal dak is-server, ħaddem fuq dik il-magna.",
+    "runHere": "  Għal din il-magna, uża: --base-url {url}",
+    "actsHere": "omniroute {command} taġixxi fuq din il-magna, mhux fuq {server}.",
+    "needsValue": "--base-url u --context jeħtieġu valur. Xejn ma nbidel."
+  },
   "setup": {
     "title": "Twaqqif ta' OmniRoute",
+    "database": "Database: {path}",
+    "askPassword": "Issettja password tal-amministratur issa?",
     "passwordPrompt": "Password tal-amministrazzjoni",
+    "confirmPassword": "Ikkonferma l-password",
+    "passwordMismatch": "Il-passwords ma jaqblux.",
+    "passwordTooShort": "Il-password għandu jkun ta' mill-inqas 8 karattri.",
+    "passwordSkipped": "Is-setup tal-password inqabeż. Il-login tad-dashboard jibqa' diżattivat.",
+    "askProvider": "Żid l-ewwel fornitur tiegħek issa?",
+    "chooseProvider": "Agħżel fornitur:",
+    "provider": "Fornitur",
+    "providerApiKey": "{name} API key",
+    "providerApiKeyRequired": "Iċ-ċavetta API tal-fornitur hija meħtieġa. Għaddi --api-key jew OMNIROUTE_API_KEY.",
     "providerPrompt": "Fornitur standard (ħalli vojt biex tbatti)",
     "done": "Twaqqif komplet",
     "passwordSet": "Password tal-amministrazzjoni kkonfigurata",
@@ -27,8 +46,10 @@
     "testPassed": "It-tarka tal-fornitur għaddiet",
     "testFailed": "It-tarka tal-fornitur falliet: {error}",
     "loginEnabled": "Login: attivat (password aġġornata)",
+    "loginUnchanged": "Login: attivat",
     "loginDisabled": "Login: disattivat",
     "providerInfo": "Fornitur: {info}",
+    "providerSkipped": "Fornitur: skipped",
     "opencode": "Installa u kkonfigura l-plugin inkluż @omniroute/opencode-plugin għal OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Ħarsu baġits ta' spejjez",
+      "unknownKey": "L-ebda ċavetta API ma għandha l-isem jew ID \"{scope}\". Kull baġit jappartjeni għal ċavetta API waħda.",
+      "ambiguousKey": "Diversi ċwievet API jissejħu \"{scope}\". Uża waħda minn dawn IDs: {ids}",
       "set": {
-        "scope": "Skop tal-baġit (default: globali)",
-        "period": "Perjodu tal-baġit: ta' kuljum|ta' ġimgħa|ta' xahar (default: ta' xahar)"
+        "key": "Isem jew ID taċ-ċavetta API biex tillimita",
+        "period": "Perjodu tal-baġit: ta' kuljum|ta' ġimgħa|ta' xahar (default: ta' xahar)",
+        "invalidAmount": "Ammont mhux validu: {amount}. Uża numru 'l fuq minn 0, jew \"use budget reset <key>\" biex tneħħi l-limiti.",
+        "limitEnded": "Twissija: il-limitu {period} ta' ${limit} fuq \"{name}\" m'għadux japplika. Ġie mil-limitu ta’ kuljum. Biex terġa' tissettjaha, agħmel: omniroute usage budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Neħħi kull limitu tal-baġit ta' \"{name}\"? Il-limitu ta 'twissija tiegħu u l-ħin ta' reset jintilfu wkoll."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Filtru logs permezz tal-API key"
     },
     "utilization": {
-      "description": "Uri metrici ta' utilizzazzjoni tal-API key",
-      "api_key": "Filtru permezz tal-API key"
+      "description": "Uri metrici ta' utilizzazzjoni tal-API key"
     },
     "history": {
       "description": "Uri storiku tal-talbiet",
@@ -295,7 +322,6 @@
     "confirmRestore": "Tibdil id-data attwali b'reżerv minn {ts}?",
     "createDescription": "Oħloq reżerv tal-data ta' OmniRoute",
     "nameOpt": "Isem reżerv personalizzat",
-    "cloudOpt": "Itella' reżerv għal storage tal-cloud",
     "encryptOpt": "Enkripta reżerv b'AES-256-GCM",
     "keyFileOpt": "Triq għal fajl li fih il-passphrase tal-enkripta",
     "excludeOpt": "Eskludi fajl li jiltaqa' mal-mudell (ripetibbli)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Passphrase tal-enkripta:",
     "noPassphrase": "Passphrase meħtieġ għal reżerv enkriptat.",
     "restoreDecryptFailed": "Backup {name} ma setax jiġi decrypted (passphrase ħażina jew fajl bil-ħsara); ma nbidel xejn.",
-    "cloudFailed": "Twissija: ittella' tal-cloud falla. Reżerv lokali ġie salvagardjat.",
-    "cloudUploaded": "Reżerv cloud ittella': {url}",
+    "cloudRefused": "--cloud ma tahdimx u issa hija rrifjutata. Ma sar xejn. Mingħajrha, il-backup jinżamm fuq din il-magna.",
     "auto": {
       "title": "Skeda ta' Reżerv",
       "enableDescription": "Attiva reżervi awtomatiċi skedati",
@@ -357,6 +382,15 @@
     "noProviders": "L-ebda fornituri mqabbdin. Żid wieħed b'permezz ta': omniroute keys add"
   },
   "update": {
+    "description": "Iċċekkja għal jew applika aġġornamenti OmniRoute",
+    "title": "OmniRoute Update",
+    "current": "Verżjoni kurrenti: {version}",
+    "latest": "L-aħħar verżjoni: {version}",
+    "currentUnknown": "Ma setgħetx tiddetermina l-verżjoni attwali",
+    "latestUnknown": "Ma setgħetx tiċċekkja l-aħħar verżjoni. Huwa npm disponibbli?",
+    "applyHint": "Mexxi `omniroute update --apply` biex tinstalla awtomatikament.",
+    "confirm": "Proceed with update to {latest}?",
+    "backupFailed": "Naqset milli toħloq backup. Abort ta' aġġornament.",
     "checking": "Qed jitfittex għat-tġdid...",
     "upToDate": "Diġà aġġornat ({version}).",
     "available": "Tġdid disponibbli: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Numru ta' linji tal-log li għandhom juru",
     "typeRequired": "It-tip tan-nisaq huwa mehtieg.",
     "noLogs": "L-logs mhumiex disponibbli.",
-    "notAvailable": "L-informazzjoni tan-nisaq mhix disponibbli.",
-    "noTunnels": "Ebda nisaq attiv.",
+    "approveFirst": "Tailscale jeħtieġ l-approvazzjoni tiegħek l-ewwel. Iftaħ {url} u erġa pprova.",
+    "notOpened": "Il-mina ma fetħitx.",
+    "stillOpen": "Il-mina għadha miftuħa.",
     "infoTitle": "Informazzjoni tan-nisaq: {type}",
     "rotated": "URL tan-nisaq rota: {url}",
     "confirmRotate": "Roqba nisaq {type}? (URL ġdid se jiġi ġenerat)"
@@ -583,8 +618,7 @@
       "description": "Irrenda ħiliet installati",
       "type": "Filtrar skont tip (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Uri biss ħiliet attivati",
-      "disabled": "Uri biss ħiliet diżattivati",
-      "api_key": "Filtrar skont API key"
+      "disabled": "Uri biss ħiliet diżattivati"
     },
     "get": {
       "description": "Ikseb d-dettalji għal ħila bl-ID"
@@ -1027,16 +1061,13 @@
       "provider": "Isem tal-fornitur",
       "baseUrl": "URL bażiku għan-node",
       "name": "Isem tan-node",
-      "weight": "Piż tal-bilanċ tat-tagħbija",
-      "region": "Tag tar-reġjun",
+      "type": "Li API titkellem in-node",
+      "apiType": "OpenAI API li n-node jservi (chat, tweġibiet, inkorporazzjonijiet, ...)",
       "authHeader": "Header ta' awtentikazzjoni personalizzat (key=value)"
     },
     "update": {
       "baseUrl": "URL bażiku ġdid",
-      "name": "Isem ġdid",
-      "weight": "Piż ġdid",
-      "region": "Reġjun ġdid",
-      "enabled": "Attiva jew iddiżattiva (true|false)"
+      "name": "Isem ġdid"
     },
     "remove": {
       "yes": "Aqbeż il-konferma"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Suġġerixxi l-aħjar kombo għal għan permezz ta' skoring AI",
       "task": "Deskrizzjoni tal-kompitu",
-      "maxCost": "Spiża massima għal kull talba f'USD",
-      "maxLatencyMs": "Latenza massima f'millisekondi",
-      "weights": "Piżijiet ta' punteġġ JSON eż. {\"latency\":0.7,\"cost\":0.3}",
       "top": "Numru ta' kandidati ewlenin biex jintwerew (default: 5)",
       "explain": "Stampa r-raġunament għal stderr",
       "switch": "Attiva l-combo bl-ogħla klassifikazzjoni"
@@ -1292,9 +1320,7 @@
     "filter": "Iffiltra skont il-livell (error,warn,info) — separati b'virgola",
     "lines": "Numru ta' linji li jinkisbu",
     "timeout": "Timeout tal-konnessjoni f'ms",
-    "baseUrl": "URL bażi tal-API OmniRoute",
     "requestId": "Iffiltra skont l-ID tat-talba",
-    "apiKey": "Iffiltra skont iċ-ċavetta tal-API",
     "combo": "Iffiltra bl-isem tal-combo",
     "status": "Iffiltra bil-kodiċi tal-istatus HTTP",
     "durationMin": "Durata minima tat-talba f'ms",

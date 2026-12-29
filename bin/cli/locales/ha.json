@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Dole ne iyakar ta zama cikakkiyar lamba wadda ta fi sifili.",
     "starHint": "★ OmniRoute kyauta ne. Idan ya taimaka, tauraro yana taimaka wa wasu su same shi: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} yana aiki ne kawai akan wannan injin, amma makasudin shine {server}. Ba a canza komai ba.",
+    "useThere": "  Don waccan uwar garken, gudu: omniroute {alternative}",
+    "runOnThatMachine": "  Don waccan uwar garken, kunna shi akan waccan na'ura.",
+    "runHere": "  Don wannan injin, yi amfani da: --base-url {url}",
+    "actsHere": "omniroute {command} yana aiki akan wannan injin, ba akan {server} ba.",
+    "needsValue": "--base-url da --context suna buƙatar ƙima. Ba a canza komai ba."
+  },
   "setup": {
     "title": "Saitin OmniRoute",
+    "database": "Database: {path}",
+    "askPassword": "Saita kalmar sirri ta admin yanzu?",
     "passwordPrompt": "Kalmar sirrin mai gudanarwa",
+    "confirmPassword": "Tabbata kalmar shiga",
+    "passwordMismatch": "Kalmomin sirri ba su daidaita ba.",
+    "passwordTooShort": "Dole ne kalmar wucewa ta zama aƙalla haruffa 8.",
+    "passwordSkipped": "Saitin kalmar sirri ya tsallake. Shigar dashboard ya kasance a kashe.",
+    "askProvider": "Ƙara mai baka na farko yanzu?",
+    "chooseProvider": "Zaɓi mai bayarwa:",
+    "provider": "Mai bayarwa",
+    "providerApiKey": "API {name}",
+    "providerApiKeyRequired": "Ana buƙatar maɓallin API bayarwa. Wuce --api-key ko OMNIROUTE_API_KEY.",
     "providerPrompt": "Mai bayarwa na asali (bar shi babu komai don tsallakewa)",
     "done": "An kammala saiti",
     "passwordSet": "An saita kalmar sirrin mai gudanarwa",
@@ -27,8 +46,10 @@
     "testPassed": "Gwajin mai bayarwa ya yi nasara",
     "testFailed": "Gwajin mai bayarwa ya gaza: {error}",
     "loginEnabled": "Shiga: an kunna (an sabunta kalmar sirri)",
+    "loginUnchanged": "Shiga: an kunna",
     "loginDisabled": "Shiga: an kashe",
     "providerInfo": "Mai bayarwa: {info}",
+    "providerSkipped": "Mai bayarwa: tsallakewa",
     "opencode": "Shigar da kuma saita @omniroute/opencode-plugin da aka haɗa don OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Sarrafa kasafin kuɗin farashi",
+      "unknownKey": "Babu maɓallin API da ke da suna ko ID \"{scope}\". Kowane kasafin kuɗi yana cikin maɓallin API ɗaya.",
+      "ambiguousKey": "Maɓallan API da yawa suna suna \"{scope}\". Yi amfani da ɗaya daga cikin waɗannan IDs: {ids}",
       "set": {
-        "scope": "Iyakokin kasafin kuɗi (tsoho: global)",
-        "period": "Lokacin kasafin kuɗi: daily|weekly|monthly (tsoho: monthly)"
+        "key": "Suna ko ID na maɓallin API don iyakance",
+        "period": "Lokacin kasafin kuɗi: daily|weekly|monthly (tsoho: monthly)",
+        "invalidAmount": "Adadin da ba daidai ba: {amount}. Yi amfani da lamba sama da 0, ko \"sake saita kasafin kuɗin amfani <key>\" don cire iyaka.",
+        "limitEnded": "Gargadi: iyakar {period} na ${limit} akan \"{name}\" baya aiki. Ya zo daga iyakar yau da kullun. Don sake saita shi, gudanar da: saita kasafin amfani na ko'ina {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Cire kowane iyakar kasafin kudin \"{name}\"? Matsakaicin faɗakarwarsa da lokacin sake saiti kuma sun ɓace."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Tace rajistoci ta API key"
     },
     "utilization": {
-      "description": "Nuna ma'aunin amfani da API key",
-      "api_key": "Tace ta API key"
+      "description": "Nuna ma'aunin amfani da API key"
     },
     "history": {
       "description": "Nuna tarihin buƙata",
@@ -295,7 +322,6 @@
     "confirmRestore": "A rubuta a kan bayanan yanzu da ajiyar madadin daga {ts}?",
     "createDescription": "Ƙirƙiri ajiyar madadin bayanan OmniRoute",
     "nameOpt": "Sunan ajiyar madadin na musamman",
-    "cloudOpt": "Loda ajiyar madadin zuwa ma'ajiyar girgije",
     "encryptOpt": "Rufaffen ajiyar madadin da AES-256-GCM",
     "keyFileOpt": "Hanyar zuwa fayil mai ɗauke da kalmar sirrin ɓoyewa",
     "excludeOpt": "Ware fayil da ya dace da tsari (ana iya maimaitawa)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Kalmar sirrin ɓoyewa:",
     "noPassphrase": "Ana buƙatar kalmar sirri don ajiyar madadin mai rufaffiyar ɓoyewa.",
     "restoreDecryptFailed": "Ba za a iya ɓarɓare maajiyar {name} ba (ɓataccen kalmar wucewa ko fayil ɗin da ya lalace); babu abin da ya canza.",
-    "cloudFailed": "Gargaɗi: lodawa zuwa girgije ya gaza. An adana ajiyar madadin a na'urar.",
-    "cloudUploaded": "An loda ajiyar madadin zuwa girgije: {url}",
+    "cloudRefused": "--cloud baya aiki kuma yanzu an ƙi. Ba a yi komai ba. Idan ba tare da shi ba, ana adana wariyar ajiya akan wannan injin.",
     "auto": {
       "title": "Jadawalin Ajiyar Madadin",
       "enableDescription": "Kunna ajiyoyin madadin na atomatik bisa jadawali",
@@ -357,6 +382,15 @@
     "noProviders": "Ba a saita wani mai samarwa ba. Ƙara ɗaya da: omniroute keys add"
   },
   "update": {
+    "description": "Bincika ko amfani da sabuntawar OmniRoute",
+    "title": "OmniRoute Update",
+    "current": "Sigar yanzu: {version}",
+    "latest": "Sabon sigar: {version}",
+    "currentUnknown": "An kasa tantance sigar yanzu",
+    "latestUnknown": "An kasa duba sabon sigar. Akwai npm?",
+    "applyHint": "Run `omniroute update --apply` don shigarwa ta atomatik.",
+    "confirm": "Ci gaba da sabuntawa zuwa {latest}?",
+    "backupFailed": "An kasa ƙirƙirar madadin. Sabunta zubar da ciki.",
     "checking": "Ana bincika sabuntawa...",
     "upToDate": "An riga an sabunta zuwa na baya-bayan nan ({version}).",
     "available": "Akwai sabuntawa: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Adadin layukan rajista da za a nuna",
     "typeRequired": "Ana buƙatar nau'in tunnel.",
     "noLogs": "Babu rajistan ayyuka.",
-    "notAvailable": "Ba a samun bayanan tunnel.",
-    "noTunnels": "Babu tunnels masu aiki.",
+    "approveFirst": "Tailscale yana buƙatar amincewar ku da farko. Bude {url} kuma a sake gwadawa.",
+    "notOpened": "Ramin bai bude ba.",
+    "stillOpen": "Ramin har yanzu a bude yake.",
     "infoTitle": "Bayanan tunnel: {type}",
     "rotated": "An sauya URL na tunnel: {url}",
     "confirmRotate": "A sauya tunnel {type}? (za a samar da sabon URL)"
@@ -583,8 +618,7 @@
       "description": "Jera ƙwarewar da aka girka",
       "type": "Tace ta nau’i (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Nuna ƙwarewar da aka kunna kawai",
-      "disabled": "Nuna ƙwarewar da aka kashe kawai",
-      "api_key": "Tace ta mabuɗin API"
+      "disabled": "Nuna ƙwarewar da aka kashe kawai"
     },
     "get": {
       "description": "Samo bayanan ƙwarewa ta ID"
@@ -1027,16 +1061,13 @@
       "provider": "Sunan mai samarwa",
       "baseUrl": "Base URL na node",
       "name": "Sunan node",
-      "weight": "Nauyin daidaita kaya",
-      "region": "Alamar yanki",
+      "type": "Wanda API kumburin yayi magana",
+      "apiType": "OpenAI API wanda kumburin ke aiki (tattaunawa, martani, sakawa, ...)",
       "authHeader": "Kan tantancewa na musamman (key=value)"
     },
     "update": {
       "baseUrl": "Sabon base URL",
-      "name": "Sabon suna",
-      "weight": "Sabon nauyi",
-      "region": "Sabon yanki",
-      "enabled": "Kunna ko kashe (true|false)"
+      "name": "Sabon suna"
     },
     "remove": {
       "yes": "Tsallake tabbatarwa"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Ba da shawarar haɗi mafi dacewa da aiki ta amfani da makin AI",
       "task": "Bayanin aiki",
-      "maxCost": "Matsakaicin kuɗin kowace buƙata a USD",
-      "maxLatencyMs": "Matsakaicin jinkiri a cikin milisekondi",
-      "weights": "Ma'aunin maki na JSON, misali {\"latency\":0.7,\"cost\":0.3}",
       "top": "Adadin manyan zaɓuɓɓukan da za a nuna (tsoho: 5)",
       "explain": "Buga dalili zuwa stderr",
       "switch": "Kunna combo mafi girman matsayi"
@@ -1292,9 +1320,7 @@
     "filter": "Tace ta mataki (error,warn,info) — waƙafi ya raba su",
     "lines": "Adadin layukan da za a ɗauko",
     "timeout": "Lokacin ƙarewar haɗi a ms",
-    "baseUrl": "Tushen URL na OmniRoute API",
     "requestId": "Tace ta ID na buƙata",
-    "apiKey": "Tace ta maɓallin API",
     "combo": "Tace ta sunan combo",
     "status": "Tace ta lambar matsayin HTTP",
     "durationMin": "Mafi ƙarancin tsawon lokacin buƙata a ms",

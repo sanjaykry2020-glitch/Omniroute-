@@ -12,11 +12,11 @@
 
 **Izradio [Diego Souza](https://github.com/diegosouzapw)**
 
-<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Nikad ne prestajte programirati. Svaki AI alat → 541 pružatelj — 140+ s besplatnom ponudom — putem jedne krajnje točke. Claude Code, Codex, Cursor, Cline, Copilot i Antigravity u BESPLATNE Claude / GPT / Gemini modele s automatskim prebacivanjem. RTK + Caveman složena kompresija štedi 15–95% tokena (~89% u prosjeku) — nikad ne dosegnite ograničenja. 541 AI pružatelj · 140+ s besplatnom ponudom · 22 strategije usmjeravanja · $0 za početak. ~11,8 mlrd. besplatnih tokena mjesečno, zbrajajući svaki redak kataloga, uključujući završene ponude"/>
+<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Nikad ne prestajte programirati. Svaki AI alat → 548 pružatelj — 140+ s besplatnom ponudom — putem jedne krajnje točke. Claude Code, Codex, Cursor, Cline, Copilot i Antigravity u BESPLATNE Claude / GPT / Gemini modele s automatskim prebacivanjem. RTK + Caveman složena kompresija štedi 15–95% tokena (~89% u prosjeku) — nikad ne dosegnite ograničenja. 548 AI pružatelj · 140+ s besplatnom ponudom · 22 strategije usmjeravanja · $0 za početak. ~11,8 mlrd. besplatnih tokena mjesečno, zbrajajući svaki redak kataloga, uključujući završene ponude"/>
 
 <br/>
 
-**~11,8 mlrd.\* besplatnih tokena mjesečno. 541 pružatelj, 78 s besplatnim pristupom. 311 različitih besplatnih modela.**
+**~11,8 mlrd.\* besplatnih tokena mjesečno. 548 pružatelj, 78 s besplatnim pristupom. 311 različitih besplatnih modela.**
 
 OmniRoute stavlja besplatne razine desetaka AI pružatelja iza jednog `/v1` API-ja, zajedno s vašim plaćenim ključevima i bilo kojom prilagođenom krajnjom točkom kompatibilnom s OpenAI-jem ili Anthropicom. Za svaki zahtjev odabire rutu i prelazi na sljedećeg pružatelja kada jedan dosegne svoje ograničenje. Prati svaku kvotu kako biste znali koliko je preostalo, a kompresija upita omogućuje da svaka kvota traje dulje. Sve je to besplatno i otvorenog koda.
 
@@ -213,7 +213,7 @@ curl http://localhost:20128/v1/chat/completions \
 
 # Obećanje
 
-<img src="../../diagrams/promise-pillars.svg" width="100%" alt="The Promise — Jedna krajnja točka i 541 pružatelj. Automatski povratni odabir održava usmjeravanje dok je dostupan drugi ispravan cilj. Šest stupova: otporan povratni odabir među 541 pružateljem · do 95 % uštede tokena na prihvatljivim radnim opterećenjima · $0 za početak sa 140+ pružatelja s besplatnom ponudom i 59 pružatelja s besplatnim pristupom bez ključa zauvijek · 39 CLI/agentskih integracija putem jedne konfiguracije · kompatibilnost s OpenAI, Claude, Gemini i Responses API na /v1 · produkcijske kontrole uključujući prekidače kruga, TLS prikrivanje, MCP sa 129 alata, A2A, memoriju, zaštitne ograde, evaluacije i više od 65.000 statičkih deklaracija testova u više od 9.500 praćenih testnih datoteka."/>
+<img src="../../diagrams/promise-pillars.svg" width="100%" alt="The Promise — Jedna krajnja točka i 548 pružatelj. Automatski povratni odabir održava usmjeravanje dok je dostupan drugi ispravan cilj. Šest stupova: otporan povratni odabir među 548 pružateljem · do 95 % uštede tokena na prihvatljivim radnim opterećenjima · $0 za početak sa 140+ pružatelja s besplatnom ponudom i 59 pružatelja s besplatnim pristupom bez ključa zauvijek · 39 CLI/agentskih integracija putem jedne konfiguracije · kompatibilnost s OpenAI, Claude, Gemini i Responses API na /v1 · produkcijske kontrole uključujući prekidače kruga, TLS prikrivanje, MCP sa 129 alata, A2A, memoriju, zaštitne ograde, evaluacije i više od 65.000 statičkih deklaracija testova u više od 9.500 praćenih testnih datoteka."/>
 
 <br/>
 <br/>
@@ -366,7 +366,7 @@ Zabranjene veze, veze kojima je isteklo važenje i veze s potrošenim kreditima 
 
 ## Po čemu se OmniRoute razlikuje
 
-<img src="../../diagrams/comparison-table.svg" width="100%" alt="Po čemu se OmniRoute razlikuje — datirani pregled značajki u usporedbi s 9router, OpenRouter, CLIProxyAPI i LiteLLM kroz 13 mogućnosti. OmniRoute: 541 pružatelj, 140+ pružatelja s besplatnom ponudom, 22 strategije usmjeravanja, kompresija tokena putem 13 mehanizama, ugrađeni MCP poslužitelj sa 129 alata, A2A agentski protokol, trajna memorija, zaštitne ograde, agenti u oblaku, prikrivanje TLS otiska, Desktop/Termux/PWA i 67 i18n lokaliteta korisničkog sučelja. OmniRoute je licenciran pod MIT licencom i može se samostalno hostati. Mogućnosti i brojke konkurenata mogu se promijeniti; pogledajte povezanu metodologiju."/>
+<img src="../../diagrams/comparison-table.svg" width="100%" alt="Po čemu se OmniRoute razlikuje — datirani pregled značajki u usporedbi s 9router, OpenRouter, CLIProxyAPI i LiteLLM kroz 13 mogućnosti. OmniRoute: 548 pružatelj, 140+ pružatelja s besplatnom ponudom, 22 strategije usmjeravanja, kompresija tokena putem 13 mehanizama, ugrađeni MCP poslužitelj sa 129 alata, A2A agentski protokol, trajna memorija, zaštitne ograde, agenti u oblaku, prikrivanje TLS otiska, Desktop/Termux/PWA i 67 i18n lokaliteta korisničkog sučelja. OmniRoute je licenciran pod MIT licencom i može se samostalno hostati. Mogućnosti i brojke konkurenata mogu se promijeniti; pogledajte povezanu metodologiju."/>
 
 <sub>📊 Potpuna metodologija i pojedinosti po značajkama u odnosu na 9router, OpenRouter, CLIProxyAPI i LiteLLM → [`docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md)</sub>
 
@@ -728,11 +728,11 @@ deyin.ai i Zoo Code nisu u katalogu ni u CLI manifestu. Konfigurirajte ih kao ge
 
 <a id="ai-providers"></a>
 
-## 541 pružatelja AI usluga, 78 s besplatnim pristupom
+## 548 pružatelja AI usluga, 78 s besplatnim pristupom
 
 Svaki broj predstavlja nešto drugo. Nijedan se ne pribraja drugome.
 
-<img src="../../diagrams/provider-numbers.svg" width="100%" alt="Što svaki broj broji. 541 registrirani pružatelj. Više od 140 označenih besplatnom ponudom. 78 s besplatnim pristupom: 75 s API ključem, 1 bez ključa, 2 putem računa alata i 0 putem web-chata. 369 redaka kataloga s besplatnim pristupom, 311 različitih besplatnih modela, 40 ponavljajućih pružatelja ili pružatelja bez ključa te 34 spremišta s objavljenom kvotom. ~11,8 mlrd. besplatnih tokena mjesečno zbrajanjem svakog retka kataloga, uključujući završene ponude; ~135 mil. mjesečno kada se svaka dijeljena kvota računa jednom."/>
+<img src="../../diagrams/provider-numbers.svg" width="100%" alt="Što svaki broj broji. 548 registrirani pružatelj. Više od 140 označenih besplatnom ponudom. 78 s besplatnim pristupom: 75 s API ključem, 1 bez ključa, 2 putem računa alata i 0 putem web-chata. 369 redaka kataloga s besplatnim pristupom, 311 različitih besplatnih modela, 40 ponavljajućih pružatelja ili pružatelja bez ključa te 34 spremišta s objavljenom kvotom. ~11,8 mlrd. besplatnih tokena mjesečno zbrajanjem svakog retka kataloga, uključujući završene ponude; ~135 mil. mjesečno kada se svaka dijeljena kvota računa jednom."/>
 
 <sub>Katalog chata: statični popisi modela 255 pružatelja, 3,335 parova pružatelj/model, 1,614 različitih neobrađenih ID-ova modela.</sub>
 
@@ -769,7 +769,7 @@ Svaki broj predstavlja nešto drugo. Nijedan se ne pribraja drugome.
   </tr>
 </table>
 
-<sub>Prikazano je 18 od 541 registriranih pružatelja. Pogledajte ih sve u [referentnom popisu pružatelja](docs/reference/PROVIDER_REFERENCE.md).</sub>
+<sub>Prikazano je 18 od 548 registriranih pružatelja. Pogledajte ih sve u [referentnom popisu pružatelja](docs/reference/PROVIDER_REFERENCE.md).</sub>
 
 </div>
 
@@ -868,9 +868,9 @@ Prikupljeno 2026-12-23.
 | npm preuzimanja, posljednjih 30 dana        |   249,000+ | `omniroute`, 30 dana prije datuma prikupljanja                                                                    |
 | Docker povlačenja, obje slike               | 2,688,000+ | `diegosouzapw/omniroute` i `cheaperinference/omniroute`, od veljače 2026.                                         |
 | Sva preuzimanja datoteka iz GitHub izdanja  |   775,000+ | Instalacijski programi i manifesti ažuriranja, izvorne arhive, SBOM-ovi i neobavezni paketi                       |
-| Članovi Discorda                            |      2,578 | Članovi Discord poslužitelja projekta                                                                             |
-| Članovi Telegrama                           |      2,414 | Članovi Telegram grupe projekta                                                                                   |
-| Pratitelji na WhatsAppu                     |        379 | Pratitelji WhatsApp kanala projekta                                                                               |
+| Članovi Discorda                            |      2,579 | Članovi Discord poslužitelja projekta                                                                             |
+| Članovi Telegrama                           |      2,415 | Članovi Telegram grupe projekta                                                                                   |
+| Pratitelji na WhatsAppu                     |        384 | Pratitelji WhatsApp kanala projekta                                                                               |
 | npm preuzimanja od prve objave              | 1,450,000+ | `omniroute`, 14. veljače – 15. studenoga 2026.                                                                    |
 | Docker povlačenja, povijesna slika          |  2,167,893 | `diegosouzapw/omniroute`, veljača – 29. studenoga 2026.                                                           |
 | Docker povlačenja, slika organizacije       |      7,906 | `cheaperinference/omniroute`, službena slika, 16. – 29. studenoga 2026.                                           |
@@ -1428,12 +1428,12 @@ Naslovi i opisi kreatora njihovi su. Neki obećavaju više nego što OmniRoute j
 
 | <img width="2000" height="0" alt=""> Platforma | Videozapisi | Poznati pregledi |
 | ---------------------------------------------- | ----------: | ---------------: |
-| YouTube                                        |       2,547 |       17,527,377 |
-| Instagram                                      |         680 |       18,210,203 |
-| TikTok                                         |         838 |       13,668,846 |
-| **Ukupno**                                     |   **4,065** |   **49,406,426** |
+| YouTube                                        |       2,622 |       17,527,377 |
+| Instagram                                      |         691 |       18,210,203 |
+| TikTok                                         |         866 |       13,668,846 |
+| **Ukupno**                                     |   **4,179** |   **49,406,426** |
 
-Snimka stanja od 2026-12-23: **4,065 jedinstvenih videozapisa** (YouTube 2,547 · TikTok 838 · Instagram 680), **49,406,426 poznatih pregleda**, **2,505 kanala i profila**. Duplikati se objedinjuju prema kanonskom URL-u, uz zadržavanje najvećeg broja; videozapisi za koje još nema podataka o broju pregleda ne ubrajaju se. Vremena prikupljanja razlikuju se ovisno o platformi.
+Snimka stanja od 2026-12-23: **4,179 jedinstvenih videozapisa** (YouTube 2,622 · TikTok 866 · Instagram 691), **49,406,426 poznatih pregleda**, **2,588 kanala i profila**. Duplikati se objedinjuju prema kanonskom URL-u, uz zadržavanje najvećeg broja; videozapisi za koje još nema podataka o broju pregleda ne ubrajaju se. Vremena prikupljanja razlikuju se ovisno o platformi.
 
 ### Ako ste izradili videozapis
 
@@ -1484,7 +1484,7 @@ Na čemu je OmniRoute izgrađen, kako je navedeno u [`package.json`](../../../pa
   <tr><td nowrap><b>Izvršno okruženje</b></td><td>Node.js <code>&gt;=22.22.2 &lt;23 || &gt;=24.0.0 &lt;27</code> (22.x od 22.22.2, a 24.x do 26.x). Bun 1.4.5 fiksiran je samo za pokretanje nekoliko skripti za izgradnju i put kompatibilnosti uz najbolji mogući trud; nije podržano izvršno okruženje</td></tr>
   <tr><td nowrap><b>Jezik</b></td><td>TypeScript 6 za aplikaciju i mehanizam za strujanje (<code>src/</code> i <code>open-sse/</code>); CLI <code>omniroute</code> u <code>bin/</code> je JavaScript u ES modulu</td></tr>
   <tr><td nowrap><b>Okvir</b></td><td>Next.js 16 + React 19 + Tailwind CSS 4, s uključenim Keak CI UI Kitom (<code>packages/ui-kit</code>)</td></tr>
-  <tr><td nowrap><b>Baza podataka</b></td><td>SQLite s WAL zapisivanjem dnevnika putem better-sqlite3, s pričuvnim lancem upravljačkih programa — 213 modula u <code>src/lib/db/</code>, 281 migracija</td></tr>
+  <tr><td nowrap><b>Baza podataka</b></td><td>SQLite s WAL zapisivanjem dnevnika putem better-sqlite3, s pričuvnim lancem upravljačkih programa — 216 modula u <code>src/lib/db/</code>, 283 migracija</td></tr>
   <tr><td nowrap><b>Memorija</b></td><td>SQLite FTS5 pretraživanje cijelog teksta + vektorska ugradivanja kvantizirana na int8 s tipiziranim opadanjem; opcionalni Qdrant</td></tr>
   <tr><td nowrap><b>Sheme</b></td><td>Zod 4 — API ugovori i provjera ulaza/izlaza MCP alata</td></tr>
   <tr><td nowrap><b>Protokoli</b></td><td>MCP (stdio / SSE / Streamable HTTP, 129 alata) + A2A v0.3 (JSON-RPC 2.0 + SSE) s kompatibilnošću klijenta za A2A v1.0</td></tr>

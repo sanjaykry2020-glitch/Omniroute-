@@ -369,6 +369,8 @@
     "skipToContent": "Hoppa till innehållet",
     "maintenanceServerIssues": "Servern har problem. Vissa funktioner kan vara otillgängliga.",
     "maintenanceServerUnreachable": "Servern kan inte nås. Ansluter igen...",
+    "sessionEnded": "Din session har avslutats. Kopiera allt du inte har sparat och logga sedan in igen.",
+    "signInAgain": "Logga in igen",
     "accept": "Acceptera",
     "accountId": "Konto-ID",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Strikt",
     "queryPlaceholder": "Ange sökfråga...",
     "providerAuto": "auto (billigast)",
+    "comboOption": "Combo: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "nyheter",
     "optionAny": "alla",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — självhostad flotta av kodningsagenter; en auth-profil pekar dem alla mot OmniRoute",
       "whycodes": "WhyCodes autonom CLI-agent med OpenAI-kompatibel bas-URL",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp kodningsagent — anpassad leverantör via ~/.vibe/config.toml",
-      "zed": "Zed-kodredigerare — inbyggd agent via en OpenAI-kompatibel leverantör"
+      "zed": "Zed-kodredigerare — inbyggd agent via en OpenAI-kompatibel leverantör",
+      "atomcode": "AtomCode terminalkodningsagent med en OpenAI-kompatibel leverantör i config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro kräver Amazon-konto."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Installera",
+            "desc": "npm installera -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Bas URL"
+          },
+          "3": {
+            "title": "API nyckel"
+          },
+          "4": {
+            "title": "Välj modell"
+          },
+          "5": {
+            "title": "Lägg till leverantören",
+            "desc": "Lägg till blocket nedan till config.toml. Om filen redan har ett omniroute-konto, redigera den posten istället: TOML tillåter inte samma tabell två gånger."
+          },
+          "6": {
+            "title": "Gör den till standardmodellen"
+          }
+        },
+        "notes": {
+          "0": "AtomCode läser ~/.atomcode/config.toml, eller $ATOMCODE_HOME/config.toml när den variabeln är inställd. För en annan modell, lägg till en till [modeller.* ] tabell med samma konto. AtomCode antar ett 128000-token kontextfönster; ställ in context_window i modelltabellen när din är annorlunda."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Global modell sökning (Anpassad kombination)",
     "builderGlobalSearchPlaceholder": "Sök modeller över alla leverantörer (t.ex. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Lägg till allt",
+    "builderGlobalAddSelected": "Lägg till valda ({count})",
+    "builderGlobalClearSelection": "Rensa val",
+    "builderGlobalHiddenSelections": "{count} vald utanför dessa resultat",
+    "builderGlobalSelectModel": "Välj {model} från {provider}",
     "builderGlobalShortcuts": "Genvägar:",
     "builderGlobalNoResults": "Ingen modell hittades för \"{query}\".",
     "builderGlobalProviderLabel": "Leverantör:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Platshållare för Grok-webbcookie",
     "herokuBaseUrlHint": "Tips för Heroku-bas-URL",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Behåll standardinställningen för Firecrawl-molnet eller ange URL för din Firecrawl-server som är självvärd. Webbsökning vägrar lokala och privata adresser om inte serverinställningarna tillåter dem.",
     "hideEmail": "Dölj e-postadress",
     "imageProviders": "Bildleverantörer",
     "videoProviders": "Videogenerering",
     "embeddingRerankProviders": "Inbäddningar och omplacering",
     "imagesShortLabel": "Kort etikett för bilder",
     "llmProviders": "LLM-leverantörer",
-    "localProviderApiKeyOptionalHint": "Tips för valfri API-nyckel till lokal leverantör",
-    "localProviderBaseUrlHint": "Tips för bas-URL till lokal leverantör",
+    "localServerApiKeyOptionalHint": "Frivillig. Lämna tomt om din {provider} server inte kräver en API nyckel.",
+    "localServerBaseUrlHint": "URL för din {provider} server. Standard: {baseUrl}",
     "localProviders": "Lokala leverantörer",
     "maxConcurrentWholeNumberError": "Maximalt antal samtidiga måste vara ett heltal",
     "m365TierLabel": "Copilot-nivå",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Fäst denna leverantör till en routingnivå istället för att låta OmniRoute härleda den från modellprissättningen.",
     "museSparkWebCookieHint": "Tips för Muse Spark-webbcookie",
     "museSparkWebCookiePlaceholder": "Platshållare för Muse Spark-webbcookie",
+    "nativeJsonSchemaDescription": "Vidarebefordra response_format json_schema oförändrat istället för att nedgradera det till json_object.",
+    "nativeJsonSchemaLabel": "Native JSON schemastöd",
     "oauth": "OAuth",
     "openCliTools": "Öppna CLI-verktyg",
     "openSettings": "Öppna inställningar",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Upptäcker automatiskt bakgrundsuppgifter (titlar, sammanfattningar) och dirigerar till billigare modeller",
     "enableDegradation": "Aktivera Bakgrundsdegradation",
     "enableDegradationHint": "När aktiverat, dirigeras bakgrundsuppgifter som titelgenerering och sammanfattningar automatiskt till billigare modeller",
+    "taskRoutingTitle": "Uppgiftsmedveten routing",
+    "taskRoutingDesc": "Dirigera varje begäran till den modell du väljer för sin typ av uppgift",
+    "taskRoutingEnable": "Aktivera uppgiftsmedveten routing",
+    "taskRoutingEnableHint": "När den är på ersätts modellen som en klient efterfrågar av modellen som är inställd för begärans uppgiftstyp. Av som standard.",
+    "taskRoutingAnchorTitle": "En modell per samtal",
+    "taskRoutingAnchorHint": "Välj från konversationens första uppmaning och behåll den modellen vid varje tur, så att promptcachen förblir varm. Rekommenderas för kodningsmedel som Claude Code och Codex.",
+    "taskRoutingModelsTitle": "Modell per uppgiftstyp",
+    "taskRoutingModelsHint": "Lämna en uppgiftstyp tom för att behålla modellen som klienten bad om.",
+    "taskRoutingKeepRequested": "Behåll den efterfrågade modellen",
+    "taskRoutingRestoreDefaults": "Återställ standardinställningar",
+    "taskRoutingTaskCoding": "Kodning",
+    "taskRoutingTaskAnalysis": "Analys",
+    "taskRoutingTaskSummarization": "Sammanfattningar",
+    "taskRoutingTaskBackground": "Bakgrundsuppgifter",
+    "taskRoutingTaskVision": "Bilder",
+    "taskRoutingTaskCreative": "Kreativt skrivande",
+    "taskRoutingTaskChat": "Allmän chatt",
+    "taskRoutingComplexityTitle": "Skicka komplexa uppmaningar till en starkare modell",
+    "taskRoutingComplexityHint": "Får poängen från 0 till 100 (den första prompten när en modell per konversation är på). Agentbegäranden vid eller över tröskeln går till modellen nedan; förfrågningar utan verktyg, bakgrundsuppgifter och bilder gör det aldrig.",
+    "taskRoutingComplexityModel": "Starkare modell",
+    "taskRoutingComplexityThreshold": "Tröskel",
+    "taskRoutingComplexityModelRequired": "Välj en starkare modell för att aktivera detta.",
+    "taskRoutingStats": "{detected} förfrågningar kontrollerade, {routed} dirigerades",
+    "taskRoutingLoadFailed": "Det gick inte att läsa in Task-Aware Routing-inställningar.",
+    "taskRoutingSaveFailed": "Ändringen kunde inte sparas. Försök igen.",
     "tasksDetected": "Uppgifter upptäckta",
     "degradationMap": "Modelldegraderingsschema",
     "premiumModel": "Premiummodell",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Inga alias för exakt matchning har konfigurerats.",
     "wildcardRulesTitle": "Regler för jokertecken",
     "noWildcardAliasesConfigured": "Inga jokeralias har konfigurerats.",
+    "dbAliasesTitle": "DB Alias",
+    "dbAliasesDesc": "Alias lagrade i databasens namnutrymme. De deltar i routing även om ingen inställningsrad visar dem här.",
+    "noDbAliasesConfigured": "Inga DB alias lagrade.",
+    "dbAliasOrphaned": "föräldralös",
+    "dbAliasOrphanedTitle": "Målets leverantör finns inte längre — matchningsförfrågningar misslyckas med 401.",
     "overview": "Översikt",
     "unknownError": "Okänt fel",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Hoppa över en 5-timmars återställning när veckofönstret har mindre än denna procentandel kvar.",
     "bankedResetAutoApplyExpiringHoursLabel": "Kreditperiod som löper ut (timmar)",
     "bankedResetAutoApplyExpiringHoursHint": "En kredit som löper ut inom så många timmar kan lösas in även utan en limitvägg.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Kreditperiod som löper ut (minuter)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Extra minuter läggs till timmarna ovan: med timmar 0 och minuter 10 kvalificerar en kredit som löper ut om 10 minuter eller mindre. Ställ tillbaka minuterna till 0 för att fortsätta använda hela timmar.",
     "bankedResetAutoApplyExpiringUsedLabel": "Minsta kreditanvändning som löper ut (%)",
     "bankedResetAutoApplyExpiringUsedHint": "För krediter som löper ut måste kontot ha använt minst denna procentandel av sitt mest trafikerade fönster.",
     "bankedResetAutoApplyPoolTitle": "Slå samman",
@@ -10580,6 +10650,7 @@
         "usa": "USA",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Sydafrika)",
+        "russian": "ryska",
         "full": "Fullständig"
       },
       "builtinTypes": "Inbyggda typer",
@@ -10606,7 +10677,12 @@
         "za_id": "Sydafrikanska ID nummer",
         "za_phone": "Sydafrikanska telefonnummer",
         "za_vat": "Sydafrikanska VAT nummer",
-        "za_tax_ref": "Sydafrikanska skattereferenser"
+        "za_tax_ref": "Sydafrikanska skattereferenser",
+        "phone_ru": "Ryska telefonnummer",
+        "passport_ru": "ryska interna pass",
+        "snils_ru": "Ryska SNILS nummer",
+        "inn_ru": "Rysk INN skatt IDs",
+        "vin": "Fordonsidentifikationsnummer (VIN)"
       },
       "customPatterns": "Egna mönster",
       "customPatternsDesc": "Träffar ersätts med [CUSTOM_REDACTED]. Upp till {max} mönster. Mönster som riskerar katastrofal backtracking avvisas.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Exempeltext att testa mönstret mot",
       "test": "Testa",
       "testMatches": "{count} träffar",
+      "notMaskedInStream": "I ett streamat svar skulle en del av detta prov slockna innan mönstret matchar.",
       "testFailed": "Mönstret avvisades: {message}",
       "add": "Lägg till mönster",
       "saved": "Sparat",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Eller vidarebefordra instrumentpanelen port över SSH och ladda om OmniRoute genom tunneln:",
     "googleLoopbackTunnelNote": "Ersätt {userPlaceholder} med ditt SSH-användarnamn, håll terminalen öppen, öppna sedan {localUrl} och anslut igen därifrån.",
     "googleLoopbackHeadlessAlt": "För helt huvudlös användning utan någon lokal återkoppling alls, <a>konfigurera dina egna Google OAuth-uppgifter</a> plus en offentlig bas-URL.",
+    "googlePublicCallbackNotice": "Google kommer att omdirigera tillbaka till {redirectUri}, som OmniRoute betjänar. Om webbläsaren inte återvänder till den här dialogrutan automatiskt, kopiera återuppringningen URL från adressfältet och klistra in den nedan.",
     "remoteAccessInfo": "Fjärråtkomst: Eftersom du använder OmniRoute på distans, kommer du efter auktorisering att se en felsida (lokalvärd hittades inte). Detta är normalt - kopiera bara hela webbadressen från webbläsarens adressfält och klistra in den nedan.",
     "loopbackMismatchTitle": "Inloggning kan inte slutföras från denna adress",
     "loopbackMismatchWhatHappened": "Vad händer",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "End-to-end",
     "throughputRate": "{value} tokens/sek",
     "throughputMeasuredExplanation": "Post-first-token använder tiden mellan den första och sista leverantörens läser bärande utdata och exkluderar den första token. End-to-end använder alla utdatatokens och hela förfrågans varaktighet. Bufferad leverans kan blåsa upp den uppmätta hastigheten.",
-    "throughputExplanation": "Båda hastigheterna använder det största av antalet output- och reasoning-tokens. Efter första token bortser från en giltig TTFT; i övrigt används hela varaktigheten. End-to-end använder alltid hela varaktigheten. Ett buffrat svar kan ha en hög burst-leveranshastighet utan att modellgenereringen är snabbare."
+    "throughputExplanation": "Båda hastigheterna använder det största av antalet output- och reasoning-tokens. Efter första token bortser från en giltig TTFT; i övrigt används hela varaktigheten. End-to-end använder alltid hela varaktigheten. Ett buffrat svar kan ha en hög burst-leveranshastighet utan att modellgenereringen är snabbare.",
+    "hiddenRows": "{count} gömd",
+    "hideInternal": "Göm internt",
+    "hideInternalTooltip": "Dölj interna förfrågningar (modellsynkronisering, anslutningstest, modelltest, kombinationstest)",
+    "hideEmbeddings": "Dölj inbäddningar",
+    "hideEmbeddingsTooltip": "Dölj inbäddningsförfrågningar (/v1/embeddings)",
+    "hideCategories": "Kategorier",
+    "hideCategoriesTitle": "Dölj förfrågningskategorier",
+    "hideCategoriesShowAll": "Visa alla",
+    "hideCategoriesResetDefaults": "Återställ standardvärden",
+    "categoryEmbeddings": "Inbäddningar",
+    "categoryRerank": "Rangordna om",
+    "categorySearch": "Söka",
+    "categoryImages": "Bilder",
+    "categoryVideos": "Videor",
+    "categoryMusic": "Musik",
+    "categoryChat": "Chatta",
+    "categoryResponses": "Svar",
+    "categoryMessages": "Meddelanden",
+    "categoryCompletions": "Slutföranden",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Alla",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Certifikatet är inte betrott",
     "investigatingNotice": "Denna agent undersöks. Värdar och API-yta bekräftas fortfarande. Konfiguration kommer att vara tillgänglig när uppströms-API:et har dokumenterats.",
     "modelMappingsLabel": "Modellmappningar",
+    "captureOnlyNotice": "Endast fånga: AgentBridge registrerar denna agents förfrågningar till värdarna ovan i Traffic Inspector och vidarebefordrar dem oförändrade. Modellmappningar gäller inte.",
     "sourceModel": "Källmodell (agentens ursprungliga)",
     "targetModel": "Målmodell (OmniRoute)",
     "noMappings": "Inga modellmappningar har konfigurerats. Kör konfigurationsguiden för att automatiskt identifiera modeller.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "Dirigera Antigravity CLI utgående förfrågningar genom den valfria Go HTTP/1.1 sidvagnen. Sidovagnen måste vara tillgänglig vid start. Standardhämtning används när sidovagnen inte är tillgänglig eller ett nytt försök är säkert. Av som standard."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag cache-varma förfrågningar",
+        "description": "Lagra förfrågningstyp cache_warm i samtalsloggen för en begäran som begränsar dess utdata till 1 token (max_tokens, max_completion_tokens eller max_output_tokens) och namnger en klientsession, formen av en prompt-cache varm repris, så att varm trafik kan skiljas från användarens vändningar. Endast en loggtagg: routing-, kvot- och användningsräknare är oförändrade. Av som standard: dessa rader behåller en tom begäranstyp, som tidigare."
       }
     },
     "envOnlyHint": "Läs från distributionsmiljön. Instrumentpanelen kan inte ändra det."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Hur ofta denna lista hämtas igen från servern.",
     "autoRefresh": "Autouppdatering",
     "loading": "Laddar samtal…",
+    "noConversations": "Inga flervarvskonversationer än.",
+    "generating": "Alstrande…",
+    "turnsCount": "{count, plural, one {# sväng} other {# vänder sig}}",
     "colConversation": "Samtal",
     "colTurns": "Vändor",
     "colContinuation": "Fortsättning",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Inaktivera",
     "btnEnable": "Aktivera",
     "btnEdit": "Redigera",
-    "btnDelete": "Ta bort"
+    "btnDelete": "Ta bort",
+    "fieldName": "Namn",
+    "fieldNamePlaceholder": "Produktionslager",
+    "fieldType": "Destinationstyp",
+    "keepStoredValue": "Lämna tomt för att behålla det lagrade värdet",
+    "fieldBatchSize": "Batchstorlek",
+    "fieldBatchSizeHint": "Rader per markörbatch",
+    "fieldMaxRows": "Max rader per körning",
+    "fieldMaxRowsHint": "Kapar en enda körning per timme",
+    "fieldIncludeBodies": "Exportera uppmaningar och svar",
+    "fieldIncludeBodiesNotice": "Skickar förfrågnings- och svarsnyttolasten som visas i detaljfönstret Loggar, inklusive klient- och leverantörsvyerna för varje samtal. Autentiseringsfält redigeras bort. Nycklar som klistrats in i en prompt är det inte. Personuppgifter i uppmaningar och svar skickas omaskerade om inte PII maskering (PII_RESPONSE_SANITIZATION, av som standard) var på när samtalet loggades. Samtal som görs med en no-log API nyckel lagrar inga nyttolaster, så de har ingen.",
+    "fieldMaxBodyBytes": "Max nyttolastbyte per fält",
+    "fieldMaxBodyBytesHint": "Längre nyttolaster trunkeras, tappas inte",
+    "fieldEnabled": "Aktiverad — inkluderar i timexporten",
+    "saveChanges": "Spara ändringar",
+    "createDestination": "Skapa destination",
+    "editDialogTitle": "Redigera exportdestination",
+    "addDialogTitle": "Lägg till exportdestination"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI-konton",

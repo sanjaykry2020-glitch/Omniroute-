@@ -369,6 +369,8 @@
     "skipToContent": "Preskoči na sadržaj",
     "maintenanceServerIssues": "Server ima problema. Neke funkcije možda neće biti dostupne.",
     "maintenanceServerUnreachable": "Server nije dostupan. Ponovno povezivanje.",
+    "sessionEnded": "Vaša sesija je završena. Kopirajte sve što niste sačuvali, a zatim se ponovo prijavite.",
+    "signInAgain": "Prijavite se ponovo",
     "accept": "Prihvati",
     "accountId": "ID računa",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Strogo",
     "queryPlaceholder": "Unesite upit za pretragu.",
     "providerAuto": "auto (najjeftinije)",
+    "comboOption": "Kombinacija: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "vijesti",
     "optionAny": "bilo koji",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — self-hosted flota coding agenata; jedan auth profil sve njih usmjerava na OmniRoute",
       "whycodes": "WhyCodes autonomni CLI agent s OpenAI-kompatibilnim osnovnim URL-om",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp agent za kodiranje — prilagođeni provajder preko ~/.vibe/config.toml",
-      "zed": "Zed uređivač koda — ugrađeni agent putem OpenAI-kompatibilnog provajdera"
+      "zed": "Zed uređivač koda — ugrađeni agent putem OpenAI-kompatibilnog provajdera",
+      "atomcode": "AtomCode terminal kodirajući agent s OpenAI-kompatibilnim provajderom u config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro zahtijeva Amazon račun."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Instaliraj",
+            "desc": "npm install -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Base URL"
+          },
+          "3": {
+            "title": "API Key"
+          },
+          "4": {
+            "title": "Odaberite Model"
+          },
+          "5": {
+            "title": "Dodajte provajdera",
+            "desc": "Dodajte blok ispod u config.toml. Ako datoteka već ima omniroute nalog, uredite taj unos umjesto toga: TOML ne dozvoljava istu tabelu dvaput."
+          },
+          "6": {
+            "title": "Neka bude zadani model"
+          }
+        },
+        "notes": {
+          "0": "AtomCode čita ~/.atomcode/config.toml, ili $ATOMCODE_HOME/config.toml kada je ta varijabla postavljena. Za drugi model dodajte još jedan [model.* ] tabela sa istim računom. AtomCode pretpostavlja kontekstni prozor od 128000 tokena; postavite context_window u tabeli modela kada se vaš razlikuje."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Globalna pretraga modela (Custom kombinacija)",
     "builderGlobalSearchPlaceholder": "Pretražite modele kod svih provajdera (npr. opus, sonnet, deepseek, kimi, qwen).",
     "builderGlobalAddAll": "Dodaj sve",
+    "builderGlobalAddSelected": "Dodaj odabrano ({count})",
+    "builderGlobalClearSelection": "Obriši izbor",
+    "builderGlobalHiddenSelections": "{count} odabran izvan ovih rezultata",
+    "builderGlobalSelectModel": "Odaberite {model} iz {provider}",
     "builderGlobalShortcuts": "Prečice:",
     "builderGlobalNoResults": "Nije pronađen model za \"{query}\".",
     "builderGlobalProviderLabel": "Provajder:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Rezervisano mjesto za Grok Web kolačić",
     "herokuBaseUrlHint": "Savjet za Heroku osnovni URL",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Zadržite zadano za Firecrawl oblak ili unesite URL vašeg Firecrawl servera koji sami hostujete. Web pretraga odbija lokalne i privatne adrese osim ako ih postavke servera ne dozvoljavaju.",
     "hideEmail": "Sakrij email",
     "imageProviders": "Provajderi slika",
     "videoProviders": "Generisanje videa",
     "embeddingRerankProviders": "Ugrađivanja i ponovno rangiranje",
     "imagesShortLabel": "Kratka oznaka za slike",
     "llmProviders": "Llm provajderi",
-    "localProviderApiKeyOptionalHint": "Lokalni provajder API ključ (opcionalno)",
-    "localProviderBaseUrlHint": "Lokalni provajder Base Url Hint",
+    "localServerApiKeyOptionalHint": "Opciono. Ostavite prazno ako vaš {provider} server ne zahtijeva API ključ.",
+    "localServerBaseUrlHint": "URL vašeg {provider} servera. Zadano: {baseUrl}",
     "localProviders": "Lokalni provajderi",
     "maxConcurrentWholeNumberError": "Greška za maksimalni konkurentni cijeli broj",
     "m365TierLabel": "Copilot nivo",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Zakačite ovog provajdera za nivo rutiranja umjesto da dopustite OmniRoute-u da ga zaključi na osnovu cijena modela.",
     "museSparkWebCookieHint": "Savjet za Muse Spark Web kolačić",
     "museSparkWebCookiePlaceholder": "Rezervisano mjesto za Muse Spark Web kolačić",
+    "nativeJsonSchemaDescription": "Proslijedite response_format json_schema nepromijenjenu umjesto da je degradirate na json_object.",
+    "nativeJsonSchemaLabel": "Podrška za izvornu JSON shemu",
     "oauth": "OAuth",
     "openCliTools": "Otvori CLI alate",
     "openSettings": "Otvori postavke",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Automatski detektujte pozadinske zadatke (naslovi, sažetci) i usmjerite ih na jeftinije modele",
     "enableDegradation": "Omogući degradaciju pozadine",
     "enableDegradationHint": "Kada je omogućeno, pozadinski zadaci kao što su generisanje naslova i sažimanje automatski se usmjeravaju na jeftinije modele",
+    "taskRoutingTitle": "Task-Aware Routing",
+    "taskRoutingDesc": "Usmjerite svaki zahtjev na model koji odaberete za njegovu vrstu zadatka",
+    "taskRoutingEnable": "Omogućite usmjeravanje na osnovu zadataka",
+    "taskRoutingEnableHint": "Dok je uključen, model koji klijent traži zamjenjuje se modelom postavljenim za tip zadatka zahtjeva. Podrazumevano isključeno.",
+    "taskRoutingAnchorTitle": "Jedan model po razgovoru",
+    "taskRoutingAnchorHint": "Odlučite se iz prve prompt-ove razgovora i držite taj model na svakom koraku, tako da keš prompta ostane topao. Preporučuje se za agente za kodiranje kao što su Claude Code i Codex.",
+    "taskRoutingModelsTitle": "Model po vrsti zadatka",
+    "taskRoutingModelsHint": "Ostavite tip zadatka prazan da zadržite model koji je klijent tražio.",
+    "taskRoutingKeepRequested": "Zadržite traženi model",
+    "taskRoutingRestoreDefaults": "Vrati zadane postavke",
+    "taskRoutingTaskCoding": "Kodiranje",
+    "taskRoutingTaskAnalysis": "Analiza",
+    "taskRoutingTaskSummarization": "Sažeci",
+    "taskRoutingTaskBackground": "Pozadinski zadaci",
+    "taskRoutingTaskVision": "Slike",
+    "taskRoutingTaskCreative": "Kreativno pisanje",
+    "taskRoutingTaskChat": "Generalni chat",
+    "taskRoutingComplexityTitle": "Pošaljite složene upite jačem modelu",
+    "taskRoutingComplexityHint": "Ocjenjuje upit od 0 do 100 (prvi upit kada je uključen jedan model po razgovoru). Zahtjevi agenta na ili iznad praga idu na model ispod; zahtjevi bez alata, pozadinski zadaci i slike nikada ne rade.",
+    "taskRoutingComplexityModel": "Jači model",
+    "taskRoutingComplexityThreshold": "Prag",
+    "taskRoutingComplexityModelRequired": "Odaberite jači model da biste ovo uključili.",
+    "taskRoutingStats": "{detected} zahtjevi provjereni, {routed} rutirani",
+    "taskRoutingLoadFailed": "Nije moguće učitati postavke usmjeravanja na osnovu zadataka.",
+    "taskRoutingSaveFailed": "Promjena nije mogla biti sačuvana. Pokušajte ponovo.",
     "tasksDetected": "Detektovani zadaci",
     "degradationMap": "Mapa degradacije modela",
     "premiumModel": "Premium model",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Nijedan alias za tačno poklapanje nije konfigurisan.",
     "wildcardRulesTitle": "Wildcard pravila",
     "noWildcardAliasesConfigured": "Nijedan wildcard alias nije konfigurisan.",
+    "dbAliasesTitle": "DB Aliases",
+    "dbAliasesDesc": "Aliasi pohranjeni u imenskom prostoru baze podataka. Oni učestvuju u usmjeravanju iako ih ovdje ne prikazuje nijedan red postavki.",
+    "noDbAliasesConfigured": "Nema pohranjenih DB aliasa.",
+    "dbAliasOrphaned": "siroče",
+    "dbAliasOrphanedTitle": "Provajder cilja više ne postoji — zahtjevi za podudaranje ne uspijevaju sa 401.",
     "overview": "Pregled",
     "unknownError": "Nepoznata greška",
     "pricingSourceLiteLLM": "LiteLLM (Zajednica)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Preskočite 5-satno resetiranje kada sedmični prozor ima manje od ovog procenta.",
     "bankedResetAutoApplyExpiringHoursLabel": "Kreditni rok ističe (sati)",
     "bankedResetAutoApplyExpiringHoursHint": "Kredit koji ističe unutar ovoliko sati može se iskoristiti čak i bez limita.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Kreditni rok ističe (minuta)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Dodatni minuti dodati satima iznad: sa satima 0 i minutama 10, kredit koji ističe za 10 minuta ili manje se kvalifikuje. Vratite minute na 0 da nastavite koristiti cijele sate.",
     "bankedResetAutoApplyExpiringUsedLabel": "Isteče minimalno korištenje kredita (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Za kredite koji ističu, račun mora iskoristiti barem ovaj postotak svog najprometnijeg perioda.",
     "bankedResetAutoApplyPoolTitle": "Bazen",
@@ -10580,6 +10650,7 @@
         "usa": "SAD",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (južna Afrika)",
+        "russian": "ruski",
         "full": "Potpuni"
       },
       "builtinTypes": "Ugrađeni tipovi",
@@ -10606,7 +10677,11 @@
         "za_id": "Južnoafrički ID brojevi",
         "za_phone": "Južnoafrički brojevi telefona",
         "za_vat": "Južnoafrički VAT brojevi",
-        "za_tax_ref": "Južnoafričke porezne reference"
+        "za_tax_ref": "Južnoafričke porezne reference",
+        "phone_ru": "Ruski brojevi telefona",
+        "passport_ru": "Ruski interni pasoši",
+        "snils_ru": "Ruski SNILS brojevi",
+        "vin": "Identifikacioni brojevi vozila (VIN)"
       },
       "customPatterns": "Prilagođeni uzorci",
       "customPatternsDesc": "Podudaranja se zamjenjuju sa [CUSTOM_REDACTED]. Najviše {max} uzoraka. Uzorci s rizikom od katastrofalnog vraćanja se odbijaju.",
@@ -10617,6 +10692,7 @@
       "sampleText": "Primjer teksta za testiranje uzorka",
       "test": "Testiraj",
       "testMatches": "Podudaranja: {count}",
+      "notMaskedInStream": "U strimovanom odgovoru, dio ovog uzorka bi izašao prije nego što se uzorak podudara.",
       "testFailed": "Uzorak je odbijen: {message}",
       "add": "Dodaj uzorak",
       "saved": "Sačuvano",
@@ -13174,6 +13250,7 @@
     "googleLoopbackTunnelLabel": "Ili proslijedite port kontrolne ploče preko SSH-a i ponovo učitajte OmniRoute kroz tunel:",
     "googleLoopbackTunnelNote": "Zamijenite {userPlaceholder} svojim SSH korisničkim imenom, ostavite terminal otvoren, zatim otvorite {localUrl} i ponovo se povežite odatle.",
     "googleLoopbackHeadlessAlt": "Za potpuno headless korištenje bez lokalnog callback-a, <a>konfigurišite vlastite Google OAuth vjerodajnice</a> i javni osnovni URL.",
+    "googlePublicCallbackNotice": "Google će preusmjeriti natrag na {redirectUri}, koji OmniRoute služi. Ako se pretraživač ne vrati automatski u ovaj dijalog, kopirajte povratni poziv URL iz adresne trake i zalijepite ga ispod.",
     "remoteAccessInfo": "udaljeni pristup: Budući da pristupate OmniRoute-u udaljeno, nakon autorizacije ćete vidjeti stranicu s greškom (localhost nije pronađen). To je normalno — samo kopirajte cijeli URL iz adresne trake vašeg pretraživača i zalijepite ga ispod.",
     "loopbackMismatchTitle": "Prijava se ne može završiti s ove adrese",
     "loopbackMismatchWhatHappened": "Šta se dešava",
@@ -14010,7 +14087,27 @@
     "throughputEndToEnd": "Od početka do kraja",
     "throughputRate": "{value} tokena/s",
     "throughputMeasuredExplanation": "Post-first-token koristi vrijeme između prvog i posljednjeg čitanja provajdera koji nosi izlaz i isključuje prvi token. End-to-end koristi sve izlazne tokene i puno trajanje zahtjeva. Puferirana isporuka može povećati izmjerenu brzinu.",
-    "throughputExplanation": "Obje stope koriste veću vrijednost između broja izlaznih tokena i tokena zaključivanja. Stopa nakon prvog tokena isključuje važeći TTFT; u suprotnom koristi puno trajanje. Stopa od početka do kraja uvijek koristi puno trajanje. Baferisani odgovor može imati visoku stopu isporuke u rafalu bez brže generacije modela."
+    "throughputExplanation": "Obje stope koriste veću vrijednost između broja izlaznih tokena i tokena zaključivanja. Stopa nakon prvog tokena isključuje važeći TTFT; u suprotnom koristi puno trajanje. Stopa od početka do kraja uvijek koristi puno trajanje. Baferisani odgovor može imati visoku stopu isporuke u rafalu bez brže generacije modela.",
+    "hiddenRows": "{count} hidden",
+    "hideInternal": "Sakrij interno",
+    "hideInternalTooltip": "Sakrij interne zahtjeve (sinhronizacija modela, test veze, test modela, kombinovani test)",
+    "hideEmbeddings": "Sakrij ugradnje",
+    "hideEmbeddingsTooltip": "Sakrij zahtjeve za ugradnju (/v1/embeddings)",
+    "hideCategories": "Kategorije",
+    "hideCategoriesTitle": "Sakrij kategorije zahtjeva",
+    "hideCategoriesShowAll": "Prikaži sve",
+    "hideCategoriesResetDefaults": "Poništi zadane postavke",
+    "categoryEmbeddings": "Embeddings",
+    "categoryRerank": "Ponovno rangiranje",
+    "categorySearch": "Traži",
+    "categoryImages": "Slike",
+    "categoryVideos": "Videos",
+    "categoryMusic": "Muzika",
+    "categoryChat": "Chat",
+    "categoryResponses": "Odgovori",
+    "categoryMessages": "Poruke",
+    "categoryCompletions": "Završetak",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Sve",
@@ -14760,6 +14857,7 @@
     "certNotTrusted": "Certifikatu se ne vjeruje",
     "investigatingNotice": "Ovaj agent je u ispitivanju. Hostovi i API površina se još uvijek potvrđuju. Podešavanje će biti dostupno kada upstream API bude dokumentovan.",
     "modelMappingsLabel": "Mapiranja modela",
+    "captureOnlyNotice": "Samo snimanje: AgentBridge bilježi zahtjeve ovog agenta gore navedenim domaćinima u Inspektoru saobraćaja i prosljeđuje ih nepromijenjene. Mapiranja modela se ne primjenjuju.",
     "sourceModel": "Izvorni model (agent native)",
     "targetModel": "Ciljni model (OmniRoute)",
     "noMappings": "Nema konfigurisanih mapiranja modela. Pokrenite čarobnjak za podešavanje za automatsku detekciju modela.",
@@ -16328,6 +16426,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravitacija CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "Usmjerite odlazne zahtjeve Antigravity CLI kroz opcioni Go HTTP/1.1 sidecar. Prikolica mora biti dostupna pri pokretanju. Standardno preuzimanje se koristi kada je prikolica nedostupna ili je ponovni pokušaj siguran. Podrazumevano isključeno."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag Cache-Warm Requests",
+        "description": "Spremite tip zahtjeva cache_warm u evidenciju poziva za zahtjev koji svoj izlaz ograničava na 1 token (max_tokens, max_completion_tokens ili max_output_tokens) i imenuje sesiju klijenta, oblik prompt-cache tople replay, tako da se topli promet može razlikovati od skretanja korisnika. Samo oznaka dnevnika: brojači usmjeravanja, kvote i korištenja su nepromijenjeni. Podrazumevano isključeno: ti redovi zadržavaju prazan tip zahtjeva, kao i prije."
       }
     },
     "envOnlyHint": "Čitanje iz okruženja implementacije. Kontrolna tabla to ne može promijeniti."
@@ -17913,6 +18015,9 @@
     "autoRefreshTitle": "Koliko često ova lista ponovo preuzima podatke sa servera.",
     "autoRefresh": "Automatsko osvježavanje",
     "loading": "Učitavanje razgovora...",
+    "noConversations": "Još nema razgovora u više krugova.",
+    "generating": "Generiranje…",
+    "turnsCount": "{count, plural, one {# turn} other {# se okreće}}",
     "colConversation": "Razgovor",
     "colTurns": "Potezi",
     "colContinuation": "Nastavak",
@@ -17973,7 +18078,24 @@
     "btnDisable": "Onemogu",
     "btnEnable": "Omogući",
     "btnEdit": "Uredi",
-    "btnDelete": "Izbriši"
+    "btnDelete": "Izbriši",
+    "fieldName": "Ime",
+    "fieldNamePlaceholder": "Proizvodno skladište",
+    "fieldType": "Vrsta odredišta",
+    "keepStoredValue": "Ostavite prazno da zadržite pohranjenu vrijednost",
+    "fieldBatchSize": "Veličina serije",
+    "fieldBatchSizeHint": "Redovi po grupi kursora",
+    "fieldMaxRows": "Maks. redova po trčenju",
+    "fieldMaxRowsHint": "Ograničava jedan sat vožnje",
+    "fieldIncludeBodies": "Izvezite upite i odgovore",
+    "fieldIncludeBodiesNotice": "Šalje podatke zahtjeva i odgovora prikazane u oknu detalja Dnevnici, uključujući poglede klijenta i provajdera za svaki poziv. Polja akreditiva su redigovana. Ključevi zalijepljeni u prompt nisu. Lični podaci u upitima i odgovorima se demaskiraju osim ako je PII maskiranje (PII_RESPONSE_SANITIZATION, isključeno po defaultu) bilo uključeno kada je poziv zabilježen. Pozivi napravljeni sa API ključem bez zapisivanja ne pohranjuju korisne terete, tako da ih ne nose.",
+    "fieldMaxBodyBytes": "Maksimalni korisni bajtovi po polju",
+    "fieldMaxBodyBytesHint": "Duži korisni tereti su skraćeni, a ne ispušteni",
+    "fieldEnabled": "Omogućeno — uključenje u izvoz po satu",
+    "saveChanges": "Sačuvaj promjene",
+    "createDestination": "Kreirajte odredište",
+    "editDialogTitle": "Uredite odredište izvoza",
+    "addDialogTitle": "Dodajte odredište za izvoz"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI računi",

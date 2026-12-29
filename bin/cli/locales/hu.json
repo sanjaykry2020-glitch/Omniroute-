@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "A limitnek pozitív egész számnak kell lennie.",
     "starHint": "★ OmniRoute ingyenes. Ha segített, egy csillag segít másoknak megtalálni: {url}"
   },
+  "localOnly": {
+    "refused": "Az omniroute {command} csak ezen a gépen működik, de a cél a {server}. Semmi sem változott.",
+    "useThere": "  Ehhez a szerverhez futtassa az omniroute {alternative} parancsot",
+    "runOnThatMachine": "  Azon a szerveren futtasd azon a gépen.",
+    "runHere": "  Ehhez a géphez használja: --base-url {url}",
+    "actsHere": "Az omniroute {command} ezen a gépen működik, nem a {server}.",
+    "needsValue": "--base-url és --context érték kell. Semmi sem változott."
+  },
   "setup": {
     "title": "OmniRoute beállítása",
+    "database": "Adatbázis: {path}",
+    "askPassword": "Adminisztrátori jelszót állít be most?",
     "passwordPrompt": "Rendszergazdai jelszó",
+    "confirmPassword": "Erősítse meg a jelszót",
+    "passwordMismatch": "A jelszavak nem egyeznek.",
+    "passwordTooShort": "A jelszónak legalább 8 karakterből kell állnia.",
+    "passwordSkipped": "A jelszó beállítása kimaradt. Az irányítópult bejelentkezés továbbra is le van tiltva.",
+    "askProvider": "Hozzáadja most első szolgáltatóját?",
+    "chooseProvider": "Válasszon szolgáltatót:",
+    "provider": "Szolgáltató",
+    "providerApiKey": "{name} API kulcs",
+    "providerApiKeyRequired": "A szolgáltató API kulcsa szükséges. Adja át --api-key vagy OMNIROUTE_API_KEY.",
     "providerPrompt": "Alapértelmezett szolgáltató (a kihagyáshoz hagyja üresen)",
     "done": "A beállítás befejeződött",
     "passwordSet": "A rendszergazdai jelszó beállítva",
@@ -27,8 +46,10 @@
     "testPassed": "A szolgáltató tesztje sikeres",
     "testFailed": "A szolgáltató tesztje sikertelen: {error}",
     "loginEnabled": "Bejelentkezés: engedélyezve (a jelszó frissítve)",
+    "loginUnchanged": "Bejelentkezés: engedélyezve",
     "loginDisabled": "Bejelentkezés: letiltva",
     "providerInfo": "Szolgáltató: {info}",
+    "providerSkipped": "Szolgáltató: kihagyva",
     "opencode": "Az OpenCode csomagban található @omniroute/opencode-plugin telepítése és konfigurálása"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Költségkeretek kezelése",
+      "unknownKey": "Egyetlen API billentyűnek sem a neve vagy ID \"{scope}\". Minden költségvetés egy API kulcshoz tartozik.",
+      "ambiguousKey": "Számos API billentyű neve \"{scope}\". Használja a következő IDs egyikét: {ids}",
       "set": {
-        "scope": "Költségkeret hatóköre (alapértelmezett: global)",
-        "period": "Költségkeret időszaka: daily|weekly|monthly (alapértelmezett: monthly)"
+        "key": "A korlátozni kívánt API kulcs neve vagy ID",
+        "period": "Költségkeret időszaka: daily|weekly|monthly (alapértelmezett: monthly)",
+        "invalidAmount": "Érvénytelen összeg: {amount}. Használjon 0 feletti számot vagy a „használati költségvetés visszaállítása <key>”-t a korlátok eltávolításához.",
+        "limitEnded": "Figyelmeztetés: a {period} ${limit} korlátja a „{name}”-en már nem érvényes. A napi limitből jött. Az újbóli beállításhoz futtassa: omniroute usage budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Eltávolít minden „{name}” költségkeret-korlátot? A figyelmeztetési küszöb és a visszaállítási idő is elveszik."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Naplók szűrése API-kulcs alapján"
     },
     "utilization": {
-      "description": "API-kulcs-kihasználtsági mérőszámok megjelenítése",
-      "api_key": "Szűrés API-kulcs alapján"
+      "description": "API-kulcs-kihasználtsági mérőszámok megjelenítése"
     },
     "history": {
       "description": "Kéréselőzmények megjelenítése",
@@ -295,7 +322,6 @@
     "confirmRestore": "Felülírja a jelenlegi adatokat a(z) {ts} időpontból származó biztonsági mentéssel?",
     "createDescription": "Biztonsági mentés készítése az OmniRoute adatairól",
     "nameOpt": "Egyéni név a biztonsági mentéshez",
-    "cloudOpt": "Biztonsági mentés feltöltése felhőtárhelyre",
     "encryptOpt": "Biztonsági mentés titkosítása AES-256-GCM használatával",
     "keyFileOpt": "A titkosítási jelmondatot tartalmazó fájl elérési útja",
     "excludeOpt": "A mintának megfelelő fájlok kizárása (többször megadható)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Titkosítási jelmondat:",
     "noPassphrase": "Titkosított biztonsági mentéshez jelmondat szükséges.",
     "restoreDecryptFailed": "{name} biztonsági másolatot nem sikerült visszafejteni (rossz jelszó vagy sérült fájl); semmi sem változott.",
-    "cloudFailed": "Figyelmeztetés: a felhőbe való feltöltés sikertelen. A helyi biztonsági mentés mentve lett.",
-    "cloudUploaded": "A felhőalapú biztonsági mentés feltöltve: {url}",
+    "cloudRefused": "--cloud nem működik, és most elutasítják. Nem történt semmi. Enélkül a biztonsági másolat ezen a gépen marad.",
     "auto": {
       "title": "Biztonsági mentések ütemezése",
       "enableDescription": "Ütemezett automatikus biztonsági mentések engedélyezése",
@@ -357,6 +382,15 @@
     "noProviders": "Nincsenek konfigurált szolgáltatók. Adjon hozzá egyet ezzel: omniroute keys add"
   },
   "update": {
+    "description": "Ellenőrizze vagy alkalmazza OmniRoute frissítéseket",
+    "title": "OmniRoute frissítés",
+    "current": "Jelenlegi verzió: {version}",
+    "latest": "Legújabb verzió: {version}",
+    "currentUnknown": "Nem sikerült meghatározni az aktuális verziót",
+    "latestUnknown": "Nem sikerült ellenőrizni a legújabb verziót. Elérhető az npm?",
+    "applyHint": "Futtassa `omniroute update --apply` az automatikus telepítéshez.",
+    "confirm": "Folytatja a {latest} frissítését?",
+    "backupFailed": "Nem sikerült biztonsági másolatot készíteni. Frissítés megszakítása.",
     "checking": "Frissítések keresése...",
     "upToDate": "Már naprakész ({version}).",
     "available": "Frissítés érhető el: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Megjelenítendő naplósorok száma",
     "typeRequired": "Az alagút típusa kötelező.",
     "noLogs": "Nem érhetők el naplók.",
-    "notAvailable": "Az alagút információi nem érhetők el.",
-    "noTunnels": "Nincsenek aktív alagutak.",
+    "approveFirst": "A Tailscale először az Ön jóváhagyására van szüksége. Nyissa meg {url}, és próbálja újra.",
+    "notOpened": "Az alagút nem nyílt ki.",
+    "stillOpen": "Az alagút még nyitva van.",
     "infoTitle": "Alagút-információk: {type}",
     "rotated": "Az alagút URL-je lecserélve: {url}",
     "confirmRotate": "Lecseréli a(z) {type} alagút URL-jét? (Új URL jön létre.)"
@@ -583,8 +618,7 @@
       "description": "Telepített készségek listázása",
       "type": "Szűrés típus szerint (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Csak az engedélyezett készségek megjelenítése",
-      "disabled": "Csak a letiltott készségek megjelenítése",
-      "api_key": "Szűrés API-kulcs alapján"
+      "disabled": "Csak a letiltott készségek megjelenítése"
     },
     "get": {
       "description": "Készség részleteinek lekérése azonosító alapján"
@@ -1027,16 +1061,13 @@
       "provider": "Szolgáltató neve",
       "baseUrl": "A csomópont alap-URL-je",
       "name": "Csomópont neve",
-      "weight": "Terheléselosztási súly",
-      "region": "Régiócímke",
+      "type": "Melyik API a csomópont beszél",
+      "apiType": "OpenAI API amelyet a csomópont kiszolgál (csevegés, válaszok, beágyazások, ...)",
       "authHeader": "Egyéni hitelesítési fejléc (key=value)"
     },
     "update": {
       "baseUrl": "Új alap-URL",
-      "name": "Új név",
-      "weight": "Új súly",
-      "region": "Új régió",
-      "enabled": "Engedélyezés vagy letiltás (true|false)"
+      "name": "Új név"
     },
     "remove": {
       "yes": "Megerősítés kihagyása"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "A legjobb kombináció javaslata egy feladathoz MI-alapú pontozással",
       "task": "Feladat leírása",
-      "maxCost": "Kérésenkénti maximális költség USD-ben",
-      "maxLatencyMs": "Maximális késleltetés ezredmásodpercben",
-      "weights": "JSON-formátumú pontozási súlyok, pl. {\"latency\":0.7,\"cost\":0.3}",
       "top": "A megjelenítendő legjobb jelöltek száma (alapértelmezett: 5)",
       "explain": "Indoklás kiírása stderr-re",
       "switch": "A legmagasabbra rangsorolt kombináció aktiválása"
@@ -1292,9 +1320,7 @@
     "filter": "Szűrés szint szerint (error,warn,info) — vesszővel elválasztva",
     "lines": "Lekérendő sorok száma",
     "timeout": "Kapcsolati időtúllépés ezredmásodpercben",
-    "baseUrl": "Az OmniRoute API alap-URL-je",
     "requestId": "Szűrés kérésazonosító szerint",
-    "apiKey": "Szűrés API-kulcs szerint",
     "combo": "Szűrés kombinációnév szerint",
     "status": "Szűrés HTTP-állapotkód szerint",
     "durationMin": "Kérés minimális időtartama ezredmásodpercben",

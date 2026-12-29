@@ -369,6 +369,8 @@
     "skipToContent": "Aqbeż għall-kontenut",
     "maintenanceServerIssues": "Is-server qed jesperjenza problemi. Xi funzjonijiet jistgħu ma jkunux disponibbli.",
     "maintenanceServerUnreachable": "Is-server ma jistax jintlaħaq. Qed terġa’ tiġi stabbilita l-konnessjoni...",
+    "sessionEnded": "Is-sessjoni tiegħek intemmet. Ikkopja xi ħaġa li ma ssejvjajtx, imbagħad idħol mill-ġdid.",
+    "signInAgain": "Idħol mill-ġdid",
     "accept": "Aċċetta",
     "accountId": "ID tal-Kont",
     "alias": "Isem alternattiv",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Strett",
     "queryPlaceholder": "Daħħal mistoqsija tat-tiftix...",
     "providerAuto": "awtomatiku (l-irħas)",
+    "comboOption": "Combo: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "aħbarijiet",
     "optionAny": "kwalunkwe",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — flotta awtoospitata ta’ aġenti tal-kodifikazzjoni; profil wieħed tal-awtentikazzjoni jidderiġihom kollha lejn OmniRoute",
       "whycodes": "Aġent CLI awtonomu WhyCodes b'URL bażi kompatibbli ma' OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp aġent ta 'kodifikazzjoni — fornitur tad-dwana permezz ~/.vibe/config.toml",
-      "zed": "Editur tal-kodiċi Zed — aġent integrat permezz ta' fornitur kompatibbli ma' OpenAI"
+      "zed": "Editur tal-kodiċi Zed — aġent integrat permezz ta' fornitur kompatibbli ma' OpenAI",
+      "atomcode": "Aġent ta' kodifikazzjoni tat-terminal AtomCode ma' fornitur kompatibbli ma' OpenAI config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro jeħtieġ kont ta’ Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Installa",
+            "desc": "npm install -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Base URL"
+          },
+          "3": {
+            "title": "API Key"
+          },
+          "4": {
+            "title": "Agħżel Mudell"
+          },
+          "5": {
+            "title": "Żid il-fornitur",
+            "desc": "Waħħal il-blokk hawn taħt ma config.toml. Jekk il-fajl diġà għandu kont omniroute, editja dik l-entrata minflok: TOML ma jippermettix l-istess tabella darbtejn."
+          },
+          "6": {
+            "title": "Agħmilha l-mudell default"
+          }
+        },
+        "notes": {
+          "0": "AtomCode jaqra ~/.atomcode/config.toml, jew $ATOMCODE_HOME/config.toml meta dik il-varjabbli tkun issettjata. Għal mudell ieħor, żid wieħed aktar [mudelli.* ] tabella bl-istess kont. AtomCode jassumi tieqa ta' kuntest ta' 128000 token; issettja context_window fit-tabella tal-mudell meta tiegħek tkun differenti."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Tiftix globali tal-mudelli (Kombinazzjoni personalizzata)",
     "builderGlobalSearchPlaceholder": "Fittex mudelli fost il-fornituri kollha (eż. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Żid kollox",
+    "builderGlobalAddSelected": "Żid magħżula ({count})",
+    "builderGlobalClearSelection": "Għażla ċara",
+    "builderGlobalHiddenSelections": "{count} magħżula barra dawn ir-riżultati",
+    "builderGlobalSelectModel": "Agħżel {model} minn {provider}",
     "builderGlobalShortcuts": "Aċċessi diretti:",
     "builderGlobalNoResults": "Ma nstab l-ebda mudell għal \"{query}\".",
     "builderGlobalProviderLabel": "Fornitur:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Test indikattiv għall-cookie tal-web ta’ Grok",
     "herokuBaseUrlHint": "Ħjiel għall-URL Bażi ta’ Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Żomm id-default għal Firecrawl cloud, jew daħħal iż- URL tas-server tiegħek Firecrawl ospitat waħdu. It-tfittxija fuq il-web tirrifjuta indirizzi lokali u privati sakemm is-settings tas-server ma jippermettuhomx.",
     "hideEmail": "Aħbi l-Email",
     "imageProviders": "Fornituri tal-Immaġnijiet",
     "videoProviders": "Ġenerazzjoni tal-Vidjow",
     "embeddingRerankProviders": "Embeddings u klassifikazzjoni mill-ġdid",
     "imagesShortLabel": "Tikketta qasira għall-immaġnijiet",
     "llmProviders": "Fornituri tal-LLM",
-    "localProviderApiKeyOptionalHint": "Ħjiel dwar iċ-ċavetta API fakultattiva tal-fornitur lokali",
-    "localProviderBaseUrlHint": "Ħjiel dwar il-URL bażi tal-fornitur lokali",
+    "localServerApiKeyOptionalHint": "Fakultattiv. Ħalli vojt jekk is-server {provider} tiegħek ma jeħtieġx ċavetta API.",
+    "localServerBaseUrlHint": "URL tas-server {provider} tiegħek. Default: {baseUrl}",
     "localProviders": "Fornituri lokali",
     "maxConcurrentWholeNumberError": "Żball: in-numru massimu ta’ talbiet simultanji jrid ikun numru sħiħ",
     "m365TierLabel": "Livell ta’ Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Iffissa dan il-fornitur għal livell tar-routing minflok tħalli lil OmniRoute jiddeduċih abbażi tal-prezzijiet tal-mudelli.",
     "museSparkWebCookieHint": "Ħjiel dwar il-cookie tal-web ta’ Muse Spark",
     "museSparkWebCookiePlaceholder": "Test proviżorju għall-cookie tal-web ta’ Muse Spark",
+    "nativeJsonSchemaDescription": "Ibgħat response_format json_schema mhux mibdula minflok degrada għal json_object.",
+    "nativeJsonSchemaLabel": "Appoġġ native JSON schema",
     "oauth": "OAuth",
     "openCliTools": "Iftaħ l-għodod CLI",
     "openSettings": "Iftaħ is-settings",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Individwa awtomatikament il-kompiti fl-isfond (titli, sommarji) u dderieġihom lejn mudelli orħos",
     "enableDegradation": "Attiva d-Degradazzjoni fl-Isfond",
     "enableDegradationHint": "Meta tkun attivata, il-kompiti fl-isfond bħall-ġenerazzjoni tat-titli u t-taqsiriet jiġu diretti awtomatikament lejn mudelli orħos",
+    "taskRoutingTitle": "Rotot Konxju mill-Kompitu",
+    "taskRoutingDesc": "Irrotta kull talba lejn il-mudell li tagħżel għat-tip ta 'kompitu tiegħu",
+    "taskRoutingEnable": "Ippermetti Rotot Konxju mill-Kompitu",
+    "taskRoutingEnableHint": "Waqt li jkun mixgħul, il-mudell li klijent jitlob huwa sostitwit mill-mudell stabbilit għat-tip ta' kompitu tat-talba. Mitfi awtomatikament.",
+    "taskRoutingAnchorTitle": "Mudell wieħed għal kull konverżazzjoni",
+    "taskRoutingAnchorHint": "Iddeċiedi mill-ewwel pront tal-konversazzjoni u żomm dak il-mudell f'kull dawra, sabiex il-cache fil-pront jibqa' sħun. Rakkomandat għall-aġenti tal-kodifikazzjoni bħal Claude Code u Codex.",
+    "taskRoutingModelsTitle": "Mudell għal kull tip ta' kompitu",
+    "taskRoutingModelsHint": "Ħalli tip ta' kompitu vojt biex iżżomm il-mudell li talab il-klijent.",
+    "taskRoutingKeepRequested": "Żomm il-mudell mitlub",
+    "taskRoutingRestoreDefaults": "Restore defaults",
+    "taskRoutingTaskCoding": "Kodifikazzjoni",
+    "taskRoutingTaskAnalysis": "Analiżi",
+    "taskRoutingTaskSummarization": "Sommarji",
+    "taskRoutingTaskBackground": "Ħidmiet ta' sfond",
+    "taskRoutingTaskVision": "Stampi",
+    "taskRoutingTaskCreative": "Kitba kreattiva",
+    "taskRoutingTaskChat": "Chat ġenerali",
+    "taskRoutingComplexityTitle": "Ibgħat prompts kumplessi lil mudell aktar b'saħħtu",
+    "taskRoutingComplexityHint": "Punteġġi l-pront minn 0 sa 100 (l-ewwel pront meta mudell wieħed għal kull konverżazzjoni jkun mixgħul). It-talbiet tal-aġenti fil-limitu jew 'il fuq imorru għall-mudell hawn taħt; talbiet mingħajr għodda, kompiti fl-isfond u immaġini qatt ma jagħmlu.",
+    "taskRoutingComplexityModel": "Mudell aktar b'saħħtu",
+    "taskRoutingComplexityThreshold": "Limitu",
+    "taskRoutingComplexityModelRequired": "Agħżel mudell aktar b'saħħtu biex tixgħel dan.",
+    "taskRoutingStats": "{detected} talbiet iċċekkjati, {routed} routed",
+    "taskRoutingLoadFailed": "Ma tistax tgħabbi s-settings tar-Rotot ta' Task-Aware.",
+    "taskRoutingSaveFailed": "Il-bidla ma setgħetx tiġi salvata. Erġa' pprova.",
     "tasksDetected": "Kompiti individwati",
     "degradationMap": "Mappa tad-Degradazzjoni tal-Mudelli",
     "premiumModel": "Mudell premium",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Ma ġie kkonfigurat l-ebda psewdonimu b’taqbila eżatta.",
     "wildcardRulesTitle": "Regoli Wildcard",
     "noWildcardAliasesConfigured": "Ma ġie kkonfigurat l-ebda psewdonimu wildcard.",
+    "dbAliasesTitle": "DB Aliases",
+    "dbAliasesDesc": "Aliases maħżuna fl-ispazju tal-isem tad-database. Jipparteċipaw fir-rotot minkejja li l-ebda ringiela tas-settings ma turihom hawn.",
+    "noDbAliasesConfigured": "Nru DB aliases maħżuna.",
+    "dbAliasOrphaned": "orfni",
+    "dbAliasOrphanedTitle": "Il-fornitur tal-mira m'għadux jeżisti — talbiet ta' tqabbil ifallu b'401.",
     "overview": "Ħarsa Ġenerali",
     "unknownError": "Żball Mhux Magħruf",
     "pricingSourceLiteLLM": "LiteLLM (Komunità)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Aqbeż reset ta' 5 sigħat meta t-tieqa ta' kull ġimgħa fadal inqas minn dan il-perċentwali.",
     "bankedResetAutoApplyExpiringHoursLabel": "Tieqa tal-kreditu li tiskadi (sigħat)",
     "bankedResetAutoApplyExpiringHoursHint": "Kreditu li jiskadi f'dawn il-bosta sigħat jista' jinfeda anki mingħajr ħajt ta' limitu.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Tieqa tal-kreditu li tiskadi (minuti)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Minuti żejda miżjuda mas-sigħat ta' hawn fuq: b'sigħat 0 u minuti 10, kreditu li jiskadi f'10 minuti jew inqas jikkwalifika. Issettja l-minuti lura għal 0 biex tkompli tuża sigħat sħaħ.",
     "bankedResetAutoApplyExpiringUsedLabel": "Użu minimu tal-kreditu li jiskadi (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Għal krediti li jiskadu, il-kont irid ikun uża mill-inqas dan il-perċentwal tat-tieqa l-aktar traffikuża tiegħu.",
     "bankedResetAutoApplyPoolTitle": "Pool",
@@ -10580,6 +10650,7 @@
         "usa": "Stati Uniti",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Afrika t'Isfel)",
+        "russian": "Russu",
         "full": "Sħiħ"
       },
       "builtinTypes": "Tipi integrati",
@@ -10606,7 +10677,12 @@
         "za_id": "Numri ID tal-Afrika t'Isfel",
         "za_phone": "Numri tat-telefon tal-Afrika t'Isfel",
         "za_vat": "Numri VAT tal-Afrika t'Isfel",
-        "za_tax_ref": "Referenzi tat-taxxa tal-Afrika t'Isfel"
+        "za_tax_ref": "Referenzi tat-taxxa tal-Afrika t'Isfel",
+        "phone_ru": "Numri tat-telefon Russi",
+        "passport_ru": "Passaporti interni Russi",
+        "snils_ru": "Numri Russu SNILS",
+        "inn_ru": "Russa INN tax IDs",
+        "vin": "Numri ta' Identifikazzjoni tal-Vetturi (VIN)"
       },
       "customPatterns": "Mudelli personalizzati",
       "customPatternsDesc": "Il-qbil jiġu sostitwiti b'[CUSTOM_REDACTED]. Sa {max} mudelli. Mudelli b'riskju ta' backtracking katastrofiku jiġu rifjutati.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Test ta' kampjun biex tittestja l-mudell",
       "test": "Ittestja",
       "testMatches": "{count} qbil",
+      "notMaskedInStream": "Fi tweġiba streamed, parti minn dan il-kampjun toħroġ qabel ma l-mudell jaqbel.",
       "testFailed": "Mudell rifjutat: {message}",
       "add": "Żid mudell",
       "saved": "Issejvjat",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Jew għaddi l-port tad-dashboard permezz ta' SSH u erġa' tgħabbi OmniRoute permezz tat-tunnel:",
     "googleLoopbackTunnelNote": "Ibdel {userPlaceholder} bl-isem tal-utent SSH tiegħek, żomm it-terminal miftuħ, imbagħad iftaħ {localUrl} u erġa' qabbad minn hemm.",
     "googleLoopbackHeadlessAlt": "Għal użu kompletament headless mingħajr ebda callback lokali, <a>ikkonfigura l-kredenzjali Google OAuth tiegħek stess</a> flimkien ma' URL bażi pubbliku.",
+    "googlePublicCallbackNotice": "Google se jerġa' jidderieġi lura lejn {redirectUri}, li OmniRoute iservi. Jekk il-browser ma jerġax lura għal dan id-djalogu awtomatikament, ikkopja r-callback URL mill-bar tal-indirizz u waħħalha hawn taħt.",
     "remoteAccessInfo": "Aċċess remot: Peress li qed taċċessa OmniRoute mill-bogħod, wara l-awtorizzazzjoni se tara paġna ta' żball (localhost ma nstabx). Dan huwa normali — sempliċement ikkopja l-URL sħiħ mill-bar tal-indirizzi tal-brawżer tiegħek u waħħlu hawn taħt.",
     "loopbackMismatchTitle": "Id-dħul ma jistax jitlesta minn dan l-indirizz",
     "loopbackMismatchWhatHappened": "X'qed jiġri",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Mit-tarf għat-tarf",
     "throughputRate": "{value} tokens/sec",
     "throughputMeasuredExplanation": "Post-ewwel token juża l-ħin bejn l-ewwel u l-aħħar fornitur jaqra li jġorru l-output u jeskludi l-ewwel token. Tarf sa tarf juża t-tokens kollha tal-output u t-tul kollu tat-talba. Kunsinna buffered tista 'tgħolli r-rata mkejla.",
-    "throughputExplanation": "Iż-żewġ rati jużaw l-akbar fost l-għadd ta' tokens tal-output u tar-raġunament. Il-metrika 'Wara l-ewwel token' teskludi TTFT validu; inkella tuża t-tul sħiħ. Mit-tarf għat-tarf dejjem juża t-tul sħiħ. Risposta b'buffer tista' jkollha rata għolja ta' twassil f'daqqa mingħajr ġenerazzjoni aktar mgħaġġla mill-mudell."
+    "throughputExplanation": "Iż-żewġ rati jużaw l-akbar fost l-għadd ta' tokens tal-output u tar-raġunament. Il-metrika 'Wara l-ewwel token' teskludi TTFT validu; inkella tuża t-tul sħiħ. Mit-tarf għat-tarf dejjem juża t-tul sħiħ. Risposta b'buffer tista' jkollha rata għolja ta' twassil f'daqqa mingħajr ġenerazzjoni aktar mgħaġġla mill-mudell.",
+    "hiddenRows": "{count} mohbija",
+    "hideInternal": "Aħbi intern",
+    "hideInternalTooltip": "Aħbi talbiet interni (mudell-sync, konnessjoni-test, mudell-test, combo-test)",
+    "hideEmbeddings": "Aħbi l-inkorporazzjonijiet",
+    "hideEmbeddingsTooltip": "Aħbi t-talbiet għall-inkorporazzjoni (/v1/embeddings)",
+    "hideCategories": "Kategoriji",
+    "hideCategoriesTitle": "Aħbi l-kategoriji tat-talbiet",
+    "hideCategoriesShowAll": "Uri kollha",
+    "hideCategoriesResetDefaults": "Irrisettja l-inadempjenzi",
+    "categoryEmbeddings": "Inkorporazzjonijiet",
+    "categoryRerank": "Rerank",
+    "categorySearch": "Fittex",
+    "categoryImages": "Stampi",
+    "categoryVideos": "Vidjows",
+    "categoryMusic": "Mużika",
+    "categoryChat": "Chat",
+    "categoryResponses": "Risposti",
+    "categoryMessages": "Messaġġi",
+    "categoryCompletions": "Tlestiriet",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Kollha",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Ċertifikat mhux fdat",
     "investigatingNotice": "Dan l-aġent qed jiġi investigat. Il-hosts u l-funzjonalitajiet esposti mill-API għadhom qed jiġu kkonfermati. Il-konfigurazzjoni se tkun disponibbli ladarba tiġi ddokumentata l-API upstream.",
     "modelMappingsLabel": "Immappjar tal-mudelli",
+    "captureOnlyNotice": "Qbid biss: AgentBridge jirreġistra t-talbiet ta' dan l-aġent lill-hosts ta' hawn fuq fi Traffic Inspector u jgħaddihom mhux mibdula. Mappings tal-mudelli ma japplikawx.",
     "sourceModel": "Mudell tas-sors (nattiv tal-aġent)",
     "targetModel": "Mudell fil-mira (OmniRoute)",
     "noMappings": "Ma ġie kkonfigurat l-ebda mmappjar tal-mudelli. Ħaddem l-assistent tal-konfigurazzjoni biex jidentifika l-mudelli awtomatikament.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Mur crypto/tls HTTP/1.1 Transport",
         "description": "Rotta Antigravity CLI talbiet barra permezz tas-sidecar Go HTTP/1.1 fakultattiv. Is-sidecar trid tkun disponibbli fl-istartjar. Il-ġibda standard jintuża meta s-sidecar ma tkunx disponibbli jew meta terġa' tipprova tkun sigura. Mitfi awtomatikament."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag Cache-Talbiet Saħħan",
+        "description": "Aħżen it-tip ta 'talba cache_warm fir-reġistru tas-sejħiet għal talba li tillimita l-output tagħha f'token 1 (max_tokens, max_completion_tokens jew max_output_tokens) u ssemmi sessjoni tal-klijent, il-forma ta' replay sħun fil-pront-cache, sabiex it-traffiku sħun jista 'jingħad apparti mid-dawriet tal-utent. Tag log biss: il-counters tar-rotot, tal-kwota u tal-użu ma jinbidlux. Mitfi b'mod awtomatiku: dawk ir-ringieli jżommu tip ta' talba vojta, bħal qabel."
       }
     },
     "envOnlyHint": "Aqra mill-ambjent tal-iskjerament. Id-daxxbord ma jistax ibiddilha."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Kif spiss dan il-lista tiġi re-fetch mill-server.",
     "autoRefresh": "Agħġor awtomatiku",
     "loading": "Qed jitla' l-konversazzjonijiet...",
+    "noConversations": "Għadu l-ebda konversazzjonijiet b'ħafna dawriet.",
+    "generating": "Ġenerazzjoni...",
+    "turnsCount": "{count, plural, one {# dawran} other {# dawriet}}",
     "colConversation": "Kuntatt",
     "colTurns": "Mumenti",
     "colContinuation": "Continwazzjoni",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Iffatta",
     "btnEnable": "Iffatta",
     "btnEdit": "Edit",
-    "btnDelete": "Iċħud"
+    "btnDelete": "Iċħud",
+    "fieldName": "Isem",
+    "fieldNamePlaceholder": "Maħżen tal-produzzjoni",
+    "fieldType": "Tip ta' destinazzjoni",
+    "keepStoredValue": "Ħalli vojt biex iżżomm il-valur maħżun",
+    "fieldBatchSize": "Daqs tal-lott",
+    "fieldBatchSizeHint": "Ringieli għal kull lott tal-cursor",
+    "fieldMaxRows": "Ringieli massimu għal kull ġirja",
+    "fieldMaxRowsHint": "Tappijiet ġirja waħda fis-siegħa",
+    "fieldIncludeBodies": "Esportazzjoni prompts u tweġibiet",
+    "fieldIncludeBodiesNotice": "Tibgħat it-tagħbija tat-talba u r-rispons murija fil-pannell tad-dettall tar-Zkuk, inklużi l-fehmiet tal-klijent u l-fornitur ta’ kull sejħa. L-oqsma tal-kredenzjali huma redatti. Ċwievet pasted fi pront mhumiex. Id-dejta personali fil-prontijiet u r-risposti tintbagħat mikxufa sakemm il-maskra PII (PII_RESPONSE_SANITIZATION, off b'mod awtomatiku) ma tkunx fuq meta s-sejħa ġiet irreġistrata. Sejħiet magħmula b'ċavetta API mingħajr log ma jaħżnu l-ebda payloads, għalhekk ma jġorru xejn.",
+    "fieldMaxBodyBytes": "Bytes tat-tagħbija massima għal kull qasam",
+    "fieldMaxBodyBytesHint": "It-tagħbijiet itwal huma maqtugħin, mhux waqgħu",
+    "fieldEnabled": "Enabled — jinkludu fl-esportazzjoni fis-siegħa",
+    "saveChanges": "Issejvja l-bidliet",
+    "createDestination": "Oħloq destinazzjoni",
+    "editDialogTitle": "Editja d-destinazzjoni tal-esportazzjoni",
+    "addDialogTitle": "Żid id-destinazzjoni tal-esportazzjoni"
   },
   "cliproxyHealth": {
     "cardTitle": "Accounts tal-CLIProxyAPI",

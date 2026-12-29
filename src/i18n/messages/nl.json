@@ -369,6 +369,8 @@
     "skipToContent": "Ga naar de inhoud",
     "maintenanceServerIssues": "De server ondervindt problemen. Sommige functies zijn mogelijk niet beschikbaar.",
     "maintenanceServerUnreachable": "De server is onbereikbaar. Opnieuw verbinding maken...",
+    "sessionEnded": "Uw sessie is beëindigd. Kopieer alles wat u nog niet hebt opgeslagen en meld u vervolgens opnieuw aan.",
+    "signInAgain": "Meld u opnieuw aan",
     "accept": "Accepteer",
     "accountId": "Account-ID",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Strikt",
     "queryPlaceholder": "Voer een zoekopdracht in...",
     "providerAuto": "automatisch (goedkoopste)",
+    "comboOption": "Combo: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "nieuws",
     "optionAny": "alle",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — zelf gehoste vloot van codeeragents; één auth-profiel wijst ze allemaal naar OmniRoute",
       "whycodes": "WhyCodes autonome CLI-agent met OpenAI-compatibele basis-URL",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp coderingsagent — aangepaste provider via ~/.vibe/config.toml",
-      "zed": "Zed-code-editor — ingebouwde agent via een OpenAI-compatibele provider"
+      "zed": "Zed-code-editor — ingebouwde agent via een OpenAI-compatibele provider",
+      "atomcode": "AtomCode terminalcoderingsagent met een OpenAI-compatibele provider in config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Voor Kiro is een Amazon-account vereist."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Installeren",
+            "desc": "npm installeer -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Basis URL"
+          },
+          "3": {
+            "title": "API sleutel"
+          },
+          "4": {
+            "title": "Selecteer Model"
+          },
+          "5": {
+            "title": "Voeg de aanbieder toe",
+            "desc": "Voeg het onderstaande blok toe aan config.toml. Als het bestand al een omniroute-account heeft, bewerk dan dat item: TOML staat niet twee keer dezelfde tabel toe."
+          },
+          "6": {
+            "title": "Maak er het standaardmodel van"
+          }
+        },
+        "notes": {
+          "0": "AtomCode leest ~/.atomcode/config.toml of $ATOMCODE_HOME/config.toml wanneer die variabele is ingesteld. Voor een ander model voegt u nog een [models.* ] tafel met hetzelfde account. AtomCode gaat uit van een contextvenster van 128.000 tokens; stel context_window in de modeltabel in als de jouwe verschilt."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Globale modelzoektocht (Aangepaste combinatie)",
     "builderGlobalSearchPlaceholder": "Zoek modellen bij alle aanbieders (bijv. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Alles toevoegen",
+    "builderGlobalAddSelected": "Geselecteerde toevoegen ({count})",
+    "builderGlobalClearSelection": "Duidelijke selectie",
+    "builderGlobalHiddenSelections": "{count} geselecteerd buiten deze resultaten",
+    "builderGlobalSelectModel": "Selecteer {model} uit {provider}",
     "builderGlobalShortcuts": "Sneltoetsen:",
     "builderGlobalNoResults": "Geen model gevonden voor \"{query}\".",
     "builderGlobalProviderLabel": "Aanbieder:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Plaatshouder voor Grok Web-cookie",
     "herokuBaseUrlHint": "Hint voor Heroku-basis-URL",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Behoud de standaardwaarde voor Firecrawl-cloud of voer de URL van uw zelf-gehoste Firecrawl-server in. Webzoekopdrachten weigeren lokale en privéadressen, tenzij de serverinstellingen dit toestaan.",
     "hideEmail": "E-mailadres verbergen",
     "imageProviders": "Afbeeldingsproviders",
     "videoProviders": "Videogeneratie",
     "embeddingRerankProviders": "Insluitingen en herrangschikking",
     "imagesShortLabel": "Kort label voor afbeeldingen",
     "llmProviders": "LLM-providers",
-    "localProviderApiKeyOptionalHint": "Hint voor optionele API-sleutel van lokale provider",
-    "localProviderBaseUrlHint": "Hint voor basis-URL van lokale provider",
+    "localServerApiKeyOptionalHint": "Optioneel. Laat dit leeg als uw {provider} server geen API sleutel vereist.",
+    "localServerBaseUrlHint": "URL van uw {provider} server. Standaard: {baseUrl}",
     "localProviders": "Lokale providers",
     "maxConcurrentWholeNumberError": "Fout: maximum aantal gelijktijdige aanvragen moet een geheel getal zijn",
     "m365TierLabel": "Copilot-tier",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Zet deze provider vast op een routerings-tier in plaats van OmniRoute dit te laten afleiden uit de modelprijzen.",
     "museSparkWebCookieHint": "Hint voor Muse Spark Web-cookie",
     "museSparkWebCookiePlaceholder": "Plaatshouder voor Muse Spark Web-cookie",
+    "nativeJsonSchemaDescription": "Geef response_format json_schema ongewijzigd door in plaats van het te downgraden naar json_object.",
+    "nativeJsonSchemaLabel": "Ondersteuning voor native JSON schema's",
     "oauth": "OAuth",
     "openCliTools": "CLI-tools openen",
     "openSettings": "Instellingen openen",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Detecteert automatisch achtergrondtaken (titels, samenvattingen) en routeert naar goedkopere modellen",
     "enableDegradation": "Achtergrond Degradatie Inschakelen",
     "enableDegradationHint": "Wanneer ingeschakeld, worden achtergrondtaken zoals titelgeneratie en samenvattingen automatisch naar goedkopere modellen gerouteerd",
+    "taskRoutingTitle": "Taakbewuste routering",
+    "taskRoutingDesc": "Leid elk verzoek door naar het model dat u kiest voor het soort taak",
+    "taskRoutingEnable": "Schakel Taakbewuste routering in",
+    "taskRoutingEnableHint": "Wanneer ingeschakeld, wordt het model waar een client om vraagt vervangen door het model dat is ingesteld voor het taaktype van het verzoek. Standaard uitgeschakeld.",
+    "taskRoutingAnchorTitle": "Eén model per gesprek",
+    "taskRoutingAnchorHint": "Beslis op basis van de eerste prompt van het gesprek en bewaar dat model elke beurt, zodat de promptcache warm blijft. Aanbevolen voor codeermiddelen zoals Claude Code en Codex.",
+    "taskRoutingModelsTitle": "Model per taaktype",
+    "taskRoutingModelsHint": "Laat een taaktype leeg om het model te behouden waar de klant om heeft gevraagd.",
+    "taskRoutingKeepRequested": "Bewaar het gevraagde model",
+    "taskRoutingRestoreDefaults": "Standaardwaarden herstellen",
+    "taskRoutingTaskCoding": "Codering",
+    "taskRoutingTaskAnalysis": "Analyse",
+    "taskRoutingTaskSummarization": "Samenvattingen",
+    "taskRoutingTaskBackground": "Achtergrondtaken",
+    "taskRoutingTaskVision": "Afbeeldingen",
+    "taskRoutingTaskCreative": "Creatief schrijven",
+    "taskRoutingTaskChat": "Algemeen gesprek",
+    "taskRoutingComplexityTitle": "Stuur complexe aanwijzingen naar een sterker model",
+    "taskRoutingComplexityHint": "Scoort de prompt van 0 tot 100 (de eerste prompt wanneer één model per gesprek is ingeschakeld). Agentverzoeken op of boven de drempel gaan naar het onderstaande model; verzoeken zonder tools, achtergrondtaken en afbeeldingen doen dat nooit.",
+    "taskRoutingComplexityModel": "Sterker model",
+    "taskRoutingComplexityThreshold": "Drempelwaarde",
+    "taskRoutingComplexityModelRequired": "Kies een sterker model om dit aan te zetten.",
+    "taskRoutingStats": "{detected} verzoeken gecontroleerd, {routed} gerouteerd",
+    "taskRoutingLoadFailed": "Kan Taakbewuste routering-instellingen niet laden.",
+    "taskRoutingSaveFailed": "De wijziging kan niet worden opgeslagen. Probeer het opnieuw.",
     "tasksDetected": "Taken gedetecteerd",
     "degradationMap": "Model Degradatie Kaart",
     "premiumModel": "Premiummodel",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Geen aliassen voor exacte overeenkomsten geconfigureerd.",
     "wildcardRulesTitle": "Jokertekenregels",
     "noWildcardAliasesConfigured": "Geen jokertekenaliassen geconfigureerd.",
+    "dbAliasesTitle": "DB aliassen",
+    "dbAliasesDesc": "Aliassen opgeslagen in de databasenaamruimte. Ze nemen deel aan de routering, ook al worden ze hier niet weergegeven in een rij met instellingen.",
+    "noDbAliasesConfigured": "Geen DB aliassen opgeslagen.",
+    "dbAliasOrphaned": "wees",
+    "dbAliasOrphanedTitle": "De provider van het doel bestaat niet meer. — matchingsverzoeken mislukken met 401.",
     "overview": "Overzicht",
     "unknownError": "Onbekende fout",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Sla een reset van 5 uur over als het wekelijkse venster minder dan dit percentage over heeft.",
     "bankedResetAutoApplyExpiringHoursLabel": "Aflopend kredietvenster (uren)",
     "bankedResetAutoApplyExpiringHoursHint": "Een tegoed dat binnen dit aantal uren vervalt, kan zelfs zonder limietmuur worden ingewisseld.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Aflopend kredietvenster (minuten)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Extra minuten toegevoegd aan de bovenstaande uren: bij uren 0 en minuten 10 komt een tegoed dat over 10 minuten of minder vervalt in aanmerking. Zet de minuten terug op 0 om hele uren te blijven gebruiken.",
     "bankedResetAutoApplyExpiringUsedLabel": "Minimaal gebruik van aflopend krediet (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Voor aflopende tegoeden moet het account ten minste dit percentage van de drukste periode hebben gebruikt.",
     "bankedResetAutoApplyPoolTitle": "Zwembad",
@@ -10580,6 +10650,7 @@
         "usa": "VS",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Zuid-Afrika)",
+        "russian": "Russisch",
         "full": "Volledig"
       },
       "builtinTypes": "Ingebouwde typen",
@@ -10606,7 +10677,12 @@
         "za_id": "Zuid-Afrikaanse ID nummers",
         "za_phone": "Zuid-Afrikaanse telefoonnummers",
         "za_vat": "Zuid-Afrikaanse VAT nummers",
-        "za_tax_ref": "Zuid-Afrikaanse belastingreferenties"
+        "za_tax_ref": "Zuid-Afrikaanse belastingreferenties",
+        "phone_ru": "Russische telefoonnummers",
+        "passport_ru": "Russische interne paspoorten",
+        "snils_ru": "Russische SNILS nummers",
+        "inn_ru": "Russische INN -belasting IDs",
+        "vin": "Voertuigidentificatienummers (VIN)"
       },
       "customPatterns": "Aangepaste patronen",
       "customPatternsDesc": "Overeenkomsten worden vervangen door [CUSTOM_REDACTED]. Maximaal {max} patronen. Patronen met risico op catastrofale backtracking worden geweigerd.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Voorbeeldtekst om het patroon op te testen",
       "test": "Testen",
       "testMatches": "{count} overeenkomsten",
+      "notMaskedInStream": "In een gestreamd antwoord zou een deel van dit voorbeeld verdwijnen voordat het patroon overeenkomt.",
       "testFailed": "Patroon geweigerd: {message}",
       "add": "Patroon toevoegen",
       "saved": "Opgeslagen",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Of of de dashboardpoort via SSH doorsturen en OmniRoute via de tunnel opnieuw laden:",
     "googleLoopbackTunnelNote": "Vervang {userPlaceholder} door je SSH-gebruikersnaam, houd de terminal open, open vervolgens {localUrl} en maak opnieuw verbinding vanaf daar.",
     "googleLoopbackHeadlessAlt": "Voor volledig headless gebruik zonder lokale callback, <a>configureer je eigen Google OAuth-gegevens</a> plus een openbare basis-URL.",
+    "googlePublicCallbackNotice": "Google zal terugsturen naar {redirectUri}, waar OmniRoute voor dient. Als de browser niet automatisch naar dit dialoogvenster terugkeert, kopieer dan de callback URL uit de adresbalk en plak deze hieronder.",
     "remoteAccessInfo": "Toegang op afstand: Omdat u OmniRoute op afstand gebruikt, ziet u na autorisatie een foutpagina (localhost niet gevonden). Dit is normaal: kopieer gewoon de volledige URL uit de adresbalk van uw browser en plak deze hieronder.",
     "loopbackMismatchTitle": "Aanmelden kan niet worden voltooid vanaf dit adres",
     "loopbackMismatchWhatHappened": "Wat gebeurt er",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "End-to-end",
     "throughputRate": "{value} tokens/sec",
     "throughputMeasuredExplanation": "Post-first-token gebruikt de tijd tussen de eerste en de laatste providerlezing met uitvoer en sluit het eerste token uit. End-to-end gebruikt alle uitvoertokens en de volledige aanvraagduur. Gebufferde toediening kan de gemeten snelheid verhogen.",
-    "throughputExplanation": "Beide snelheden gebruiken het hoogste van de output- en reasoning-tokentellingen. Na eerste token sluit een geldige TTFT uit; anders wordt de volledige duur gebruikt. End-to-end gebruikt altijd de volledige duur. Een gebufferde respons kan een hoge piekleveringssnelheid hebben zonder dat het model sneller genereert."
+    "throughputExplanation": "Beide snelheden gebruiken het hoogste van de output- en reasoning-tokentellingen. Na eerste token sluit een geldige TTFT uit; anders wordt de volledige duur gebruikt. End-to-end gebruikt altijd de volledige duur. Een gebufferde respons kan een hoge piekleveringssnelheid hebben zonder dat het model sneller genereert.",
+    "hiddenRows": "{count} verborgen",
+    "hideInternal": "Intern verbergen",
+    "hideInternalTooltip": "Interne verzoeken verbergen (modelsynchronisatie, verbindingstest, modeltest, combotest)",
+    "hideEmbeddings": "Insluitingen verbergen",
+    "hideEmbeddingsTooltip": "Insluitingsverzoeken verbergen (/v1/embeddings)",
+    "hideCategories": "Categorieën",
+    "hideCategoriesTitle": "Verzoekcategorieën verbergen",
+    "hideCategoriesShowAll": "Toon alles",
+    "hideCategoriesResetDefaults": "Standaardwaarden opnieuw instellen",
+    "categoryEmbeddings": "Inbedding",
+    "categoryRerank": "Herrangschikken",
+    "categorySearch": "Zoekopdracht",
+    "categoryImages": "Afbeeldingen",
+    "categoryVideos": "Video's",
+    "categoryMusic": "Muziek",
+    "categoryChat": "Chatten",
+    "categoryResponses": "Reacties",
+    "categoryMessages": "Berichten",
+    "categoryCompletions": "Voltooiingen",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Alles",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Certificaat niet vertrouwd",
     "investigatingNotice": "Deze agent wordt onderzocht. Hosts en API-oppervlak worden nog bevestigd. Configuratie is beschikbaar zodra de upstream API is gedocumenteerd.",
     "modelMappingsLabel": "Modeltoewijzingen",
+    "captureOnlyNotice": "Alleen vastleggen: AgentBridge registreert de verzoeken van deze agent naar de bovenstaande hosts in Traffic Inspector en stuurt ze ongewijzigd door. Modeltoewijzingen zijn niet van toepassing.",
     "sourceModel": "Bronmodel (agent-native)",
     "targetModel": "Doelmodel (OmniRoute)",
     "noMappings": "Geen modelkoppelingen geconfigureerd. Voer de installatiewizard uit om modellen automatisch te detecteren.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antizwaartekracht CLI: Ga crypto/tls HTTP/1.1 Transport",
         "description": "Routeer uitgaande verzoeken van Antigravity CLI via de optionele Go HTTP/1.1 zijspan. Het zijspan moet bij het opstarten aanwezig zijn. Standaard ophalen wordt gebruikt wanneer het zijspan niet beschikbaar is of een nieuwe poging veilig is. Standaard uitgeschakeld."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag cache-warme verzoeken",
+        "description": "Bewaar verzoektype cache_warm in het oproeplogboek voor een verzoek dat de uitvoer beperkt tot 1 token (max_tokens, max_completion_tokens of max_output_tokens) en een clientsessie benoemt, in de vorm van een warme herhaling van prompt-cache, zodat warm verkeer kan worden verteld, afgezien van gebruikersbeurten. Alleen een logtag: routing-, quota- en gebruikstellers zijn ongewijzigd. Standaard uitgeschakeld: deze rijen behouden een leeg verzoektype, zoals voorheen."
       }
     },
     "envOnlyHint": "Lezen vanuit de implementatieomgeving. Het dashboard kan dit niet veranderen."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Hoe vaak deze lijst opnieuw wordt opgehaald van de server.",
     "autoRefresh": "Automatisch vernieuwen",
     "loading": "Gesprekken laden...",
+    "noConversations": "Nog geen multi-turn gesprekken.",
+    "generating": "Genereren…",
+    "turnsCount": "{count, plural, one {# beurt} other {# draait}}",
     "colConversation": "Gesprek",
     "colTurns": "Beurten",
     "colContinuation": "Vervolg",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Uitschakelen",
     "btnEnable": "Inschakelen",
     "btnEdit": "Bewerken",
-    "btnDelete": "Verwijderen"
+    "btnDelete": "Verwijderen",
+    "fieldName": "Naam",
+    "fieldNamePlaceholder": "Productie magazijn",
+    "fieldType": "Bestemmingstype",
+    "keepStoredValue": "Laat dit leeg om de opgeslagen waarde te behouden",
+    "fieldBatchSize": "Batchgrootte",
+    "fieldBatchSizeHint": "Rijen per cursorbatch",
+    "fieldMaxRows": "Max. rijen per run",
+    "fieldMaxRowsHint": "Maximaal één run per uur",
+    "fieldIncludeBodies": "Exporteer prompts en antwoorden",
+    "fieldIncludeBodiesNotice": "Verzendt de verzoek- en antwoordpayloads die worden weergegeven in het detailvenster Logboeken, inclusief de client- en providerweergaven van elk gesprek. Inloggegevensvelden worden geredigeerd. Sleutels die in een prompt zijn geplakt, zijn dat niet. Persoonlijke gegevens in prompts en antwoorden worden ontmaskerd verzonden, tenzij PII maskering (PII_RESPONSE_SANITIZATION, standaard uitgeschakeld) was ingeschakeld toen de oproep werd geregistreerd. Gesprekken met een API -sleutel zonder logboek slaan geen payloads op, dus ze dragen er geen.",
+    "fieldMaxBodyBytes": "Max. payloadbytes per veld",
+    "fieldMaxBodyBytesHint": "Langere ladingen worden ingekort en niet weggelaten",
+    "fieldEnabled": "— -opname ingeschakeld in de uurlijkse export",
+    "saveChanges": "Wijzigingen opslaan",
+    "createDestination": "Bestemming creëren",
+    "editDialogTitle": "Exportbestemming bewerken",
+    "addDialogTitle": "Exportbestemming toevoegen"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI-accounten",

@@ -12,11 +12,11 @@
 
 **تخلیق کار [Diego Souza](https://github.com/diegosouzapw)**
 
-<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — کوڈنگ کبھی نہ روکیں۔ ہر AI ٹول → 541 فراہم کنندگان — 140+ مفت پیشکش کے ساتھ — ایک endpoint کے ذریعے۔ Claude Code، Codex، Cursor، Cline، Copilot اور Antigravity کو خودکار fallback کے ساتھ مفت Claude / GPT / Gemini میں جوڑیں۔ RTK + Caveman کی stacked compression سے 15–95% tokens (~89% اوسط) کی بچت — limits کبھی نہ پہنچیں۔ 541 AI فراہم کنندگان · 140+ مفت پیشکش کے ساتھ · 22 routing strategies · شروع کرنے کے لیے $0۔ ہر catalog row کو جمع کرتے ہوئے ماہانہ ~11.8B مفت tokens، ختم شدہ پیشکشیں بھی شامل"/>
+<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — کوڈنگ کبھی نہ روکیں۔ ہر AI ٹول → 548 فراہم کنندگان — 140+ مفت پیشکش کے ساتھ — ایک endpoint کے ذریعے۔ Claude Code، Codex، Cursor، Cline، Copilot اور Antigravity کو خودکار fallback کے ساتھ مفت Claude / GPT / Gemini میں جوڑیں۔ RTK + Caveman کی stacked compression سے 15–95% tokens (~89% اوسط) کی بچت — limits کبھی نہ پہنچیں۔ 548 AI فراہم کنندگان · 140+ مفت پیشکش کے ساتھ · 22 routing strategies · شروع کرنے کے لیے $0۔ ہر catalog row کو جمع کرتے ہوئے ماہانہ ~11.8B مفت tokens، ختم شدہ پیشکشیں بھی شامل"/>
 
 <br/>
 
-**ماہانہ ~11.8B\* مفت tokens۔ 541 فراہم کنندگان، 78 کو مفت رسائی حاصل ہے۔ 311 منفرد مفت models۔**
+**ماہانہ ~11.8B\* مفت tokens۔ 548 فراہم کنندگان، 78 کو مفت رسائی حاصل ہے۔ 311 منفرد مفت models۔**
 
 OmniRoute درجنوں AI فراہم کنندگان کے مفت tiers کو ایک واحد `/v1` API کے پیچھے رکھتا ہے، ساتھ ہی آپ کی paid keys اور کوئی بھی custom OpenAI-compatible یا Anthropic endpoint بھی شامل کرتا ہے۔ یہ ہر request کے لیے ایک route منتخب کرتا ہے اور جب کوئی فراہم کنندہ اپنی limit تک پہنچ جائے تو اگلے فراہم کنندہ پر منتقل ہو جاتا ہے۔ یہ ہر quota کو track کرتا ہے، تاکہ آپ کو معلوم رہے کہ کتنا باقی ہے، اور prompt compression ہر quota کو زیادہ دیر تک چلنے دیتی ہے۔ یہ سب مفت اور open source ہے۔
 
@@ -213,7 +213,7 @@ curl http://localhost:20128/v1/chat/completions \
 
 # وعدہ
 
-<img src="../../diagrams/promise-pillars.svg" width="100%" alt="وعدہ — ایک اینڈ پوائنٹ اور 541 فراہم کنندگان۔ خودکار فال بیک اس وقت تک روٹنگ جاری رکھتا ہے جب تک کوئی دوسرا صحت مند ہدف دستیاب ہو۔ چھ ستون: 541 فراہم کنندگان کے درمیان مضبوط فال بیک · اہل ورک لوڈز پر ٹوکن کی بچت 95% تک · 0 ڈالر سے آغاز، 140+ فراہم کنندگان کے ساتھ جن میں مفت پیشکش موجود ہے، اور 59 ایسے فراہم کنندگان جو مستقل یا keyless طور پر ہمیشہ مفت ہیں · ایک کنفیگ کے ذریعے 39 CLI/agent انٹیگریشنز · /v1 پر OpenAI، Claude، Gemini اور Responses API مطابقت · پروڈکشن کنٹرولز، جن میں سرکٹ بریکرز، TLS stealth، MCP کے 129 ٹولز، A2A، میموری، گارڈ ریلز، ایولز، اور 9,500+ ٹریک کیے گئے ٹیسٹ فائلز میں 65,000+ جامد ٹیسٹ ڈیکلریشنز شامل ہیں۔"/>
+<img src="../../diagrams/promise-pillars.svg" width="100%" alt="وعدہ — ایک اینڈ پوائنٹ اور 548 فراہم کنندگان۔ خودکار فال بیک اس وقت تک روٹنگ جاری رکھتا ہے جب تک کوئی دوسرا صحت مند ہدف دستیاب ہو۔ چھ ستون: 548 فراہم کنندگان کے درمیان مضبوط فال بیک · اہل ورک لوڈز پر ٹوکن کی بچت 95% تک · 0 ڈالر سے آغاز، 140+ فراہم کنندگان کے ساتھ جن میں مفت پیشکش موجود ہے، اور 59 ایسے فراہم کنندگان جو مستقل یا keyless طور پر ہمیشہ مفت ہیں · ایک کنفیگ کے ذریعے 39 CLI/agent انٹیگریشنز · /v1 پر OpenAI، Claude، Gemini اور Responses API مطابقت · پروڈکشن کنٹرولز، جن میں سرکٹ بریکرز، TLS stealth، MCP کے 129 ٹولز، A2A، میموری، گارڈ ریلز، ایولز، اور 9,500+ ٹریک کیے گئے ٹیسٹ فائلز میں 65,000+ جامد ٹیسٹ ڈیکلریشنز شامل ہیں۔"/>
 
 <br/>
 <br/>
@@ -366,7 +366,7 @@ banned، expired اور out-of-credit کنکشن آخری حالتیں ہیں، 
 
 ## OmniRoute کو ممتاز کیا بناتا ہے
 
-<img src="../../diagrams/comparison-table.svg" width="100%" alt="OmniRoute کو ممتاز کرنے والی خصوصیات — 9router، OpenRouter، CLIProxyAPI اور LiteLLM کے مقابلے میں 13 صلاحیتوں کا تاریخ زدہ فیچر اسنیپ شاٹ۔ OmniRoute: 541 فراہم کنندگان، 140+ فراہم کنندگان جن کی مفت پیشکش موجود ہے، 22 روٹنگ حکمتِ عملیاں، 13-انجن ٹوکن کمپریشن، 129 ٹولز کے ساتھ بلٹ اِن MCP سرور، A2A ایجنٹ پروٹوکول، مستقل میموری، گارڈ ریلز، کلاؤڈ ایجنٹس، TLS فنگرپرنٹ اسٹیلتھ، Desktop/Termux/PWA اور 67 i18n UI لوکیلز۔ OmniRoute MIT لائسنس یافتہ اور خود میزبانی کے قابل ہے۔ حریفوں کی صلاحیتیں اور تعداد تبدیل ہو سکتی ہیں؛ منسلک طریقۂ کار دیکھیں۔"/>
+<img src="../../diagrams/comparison-table.svg" width="100%" alt="OmniRoute کو ممتاز کرنے والی خصوصیات — 9router، OpenRouter، CLIProxyAPI اور LiteLLM کے مقابلے میں 13 صلاحیتوں کا تاریخ زدہ فیچر اسنیپ شاٹ۔ OmniRoute: 548 فراہم کنندگان، 140+ فراہم کنندگان جن کی مفت پیشکش موجود ہے، 22 روٹنگ حکمتِ عملیاں، 13-انجن ٹوکن کمپریشن، 129 ٹولز کے ساتھ بلٹ اِن MCP سرور، A2A ایجنٹ پروٹوکول، مستقل میموری، گارڈ ریلز، کلاؤڈ ایجنٹس، TLS فنگرپرنٹ اسٹیلتھ، Desktop/Termux/PWA اور 67 i18n UI لوکیلز۔ OmniRoute MIT لائسنس یافتہ اور خود میزبانی کے قابل ہے۔ حریفوں کی صلاحیتیں اور تعداد تبدیل ہو سکتی ہیں؛ منسلک طریقۂ کار دیکھیں۔"/>
 
 <sub>📊 مکمل طریقۂ کار اور فی فیچر تفصیل بمقابلہ 9router، OpenRouter، CLIProxyAPI اور LiteLLM → [`docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md)</sub>
 
@@ -728,11 +728,11 @@ deyin.ai اور Zoo Code کیٹلاگ یا CLI manifest میں شامل نہیں
 
 <a id="ai-providers"></a>
 
-## 541 AI فراہم کنندگان، 78 کو مفت رسائی حاصل ہے
+## 548 AI فراہم کنندگان، 78 کو مفت رسائی حاصل ہے
 
 ہر عدد کسی مختلف چیز کو شمار کرتا ہے۔ ان میں سے کسی کو دوسرے میں شامل نہیں کیا گیا۔
 
-<img src="../../diagrams/provider-numbers.svg" width="100%" alt="ہر عدد کیا شمار کرتا ہے۔ 541 رجسٹرڈ فراہم کنندگان۔ 140+ کو مفت پیشکش کے ساتھ نشان زد کیا گیا ہے۔ 78 کو مفت رسائی حاصل ہے: 75 کو API key کے ساتھ، 1 کو key کے بغیر، 2 کو tool account کے ذریعے، اور 0 کو web chat کے ذریعے۔ مفت رسائی والی 369 catalog rows، 311 منفرد مفت models، 40 recurring یا keyless providers، اور شائع شدہ quota والے 34 pools۔ ہر catalog row کو شامل کرتے ہوئے، ختم شدہ پیشکشوں سمیت، ماہانہ تقریباً ~11.8B مفت tokens؛ ہر مشترکہ quota کو صرف ایک بار شمار کرتے ہوئے ماہانہ تقریباً ~135M۔"/>
+<img src="../../diagrams/provider-numbers.svg" width="100%" alt="ہر عدد کیا شمار کرتا ہے۔ 548 رجسٹرڈ فراہم کنندگان۔ 140+ کو مفت پیشکش کے ساتھ نشان زد کیا گیا ہے۔ 78 کو مفت رسائی حاصل ہے: 75 کو API key کے ساتھ، 1 کو key کے بغیر، 2 کو tool account کے ذریعے، اور 0 کو web chat کے ذریعے۔ مفت رسائی والی 369 catalog rows، 311 منفرد مفت models، 40 recurring یا keyless providers، اور شائع شدہ quota والے 34 pools۔ ہر catalog row کو شامل کرتے ہوئے، ختم شدہ پیشکشوں سمیت، ماہانہ تقریباً ~11.8B مفت tokens؛ ہر مشترکہ quota کو صرف ایک بار شمار کرتے ہوئے ماہانہ تقریباً ~135M۔"/>
 
 <sub>Chat catalog: 255 providers کی static model lists، 3,335 provider/model pairs، 1,614 منفرد raw model IDs۔</sub>
 
@@ -769,7 +769,7 @@ deyin.ai اور Zoo Code کیٹلاگ یا CLI manifest میں شامل نہیں
   </tr>
 </table>
 
-<sub>541 رجسٹرڈ providers میں سے 18 دکھائے گئے ہیں۔ ان سب کو [Provider Reference](docs/reference/PROVIDER_REFERENCE.md) میں دیکھیں۔</sub>
+<sub>548 رجسٹرڈ providers میں سے 18 دکھائے گئے ہیں۔ ان سب کو [Provider Reference](docs/reference/PROVIDER_REFERENCE.md) میں دیکھیں۔</sub>
 
 </div>
 
@@ -868,9 +868,9 @@ deyin.ai اور Zoo Code کیٹلاگ یا CLI manifest میں شامل نہیں
 | npm ڈاؤن لوڈز، گزشتہ 30 دن            |   249,000+ | `omniroute`، جمع کرنے کی تاریخ سے پہلے کے 30 دن                                                  |
 | Docker پلز، دونوں امیجز               | 2,688,000+ | `diegosouzapw/omniroute` اور `cheaperinference/omniroute`، فروری 2026 سے                         |
 | تمام GitHub ریلیز اثاثوں کے ڈاؤن لوڈز |   775,000+ | انسٹالرز کے علاوہ اپ ڈیٹ مینی فیسٹس، سورس آرکائیوز، SBOMs اور اختیاری پیکجز                      |
-| Discord ممبران                        |      2,578 | پروجیکٹ کے Discord server کے ممبران                                                              |
-| Telegram ممبران                       |      2,414 | پروجیکٹ کے Telegram group کے ممبران                                                              |
-| WhatsApp followers                    |        379 | پروجیکٹ کے WhatsApp channel کے followers                                                         |
+| Discord ممبران                        |      2,579 | پروجیکٹ کے Discord server کے ممبران                                                              |
+| Telegram ممبران                       |      2,415 | پروجیکٹ کے Telegram group کے ممبران                                                              |
+| WhatsApp followers                    |        384 | پروجیکٹ کے WhatsApp channel کے followers                                                         |
 | پہلی اشاعت سے npm ڈاؤن لوڈز           | 1,450,000+ | `omniroute`، 14 فروری – 15 نومبر 2026                                                            |
 | Docker پلز، تاریخی امیج               |  2,167,893 | `diegosouzapw/omniroute`، فروری – 29 نومبر 2026                                                  |
 | Docker پلز، تنظیمی امیج               |      7,906 | `cheaperinference/omniroute`، آفیشل امیج، 16 – 29 نومبر 2026                                     |
@@ -1421,12 +1421,12 @@ macOS یا Windows پر Podman ایک remote Podman Machine استعمال کر�
 
 | <img width="2000" height="0" alt=""> پلیٹ فارم |    ویڈیوز |     معلوم ویوز |
 | ---------------------------------------------- | --------: | -------------: |
-| YouTube                                        |     2,547 |     17,527,377 |
-| Instagram                                      |       680 |     18,210,203 |
-| TikTok                                         |       838 |     13,668,846 |
-| **کل**                                         | **4,065** | **49,406,426** |
+| YouTube                                        |     2,622 |     17,527,377 |
+| Instagram                                      |       691 |     18,210,203 |
+| TikTok                                         |       866 |     13,668,846 |
+| **کل**                                         | **4,179** | **49,406,426** |
 
-2026-12-23 کا اسنیپ شاٹ: **4,065 منفرد ویڈیوز** (YouTube 2,547 · TikTok 838 · Instagram 680)، **49,406,426 معلوم ویوز**، **2,505 چینلز اور پروفائلز**۔ ڈپلیکیٹس کو کینونیکل URL کے ذریعے ضم کیا گیا ہے اور سب سے زیادہ تعداد برقرار رکھی گئی ہے؛ جن ویڈیوز کے ویوز کی تعداد ابھی دستیاب نہیں، انہیں شمار نہیں کیا گیا۔ جمع کرنے کے اوقات پلیٹ فارم کے لحاظ سے مختلف ہوتے ہیں۔
+2026-12-23 کا اسنیپ شاٹ: **4,179 منفرد ویڈیوز** (YouTube 2,622 · TikTok 866 · Instagram 691)، **49,406,426 معلوم ویوز**، **2,588 چینلز اور پروفائلز**۔ ڈپلیکیٹس کو کینونیکل URL کے ذریعے ضم کیا گیا ہے اور سب سے زیادہ تعداد برقرار رکھی گئی ہے؛ جن ویڈیوز کے ویوز کی تعداد ابھی دستیاب نہیں، انہیں شمار نہیں کیا گیا۔ جمع کرنے کے اوقات پلیٹ فارم کے لحاظ سے مختلف ہوتے ہیں۔
 
 ### اگر آپ نے ویڈیو بنائی ہے
 
@@ -1477,7 +1477,7 @@ OmniRoute کن ٹیکنالوجیز کے ساتھ بنایا گیا ہے، جی�
   <tr><td nowrap><b>رن ٹائم</b></td><td>Node.js <code>&gt;=22.22.2 &lt;23 || &gt;=24.0.0 &lt;27</code> (22.x، 22.22.2 سے، اور 24.x سے 26.x تک)۔ Bun 1.4.5 صرف چند build scripts چلانے اور بہترین کوشش پر مبنی مطابقت کے راستے کے لیے پن کیا گیا ہے؛ یہ معاونت یافتہ رن ٹائم نہیں ہے</td></tr>
   <tr><td nowrap><b>زبان</b></td><td>ایپ اور اسٹریمنگ انجن کے لیے TypeScript 6 (<code>src/</code> اور <code>open-sse/</code>)؛ <code>bin/</code> میں موجود <code>omniroute</code> CLI، ES-module JavaScript ہے</td></tr>
   <tr><td nowrap><b>فریم ورک</b></td><td>Next.js 16 + React 19 + Tailwind CSS 4، جس میں vendored Keak CI UI Kit (<code>packages/ui-kit</code>) شامل ہے</td></tr>
-  <tr><td nowrap><b>Database</b></td><td>better-sqlite3 کے ذریعے WAL journaling کے ساتھ SQLite، اور driver fallback chain — <code>src/lib/db/</code> میں 213 modules، 281 migrations</td></tr>
+  <tr><td nowrap><b>Database</b></td><td>better-sqlite3 کے ذریعے WAL journaling کے ساتھ SQLite، اور driver fallback chain — <code>src/lib/db/</code> میں 216 modules، 283 migrations</td></tr>
   <tr><td nowrap><b>میموری</b></td><td>SQLite FTS5 فل ٹیکسٹ سرچ + typed decay کے ساتھ int8-quantized ویکٹر embeddings؛ اختیاری Qdrant</td></tr>
   <tr><td nowrap><b>اسکیماز</b></td><td>Zod 4 — API contracts اور MCP ٹول کے input/output کی توثیق</td></tr>
   <tr><td nowrap><b>پروٹوکولز</b></td><td>MCP (stdio / SSE / Streamable HTTP، 129 ٹولز) + A2A v0.3 (JSON-RPC 2.0 + SSE)، A2A v1.0 کلائنٹ مطابقت کے ساتھ</td></tr>

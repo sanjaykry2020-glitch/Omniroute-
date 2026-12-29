@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Limit müsbət tam ədəd olmalıdır.",
     "starHint": "★ OmniRoute pulsuzdur. Əgər kömək etdisə, ulduz başqalarına onu tapmağa kömək edir: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} yalnız bu maşında işləyir, lakin hədəf {server} dir. Heç nə dəyişməyib.",
+    "useThere": "  Həmin server üçün işləyin: omniroute {alternative}",
+    "runOnThatMachine": "  Həmin server üçün onu həmin maşında işə salın.",
+    "runHere": "  Bu maşın üçün istifadə edin: --base-url {url}",
+    "actsHere": "omniroute {command} bu maşında işləyir, {server} də deyil.",
+    "needsValue": "--base-url və --context bir dəyər lazımdır. Heç nə dəyişməyib."
+  },
   "setup": {
     "title": "OmniRoute Quraşdırılması",
+    "database": "Verilənlər bazası: {path}",
+    "askPassword": "İndi admin parolu təyin edilsin?",
     "passwordPrompt": "Admin parolu",
+    "confirmPassword": "Şifrəni təsdiqləyin",
+    "passwordMismatch": "Parollar uyğun gəlmir.",
+    "passwordTooShort": "Parol ən azı 8 simvoldan ibarət olmalıdır.",
+    "passwordSkipped": "Parol quraşdırması atlandı. İdarə panelinə giriş qeyri-aktiv olaraq qalır.",
+    "askProvider": "İlk provayderinizi indi əlavə edin?",
+    "chooseProvider": "Provayder seçin:",
+    "provider": "Provayder",
+    "providerApiKey": "{name} API açarı",
+    "providerApiKeyRequired": "Provayder API açarı tələb olunur. --api-key və ya OMNIROUTE_API_KEY keçin.",
     "providerPrompt": "Standart provayder (ötürmək üçün boş saxlayın)",
     "done": "Quraşdırma tamamlandı",
     "passwordSet": "Admin parolu konfiqurasiya edildi",
@@ -27,8 +46,10 @@
     "testPassed": "Provayder sınağı uğurla keçdi",
     "testFailed": "Provayder sınağı uğursuz oldu: {error}",
     "loginEnabled": "Giriş: aktivdir (parol yeniləndi)",
+    "loginUnchanged": "Giriş: aktivdir",
     "loginDisabled": "Giriş: deaktivdir",
     "providerInfo": "Provayder: {info}",
+    "providerSkipped": "Təchizatçı: atlandı",
     "opencode": "OpenCode üçün paketə daxil olan @omniroute/opencode-plugin plaginini quraşdırın və konfiqurasiya edin"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Xərc büdcələrini idarə et",
+      "unknownKey": "Heç API açarının adı və ya ID \"{scope}\" yoxdur. Hər büdcə bir API açarına aiddir.",
+      "ambiguousKey": "Bir neçə API düyməsi \"{scope}\" adlanır. Bu IDs birini istifadə edin: {ids}",
       "set": {
-        "scope": "Büdcənin əhatə dairəsi (standart: global)",
-        "period": "Büdcə dövrü: daily|weekly|monthly (standart: monthly)"
+        "key": "Məhdudlaşdırmaq üçün API açarının adı və ya ID",
+        "period": "Büdcə dövrü: daily|weekly|monthly (standart: monthly)",
+        "invalidAmount": "Yanlış məbləğ: {amount}. Limitləri aradan qaldırmaq üçün 0-dan yuxarı rəqəm və ya \"istifadə büdcəsinin sıfırlanması <key>\" istifadə edin.",
+        "limitEnded": "Xəbərdarlıq: \"{name}\" üçün ${limit} {period} limiti artıq tətbiq edilmir. Gündəlik limitdən gəldi. Onu yenidən qurmaq üçün işə salın: omniroute usage budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Hər \"{name}\" büdcə limiti silinsin? Onun xəbərdarlıq həddi və sıfırlama vaxtı da itirilir."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Jurnalları API açarına görə filtrlə"
     },
     "utilization": {
-      "description": "API açarından istifadə göstəricilərini göstər",
-      "api_key": "API açarına görə filtrlə"
+      "description": "API açarından istifadə göstəricilərini göstər"
     },
     "history": {
       "description": "Sorğu tarixçəsini göstər",
@@ -295,7 +322,6 @@
     "confirmRestore": "Cari məlumatlar {ts} tarixli ehtiyat nüsxə ilə əvəz edilsin?",
     "createDescription": "OmniRoute məlumatlarının ehtiyat nüsxəsini yarat",
     "nameOpt": "Fərdi ehtiyat nüsxə adı",
-    "cloudOpt": "Ehtiyat nüsxəni bulud yaddaşına yüklə",
     "encryptOpt": "Ehtiyat nüsxəni AES-256-GCM ilə şifrələ",
     "keyFileOpt": "Şifrələmə parolunu ehtiva edən fayla gedən yol",
     "excludeOpt": "Nümunəyə uyğun faylı istisna et (təkrarlana bilər)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Şifrələmə parolu:",
     "noPassphrase": "Şifrələnmiş ehtiyat nüsxə üçün parol tələb olunur.",
     "restoreDecryptFailed": "Yedək {name} şifrəsini açmaq mümkün olmadı (yanlış parol və ya zədələnmiş fayl); heç nə dəyişmədi.",
-    "cloudFailed": "Xəbərdarlıq: buluda yükləmə uğursuz oldu. Lokal ehtiyat nüsxə saxlanıldı.",
-    "cloudUploaded": "Bulud ehtiyat nüsxəsi yükləndi: {url}",
+    "cloudRefused": "--cloud işləmir və indi rədd edilir. Heç bir şey edilmədi. Onsuz, ehtiyat nüsxə bu maşında saxlanılır.",
     "auto": {
       "title": "Ehtiyat nüsxələmə cədvəli",
       "enableDescription": "Planlaşdırılmış avtomatik ehtiyat nüsxələməni aktivləşdir",
@@ -357,6 +382,15 @@
     "noProviders": "Heç bir provayder konfiqurasiya edilməyib. Bu əmrlə əlavə edin: omniroute keys add"
   },
   "update": {
+    "description": "OmniRoute yeniləmələrini yoxlayın və ya tətbiq edin",
+    "title": "OmniRoute Yeniləmə",
+    "current": "Cari versiya: {version}",
+    "latest": "Ən son versiya: {version}",
+    "currentUnknown": "Cari versiyanı müəyyən etmək mümkün olmadı",
+    "latestUnknown": "Ən son versiyanı yoxlamaq mümkün olmadı. npm mövcuddur?",
+    "applyHint": "Avtomatik quraşdırmaq üçün `omniroute update --apply` işə salın.",
+    "confirm": "{latest} yeniləməsinə davam etmək lazımdır?",
+    "backupFailed": "Yedək yaratmaq alınmadı. Yeniləmə dayandırılır.",
     "checking": "Yeniləmələr yoxlanılır...",
     "upToDate": "Artıq ən son versiyadır ({version}).",
     "available": "Yeniləmə mövcuddur: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Göstəriləcək jurnal sətirlərinin sayı",
     "typeRequired": "Tunel növü tələb olunur.",
     "noLogs": "Heç bir jurnal mövcud deyil.",
-    "notAvailable": "Tunel məlumatı mövcud deyil.",
-    "noTunnels": "Aktiv tunel yoxdur.",
+    "approveFirst": "Tailscale əvvəlcə sizin təsdiqinizi tələb edir. {url} açın və yenidən cəhd edin.",
+    "notOpened": "Tunel açılmadı.",
+    "stillOpen": "Tunel hələ də açıqdır.",
     "infoTitle": "Tunel məlumatı: {type}",
     "rotated": "Tunel URL-i yeniləndi: {url}",
     "confirmRotate": "{type} tuneli yenilənsin? (yeni URL yaradılacaq)"
@@ -583,8 +618,7 @@
       "description": "Quraşdırılmış bacarıqları sadalayın",
       "type": "Növ üzrə filtrləyin (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Yalnız aktiv bacarıqları göstərin",
-      "disabled": "Yalnız deaktiv bacarıqları göstərin",
-      "api_key": "API açarı üzrə filtrləyin"
+      "disabled": "Yalnız deaktiv bacarıqları göstərin"
     },
     "get": {
       "description": "ID üzrə bacarıq təfərrüatlarını əldə edin"
@@ -1027,16 +1061,13 @@
       "provider": "Provayder adı",
       "baseUrl": "Qovşaq üçün baza URL-si",
       "name": "Qovşağın adı",
-      "weight": "Yük balanslaşdırma çəkisi",
-      "region": "Region teqi",
+      "type": "Hansı API qovşağı danışır",
+      "apiType": "qovşağın xidmət etdiyi OpenAI API (chat, cavablar, daxiletmələr, ...)",
       "authHeader": "Fərdi autentifikasiya başlığı (key=value)"
     },
     "update": {
       "baseUrl": "Yeni baza URL-si",
-      "name": "Yeni ad",
-      "weight": "Yeni çəki",
-      "region": "Yeni region",
-      "enabled": "Aktivləşdirin və ya deaktivləşdirin (true|false)"
+      "name": "Yeni ad"
     },
     "remove": {
       "yes": "Təsdiqi keçin"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Süni intellekt qiymətləndirməsindən istifadə edərək tapşırıq üçün ən yaxşı kombinasiyanı təklif edin",
       "task": "Tapşırığın təsviri",
-      "maxCost": "Hər sorğu üçün ABŞ dolları ilə maksimum xərc",
-      "maxLatencyMs": "Millisaniyə ilə maksimum gecikmə",
-      "weights": "JSON qiymətləndirmə çəkiləri, məsələn, {\"latency\":0.7,\"cost\":0.3}",
       "top": "Göstəriləcək ən yaxşı namizədlərin sayı (standart: 5)",
       "explain": "Əsaslandırmanı stderr-ə çıxarın",
       "switch": "Ən yüksək reytinqli kombinasiyanı aktivləşdirin"
@@ -1292,9 +1320,7 @@
     "filter": "Səviyyəyə görə filtrləyin (error,warn,info) — vergüllə ayrılmış",
     "lines": "Gətiriləcək sətirlərin sayı",
     "timeout": "Bağlantı vaxt aşımı, ms ilə",
-    "baseUrl": "OmniRoute API baza URL-si",
     "requestId": "Sorğu ID-sinə görə filtrləyin",
-    "apiKey": "API açarına görə filtrləyin",
     "combo": "Kombinasiya adına görə filtrləyin",
     "status": "HTTP status koduna görə filtrləyin",
     "durationMin": "Minimum sorğu müddəti, ms ilə",

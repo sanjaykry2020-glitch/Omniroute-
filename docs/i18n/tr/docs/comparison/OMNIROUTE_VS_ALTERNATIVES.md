@@ -38,7 +38,7 @@ Popüler açık kaynaklı AI yönlendiricileriyle nesnel özellik karşılaştı
 
 ## OmniRoute ne zaman seçmelisiniz?
 
-- Kendini barındırıyorsun ve istiyorsun** maksimum sağlayıcı kapsamı** (541 sağlayıcı, 78'i ücretsiz erişime sahip)
+- Kendini barındırıyorsun ve istiyorsun** maksimum sağlayıcı kapsamı** (548 sağlayıcı, 78'i ücretsiz erişime sahip)
 - ihtiyacın var** yerleşik MCP sunucusu** (LLM araçları, hafıza, araç olarak ortaya çıkan beceriler)
 - ihtiyacın var**A2A protokolü** temsilciden temsilciye iş akışları için
 - Sen istiyorsun** parmak izi gizliliği** (JA3/JA4) yukarı akışlı CAPTCHAs tarafından tespit edilmekten kaçınmak için

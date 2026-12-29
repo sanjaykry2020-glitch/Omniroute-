@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "La limite doit être un entier positif.",
     "starHint": "★ OmniRoute est gratuit. Si cela a aidé, une étoile aide les autres à le trouver : {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} ne fonctionne que sur cette machine, mais la cible est {server}. Rien n'a été changé.",
+    "useThere": "  Pour ce serveur, exécutez : omniroute {alternative}",
+    "runOnThatMachine": "  Pour ce serveur, exécutez-le sur cette machine.",
+    "runHere": "  Pour cette machine, utilisez : --base-url {url}",
+    "actsHere": "omniroute {command} agit sur cette machine, pas sur {server}.",
+    "needsValue": "--base-url et --context ont besoin d'une valeur. Rien n'a été changé."
+  },
   "setup": {
     "title": "Configuration d’OmniRoute",
+    "database": "Base de données : {path}",
+    "askPassword": "Définir un mot de passe administrateur maintenant ?",
     "passwordPrompt": "Mot de passe administrateur",
+    "confirmPassword": "Confirmez le mot de passe",
+    "passwordMismatch": "Les mots de passe ne correspondent pas.",
+    "passwordTooShort": "Le mot de passe doit comporter au moins 8 caractères.",
+    "passwordSkipped": "Configuration du mot de passe ignorée. La connexion au tableau de bord reste désactivée.",
+    "askProvider": "Ajouter votre premier fournisseur maintenant ?",
+    "chooseProvider": "Choisissez un fournisseur :",
+    "provider": "Fournisseur",
+    "providerApiKey": "clé {name} API",
+    "providerApiKeyRequired": "La clé API du fournisseur est requise. Passez --api-key ou OMNIROUTE_API_KEY.",
     "providerPrompt": "Fournisseur par défaut (laisser vide pour ignorer)",
     "done": "Configuration terminée",
     "passwordSet": "Mot de passe administrateur configuré",
@@ -27,8 +46,10 @@
     "testPassed": "Test du fournisseur réussi",
     "testFailed": "Échec du test du fournisseur : {error}",
     "loginEnabled": "Connexion : activée (mot de passe mis à jour)",
+    "loginUnchanged": "Connexion : activé",
     "loginDisabled": "Connexion : désactivée",
     "providerInfo": "Fournisseur : {info}",
+    "providerSkipped": "Fournisseur : ignoré",
     "opencode": "Installer et configurer le module @omniroute/opencode-plugin inclus pour OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Gérer les budgets de coûts",
+      "unknownKey": "Aucune clé API n'a le nom ou ID \"{scope}\". Chaque budget appartient à une clé API.",
+      "ambiguousKey": "Plusieurs clés API sont nommées «{scope}». Utilisez l'un de ces IDs: {ids}",
       "set": {
-        "scope": "Portée du budget (par défaut : globale)",
-        "period": "Période budgétaire : daily|weekly|monthly (par défaut : monthly)"
+        "key": "Nom ou ID de la clé API à limiter",
+        "period": "Période budgétaire : daily|weekly|monthly (par défaut : monthly)",
+        "invalidAmount": "Montant invalide : {amount}. Utilisez un nombre supérieur à 0, ou \"utilisation budget reset <key>\" pour supprimer les limites.",
+        "limitEnded": "Attention : la limite {period} de ${limit} sur \"{name}\" ne s'applique plus. Cela venait de la limite quotidienne. Pour le configurer à nouveau, exécutez : omniroute usage budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Supprimer toutes les limites budgétaires de \"{name}\" ? Son seuil d'avertissement et son temps de réinitialisation sont également perdus."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Filtrer les journaux par clé API"
     },
     "utilization": {
-      "description": "Afficher les métriques d’utilisation des clés API",
-      "api_key": "Filtrer par clé API"
+      "description": "Afficher les métriques d’utilisation des clés API"
     },
     "history": {
       "description": "Afficher l’historique des requêtes",
@@ -295,7 +322,6 @@
     "confirmRestore": "Écraser les données actuelles avec la sauvegarde du {ts} ?",
     "createDescription": "Créer une sauvegarde des données d’OmniRoute",
     "nameOpt": "Nom personnalisé de la sauvegarde",
-    "cloudOpt": "Téléverser la sauvegarde vers un stockage cloud",
     "encryptOpt": "Chiffrer la sauvegarde avec AES-256-GCM",
     "keyFileOpt": "Chemin du fichier contenant la phrase secrète de chiffrement",
     "excludeOpt": "Exclure les fichiers correspondant au motif (option répétable)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Phrase secrète de chiffrement :",
     "noPassphrase": "Une phrase secrète est requise pour une sauvegarde chiffrée.",
     "restoreDecryptFailed": "La sauvegarde {name} n'a pas pu être déchiffrée (phrase secrète incorrecte ou fichier endommagé) ; rien n'a été changé.",
-    "cloudFailed": "Avertissement : le téléversement vers le cloud a échoué. La sauvegarde locale a été enregistrée.",
-    "cloudUploaded": "Sauvegarde téléversée vers le cloud : {url}",
+    "cloudRefused": "--cloud ne fonctionne pas et est désormais refusé. Rien n'a été fait. Sans cela, la sauvegarde est conservée sur cette machine.",
     "auto": {
       "title": "Planification des sauvegardes",
       "enableDescription": "Activer les sauvegardes automatiques planifiées",
@@ -357,6 +382,15 @@
     "noProviders": "Aucun fournisseur configuré. Ajoutez-en un avec : omniroute keys add"
   },
   "update": {
+    "description": "Rechercher ou appliquer les mises à jour OmniRoute",
+    "title": "Mise à jour OmniRoute",
+    "current": "Version actuelle : {version}",
+    "latest": "Dernière version : {version}",
+    "currentUnknown": "Impossible de déterminer la version actuelle",
+    "latestUnknown": "Impossible de vérifier la dernière version. NPM est-il disponible ?",
+    "applyHint": "Exécutez `omniroute update --apply` pour l'installer automatiquement.",
+    "confirm": "Procéder à la mise à jour vers {latest}?",
+    "backupFailed": "Échec de la création d'une sauvegarde. Abandon de la mise à jour.",
     "checking": "Recherche de mises à jour...",
     "upToDate": "Déjà à jour ({version}).",
     "available": "Mise à jour disponible : {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Nombre de lignes de journal à afficher",
     "typeRequired": "Le type de tunnel est requis.",
     "noLogs": "Aucun journal disponible.",
-    "notAvailable": "Informations sur le tunnel indisponibles.",
-    "noTunnels": "Aucun tunnel actif.",
+    "approveFirst": "Tailscale a d’abord besoin de votre approbation. Ouvrez {url} et réessayez.",
+    "notOpened": "Le tunnel ne s'est pas ouvert.",
+    "stillOpen": "Le tunnel est toujours ouvert.",
     "infoTitle": "Informations sur le tunnel : {type}",
     "rotated": "URL du tunnel renouvelée : {url}",
     "confirmRotate": "Renouveler l’URL du tunnel {type} ? (une nouvelle URL sera générée)"
@@ -583,8 +618,7 @@
       "description": "Répertorier les compétences installées",
       "type": "Filtrer par type (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Afficher uniquement les compétences activées",
-      "disabled": "Afficher uniquement les compétences désactivées",
-      "api_key": "Filtrer par clé API"
+      "disabled": "Afficher uniquement les compétences désactivées"
     },
     "get": {
       "description": "Obtenir les détails d’une compétence par ID"
@@ -1027,16 +1061,13 @@
       "provider": "Nom du fournisseur",
       "baseUrl": "URL de base du nœud",
       "name": "Nom du nœud",
-      "weight": "Pondération de l’équilibrage de charge",
-      "region": "Étiquette de région",
+      "type": "De quel API parle le nœud",
+      "apiType": "OpenAI API que le nœud sert (chat, réponses, intégrations, ...)",
       "authHeader": "En-tête d’authentification personnalisé (key=value)"
     },
     "update": {
       "baseUrl": "Nouvelle URL de base",
-      "name": "Nouveau nom",
-      "weight": "Nouveau poids",
-      "region": "Nouvelle région",
-      "enabled": "Activer ou désactiver (true|false)"
+      "name": "Nouveau nom"
     },
     "remove": {
       "yes": "Ignorer la confirmation"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Suggérer la meilleure combinaison pour une tâche à l’aide d’une évaluation par IA",
       "task": "Description de la tâche",
-      "maxCost": "Coût maximal par requête en USD",
-      "maxLatencyMs": "Latence maximale en millisecondes",
-      "weights": "Pondérations d’évaluation JSON, p. ex. {\"latency\":0.7,\"cost\":0.3}",
       "top": "Nombre de meilleurs candidats à afficher (par défaut : 5)",
       "explain": "Afficher la justification dans stderr",
       "switch": "Activer la combinaison la mieux classée"
@@ -1292,9 +1320,7 @@
     "filter": "Filtrer par niveau (error,warn,info) — valeurs séparées par des virgules",
     "lines": "Nombre de lignes à récupérer",
     "timeout": "Délai d’expiration de la connexion en ms",
-    "baseUrl": "URL de base de l’API OmniRoute",
     "requestId": "Filtrer par ID de requête",
-    "apiKey": "Filtrer par clé API",
     "combo": "Filtrer par nom de combinaison",
     "status": "Filtrer par code d’état HTTP",
     "durationMin": "Durée minimale de la requête en ms",

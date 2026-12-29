@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Riba turi būti teigiamas sveikasis skaičius.",
     "starHint": "★ OmniRoute nemokama. Jei tai padėjo, žvaigždė padeda kitiems ją rasti: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} veikia tik šiame įrenginyje, bet taikinys yra {server}. Niekas nepasikeitė.",
+    "useThere": "  Tam serveriui paleiskite: omniroute {alternative}",
+    "runOnThatMachine": "  Tam serveriui paleiskite jį tame kompiuteryje.",
+    "runHere": "  Šiam įrenginiui naudokite: --base-url {url}",
+    "actsHere": "omniroute {command} veikia šioje mašinoje, o ne {server}.",
+    "needsValue": "--base-url ir --context reikia reikšmės. Niekas nepasikeitė."
+  },
   "setup": {
     "title": "OmniRoute sąranka",
+    "database": "Duomenų bazė: {path}",
+    "askPassword": "Dabar nustatyti administratoriaus slaptažodį?",
     "passwordPrompt": "Administratoriaus slaptažodis",
+    "confirmPassword": "Patvirtinkite slaptažodį",
+    "passwordMismatch": "Slaptažodžiai nesutampa.",
+    "passwordTooShort": "Slaptažodį turi sudaryti bent 8 simboliai.",
+    "passwordSkipped": "Slaptažodžio nustatymas praleistas. Prisijungimas prie prietaisų skydelio lieka išjungtas.",
+    "askProvider": "Pridėti pirmąjį teikėją dabar?",
+    "chooseProvider": "Pasirinkite teikėją:",
+    "provider": "Teikėjas",
+    "providerApiKey": "{name} API raktas",
+    "providerApiKeyRequired": "Reikalingas teikėjo API raktas. Perduokite --api-key arba OMNIROUTE_API_KEY.",
     "providerPrompt": "Numatytasis teikėjas (palikite tuščią, kad praleistumėte)",
     "done": "Sąranka baigta",
     "passwordSet": "Administratoriaus slaptažodis sukonfigūruotas",
@@ -27,8 +46,10 @@
     "testPassed": "Teikėjo testas sėkmingas",
     "testFailed": "Teikėjo testas nepavyko: {error}",
     "loginEnabled": "Prisijungimas: įjungtas (slaptažodis atnaujintas)",
+    "loginUnchanged": "Prisijungimas: įjungtas",
     "loginDisabled": "Prisijungimas: išjungtas",
     "providerInfo": "Teikėjas: {info}",
+    "providerSkipped": "Teikėjas: praleistas",
     "opencode": "Įdiegti ir sukonfigūruoti pridėtą @omniroute/opencode-plugin, skirtą OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Tvarkyti išlaidų biudžetus",
+      "unknownKey": "Joks API klavišas neturi pavadinimo arba ID „{scope}“. Kiekvienas biudžetas priklauso vienam API raktui.",
+      "ambiguousKey": "Keli API klavišai pavadinti „{scope}“. Naudokite vieną iš šių IDs: {ids}",
       "set": {
-        "scope": "Biudžeto taikymo sritis (numatytoji reikšmė: global)",
-        "period": "Biudžeto laikotarpis: daily|weekly|monthly (numatytoji reikšmė: monthly)"
+        "key": "Apribojamo API klavišo pavadinimas arba ID",
+        "period": "Biudžeto laikotarpis: daily|weekly|monthly (numatytoji reikšmė: monthly)",
+        "invalidAmount": "Neteisinga suma: {amount}. Naudokite skaičių, viršijantį 0, arba „naudojimo biudžeto iš naujo nustatykite <key>“, kad pašalintumėte ribas.",
+        "limitEnded": "Įspėjimas: {period} ${limit} riba „{name}“ nebegalioja. Atėjo nuo dienos limito. Norėdami nustatyti dar kartą, paleiskite: omniroute usage budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Pašalinti kiekvieną biudžeto limitą „{name}“? Taip pat prarandamas įspėjimo slenkstis ir atstatymo laikas."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Filtruoti žurnalus pagal API raktą"
     },
     "utilization": {
-      "description": "Rodyti API rakto naudojimo metrikas",
-      "api_key": "Filtruoti pagal API raktą"
+      "description": "Rodyti API rakto naudojimo metrikas"
     },
     "history": {
       "description": "Rodyti užklausų istoriją",
@@ -295,7 +322,6 @@
     "confirmRestore": "Perrašyti dabartinius duomenis atsargine kopija, sukurta {ts}?",
     "createDescription": "Sukurti OmniRoute duomenų atsarginę kopiją",
     "nameOpt": "Pasirinktinis atsarginės kopijos pavadinimas",
-    "cloudOpt": "Įkelti atsarginę kopiją į debesijos saugyklą",
     "encryptOpt": "Užšifruoti atsarginę kopiją naudojant AES-256-GCM",
     "keyFileOpt": "Kelias į failą, kuriame yra šifravimo slaptafrazė",
     "excludeOpt": "Neįtraukti šabloną atitinkančio failo (galima kartoti)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Šifravimo slaptafrazė:",
     "noPassphrase": "Šifruotai atsarginei kopijai būtina slaptafrazė.",
     "restoreDecryptFailed": "Nepavyko iššifruoti atsarginės kopijos {name} (neteisinga slaptafrazė arba sugadintas failas); niekas nepasikeitė.",
-    "cloudFailed": "Įspėjimas: nepavyko įkelti į debesiją. Vietinė atsarginė kopija išsaugota.",
-    "cloudUploaded": "Atsarginė kopija įkelta į debesiją: {url}",
+    "cloudRefused": "--cloud neveikia ir dabar jo atsisakoma. Nieko nebuvo padaryta. Be jo atsarginė kopija saugoma šiame įrenginyje.",
     "auto": {
       "title": "Atsarginių kopijų kūrimo tvarkaraštis",
       "enableDescription": "Įjungti suplanuotą automatinį atsarginių kopijų kūrimą",
@@ -357,6 +382,15 @@
     "noProviders": "Nesukonfigūruotas nė vienas paslaugų teikėjas. Pridėkite naudodami: omniroute keys add"
   },
   "update": {
+    "description": "Patikrinkite, ar yra OmniRoute naujinimų arba pritaikykite juos",
+    "title": "OmniRoute atnaujinimas",
+    "current": "Dabartinė versija: {version}",
+    "latest": "Naujausia versija: {version}",
+    "currentUnknown": "Nepavyko nustatyti dabartinės versijos",
+    "latestUnknown": "Nepavyko patikrinti naujausios versijos. Ar yra npm?",
+    "applyHint": "Paleiskite `omniroute update --apply`, kad įdiegtumėte automatiškai.",
+    "confirm": "Tęsti naujinimą į {latest}?",
+    "backupFailed": "Nepavyko sukurti atsarginės kopijos. Nutraukiamas atnaujinimas.",
     "checking": "Tikrinama, ar yra naujinių...",
     "upToDate": "Jau naudojama naujausia versija ({version}).",
     "available": "Yra naujinys: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Rodomų žurnalo eilučių skaičius",
     "typeRequired": "Būtina nurodyti tunelio tipą.",
     "noLogs": "Žurnalų nėra.",
-    "notAvailable": "Tunelio informacija nepasiekiama.",
-    "noTunnels": "Aktyvių tunelių nėra.",
+    "approveFirst": "Tailscale pirmiausia reikia jūsų patvirtinimo. Atidarykite {url} ir bandykite dar kartą.",
+    "notOpened": "Tunelis neatsidarė.",
+    "stillOpen": "Tunelis vis dar atviras.",
     "infoTitle": "Tunelio informacija: {type}",
     "rotated": "Tunelio URL pakeistas: {url}",
     "confirmRotate": "Pakeisti tunelio {type} URL? (bus sugeneruotas naujas URL)"
@@ -583,8 +618,7 @@
       "description": "Rodyti įdiegtus įgūdžius",
       "type": "Filtruoti pagal tipą (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Rodyti tik įjungtus įgūdžius",
-      "disabled": "Rodyti tik išjungtus įgūdžius",
-      "api_key": "Filtruoti pagal API raktą"
+      "disabled": "Rodyti tik išjungtus įgūdžius"
     },
     "get": {
       "description": "Gauti išsamią įgūdžio informaciją pagal ID"
@@ -1027,16 +1061,13 @@
       "provider": "Paslaugų teikėjo pavadinimas",
       "baseUrl": "Bazinis mazgo URL",
       "name": "Mazgo pavadinimas",
-      "weight": "Apkrovos balansavimo svoris",
-      "region": "Regiono žyma",
+      "type": "Kurią API mazgas kalba",
+      "apiType": "OpenAI API, kurį aptarnauja mazgas (pokalbiai, atsakymai, įterpimai, ...)",
       "authHeader": "Pasirinktinė autentifikavimo antraštė (key=value)"
     },
     "update": {
       "baseUrl": "Naujas bazinis URL",
-      "name": "Naujas pavadinimas",
-      "weight": "Naujas svoris",
-      "region": "Naujas regionas",
-      "enabled": "Įjungti arba išjungti (true|false)"
+      "name": "Naujas pavadinimas"
     },
     "remove": {
       "yes": "Praleisti patvirtinimą"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Pasiūlyti geriausią užduoties derinį taikant DI vertinimą",
       "task": "Užduoties aprašymas",
-      "maxCost": "Didžiausia vienos užklausos kaina USD",
-      "maxLatencyMs": "Didžiausia delsa milisekundėmis",
-      "weights": "JSON vertinimo svoriai, pvz., {\"latency\":0.7,\"cost\":0.3}",
       "top": "Rodomų geriausių kandidatų skaičius (numatytoji reikšmė: 5)",
       "explain": "Išvesti pagrindimą į stderr",
       "switch": "Aktyvinti aukščiausiai įvertintą derinį"
@@ -1292,9 +1320,7 @@
     "filter": "Filtruoti pagal lygį (error,warn,info) — reikšmės atskiriamos kableliais",
     "lines": "Gaunamų eilučių skaičius",
     "timeout": "Ryšio skirtasis laikas, ms",
-    "baseUrl": "OmniRoute API bazinis URL",
     "requestId": "Filtruoti pagal užklausos ID",
-    "apiKey": "Filtruoti pagal API raktą",
     "combo": "Filtruoti pagal derinio pavadinimą",
     "status": "Filtruoti pagal HTTP būsenos kodą",
     "durationMin": "Minimali užklausos trukmė ms",

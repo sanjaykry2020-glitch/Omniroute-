@@ -369,6 +369,8 @@
     "skipToContent": "跳至內容",
     "maintenanceServerIssues": "伺服器當前存在異常，部分功能可能暫時不可用。",
     "maintenanceServerUnreachable": "伺服器暫時無法連線，正在重新連線...",
+    "sessionEnded": "您的會話已結束。複製您未儲存的所有內容，然後重新登入。",
+    "signInAgain": "重新登入",
     "accept": "接受",
     "accountId": "帳戶 ID",
     "alias": "別名",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "嚴格",
     "queryPlaceholder": "輸入搜尋詞...",
     "providerAuto": "自動（最低成本）",
+    "comboOption": "組合： {name}",
     "searchTypeWeb": "網頁",
     "searchTypeNews": "新聞",
     "optionAny": "任意",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — 自架的編碼代理機群；一個認證設定檔即可將全部指向 OmniRoute",
       "whycodes": "WhyCodes 自主 CLI 代理,使用相容 OpenAI 的 Base URL",
       "mistral-vibe": "Mistral Vibe CLI 和 vibe-acp 程式代理 — 透過 ~/.vibe/config.toml 使用自訂提供者",
-      "zed": "Zed 程式碼編輯器 — 透過 OpenAI 相容提供者使用內建代理"
+      "zed": "Zed 程式碼編輯器 — 透過 OpenAI 相容提供者使用內建代理",
+      "atomcode": "AtomCode終端編碼代理與config.toml中相容 OpenAI 的提供程序"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro 需要 Amazon 帳戶。"
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "安裝",
+            "desc": "npm 安裝-g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "基地URL"
+          },
+          "3": {
+            "title": "API密鑰"
+          },
+          "4": {
+            "title": "選擇型號"
+          },
+          "5": {
+            "title": "新增提供者",
+            "desc": "將下面的區塊附加到config.toml。如果檔案已有一個全路由帳戶，請編輯該條目： TOML不允許同一個表格出現兩次。"
+          },
+          "6": {
+            "title": "使其成為預設模型"
+          }
+        },
+        "notes": {
+          "0": "AtomCode讀取~/。atomcode/config.toml或$ATOMCODE_HOME/config.toml當設定該變數時。對於另一個模型，再增加一個 [models.* ] 表具有相同的帳戶。 AtomCode假設上下文視窗有 128000 個令牌；當您的模型表不同時，在模型表中設定 context_window 。"
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "全域模型搜尋（自訂組合）",
     "builderGlobalSearchPlaceholder": "在所有提供者中搜尋模型（例如：opus、sonnet、deepseek、kimi、qwen）...",
     "builderGlobalAddAll": "全部添加",
+    "builderGlobalAddSelected": "加入選定的 ({count})",
+    "builderGlobalClearSelection": "清除選擇",
+    "builderGlobalHiddenSelections": "{count}在這些結果之外選擇了",
+    "builderGlobalSelectModel": "從{provider}選擇{model}",
     "builderGlobalShortcuts": "快捷鍵：",
     "builderGlobalNoResults": "找不到 \"{query}\" 的模型。",
     "builderGlobalProviderLabel": "提供者：",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok Web Cookie",
     "herokuBaseUrlHint": "Heroku 部署的 Base URL。",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "保留 Firecrawl 雲端的預設值，或輸入自架 Firecrawl 伺服器的URL 。 Web 搜尋拒絕本機和私人位址，除非伺服器設定允許。",
     "hideEmail": "隱藏郵箱",
     "imageProviders": "影像 Provider",
     "videoProviders": "影片生成",
     "embeddingRerankProviders": "嵌入與重排序",
     "imagesShortLabel": "影像",
     "llmProviders": "LLM Provider",
-    "localProviderApiKeyOptionalHint": "本地提供者的 API 金鑰通常是可選的。",
-    "localProviderBaseUrlHint": "輸入本地提供者的 Base URL。",
+    "localServerApiKeyOptionalHint": "選修的。如果您的{provider}伺服器不需要API金鑰，請保留空白。",
+    "localServerBaseUrlHint": "{provider}伺服器的URL 。預設值： {baseUrl}",
     "localProviders": "本地 Provider",
     "maxConcurrentWholeNumberError": "最大併發必須是整數",
     "m365TierLabel": "Copilot 層級",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "將此提供者固定到路由層級，而非讓 OmniRoute 從模型定價推斷。",
     "museSparkWebCookieHint": "從 Muse Spark Web 會話複製 Cookie。",
     "museSparkWebCookiePlaceholder": "Muse Spark Web Cookie",
+    "nativeJsonSchemaDescription": "轉送response_format json_schema不變，而不是將其降級為json_object。",
+    "nativeJsonSchemaLabel": "原生JSON模式支持",
     "oauth": "OAuth",
     "openCliTools": "開啟 CLI Tools",
     "openSettings": "開啟設定",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "自動檢測後台任務（標題、摘要）並路由到更便宜的模型",
     "enableDegradation": "啟用後台任務降級",
     "enableDegradationHint": "啟用後，標題生成和摘要等後台任務會自動路由到更便宜的模型",
+    "taskRoutingTitle": "任務感知路由",
+    "taskRoutingDesc": "將每個請求路由到您為其任務類型選擇的模型",
+    "taskRoutingEnable": "啟用任務感知路由",
+    "taskRoutingEnableHint": "開啟時，客戶端請求的模型將被為請求的任務類型設定的模型取代。預設關閉。",
+    "taskRoutingAnchorTitle": "每個對話一個模型",
+    "taskRoutingAnchorHint": "從對話的第一個提示中決定，並在每個回合中保持該模型，以便提示快取保持溫暖。推薦用於 Claude Code 和Codex等編碼代理。",
+    "taskRoutingModelsTitle": "每個任務類型的模型",
+    "taskRoutingModelsHint": "將任務類型留空以保留客戶要求的模型。",
+    "taskRoutingKeepRequested": "保留所需的型號",
+    "taskRoutingRestoreDefaults": "恢復預設設定",
+    "taskRoutingTaskCoding": "編碼",
+    "taskRoutingTaskAnalysis": "分析",
+    "taskRoutingTaskSummarization": "摘要",
+    "taskRoutingTaskBackground": "後台任務",
+    "taskRoutingTaskVision": "圖片",
+    "taskRoutingTaskCreative": "創意寫作",
+    "taskRoutingTaskChat": "一般聊天",
+    "taskRoutingComplexityTitle": "將複雜的提示傳送到更強大的模型",
+    "taskRoutingComplexityHint": "對提示進行評分，範圍為 0 到 100（每個對話開啟一個模型時的第一個提示）。等於或高於閾值的代理請求將進入以下模型；沒有工具、後台任務和圖像的請求永遠無法實現。",
+    "taskRoutingComplexityModel": "更強的模型",
+    "taskRoutingComplexityThreshold": "臨界點",
+    "taskRoutingComplexityModelRequired": "選擇更強大的型號來開啟此功能。",
+    "taskRoutingStats": "檢查{detected}請求，路由{routed}",
+    "taskRoutingLoadFailed": "無法載入任務感知路由設定。",
+    "taskRoutingSaveFailed": "無法儲存變更。再試一次。",
     "tasksDetected": "檢測到的任務",
     "degradationMap": "模型降級對映",
     "premiumModel": "高階模型",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "未設定精確匹配別名。",
     "wildcardRulesTitle": "萬用字元規則",
     "noWildcardAliasesConfigured": "未設定萬用字元別名。",
+    "dbAliasesTitle": "DB別名",
+    "dbAliasesDesc": "別名儲存在資料庫命名空間中。即使此處沒有設定行顯示它們，它們也會參與路由。",
+    "noDbAliasesConfigured": "未儲存DB別名。",
+    "dbAliasOrphaned": "成為孤兒",
+    "dbAliasOrphanedTitle": "目標的提供者不再存在—匹配請求失敗，回傳 401。",
     "overview": "概覽",
     "unknownError": "未知錯誤",
     "pricingSourceLiteLLM": "LiteLLM 定價來源",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "當每週視窗剩餘時間少於此百分比時，跳過 5 小時重置。",
     "bankedResetAutoApplyExpiringHoursLabel": "即將到期的信用窗口（小時）",
     "bankedResetAutoApplyExpiringHoursHint": "即使沒有限制牆，在這麼多小時內到期的信用也可以兌換。",
+    "bankedResetAutoApplyExpiringMinutesLabel": "即將到期的信用窗口（分鐘）",
+    "bankedResetAutoApplyExpiringMinutesHint": "在上述小時數中加入額外的分鐘數：如果時間為 0 小時，時間為 10 分鐘，則積分在 10 分鐘或更短的時間內到期即可。將分鐘設定回 0 以繼續使用整個小時。",
     "bankedResetAutoApplyExpiringUsedLabel": "即將到期的信用最低使用量 (%)",
     "bankedResetAutoApplyExpiringUsedHint": "對於即將到期的積分，該帳戶必須至少使用其最繁忙視窗的這個百分比。",
     "bankedResetAutoApplyPoolTitle": "水池",
@@ -10580,6 +10650,7 @@
         "usa": "美國",
         "gdpr": "GDPR（歐盟）",
         "popia": "POPIA（南非）",
+        "russian": "俄文",
         "full": "完整"
       },
       "builtinTypes": "內建類型",
@@ -10606,7 +10677,12 @@
         "za_id": "南非身分證號碼",
         "za_phone": "南非電話號碼",
         "za_vat": "南非加值稅號",
-        "za_tax_ref": "南非稅務參考號"
+        "za_tax_ref": "南非稅務參考號",
+        "phone_ru": "俄羅斯電話號碼",
+        "passport_ru": "俄羅斯內部護照",
+        "snils_ru": "俄羅斯SNILS號碼",
+        "inn_ru": "俄羅斯INN稅IDs",
+        "vin": "車輛識別號碼 (VIN)"
       },
       "customPatterns": "自訂模式",
       "customPatternsDesc": "符合項目會被替換為 [CUSTOM_REDACTED]。最多 {max} 個模式。具有災難性回溯風險的模式會被拒絕。",
@@ -10617,6 +10693,7 @@
       "sampleText": "用來測試模式的範例文字",
       "test": "測試",
       "testMatches": "{count} 個符合",
+      "notMaskedInStream": "在串流回復中，該範例的一部分將在模式匹配之前消失。",
       "testFailed": "模式遭拒：{message}",
       "add": "新增模式",
       "saved": "已儲存",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "或透過 SSH 轉發儀表板連接埠，然後透過隧道重新載入 OmniRoute：",
     "googleLoopbackTunnelNote": "將 {userPlaceholder} 替換為您的 SSH 使用者名稱，保持終端機開啟，然後開啟 {localUrl} 並從那裡重新連線。",
     "googleLoopbackHeadlessAlt": "若要完全無人值守使用且沒有本機回呼，<a>設定您自己的 Google OAuth 憑證</a>加上公開的基礎 URL。",
+    "googlePublicCallbackNotice": "Google將重定向回{redirectUri}，由OmniRoute提供服務。如果瀏覽器沒有自動傳回此對話框，請從網址列複製回呼URL並將其貼到下方。",
     "remoteAccessInfo": "遠端訪問：由於您是遠端訪問 OmniRoute，授權後您會看到一個錯誤頁面（localhost 未找到）。這是正常的 — 只需從瀏覽器位址列複製完整 URL 並貼上到下方。",
     "loopbackMismatchTitle": "無法從此地址完成登入",
     "loopbackMismatchWhatHappened": "發生了什麼事",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "端對端",
     "throughputRate": "{value} 個權杖/秒",
     "throughputMeasuredExplanation": "Post-first-token 使用第一個和最後一個提供者讀取攜帶輸出之間的時間並排除第一個令牌。端到端使用所有輸出令牌和完整請求持續時間。緩衝傳送可能會使測量的速率升高。",
-    "throughputExplanation": "兩種速率皆採用輸出與推理權杖數量中的較大值。首個權杖後速率會排除有效的 TTFT；否則會使用完整持續時間。端對端速率一律使用完整持續時間。緩衝回應可能具有較高的突發傳送速率，但不代表模型生成速度更快。"
+    "throughputExplanation": "兩種速率皆採用輸出與推理權杖數量中的較大值。首個權杖後速率會排除有效的 TTFT；否則會使用完整持續時間。端對端速率一律使用完整持續時間。緩衝回應可能具有較高的突發傳送速率，但不代表模型生成速度更快。",
+    "hiddenRows": "{count}的",
+    "hideInternal": "隱藏內部",
+    "hideInternalTooltip": "隱藏內部請求（模型同步、連線測試、模型測試、組合測試）",
+    "hideEmbeddings": "隱藏嵌入",
+    "hideEmbeddingsTooltip": "隱藏嵌入請求 (/v1/embeddings)",
+    "hideCategories": "類別",
+    "hideCategoriesTitle": "隱藏請求類別",
+    "hideCategoriesShowAll": "顯示全部",
+    "hideCategoriesResetDefaults": "重置預設值",
+    "categoryEmbeddings": "嵌入",
+    "categoryRerank": "重新排序",
+    "categorySearch": "搜尋",
+    "categoryImages": "圖片",
+    "categoryVideos": "影片",
+    "categoryMusic": "音樂",
+    "categoryChat": "聊天",
+    "categoryResponses": "回應",
+    "categoryMessages": "留言",
+    "categoryCompletions": "竣工數量",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "全部",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "證書不受信任",
     "investigatingNotice": "該代理正在接受調查。主機和 API 介面仍在確認中。一旦上游 API 檔案完成，設定將可用。",
     "modelMappingsLabel": "模型對映",
+    "captureOnlyNotice": "僅擷取： AgentBridge在 Traffic Inspector 中記錄此代理程式對上述主機的請求，並原封不動地轉送它們。模型映射不適用。",
     "sourceModel": "源模型（代理原生）",
     "targetModel": "目標模型 (OmniRoute)",
     "noMappings": "未設定模型對映。執行設定嚮導以自動檢測模型。",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "反重力CLI: Go crypto/tls HTTP/1.1運輸",
         "description": "透過可選的 Go HTTP/1.1 sidecar 路由 Antigravity CLI出站請求。 Sidecar 必須在啟動時可用。當 sidecar 不可用或重試安全時，使用標準取得。預設關閉。"
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "標記快取熱請求",
+        "description": "將請求類型cache_warm儲存在請求的呼叫日誌中，該請求將其輸出上限限制為1個令牌（max_tokens、max_completion_tokens或max_output_tokens），並命名客戶端會話（提示快取熱重播的形狀），以便可以將熱流量與使用者輪次區分開來。僅日誌標記：路由、配額和使用計數器未變更。預設為關閉：這些行像以前一樣保留空請求類型。"
       }
     },
     "envOnlyHint": "從部署環境中讀取。儀表板無法更改它。"
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "清單從伺服器重新拉取的頻率。",
     "autoRefresh": "自動重新整理",
     "loading": "正在載入對話…",
+    "noConversations": "還沒有多回合對話。",
+    "generating": "生成…",
+    "turnsCount": "{count, plural, one {#轉} other {#轉}}",
     "colConversation": "對話",
     "colTurns": "輪次",
     "colContinuation": "接續",
@@ -17973,7 +18079,24 @@
     "btnDisable": "停用",
     "btnEnable": "啟用",
     "btnEdit": "編輯",
-    "btnDelete": "刪除"
+    "btnDelete": "刪除",
+    "fieldName": "姓名",
+    "fieldNamePlaceholder": "生產倉庫",
+    "fieldType": "目的地類型",
+    "keepStoredValue": "留空以保留儲值",
+    "fieldBatchSize": "批量大小",
+    "fieldBatchSizeHint": "每個遊標批次的行數",
+    "fieldMaxRows": "每次運行的最大行數",
+    "fieldMaxRowsHint": "單次每小時運行上限",
+    "fieldIncludeBodies": "匯出提示和回應",
+    "fieldIncludeBodiesNotice": "傳送日誌詳細資料窗格中顯示的請求和回應負載，包括每個呼叫的用戶端和提供者視圖。憑證欄位已被編輯。貼到提示中的鍵則不是。除非在記錄呼叫時啟用PII屏蔽（PII_RESPONSE_SANITIZATION，預設情況下關閉），否則提示和回復中的個人資料不會被屏蔽。使用無日誌API金鑰進行的呼叫不會儲存有效負載，因此它們不攜帶任何有效負載。",
+    "fieldMaxBodyBytes": "每個欄位的最大有效負載位元組數",
+    "fieldMaxBodyBytesHint": "較長的有效負載會被截斷，而不是被丟棄",
+    "fieldEnabled": "啟用—包含在每小時匯出中",
+    "saveChanges": "儲存變更",
+    "createDestination": "創建目的地",
+    "editDialogTitle": "編輯匯出目的地",
+    "addDialogTitle": "新增匯出目的地"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI 帳戶",

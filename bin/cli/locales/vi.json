@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Giới hạn phải là số nguyên dương.",
     "starHint": "★ OmniRoute là miễn phí. Nếu nó hữu ích, một ngôi sao sẽ giúp người khác tìm thấy nó: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} chỉ hoạt động trên máy này, nhưng mục tiêu là {server}. Không có gì được thay đổi.",
+    "useThere": "  Đối với máy chủ đó, hãy chạy: omniroute {alternative}",
+    "runOnThatMachine": "  Đối với máy chủ đó, hãy chạy nó trên máy đó.",
+    "runHere": "  Đối với máy này, sử dụng: --base-url {url}",
+    "actsHere": "omniroute {command} hoạt động trên máy này, không phải trên {server}.",
+    "needsValue": "--base-url và --context cần một giá trị. Không có gì được thay đổi."
+  },
   "setup": {
     "title": "Thiết lập OmniRoute",
+    "database": "Cơ sở dữ liệu: {path}",
+    "askPassword": "Đặt mật khẩu quản trị viên ngay bây giờ?",
     "passwordPrompt": "Mật khẩu quản trị viên",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "passwordMismatch": "Mật khẩu không khớp.",
+    "passwordTooShort": "Mật khẩu phải có ít nhất 8 ký tự.",
+    "passwordSkipped": "Đã bỏ qua thiết lập mật khẩu. Đăng nhập bảng điều khiển vẫn bị vô hiệu hóa.",
+    "askProvider": "Thêm nhà cung cấp đầu tiên của bạn bây giờ?",
+    "chooseProvider": "Chọn nhà cung cấp:",
+    "provider": "nhà cung cấp",
+    "providerApiKey": "khóa {name} API",
+    "providerApiKeyRequired": "Cần có khóa API của nhà cung cấp. Vượt qua --api-key hoặc OMNIROUTE_API_KEY.",
     "providerPrompt": "Nhà cung cấp mặc định (để trống để bỏ qua)",
     "done": "Thiết lập hoàn tất",
     "passwordSet": "Đã cấu hình mật khẩu quản trị viên",
@@ -27,8 +46,10 @@
     "testPassed": "Kiểm tra nhà cung cấp thành công",
     "testFailed": "Kiểm tra nhà cung cấp thất bại: {error}",
     "loginEnabled": "Đăng nhập: đã bật (đã cập nhật mật khẩu)",
+    "loginUnchanged": "Đăng nhập: đã bật",
     "loginDisabled": "Đăng nhập: đã tắt",
     "providerInfo": "Nhà cung cấp: {info}",
+    "providerSkipped": "Nhà cung cấp: bỏ qua",
     "opencode": "Cài đặt và cấu hình @omniroute/opencode-plugin đi kèm cho OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Quản lý ngân sách chi phí",
+      "unknownKey": "Không có khóa API có tên hoặc ID \"{scope}\". Mỗi ngân sách thuộc về một khóa API.",
+      "ambiguousKey": "Một số khóa API được đặt tên là \"{scope}\". Sử dụng một trong những IDs sau: {ids}",
       "set": {
-        "scope": "Phạm vi ngân sách (mặc định: global)",
-        "period": "Chu kỳ ngân sách: daily|weekly|monthly (mặc định: monthly)"
+        "key": "Tên hoặc ID của phím API để giới hạn",
+        "period": "Chu kỳ ngân sách: daily|weekly|monthly (mặc định: monthly)",
+        "invalidAmount": "Số tiền không hợp lệ: {amount}. Sử dụng số trên 0 hoặc \"đặt lại ngân sách sử dụng <key>\" để xóa giới hạn.",
+        "limitEnded": "Cảnh báo: giới hạn {period} của ${limit} trên \"{name}\" không còn áp dụng. Nó đến từ giới hạn hàng ngày. Để thiết lập lại, hãy chạy: đặt ngân sách sử dụng đa tuyến {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Xóa mọi giới hạn ngân sách của \"{name}\"? Ngưỡng cảnh báo và thời gian đặt lại của nó cũng bị mất."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Lọc nhật ký theo khóa API"
     },
     "utilization": {
-      "description": "Hiển thị chỉ số sử dụng khóa API",
-      "api_key": "Lọc theo khóa API"
+      "description": "Hiển thị chỉ số sử dụng khóa API"
     },
     "history": {
       "description": "Hiển thị lịch sử yêu cầu",
@@ -295,7 +322,6 @@
     "confirmRestore": "Ghi đè dữ liệu hiện tại bằng bản sao lưu từ {ts}?",
     "createDescription": "Tạo bản sao lưu dữ liệu OmniRoute",
     "nameOpt": "Tên bản sao lưu tùy chỉnh",
-    "cloudOpt": "Tải bản sao lưu lên bộ nhớ đám mây",
     "encryptOpt": "Mã hóa bản sao lưu bằng AES-256-GCM",
     "keyFileOpt": "Đường dẫn đến tệp chứa mật khẩu mã hóa",
     "excludeOpt": "Loại trừ tệp khớp với mẫu (có thể lặp lại)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Mật khẩu mã hóa:",
     "noPassphrase": "Cần có mật khẩu cho bản sao lưu được mã hóa.",
     "restoreDecryptFailed": "Không thể giải mã {name} sao lưu (cụm mật khẩu sai hoặc tệp bị hỏng); không có gì thay đổi.",
-    "cloudFailed": "Cảnh báo: tải lên đám mây không thành công. Bản sao lưu cục bộ đã được lưu.",
-    "cloudUploaded": "Đã tải bản sao lưu lên đám mây: {url}",
+    "cloudRefused": "--cloud không hoạt động và hiện bị từ chối. Không có gì được thực hiện. Không có nó, bản sao lưu sẽ được lưu trên máy này.",
     "auto": {
       "title": "Lịch sao lưu",
       "enableDescription": "Bật sao lưu tự động theo lịch",
@@ -357,6 +382,15 @@
     "noProviders": "Chưa cấu hình nhà cung cấp nào. Thêm một nhà cung cấp bằng: omniroute keys add"
   },
   "update": {
+    "description": "Kiểm tra hoặc áp dụng các bản cập nhật OmniRoute",
+    "title": "cập nhật OmniRoute",
+    "current": "Phiên bản hiện tại: {version}",
+    "latest": "Phiên bản mới nhất: {version}",
+    "currentUnknown": "Không thể xác định phiên bản hiện tại",
+    "latestUnknown": "Không thể kiểm tra phiên bản mới nhất. npm có sẵn không?",
+    "applyHint": "Chạy `omniroute update --apply` để cài đặt tự động.",
+    "confirm": "Tiếp tục cập nhật lên {latest}?",
+    "backupFailed": "Không tạo được bản sao lưu. Đang hủy cập nhật.",
     "checking": "Đang kiểm tra bản cập nhật...",
     "upToDate": "Đã là phiên bản mới nhất ({version}).",
     "available": "Có bản cập nhật: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Số dòng nhật ký cần hiển thị",
     "typeRequired": "Bắt buộc phải có loại đường hầm.",
     "noLogs": "Không có nhật ký.",
-    "notAvailable": "Không có thông tin đường hầm.",
-    "noTunnels": "Không có đường hầm nào đang hoạt động.",
+    "approveFirst": "Tailscale cần sự chấp thuận của bạn trước tiên. Mở {url} và thử lại.",
+    "notOpened": "Đường hầm không mở.",
+    "stillOpen": "Đường hầm vẫn mở.",
     "infoTitle": "Thông tin đường hầm: {type}",
     "rotated": "Đã thay đổi URL đường hầm: {url}",
     "confirmRotate": "Thay đổi URL của đường hầm {type}? (một URL mới sẽ được tạo)"
@@ -583,8 +618,7 @@
       "description": "Liệt kê các skill đã cài đặt",
       "type": "Lọc theo loại (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Chỉ hiển thị các skill đã bật",
-      "disabled": "Chỉ hiển thị các skill đã tắt",
-      "api_key": "Lọc theo khóa API"
+      "disabled": "Chỉ hiển thị các skill đã tắt"
     },
     "get": {
       "description": "Lấy thông tin chi tiết của skill theo ID"
@@ -1027,16 +1061,13 @@
       "provider": "Tên nhà cung cấp",
       "baseUrl": "URL cơ sở của nút",
       "name": "Tên nút",
-      "weight": "Trọng số cân bằng tải",
-      "region": "Thẻ khu vực",
+      "type": "Nút API nào nói",
+      "apiType": "OpenAI API mà nút phục vụ (trò chuyện, phản hồi, nhúng, ...)",
       "authHeader": "Tiêu đề xác thực tùy chỉnh (key=value)"
     },
     "update": {
       "baseUrl": "URL cơ sở mới",
-      "name": "Tên mới",
-      "weight": "Trọng số mới",
-      "region": "Khu vực mới",
-      "enabled": "Bật hoặc tắt (true|false)"
+      "name": "Tên mới"
     },
     "remove": {
       "yes": "Bỏ qua xác nhận"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Đề xuất tổ hợp tốt nhất cho một tác vụ bằng cách chấm điểm với AI",
       "task": "Mô tả tác vụ",
-      "maxCost": "Chi phí tối đa cho mỗi yêu cầu, tính bằng USD",
-      "maxLatencyMs": "Độ trễ tối đa tính bằng mili giây",
-      "weights": "Trọng số chấm điểm JSON, ví dụ: {\"latency\":0.7,\"cost\":0.3}",
       "top": "Số ứng viên hàng đầu cần hiển thị (mặc định: 5)",
       "explain": "In lý do ra stderr",
       "switch": "Kích hoạt tổ hợp được xếp hạng cao nhất"
@@ -1292,9 +1320,7 @@
     "filter": "Lọc theo cấp độ (error,warn,info) — phân tách bằng dấu phẩy",
     "lines": "Số dòng cần lấy",
     "timeout": "Thời gian chờ kết nối tính bằng ms",
-    "baseUrl": "URL cơ sở của API OmniRoute",
     "requestId": "Lọc theo ID yêu cầu",
-    "apiKey": "Lọc theo khóa API",
     "combo": "Lọc theo tên tổ hợp",
     "status": "Lọc theo mã trạng thái HTTP",
     "durationMin": "Thời lượng yêu cầu tối thiểu tính bằng ms",

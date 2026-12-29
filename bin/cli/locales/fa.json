@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "حد باید یک عدد صحیح مثبت باشد.",
     "starHint": "★ OmniRoute رایگان است. اگر کمک کرد، یک ستاره به دیگران کمک می کند آن را پیدا کنند: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} فقط روی این ماشین کار می کند، اما هدف {server} است. چیزی تغییر نکرد.",
+    "useThere": "  برای آن سرور، omniroute {alternative} را اجرا کنید",
+    "runOnThatMachine": "  برای آن سرور، آن را روی آن دستگاه اجرا کنید.",
+    "runHere": "  برای این دستگاه از: --base-url {url} استفاده کنید",
+    "actsHere": "omniroute {command} روی این دستگاه عمل می کند، نه روی {server}.",
+    "needsValue": "--base-url و --context نیاز به مقدار دارند. چیزی تغییر نکرد."
+  },
   "setup": {
     "title": "راهاندازی OmniRoute",
+    "database": "پایگاه داده: {path}",
+    "askPassword": "اکنون رمز عبور مدیریت تنظیم شود؟",
     "passwordPrompt": "رمز عبور مدیر",
+    "confirmPassword": "رمز عبور را تایید کنید",
+    "passwordMismatch": "گذرواژه ها مطابقت ندارند.",
+    "passwordTooShort": "رمز عبور باید حداقل 8 کاراکتر باشد.",
+    "passwordSkipped": "تنظیم رمز عبور نادیده گرفته شد. ورود به داشبورد غیرفعال باقی می ماند.",
+    "askProvider": "اکنون اولین ارائه دهنده خود را اضافه کنید؟",
+    "chooseProvider": "ارائه دهنده را انتخاب کنید:",
+    "provider": "ارائه دهنده",
+    "providerApiKey": "کلید {name} API",
+    "providerApiKeyRequired": "ارائه دهنده کلید API مورد نیاز است. --api-key یا OMNIROUTE_API_KEY را پاس کنید.",
     "providerPrompt": "ارائهدهنده پیشفرض (برای رد کردن خالی بگذارید)",
     "done": "راهاندازی کامل شد",
     "passwordSet": "رمز عبور مدیر پیکربندی شد",
@@ -27,8 +46,10 @@
     "testPassed": "آزمایش ارائهدهنده موفق بود",
     "testFailed": "آزمایش ارائهدهنده ناموفق بود: {error}",
     "loginEnabled": "ورود: فعال (رمز عبور بهروزرسانی شد)",
+    "loginUnchanged": "ورود: فعال",
     "loginDisabled": "ورود: غیرفعال",
     "providerInfo": "ارائهدهنده: {info}",
+    "providerSkipped": "ارائه دهنده: نادیده گرفته شد",
     "opencode": "نصب و پیکربندی @omniroute/opencode-plugin همراه برای OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "مدیریت بودجههای هزینه",
+      "unknownKey": "هیچ کلید API نام یا ID \"{scope}\" ندارد. هر بودجه به یک کلید API تعلق دارد.",
+      "ambiguousKey": "چندین کلید API به نام \"{scope}\" هستند. از یکی از این IDs استفاده کنید: {ids}",
       "set": {
-        "scope": "دامنه بودجه (پیشفرض: global)",
-        "period": "دوره بودجه: daily|weekly|monthly (پیشفرض: monthly)"
+        "key": "نام یا ID کلید API برای محدود کردن",
+        "period": "دوره بودجه: daily|weekly|monthly (پیشفرض: monthly)",
+        "invalidAmount": "مقدار نامعتبر: {amount}. برای حذف محدودیتها، از عددی بالاتر از 0 یا \"usage budget reset <key>\" استفاده کنید.",
+        "limitEnded": "هشدار: محدودیت {period} ${limit} در \"{name}\" دیگر اعمال نمی شود. از حد روزانه می آمد. برای تنظیم مجدد، اجرا کنید: omniroute usage budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "هر محدودیت بودجه \"{name}\" را حذف کنید؟ آستانه هشدار و زمان بازنشانی آن نیز از بین رفته است."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "گزارشها را بر اساس کلید API فیلتر کن"
     },
     "utilization": {
-      "description": "معیارهای استفاده از کلید API را نمایش بده",
-      "api_key": "فیلتر بر اساس کلید API"
+      "description": "معیارهای استفاده از کلید API را نمایش بده"
     },
     "history": {
       "description": "تاریخچه درخواستها را نمایش بده",
@@ -295,7 +322,6 @@
     "confirmRestore": "دادههای فعلی با نسخهٔ پشتیبان مربوط به {ts} بازنویسی شوند؟",
     "createDescription": "ایجاد نسخهٔ پشتیبان از دادههای OmniRoute",
     "nameOpt": "نام سفارشی نسخهٔ پشتیبان",
-    "cloudOpt": "بارگذاری نسخهٔ پشتیبان در فضای ذخیرهسازی ابری",
     "encryptOpt": "رمزگذاری نسخهٔ پشتیبان با AES-256-GCM",
     "keyFileOpt": "مسیر فایل حاوی عبارت عبور رمزگذاری",
     "excludeOpt": "مستثنی کردن فایلهای منطبق با الگو (قابل تکرار)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "عبارت عبور:",
     "noPassphrase": "برای نسخهٔ پشتیبان رمزگذاریشده، عبارت عبور الزامی است.",
     "restoreDecryptFailed": "نسخه پشتیبان {name} نمی توان رمزگشایی کرد (عبارت عبور اشتباه یا فایل آسیب دیده). چیزی تغییر نکرد",
-    "cloudFailed": "هشدار: بارگذاری در فضای ابری ناموفق بود. نسخهٔ پشتیبان محلی ذخیره شد.",
-    "cloudUploaded": "نسخهٔ پشتیبان ابری بارگذاری شد: {url}",
+    "cloudRefused": "--cloud کار نمی کند و اکنون رد شده است. هیچ کاری انجام نشد. بدون آن، نسخه پشتیبان در این دستگاه نگهداری می شود.",
     "auto": {
       "title": "زمانبندی پشتیبانگیری",
       "enableDescription": "فعالسازی پشتیبانگیری خودکار زمانبندیشده",
@@ -357,6 +382,15 @@
     "noProviders": "هیچ ارائهدهندهای پیکربندی نشده است. یکی را با این دستور اضافه کنید: omniroute keys add"
   },
   "update": {
+    "description": "به روز رسانی OmniRoute را بررسی یا اعمال کنید",
+    "title": "به روز رسانی OmniRoute",
+    "current": "نسخه فعلی: {version}",
+    "latest": "آخرین نسخه: {version}",
+    "currentUnknown": "نمی توان نسخه فعلی را تعیین کرد",
+    "latestUnknown": "آخرین نسخه بررسی نشد. آیا npm موجود است؟",
+    "applyHint": "`omniroute update --apply` برای نصب خودکار اجرا کنید.",
+    "confirm": "به روز رسانی به {latest} ادامه دهید؟",
+    "backupFailed": "پشتیبان ایجاد نشد. لغو بهروزرسانی.",
     "checking": "در حال بررسی بهروزرسانیها...",
     "upToDate": "از قبل بهروز است ({version}).",
     "available": "بهروزرسانی موجود است: {current} ← {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "تعداد خطوط گزارش برای نمایش",
     "typeRequired": "نوع تونل الزامی است.",
     "noLogs": "هیچ گزارشی موجود نیست.",
-    "notAvailable": "اطلاعات تونل موجود نیست.",
-    "noTunnels": "هیچ تونل فعالی وجود ندارد.",
+    "approveFirst": "Tailscale ابتدا به تأیید شما نیاز دارد. {url} باز کنید و دوباره امتحان کنید.",
+    "notOpened": "تونل باز نشد.",
+    "stillOpen": "تونل هنوز باز است.",
     "infoTitle": "اطلاعات تونل: {type}",
     "rotated": "URL تونل تغییر کرد: {url}",
     "confirmRotate": "URL تونل {type} تغییر کند؟ (یک URL جدید ایجاد خواهد شد)"
@@ -583,8 +618,7 @@
       "description": "فهرست مهارتهای نصبشده",
       "type": "فیلتر بر اساس نوع (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "نمایش فقط مهارتهای فعال",
-      "disabled": "نمایش فقط مهارتهای غیرفعال",
-      "api_key": "فیلتر بر اساس کلید API"
+      "disabled": "نمایش فقط مهارتهای غیرفعال"
     },
     "get": {
       "description": "دریافت جزئیات یک مهارت بر اساس شناسه"
@@ -1027,16 +1061,13 @@
       "provider": "نام ارائهدهنده",
       "baseUrl": "نشانی URL پایه گره",
       "name": "نام گره",
-      "weight": "وزن توزیع بار",
-      "region": "برچسب منطقه",
+      "type": "کدام API گره صحبت می کند",
+      "apiType": "OpenAI API که گره خدمت می کند (چت، پاسخ ها، جاسازی ها، ...)",
       "authHeader": "هدر احراز هویت سفارشی (key=value)"
     },
     "update": {
       "baseUrl": "نشانی URL پایه جدید",
-      "name": "نام جدید",
-      "weight": "وزن جدید",
-      "region": "منطقه جدید",
-      "enabled": "فعال یا غیرفعالکردن (true|false)"
+      "name": "نام جدید"
     },
     "remove": {
       "yes": "رد کردن تأیید"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "پیشنهاد بهترین ترکیب برای یک وظیفه با استفاده از امتیازدهی هوش مصنوعی",
       "task": "شرح وظیفه",
-      "maxCost": "حداکثر هزینه هر درخواست به USD",
-      "maxLatencyMs": "حداکثر تأخیر بر حسب میلیثانیه",
-      "weights": "وزنهای امتیازدهی JSON، مثلاً {\"latency\":0.7,\"cost\":0.3}",
       "top": "تعداد نامزدهای برتر برای نمایش (پیشفرض: 5)",
       "explain": "چاپ دلیل انتخاب در stderr",
       "switch": "فعالکردن ترکیب دارای بالاترین رتبه"
@@ -1292,9 +1320,7 @@
     "filter": "فیلتر بر اساس سطح (error,warn,info) — با جداکننده ویرگول",
     "lines": "تعداد خطوط برای دریافت",
     "timeout": "مهلت اتصال برحسب میلیثانیه",
-    "baseUrl": "نشانی پایه API OmniRoute",
     "requestId": "فیلتر بر اساس شناسه درخواست",
-    "apiKey": "فیلتر بر اساس کلید API",
     "combo": "فیلتر بر اساس نام ترکیب",
     "status": "فیلتر بر اساس کد وضعیت HTTP",
     "durationMin": "حداقل مدت درخواست برحسب میلیثانیه",

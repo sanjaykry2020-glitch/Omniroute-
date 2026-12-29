@@ -369,6 +369,8 @@
     "skipToContent": "Liigu sisu juurde",
     "maintenanceServerIssues": "Serveris esineb probleeme. Mõni funktsioon ei pruugi olla saadaval.",
     "maintenanceServerUnreachable": "Server pole kättesaadav. Ühenduse taastamine...",
+    "sessionEnded": "Teie seanss on lõppenud. Kopeerige kõik, mida te pole salvestanud, ja logige seejärel uuesti sisse.",
+    "signInAgain": "Logige uuesti sisse",
     "accept": "Nõustu",
     "accountId": "Konto ID",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Range",
     "queryPlaceholder": "Sisestage otsingupäring...",
     "providerAuto": "automaatne (odavaim)",
+    "comboOption": "Kombinatsioon: {name}",
     "searchTypeWeb": "veeb",
     "searchTypeNews": "uudised",
     "optionAny": "mis tahes",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — isemajutatud programmeerimisagentide kogum; üks autentimisprofiil suunab nad kõik OmniRoute'i",
       "whycodes": "WhyCodes autonoomne CLI-agent OpenAI-ühilduva baas-URL-iga",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp programmeerimisagent — kohandatud teenusepakkuja ~/.vibe/config.toml kaudu",
-      "zed": "Zedi koodiredaktor — sisseehitatud agent OpenAI-ga ühilduva teenusepakkuja kaudu"
+      "zed": "Zedi koodiredaktor — sisseehitatud agent OpenAI-ga ühilduva teenusepakkuja kaudu",
+      "atomcode": "AtomCode terminali kodeerimisagent OpenAI-ga ühilduva pakkujaga config.toml s"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro nõuab Amazoni kontot."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Installige",
+            "desc": "npm installige -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Alus URL"
+          },
+          "3": {
+            "title": "API võti"
+          },
+          "4": {
+            "title": "Valige mudel"
+          },
+          "5": {
+            "title": "Lisage pakkuja",
+            "desc": "Lisage config.toml allolev plokk. Kui failil on juba omniroute'i konto, muutke selle asemel seda kirjet: TOML ei luba sama tabelit kaks korda kasutada."
+          },
+          "6": {
+            "title": "Muutke see vaikemudeliks"
+          }
+        },
+        "notes": {
+          "0": "AtomCode loeb ~/.atomcode/config.toml või $ATOMCODE_HOME/config.toml, kui see muutuja on määratud. Teise mudeli jaoks lisage veel üks [mudel.* ] tabel sama kontoga. AtomCode eeldab 128000 märgiga konteksti akent; määrake mudelitabelis konteksti_aken, kui teie oma erineb."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Üldine mudeliotsing (kohandatud kombinatsioon)",
     "builderGlobalSearchPlaceholder": "Otsige mudeleid kõigi teenusepakkujate seast (nt opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Lisa kõik",
+    "builderGlobalAddSelected": "Lisa valitud ({count})",
+    "builderGlobalClearSelection": "Tühjenda valik",
+    "builderGlobalHiddenSelections": "{count} valitud väljaspool neid tulemusi",
+    "builderGlobalSelectModel": "Valige {model} hulgast {provider}",
     "builderGlobalShortcuts": "Otseteed:",
     "builderGlobalNoResults": "Päringule „{query}“ ei leitud ühtegi mudelit.",
     "builderGlobalProviderLabel": "Teenusepakkuja:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok Webi küpsise kohatäitja",
     "herokuBaseUrlHint": "Heroku baas-URL-i vihje",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Jätke Firecrawli pilve vaikeseade või sisestage isehostitava Firecrawli serveri URL. Veebiotsing keeldub kohalikest ja privaatsetest aadressidest, välja arvatud juhul, kui serveri seaded seda lubavad.",
     "hideEmail": "Peida e-posti aadress",
     "imageProviders": "Pildipakkujad",
     "videoProviders": "Video genereerimine",
     "embeddingRerankProviders": "Vektorkujutised ja ümberjärjestamine",
     "imagesShortLabel": "Piltide lühisilt",
     "llmProviders": "LLM-i pakkujad",
-    "localProviderApiKeyOptionalHint": "Kohaliku pakkuja API-võtme valikuline vihje",
-    "localProviderBaseUrlHint": "Kohaliku pakkuja baas-URL-i vihje",
+    "localServerApiKeyOptionalHint": "Valikuline. Jätke tühjaks, kui teie {provider} server ei vaja API -võtit.",
+    "localServerBaseUrlHint": "URL teie {provider} serverist. Vaikimisi: {baseUrl}",
     "localProviders": "Kohalikud pakkujad",
     "maxConcurrentWholeNumberError": "Maksimaalse samaaegsuse täisarvuviga",
     "m365TierLabel": "Copiloti tasand",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Kinnitage see pakkuja kindlale marsruutimistasandile, selle asemel et lasta OmniRoute’il see mudeli hinnastuse põhjal tuletada.",
     "museSparkWebCookieHint": "Muse Sparki veebiküpsise vihje",
     "museSparkWebCookiePlaceholder": "Muse Sparki veebiküpsise kohatäitja",
+    "nativeJsonSchemaDescription": "Edasta vastuse_formaat json_schema muutmata kujul, selle asemel, et alandada json_object.",
+    "nativeJsonSchemaLabel": "Algse JSON skeemi tugi",
     "oauth": "OAuth",
     "openCliTools": "Ava CLI-tööriistad",
     "openSettings": "Ava seaded",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Tuvasta taustaülesanded (pealkirjad, kokkuvõtted) automaatselt ja suuna need odavamatele mudelitele",
     "enableDegradation": "Luba taustaülesannete suunamine odavamatele mudelitele",
     "enableDegradationHint": "Kui see on lubatud, suunatakse taustaülesanded, nagu pealkirjade loomine ja kokkuvõtete tegemine, automaatselt odavamatele mudelitele",
+    "taskRoutingTitle": "Ülesanneteadlik marsruutimine",
+    "taskRoutingDesc": "Suunake iga päring selle ülesande jaoks valitud mudeli juurde",
+    "taskRoutingEnable": "Luba ülesanneteadlik marsruutimine",
+    "taskRoutingEnableHint": "Kui see on sisse lülitatud, asendatakse mudel, mida klient küsib, päringu ülesandetüübi jaoks määratud mudeliga. Vaikimisi väljas.",
+    "taskRoutingAnchorTitle": "Üks mudel vestluse kohta",
+    "taskRoutingAnchorHint": "Otsustage vestluse esimese viipa järgi ja hoidke seda mudelit igal sammul, et viipade vahemälu jääks soojaks. Soovitatav selliste kodeerimisvahendite jaoks nagu Claude Code ja Codex.",
+    "taskRoutingModelsTitle": "Mudel iga ülesande tüübi järgi",
+    "taskRoutingModelsHint": "Jätke ülesande tüüp tühjaks, et säilitada mudel, mida klient küsis.",
+    "taskRoutingKeepRequested": "Hoidke soovitud mudel alles",
+    "taskRoutingRestoreDefaults": "Taasta vaikeseaded",
+    "taskRoutingTaskCoding": "Kodeerimine",
+    "taskRoutingTaskAnalysis": "Analüüs",
+    "taskRoutingTaskSummarization": "Kokkuvõtted",
+    "taskRoutingTaskBackground": "Taustaülesanded",
+    "taskRoutingTaskVision": "Pildid",
+    "taskRoutingTaskCreative": "Loominguline kirjutamine",
+    "taskRoutingTaskChat": "Üldine vestlus",
+    "taskRoutingComplexityTitle": "Saatke keerukamad juhised tugevamale mudelile",
+    "taskRoutingComplexityHint": "Hindab viipa 0–100 (esimene viip, kui vestluse kohta on sisse lülitatud üks mudel). Agendipäringud, mis on lävend või sellest kõrgemad, lähevad allolevale mudelile; ilma tööriistadeta päringud, taustaülesanded ja pildid ei toimi kunagi.",
+    "taskRoutingComplexityModel": "Tugevam mudel",
+    "taskRoutingComplexityThreshold": "Lävi",
+    "taskRoutingComplexityModelRequired": "Valige selle sisselülitamiseks tugevam mudel.",
+    "taskRoutingStats": "{detected} päringud kontrollitud, {routed} suunatud",
+    "taskRoutingLoadFailed": "Task-Aware Routingi seadeid ei saa laadida.",
+    "taskRoutingSaveFailed": "Muudatust ei saanud salvestada. Proovi uuesti.",
     "tasksDetected": "Tuvastatud ülesanded",
     "degradationMap": "Mudelite odavamatele mudelitele suunamise vastendused",
     "premiumModel": "Premium-mudel",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Täpse vastega pseudonüüme pole seadistatud.",
     "wildcardRulesTitle": "Metamärgireeglid",
     "noWildcardAliasesConfigured": "Metamärkidega pseudonüüme pole seadistatud.",
+    "dbAliasesTitle": "DB varjunimed",
+    "dbAliasesDesc": "Andmebaasi nimeruumi salvestatud varjunimed. Nad osalevad marsruutimises, kuigi seadete real neid siin ei kuvata.",
+    "noDbAliasesConfigured": "DB varjunimesid pole salvestatud.",
+    "dbAliasOrphaned": "orvuks jäänud",
+    "dbAliasOrphanedTitle": "Sihtmärgi pakkujat pole enam olemas. — vastepäringud nurjuvad 401-ga.",
     "overview": "Ülevaade",
     "unknownError": "Tundmatu viga",
     "pricingSourceLiteLLM": "LiteLLM (kogukond)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Jätke 5-tunnine lähtestamine vahele, kui nädala aknasse on jäänud vähem kui see protsent.",
     "bankedResetAutoApplyExpiringHoursLabel": "Krediidi aegumise aken (tundides)",
     "bankedResetAutoApplyExpiringHoursHint": "Selle mitme tunni jooksul aeguva krediidi saab lunastada isegi ilma limiidita.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Krediidi aegumise aken (minutites)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Ülaltoodud tundidele lisatakse lisaminutid: tundidega 0 ja minutitega 10 kvalifitseerub krediit, mis aegub 10 minuti pärast või vähem. Tervete tundide kasutamise jätkamiseks määrake minutid tagasi 0-le.",
     "bankedResetAutoApplyExpiringUsedLabel": "Aeguv krediidi miinimumkasutus (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Aeguvate krediitide puhul peab konto olema kasutanud vähemalt seda protsenti oma kõige aktiivsemast aknast.",
     "bankedResetAutoApplyPoolTitle": "Bassein",
@@ -10580,6 +10650,7 @@
         "usa": "USA",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Lõuna-Aafrika)",
+        "russian": "vene keel",
         "full": "Täielik"
       },
       "builtinTypes": "Sisseehitatud tüübid",
@@ -10606,7 +10677,12 @@
         "za_id": "Lõuna-Aafrika ID numbrid",
         "za_phone": "Lõuna-Aafrika telefoninumbrid",
         "za_vat": "Lõuna-Aafrika VAT numbrid",
-        "za_tax_ref": "Lõuna-Aafrika maksuviited"
+        "za_tax_ref": "Lõuna-Aafrika maksuviited",
+        "phone_ru": "Venemaa telefoninumbrid",
+        "passport_ru": "Venemaa sisepassid",
+        "snils_ru": "Vene SNILS numbrid",
+        "inn_ru": "INN IDs",
+        "vin": "Sõiduki identifitseerimisnumbrid (VIN)"
       },
       "customPatterns": "Kohandatud mustrid",
       "customPatternsDesc": "Vasted asendatakse tekstiga [CUSTOM_REDACTED]. Kuni {max} mustrit. Katastroofilise tagasiotsingu ohuga mustrid lükatakse tagasi.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Näidistekst mustri testimiseks",
       "test": "Testi",
       "testMatches": "Vasteid: {count}",
+      "notMaskedInStream": "Voogesitatud vastuses kustub osa sellest proovist enne, kui muster ühtib.",
       "testFailed": "Muster lükati tagasi: {message}",
       "add": "Lisa muster",
       "saved": "Salvestatud",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Või suuna juhtpaneeli port SSH kaudu edasi ja laadi OmniRoute tunneli kaudu uuesti:",
     "googleLoopbackTunnelNote": "Asenda {userPlaceholder} oma SSH-kasutajanimega, hoia terminal avatuna ning ava seejärel {localUrl} ja loo sealt uuesti ühendus.",
     "googleLoopbackHeadlessAlt": "Täielikult headless-režiimis kasutamiseks ilma kohaliku callback’ita <a>seadista oma Google OAuthi mandaadid</a> ja avalik baas-URL.",
+    "googlePublicCallbackNotice": "Google suunab tagasi {redirectUri}, mida OmniRoute teenindab. Kui brauser ei naase automaatselt sellesse dialoogi, kopeerige aadressiribalt tagasihelistamise URL ja kleepige see alla.",
     "remoteAccessInfo": "Kaugjuurdepääs: kuna kasutad OmniRoute’i kaugühenduse kaudu, näed pärast autoriseerimist vealehte (localhosti ei leitud). See on normaalne — kopeeri lihtsalt brauseri aadressiribalt täielik URL ja kleebi see allolevale väljale.",
     "loopbackMismatchTitle": "Sisselogimist ei saa sellelt aadressilt lõpule viia",
     "loopbackMismatchWhatHappened": "Mis toimub",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Otsast lõpuni",
     "throughputRate": "{value} tokenit/sek",
     "throughputMeasuredExplanation": "Post-first-token kasutab aega esimese ja viimase pakkuja lugemise vahel, mis edastab väljundit, ja välistab esimese märgi. End-to-end kasutab kõiki väljundmärke ja kogu päringu kestust. Puhverdatud kohaletoimetamine võib mõõdetud kiirust paisutada.",
-    "throughputExplanation": "Mõlemad kiirused kasutavad suuremat väljundi- ja arutlustokenite arvu. Esimese tokeni järgne kiirus jätab kehtiva TTFT välja; vastasel juhul kasutab see kogu kestust. Otsast-lõpuni kiirus kasutab alati kogu kestust. Puhverdatud vastusel võib olla kõrge puhanguline tarnimiskiirus, ilma et mudeli genereerimine oleks kiirem."
+    "throughputExplanation": "Mõlemad kiirused kasutavad suuremat väljundi- ja arutlustokenite arvu. Esimese tokeni järgne kiirus jätab kehtiva TTFT välja; vastasel juhul kasutab see kogu kestust. Otsast-lõpuni kiirus kasutab alati kogu kestust. Puhverdatud vastusel võib olla kõrge puhanguline tarnimiskiirus, ilma et mudeli genereerimine oleks kiirem.",
+    "hiddenRows": "{count} peidetud",
+    "hideInternal": "Peida sisemine",
+    "hideInternalTooltip": "Peida sisemised päringud (mudeli sünkroonimine, ühenduse test, mudeli test, kombineeritud test)",
+    "hideEmbeddings": "Peida manustused",
+    "hideEmbeddingsTooltip": "Peida manustamistaotlused (/v1/embeddings)",
+    "hideCategories": "Kategooriad",
+    "hideCategoriesTitle": "Peida päringu kategooriad",
+    "hideCategoriesShowAll": "Näita kõiki",
+    "hideCategoriesResetDefaults": "Lähtestage vaikeseaded",
+    "categoryEmbeddings": "Manused",
+    "categoryRerank": "Reastada ümber",
+    "categorySearch": "Otsi",
+    "categoryImages": "Pildid",
+    "categoryVideos": "Videod",
+    "categoryMusic": "Muusika",
+    "categoryChat": "Vestlus",
+    "categoryResponses": "Vastused",
+    "categoryMessages": "Sõnumid",
+    "categoryCompletions": "Lõpetamised",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Kõik",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Sertifikaat ei ole usaldatud",
     "investigatingNotice": "Seda agenti uuritakse. Hostid ja API-pind on alles kinnitamisel. Seadistamine muutub kättesaadavaks pärast lähte-API dokumenteerimist.",
     "modelMappingsLabel": "Mudelite vastendused",
+    "captureOnlyNotice": "Ainult jäädvustamine: AgentBridge salvestab selle agendi taotlused ülaltoodud hostidele liiklusinspektoris ja edastab need muutmata kujul. Mudeli kaardistamine ei kehti.",
     "sourceModel": "Lähtemudel (agendi omamudel)",
     "targetModel": "Sihtmudel (OmniRoute)",
     "noMappings": "Mudelite vastendusi pole seadistatud. Mudelite automaatseks tuvastamiseks käivita seadistusviisard.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravitatsioon CLI: Mine crypto/tls HTTP/1.1 Transport",
         "description": "Suunake Antigravity CLI väljaminevad taotlused läbi valikulise Go HTTP/1.1 külgkorvi. Külgkorv peab olema käivitamisel saadaval. Kui külgkorv pole saadaval või uuesti proovimine on ohutu, kasutatakse standardset toomist. Vaikimisi väljas."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Sildi vahemälu soojendamise taotlused",
+        "description": "Salvestage kõnelogis päringu tüüp cache_warm päringu jaoks, mis piirab oma väljundi 1 märgiga (max_tokens, max_completion_tokens või max_output_tokens) ja nimetab kliendiseansi, viipa vahemälu sooja korduse kuju, nii et sooja liiklust saab eristada kasutajate pöördumistest. Ainult logisilt: marsruutimise, kvoodi ja kasutusloendurid ei muutu. Vaikimisi väljas: need read säilitavad tühja päringutüübi nagu varem."
       }
     },
     "envOnlyHint": "Lugege juurutuskeskkonnast. Armatuurlaud ei saa seda muuta."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Kuidas sageli taastub see nimekiri serverilt.",
     "autoRefresh": "Automaatne uuendamine",
     "loading": "Jutude laadimine...",
+    "noConversations": "Mitme pöördega vestlusi veel pole.",
+    "generating": "Loomine…",
+    "turnsCount": "{count, plural, one {# pööre} other {# pöördub}}",
     "colConversation": "Vestlus",
     "colTurns": "Voorad",
     "colContinuation": "Jatkus",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Keela sisse",
     "btnEnable": "Luba",
     "btnEdit": "Muuda",
-    "btnDelete": "Kustuta"
+    "btnDelete": "Kustuta",
+    "fieldName": "Nimi",
+    "fieldNamePlaceholder": "Tootmisladu",
+    "fieldType": "Sihtkoha tüüp",
+    "keepStoredValue": "Salvestatud väärtuse säilitamiseks jätke tühjaks",
+    "fieldBatchSize": "Partii suurus",
+    "fieldBatchSizeHint": "Rida kursoripartii kohta",
+    "fieldMaxRows": "Max ridu jooksu kohta",
+    "fieldMaxRowsHint": "Piirab ühe tunnijooksu",
+    "fieldIncludeBodies": "Ekspordi viibad ja vastused",
+    "fieldIncludeBodiesNotice": "Saadab üksikasjapaanil Logid kuvatud päringu ja vastuse kasulikud koormused, sealhulgas iga kõne kliendi ja pakkuja vaated. Mandaadiväljad on redigeeritud. Viipale kleebitud võtmed ei ole. Viipades ja vastustes olevad isikuandmed saadetakse maskeerimata, välja arvatud juhul, kui PII maskeerimine (PII_RESPONSE_SANITIZATION, vaikimisi välja lülitatud) oli kõne logimise ajal sisse lülitatud. Logimiseta API -võtmega tehtud kõned ei salvesta kasulikku koormust, seega ei kanna neid.",
+    "fieldMaxBodyBytes": "Maksimaalne kandevõime baite välja kohta",
+    "fieldMaxBodyBytesHint": "Pikemaid kasulikke koormusi kärbitakse, mitte ei visata maha",
+    "fieldEnabled": "Lubatud — kaasata tunnipõhisesse eksporti",
+    "saveChanges": "Salvestage muudatused",
+    "createDestination": "Loo sihtkoht",
+    "editDialogTitle": "Muuda ekspordi sihtkohta",
+    "addDialogTitle": "Lisa ekspordi sihtkoht"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI kontod",

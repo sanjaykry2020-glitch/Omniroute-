@@ -369,6 +369,8 @@
     "skipToContent": "Tsallake zuwa abin ciki",
     "maintenanceServerIssues": "Sabar tana fuskantar matsaloli. Wataƙila ba za a samu wasu fasaloli ba.",
     "maintenanceServerUnreachable": "Ba a iya isa ga sabar. Ana sake haɗawa...",
+    "sessionEnded": "Zaman ku ya ƙare. Kwafi duk abin da ba ku adana ba, sannan ku sake shiga.",
+    "signInAgain": "Sake shiga",
     "accept": "Karɓa",
     "accountId": "ID ɗin Asusu",
     "alias": "Sunan laƙabi",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Mai Tsauri",
     "queryPlaceholder": "Shigar da tambayar bincike...",
     "providerAuto": "auto (mafi arha)",
+    "comboOption": "Combo: {name}",
     "searchTypeWeb": "yanar gizo",
     "searchTypeNews": "labarai",
     "optionAny": "kowane",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — rundunar wakilan shirye-shirye da ake ɗaukar nauyinsu da kai; bayanin martabar tantancewa guda ɗaya yana karkatar da su duka zuwa OmniRoute",
       "whycodes": "Wakilin CLI mai cin gashin kansa na WhyCodes tare da base URL mai dacewa da OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & wakilin vibe-acp coding — mai bada al'ada ta hanyar ~/.vibe/config.toml",
-      "zed": "Editan lamba na Zed — wakili na ciki ta hanyar mai bayarwa mai dacewa da OpenAI"
+      "zed": "Editan lamba na Zed — wakili na ciki ta hanyar mai bayarwa mai dacewa da OpenAI",
+      "atomcode": "Wakilin lambar tashar AtomCode tare da mai ba da damar OpenAI a cikin config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro yana buƙatar asusun Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Shigar",
+            "desc": "npm shigar -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Base URL"
+          },
+          "3": {
+            "title": "API Key"
+          },
+          "4": {
+            "title": "Zaɓi Samfura"
+          },
+          "5": {
+            "title": "Ƙara mai badawa",
+            "desc": "Sanya block ɗin da ke ƙasa zuwa config.toml. Idan fayil ɗin yana da asusun ko'ina, gyara wannan shigarwa maimakon: TOML baya ƙyale tebur iri ɗaya sau biyu."
+          },
+          "6": {
+            "title": "Sanya shi samfurin tsoho"
+          }
+        },
+        "notes": {
+          "0": "AtomCode karanta ~/.atomcode/config.toml, ko $ATOMCODE_HOME/config.toml lokacin da aka saita wannan canjin. Don wani samfurin, ƙara ɗaya [samfuran.* ] tebur tare da wannan asusu. AtomCode yana ɗaukar taga mahallin alamar alamar 128000; saita context_window a cikin tebur samfurin lokacin da naku ya bambanta."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Binciken samfuri na bai ɗaya (Custom combo)",
     "builderGlobalSearchPlaceholder": "Bincika samfura a duk providers (misali opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Ƙara duka",
+    "builderGlobalAddSelected": "Ƙara zaba ({count})",
+    "builderGlobalClearSelection": "Share zaɓi",
+    "builderGlobalHiddenSelections": "{count} zaba a wajen wadannan sakamakon",
+    "builderGlobalSelectModel": "Zaɓi {model} daga {provider}",
     "builderGlobalShortcuts": "Gajerun hanyoyi:",
     "builderGlobalNoResults": "Ba a sami samfuri don \"{query}\" ba.",
     "builderGlobalProviderLabel": "Mai samarwa:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Wurin Riƙe Kuki na Grok Web",
     "herokuBaseUrlHint": "Bayani kan URL na Asali na Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Rike tsohowar gajimare na Firecrawl, ko shigar da URL uwar garken Firecrawl mai ɗaukar nauyin ku. Binciken yanar gizo ya ƙi adiresoshin gida da na sirri sai dai idan saitunan uwar garke sun ba su damar.",
     "hideEmail": "Ɓoye Imel",
     "imageProviders": "Masu Samar da Hotuna",
     "videoProviders": "Ƙirƙirar Bidiyo",
     "embeddingRerankProviders": "Embeddings da Sake Jeri",
     "imagesShortLabel": "Taƙaitaccen Lakabin Hotuna",
     "llmProviders": "Masu Samar da LLM",
-    "localProviderApiKeyOptionalHint": "Bayani kan Maɓallin API na Mai Samarwa na Gida (Na Zaɓi)",
-    "localProviderBaseUrlHint": "Bayani kan URL na Asali na Mai Samarwa na Gida",
+    "localServerApiKeyOptionalHint": "Na zaɓi. Bar komai idan uwar garken {provider} ɗinku baya buƙatar maɓallin API.",
+    "localServerBaseUrlHint": "URL na uwar garken {provider} ku. Tsohuwar: {baseUrl}",
     "localProviders": "Masu Samarwa na Gida",
     "maxConcurrentWholeNumberError": "Kuskure: Matsakaicin Ayyuka Masu Gudana Lokaci Guda Dole Ya Zama Cikakkiyar Lamba",
     "m365TierLabel": "Matakin Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Ƙayyade wannan mai samarwa zuwa wani matakin routing maimakon barin OmniRoute ya tantance matakinsa daga farashin model.",
     "museSparkWebCookieHint": "Bayani kan Kuki na Muse Spark Web",
     "museSparkWebCookiePlaceholder": "Wurin Riƙe Kuki na Muse Spark Web",
+    "nativeJsonSchemaDescription": "Gabatar da martani_format json_schema bai canza ba maimakon rage shi zuwa json_object.",
+    "nativeJsonSchemaLabel": "Tallafin makircin asali JSON",
     "oauth": "OAuth",
     "openCliTools": "Buɗe Kayan Aikin CLI",
     "openSettings": "Buɗe Saituna",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Gano ayyukan bayan fage ta atomatik (kanun labarai, taƙaitawa) sannan a tura su zuwa samfura masu rahusa",
     "enableDegradation": "Kunna Rage Ingancin Ayyukan Bayan Fage",
     "enableDegradationHint": "Idan an kunna, ayyukan bayan fage kamar ƙirƙirar take da taƙaitawa za a tura su kai tsaye zuwa samfura masu rahusa",
+    "taskRoutingTitle": "Task-Aware Routing",
+    "taskRoutingDesc": "Mayar da kowane buƙatu zuwa samfurin da kuka zaɓa don nau'in aikinsa",
+    "taskRoutingEnable": "Kunna Titin Task-Aware",
+    "taskRoutingEnableHint": "Yayin da ake kan, samfurin da abokin ciniki ya nema ana maye gurbinsa da tsarin da aka saita don nau'in aikin buƙatar. Kashe ta tsohuwa.",
+    "taskRoutingAnchorTitle": "Samfuri ɗaya a kowace hira",
+    "taskRoutingAnchorHint": "Yanke shawara daga farkon tattaunawar kuma ci gaba da wannan ƙirar a kowane juzu'i, don haka ma'ajin saurin ya kasance mai dumi. An ba da shawarar ga wakilai masu lamba kamar Claude Code da Codex.",
+    "taskRoutingModelsTitle": "Samfurin kowane nau'in ɗawainiya",
+    "taskRoutingModelsHint": "Bar nau'in ɗawainiya fanko don kiyaye ƙirar da abokin ciniki ya nema.",
+    "taskRoutingKeepRequested": "Ajiye samfurin da aka nema",
+    "taskRoutingRestoreDefaults": "Mayar da abubuwan da ba a so",
+    "taskRoutingTaskCoding": "Coding",
+    "taskRoutingTaskAnalysis": "Bincike",
+    "taskRoutingTaskSummarization": "Takaitattun bayanai",
+    "taskRoutingTaskBackground": "Ayyukan bango",
+    "taskRoutingTaskVision": "Hotuna",
+    "taskRoutingTaskCreative": "Rubutun kirkire-kirkire",
+    "taskRoutingTaskChat": "Gabaɗaya hira",
+    "taskRoutingComplexityTitle": "Aika hadaddun tsokaci zuwa samfuri mai ƙarfi",
+    "taskRoutingComplexityHint": "Yana da ƙima daga 0 zuwa 100 (farkon faɗakarwa lokacin da samfuri ɗaya ke kunne). Buƙatun wakili a ko sama da kofa je zuwa samfurin da ke ƙasa; buƙatun ba tare da kayan aiki ba, ayyukan bango da hotuna ba su taɓa yin ba.",
+    "taskRoutingComplexityModel": "Ƙarfin samfurin",
+    "taskRoutingComplexityThreshold": "Ƙofar",
+    "taskRoutingComplexityModelRequired": "Zaɓi samfurin mafi ƙarfi don kunna wannan.",
+    "taskRoutingStats": "an duba buƙatun {detected}, an zazzage {routed}",
+    "taskRoutingLoadFailed": "An kasa loda saitunan Aiki-Aware.",
+    "taskRoutingSaveFailed": "Ba a iya ajiye canjin ba. Gwada kuma.",
     "tasksDetected": "Ayyukan da aka gano",
     "degradationMap": "Taswirar Rage Ingancin Samfura",
     "premiumModel": "Samfuri mai inganci",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Ba a saita laƙabban daidaitawa daidai ba.",
     "wildcardRulesTitle": "Ƙa'idodin Alamar Sauyawa",
     "noWildcardAliasesConfigured": "Ba a saita laƙabban alamomin sauyawa ba.",
+    "dbAliasesTitle": "DB Alaza",
+    "dbAliasesDesc": "Laƙabi da aka adana a cikin ma'aunin suna. Suna shiga cikin hanyar zirga-zirga duk da cewa babu saitin saitin da ya nuna su anan.",
+    "noDbAliasesConfigured": "Ba a adana laƙabi DB.",
+    "dbAliasOrphaned": "marayu",
+    "dbAliasOrphanedTitle": "Mai ba da manufa ba ya wanzu da buƙatun da suka dace da — sun gaza da 401.",
     "overview": "Bayani",
     "unknownError": "Kuskuren da Ba a Sani ba",
     "pricingSourceLiteLLM": "LiteLLM (Al'umma)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Tsallake sake saitin sa'o'i 5 lokacin da taga mako-mako ya rage ƙasa da wannan kashi.",
     "bankedResetAutoApplyExpiringHoursLabel": "Tagar bashi mai ƙarewa (awanni)",
     "bankedResetAutoApplyExpiringHoursHint": "Kiredit ɗin da ke ƙarewa a cikin wannan sa'o'i masu yawa ana iya fansa koda ba tare da iyakataccen bango ba.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Tagar bashi mai ƙarewa (mintuna)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Karin mintuna da aka ƙara zuwa sa'o'in da ke sama: tare da sa'o'i 0 da mintuna 10, ƙimar kuɗi yana ƙarewa cikin mintuna 10 ko ƙasa da haka ya cancanci. Saita mintuna baya zuwa 0 don ci gaba da amfani da sa'o'i duka.",
     "bankedResetAutoApplyExpiringUsedLabel": "Ƙarshe mafi ƙarancin amfani (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Don ƙimar kuɗi mai ƙarewa, dole ne asusun ya yi amfani da aƙalla wannan kaso na taga mafi cika aiki.",
     "bankedResetAutoApplyPoolTitle": "Pool",
@@ -10580,6 +10650,7 @@
         "usa": "Amurka",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Afirka ta kudu)",
+        "russian": "Rashanci",
         "full": "Cikakke"
       },
       "builtinTypes": "Nau'ikan da aka gina",
@@ -10606,7 +10677,12 @@
         "za_id": "Lambobin ID na Afirka ta Kudu",
         "za_phone": "Lambobin wayar Afirka ta Kudu",
         "za_vat": "Lambobin VAT na Afirka ta Kudu",
-        "za_tax_ref": "Bayanan haraji na Afirka ta Kudu"
+        "za_tax_ref": "Bayanan haraji na Afirka ta Kudu",
+        "phone_ru": "Lambobin wayar Rasha",
+        "passport_ru": "Fasfo na ciki na Rasha",
+        "snils_ru": "Lambobin SNILS na Rasha",
+        "inn_ru": "Rasha INN haraji IDs",
+        "vin": "Lambobin Gano Mota (VIN)"
       },
       "customPatterns": "Tsare-tsaren al'ada",
       "customPatternsDesc": "Ana maye gurbin abubuwan da suka dace da [CUSTOM_REDACTED]. Har zuwa tsari {max}. Ana ƙin tsare-tsaren da ke da haɗarin koma-baya mai muni.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Rubutun misali don gwada tsarin",
       "test": "Gwada",
       "testMatches": "Daidaito: {count}",
+      "notMaskedInStream": "A cikin amsa da ya gudana, wani ɓangare na wannan samfurin zai fita kafin tsarin ya yi daidai.",
       "testFailed": "An ƙi tsarin: {message}",
       "add": "Ƙara tsari",
       "saved": "An adana",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Ko kuma tura tashar dashboard ta hanyar SSH sannan ka sake loda OmniRoute ta cikin tunnel ɗin:",
     "googleLoopbackTunnelNote": "Sauya {userPlaceholder} da sunan mai amfani na SSH ɗinka, ka bar terminal ɗin a buɗe, sannan ka buɗe {localUrl} kuma ka sake haɗawa daga can.",
     "googleLoopbackHeadlessAlt": "Don amfani gaba ɗaya ba tare da GUI ba kuma babu callback na gida, <a>saita bayanan shaidarka na Google OAuth</a> tare da URL na tushe na jama'a.",
+    "googlePublicCallbackNotice": "Google za ta sake turawa zuwa {redirectUri}, wanda OmniRoute ke hidima. Idan mai binciken bai dawo kan wannan zance ta atomatik ba, kwafi URL na sake kiran da aka yi daga adireshin adireshin sannan a liƙa a ƙasa.",
     "remoteAccessInfo": "Samun dama daga nesa: Tun da kana shiga OmniRoute daga nesa, bayan bayar da izini za ka ga shafin kuskure (ba a sami localhost ba). Wannan al'ada ce — kawai kwafi cikakken URL daga sandar adireshin burauzarka sannan ka liƙa shi a ƙasa.",
     "loopbackMismatchTitle": "Ba za a iya kammala shiga daga wannan adireshin ba",
     "loopbackMismatchWhatHappened": "Abin da ke faruwa",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Daga farko zuwa ƙarshe",
     "throughputRate": "{value} token/daƙiƙa",
     "throughputMeasuredExplanation": "Alamar farko-farko tana amfani da lokacin tsakanin mai bayarwa na farko da na ƙarshe yana karanta ɗaukar fitarwa kuma ya keɓe alamar farko. Ƙarshe-zuwa-ƙarshen yana amfani da duk alamun fitarwa da cikakken lokacin buƙata. Isar da buffered na iya haɓaka ƙimar da aka auna.",
-    "throughputExplanation": "Duk ƙididdigar biyu suna amfani da mafi girman adadin token na fitarwa da na tunani. Bayan farkon token ba ya haɗa da TTFT mai inganci; in ba haka ba yana amfani da cikakken lokaci. Daga farko zuwa ƙarshe koyaushe yana amfani da cikakken lokaci. Amsa da aka tanada (buffered) na iya samun ƙimar isar da sauri mai yawa ba tare da saurin samar da samfurin ba."
+    "throughputExplanation": "Duk ƙididdigar biyu suna amfani da mafi girman adadin token na fitarwa da na tunani. Bayan farkon token ba ya haɗa da TTFT mai inganci; in ba haka ba yana amfani da cikakken lokaci. Daga farko zuwa ƙarshe koyaushe yana amfani da cikakken lokaci. Amsa da aka tanada (buffered) na iya samun ƙimar isar da sauri mai yawa ba tare da saurin samar da samfurin ba.",
+    "hiddenRows": "{count} boye",
+    "hideInternal": "Boye na ciki",
+    "hideInternalTooltip": "Ɓoye buƙatun ciki (samfuri-daidaitacce, gwajin haɗin kai, gwaji-samfuri, gwajin haɗaɗɗiya)",
+    "hideEmbeddings": "Ɓoye abun ciki",
+    "hideEmbeddingsTooltip": "Ɓoye buƙatun sakawa (/v1/embeddings)",
+    "hideCategories": "Categories",
+    "hideCategoriesTitle": "Boye nau'ikan buƙatun",
+    "hideCategoriesShowAll": "Nuna duka",
+    "hideCategoriesResetDefaults": "Sake saita abubuwan da suka dace",
+    "categoryEmbeddings": "Abun ciki",
+    "categoryRerank": "Rerank",
+    "categorySearch": "Bincika",
+    "categoryImages": "Hotuna",
+    "categoryVideos": "Bidiyo",
+    "categoryMusic": "Kiɗa",
+    "categoryChat": "Taɗi",
+    "categoryResponses": "Martani",
+    "categoryMessages": "Saƙonni",
+    "categoryCompletions": "Kammalawa",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Duka",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Ba a aminta da takardar shaida ba",
     "investigatingNotice": "Ana binciken wannan agent. Har yanzu ana tabbatar da hosts da API surface. Za a samar da saiti da zarar an rubuta takaddun upstream API.",
     "modelMappingsLabel": "Mappings na models",
+    "captureOnlyNotice": "Ɗauka kawai: AgentBridge yana rubuta buƙatun wannan wakilin zuwa ga rundunonin da ke sama a cikin Inspector Traffic kuma ya tura su ba canzawa. Ba a amfani da taswirar ƙira.",
     "sourceModel": "Model na tushe (na asalin agent)",
     "targetModel": "Model na manufa (OmniRoute)",
     "noMappings": "Ba a saita haɗin models ba. Gudanar da setup wizard don gano models ta atomatik.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "Hanyar Antigravity CLI buƙatun fita ta hanyar motar Go HTTP/1.1 na zaɓi. Dole ne motar gefe ta kasance a wurin farawa. Ana amfani da daidaitaccen ɗabo lokacin da babu motar gefe ko sake gwadawa ba shi da lafiya. Kashe ta tsohuwa."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag Cache-Buƙatun Dumi",
+        "description": "Ajiye nau'in buƙatun cache_warm a cikin rajistar kira don buƙatun da ke ɗaukar fitowar sa a token 1 (max_tokens, max_completion_tokens ko max_output_tokens) da kuma sanya sunan zaman abokin ciniki, sifar sake kunna cache mai sauri, don haka za'a iya faɗar zirga-zirgar dumi ban da juyowar mai amfani. Alamar log kawai: kewayawa, keɓaɓɓu da ƙididdigar amfani ba su canzawa. Kashe ta tsohuwa: waɗannan layuka suna adana nau'in buƙatun fanko, kamar da."
       }
     },
     "envOnlyHint": "Karanta daga yanayin turawa. Dashboard ɗin ba zai iya canza shi ba."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Yadda wannan jerin ke sake jira daga server.",
     "autoRefresh": "Sabunta cikin gudu",
     "loading": "An shigar da gaida...",
+    "noConversations": "Har yanzu ba a yi taɗi-juyawa ba tukuna.",
+    "generating": "Ƙirƙirar…",
+    "turnsCount": "{count, plural, one {# juya} other {# juya}}",
     "colConversation": "Hira",
     "colTurns": "Bazuwa",
     "colContinuation": "Cikakken",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Kara Komawa",
     "btnEnable": "Lura Komawa",
     "btnEdit": "Sauya",
-    "btnDelete": "Gjuta"
+    "btnDelete": "Gjuta",
+    "fieldName": "Suna",
+    "fieldNamePlaceholder": "Kayan aikin samarwa",
+    "fieldType": "Nau'in makoma",
+    "keepStoredValue": "Bar komai don kiyaye ƙimar da aka adana",
+    "fieldBatchSize": "Girman tsari",
+    "fieldBatchSizeHint": "Layukan kowane tsari na siginan kwamfuta",
+    "fieldMaxRows": "Matsakaicin layuka a kowace gudu",
+    "fieldMaxRowsHint": "Yana ɗaukar gudu na sa'a ɗaya",
+    "fieldIncludeBodies": "Fitar da tsokaci da martani",
+    "fieldIncludeBodiesNotice": "Ana aika buƙatu da nauyin amsawa da aka nuna a cikin dalla-dalla dalla-dalla, gami da abokin ciniki da ra'ayoyin mai bayarwa na kowane kira. An sake gyara filayen shaidar. Maɓallan da aka liƙa a cikin faɗakarwa ba su. Bayanan sirri a cikin faɗakarwa da ba da amsa jiragen ruwa ba a rufe su sai dai idan PII masking (PII_RESPONSE_SANITIZATION, kashe ta tsohuwa) ya kasance lokacin da aka shigar da kira. Kiran da aka yi tare da kantin maɓalli na no-log API babu kayan biya, don haka ba sa ɗaukar ko ɗaya.",
+    "fieldMaxBodyBytes": "Matsakaicin adadin bytes a kowane filin",
+    "fieldMaxBodyBytesHint": "Abubuwan da aka fi tsayi ana yanke su, ba a sauke su ba",
+    "fieldEnabled": "Kunna — sun haɗa cikin fitarwa na sa'a",
+    "saveChanges": "Ajiye canje-canje",
+    "createDestination": "Ƙirƙiri makoma",
+    "editDialogTitle": "Gyara wurin fitarwa",
+    "addDialogTitle": "Ƙara wurin fitarwa zuwa fitarwa"
   },
   "cliproxyHealth": {
     "cardTitle": "Asasun CLIProxyAPI",

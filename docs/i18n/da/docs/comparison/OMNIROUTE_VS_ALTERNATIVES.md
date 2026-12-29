@@ -38,7 +38,7 @@ Objektiv funktionssammenligning vs populære open source AI routere.
 
 ## Hvornår skal man vælge OmniRoute
 
-- Du er selvvært og ønsker** maksimal udbyderdækning** (541 udbydere, 78 med gratis adgang)
+- Du er selvvært og ønsker** maksimal udbyderdækning** (548 udbydere, 78 med gratis adgang)
 - Du har brug for en** indbygget MCP server** (LLM værktøjer, hukommelse, færdigheder eksponeret som værktøjer)
 - Du har brug for**A2A protokol** for agent-til-agent arbejdsgange
 - Du vil have** fingeraftryk stealth** (JA3/JA4) for at undgå detektion af opstrøms CAPTCHAs

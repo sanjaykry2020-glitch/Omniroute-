@@ -369,6 +369,8 @@
     "skipToContent": "Siirry sisältöön",
     "maintenanceServerIssues": "Palvelimessa on ongelmia. Jotkin ominaisuudet eivät ehkä ole käytettävissä.",
     "maintenanceServerUnreachable": "Palvelimeen ei saada yhteyttä. Yhdistetään uudelleen...",
+    "sessionEnded": "Istuntosi on päättynyt. Kopioi kaikki, mitä et ole tallentanut, ja kirjaudu sitten uudelleen sisään.",
+    "signInAgain": "Kirjaudu uudelleen sisään",
     "accept": "Hyväksy",
     "accountId": "Tilin tunnus",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Tiukka",
     "queryPlaceholder": "Kirjoita hakukysely...",
     "providerAuto": "automaattinen (edullisin)",
+    "comboOption": "Yhdistelmä: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "uutiset",
     "optionAny": "mikä tahansa",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — itse isännöity koodausagenttien laivue; yksi auth-profiili ohjaa ne kaikki OmniRouteen",
       "whycodes": "Autonominen WhyCodes-CLI-agentti OpenAI-yhteensopivalla perus-URL:lla",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp -koodausagentti — mukautettu palveluntarjoaja tiedoston ~/.vibe/config.toml kautta",
-      "zed": "Zed-koodieditori — sisäänrakennettu agentti OpenAI-yhteensopivan palveluntarjoajan kautta"
+      "zed": "Zed-koodieditori — sisäänrakennettu agentti OpenAI-yhteensopivan palveluntarjoajan kautta",
+      "atomcode": "AtomCode päätekoodausagentti OpenAI-yhteensopivan palveluntarjoajan kanssa config.toml:ssä"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro vaatii Amazon-tilin."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Asentaa",
+            "desc": "npm asenna -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Pohja URL"
+          },
+          "3": {
+            "title": "API avain"
+          },
+          "4": {
+            "title": "Valitse Malli"
+          },
+          "5": {
+            "title": "Lisää palveluntarjoaja",
+            "desc": "Liitä alla oleva lohko kohtaan config.toml. Jos tiedostolla on jo omniroute-tili, muokkaa sitä sen sijaan: TOML ei salli samaa taulukkoa kahdesti."
+          },
+          "6": {
+            "title": "Tee siitä oletusmalli"
+          }
+        },
+        "notes": {
+          "0": "AtomCode lukee ~/.atomcode/config.toml tai $ATOMCODE_HOME/config.toml, kun kyseinen muuttuja on asetettu. Lisää toista mallia varten vielä yksi [malleja.* ] taulukko samalla tilillä. AtomCode olettaa 128000 tunnuksen kontekstiikkunan; aseta kontekstiikkuna mallitaulukossa, kun sinun on erilainen."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Globaali mallihaku (Mukautettu yhdistelmä)",
     "builderGlobalSearchPlaceholder": "Etsi malleja kaikilta tarjoajilta (esim. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Lisää kaikki",
+    "builderGlobalAddSelected": "Lisää valitut ({count})",
+    "builderGlobalClearSelection": "Tyhjennä valinta",
+    "builderGlobalHiddenSelections": "{count} valittu näiden tulosten ulkopuolella",
+    "builderGlobalSelectModel": "Valitse {model} {provider}:stä",
     "builderGlobalShortcuts": "Pikanäppäimet:",
     "builderGlobalNoResults": "Ei mallia löytynyt hakusanalle \"{query}\".",
     "builderGlobalProviderLabel": "Toimittaja:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok-verkkopalvelun evästeen paikkamerkki",
     "herokuBaseUrlHint": "Heroku-perus-URL:n ohje",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Säilytä Firecrawl-pilven oletusarvo tai anna itseisännöimäsi Firecrawl-palvelimesi URL. Verkkohaku kieltää paikalliset ja yksityiset osoitteet, elleivät palvelimen asetukset salli niitä.",
     "hideEmail": "Piilota sähköposti",
     "imageProviders": "Kuvapalveluntarjoajat",
     "videoProviders": "Videon sukupolvi",
     "embeddingRerankProviders": "Upotukset ja uudelleensijoitukset",
     "imagesShortLabel": "Kuvien lyhyt tunniste",
     "llmProviders": "LLM-palveluntarjoajat",
-    "localProviderApiKeyOptionalHint": "Paikallisen palveluntarjoajan valinnaisen API-avaimen ohje",
-    "localProviderBaseUrlHint": "Paikallisen palveluntarjoajan perus-URL:n ohje",
+    "localServerApiKeyOptionalHint": "Valinnainen. Jätä tyhjäksi, jos {provider} palvelin ei vaadi API -avainta.",
+    "localServerBaseUrlHint": "{provider} palvelimesi URL. Oletus: {baseUrl}",
     "localProviders": "Paikalliset palveluntarjoajat",
     "maxConcurrentWholeNumberError": "Samanaikaisten toimintojen enimmäismäärän on oltava kokonaisluku",
     "m365TierLabel": "Copilot-taso",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Kiinnitä tämä tarjoaja tiettyyn reititystasoon sen sijaan, että OmniRoute päättelee sen mallin hinnoittelusta.",
     "museSparkWebCookieHint": "Muse Spark ‑verkkopalvelun evästeen ohje",
     "museSparkWebCookiePlaceholder": "Muse Spark ‑verkkopalvelun evästeen paikkamerkki",
+    "nativeJsonSchemaDescription": "Lähetä vastaus_format json_schema edelleen muuttumattomana sen sijaan, että se alennettaisiin muotoon json_object.",
+    "nativeJsonSchemaLabel": "Natiivi JSON skeeman tuki",
     "oauth": "OAuth",
     "openCliTools": "Avaa CLI-työkalut",
     "openSettings": "Avaa asetukset",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Tunnistaa automaattisesti taustatyöt (otsikot, yhteenvedot) ja ohjaa halvempiin malleihin",
     "enableDegradation": "Ota Taustadegraadointi Käyttöön",
     "enableDegradationHint": "Kun käytössä, taustatyöt kuten otsikoiden luominen ja yhteenvedot ohjataan automaattisesti halvempiin malleihin",
+    "taskRoutingTitle": "Tehtävätietoinen reititys",
+    "taskRoutingDesc": "Reititä jokainen pyyntö malliin, jonka valitset sen tyyppistä tehtävää varten",
+    "taskRoutingEnable": "Ota Tehtävätietoinen reititys käyttöön",
+    "taskRoutingEnableHint": "Käytössä ollessa asiakkaan pyytämä malli korvataan pyynnön tehtävätyypin mallilla. Oletuksena pois päältä.",
+    "taskRoutingAnchorTitle": "Yksi malli keskustelua kohden",
+    "taskRoutingAnchorHint": "Päätä keskustelun ensimmäisestä kehotuksesta ja pidä malli joka käänteessä, jotta kehotteen välimuisti pysyy lämpimänä. Suositellaan koodaaville aineille, kuten Claude Code ja Codex.",
+    "taskRoutingModelsTitle": "Malli tehtävätyypin mukaan",
+    "taskRoutingModelsHint": "Jätä tehtävätyyppi tyhjäksi, jos haluat säilyttää asiakkaan pyytämän mallin.",
+    "taskRoutingKeepRequested": "Säilytä pyydetty malli",
+    "taskRoutingRestoreDefaults": "Palauta oletusasetukset",
+    "taskRoutingTaskCoding": "Koodaus",
+    "taskRoutingTaskAnalysis": "Analyysi",
+    "taskRoutingTaskSummarization": "Yhteenvedot",
+    "taskRoutingTaskBackground": "Taustatehtävät",
+    "taskRoutingTaskVision": "Kuvat",
+    "taskRoutingTaskCreative": "Luova kirjoittaminen",
+    "taskRoutingTaskChat": "Yleinen chat",
+    "taskRoutingComplexityTitle": "Lähetä monimutkaiset kehotteet vahvemmalle mallille",
+    "taskRoutingComplexityHint": "Arvioi kehotteen 0–100 (ensimmäinen kehote, kun yksi malli keskustelua kohden on käytössä). Kynnyksen ylittävät agenttipyynnöt menevät alla olevaan malliin; pyynnöt ilman työkaluja, taustatehtävät ja kuvat eivät koskaan tee.",
+    "taskRoutingComplexityModel": "Vahvempi malli",
+    "taskRoutingComplexityThreshold": "Kynnys",
+    "taskRoutingComplexityModelRequired": "Valitse vahvempi malli ottaaksesi tämän käyttöön.",
+    "taskRoutingStats": "{detected} pyynnöt tarkistettu, {routed} reititetty",
+    "taskRoutingLoadFailed": "Task-Aware Routing -asetuksia ei voi ladata.",
+    "taskRoutingSaveFailed": "Muutosta ei voitu tallentaa. Yritä uudelleen.",
     "tasksDetected": "Tehtävät tunnistettu",
     "degradationMap": "Mallin Degradaatiokartta",
     "premiumModel": "Premium-malli",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Täsmällisen vastaavuuden aliaksia ei ole määritetty.",
     "wildcardRulesTitle": "Jokerimerkkisäännöt",
     "noWildcardAliasesConfigured": "Jokerimerkkialiaksia ei ole määritetty.",
+    "dbAliasesTitle": "DB aliakset",
+    "dbAliasesDesc": "Tietokannan nimiavaruuteen tallennetut aliakset. He osallistuvat reitittämiseen, vaikka niitä ei näytetä tässä asetusrivillä.",
+    "noDbAliasesConfigured": "Ei tallennettuja DB -aliaksia.",
+    "dbAliasOrphaned": "orvoksi",
+    "dbAliasOrphanedTitle": "Kohteen tarjoajaa ei ole enää olemassa — vastaavuuspyynnöt epäonnistuvat 401:llä.",
     "overview": "Yleiskatsaus",
     "unknownError": "Tuntematon virhe",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Ohita 5 tunnin nollaus, kun viikoittaista ikkunaa on jäljellä vähemmän kuin tämä prosenttiosuus.",
     "bankedResetAutoApplyExpiringHoursLabel": "Vanhenee luottoikkuna (tunteja)",
     "bankedResetAutoApplyExpiringHoursHint": "Tämän monen tunnin sisällä vanhentuva luotto voidaan lunastaa myös ilman rajoitusmuuria.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Vanhenee luottoikkuna (minuutteja)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Ylimääräiset minuutit lisätään yllä oleviin tunteihin: tuntien 0 ja 10 minuutin kohdalla hyvitys, joka vanhenee 10 minuutissa tai vähemmän, kelpuutetaan. Aseta minuutit takaisin nollaan jatkaaksesi kokonaisten tuntien käyttöä.",
     "bankedResetAutoApplyExpiringUsedLabel": "Vanhenevan luoton vähimmäiskäyttö (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Vanhentuvien hyvitysten osalta tilin on täytynyt käyttää vähintään tämä prosenttiosuus vilkkaimmasta ikkunastaan.",
     "bankedResetAutoApplyPoolTitle": "Allas",
@@ -10580,6 +10650,7 @@
         "usa": "Yhdysvallat",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Etelä-Afrikka)",
+        "russian": "venäjäksi",
         "full": "Täysi"
       },
       "builtinTypes": "Sisäänrakennetut tyypit",
@@ -10606,7 +10677,12 @@
         "za_id": "Etelä-Afrikan ID -numerot",
         "za_phone": "Etelä-Afrikan puhelinnumerot",
         "za_vat": "Etelä-Afrikan VAT -numerot",
-        "za_tax_ref": "Etelä-Afrikan veroviitteet"
+        "za_tax_ref": "Etelä-Afrikan veroviitteet",
+        "phone_ru": "Venäjän puhelinnumerot",
+        "passport_ru": "Venäjän sisäiset passit",
+        "snils_ru": "Venäjän SNILS -numerot",
+        "inn_ru": "Venäjän INN vero IDs",
+        "vin": "Ajoneuvon tunnistenumerot (VIN)"
       },
       "customPatterns": "Omat mallit",
       "customPatternsDesc": "Osumat korvataan merkinnällä [CUSTOM_REDACTED]. Enintään {max} mallia. Mallit, joissa on katastrofaalisen takaisinjäljityksen riski, hylätään.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Esimerkkiteksti mallin testaamiseen",
       "test": "Testaa",
       "testMatches": "Osumia: {count}",
+      "notMaskedInStream": "Suoratoistetussa vastauksessa osa tästä näytteestä sammuisi ennen kuin kuvio täsmää.",
       "testFailed": "Malli hylättiin: {message}",
       "add": "Lisää malli",
       "saved": "Tallennettu",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Tai siirrä hallintapaneelin portti SSH:n yli ja lataa OmniRoute uudelleen tunnelin kautta:",
     "googleLoopbackTunnelNote": "Korvaa {userPlaceholder} SSH-käyttäjänimelläsi, pidä terminaali auki, avaa sitten {localUrl} ja yhdistä uudelleen sieltä.",
     "googleLoopbackHeadlessAlt": "Täysin päänsärkijäkäyttöön ilman paikallista palautetta, <a>määritä omat Google OAuth -tunnuksesi</a> sekä julkinen perus-URL.",
+    "googlePublicCallbackNotice": "Google ohjaa takaisin {redirectUri}, jota OmniRoute palvelee. Jos selain ei palaa tähän valintaikkunaan automaattisesti, kopioi takaisinsoitto URL osoitepalkista ja liitä se alle.",
     "remoteAccessInfo": "Etäkäyttö: Koska käytät OmniRoutea etänä, valtuutuksen jälkeen näet virhesivun (paikallista isäntäkonetta ei löydy). Tämä on normaalia – kopioi koko URL-osoite selaimesi osoitepalkista ja liitä se alle.",
     "loopbackMismatchTitle": "Sisäänkirjautuminen ei voi valmistua tästä osoitteesta",
     "loopbackMismatchWhatHappened": "Mitä tapahtuu",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Päästä päähän",
     "throughputRate": "{value} tokenia/s",
     "throughputMeasuredExplanation": "Post-first-token käyttää aikaa ensimmäisen ja viimeisen toimittajan lukemien välillä ja jättää pois ensimmäisen tunnuksen. Päästä-päähän käyttää kaikkia lähtötunnisteita ja koko pyynnön kestoa. Puskuroitu toimitus voi kasvattaa mitattua määrää.",
-    "throughputExplanation": "Molemmat nopeudet käyttävät suurempaa tuloste- ja päättelytokenmäärää. Ensimmäisen tokenin jälkeinen nopeus jättää kelvollisen TTFT:n huomiotta; muuten se käyttää koko kestoa. Päästä päähän -nopeus käyttää aina koko kestoa. Puskuroidulla vastauksella voi olla korkea pursketoimitusnopeus ilman, että mallin generointi olisi nopeampaa."
+    "throughputExplanation": "Molemmat nopeudet käyttävät suurempaa tuloste- ja päättelytokenmäärää. Ensimmäisen tokenin jälkeinen nopeus jättää kelvollisen TTFT:n huomiotta; muuten se käyttää koko kestoa. Päästä päähän -nopeus käyttää aina koko kestoa. Puskuroidulla vastauksella voi olla korkea pursketoimitusnopeus ilman, että mallin generointi olisi nopeampaa.",
+    "hiddenRows": "{count} piilotettu",
+    "hideInternal": "Piilota sisäinen",
+    "hideInternalTooltip": "Piilota sisäiset pyynnöt (mallin synkronointi, yhteystesti, mallitesti, yhdistelmätesti)",
+    "hideEmbeddings": "Piilota upotukset",
+    "hideEmbeddingsTooltip": "Piilota upotuspyynnöt (/v1/embeddings)",
+    "hideCategories": "Luokat",
+    "hideCategoriesTitle": "Piilota pyyntöluokat",
+    "hideCategoriesShowAll": "Näytä kaikki",
+    "hideCategoriesResetDefaults": "Palauta oletusasetukset",
+    "categoryEmbeddings": "Upotukset",
+    "categoryRerank": "Järjestä uudelleen",
+    "categorySearch": "Haku",
+    "categoryImages": "Kuvat",
+    "categoryVideos": "Videot",
+    "categoryMusic": "Musiikki",
+    "categoryChat": "Chat",
+    "categoryResponses": "Vastaukset",
+    "categoryMessages": "Viestit",
+    "categoryCompletions": "Täydennykset",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Kaikki",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Varmenne ei luotettu",
     "investigatingNotice": "Tätä agenttia tutkitaan. Isäntiä ja API-pintaa vahvistetaan vielä. Käyttöönotto on saatavilla, kun upstream-API on dokumentoitu.",
     "modelMappingsLabel": "Mallikartoitukset",
+    "captureOnlyNotice": "Vain sieppaus: AgentBridge tallentaa tämän agentin pyynnöt yllä oleville isännille Traffic Inspectorissa ja välittää ne muuttamattomina. Mallikartoitukset eivät ole voimassa.",
     "sourceModel": "Lähdemalli (agentin natiivi)",
     "targetModel": "Kohdemalli (OmniRoute)",
     "noMappings": "Mallikartoituksia ei ole määritetty. Suorita ohjattu käyttöönotto mallien automaattista tunnistusta varten.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "Reititä Antigravity CLI lähtevät pyynnöt valinnaisen Go HTTP/1.1 -sivuvaunun kautta. Sivuvaunun on oltava käytettävissä käynnistyksen yhteydessä. Vakiohakua käytetään, kun sivuvaunu ei ole käytettävissä tai uudelleenyritys on turvallista. Oletuksena pois päältä."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag Cache-Warm Requests",
+        "description": "Tallenna pyyntötyyppi cache_warm puhelulokissa pyynnölle, joka rajoittaa tulostensa arvoon 1 merkki (max_tokens, max_completion_tokens tai max_output_tokens) ja nimeää asiakasistunnon, kehotteen välimuistin lämpimän toiston muodon, jotta lämmin liikenne voidaan erottaa käyttäjien vuoroista. Vain lokitunniste: reititys-, kiintiö- ja käyttölaskurit ovat ennallaan. Pois oletuksena: näillä riveillä säilytetään tyhjä pyyntötyyppi, kuten ennenkin."
       }
     },
     "envOnlyHint": "Lue käyttöönottoympäristöstä. Kojelauta ei voi muuttaa sitä."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Kuinka usein tämä lista haalitaan uudelleen palvelimelta.",
     "autoRefresh": "Automaattipäivitys",
     "loading": "Lataa keskusteluja...",
+    "noConversations": "Ei vielä monikäännöksiä.",
+    "generating": "Luodaan…",
+    "turnsCount": "{count, plural, one {# käännös} other {# kääntyy}}",
     "colConversation": "Keskustelu",
     "colTurns": "Kierrokset",
     "colContinuation": "Jatkaminen",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Pois käytöstä",
     "btnEnable": "Käytössä",
     "btnEdit": "Muokkaa",
-    "btnDelete": "Poista"
+    "btnDelete": "Poista",
+    "fieldName": "Nimi",
+    "fieldNamePlaceholder": "Tuotanto varasto",
+    "fieldType": "Kohteen tyyppi",
+    "keepStoredValue": "Jätä tyhjäksi tallennetun arvon säilyttämiseksi",
+    "fieldBatchSize": "Erän koko",
+    "fieldBatchSizeHint": "Rivit kohdistinerää kohti",
+    "fieldMaxRows": "Rivejä enintään ajoa kohti",
+    "fieldMaxRowsHint": "Rajoittaa yhden tunnin lenkin",
+    "fieldIncludeBodies": "Vie kehotteet ja vastaukset",
+    "fieldIncludeBodiesNotice": "Lähettää Lokien tietoruudussa näkyvät pyyntö- ja vastaushyötykuormat, mukaan lukien kunkin puhelun asiakas- ja palveluntarjoajanäkymät. Tunnistekentät on muokattu. Kehotteeseen liitetyt avaimet eivät ole. Kehotteiden ja vastausten henkilötiedot toimitetaan peittämättöminä, ellei PII masking (PII_RESPONSE_SANITIZATION, oletuksena pois päältä) ollut päällä, kun puhelu kirjattiin. No-log API -avaimella tehdyt puhelut eivät tallenna hyötykuormia, joten niitä ei ole.",
+    "fieldMaxBodyBytes": "Max hyötykuorma tavua kenttää kohti",
+    "fieldMaxBodyBytesHint": "Pidemmät hyötykuormat katkaistaan, ei pudota",
+    "fieldEnabled": "Käytössä oleva — sisällyttää tuntikohtaiseen vientiin",
+    "saveChanges": "Tallenna muutokset",
+    "createDestination": "Luo määränpää",
+    "editDialogTitle": "Muokkaa vientikohdetta",
+    "addDialogTitle": "Lisää vientikohde"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI-tilit",

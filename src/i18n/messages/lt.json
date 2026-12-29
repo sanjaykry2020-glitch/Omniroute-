@@ -369,6 +369,8 @@
     "skipToContent": "Pereiti prie turinio",
     "maintenanceServerIssues": "Serveris veikia su trikdžiais. Kai kurios funkcijos gali būti nepasiekiamos.",
     "maintenanceServerUnreachable": "Serveris nepasiekiamas. Bandoma prisijungti iš naujo...",
+    "sessionEnded": "Jūsų sesija baigėsi. Nukopijuokite viską, ko neišsaugojote, tada prisijunkite dar kartą.",
+    "signInAgain": "Prisijunkite dar kartą",
     "accept": "Priimti",
     "accountId": "Paskyros ID",
     "alias": "Slapyvardis",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Griežta",
     "queryPlaceholder": "Įveskite paieškos užklausą...",
     "providerAuto": "automatinis (pigiausias)",
+    "comboOption": "Kombinuotas: {name}",
     "searchTypeWeb": "internetas",
     "searchTypeNews": "naujienos",
     "optionAny": "bet koks",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — savarankiškai talpinamas kodavimo agentų parkas; vienas autentifikavimo profilis nukreipia juos visus į OmniRoute",
       "whycodes": "WhyCodes autonominis CLI agentas su OpenAI suderinamu baziniu URL",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp kodavimo agentas — pasirinktinis teikėjas per ~/.vibe/config.toml",
-      "zed": "Zed kodo redaktorius — integruotas agentas per su OpenAI suderinamą teikėją"
+      "zed": "Zed kodo redaktorius — integruotas agentas per su OpenAI suderinamą teikėją",
+      "atomcode": "AtomCode terminalo kodavimo agentas su su OpenAI suderinamu teikėju config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro reikalinga Amazon paskyra."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Įdiegti",
+            "desc": "npm įdiegti -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Pagrindas URL"
+          },
+          "3": {
+            "title": "API raktas"
+          },
+          "4": {
+            "title": "Pasirinkite Modelį"
+          },
+          "5": {
+            "title": "Pridėkite teikėją",
+            "desc": "Pridėkite žemiau esantį bloką prie config.toml. Jei failas jau turi omniroute paskyrą, redaguokite šį įrašą: TOML neleidžia tos pačios lentelės du kartus."
+          },
+          "6": {
+            "title": "Padarykite jį numatytuoju modeliu"
+          }
+        },
+        "notes": {
+          "0": "AtomCode skaito ~/.atomcode/config.toml arba $ATOMCODE_HOME/config.toml, kai šis kintamasis nustatytas. Jei norite naudoti kitą modelį, pridėkite dar vieną [models.* ] lentelę su ta pačia paskyra. AtomCode daro prielaidą, kad kontekstinis langas yra 128000 žetonų; modelio lentelėje nustatykite konteksto_langą, kai jūsų skiriasi."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Visuotinė modelių paieška (pasirinktinė kombinacija)",
     "builderGlobalSearchPlaceholder": "Ieškokite modelių visuose tiekėjuose (pvz., opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Pridėti visus",
+    "builderGlobalAddSelected": "Pridėti pasirinktą ({count})",
+    "builderGlobalClearSelection": "Išvalyti pasirinkimą",
+    "builderGlobalHiddenSelections": "{count} pasirinktas už šių rezultatų ribų",
+    "builderGlobalSelectModel": "Pasirinkite {model} iš {provider}",
     "builderGlobalShortcuts": "Spartieji pasirinkimai:",
     "builderGlobalNoResults": "Modelis pagal „{query}“ nerastas.",
     "builderGlobalProviderLabel": "Tiekėjas:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok Web slapuko vietaženklis",
     "herokuBaseUrlHint": "Heroku bazinio URL užuomina",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Palikite numatytuosius „Firecrawl“ debesies nustatymus arba įveskite savo paties prieglobos „Firecrawl“ serverio URL. Žiniatinklio paieška atmeta vietinius ir privačius adresus, nebent serverio nustatymai tai leidžia.",
     "hideEmail": "Slėpti el. paštą",
     "imageProviders": "Vaizdų teikėjai",
     "videoProviders": "Vaizdo įrašų generavimas",
     "embeddingRerankProviders": "Įterpiniai ir pakartotinis reitingavimas",
     "imagesShortLabel": "Trumpa vaizdų etiketė",
     "llmProviders": "LLM teikėjai",
-    "localProviderApiKeyOptionalHint": "Pasirenkamo vietinio teikėjo API rakto paaiškinimas",
-    "localProviderBaseUrlHint": "Vietinio teikėjo bazinio URL paaiškinimas",
+    "localServerApiKeyOptionalHint": "Neprivaloma. Palikite tuščią, jei jūsų {provider} serveriui nereikia API rakto.",
+    "localServerBaseUrlHint": "URL jūsų {provider} serverio. Numatytasis: {baseUrl}",
     "localProviders": "Vietiniai teikėjai",
     "maxConcurrentWholeNumberError": "Didžiausias lygiagrečių užklausų skaičius turi būti sveikasis skaičius",
     "m365TierLabel": "Copilot lygis",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Priskirkite šį teikėją konkrečiam maršruto parinkimo lygiui, užuot leidę OmniRoute nustatyti lygį pagal modelio kainodarą.",
     "museSparkWebCookieHint": "Muse Spark žiniatinklio slapuko paaiškinimas",
     "museSparkWebCookiePlaceholder": "Muse Spark žiniatinklio slapuko vietaženklis",
+    "nativeJsonSchemaDescription": "Persiųskite atsakymo_formatą json_schema nepakeistą, o ne grąžinkite jį į json_object.",
+    "nativeJsonSchemaLabel": "Native JSON schemos palaikymas",
     "oauth": "OAuth",
     "openCliTools": "Atverti CLI įrankius",
     "openSettings": "Atverti nustatymus",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Automatiškai aptikti fonines užduotis (pavadinimų kūrimą, santraukų rengimą) ir nukreipti jas į pigesnius modelius",
     "enableDegradation": "Įjungti foninių užduočių nukreipimą į pigesnius modelius",
     "enableDegradationHint": "Įjungus foninės užduotys, pvz., pavadinimų kūrimas ir santraukų rengimas, automatiškai nukreipiamos į pigesnius modelius",
+    "taskRoutingTitle": "Užduotis suprantamas maršrutas",
+    "taskRoutingDesc": "Nukreipkite kiekvieną užklausą į modelį, kurį pasirinkote tam tikros rūšies užduočiai atlikti",
+    "taskRoutingEnable": "Įgalinti užduočių atpažįstamą maršrutą",
+    "taskRoutingEnableHint": "Įjungtas modelis, kurio klientas prašo, pakeičiamas modeliu, nustatytu užklausos užduoties tipui. Išjungta pagal numatytuosius nustatymus.",
+    "taskRoutingAnchorTitle": "Vienas modelis vienam pokalbiui",
+    "taskRoutingAnchorHint": "Nuspręskite nuo pirmojo pokalbio raginimo ir laikykite šį modelį kiekviename žingsnyje, kad raginimo talpykla išliktų šilta. Rekomenduojamas kodavimo priemonėms, tokioms kaip Claude Code ir Codex.",
+    "taskRoutingModelsTitle": "Modelis pagal užduoties tipą",
+    "taskRoutingModelsHint": "Palikite užduoties tipą tuščią, kad liktų modelis, kurio paprašė klientas.",
+    "taskRoutingKeepRequested": "Išsaugokite pageidaujamą modelį",
+    "taskRoutingRestoreDefaults": "Atkurti numatytuosius nustatymus",
+    "taskRoutingTaskCoding": "Kodavimas",
+    "taskRoutingTaskAnalysis": "Analizė",
+    "taskRoutingTaskSummarization": "Santraukos",
+    "taskRoutingTaskBackground": "Fono užduotys",
+    "taskRoutingTaskVision": "Vaizdai",
+    "taskRoutingTaskCreative": "Kūrybinis rašymas",
+    "taskRoutingTaskChat": "Bendras pokalbis",
+    "taskRoutingComplexityTitle": "Siųskite sudėtingus raginimus stipresniam modeliui",
+    "taskRoutingComplexityHint": "Užklausą įvertina nuo 0 iki 100 (pirmas raginimas, kai įjungtas vienas pokalbio modelis). Agento užklausos, atitinkančios arba viršijančios slenkstį, pateikiamos toliau pateiktame modelyje; užklausos be įrankių, foninės užduotys ir vaizdai niekada netinka.",
+    "taskRoutingComplexityModel": "Stipresnis modelis",
+    "taskRoutingComplexityThreshold": "Slenkstis",
+    "taskRoutingComplexityModelRequired": "Norėdami tai įjungti, pasirinkite stipresnį modelį.",
+    "taskRoutingStats": "{detected} užklausos patikrintos, {routed} nukreiptos",
+    "taskRoutingLoadFailed": "Nepavyko įkelti Task-Aware Routing nustatymų.",
+    "taskRoutingSaveFailed": "Pakeitimo išsaugoti nepavyko. Bandykite dar kartą.",
     "tasksDetected": "Aptiktos užduotys",
     "degradationMap": "Modelių pakeitimo schema",
     "premiumModel": "Aukščiausios klasės modelis",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Tikslaus atitikimo alternatyviųjų pavadinimų nesukonfigūruota.",
     "wildcardRulesTitle": "Pakaitos simbolių taisyklės",
     "noWildcardAliasesConfigured": "Pakaitos simbolių alternatyviųjų pavadinimų nesukonfigūruota.",
+    "dbAliasesTitle": "DB slapyvardžiai",
+    "dbAliasesDesc": "Slapyvardžiai saugomi duomenų bazės vardų erdvėje. Jie dalyvauja nukreipiant, nors čia jie nerodomi jokioje nustatymų eilutėje.",
+    "noDbAliasesConfigured": "Neišsaugoti DB slapyvardžiai.",
+    "dbAliasOrphaned": "našlaičiais",
+    "dbAliasOrphanedTitle": "Tikslo teikėjo nebeegzistuoja — atitikties užklausos nepavyksta naudojant 401.",
     "overview": "Apžvalga",
     "unknownError": "Nežinoma klaida",
     "pricingSourceLiteLLM": "LiteLLM (bendruomenės)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Praleiskite 5 valandų nustatymą iš naujo, kai savaitės lango liko mažiau nei šis procentas.",
     "bankedResetAutoApplyExpiringHoursLabel": "Baigiantis kredito langas (valandomis)",
     "bankedResetAutoApplyExpiringHoursHint": "Kreditas, kurio galiojimo laikas baigiasi per tiek valandų, gali būti išpirktas net ir be limito sienos.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Baigiantis kredito langas (min.)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Prie anksčiau nurodytų valandų pridedamos papildomos minutės: 0 valandų ir 10 minučių kreditas, kurio galiojimo laikas baigiasi po 10 minučių ar mažiau, yra tinkamas. Nustatykite minutes atgal į 0, kad toliau naudotumėte visas valandas.",
     "bankedResetAutoApplyExpiringUsedLabel": "Baigiantis kredito minimalus panaudojimas (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Kad baigiantis kreditų galiojimo laikas, paskyra turi būti panaudota bent šiuo aktyviausio lango procentu.",
     "bankedResetAutoApplyPoolTitle": "Baseinas",
@@ -10580,6 +10650,7 @@
         "usa": "JAV",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Pietų Afrika)",
+        "russian": "rusų",
         "full": "Pilnas"
       },
       "builtinTypes": "Įtaisytieji tipai",
@@ -10606,7 +10677,12 @@
         "za_id": "Pietų Afrikos ID skaičiai",
         "za_phone": "Pietų Afrikos telefonų numeriai",
         "za_vat": "Pietų Afrikos VAT skaičiai",
-        "za_tax_ref": "Pietų Afrikos mokesčių nuorodos"
+        "za_tax_ref": "Pietų Afrikos mokesčių nuorodos",
+        "phone_ru": "Rusijos telefonų numeriai",
+        "passport_ru": "Rusijos vidaus pasai",
+        "snils_ru": "Rusiški SNILS skaičiai",
+        "inn_ru": "Rusijos INN mokestis IDs",
+        "vin": "Transporto priemonės identifikavimo numeriai (VIN)"
       },
       "customPatterns": "Pasirinktiniai šablonai",
       "customPatternsDesc": "Atitikmenys pakeičiami į [CUSTOM_REDACTED]. Iki {max} šablonų. Šablonai, keliantys katastrofinio grįžimo riziką, atmetami.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Pavyzdinis tekstas šablonui išbandyti",
       "test": "Išbandyti",
       "testMatches": "Atitikmenų: {count}",
+      "notMaskedInStream": "Srautiniu būdu perduodamame atsakyme dalis šio pavyzdžio užges prieš šablono atitikimą.",
       "testFailed": "Šablonas atmestas: {message}",
       "add": "Pridėti šabloną",
       "saved": "Išsaugota",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Arba nukreipkite valdymo skydelio prievadą per SSH ir iš naujo įkelkite OmniRoute per tunelį:",
     "googleLoopbackTunnelNote": "Pakeiskite {userPlaceholder} savo SSH naudotojo vardu, palikite terminalą atidarytą, tada atverkite {localUrl} ir iš ten prisijunkite dar kartą.",
     "googleLoopbackHeadlessAlt": "Jei norite naudoti visiškai be grafinės sąsajos ir apskritai be vietinio atgalinio iškvietimo, <a>sukonfigūruokite savo Google OAuth kredencialus</a> ir viešą bazinį URL.",
+    "googlePublicCallbackNotice": "Google nukreips atgal į {redirectUri}, kurį aptarnauja OmniRoute. Jei naršyklė automatiškai negrįžta į šį dialogo langą, nukopijuokite atgalinio skambučio URL iš adreso juostos ir įklijuokite jį žemiau.",
     "remoteAccessInfo": "Nuotolinė prieiga: kadangi prie OmniRoute jungiatės nuotoliniu būdu, po autorizavimo pamatysite klaidos puslapį (localhost nerastas). Tai normalu — tiesiog nukopijuokite visą URL iš naršyklės adreso juostos ir įklijuokite jį žemiau.",
     "loopbackMismatchTitle": "Prisijungimo negalima užbaigti naudojant šį adresą",
     "loopbackMismatchWhatHappened": "Kas vyksta",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Nuo pradžios iki pabaigos",
     "throughputRate": "{value} tokenų/s",
     "throughputMeasuredExplanation": "Po pirmojo prieigos rakto naudojamas laikas tarp pirmojo ir paskutinio teikėjo nuskaitymo, perduodančio išvestį, ir neįtraukiamas pirmasis prieigos raktas. Nuo galo iki galo naudojami visi išvesties prieigos raktai ir visa užklausos trukmė. Buferinis pristatymas gali padidinti išmatuotą greitį.",
-    "throughputExplanation": "Abi spartos apskaičiuojamos pagal didesnį iš išvesties ir samprotavimo tokenų skaičių. Skaičiuojant spartą po pirmojo tokeno, galiojanti TTFT neįtraukiama; kitu atveju naudojama visa trukmė. Skaičiuojant spartą nuo pradžios iki pabaigos, visada naudojama visa trukmė. Buferinis atsakas gali būti pateikiamas dideliu momentiniu greičiu, nors modelis nėra generuojamas greičiau."
+    "throughputExplanation": "Abi spartos apskaičiuojamos pagal didesnį iš išvesties ir samprotavimo tokenų skaičių. Skaičiuojant spartą po pirmojo tokeno, galiojanti TTFT neįtraukiama; kitu atveju naudojama visa trukmė. Skaičiuojant spartą nuo pradžios iki pabaigos, visada naudojama visa trukmė. Buferinis atsakas gali būti pateikiamas dideliu momentiniu greičiu, nors modelis nėra generuojamas greičiau.",
+    "hiddenRows": "{count} paslėptas",
+    "hideInternal": "Slėpti vidinį",
+    "hideInternalTooltip": "Slėpti vidines užklausas (modelio sinchronizavimas, ryšio bandymas, modelio bandymas, kombinuotas bandymas)",
+    "hideEmbeddings": "Slėpti įterpimus",
+    "hideEmbeddingsTooltip": "Slėpti įterpimo užklausas (/v1/embeddings)",
+    "hideCategories": "Kategorijos",
+    "hideCategoriesTitle": "Slėpti užklausų kategorijas",
+    "hideCategoriesShowAll": "Rodyti viską",
+    "hideCategoriesResetDefaults": "Iš naujo nustatyti numatytuosius nustatymus",
+    "categoryEmbeddings": "Įterpimai",
+    "categoryRerank": "Pakeisti reitingą",
+    "categorySearch": "Ieškoti",
+    "categoryImages": "Vaizdai",
+    "categoryVideos": "Vaizdo įrašai",
+    "categoryMusic": "Muzika",
+    "categoryChat": "Pokalbis",
+    "categoryResponses": "Atsakymai",
+    "categoryMessages": "Žinutės",
+    "categoryCompletions": "Užbaigimai",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Visi",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Sertifikatas nepatikimas",
     "investigatingNotice": "Šis agentas tiriamas. Serverių adresai ir API sąsaja vis dar tikslinami. Konfigūravimas bus galimas, kai bus parengta pirminės API dokumentacija.",
     "modelMappingsLabel": "Modelių susiejimai",
+    "captureOnlyNotice": "Tik fiksuoti: AgentBridge įrašo šio agento užklausas aukščiau esantiems pagrindiniams kompiuteriams „Traffic Inspector“ ir persiunčia jas nepakeistas. Modelių atvaizdavimas netaikomas.",
     "sourceModel": "Šaltinio modelis (agentui būdingas)",
     "targetModel": "Tikslinis modelis (OmniRoute)",
     "noMappings": "Modelių susiejimai nesukonfigūruoti. Paleiskite konfigūravimo vediklį, kad modeliai būtų aptikti automatiškai.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravitacija CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "Nukreipkite „Antigravity CLI išeinančias užklausas per pasirenkamą „Go HTTP/1.1 šoninę priekabą. Šoninė priekaba turi būti prieinama paleidžiant. Standartinis paėmimas naudojamas, kai šoninė priekaba nepasiekiama arba pakartotinis bandymas yra saugus. Išjungta pagal numatytuosius nustatymus."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Žymų talpyklos šiltinimo užklausos",
+        "description": "Išsaugokite užklausos tipą cache_warm skambučių žurnale užklausai, kuri apriboja savo išvestį iki 1 prieigos rakto (max_tokens, max_completion_tokens arba max_output_tokens) ir įvardija kliento seansą, greitosios talpyklos šilto pakartojimo formą, kad aktyvų srautą būtų galima atskirti nuo vartotojo posūkių. Tik žurnalo žyma: maršruto parinkimas, kvotos ir naudojimo skaitikliai nesikeičia. Išjungta pagal numatytuosius nustatymus: šiose eilutėse išlaikomas tuščias užklausos tipas, kaip ir anksčiau."
       }
     },
     "envOnlyHint": "Skaitykite iš diegimo aplinkos. Prietaisų skydelis negali to pakeisti."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Kiekvieną kartą šis sąrašas atnaujinamas iš serverio.",
     "autoRefresh": "Automatinis atnaujinimas",
     "loading": "Įkeliama pokalbių...",
+    "noConversations": "Dar nėra kelių pokalbių.",
+    "generating": "Generuojama…",
+    "turnsCount": "{count, plural, one {# posūkis} other {# virsta}}",
     "colConversation": "Pokalbis",
     "colTurns": "Eilės",
     "colContinuation": "Tęsimas",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Išjungti",
     "btnEnable": "Įjungti",
     "btnEdit": "Redaguoti",
-    "btnDelete": "Ištrinti"
+    "btnDelete": "Ištrinti",
+    "fieldName": "Vardas",
+    "fieldNamePlaceholder": "Gamybos sandėlis",
+    "fieldType": "Paskirties vietos tipas",
+    "keepStoredValue": "Palikite tuščią, kad išsaugotumėte išsaugotą vertę",
+    "fieldBatchSize": "Partijos dydis",
+    "fieldBatchSizeHint": "Eilučių vienoje žymeklio partijoje",
+    "fieldMaxRows": "Maks. eilučių per paleidimą",
+    "fieldMaxRowsHint": "Apriboja vieną valandinį bėgimą",
+    "fieldIncludeBodies": "Eksportuoti raginimus ir atsakymus",
+    "fieldIncludeBodiesNotice": "Siunčia užklausų ir atsakymų naudingąsias apkrovas, rodomas žurnalų išsamios informacijos srityje, įskaitant kiekvieno skambučio kliento ir teikėjo rodinius. Kredencialų laukai redaguoti. Raktai, įklijuoti į raginimą, nėra. Asmens duomenys raginimuose ir atsakymuose pateikiami demaskuoti, nebent PII maskavimas (PII_RESPONSE_SANITIZATION, pagal numatytuosius nustatymus išjungtas) buvo įjungtas, kai skambutis buvo registruojamas. Skambučiai, atliekami naudojant neregistruojamą API raktą, nesaugo naudingų krovinių, todėl jų nėra.",
+    "fieldMaxBodyBytes": "Maks. naudingosios apkrovos baitai viename lauke",
+    "fieldMaxBodyBytesHint": "Ilgesni naudingi kroviniai yra sutrumpinami, o ne numesti",
+    "fieldEnabled": "Įgalintas — įtraukimas į valandinį eksportą",
+    "saveChanges": "Išsaugoti pakeitimus",
+    "createDestination": "Sukurti tikslą",
+    "editDialogTitle": "Redaguoti eksporto paskirties vietą",
+    "addDialogTitle": "Pridėti eksporto paskirties vietą"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI paskyros",

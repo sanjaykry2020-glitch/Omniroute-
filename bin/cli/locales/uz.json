@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Limit musbat butun son boʻlishi kerak.",
     "starHint": "★ OmniRoute bepul. Agar u yordam bergan bo'lsa, yulduz boshqalarga uni topishga yordam beradi: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} faqat shu mashinada ishlaydi, lekin maqsad {server}. Hech narsa o'zgarmadi.",
+    "useThere": "  Ushbu server uchun omniroute {alternative} ni ishga tushiring",
+    "runOnThatMachine": "  Ushbu server uchun uni o'sha mashinada ishga tushiring.",
+    "runHere": "  Ushbu mashina uchun quyidagilardan foydalaning: --base-url {url}",
+    "actsHere": "omniroute {command} {server} da emas, balki ushbu mashinada ishlaydi.",
+    "needsValue": "--base-url va --context qiymatga muhtoj. Hech narsa o'zgarmadi."
+  },
   "setup": {
     "title": "OmniRoute sozlamalari",
+    "database": "Ma'lumotlar bazasi: {path}",
+    "askPassword": "Endi administrator paroli oʻrnatilsinmi?",
     "passwordPrompt": "Administrator paroli",
+    "confirmPassword": "Parolni tasdiqlang",
+    "passwordMismatch": "Parollar mos kelmaydi.",
+    "passwordTooShort": "Parol kamida 8 ta belgidan iborat bo'lishi kerak.",
+    "passwordSkipped": "Parolni sozlash oʻtkazib yuborildi. Boshqaruv paneliga kirish o‘chirilgan.",
+    "askProvider": "Birinchi provayderingizni hozir qo'shasizmi?",
+    "chooseProvider": "Provayderni tanlang:",
+    "provider": "Provayder",
+    "providerApiKey": "{name} API kaliti",
+    "providerApiKeyRequired": "Provayder API kaliti talab qilinadi. --api-key yoki OMNIROUTE_API_KEY dan o'ting.",
     "providerPrompt": "Standart provayder (o‘tkazib yuborish uchun bo‘sh qoldiring)",
     "done": "Sozlash yakunlandi",
     "passwordSet": "Administrator paroli sozlandi",
@@ -27,8 +46,10 @@
     "testPassed": "Provayder sinovdan muvaffaqiyatli o‘tdi",
     "testFailed": "Provayder sinovdan o‘tmadi: {error}",
     "loginEnabled": "Kirish: yoqilgan (parol yangilandi)",
+    "loginUnchanged": "Kirish: yoqilgan",
     "loginDisabled": "Kirish: o‘chirilgan",
     "providerInfo": "Provayder: {info}",
+    "providerSkipped": "Ta'minlovchi: o'tkazib yuborilgan",
     "opencode": "OpenCode uchun birga taqdim etilgan @omniroute/opencode-plugin ni o‘rnatish va sozlash"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Xarajat budjetlarini boshqarish",
+      "unknownKey": "Hech bir API kaliti nomi yoki ID \"{scope}\" ga ega emas. Har bir byudjet bitta API kalitiga tegishli.",
+      "ambiguousKey": "Bir nechta API tugmalari \"{scope}\" deb nomlanadi. Ushbu IDs dan birini ishlating: {ids}",
       "set": {
-        "scope": "Budjet qamrovi (standart: global)",
-        "period": "Budjet davri: daily|weekly|monthly (standart: monthly)"
+        "key": "Cheklash uchun API kalitining nomi yoki ID",
+        "period": "Budjet davri: daily|weekly|monthly (standart: monthly)",
+        "invalidAmount": "Yaroqsiz miqdor: {amount}. Cheklovlarni olib tashlash uchun 0 dan yuqori raqamdan foydalaning yoki \"foydalanish byudjetini tiklash <key>\" dan foydalaning.",
+        "limitEnded": "Ogohlantirish: \"{name}\" uchun ${limit} {period} chegarasi endi amal qilmaydi. Bu kunlik chegaradan keldi. Uni qayta o‘rnatish uchun ishga tushiring: omniroute use budjet seti {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Har bir \"{name}\" byudjet chegarasi olib tashlansinmi? Uning ogohlantirish chegarasi va qayta o'rnatish vaqti ham yo'qoladi."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Jurnallarni API kaliti boʻyicha filtrlash"
     },
     "utilization": {
-      "description": "API kalitidan foydalanish koʻrsatkichlarini koʻrsatish",
-      "api_key": "API kaliti boʻyicha filtrlash"
+      "description": "API kalitidan foydalanish koʻrsatkichlarini koʻrsatish"
     },
     "history": {
       "description": "Soʻrovlar tarixini koʻrsatish",
@@ -295,7 +322,6 @@
     "confirmRestore": "Joriy ma’lumotlar {ts} sanasidagi zaxira nusxasi bilan almashtirilsinmi?",
     "createDescription": "OmniRoute ma’lumotlarining zaxira nusxasini yaratish",
     "nameOpt": "Zaxira nusxasi uchun maxsus nom",
-    "cloudOpt": "Zaxira nusxasini bulutli xotiraga yuklash",
     "encryptOpt": "Zaxira nusxasini AES-256-GCM bilan shifrlash",
     "keyFileOpt": "Shifrlash maxfiy iborasi saqlangan fayl yo‘li",
     "excludeOpt": "Andozaga mos fayllarni istisno qilish (takrorlash mumkin)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Shifrlash maxfiy iborasi:",
     "noPassphrase": "Shifrlangan zaxira nusxasi uchun maxfiy ibora talab qilinadi.",
     "restoreDecryptFailed": "Zaxira {name} shifrini hal qilib bo'lmadi (noto'g'ri parol yoki shikastlangan fayl); hech narsa o'zgarmadi.",
-    "cloudFailed": "Ogohlantirish: bulutga yuklash amalga oshmadi. Mahalliy zaxira nusxasi saqlandi.",
-    "cloudUploaded": "Bulutdagi zaxira nusxasi yuklandi: {url}",
+    "cloudRefused": "--cloud ishlamaydi va endi rad etilgan. Hech narsa qilinmadi. Busiz, zaxira nusxasi ushbu mashinada saqlanadi.",
     "auto": {
       "title": "Zaxiralash jadvali",
       "enableDescription": "Rejalashtirilgan avtomatik zaxiralashni yoqish",
@@ -357,6 +382,15 @@
     "noProviders": "Hech qanday provayder sozlanmagan. Quyidagi buyruq bilan qoʻshing: omniroute keys add"
   },
   "update": {
+    "description": "OmniRoute yangilanishlarini tekshiring yoki qo'llang",
+    "title": "OmniRoute yangilanishi",
+    "current": "Joriy versiya: {version}",
+    "latest": "Eng so'nggi versiya: {version}",
+    "currentUnknown": "Joriy versiyani aniqlab bo‘lmadi",
+    "latestUnknown": "So‘nggi versiyani tekshirib bo‘lmadi. npm mavjudmi?",
+    "applyHint": "Avtomatik o'rnatish uchun `omniroute update --apply` ishga tushiring.",
+    "confirm": "{latest} yangilanishini davom ettirasizmi?",
+    "backupFailed": "Zaxira nusxasini yaratib bo‘lmadi. Yangilanish bekor qilinmoqda.",
     "checking": "Yangilanishlar tekshirilmoqda...",
     "upToDate": "Allaqachon eng soʻnggi versiya ({version}).",
     "available": "Yangilanish mavjud: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Ko‘rsatiladigan jurnal satrlari soni",
     "typeRequired": "Tunnel turi kiritilishi shart.",
     "noLogs": "Jurnallar mavjud emas.",
-    "notAvailable": "Tunnel ma’lumotlari mavjud emas.",
-    "noTunnels": "Faol tunnellar yo‘q.",
+    "approveFirst": "Tailscale birinchi navbatda sizning ruxsatingizni talab qiladi. {url} oching va qayta urinib ko'ring.",
+    "notOpened": "Tunnel ochilmadi.",
+    "stillOpen": "Tunnel hali ham ochiq.",
     "infoTitle": "Tunnel ma’lumoti: {type}",
     "rotated": "Tunnel URL manzili yangilandi: {url}",
     "confirmRotate": "{type} tunneli yangilansinmi? (yangi URL yaratiladi)"
@@ -583,8 +618,7 @@
       "description": "Oʻrnatilgan koʻnikmalarni roʻyxatlash",
       "type": "Tur boʻyicha filtrlash (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Faqat yoqilgan koʻnikmalarni koʻrsatish",
-      "disabled": "Faqat oʻchirilgan koʻnikmalarni koʻrsatish",
-      "api_key": "API kaliti boʻyicha filtrlash"
+      "disabled": "Faqat oʻchirilgan koʻnikmalarni koʻrsatish"
     },
     "get": {
       "description": "Koʻnikma tafsilotlarini ID boʻyicha olish"
@@ -1027,16 +1061,13 @@
       "provider": "Provayder nomi",
       "baseUrl": "Tugun uchun asosiy URL",
       "name": "Tugun nomi",
-      "weight": "Yuklamani muvozanatlash vazni",
-      "region": "Hudud tegi",
+      "type": "Qaysi API tugun gapiradi",
+      "apiType": "tugun xizmat qiladigan OpenAI API (chat, javoblar, o'rnatish, ...)",
       "authHeader": "Maxsus autentifikatsiya sarlavhasi (key=value)"
     },
     "update": {
       "baseUrl": "Yangi asosiy URL",
-      "name": "Yangi nom",
-      "weight": "Yangi vazn",
-      "region": "Yangi hudud",
-      "enabled": "Yoqish yoki o‘chirish (true|false)"
+      "name": "Yangi nom"
     },
     "remove": {
       "yes": "Tasdiqlashni o‘tkazib yuborish"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "AI baholashi yordamida vazifa uchun eng yaxshi komboni tavsiya qilish",
       "task": "Vazifa tavsifi",
-      "maxCost": "Har bir soʻrov uchun AQSH dollaridagi maksimal xarajat",
-      "maxLatencyMs": "Millisekundlardagi maksimal kechikish",
-      "weights": "JSON baholash vaznlari, masalan, {\"latency\":0.7,\"cost\":0.3}",
       "top": "Koʻrsatiladigan eng yaxshi nomzodlar soni (standart: 5)",
       "explain": "Asoslantirishni stderr ga chiqarish",
       "switch": "Eng yuqori baholangan kombinatsiyani faollashtirish"
@@ -1292,9 +1320,7 @@
     "filter": "Daraja bo‘yicha filtrlash (error,warn,info) — vergul bilan ajratilgan",
     "lines": "Olinadigan qatorlar soni",
     "timeout": "Ulanishning kutish vaqti, ms da",
-    "baseUrl": "OmniRoute API asosiy URL manzili",
     "requestId": "So‘rov IDsi bo‘yicha filtrlash",
-    "apiKey": "API kaliti bo‘yicha filtrlash",
     "combo": "Kombo nomi bo‘yicha filtrlash",
     "status": "HTTP holat kodi bo‘yicha filtrlash",
     "durationMin": "So‘rovning minimal davomiyligi, ms",

@@ -369,6 +369,8 @@
     "skipToContent": "مواد پر جائیں",
     "maintenanceServerIssues": "سرور کو مسائل کا سامنا ہے۔ کچھ خصوصیات دستیاب نہیں ہو سکتیں۔",
     "maintenanceServerUnreachable": "سرور ناقابلِ رسائی ہے۔ دوبارہ منسلک ہو رہا ہے...",
+    "sessionEnded": "آپ کا سیشن ختم ہو گیا ہے۔ جو کچھ بھی آپ نے محفوظ نہیں کیا ہے اسے کاپی کریں، پھر دوبارہ سائن ان کریں۔",
+    "signInAgain": "دوبارہ سائن ان کریں۔",
     "accept": "قبول کریں",
     "accountId": "اکاؤنٹ ID",
     "alias": "Alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "سخت",
     "queryPlaceholder": "تلاش کا استفسار درج کریں...",
     "providerAuto": "خودکار (سب سے سستا)",
+    "comboOption": "کومبو: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "خبریں",
     "optionAny": "کوئی بھی",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — خود میزبان کوڈنگ ایجنٹس کا بیڑا؛ ایک auth پروفائل ان سب کو OmniRoute کی طرف بھیجتی ہے",
       "whycodes": "OpenAI سے مطابقت رکھنے والے base URL کے ساتھ WhyCodes خود مختار CLI ایجنٹ",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp کوڈنگ ایجنٹ — ~/.vibe/config.toml کے ذریعے کسٹم فراہم کنندہ",
-      "zed": "Zed کوڈ ایڈیٹر — OpenAI سے مطابقت رکھنے والے فراہم کنندہ کے ذریعے بلٹ اِن ایجنٹ"
+      "zed": "Zed کوڈ ایڈیٹر — OpenAI سے مطابقت رکھنے والے فراہم کنندہ کے ذریعے بلٹ اِن ایجنٹ",
+      "atomcode": "AtomCode ٹرمینل کوڈنگ ایجنٹ config.toml میں ایک OpenAI سے ہم آہنگ فراہم کنندہ کے ساتھ"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro کے لیے Amazon اکاؤنٹ درکار ہے۔"
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "انسٹال کریں۔",
+            "desc": "npm -g @atomgit.com/atomcode انسٹال کریں۔"
+          },
+          "2": {
+            "title": "بنیاد URL"
+          },
+          "3": {
+            "title": "API کلید"
+          },
+          "4": {
+            "title": "ماڈل منتخب کریں۔"
+          },
+          "5": {
+            "title": "فراہم کنندہ کو شامل کریں۔",
+            "desc": "ذیل کے بلاک کو config.toml میں شامل کریں۔ اگر فائل میں پہلے سے ہی ایک اومنی روٹ اکاؤنٹ ہے تو اس کے بجائے اس اندراج میں ترمیم کریں: TOML ایک ہی ٹیبل کو دو بار اجازت نہیں دیتا ہے۔"
+          },
+          "6": {
+            "title": "اسے ڈیفالٹ ماڈل بنائیں"
+          }
+        },
+        "notes": {
+          "0": "AtomCode پڑھتا ہے ~/.atomcode/config.toml، یا $ATOMCODE_HOME/config.toml جب وہ متغیر سیٹ ہوتا ہے۔ دوسرے ماڈل کے لیے، ایک اور [ماڈل شامل کریں۔* ایک ہی اکاؤنٹ کے ساتھ ٹیبل۔ AtomCode ایک 128000 ٹوکن سیاق و سباق کی ونڈو فرض کرتا ہے۔ جب آپ کا فرق ہو تو ماڈل ٹیبل میں context_window سیٹ کریں۔"
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "عالمی ماڈل تلاش (حسب ضرورت مجموعہ)",
     "builderGlobalSearchPlaceholder": "تمام فراہم کنندگان میں ماڈلز تلاش کریں (جیسے opus، sonnet، deepseek، kimi، qwen)...",
     "builderGlobalAddAll": "سب شامل کریں",
+    "builderGlobalAddSelected": "منتخب شامل کریں ({count})",
+    "builderGlobalClearSelection": "انتخاب صاف کریں۔",
+    "builderGlobalHiddenSelections": "{count} نے ان نتائج سے باہر منتخب کیا۔",
+    "builderGlobalSelectModel": "{provider} سے {model} منتخب کریں۔",
     "builderGlobalShortcuts": "شارٹ کٹس:",
     "builderGlobalNoResults": "\"{query}\" کے لیے کوئی ماڈل نہیں ملا۔",
     "builderGlobalProviderLabel": "فراہم کنندہ:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Grok ویب کوکی کا پلیس ہولڈر",
     "herokuBaseUrlHint": "Heroku کے بنیادی URL کا اشارہ",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Firecrawl کلاؤڈ کے لیے پہلے سے طے شدہ رکھیں، یا اپنے خود میزبان Firecrawl سرور کا URL درج کریں۔ ویب تلاش مقامی اور نجی پتوں سے انکار کرتی ہے جب تک کہ سرور کی ترتیبات انہیں اجازت نہ دیں۔",
     "hideEmail": "ای میل چھپائیں",
     "imageProviders": "تصویری فراہم کنندگان",
     "videoProviders": "ویڈیو جنریشن",
     "embeddingRerankProviders": "ایمبیڈنگز اور رینک",
     "imagesShortLabel": "تصاویر کا مختصر لیبل",
     "llmProviders": "LLM فراہم کنندگان",
-    "localProviderApiKeyOptionalHint": "مقامی فراہم کنندہ کی اختیاری API کلید کا اشارہ",
-    "localProviderBaseUrlHint": "مقامی فراہم کنندہ کے بنیادی URL کا اشارہ",
+    "localServerApiKeyOptionalHint": "اختیاری اگر آپ کے {provider} سرور کو API کلید کی ضرورت نہیں ہے تو خالی چھوڑ دیں۔",
+    "localServerBaseUrlHint": "آپ کے {provider} سرور کا URL. پہلے سے طے شدہ: {baseUrl}",
     "localProviders": "مقامی فراہم کنندگان",
     "maxConcurrentWholeNumberError": "زیادہ سے زیادہ بیک وقت تعداد لازماً صحیح عدد ہونی چاہیے",
     "m365TierLabel": "Copilot ٹیئر",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "اس فراہم کنندہ کو ماڈل کی قیمتوں سے OmniRoute کے ذریعے اخذ کرنے دینے کے بجائے ایک روٹنگ ٹیئر پر پن کریں۔",
     "museSparkWebCookieHint": "Muse Spark ویب کوکی کا اشارہ",
     "museSparkWebCookiePlaceholder": "Muse Spark ویب کوکی کی مثال",
+    "nativeJsonSchemaDescription": "فارورڈ ریسپانس_فارمیٹ json_schema کو json_object میں گھٹانے کے بجائے کوئی تبدیلی نہیں کی گئی۔",
+    "nativeJsonSchemaLabel": "مقامی JSON اسکیما سپورٹ",
     "oauth": "OAuth",
     "openCliTools": "CLI ٹولز کھولیں",
     "openSettings": "ترتیبات کھولیں",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "پس منظر کے کاموں (عنوانات، خلاصوں) کا خودکار طور پر پتہ لگائیں اور انہیں کم قیمت ماڈلز کی طرف روٹ کریں",
     "enableDegradation": "پس منظر کی تخفیف فعال کریں",
     "enableDegradationHint": "فعال ہونے پر، عنوان بنانے اور خلاصہ تیار کرنے جیسے پس منظر کے کام خودکار طور پر کم قیمت ماڈلز کی طرف روٹ کیے جاتے ہیں",
+    "taskRoutingTitle": "ٹاسک سے آگاہ روٹنگ",
+    "taskRoutingDesc": "ہر درخواست کو اس ماڈل کی طرف روٹ کریں جسے آپ اس قسم کے کام کے لیے منتخب کرتے ہیں۔",
+    "taskRoutingEnable": "ٹاسک سے آگاہ روٹنگ کو فعال کریں۔",
+    "taskRoutingEnableHint": "جاری رہتے ہوئے، کلائنٹ جس ماڈل کے لیے پوچھتا ہے اسے درخواست کے ٹاسک ٹائپ کے لیے سیٹ کردہ ماڈل سے بدل دیا جاتا ہے۔ بطور ڈیفالٹ آف۔",
+    "taskRoutingAnchorTitle": "فی گفتگو ایک ماڈل",
+    "taskRoutingAnchorHint": "بات چیت کے پہلے اشارے سے فیصلہ کریں اور اس ماڈل کو ہر موڑ پر رکھیں، تاکہ پرامپٹ کیش گرم رہے۔ کوڈنگ ایجنٹس جیسے کلاڈ کوڈ اور Codex کے لیے تجویز کردہ۔",
+    "taskRoutingModelsTitle": "ماڈل فی کام کی قسم",
+    "taskRoutingModelsHint": "کلائنٹ کے طلب کردہ ماڈل کو برقرار رکھنے کے لیے ٹاسک کی قسم کو خالی چھوڑ دیں۔",
+    "taskRoutingKeepRequested": "مطلوبہ ماڈل رکھیں",
+    "taskRoutingRestoreDefaults": "ڈیفالٹس کو بحال کریں۔",
+    "taskRoutingTaskCoding": "کوڈنگ",
+    "taskRoutingTaskAnalysis": "تجزیہ",
+    "taskRoutingTaskSummarization": "خلاصہ",
+    "taskRoutingTaskBackground": "پس منظر کے کام",
+    "taskRoutingTaskVision": "امیجز",
+    "taskRoutingTaskCreative": "تخلیقی تحریر",
+    "taskRoutingTaskChat": "عمومی بات چیت",
+    "taskRoutingComplexityTitle": "ایک مضبوط ماڈل کو پیچیدہ اشارے بھیجیں۔",
+    "taskRoutingComplexityHint": "پرامپٹ کو 0 سے 100 تک اسکور کرتا ہے (پہلا پرامپٹ جب فی گفتگو ایک ماڈل آن ہوتا ہے)۔ دہلیز پر یا اس سے اوپر ایجنٹ کی درخواستیں نیچے کے ماڈل پر جاتی ہیں۔ ٹولز کے بغیر درخواستیں، بیک گراؤنڈ ٹاسک اور امیجز کبھی نہیں کرتے۔",
+    "taskRoutingComplexityModel": "مضبوط ماڈل",
+    "taskRoutingComplexityThreshold": "حد",
+    "taskRoutingComplexityModelRequired": "اسے آن کرنے کے لیے ایک مضبوط ماڈل کا انتخاب کریں۔",
+    "taskRoutingStats": "{detected} درخواستوں کی جانچ پڑتال کی گئی، {routed} کو روٹ کیا گیا۔",
+    "taskRoutingLoadFailed": "Task-Aware Routing کی ترتیبات کو لوڈ کرنے سے قاصر۔",
+    "taskRoutingSaveFailed": "تبدیلی کو محفوظ نہیں کیا جا سکا۔ دوبارہ کوشش کریں۔",
     "tasksDetected": "شناخت شدہ کام",
     "degradationMap": "ماڈل تخفیف میپ",
     "premiumModel": "پریمیم ماڈل",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "کوئی عین مماثل عرف ترتیب نہیں دیا گیا۔",
     "wildcardRulesTitle": "وائلڈ کارڈ قواعد",
     "noWildcardAliasesConfigured": "کوئی وائلڈ کارڈ عرف ترتیب نہیں دیا گیا۔",
+    "dbAliasesTitle": "DB عرفی نام",
+    "dbAliasesDesc": "ڈیٹا بیس کے نام کی جگہ میں محفوظ کردہ عرفی نام۔ وہ روٹنگ میں حصہ لیتے ہیں حالانکہ ترتیبات کی کوئی قطار انہیں یہاں نہیں دکھاتی ہے۔",
+    "noDbAliasesConfigured": "کوئی DB عرفی نام محفوظ نہیں ہے۔",
+    "dbAliasOrphaned": "یتیم",
+    "dbAliasOrphanedTitle": "ہدف کا فراہم کنندہ اب موجود نہیں ہے — مماثلت کی درخواستیں 401 کے ساتھ ناکام ہوجاتی ہیں۔",
     "overview": "جائزہ",
     "unknownError": "نامعلوم خرابی",
     "pricingSourceLiteLLM": "LiteLLM (کمیونٹی)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "جب ہفتہ وار ونڈو اس فیصد سے کم رہ جائے تو 5 گھنٹے کا ری سیٹ چھوڑ دیں۔",
     "bankedResetAutoApplyExpiringHoursLabel": "کریڈٹ ونڈو کی میعاد ختم ہو رہی ہے (گھنٹے)",
     "bankedResetAutoApplyExpiringHoursHint": "اتنے گھنٹوں کے اندر ختم ہونے والے کریڈٹ کو بغیر کسی حد کے بھی چھڑایا جا سکتا ہے۔",
+    "bankedResetAutoApplyExpiringMinutesLabel": "کریڈٹ ونڈو کی میعاد ختم ہو رہی ہے (منٹ)",
+    "bankedResetAutoApplyExpiringMinutesHint": "اوپر والے گھنٹوں میں اضافی منٹ شامل کیے گئے: گھنٹے 0 اور 10 منٹ کے ساتھ، 10 منٹ یا اس سے کم وقت میں ختم ہونے والا کریڈٹ اہل ہو جاتا ہے۔ پورے گھنٹے استعمال کرتے رہنے کے لیے منٹ واپس 0 پر سیٹ کریں۔",
     "bankedResetAutoApplyExpiringUsedLabel": "کریڈٹ کے کم از کم استعمال کی میعاد ختم ہو رہی ہے (%)",
     "bankedResetAutoApplyExpiringUsedHint": "کریڈٹ کی میعاد ختم ہونے کے لیے، اکاؤنٹ نے اپنی مصروف ترین ونڈو کا کم از کم یہ فیصد استعمال کیا ہوگا۔",
     "bankedResetAutoApplyPoolTitle": "پول",
@@ -10580,6 +10650,7 @@
         "usa": "امریکہ",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (جنوبی افریقہ)",
+        "russian": "روسی",
         "full": "مکمل"
       },
       "builtinTypes": "بلٹ اِن اقسام",
@@ -10606,7 +10677,12 @@
         "za_id": "جنوبی افریقی ID نمبر",
         "za_phone": "جنوبی افریقہ کے فون نمبر",
         "za_vat": "جنوبی افریقی VAT نمبر",
-        "za_tax_ref": "جنوبی افریقہ کے ٹیکس حوالہ جات"
+        "za_tax_ref": "جنوبی افریقہ کے ٹیکس حوالہ جات",
+        "phone_ru": "روسی فون نمبر",
+        "passport_ru": "روسی داخلی پاسپورٹ",
+        "snils_ru": "روسی SNILS نمبرز",
+        "inn_ru": "روسی INN ٹیکس IDs",
+        "vin": "گاڑیوں کے شناختی نمبر (VIN)"
       },
       "customPatterns": "حسب ضرورت پیٹرن",
       "customPatternsDesc": "مماثلتیں [CUSTOM_REDACTED] سے بدل دی جاتی ہیں۔ زیادہ سے زیادہ {max} پیٹرن۔ تباہ کن بیک ٹریکنگ کے خطرے والے پیٹرن مسترد کیے جاتے ہیں۔",
@@ -10617,6 +10693,7 @@
       "sampleText": "پیٹرن جانچنے کے لیے نمونہ متن",
       "test": "جانچیں",
       "testMatches": "مماثلتیں: {count}",
+      "notMaskedInStream": "ایک سلسلہ وار جواب میں، اس نمونے کا کچھ حصہ پیٹرن کے میچ ہونے سے پہلے نکل جائے گا۔",
       "testFailed": "پیٹرن مسترد: {message}",
       "add": "پیٹرن شامل کریں",
       "saved": "محفوظ ہو گیا",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "یا SSH کے ذریعے ڈیش بورڈ پورٹ کو آگے بڑھائیں اور سرنگ کے ذریعے OmniRoute کو دوبارہ لوڈ کریں:",
     "googleLoopbackTunnelNote": "اپنے SSH صارف نام کے ساتھ {userPlaceholder} کو تبدیل کریں، ٹرمینل کو کھلا رکھیں، پھر {localUrl} کو کھولیں اور وہاں سے دوبارہ جڑیں۔",
     "googleLoopbackHeadlessAlt": "مکمل ہیڈ لیس استعمال کے لیے بغیر کسی مقامی کال بیک کے، <a>اپنے Google OAuth اسناد ترتیب دیں</a> اور ایک عوامی بنیادی URL شامل کریں۔",
+    "googlePublicCallbackNotice": "Google واپس {redirectUri} پر بھیجے گا، جو OmniRoute کام کرتا ہے۔ اگر براؤزر خود بخود اس ڈائیلاگ پر واپس نہیں آتا ہے تو ایڈریس بار سے کال بیک URL کاپی کریں اور اسے نیچے چسپاں کریں۔",
     "remoteAccessInfo": "ریموٹ رسائی: چونکہ آپ OmniRoute تک ریموٹ طور پر رسائی حاصل کر رہے ہیں، اس لیے اجازت دینے کے بعد آپ کو ایک خرابی کا صفحہ دکھائی دے گا (localhost نہیں ملا)۔ یہ معمول کی بات ہے — بس اپنے براؤزر کے ایڈریس بار سے مکمل URL کاپی کریں اور اسے ذیل میں پیسٹ کریں۔",
     "loopbackMismatchTitle": "اس پتے سے سائن ان مکمل نہیں ہو سکتا",
     "loopbackMismatchWhatHappened": "کیا ہو رہا ہے",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "اختتام سے اختتام",
     "throughputRate": "{value} ٹوکن/سیکنڈ",
     "throughputMeasuredExplanation": "پوسٹ فرسٹ ٹوکن آؤٹ پٹ لے جانے والے پہلے اور آخری فراہم کنندہ کے پڑھنے کے درمیان کا وقت استعمال کرتا ہے اور پہلے ٹوکن کو خارج کرتا ہے۔ اینڈ ٹو اینڈ تمام آؤٹ پٹ ٹوکنز اور درخواست کی مکمل مدت کا استعمال کرتا ہے۔ بفرڈ ڈیلیوری ناپے ہوئے شرح کو بڑھا سکتی ہے۔",
-    "throughputExplanation": "دونوں شرحوں میں آؤٹ پٹ اور استدلال ٹوکن کی گنتی میں سے بڑی تعداد استعمال ہوتی ہے۔ پہلے ٹوکن کے بعد کی شرح ایک درست TTFT کو خارج کرتی ہے؛ بصورت دیگر یہ پوری مدت استعمال کرتی ہے۔ اختتام سے اختتام ہمیشہ پوری مدت استعمال کرتا ہے۔ بفر شدہ جواب میں ماڈل کی تیز تر جنریشن کے بغیر بھی تیز رفتار ترسیل کی بلند شرح ہو سکتی ہے۔"
+    "throughputExplanation": "دونوں شرحوں میں آؤٹ پٹ اور استدلال ٹوکن کی گنتی میں سے بڑی تعداد استعمال ہوتی ہے۔ پہلے ٹوکن کے بعد کی شرح ایک درست TTFT کو خارج کرتی ہے؛ بصورت دیگر یہ پوری مدت استعمال کرتی ہے۔ اختتام سے اختتام ہمیشہ پوری مدت استعمال کرتا ہے۔ بفر شدہ جواب میں ماڈل کی تیز تر جنریشن کے بغیر بھی تیز رفتار ترسیل کی بلند شرح ہو سکتی ہے۔",
+    "hiddenRows": "{count} چھپا ہوا",
+    "hideInternal": "اندرونی چھپائیں۔",
+    "hideInternalTooltip": "اندرونی درخواستیں چھپائیں (ماڈل سنک، کنکشن ٹیسٹ، ماڈل ٹیسٹ، کومبو ٹیسٹ)",
+    "hideEmbeddings": "ایمبیڈنگز چھپائیں۔",
+    "hideEmbeddingsTooltip": "ایمبیڈنگ کی درخواستیں چھپائیں (/v1/embeddings)",
+    "hideCategories": "زمرہ جات",
+    "hideCategoriesTitle": "درخواست کے زمرے چھپائیں۔",
+    "hideCategoriesShowAll": "سب دکھائیں۔",
+    "hideCategoriesResetDefaults": "ڈیفالٹس کو دوبارہ ترتیب دیں۔",
+    "categoryEmbeddings": "ایمبیڈنگز",
+    "categoryRerank": "رینک",
+    "categorySearch": "تلاش کریں۔",
+    "categoryImages": "امیجز",
+    "categoryVideos": "ویڈیوز",
+    "categoryMusic": "موسیقی",
+    "categoryChat": "چیٹ",
+    "categoryResponses": "جوابات",
+    "categoryMessages": "پیغامات",
+    "categoryCompletions": "تکمیلات",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "سبھی",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "سرٹیفکیٹ قابلِ اعتماد نہیں ہے",
     "investigatingNotice": "اس ایجنٹ کی تحقیقات کی جا رہی ہیں۔ ہوسٹس اور API سرفیس کی تصدیق ابھی باقی ہے۔ اپ اسٹریم API کی دستاویزات تیار ہونے کے بعد سیٹ اپ دستیاب ہوگا۔",
     "modelMappingsLabel": "ماڈل میپنگز",
+    "captureOnlyNotice": "صرف کیپچر: AgentBridge اس ایجنٹ کی درخواستوں کو اوپر والے میزبانوں کو ٹریفک انسپکٹر میں ریکارڈ کرتا ہے اور انہیں بغیر کسی تبدیلی کے آگے بھیجتا ہے۔ ماڈل میپنگ لاگو نہیں ہوتی۔",
     "sourceModel": "سورس ماڈل (ایجنٹ نیٹیو)",
     "targetModel": "ٹارگٹ ماڈل (OmniRoute)",
     "noMappings": "کوئی ماڈل میپنگز کنفیگر نہیں کی گئیں۔ ماڈلز کو خودکار طور پر تلاش کرنے کے لیے سیٹ اپ وزرڈ چلائیں۔",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "اینٹی گریویٹی CLI: گو crypto/tls HTTP/1.1 ٹرانسپورٹ",
         "description": "اختیاری Go HTTP/1.1 سائڈ کار کے ذریعے روٹ Antigravity CLI آؤٹ باؤنڈ درخواستیں۔ سائڈ کار اسٹارٹ اپ کے وقت دستیاب ہونی چاہیے۔ معیاری بازیافت کا استعمال اس وقت کیا جاتا ہے جب سائڈ کار دستیاب نہ ہو یا دوبارہ کوشش محفوظ ہو۔ بطور ڈیفالٹ آف۔"
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "کیشے-گرم درخواستوں کو ٹیگ کریں۔",
+        "description": "ایک درخواست کے لیے کال لاگ میں cache_warm کی قسم اسٹور کریں جو اس کے آؤٹ پٹ کو 1 ٹوکن (max_tokens, max_completion_tokens یا max_output_tokens) پر رکھتا ہے اور کلائنٹ سیشن کا نام دیتا ہے، ایک پرامپٹ-کیش وارم ری پلے کی شکل، تاکہ گرم ٹریفک کو صارف کے موڑ کے علاوہ بتایا جا سکے۔ صرف ایک لاگ ٹیگ: روٹنگ، کوٹہ اور استعمال کاؤنٹرز میں کوئی تبدیلی نہیں ہے۔ بطور ڈیفالٹ آف: وہ قطاریں پہلے کی طرح ایک خالی درخواست کی قسم رکھتی ہیں۔"
       }
     },
     "envOnlyHint": "تعیناتی کے ماحول سے پڑھیں۔ ڈیش بورڈ اسے تبدیل نہیں کر سکتا۔"
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "یہ فہرست سروسر سے کتنی بار دوبارہ حاصل ہوتی ہے۔",
     "autoRefresh": "آٹو ریفریش",
     "loading": "مباحثے لوڈ ہو رہے ہیں...",
+    "noConversations": "ابھی تک کوئی ملٹی ٹرن گفتگو نہیں ہے۔",
+    "generating": "پیدا ہو رہا ہے…",
+    "turnsCount": "{count, plural, one {# باری} other {# موڑ}}",
     "colConversation": "گفتگو",
     "colTurns": "ٹرنز",
     "colContinuation": "توازل",
@@ -17973,7 +18079,24 @@
     "btnDisable": "محفوظ کریں",
     "btnEnable": "فعال کریں",
     "btnEdit": "ترمیم کریں",
-    "btnDelete": "حذف کریں"
+    "btnDelete": "حذف کریں",
+    "fieldName": "نام",
+    "fieldNamePlaceholder": "پیداواری گودام",
+    "fieldType": "منزل کی قسم",
+    "keepStoredValue": "ذخیرہ شدہ قدر رکھنے کے لیے خالی چھوڑ دیں۔",
+    "fieldBatchSize": "بیچ کا سائز",
+    "fieldBatchSizeHint": "قطار فی کرسر بیچ",
+    "fieldMaxRows": "فی رن زیادہ سے زیادہ قطاریں۔",
+    "fieldMaxRowsHint": "ایک گھنٹہ کی دوڑ کو محدود کرتا ہے۔",
+    "fieldIncludeBodies": "اشارے اور جوابات برآمد کریں۔",
+    "fieldIncludeBodiesNotice": "لاگز ڈیٹیل پین میں دکھائے گئے درخواست اور جوابی پے لوڈ بھیجتا ہے، بشمول ہر کال کے کلائنٹ اور فراہم کنندہ کے خیالات۔ اسنادی فیلڈز کو درست کیا جاتا ہے۔ پرامپٹ میں چسپاں کی گئی چابیاں نہیں ہیں۔ پرامپٹس اور جوابات میں ذاتی ڈیٹا بحری جہازوں کو بے نقاب کیا جاتا ہے جب تک کہ کال لاگ ان ہونے پر PII ماسکنگ (PII_RESPONSE_SANITIZATION، آف ڈیفالٹ) آن نہ ہو۔ بغیر لاگ API کلید کے ساتھ کی جانے والی کالیں کوئی پے لوڈ نہیں ہوتی ہیں، اس لیے ان میں کوئی نہیں ہوتا ہے۔",
+    "fieldMaxBodyBytes": "فی فیلڈ زیادہ سے زیادہ پے لوڈ بائٹس",
+    "fieldMaxBodyBytesHint": "لمبے پے لوڈز کو کاٹا جاتا ہے، گرا نہیں جاتا",
+    "fieldEnabled": "فعال — گھنٹہ وار برآمد میں شامل ہے۔",
+    "saveChanges": "تبدیلیاں محفوظ کریں۔",
+    "createDestination": "منزل بنائیں",
+    "editDialogTitle": "برآمد کی منزل میں ترمیم کریں۔",
+    "addDialogTitle": "برآمد کی منزل شامل کریں۔"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI اکاؤنٹس",

@@ -12,11 +12,11 @@
 
 **Tekijä: [Diego Souza](https://github.com/diegosouzapw)**
 
-<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Älä koskaan lopeta koodaamista. Jokainen tekoälytyökalu → 541 palveluntarjoajaa — 140+ ilmaistarjouksella — yhden päätepisteen kautta. Claude Code, Codex, Cursor, Cline, Copilot ja Antigravity yhdistettynä ilmaiseen Claudeen / GPT:hen / Geminiin automaattisella varalla käytettävällä reitityksellä. RTK + Caveman -pinottu pakkaus säästää 15–95 % tokeneista (~89 % keskimäärin) — rajat eivät tule koskaan vastaan. 541 tekoälypalveluntarjoajaa · 140+ ilmaistarjouksella · 22 reititysstrategiaa · aloitus 0 dollarilla. ~11,8 mrd ilmaista tokenia kuukaudessa, kun jokainen katalogirivi lasketaan mukaan, päättyneet tarjoukset mukaan lukien"/>
+<img src="../../diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Älä koskaan lopeta koodaamista. Jokainen tekoälytyökalu → 548 palveluntarjoajaa — 140+ ilmaistarjouksella — yhden päätepisteen kautta. Claude Code, Codex, Cursor, Cline, Copilot ja Antigravity yhdistettynä ilmaiseen Claudeen / GPT:hen / Geminiin automaattisella varalla käytettävällä reitityksellä. RTK + Caveman -pinottu pakkaus säästää 15–95 % tokeneista (~89 % keskimäärin) — rajat eivät tule koskaan vastaan. 548 tekoälypalveluntarjoajaa · 140+ ilmaistarjouksella · 22 reititysstrategiaa · aloitus 0 dollarilla. ~11,8 mrd ilmaista tokenia kuukaudessa, kun jokainen katalogirivi lasketaan mukaan, päättyneet tarjoukset mukaan lukien"/>
 
 <br/>
 
-**~11,8 mrd\* ilmaista tokenia kuukaudessa. 541 palveluntarjoajaa, 78 ilmaiskäytöllä. 311 yksilöllistä ilmaista mallia.**
+**~11,8 mrd\* ilmaista tokenia kuukaudessa. 548 palveluntarjoajaa, 78 ilmaiskäytöllä. 311 yksilöllistä ilmaista mallia.**
 
 OmniRoute tuo kymmenien tekoälypalveluntarjoajien ilmaiset käyttöoikeustasot yhden `/v1`-rajapinnan taakse yhdessä maksullisten avaintesi ja minkä tahansa mukautetun OpenAI-yhteensopivan tai Anthropic-päätepisteen kanssa. Se valitsee jokaiselle pyynnölle reitin ja siirtyy seuraavalle palveluntarjoajalle, kun yhden raja tulee vastaan. Se seuraa jokaista kiintiötä, joten tiedät, mitä on jäljellä, ja kehotteiden pakkaus pidentää jokaisen kiintiön käyttöä. Kaikki tämä on ilmaista ja avointa lähdekoodia.
 
@@ -213,7 +213,7 @@ curl http://localhost:20128/v1/chat/completions \
 
 # Lupaus
 
-<img src="../../diagrams/promise-pillars.svg" width="100%" alt="The Promise — yksi päätepiste ja 541 palveluntarjoajaa. Automaattinen varajärjestely pitää reitityksen toiminnassa, kun toinen terve kohde on käytettävissä. Kuusi pilaria: häiriönsietoinen varajärjestely 541 palveluntarjoajan välillä · jopa 95 %:n säästöt tokeneissa soveltuvissa työkuormissa · 0 $ aloituskustannus, 140+ palveluntarjoajaa, joilla on ilmainen tarjous, sekä 59 toistuvasti tai ilman avainta käytettävää ikuisesti ilmaista palveluntarjoajaa · 39 CLI-/agentti-integraatiota yhden määrityksen kautta · OpenAI-, Claude-, Gemini- ja Responses API -yhteensopivuus osoitteessa /v1 · tuotantohallinta, mukaan lukien piirikatkaisijat, TLS-stealth, MCP:n 129 työkalua, A2A, muisti, suojaukset, evaluoinnit ja yli 65 000 staattista testimääritystä yli 9 500 seuratussa testitiedostossa."/>
+<img src="../../diagrams/promise-pillars.svg" width="100%" alt="The Promise — yksi päätepiste ja 548 palveluntarjoajaa. Automaattinen varajärjestely pitää reitityksen toiminnassa, kun toinen terve kohde on käytettävissä. Kuusi pilaria: häiriönsietoinen varajärjestely 548 palveluntarjoajan välillä · jopa 95 %:n säästöt tokeneissa soveltuvissa työkuormissa · 0 $ aloituskustannus, 140+ palveluntarjoajaa, joilla on ilmainen tarjous, sekä 59 toistuvasti tai ilman avainta käytettävää ikuisesti ilmaista palveluntarjoajaa · 39 CLI-/agentti-integraatiota yhden määrityksen kautta · OpenAI-, Claude-, Gemini- ja Responses API -yhteensopivuus osoitteessa /v1 · tuotantohallinta, mukaan lukien piirikatkaisijat, TLS-stealth, MCP:n 129 työkalua, A2A, muisti, suojaukset, evaluoinnit ja yli 65 000 staattista testimääritystä yli 9 500 seuratussa testitiedostossa."/>
 
 <br/>
 <br/>
@@ -366,7 +366,7 @@ Estetyt, vanhentuneet ja krediitittömät yhteydet ovat päätetiloja, eivät j�
 
 ## Mikä erottaa OmniRouten muista
 
-<img src="../../diagrams/comparison-table.svg" width="100%" alt="Mikä erottaa OmniRouten muista — päivätty ominaisuusvertailu 13 toiminnallisuuden osalta verrattuna tuotteisiin 9router, OpenRouter, CLIProxyAPI ja LiteLLM. OmniRoute: 541 palveluntarjoajaa, 140+ palveluntarjoajaa, joilla on ilmainen tarjous, 22 reititysstrategiaa, 13 moottorin token-pakkaus, sisäänrakennettu MCP-palvelin 129 työkalulla, A2A-agenttiprotokolla, pysyvä muisti, suojaukset, pilviagentit, TLS-sormenjäljen peittäminen, Desktop/Termux/PWA ja 67 i18n-käyttöliittymän kielialuetta. OmniRoute on MIT-lisensoitu ja itse isännöitävissä. Kilpailijoiden ominaisuudet ja määrät voivat muuttua; tutustu linkitettyyn menetelmäkuvaukseen."/>
+<img src="../../diagrams/comparison-table.svg" width="100%" alt="Mikä erottaa OmniRouten muista — päivätty ominaisuusvertailu 13 toiminnallisuuden osalta verrattuna tuotteisiin 9router, OpenRouter, CLIProxyAPI ja LiteLLM. OmniRoute: 548 palveluntarjoajaa, 140+ palveluntarjoajaa, joilla on ilmainen tarjous, 22 reititysstrategiaa, 13 moottorin token-pakkaus, sisäänrakennettu MCP-palvelin 129 työkalulla, A2A-agenttiprotokolla, pysyvä muisti, suojaukset, pilviagentit, TLS-sormenjäljen peittäminen, Desktop/Termux/PWA ja 67 i18n-käyttöliittymän kielialuetta. OmniRoute on MIT-lisensoitu ja itse isännöitävissä. Kilpailijoiden ominaisuudet ja määrät voivat muuttua; tutustu linkitettyyn menetelmäkuvaukseen."/>
 
 <sub>📊 Täysi menetelmäkuvaus ja ominaisuuskohtaiset tiedot verrattuna 9routeriin, OpenRouteriin, CLIProxyAPIin ja LiteLLM:ään → [`docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md)</sub>
 
@@ -728,11 +728,11 @@ deyin.ai ja Zoo Code eivät ole luettelossa tai CLI-manifestissa. Määritä ne 
 
 <a id="ai-providers"></a>
 
-## 541 tekoälypalveluntarjoajaa, 78 ilmaiskäytöllä
+## 548 tekoälypalveluntarjoajaa, 78 ilmaiskäytöllä
 
 Jokainen luku laskee eri asiaa. Yhtäkään niistä ei lisätä toiseen.
 
-<img src="../../diagrams/provider-numbers.svg" width="100%" alt="Mitä kukin numero laskee. 541 rekisteröityä palveluntarjoajaa. Yli 140:llä on merkitty ilmainen tarjous. 78:lla on ilmainen käyttöoikeus: 75 API-avaimella, 1 ilman avainta, 2 työkalutilin kautta ja 0 verkkokeskustelun kautta. 369 luetteloriviä, joilla on ilmainen käyttöoikeus, 311 erillistä ilmaista mallia, 40 toistuvaa tai avaimetonta palveluntarjoajaa ja 34 allasta, joilla on julkaistu kiintiö. Noin 11,8 miljardia ilmaista tokenia kuukaudessa, kun kaikki luettelorivit lasketaan yhteen, myös päättyneet tarjoukset; noin 135 miljoonaa kuukaudessa, kun kukin jaettu kiintiö lasketaan kerran."/>
+<img src="../../diagrams/provider-numbers.svg" width="100%" alt="Mitä kukin numero laskee. 548 rekisteröityä palveluntarjoajaa. Yli 140:llä on merkitty ilmainen tarjous. 78:lla on ilmainen käyttöoikeus: 75 API-avaimella, 1 ilman avainta, 2 työkalutilin kautta ja 0 verkkokeskustelun kautta. 369 luetteloriviä, joilla on ilmainen käyttöoikeus, 311 erillistä ilmaista mallia, 40 toistuvaa tai avaimetonta palveluntarjoajaa ja 34 allasta, joilla on julkaistu kiintiö. Noin 11,8 miljardia ilmaista tokenia kuukaudessa, kun kaikki luettelorivit lasketaan yhteen, myös päättyneet tarjoukset; noin 135 miljoonaa kuukaudessa, kun kukin jaettu kiintiö lasketaan kerran."/>
 
 <sub>Keskusteluluettelo: staattiset malliluettelot 255 palveluntarjoajalta, 3 335 palveluntarjoaja-/malliparia, 1 614 erillistä raakaa mallin tunnistetta.</sub>
 
@@ -769,7 +769,7 @@ Jokainen luku laskee eri asiaa. Yhtäkään niistä ei lisätä toiseen.
   </tr>
 </table>
 
-<sub>18 näytettyä 541 rekisteröidystä palveluntarjoajasta. Katso ne kaikki [palveluntarjoajien viiteoppaasta](docs/reference/PROVIDER_REFERENCE.md).</sub>
+<sub>18 näytettyä 548 rekisteröidystä palveluntarjoajasta. Katso ne kaikki [palveluntarjoajien viiteoppaasta](docs/reference/PROVIDER_REFERENCE.md).</sub>
 
 </div>
 
@@ -868,9 +868,9 @@ Kerätty 2026-12-23.
 | npm-lataukset viimeisten 30 päivän aikana          |   249,000+ | `omniroute`, keräyspäivää edeltävät 30 päivää                                                           |
 | Docker-pullaukset, molemmat näköistiedostot        | 2,688,000+ | `diegosouzapw/omniroute` ja `cheaperinference/omniroute`, helmikuusta 2026 lähtien                      |
 | Kaikki GitHub-julkaisuversion resurssien lataukset |   775,000+ | Asennusohjelmat sekä päivitysluettelot, lähdearkistot, SBOM-tiedostot ja valinnaiset paketit            |
-| Discord-jäsenet                                    |      2,578 | Projektin Discord-palvelimen jäsenet                                                                    |
-| Telegram-jäsenet                                   |      2,414 | Projektin Telegram-ryhmän jäsenet                                                                       |
-| WhatsApp-seuraajat                                 |        379 | Projektin WhatsApp-kanavan seuraajat                                                                    |
+| Discord-jäsenet                                    |      2,579 | Projektin Discord-palvelimen jäsenet                                                                    |
+| Telegram-jäsenet                                   |      2,415 | Projektin Telegram-ryhmän jäsenet                                                                       |
+| WhatsApp-seuraajat                                 |        384 | Projektin WhatsApp-kanavan seuraajat                                                                    |
 | npm-lataukset ensimmäisestä julkaisusta lähtien    | 1,450,000+ | `omniroute`, 14. helmikuuta – 15. marraskuuta 2026                                                      |
 | Docker-pullaukset, historiallinen näköistiedosto   |  2,167,893 | `diegosouzapw/omniroute`, helmikuu – 29. marraskuuta 2026                                               |
 | Docker-pullaukset, organisaation näköistiedosto    |      7,906 | `cheaperinference/omniroute`, virallinen näköistiedosto, 16.–29. marraskuuta 2026                       |
@@ -1428,12 +1428,12 @@ Sisällöntuottajien otsikot ja kuvatekstit ovat heidän omiaan. Jotkin niistä 
 
 | <img width="2000" height="0" alt=""> Alusta |    Videot | Tunnetut katselukerrat |
 | ------------------------------------------- | --------: | ---------------------: |
-| YouTube                                     |     2,547 |             17,527,377 |
-| Instagram                                   |       680 |             18,210,203 |
-| TikTok                                      |       838 |             13,668,846 |
-| **Yhteensä**                                | **4,065** |         **49,406,426** |
+| YouTube                                     |     2,622 |             17,527,377 |
+| Instagram                                   |       691 |             18,210,203 |
+| TikTok                                      |       866 |             13,668,846 |
+| **Yhteensä**                                | **4,179** |         **49,406,426** |
 
-Tilannekuva 2026-12-23: **4,065 yksilöllistä videota** (YouTube 2,547 · TikTok 838 · Instagram 680), **49,406,426 tunnettua katselukertaa**, **2,505 kanavaa ja profiilia**. Kaksoiskappaleet yhdistetään kanonisen URL-osoitteen perusteella, ja suurin lukumäärä säilytetään; videoita, joiden katselukertamäärää ei vielä ole saatavilla, ei lasketa mukaan. Kokoamisajat vaihtelevat alustoittain.
+Tilannekuva 2026-12-23: **4,179 yksilöllistä videota** (YouTube 2,622 · TikTok 866 · Instagram 691), **49,406,426 tunnettua katselukertaa**, **2,588 kanavaa ja profiilia**. Kaksoiskappaleet yhdistetään kanonisen URL-osoitteen perusteella, ja suurin lukumäärä säilytetään; videoita, joiden katselukertamäärää ei vielä ole saatavilla, ei lasketa mukaan. Kokoamisajat vaihtelevat alustoittain.
 
 ### Jos teit videon
 
@@ -1484,7 +1484,7 @@ Mihin OmniRoute perustuu, kuten [`package.json`](../../../package.json) määrit
   <tr><td nowrap><b>Ajoympäristö</b></td><td>Node.js <code>&gt;=22.22.2 &lt;23 || &gt;=24.0.0 &lt;27</code> (22.x alkaen versiosta 22.22.2 ja 24.x–26.x). Bun 1.4.5 on kiinnitetty vain muutamien koontikomentosarjojen suorittamista ja parhaan yrityksen yhteensopivuuspolkua varten; se ei ole tuettu ajoympäristö</td></tr>
   <tr><td nowrap><b>Kieli</b></td><td>TypeScript 6 sovellukselle ja suoratoistomoottorille (<code>src/</code> ja <code>open-sse/</code>); <code>omniroute</code>-CLI hakemistossa <code>bin/</code> on ES-moduulimuotoista JavaScriptiä</td></tr>
   <tr><td nowrap><b>Framework</b></td><td>Next.js 16 + React 19 + Tailwind CSS 4 sekä vendoroitu Keak CI UI Kit (<code>packages/ui-kit</code>)</td></tr>
-  <tr><td nowrap><b>Tietokanta</b></td><td>SQLite WAL-kirjauksella better-sqlite3:n kautta sekä ohjainketjun varalla — 213 moduulia hakemistossa <code>src/lib/db/</code>, 281 migraatiota</td></tr>
+  <tr><td nowrap><b>Tietokanta</b></td><td>SQLite WAL-kirjauksella better-sqlite3:n kautta sekä ohjainketjun varalla — 216 moduulia hakemistossa <code>src/lib/db/</code>, 283 migraatiota</td></tr>
   <tr><td nowrap><b>Muisti</b></td><td>SQLite FTS5 -kokotekstihaku + int8-kvantisointia käyttävät vektoriupotukset tyypitetyllä vaimenemisella; valinnainen Qdrant</td></tr>
   <tr><td nowrap><b>Skeemat</b></td><td>Zod 4 — API-sopimukset sekä MCP-työkalujen syötteiden ja tulosteiden validointi</td></tr>
   <tr><td nowrap><b>Protokollat</b></td><td>MCP (stdio / SSE / Streamable HTTP, 129 työkalua) + A2A v0.3 (JSON-RPC 2.0 + SSE) sekä A2A v1.0 -asiakasyhteensopivuus</td></tr>

@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Gränsen måste vara ett positivt heltal.",
     "starHint": "★ OmniRoute är gratis. Om det hjälpte, hjälper en stjärna andra att hitta den: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} fungerar bara på den här maskinen, men målet är {server}. Ingenting ändrades.",
+    "useThere": "  För den servern, kör: omniroute {alternative}",
+    "runOnThatMachine": "  För den servern, kör den på den maskinen.",
+    "runHere": "  För denna maskin, använd: --base-url {url}",
+    "actsHere": "omniroute {command} verkar på den här maskinen, inte på {server}.",
+    "needsValue": "--base-url och --context behöver ett värde. Ingenting ändrades."
+  },
   "setup": {
     "title": "OmniRoute-konfiguration",
+    "database": "Databas: {path}",
+    "askPassword": "Ange ett administratörslösenord nu?",
     "passwordPrompt": "Administratörslösenord",
+    "confirmPassword": "Bekräfta lösenord",
+    "passwordMismatch": "Lösenord stämmer inte överens.",
+    "passwordTooShort": "Lösenordet måste vara minst 8 tecken.",
+    "passwordSkipped": "Lösenordsinställningen hoppades över. Inloggning på instrumentpanelen förblir inaktiverad.",
+    "askProvider": "Lägg till din första leverantör nu?",
+    "chooseProvider": "Välj en leverantör:",
+    "provider": "Leverantör",
+    "providerApiKey": "{name} API nyckel",
+    "providerApiKeyRequired": "Provider API nyckel krävs. Passera --api-key eller OMNIROUTE_API_KEY.",
     "providerPrompt": "Standardleverantör (lämna tomt för att hoppa över)",
     "done": "Konfigurationen är klar",
     "passwordSet": "Administratörslösenordet har konfigurerats",
@@ -27,8 +46,10 @@
     "testPassed": "Leverantörstestet lyckades",
     "testFailed": "Leverantörstestet misslyckades: {error}",
     "loginEnabled": "Inloggning: aktiverad (lösenordet har uppdaterats)",
+    "loginUnchanged": "Inloggning: aktiverad",
     "loginDisabled": "Inloggning: inaktiverad",
     "providerInfo": "Leverantör: {info}",
+    "providerSkipped": "Leverantör: hoppat över",
     "opencode": "Installera och konfigurera det medföljande @omniroute/opencode-plugin för OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Hantera kostnadsbudgetar",
+      "unknownKey": "Ingen API nyckel har namnet eller ID \"{scope}\". Varje budget tillhör en API nyckel.",
+      "ambiguousKey": "Flera API nycklar heter \"{scope}\". Använd en av dessa IDs: {ids}",
       "set": {
-        "scope": "Budgetomfattning (standard: global)",
-        "period": "Budgetperiod: daily|weekly|monthly (standard: monthly)"
+        "key": "Namn eller ID för API -nyckeln för att begränsa",
+        "period": "Budgetperiod: daily|weekly|monthly (standard: monthly)",
+        "invalidAmount": "Ogiltigt belopp: {amount}. Använd ett tal över 0, eller \"användningsbudget återställ <key>\" för att ta bort gränserna.",
+        "limitEnded": "Varning: {period} gränsen på ${limit} på \"{name}\" gäller inte längre. Det kom från den dagliga gränsen. För att ställa in det igen, kör: omniroute usage budget set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Ta bort varje budgetgräns för \"{name}\"? Dess varningströskel och återställningstid går också förlorade."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Filtrera loggar efter API-nyckel"
     },
     "utilization": {
-      "description": "Visa användningsmått för API-nycklar",
-      "api_key": "Filtrera efter API-nyckel"
+      "description": "Visa användningsmått för API-nycklar"
     },
     "history": {
       "description": "Visa begärandehistorik",
@@ -295,7 +322,6 @@
     "confirmRestore": "Skriv över aktuella data med säkerhetskopian från {ts}?",
     "createDescription": "Skapa en säkerhetskopia av OmniRoute-data",
     "nameOpt": "Anpassat namn på säkerhetskopian",
-    "cloudOpt": "Ladda upp säkerhetskopian till molnlagring",
     "encryptOpt": "Kryptera säkerhetskopian med AES-256-GCM",
     "keyFileOpt": "Sökväg till filen som innehåller lösenfrasen för kryptering",
     "excludeOpt": "Exkludera filer som matchar mönstret (kan upprepas)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Lösenfras för kryptering:",
     "noPassphrase": "En lösenfras krävs för en krypterad säkerhetskopia.",
     "restoreDecryptFailed": "Backup {name} kunde inte dekrypteras (fel lösenfras eller skadad fil); ingenting ändrades.",
-    "cloudFailed": "Varning: uppladdningen till molnet misslyckades. Den lokala säkerhetskopian sparades.",
-    "cloudUploaded": "Säkerhetskopian har laddats upp till molnet: {url}",
+    "cloudRefused": "--cloud fungerar inte och får nu avslag. Ingenting gjordes. Utan den sparas säkerhetskopian på den här maskinen.",
     "auto": {
       "title": "Schema för säkerhetskopiering",
       "enableDescription": "Aktivera schemalagda automatiska säkerhetskopieringar",
@@ -357,6 +382,15 @@
     "noProviders": "Inga leverantörer har konfigurerats. Lägg till en med: omniroute keys add"
   },
   "update": {
+    "description": "Sök efter eller tillämpa OmniRoute uppdateringar",
+    "title": "OmniRoute Uppdatering",
+    "current": "Aktuell version: {version}",
+    "latest": "Senaste versionen: {version}",
+    "currentUnknown": "Det gick inte att fastställa aktuell version",
+    "latestUnknown": "Kunde inte kontrollera senaste versionen. Är npm tillgängligt?",
+    "applyHint": "Kör `omniroute update --apply` för att installera automatiskt.",
+    "confirm": "Fortsätt med uppdateringen till {latest}?",
+    "backupFailed": "Det gick inte att skapa säkerhetskopia. Avbryter uppdatering.",
     "checking": "Söker efter uppdateringar...",
     "upToDate": "Redan uppdaterad till den senaste versionen ({version}).",
     "available": "Uppdatering tillgänglig: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Antal loggrader att visa",
     "typeRequired": "Tunneltyp krävs.",
     "noLogs": "Inga loggar tillgängliga.",
-    "notAvailable": "Tunnelinformation är inte tillgänglig.",
-    "noTunnels": "Inga aktiva tunnlar.",
+    "approveFirst": "Tailscale behöver ditt godkännande först. Öppna {url} och försök igen.",
+    "notOpened": "Tunneln öppnade inte.",
+    "stillOpen": "Tunneln är fortfarande öppen.",
     "infoTitle": "Tunnelinformation: {type}",
     "rotated": "Tunnel-URL roterad: {url}",
     "confirmRotate": "Rotera tunnel {type}? (en ny URL kommer att genereras)"
@@ -583,8 +618,7 @@
       "description": "Lista installerade färdigheter",
       "type": "Filtrera efter typ (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Visa endast aktiverade färdigheter",
-      "disabled": "Visa endast inaktiverade färdigheter",
-      "api_key": "Filtrera efter API-nyckel"
+      "disabled": "Visa endast inaktiverade färdigheter"
     },
     "get": {
       "description": "Hämta information om en färdighet efter ID"
@@ -1027,16 +1061,13 @@
       "provider": "Leverantörsnamn",
       "baseUrl": "Bas-URL för noden",
       "name": "Nodnamn",
-      "weight": "Vikt för lastbalansering",
-      "region": "Regionstagg",
+      "type": "Vilken API noden talar",
+      "apiType": "OpenAI API som noden betjänar (chatt, svar, inbäddningar, ...)",
       "authHeader": "Anpassat autentiseringshuvud (key=value)"
     },
     "update": {
       "baseUrl": "Ny bas-URL",
-      "name": "Nytt namn",
-      "weight": "Ny vikt",
-      "region": "Ny region",
-      "enabled": "Aktivera eller inaktivera (true|false)"
+      "name": "Nytt namn"
     },
     "remove": {
       "yes": "Hoppa över bekräftelse"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Föreslå den bästa kombinationen för en uppgift med hjälp av AI-poängsättning",
       "task": "Uppgiftsbeskrivning",
-      "maxCost": "Maximal kostnad per begäran i USD",
-      "maxLatencyMs": "Maximal latens i millisekunder",
-      "weights": "JSON-vikter för poängsättning, t.ex. {\"latency\":0.7,\"cost\":0.3}",
       "top": "Antal toppkandidater att visa (standard: 5)",
       "explain": "Skriv motivering till stderr",
       "switch": "Aktivera den högst rankade kombinationen"
@@ -1292,9 +1320,7 @@
     "filter": "Filtrera efter nivå (error,warn,info) — kommaseparerat",
     "lines": "Antal rader att hämta",
     "timeout": "Tidsgräns för anslutning i ms",
-    "baseUrl": "Bas-URL för OmniRoute API",
     "requestId": "Filtrera efter begärande-ID",
-    "apiKey": "Filtrera efter API-nyckel",
     "combo": "Filtrera efter kombinationsnamn",
     "status": "Filtrera efter HTTP-statuskod",
     "durationMin": "Minsta varaktighet för begäran i ms",

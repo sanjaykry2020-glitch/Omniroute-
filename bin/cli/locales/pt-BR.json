@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "O limite deve ser um número inteiro positivo.",
     "starHint": "★ OmniRoute é gratuito. Se ajudou, uma estrela ajuda outros a encontrá-lo: {url}"
   },
+  "localOnly": {
+    "refused": "omniroute {command} funciona apenas nesta máquina, mas o alvo é {server}. Nada foi alterado.",
+    "useThere": "  Para esse servidor, execute: omniroute {alternative}",
+    "runOnThatMachine": "  Para esse servidor, execute-o nessa máquina.",
+    "runHere": "  Para esta máquina, use: --base-url {url}",
+    "actsHere": "omniroute {command} atua nesta máquina, não em {server}.",
+    "needsValue": "--base-url e --context precisam de um valor. Nada foi alterado."
+  },
   "setup": {
     "title": "Configuração do OmniRoute",
+    "database": "Banco de dados: {path}",
+    "askPassword": "Definir uma senha de administrador agora?",
     "passwordPrompt": "Senha de administrador",
+    "confirmPassword": "Confirme sua senha",
+    "passwordMismatch": "As senhas não coincidem.",
+    "passwordTooShort": "A senha deve ter pelo menos 8 caracteres.",
+    "passwordSkipped": "Configuração de senha ignorada. O login do painel permanece desativado.",
+    "askProvider": "Adicionar seu primeiro provedor agora?",
+    "chooseProvider": "Escolha um provedor:",
+    "provider": "Provedor",
+    "providerApiKey": "chave {name} API",
+    "providerApiKeyRequired": "A chave API do provedor é obrigatória. Passe --api-key ou OMNIROUTE_API_KEY.",
     "providerPrompt": "Provedor padrão (deixe em branco para pular)",
     "done": "Configuração concluída",
     "passwordSet": "Senha de administrador configurada",
@@ -27,8 +46,10 @@
     "testPassed": "Teste do provedor aprovado",
     "testFailed": "Teste do provedor falhou: {error}",
     "loginEnabled": "Login: habilitado (senha atualizada)",
+    "loginUnchanged": "Login: ativado",
     "loginDisabled": "Login: desabilitado",
     "providerInfo": "Provedor: {info}",
+    "providerSkipped": "Provedor: ignorado",
     "opencode": "Instala e configura o plugin @omniroute/opencode-plugin incluído para o OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Gerenciar budgets de custo",
+      "unknownKey": "Nenhuma chave API tem o nome ou ID \"{scope}\". Cada orçamento pertence a uma chave API.",
+      "ambiguousKey": "Várias chaves API são denominadas \"{scope}\". Use um destes IDs: {ids}",
       "set": {
-        "scope": "Escopo do budget (padrão: global)",
-        "period": "Período do budget: daily|weekly|monthly (padrão: monthly)"
+        "key": "Nome ou ID da chave API a ser limitada",
+        "period": "Período do budget: daily|weekly|monthly (padrão: monthly)",
+        "invalidAmount": "Valor inválido: {amount}. Use um número acima de 0 ou \"redefinir orçamento de uso <key>\" para remover os limites.",
+        "limitEnded": "Aviso: o limite {period} de ${limit} em \"{name}\" não se aplica mais. Veio do limite diário. Para configurá-lo novamente, execute: orçamento de uso omniroute set {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Remover todos os limites orçamentários de \"{name}\"? Seu limite de aviso e tempo de reinicialização também são perdidos."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Filtrar logs por chave de API"
     },
     "utilization": {
-      "description": "Exibir métricas de utilização por chave de API",
-      "api_key": "Filtrar por chave de API"
+      "description": "Exibir métricas de utilização por chave de API"
     },
     "history": {
       "description": "Exibir histórico de requisições",
@@ -295,7 +322,6 @@
     "confirmRestore": "Substituir dados atuais pelo backup de {ts}?",
     "createDescription": "Criar backup dos dados do OmniRoute",
     "nameOpt": "Nome personalizado para o backup",
-    "cloudOpt": "Fazer upload do backup para armazenamento na nuvem",
     "encryptOpt": "Criptografar backup com AES-256-GCM",
     "keyFileOpt": "Caminho para arquivo com a senha de criptografia",
     "excludeOpt": "Excluir arquivo que corresponde ao padrão (repetível)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Senha de criptografia: ",
     "noPassphrase": "Senha é obrigatória para backup criptografado.",
     "restoreDecryptFailed": "O backup {name} não pôde ser descriptografado (senha incorreta ou arquivo danificado); nada foi alterado.",
-    "cloudFailed": "Aviso: upload para nuvem falhou. Backup local foi salvo.",
-    "cloudUploaded": "Backup enviado para nuvem: {url}",
+    "cloudRefused": "--cloud não funciona e agora foi recusado. Nada foi feito. Sem ele, o backup é mantido nesta máquina.",
     "auto": {
       "title": "Agendamento de Backup",
       "enableDescription": "Ativar backups automáticos agendados",
@@ -357,6 +382,15 @@
     "noProviders": "Nenhum provedor configurado. Adicione um com: omniroute keys add"
   },
   "update": {
+    "description": "Verifique ou aplique atualizações OmniRoute",
+    "title": "Atualização OmniRoute",
+    "current": "Versão atual: {version}",
+    "latest": "Versão mais recente: {version}",
+    "currentUnknown": "Não foi possível determinar a versão atual",
+    "latestUnknown": "Não foi possível verificar a versão mais recente. O npm está disponível?",
+    "applyHint": "Execute `omniroute update --apply` para instalar automaticamente.",
+    "confirm": "Prosseguir com a atualização para {latest}?",
+    "backupFailed": "Falha ao criar backup. Abortando atualização.",
     "checking": "Verificando atualizações...",
     "upToDate": "Já está atualizado ({version}).",
     "available": "Atualização disponível: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Número de linhas de log a exibir",
     "typeRequired": "Tipo de túnel é obrigatório.",
     "noLogs": "Nenhum log disponível.",
-    "notAvailable": "Informações do túnel não disponíveis.",
-    "noTunnels": "Nenhum túnel ativo.",
+    "approveFirst": "Tailscale precisa de sua aprovação primeiro. Abra {url} e tente novamente.",
+    "notOpened": "O túnel não abriu.",
+    "stillOpen": "O túnel ainda está aberto.",
     "infoTitle": "Info do túnel: {type}",
     "rotated": "URL do túnel rotacionada: {url}",
     "confirmRotate": "Rotacionar túnel {type}? (uma nova URL será gerada)"
@@ -583,8 +618,7 @@
       "description": "Listar skills instaladas",
       "type": "Filtrar por tipo (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Mostrar apenas skills habilitadas",
-      "disabled": "Mostrar apenas skills desabilitadas",
-      "api_key": "Filtrar por chave de API"
+      "disabled": "Mostrar apenas skills desabilitadas"
     },
     "get": {
       "description": "Obter detalhes de uma skill por ID"
@@ -1027,16 +1061,13 @@
       "provider": "Nome do provider",
       "baseUrl": "URL base do node",
       "name": "Nome do node",
-      "weight": "Peso para balanceamento de carga",
-      "region": "Tag de região",
+      "type": "Qual API o nó fala",
+      "apiType": "OpenAI API que o nó atende (bate-papo, respostas, embeddings, ...)",
       "authHeader": "Header de autenticação customizado (key=value)"
     },
     "update": {
       "baseUrl": "Nova URL base",
-      "name": "Novo nome",
-      "weight": "Novo peso",
-      "region": "Nova região",
-      "enabled": "Habilitar ou desabilitar (true|false)"
+      "name": "Novo nome"
     },
     "remove": {
       "yes": "Pular confirmação"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Sugerir o melhor combo para uma tarefa usando scoring de IA",
       "task": "Descrição da tarefa",
-      "maxCost": "Custo máximo por requisição em USD",
-      "maxLatencyMs": "Latência máxima em milissegundos",
-      "weights": "Pesos JSON ex: {\"latency\":0.7,\"cost\":0.3}",
       "top": "Número de candidatos a exibir (padrão: 5)",
       "explain": "Imprimir justificativa no stderr",
       "switch": "Ativar o combo mais bem classificado"
@@ -1292,9 +1320,7 @@
     "filter": "Filtrar por nível (error,warn,info) — separados por vírgula",
     "lines": "Número de linhas a buscar",
     "timeout": "Timeout de conexão em ms",
-    "baseUrl": "URL base da API do OmniRoute",
     "requestId": "Filtrar por ID do request",
-    "apiKey": "Filtrar por chave de API",
     "combo": "Filtrar por nome do combo",
     "status": "Filtrar por código HTTP",
     "durationMin": "Duração mínima do request em ms",

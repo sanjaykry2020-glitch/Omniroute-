@@ -369,6 +369,8 @@
     "skipToContent": "Lumaktaw sa nilalaman",
     "maintenanceServerIssues": "Nakakaranas ng mga problema ang server. Maaaring hindi available ang ilang feature.",
     "maintenanceServerUnreachable": "Hindi maabot ang server. Muling kumokonekta...",
+    "sessionEnded": "Natapos na ang iyong session. Kopyahin ang anumang hindi mo na-save, pagkatapos ay mag-sign in muli.",
+    "signInAgain": "Mag-sign in muli",
     "accept": "Tanggapin",
     "accountId": "ID ng Account",
     "alias": "alyas",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Mahigpit",
     "queryPlaceholder": "Maglagay ng query sa paghahanap...",
     "providerAuto": "awtomatiko (pinakamura)",
+    "comboOption": "Combo: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "balita",
     "optionAny": "anuman",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — self-hosted fleet ng coding agents; isang auth profile ang nagtuturo sa kanilang lahat sa OmniRoute",
       "whycodes": "Awtonomong CLI agent na WhyCodes na may base URL na tugma sa OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp coding agent — custom provider sa pamamagitan ng ~/.vibe/config.toml",
-      "zed": "Zed code editor — built-in na agent sa pamamagitan ng provider na compatible sa OpenAI"
+      "zed": "Zed code editor — built-in na agent sa pamamagitan ng provider na compatible sa OpenAI",
+      "atomcode": "AtomCode terminal coding agent na may isang OpenAI-compatible na provider sa config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Ang Kiro ay nangangailangan ng Amazon account."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "I-install",
+            "desc": "npm i-install -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "Base URL"
+          },
+          "3": {
+            "title": "API Susi"
+          },
+          "4": {
+            "title": "Piliin ang Modelo"
+          },
+          "5": {
+            "title": "Idagdag ang provider",
+            "desc": "Ikabit ang bloke sa ibaba sa config.toml. Kung mayroon nang omniroute account ang file, i-edit na lang ang entry na iyon: hindi pinapayagan TOML ang parehong talahanayan nang dalawang beses."
+          },
+          "6": {
+            "title": "Gawin itong default na modelo"
+          }
+        },
+        "notes": {
+          "0": "Binabasa ni AtomCode ~/.atomcode/config.toml, o $ATOMCODE_HOME/config.toml kapag nakatakda ang variable na iyon. Para sa isa pang modelo, magdagdag ng isa pang [modelo.* ] table na may parehong account. Ipinagpapalagay ng AtomCode ang isang window ng konteksto ng 128000-token; itakda ang context_window sa talahanayan ng modelo kapag naiiba ang sa iyo."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Paghahanap ng Pandaigdigang Modelo (Pasadyang Kumbinasyon)",
     "builderGlobalSearchPlaceholder": "Maghanap ng mga modelo sa lahat ng mga provider (hal. opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Idagdag ang lahat",
+    "builderGlobalAddSelected": "Idagdag ang napili ({count})",
+    "builderGlobalClearSelection": "I-clear ang pagpili",
+    "builderGlobalHiddenSelections": "{count} pinili sa labas ng mga resultang ito",
+    "builderGlobalSelectModel": "Piliin {model} mula sa {provider}",
     "builderGlobalShortcuts": "Mga Shortcut:",
     "builderGlobalNoResults": "Walang model na natagpuan para sa \"{query}\".",
     "builderGlobalProviderLabel": "Tagapagbigay:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Placeholder ng Grok Web Cookie",
     "herokuBaseUrlHint": "Pahiwatig sa Base URL ng Heroku",
     "cerebriumBaseUrlHint": "Itakda ito sa /run endpoint ng iyong Cerebrium deployment, halimbawa https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Panatilihin ang default para sa Firecrawl cloud, o ilagay ang URL ng iyong self-hosted na Firecrawl server. Ang paghahanap sa web ay tumatanggi sa mga lokal at pribadong address maliban kung pinapayagan sila ng mga setting ng server.",
     "hideEmail": "Itago ang Email",
     "imageProviders": "Mga Provider ng Larawan",
     "videoProviders": "Pagbuo ng Video",
     "embeddingRerankProviders": "Mga Pag-embed at Muling Ranggo",
     "imagesShortLabel": "Maikling Label ng Mga Larawan",
     "llmProviders": "Mga Provider ng LLM",
-    "localProviderApiKeyOptionalHint": "Pahiwatig sa Opsyonal na API Key ng Lokal na Provider",
-    "localProviderBaseUrlHint": "Pahiwatig sa Base URL ng Lokal na Provider",
+    "localServerApiKeyOptionalHint": "Opsyonal. Iwanang blangko kung ang iyong {provider} server ay hindi nangangailangan ng API key.",
+    "localServerBaseUrlHint": "URL ng iyong {provider} server. Default: {baseUrl}",
     "localProviders": "Mga Lokal na Provider",
     "maxConcurrentWholeNumberError": "Dapat buong numero ang maximum na bilang ng magkakasabay",
     "m365TierLabel": "Tier ng Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "I-pin ang provider na ito sa isang routing tier sa halip na hayaan ang OmniRoute na tukuyin ito mula sa pagpepresyo ng modelo.",
     "museSparkWebCookieHint": "Pahiwatig sa Web Cookie ng Muse Spark",
     "museSparkWebCookiePlaceholder": "Placeholder ng Web Cookie ng Muse Spark",
+    "nativeJsonSchemaDescription": "Ipasa ang response_format json_schema na hindi nabago sa halip na i-downgrade ito sa json_object.",
+    "nativeJsonSchemaLabel": "Suporta sa native JSON schema",
     "oauth": "OAuth",
     "openCliTools": "Buksan ang Mga CLI Tool",
     "openSettings": "Buksan ang Mga Setting",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Auto-detect ang mga background task (titulo, buod) at i-route sa mas murang modelo",
     "enableDegradation": "I-enable ang Background Degradation",
     "enableDegradationHint": "Kapag naka-enable, ang mga background task tulad ng paggawa ng titulo at buod ay awtomatikong nire-route sa mas murang modelo",
+    "taskRoutingTitle": "Task-Aware Routing",
+    "taskRoutingDesc": "Iruta ang bawat kahilingan sa modelong pipiliin mo para sa uri ng gawain nito",
+    "taskRoutingEnable": "I-enable ang Task-Aware Routing",
+    "taskRoutingEnableHint": "Habang naka-on, ang modelo na hinihiling ng isang kliyente ay papalitan ng modelong itinakda para sa uri ng gawain ng kahilingan. Naka-off bilang default.",
+    "taskRoutingAnchorTitle": "Isang modelo bawat pag-uusap",
+    "taskRoutingAnchorHint": "Magpasya mula sa unang prompt ng pag-uusap at panatilihin ang modelong iyon sa bawat pagliko, upang manatiling mainit ang prompt cache. Inirerekomenda para sa mga ahente ng coding gaya ng Claude Code at Codex.",
+    "taskRoutingModelsTitle": "Modelo sa bawat uri ng gawain",
+    "taskRoutingModelsHint": "Mag-iwan ng isang uri ng gawain na walang laman upang mapanatili ang modelo na hiniling ng kliyente.",
+    "taskRoutingKeepRequested": "Panatilihin ang hiniling na modelo",
+    "taskRoutingRestoreDefaults": "Ibalik ang mga default",
+    "taskRoutingTaskCoding": "Pag-coding",
+    "taskRoutingTaskAnalysis": "Pagsusuri",
+    "taskRoutingTaskSummarization": "Mga buod",
+    "taskRoutingTaskBackground": "Mga gawain sa background",
+    "taskRoutingTaskVision": "Mga imahe",
+    "taskRoutingTaskCreative": "Malikhaing pagsulat",
+    "taskRoutingTaskChat": "Pangkalahatang chat",
+    "taskRoutingComplexityTitle": "Magpadala ng mga kumplikadong prompt sa mas malakas na modelo",
+    "taskRoutingComplexityHint": "Minarkahan ang prompt mula 0 hanggang 100 (ang unang prompt kapag naka-on ang isang modelo sa bawat pag-uusap). Ang mga kahilingan ng ahente sa o higit sa threshold ay pumunta sa modelo sa ibaba; Ang mga kahilingan na walang mga tool, mga gawain sa background at mga larawan ay hindi kailanman ginagawa.",
+    "taskRoutingComplexityModel": "Mas malakas na modelo",
+    "taskRoutingComplexityThreshold": "Threshold",
+    "taskRoutingComplexityModelRequired": "Pumili ng mas malakas na modelo para i-on ito.",
+    "taskRoutingStats": "nasuri ang mga kahilingan {detected}, niruta ang {routed}",
+    "taskRoutingLoadFailed": "Hindi ma-load ang mga setting ng Task-Aware Routing.",
+    "taskRoutingSaveFailed": "Hindi ma-save ang pagbabago. Subukan muli.",
     "tasksDetected": "Mga nadetect na task",
     "degradationMap": "Mapa ng Model Degradation",
     "premiumModel": "Premium na modelo",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Walang naka-configure na mga alias na eksaktong tumutugma.",
     "wildcardRulesTitle": "Mga Panuntunan sa Wildcard",
     "noWildcardAliasesConfigured": "Walang naka-configure na mga wildcard alias.",
+    "dbAliasesTitle": "DB Mga alyas",
+    "dbAliasesDesc": "Mga alyas na nakaimbak sa namespace ng database. Nakikilahok sila sa pagruruta kahit na walang row ng mga setting na nagpapakita sa kanila dito.",
+    "noDbAliasesConfigured": "Walang mga DB alias na nakaimbak.",
+    "dbAliasOrphaned": "naulila",
+    "dbAliasOrphanedTitle": "Ang provider ng target ay hindi na umiiral ang mga kahilingan sa pagtutugma — ay nabigo sa 401.",
     "overview": "Pangkalahatang-ideya",
     "unknownError": "Hindi Kilalang Error",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Laktawan ang 5-oras na pag-reset kapag ang lingguhang window ay may mas mababa sa porsyentong ito na natitira.",
     "bankedResetAutoApplyExpiringHoursLabel": "Mag-e-expire na credit window (oras)",
     "bankedResetAutoApplyExpiringHoursHint": "Ang isang credit na mag-e-expire sa loob ng maraming oras na ito ay maaaring ma-redeem kahit na walang limitasyon.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Mag-e-expire na credit window (minuto)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Mga karagdagang minuto na idinagdag sa mga oras sa itaas: na may mga oras na 0 at minuto 10, ang isang credit na mag-e-expire sa loob ng 10 minuto o mas kaunti ay magiging kwalipikado. Itakda ang minuto pabalik sa 0 para patuloy na magamit ang buong oras.",
     "bankedResetAutoApplyExpiringUsedLabel": "Mag-e-expire na minimum na paggamit ng kredito (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Para sa mga nag-e-expire na credit, dapat na ginamit ng account ang hindi bababa sa porsyentong ito ng pinaka-abalang window nito.",
     "bankedResetAutoApplyPoolTitle": "Pool",
@@ -10580,6 +10650,7 @@
         "usa": "Estados Unidos",
         "gdpr": "GDPR (Unyong Europeo)",
         "popia": "POPIA (Timog Aprika)",
+        "russian": "Ruso",
         "full": "Kumpleto"
       },
       "builtinTypes": "Mga built-in na uri",
@@ -10606,7 +10677,12 @@
         "za_id": "Mga numero ng ID sa Timog Aprika",
         "za_phone": "Mga numero ng telepono sa Timog Aprika",
         "za_vat": "Mga numero ng VAT sa Timog Aprika",
-        "za_tax_ref": "Mga reperensya sa buwis sa Timog Aprika"
+        "za_tax_ref": "Mga reperensya sa buwis sa Timog Aprika",
+        "phone_ru": "Mga numero ng telepono sa Russia",
+        "passport_ru": "Mga panloob na pasaporte ng Russia",
+        "snils_ru": "Russian SNILS numero",
+        "inn_ru": "Russian INN buwis IDs",
+        "vin": "Mga Numero ng Pagkakakilanlan ng Sasakyan (VIN)"
       },
       "customPatterns": "Mga custom na pattern",
       "customPatternsDesc": "Ang mga tugma ay papalitan ng [CUSTOM_REDACTED]. Hanggang {max} pattern. Tinatanggihan ang mga pattern na may panganib ng sakunang backtracking.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Halimbawang teksto para subukan ang pattern",
       "test": "Subukan",
       "testMatches": "{count} tugma",
+      "notMaskedInStream": "Sa isang naka-stream na tugon, ang bahagi ng sample na ito ay lalabas bago tumugma ang pattern.",
       "testFailed": "Tinanggihan ang pattern: {message}",
       "add": "Magdagdag ng pattern",
       "saved": "Na-save",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "O i-forward ang port ng dashboard sa pamamagitan ng SSH at i-reload ang OmniRoute sa pamamagitan ng tunnel:",
     "googleLoopbackTunnelNote": "Palitan ang {userPlaceholder} ng iyong SSH username, panatilihing bukas ang terminal, pagkatapos ay buksan ang {localUrl} at kumonekta muli mula doon.",
     "googleLoopbackHeadlessAlt": "Para sa ganap na headless na paggamit na walang lokal na callback, <a>i-configure ang iyong sariling Google OAuth credentials</a> kasama ang isang pampublikong base URL.",
+    "googlePublicCallbackNotice": "Magre-redirect Google pabalik sa {redirectUri}, na inihahatid ng OmniRoute. Kung ang browser ay hindi awtomatikong bumalik sa dialog na ito, kopyahin ang callback URL mula sa address bar at i-paste ito sa ibaba.",
     "remoteAccessInfo": "Malayong pag-access: Dahil ina-access mo ang OmniRoute nang malayuan, pagkatapos ng pahintulot ay makakakita ka ng isang pahina ng error (localhost hindi natagpuan). Normal ito — kopyahin lang ang buong URL mula sa address bar ng iyong browser at i-paste ito sa ibaba.",
     "loopbackMismatchTitle": "Hindi makukumpleto ang pag-sign-in mula sa address na ito",
     "loopbackMismatchWhatHappened": "Ano ang nangyayari",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Mula simula hanggang dulo",
     "throughputRate": "{value} token/seg",
     "throughputMeasuredExplanation": "Ginagamit ng post-first-token ang oras sa pagitan ng una at huling pagbabasa ng provider na nagdadala ng output at hindi kasama ang unang token. Ginagamit ng end-to-end ang lahat ng output token at ang buong tagal ng kahilingan. Maaaring palakihin ng buffered delivery ang sinusukat na rate.",
-    "throughputExplanation": "Parehong rate ay gumagamit ng mas malaki sa bilang ng output at reasoning token. Ang pagkatapos ng unang token ay hindi kasama ang valid na TTFT; kung hindi, ginagamit nito ang buong tagal. Ang mula simula hanggang dulo ay palaging gumagamit ng buong tagal. Ang isang naka-buffer na tugon ay maaaring may mataas na burst delivery rate nang walang mas mabilis na henerasyon ng modelo."
+    "throughputExplanation": "Parehong rate ay gumagamit ng mas malaki sa bilang ng output at reasoning token. Ang pagkatapos ng unang token ay hindi kasama ang valid na TTFT; kung hindi, ginagamit nito ang buong tagal. Ang mula simula hanggang dulo ay palaging gumagamit ng buong tagal. Ang isang naka-buffer na tugon ay maaaring may mataas na burst delivery rate nang walang mas mabilis na henerasyon ng modelo.",
+    "hiddenRows": "nakatago {count}",
+    "hideInternal": "Itago ang panloob",
+    "hideInternalTooltip": "Itago ang mga panloob na kahilingan (model-sync, connection-test, model-test, combo-test)",
+    "hideEmbeddings": "Itago ang mga pag-embed",
+    "hideEmbeddingsTooltip": "Itago ang mga kahilingan sa pag-embed (/v1/embeddings)",
+    "hideCategories": "Mga kategorya",
+    "hideCategoriesTitle": "Itago ang mga kategorya ng kahilingan",
+    "hideCategoriesShowAll": "Ipakita ang lahat",
+    "hideCategoriesResetDefaults": "I-reset ang mga default",
+    "categoryEmbeddings": "Mga pag-embed",
+    "categoryRerank": "Muling ranggo",
+    "categorySearch": "Maghanap",
+    "categoryImages": "Mga imahe",
+    "categoryVideos": "Mga video",
+    "categoryMusic": "Musika",
+    "categoryChat": "Chat",
+    "categoryResponses": "Mga tugon",
+    "categoryMessages": "Mga mensahe",
+    "categoryCompletions": "Mga pagkumpleto",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Lahat",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Hindi pinagkakatiwalaan ang sertipiko",
     "investigatingNotice": "Ang agent na ito ay kasalukuyang sinisiyasat. Kinukumpirma pa ang mga host at API surface. Magiging available ang setup kapag naidokumento na ang upstream API.",
     "modelMappingsLabel": "Mga mapping ng modelo",
+    "captureOnlyNotice": "Kunin lang: Itinatala AgentBridge ang mga kahilingan ng ahente na ito sa mga host sa itaas sa Traffic Inspector at ipinapasa ang mga ito nang hindi nagbabago. Hindi nalalapat ang mga model mapping.",
     "sourceModel": "Source model (native ng agent)",
     "targetModel": "Target na modelo (OmniRoute)",
     "noMappings": "Walang na-configure na mga model mapping. Patakbuhin ang setup wizard upang awtomatikong ma-detect ang mga modelo.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Pumunta crypto/tls HTTP/1.1 Transport",
         "description": "Iruta ang Antigravity CLI outbound na mga kahilingan sa pamamagitan ng opsyonal na Go HTTP/1.1 sidecar. Dapat na available ang sidecar sa startup. Ginagamit ang karaniwang pagkuha kapag hindi available ang sidecar o ligtas ang isang muling pagsubok. Naka-off bilang default."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag Cache-Warm na Kahilingan",
+        "description": "I-store ang uri ng kahilingan na cache_warm sa log ng tawag para sa isang kahilingan na nililimitahan ang output nito sa 1 token (max_tokens, max_completion_tokens o max_output_tokens) at pinangalanan ang session ng kliyente, ang hugis ng isang prompt-cache na warm replay, para masabi ang mainit na trapiko bukod sa mga pagliko ng user. Isang log tag lang: routing, quota at usage counter ay hindi nagbabago. Naka-off bilang default: pinapanatili ng mga row na iyon ang isang walang laman na uri ng kahilingan, tulad ng dati."
       }
     },
     "envOnlyHint": "Basahin mula sa kapaligiran ng pag-deploy. Hindi ito mababago ng dashboard."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Gaano kadalas ang ulit na hahabol ng listahan ito mula sa server.",
     "autoRefresh": "Awtomatikong pag-refresh",
     "loading": "Nagla-load ng mga pag-uusap...",
+    "noConversations": "Wala pang multi-turn na pag-uusap.",
+    "generating": "Binubuo…",
+    "turnsCount": "{count, plural, one {# turn} other {lumingon #}}",
     "colConversation": "Kausapan",
     "colTurns": "Mga Pagkakataon",
     "colContinuation": "Pagpapatuloy",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Pawarang",
     "btnEnable": "Pahihintay",
     "btnEdit": "I-edit",
-    "btnDelete": "Burahin"
+    "btnDelete": "Burahin",
+    "fieldName": "Pangalan",
+    "fieldNamePlaceholder": "Warehouse ng produksyon",
+    "fieldType": "Uri ng destinasyon",
+    "keepStoredValue": "Iwanang blangko upang mapanatili ang nakaimbak na halaga",
+    "fieldBatchSize": "Laki ng batch",
+    "fieldBatchSizeHint": "Mga hilera sa bawat batch ng cursor",
+    "fieldMaxRows": "Max na mga hilera sa bawat pagtakbo",
+    "fieldMaxRowsHint": "Nagta-cap ng isang solong oras-oras na pagtakbo",
+    "fieldIncludeBodies": "I-export ang mga prompt at tugon",
+    "fieldIncludeBodiesNotice": "Ipinapadala ang mga payload ng kahilingan at tugon na ipinapakita sa pane ng detalye ng Logs, kasama ang mga view ng kliyente at provider ng bawat tawag. Bina-redact ang mga field ng kredensyal. Ang mga key na na-paste sa isang prompt ay hindi. Ang personal na data sa mga senyas at mga tugon ay hindi naka-mask maliban kung naka-on PII masking (PII_RESPONSE_SANITIZATION, naka-off bilang default) noong naka-log ang tawag. Ang mga tawag na ginawa gamit ang walang-log API key store ay walang mga payload, kaya wala silang dala.",
+    "fieldMaxBodyBytes": "Max payload byte bawat field",
+    "fieldMaxBodyBytesHint": "Ang mas mahahabang payload ay pinuputol, hindi ibinabagsak",
+    "fieldEnabled": "Naka-enable na — isama sa oras-oras na pag-export",
+    "saveChanges": "I-save ang mga pagbabago",
+    "createDestination": "Lumikha ng patutunguhan",
+    "editDialogTitle": "I-edit ang destinasyon ng pag-export",
+    "addDialogTitle": "Magdagdag ng destinasyon ng pag-export"
   },
   "cliproxyHealth": {
     "cardTitle": "Mga CLIProxyAPI account",

@@ -369,6 +369,8 @@
     "skipToContent": "Chuyển đến nội dung",
     "maintenanceServerIssues": "Máy chủ đang gặp sự cố. Một số tính năng có thể không khả dụng.",
     "maintenanceServerUnreachable": "Không thể kết nối đến máy chủ. Đang kết nối lại...",
+    "sessionEnded": "Phiên của bạn đã kết thúc. Sao chép mọi thứ bạn chưa lưu, sau đó đăng nhập lại.",
+    "signInAgain": "Đăng nhập lại",
     "accept": "Chấp nhận",
     "accountId": "ID tài khoản",
     "alias": "Bí danh",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Nghiêm ngặt",
     "queryPlaceholder": "Nhập truy vấn tìm kiếm...",
     "providerAuto": "tự động (rẻ nhất)",
+    "comboOption": "Kết hợp: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "tin tức",
     "optionAny": "bất kỳ",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — hạm đội tác nhân lập trình tự lưu trữ; một hồ sơ xác thực trỏ tất cả về OmniRoute",
       "whycodes": "Tác nhân CLI tự trị WhyCodes với base URL tương thích OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & tác tử lập trình vibe-acp — nhà cung cấp tùy chỉnh qua ~/.vibe/config.toml",
-      "zed": "Trình soạn thảo mã Zed — tác nhân tích hợp sẵn qua nhà cung cấp tương thích OpenAI"
+      "zed": "Trình soạn thảo mã Zed — tác nhân tích hợp sẵn qua nhà cung cấp tương thích OpenAI",
+      "atomcode": "tác nhân mã hóa thiết bị đầu cuối AtomCode với nhà cung cấp tương thích OpenAI trong config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro yêu cầu tài khoản Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Cài đặt",
+            "desc": "npm cài đặt -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "cơ sở URL"
+          },
+          "3": {
+            "title": "API"
+          },
+          "4": {
+            "title": "Chọn mẫu"
+          },
+          "5": {
+            "title": "Thêm nhà cung cấp",
+            "desc": "Nối khối bên dưới vào config.toml. Nếu tệp đã có tài khoản đa tuyến, thay vào đó hãy chỉnh sửa mục nhập đó: TOML không cho phép cùng một bảng hai lần."
+          },
+          "6": {
+            "title": "Đặt nó làm mô hình mặc định"
+          }
+        },
+        "notes": {
+          "0": "AtomCode đọc ~/.atomcode/config.toml hoặc $ATOMCODE_HOME/config.toml khi biến đó được đặt. Đối với một mô hình khác, hãy thêm một [model.* ] bảng có cùng tài khoản. AtomCode giả sử cửa sổ ngữ cảnh 128000 mã thông báo; đặt context_window trong bảng mô hình khi bảng của bạn khác."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Tìm kiếm mô hình toàn cầu (Tùy chỉnh kết hợp)",
     "builderGlobalSearchPlaceholder": "Tìm kiếm mô hình trên tất cả các nhà cung cấp (ví dụ: opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Thêm tất cả",
+    "builderGlobalAddSelected": "Thêm đã chọn ({count})",
+    "builderGlobalClearSelection": "Xóa lựa chọn",
+    "builderGlobalHiddenSelections": "{count} được chọn bên ngoài những kết quả này",
+    "builderGlobalSelectModel": "Chọn {model} từ {provider}",
     "builderGlobalShortcuts": "Phím tắt:",
     "builderGlobalNoResults": "Không tìm thấy mô hình cho \"{query}\".",
     "builderGlobalProviderLabel": "Nhà cung cấp:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Gợi ý nhập Grok Web Cookie",
     "herokuBaseUrlHint": "Gợi ý Heroku Base URL",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Giữ mặc định cho đám mây Firecrawl hoặc nhập URL của máy chủ Firecrawl tự lưu trữ của bạn. Tìm kiếm trên web từ chối các địa chỉ cục bộ và riêng tư trừ khi cài đặt máy chủ cho phép chúng.",
     "hideEmail": "Ẩn email",
     "imageProviders": "Nhà cung cấp hình ảnh",
     "videoProviders": "Tạo video",
     "embeddingRerankProviders": "Nhúng & xếp hạng lại",
     "imagesShortLabel": "Nhãn ngắn cho hình ảnh",
     "llmProviders": "Nhà cung cấp LLM",
-    "localProviderApiKeyOptionalHint": "Gợi ý tùy chọn API key của nhà cung cấp cục bộ",
-    "localProviderBaseUrlHint": "Gợi ý URL cơ sở của nhà cung cấp cục bộ",
+    "localServerApiKeyOptionalHint": "Không bắt buộc. Để trống nếu máy chủ {provider} của bạn không yêu cầu khóa API.",
+    "localServerBaseUrlHint": "URL của máy chủ {provider} của bạn. Mặc định: {baseUrl}",
     "localProviders": "Nhà cung cấp cục bộ",
     "maxConcurrentWholeNumberError": "Lỗi số nguyên cho số lượng đồng thời tối đa",
     "m365TierLabel": "Gói Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Ghim nhà cung cấp này vào một tầng định tuyến thay vì để OmniRoute suy ra từ giá mô hình.",
     "museSparkWebCookieHint": "Gợi ý cookie web Muse Spark",
     "museSparkWebCookiePlaceholder": "Trình giữ chỗ cookie web Muse Spark",
+    "nativeJsonSchemaDescription": "Chuyển tiếp reply_format json_schema không thay đổi thay vì hạ cấp nó xuống json_object.",
+    "nativeJsonSchemaLabel": "Hỗ trợ lược đồ JSON gốc",
     "oauth": "OAuth",
     "openCliTools": "Mở công cụ CLI",
     "openSettings": "Mở cài đặt",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Tự động phát hiện các tác vụ nền (tiêu đề, tóm tắt) và định tuyến đến các mô hình rẻ hơn",
     "enableDegradation": "Kích hoạt hạ cấp tác vụ nền",
     "enableDegradationHint": "Khi được kích hoạt, các tác vụ chạy nền như tạo tiêu đề và tóm tắt sẽ tự động được định tuyến đến các mô hình rẻ hơn",
+    "taskRoutingTitle": "Định tuyến nhận biết nhiệm vụ",
+    "taskRoutingDesc": "Định tuyến từng yêu cầu đến mô hình bạn chọn cho loại nhiệm vụ của nó",
+    "taskRoutingEnable": "Kích hoạt định tuyến nhận biết tác vụ",
+    "taskRoutingEnableHint": "Khi bật, mô hình mà khách hàng yêu cầu sẽ được thay thế bằng bộ mô hình cho loại nhiệm vụ của yêu cầu. Tắt theo mặc định.",
+    "taskRoutingAnchorTitle": "Một mô hình cho mỗi cuộc trò chuyện",
+    "taskRoutingAnchorHint": "Quyết định từ lời nhắc đầu tiên của cuộc trò chuyện và giữ nguyên mô hình đó trong mọi lượt để bộ nhớ đệm lời nhắc luôn ấm. Được đề xuất cho các tác nhân mã hóa như Claude Code và Codex.",
+    "taskRoutingModelsTitle": "Mô hình cho mỗi loại nhiệm vụ",
+    "taskRoutingModelsHint": "Để trống một loại nhiệm vụ để giữ lại mô hình mà khách hàng yêu cầu.",
+    "taskRoutingKeepRequested": "Giữ mô hình được yêu cầu",
+    "taskRoutingRestoreDefaults": "Khôi phục mặc định",
+    "taskRoutingTaskCoding": "Mã hóa",
+    "taskRoutingTaskAnalysis": "Phân tích",
+    "taskRoutingTaskSummarization": "Tóm tắt",
+    "taskRoutingTaskBackground": "Tác vụ nền",
+    "taskRoutingTaskVision": "Hình ảnh",
+    "taskRoutingTaskCreative": "Viết sáng tạo",
+    "taskRoutingTaskChat": "Trò chuyện chung",
+    "taskRoutingComplexityTitle": "Gửi lời nhắc phức tạp tới mô hình mạnh hơn",
+    "taskRoutingComplexityHint": "Cho điểm lời nhắc từ 0 đến 100 (lời nhắc đầu tiên khi bật một mô hình cho mỗi cuộc hội thoại). Các yêu cầu của tổng đài viên ở mức hoặc trên ngưỡng sẽ chuyển đến mô hình bên dưới; các yêu cầu không có công cụ, tác vụ nền và hình ảnh không bao giờ thực hiện được.",
+    "taskRoutingComplexityModel": "Mô hình mạnh mẽ hơn",
+    "taskRoutingComplexityThreshold": "Ngưỡng",
+    "taskRoutingComplexityModelRequired": "Chọn một mô hình mạnh hơn để bật tính năng này.",
+    "taskRoutingStats": "yêu cầu {detected} đã được kiểm tra, {routed} được định tuyến",
+    "taskRoutingLoadFailed": "Không thể tải cài đặt Định tuyến nhận biết tác vụ.",
+    "taskRoutingSaveFailed": "Không thể lưu thay đổi. Hãy thử lại.",
     "tasksDetected": "Các tác vụ được phát hiện",
     "degradationMap": "Ánh xạ hạ cấp mô hình",
     "premiumModel": "Mô hình cao cấp",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "Chưa cấu hình bí danh khớp chính xác nào.",
     "wildcardRulesTitle": "Quy tắc ký tự đại diện",
     "noWildcardAliasesConfigured": "Chưa cấu hình bí danh ký tự đại diện nào.",
+    "dbAliasesTitle": "DB",
+    "dbAliasesDesc": "Bí danh được lưu trữ trong không gian tên cơ sở dữ liệu. Họ tham gia định tuyến mặc dù không có hàng cài đặt nào hiển thị chúng ở đây.",
+    "noDbAliasesConfigured": "Không có bí danh DB được lưu trữ.",
+    "dbAliasOrphaned": "mồ côi",
+    "dbAliasOrphanedTitle": "Nhà cung cấp của mục tiêu không còn tồn tại — yêu cầu khớp không thành công với 401.",
     "overview": "Tổng quan",
     "unknownError": "Lỗi không xác định",
     "pricingSourceLiteLLM": "LiteLLM (Cộng đồng)",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Bỏ qua việc đặt lại 5 giờ khi thời lượng hàng tuần còn lại ít hơn phần trăm này.",
     "bankedResetAutoApplyExpiringHoursLabel": "Thời hạn tín dụng hết hạn (giờ)",
     "bankedResetAutoApplyExpiringHoursHint": "Tín dụng hết hạn trong vòng nhiều giờ này có thể được đổi ngay cả khi không có giới hạn.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Thời hạn tín dụng hết hạn (phút)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Số phút bổ sung được thêm vào các giờ trên: với giờ 0 và phút 10, tín dụng sẽ hết hạn sau 10 phút hoặc ít hơn sẽ đủ điều kiện. Đặt số phút về 0 để tiếp tục sử dụng cả giờ.",
     "bankedResetAutoApplyExpiringUsedLabel": "Mức sử dụng tín dụng tối thiểu sắp hết hạn (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Đối với các khoản tín dụng sắp hết hạn, tài khoản phải sử dụng ít nhất tỷ lệ phần trăm này trong khoảng thời gian bận rộn nhất của nó.",
     "bankedResetAutoApplyPoolTitle": "Hồ bơi",
@@ -10580,6 +10650,7 @@
         "usa": "Hoa Kỳ",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (Nam Phi)",
+        "russian": "tiếng Nga",
         "full": "Đầy đủ"
       },
       "builtinTypes": "Loại tích hợp sẵn",
@@ -10606,7 +10677,12 @@
         "za_id": "Số ID Nam Phi",
         "za_phone": "Số điện thoại Nam Phi",
         "za_vat": "Số VAT Nam Phi",
-        "za_tax_ref": "Tài liệu tham khảo thuế Nam Phi"
+        "za_tax_ref": "Tài liệu tham khảo thuế Nam Phi",
+        "phone_ru": "Số điện thoại của Nga",
+        "passport_ru": "Hộ chiếu nội địa Nga",
+        "snils_ru": "Số SNILS của Nga",
+        "inn_ru": "thuế INN của Nga IDs",
+        "vin": "Số nhận dạng xe (VIN)"
       },
       "customPatterns": "Mẫu tùy chỉnh",
       "customPatternsDesc": "Các kết quả khớp được thay bằng [CUSTOM_REDACTED]. Tối đa {max} mẫu. Mẫu có nguy cơ quay lui thảm họa sẽ bị từ chối.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Văn bản mẫu để thử mẫu",
       "test": "Thử",
       "testMatches": "{count} kết quả khớp",
+      "notMaskedInStream": "Trong thư trả lời trực tuyến, một phần của mẫu này sẽ bị loại bỏ trước khi mẫu khớp.",
       "testFailed": "Mẫu bị từ chối: {message}",
       "add": "Thêm mẫu",
       "saved": "Đã lưu",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "Hoặc chuyển tiếp cổng bảng điều khiển qua SSH và tải lại OmniRoute thông qua đường hầm:",
     "googleLoopbackTunnelNote": "Thay {userPlaceholder} bằng tên người dùng SSH của bạn, giữ cửa sổ dòng lệnh mở, rồi mở {localUrl} và kết nối lại từ đó.",
     "googleLoopbackHeadlessAlt": "Để dùng hoàn toàn không giao diện, không có callback cục bộ nào, hãy <a>cấu hình thông tin xác thực Google OAuth của riêng bạn</a> cùng một URL gốc công khai.",
+    "googlePublicCallbackNotice": "Google sẽ chuyển hướng trở lại {redirectUri}, OmniRoute phục vụ. Nếu trình duyệt không tự động quay lại hộp thoại này, hãy sao chép URL gọi lại từ thanh địa chỉ và dán nó vào bên dưới.",
     "remoteAccessInfo": "Truy cập từ xa: Vì bạn đang truy cập OmniRoute từ xa nên sau khi ủy quyền, bạn sẽ thấy một trang lỗi (không tìm thấy localhost). Điều này là bình thường — chỉ cần sao chép toàn bộ URL từ thanh địa chỉ trình duyệt của bạn và dán vào bên dưới.",
     "loopbackMismatchTitle": "Không thể hoàn tất đăng nhập từ địa chỉ này",
     "loopbackMismatchWhatHappened": "Chuyện gì đang xảy ra",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "Từ đầu đến cuối",
     "throughputRate": "{value} token/giây",
     "throughputMeasuredExplanation": "Mã thông báo sau đầu tiên sử dụng thời gian giữa lần đọc đầu ra mang theo của nhà cung cấp đầu tiên và cuối cùng và loại trừ mã thông báo đầu tiên. End-to-end sử dụng tất cả các mã thông báo đầu ra và toàn bộ thời lượng yêu cầu. Phân phối đệm có thể làm tăng tốc độ đo được.",
-    "throughputExplanation": "Cả hai tốc độ đều dùng giá trị lớn hơn giữa số token đầu ra và số token suy luận. Sau token đầu tiên loại trừ TTFT hợp lệ; nếu không, nó dùng toàn bộ thời lượng. Từ đầu đến cuối luôn dùng toàn bộ thời lượng. Một phản hồi được đệm có thể có tốc độ gửi bùng nổ cao mà mô hình không tạo nhanh hơn."
+    "throughputExplanation": "Cả hai tốc độ đều dùng giá trị lớn hơn giữa số token đầu ra và số token suy luận. Sau token đầu tiên loại trừ TTFT hợp lệ; nếu không, nó dùng toàn bộ thời lượng. Từ đầu đến cuối luôn dùng toàn bộ thời lượng. Một phản hồi được đệm có thể có tốc độ gửi bùng nổ cao mà mô hình không tạo nhanh hơn.",
+    "hiddenRows": "{count} ẩn",
+    "hideInternal": "Ẩn nội bộ",
+    "hideInternalTooltip": "Ẩn các yêu cầu nội bộ (đồng bộ hóa mô hình, kiểm tra kết nối, kiểm tra mô hình, kiểm tra kết hợp)",
+    "hideEmbeddings": "Ẩn phần nhúng",
+    "hideEmbeddingsTooltip": "Ẩn yêu cầu nhúng (/v1/embeddings)",
+    "hideCategories": "Thể loại",
+    "hideCategoriesTitle": "Ẩn danh mục yêu cầu",
+    "hideCategoriesShowAll": "Hiển thị tất cả",
+    "hideCategoriesResetDefaults": "Đặt lại mặc định",
+    "categoryEmbeddings": "Nhúng",
+    "categoryRerank": "Xếp hạng lại",
+    "categorySearch": "Tìm kiếm",
+    "categoryImages": "Hình ảnh",
+    "categoryVideos": "Video",
+    "categoryMusic": "Âm nhạc",
+    "categoryChat": "Trò chuyện",
+    "categoryResponses": "Phản hồi",
+    "categoryMessages": "Tin nhắn",
+    "categoryCompletions": "Hoàn thành",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Tất cả",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Chứng chỉ chưa được tin cậy",
     "investigatingNotice": "Agent này đang được xem xét. Các máy chủ và phạm vi API vẫn đang được xác nhận. Việc thiết lập sẽ khả dụng sau khi API thượng nguồn được lập tài liệu.",
     "modelMappingsLabel": "Ánh xạ mô hình",
+    "captureOnlyNotice": "Chỉ thu thập: AgentBridge ghi lại các yêu cầu của tác nhân này tới các máy chủ ở trên trong Traffic Inspector và chuyển tiếp chúng không thay đổi. Ánh xạ mô hình không được áp dụng.",
     "sourceModel": "Mô hình nguồn (agent gốc)",
     "targetModel": "Mô hình mục tiêu (OmniRoute)",
     "noMappings": "Chưa cấu hình ánh xạ mô hình. Hãy chạy trình hướng dẫn thiết lập để tự động phát hiện mô hình.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Phản trọng lực CLI: Go crypto/tls HTTP/1.1 Vận chuyển",
         "description": "Định tuyến các yêu cầu gửi đi của Antirabity CLI thông qua sidecar Go HTTP/1.1 tùy chọn. Sidecar phải có sẵn khi khởi động. Tìm nạp tiêu chuẩn được sử dụng khi sidecar không khả dụng hoặc việc thử lại an toàn. Tắt theo mặc định."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Gắn thẻ các yêu cầu ấm bộ nhớ đệm",
+        "description": "Lưu trữ loại yêu cầu cache_warm trong nhật ký cuộc gọi đối với yêu cầu giới hạn đầu ra ở mức 1 mã thông báo (max_tokens, max_completion_tokens hoặc max_output_tokens) và đặt tên cho phiên máy khách, hình dạng của phát lại ấm trong bộ nhớ đệm nhắc nhở, do đó, lưu lượng truy cập ấm có thể được phân biệt ngoài lượt người dùng. Chỉ một thẻ nhật ký: bộ đếm định tuyến, hạn ngạch và mức sử dụng không thay đổi. Tắt theo mặc định: các hàng đó giữ loại yêu cầu trống, như trước đây."
       }
     },
     "envOnlyHint": "Đọc từ môi trường triển khai. Bảng điều khiển không thể thay đổi nó."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Tần suất danh sách này được tải lại từ máy chủ.",
     "autoRefresh": "Tự động làm mới",
     "loading": "Đang tải các cuộc trò chuyện...",
+    "noConversations": "Chưa có cuộc trò chuyện nhiều lượt nào.",
+    "generating": "Đang tạo…",
+    "turnsCount": "{count, plural, one {quay #} other {# lượt}}",
     "colConversation": "Cuộc hội thoại",
     "colTurns": "Vòng trò chuyện",
     "colContinuation": "Tiếp nối",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Vô hiệu hóa",
     "btnEnable": "Bật",
     "btnEdit": "Chỉnh sửa",
-    "btnDelete": "Xóa"
+    "btnDelete": "Xóa",
+    "fieldName": "Tên",
+    "fieldNamePlaceholder": "Kho sản xuất",
+    "fieldType": "Loại điểm đến",
+    "keepStoredValue": "Để trống để giữ giá trị được lưu trữ",
+    "fieldBatchSize": "Kích thước lô",
+    "fieldBatchSizeHint": "Hàng trên mỗi lô con trỏ",
+    "fieldMaxRows": "Hàng tối đa mỗi lần chạy",
+    "fieldMaxRowsHint": "Giới hạn thời gian chạy một giờ",
+    "fieldIncludeBodies": "Xuất lời nhắc và phản hồi",
+    "fieldIncludeBodiesNotice": "Gửi tải trọng yêu cầu và phản hồi được hiển thị trong ngăn chi tiết Nhật ký, bao gồm chế độ xem của khách hàng và nhà cung cấp của mỗi cuộc gọi. Các trường thông tin xác thực đã được biên tập lại. Các phím được dán vào dấu nhắc thì không. Dữ liệu cá nhân trong lời nhắc và câu trả lời sẽ bị lộ trừ khi tính năng che mặt PII (PII_RESPONSE_SANITIZATION, tắt theo mặc định) được bật khi cuộc gọi được ghi lại. Các cuộc gọi được thực hiện bằng khóa API không có nhật ký sẽ không lưu trữ tải trọng, vì vậy chúng không mang theo.",
+    "fieldMaxBodyBytes": "Số byte tải trọng tối đa trên mỗi trường",
+    "fieldMaxBodyBytesHint": "Tải trọng dài hơn bị cắt bớt, không bị bỏ",
+    "fieldEnabled": "— được kích hoạt bao gồm trong xuất hàng giờ",
+    "saveChanges": "Lưu thay đổi",
+    "createDestination": "Tạo điểm đến",
+    "editDialogTitle": "Chỉnh sửa đích xuất",
+    "addDialogTitle": "Thêm điểm đến xuất khẩu"
   },
   "cliproxyHealth": {
     "cardTitle": "Tài khoản CLIProxyAPI",

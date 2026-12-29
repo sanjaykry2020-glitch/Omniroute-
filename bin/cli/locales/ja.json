@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "制限は正の整数である必要があります。",
     "starHint": "★ OmniRouteは無料です。役に立った場合は、スターを付けると他の人が見つけやすくなります: {url}"
   },
+  "localOnly": {
+    "refused": "オムニルート{command}このマシンでのみ機能しますが、ターゲットは{server}です。何も変わりませんでした。",
+    "useThere": "  そのサーバーに対して、omniroute {alternative}を実行します。",
+    "runOnThatMachine": "  そのサーバーの場合は、そのマシン上で実行します。",
+    "runHere": "  このマシンの場合は、 --base-url {url}を使用します。",
+    "actsHere": "オムニルート{command} 、 {server}ではなく、このマシンで動作します。",
+    "needsValue": "--base-urlと--contextには値が必要です。何も変わりませんでした。"
+  },
   "setup": {
     "title": "OmniRoute セットアップ",
+    "database": "データベース: {path}",
+    "askPassword": "今すぐ管理者パスワードを設定しますか?",
     "passwordPrompt": "管理者パスワード",
+    "confirmPassword": "パスワードを認証する",
+    "passwordMismatch": "パスワードが一致しません。",
+    "passwordTooShort": "パスワードは 8 文字以上である必要があります。",
+    "passwordSkipped": "パスワードの設定はスキップされました。ダッシュボードへのログインは無効のままです。",
+    "askProvider": "最初のプロバイダーを今すぐ追加しますか?",
+    "chooseProvider": "プロバイダーを選択してください:",
+    "provider": "プロバイダー",
+    "providerApiKey": "{name} APIキー",
+    "providerApiKeyRequired": "プロバイダーのAPIキーが必要です。 --api-keyまたはOMNIROUTE_API_KEYを渡します。",
     "providerPrompt": "デフォルトプロバイダー（スキップする場合は空欄）",
     "done": "セットアップが完了しました",
     "passwordSet": "管理者パスワードを設定しました",
@@ -27,8 +46,10 @@
     "testPassed": "プロバイダーテストに合格しました",
     "testFailed": "プロバイダーテストに失敗しました: {error}",
     "loginEnabled": "ログイン: 有効（パスワード更新済み）",
+    "loginUnchanged": "ログイン: 有効",
     "loginDisabled": "ログイン: 無効",
     "providerInfo": "プロバイダー: {info}",
+    "providerSkipped": "プロバイダー: スキップされました",
     "opencode": "OpenCode 用の同梱 @omniroute/opencode-plugin をインストールして設定"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "コスト予算を管理",
+      "unknownKey": "名前またはID \"{scope}\" を持つAPIキーはありません。各バジェットは 1 つのAPIキーに属します。",
+      "ambiguousKey": "いくつかのAPIキーには「{scope}」という名前が付けられています。次のいずれかを使用しますIDs: {ids}",
       "set": {
-        "scope": "予算の適用範囲（デフォルト: global）",
-        "period": "予算期間: daily|weekly|monthly（デフォルト: monthly）"
+        "key": "制限するAPIキーの名前またはID",
+        "period": "予算期間: daily|weekly|monthly（デフォルト: monthly）",
+        "invalidAmount": "無効な金額: {amount}。制限を削除するには、0 より大きい数値、または「使用量予算リセット<key>」を使用します。",
+        "limitEnded": "警告: \"{name}\" の ${limit}の{period}制限は適用されなくなりました。それは1日の制限から来ました。再度設定するには、omniroute use Budget set {limit} --scope {id} --period {period}を実行します。"
+      },
+      "reset": {
+        "confirm": "「{name}」のすべての予算制限を削除しますか?警告しきい値とリセット時間も失われます。"
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "APIキーでログを絞り込み"
     },
     "utilization": {
-      "description": "APIキーの使用率メトリクスを表示",
-      "api_key": "APIキーで絞り込み"
+      "description": "APIキーの使用率メトリクスを表示"
     },
     "history": {
       "description": "リクエスト履歴を表示",
@@ -295,7 +322,6 @@
     "confirmRestore": "現在のデータを {ts} のバックアップで上書きしますか？",
     "createDescription": "OmniRoute データのバックアップを作成",
     "nameOpt": "カスタムバックアップ名",
-    "cloudOpt": "バックアップをクラウドストレージにアップロード",
     "encryptOpt": "AES-256-GCM でバックアップを暗号化",
     "keyFileOpt": "暗号化パスフレーズを含むファイルへのパス",
     "excludeOpt": "パターンに一致するファイルを除外（複数回指定可）",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "暗号化パスフレーズ:",
     "noPassphrase": "暗号化されたバックアップにはパスフレーズが必要です。",
     "restoreDecryptFailed": "バックアップ{name}を復号化できませんでした (間違ったパスフレーズまたは破損したファイル)。何も変わりませんでした。",
-    "cloudFailed": "警告: クラウドへのアップロードに失敗しました。ローカルバックアップは保存されました。",
-    "cloudUploaded": "クラウドバックアップをアップロードしました: {url}",
+    "cloudRefused": "--cloud機能せず、現在拒否されています。何も行われませんでした。これがないと、バックアップはこのマシンに保存されます。",
     "auto": {
       "title": "バックアップスケジュール",
       "enableDescription": "スケジュールされた自動バックアップを有効化",
@@ -357,6 +382,15 @@
     "noProviders": "プロバイダーが設定されていません。次のコマンドで追加してください: omniroute keys add"
   },
   "update": {
+    "description": "OmniRouteアップデートを確認または適用する",
+    "title": "OmniRouteアップデート",
+    "current": "現在のバージョン: {version}",
+    "latest": "最新バージョン: {version}",
+    "currentUnknown": "現在のバージョンを特定できませんでした",
+    "latestUnknown": "最新バージョンを確認できませんでした。 npmは利用可能ですか?",
+    "applyHint": "`omniroute update --apply`を実行して自動的にインストールします。",
+    "confirm": "{latest}へのアップデートを続行しますか?",
+    "backupFailed": "バックアップの作成に失敗しました。更新を中止します。",
     "checking": "アップデートを確認しています...",
     "upToDate": "すでに最新です（{version}）。",
     "available": "アップデートが利用可能です: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "表示するログ行数",
     "typeRequired": "トンネルタイプは必須です。",
     "noLogs": "利用可能なログはありません。",
-    "notAvailable": "トンネル情報を取得できません。",
-    "noTunnels": "アクティブなトンネルはありません。",
+    "approveFirst": "Tailscale には最初にあなたの承認が必要です。 {url}を開いて再試行してください。",
+    "notOpened": "トンネルは開かなかった。",
+    "stillOpen": "トンネルはまだ開いています。",
     "infoTitle": "トンネル情報：{type}",
     "rotated": "トンネルURLを更新しました：{url}",
     "confirmRotate": "トンネル {type} のURLを更新しますか？（新しいURLが生成されます）"
@@ -583,8 +618,7 @@
       "description": "インストール済みのスキルを一覧表示",
       "type": "タイプで絞り込む（sandbox|custom|builtin|hybrid|skillssh）",
       "enabled": "有効なスキルのみ表示",
-      "disabled": "無効なスキルのみ表示",
-      "api_key": "APIキーで絞り込む"
+      "disabled": "無効なスキルのみ表示"
     },
     "get": {
       "description": "IDを指定してスキルの詳細を取得"
@@ -1027,16 +1061,13 @@
       "provider": "プロバイダー名",
       "baseUrl": "ノードのベースURL",
       "name": "ノード名",
-      "weight": "負荷分散の重み",
-      "region": "リージョンタグ",
+      "type": "ノードが話すAPI",
+      "apiType": "ノードが提供するOpenAI API (チャット、応答、埋め込みなど)",
       "authHeader": "カスタム認証ヘッダー（key=value）"
     },
     "update": {
       "baseUrl": "新しいベースURL",
-      "name": "新しい名前",
-      "weight": "新しい重み",
-      "region": "新しいリージョン",
-      "enabled": "有効化または無効化（true|false）"
+      "name": "新しい名前"
     },
     "remove": {
       "yes": "確認をスキップ"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "AI スコアリングを使用してタスクに最適なコンボを提案",
       "task": "タスクの説明",
-      "maxCost": "リクエストあたりの最大コスト（USD）",
-      "maxLatencyMs": "最大レイテンシー（ミリ秒）",
-      "weights": "JSON 形式のスコアリング重み（例: {\"latency\":0.7,\"cost\":0.3}）",
       "top": "表示する上位候補数（デフォルト: 5）",
       "explain": "根拠を stderr に出力",
       "switch": "最上位のコンボを有効化"
@@ -1292,9 +1320,7 @@
     "filter": "レベル（error,warn,info）でフィルタリング — カンマ区切り",
     "lines": "取得する行数",
     "timeout": "接続タイムアウト（ミリ秒）",
-    "baseUrl": "OmniRoute API のベース URL",
     "requestId": "リクエスト ID でフィルタリング",
-    "apiKey": "API キーでフィルタリング",
     "combo": "コンボ名でフィルタリング",
     "status": "HTTP ステータスコードでフィルタリング",
     "durationMin": "リクエストの最短所要時間（ミリ秒）",

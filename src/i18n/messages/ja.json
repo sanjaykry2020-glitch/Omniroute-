@@ -369,6 +369,8 @@
     "skipToContent": "コンテンツにスキップ",
     "maintenanceServerIssues": "サーバーで問題が発生しています。一部の機能が利用できない可能性があります。",
     "maintenanceServerUnreachable": "サーバーに接続できません。再接続しています...",
+    "sessionEnded": "セッションは終了しました。保存していないものをコピーして、再度サインインします。",
+    "signInAgain": "再度サインインしてください",
     "accept": "accept",
     "accountId": "accountId",
     "alias": "alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "厳格",
     "queryPlaceholder": "検索クエリを入力...",
     "providerAuto": "自動（最安）",
+    "comboOption": "コンボ: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "ニュース",
     "optionAny": "指定なし",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — セルフホスト型のコーディングエージェント群。1つの認証プロファイルで全体をOmniRouteに向けます",
       "whycodes": "OpenAI互換ベースURLを備えたWhyCodes自律型CLIエージェント",
       "mistral-vibe": "Mistral Vibe CLI および vibe-acp コーディングエージェント — ~/.vibe/config.toml 経由のカスタムプロバイダー",
-      "zed": "Zed コードエディター — OpenAI 互換プロバイダー経由の内蔵エージェント"
+      "zed": "Zed コードエディター — OpenAI 互換プロバイダー経由の内蔵エージェント",
+      "atomcode": "config.tomlの OpenAI 互換プロバイダーを使用したAtomCode端末コーディング エージェント"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,32 @@
         },
         "notes": {
           "0": "KiroはAmazonアカウントが必要です。"
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "インストール",
+            "desc": "npm インストール-g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "ベースURL"
+          },
+          "3": {
+            "title": "APIキー"
+          },
+          "4": {
+            "title": "モデルの選択"
+          },
+          "5": {
+            "title": "プロバイダーを追加する"
+          },
+          "6": {
+            "title": "デフォルトのモデルにする"
+          }
+        },
+        "notes": {
+          "0": "AtomCode ~/ と読みます。atomcode/config.toml、または変数が設定されている場合は$ATOMCODE_HOME/config.toml 。別のモデルの場合は、[モデルを 1 つ追加します。* ] テーブルを同じアカウントで使用します。 AtomCode 128000 トークンのコンテキスト ウィンドウを想定しています。モデルテーブルが異なる場合は、モデルテーブルに context_window を設定します。"
         }
       },
       "crush": {
@@ -4677,6 +4707,10 @@
     "builderModeGlobal": "グローバルモデル検索（カスタムコンボ）",
     "builderGlobalSearchPlaceholder": "すべてのプロバイダー（例：opus、sonnet、deepseek、kimi、qwen）でモデルを検索...",
     "builderGlobalAddAll": "すべて追加",
+    "builderGlobalAddSelected": "選択したものを追加 ({count})",
+    "builderGlobalClearSelection": "選択をクリア",
+    "builderGlobalHiddenSelections": "{count}これらの結果以外で選択されました",
+    "builderGlobalSelectModel": "{provider}から{model}を選択します",
     "builderGlobalShortcuts": "ショートカット:",
     "builderGlobalNoResults": "\"{query}\" に対するモデルが見つかりませんでした。",
     "builderGlobalProviderLabel": "プロバイダー:",
@@ -7512,14 +7546,15 @@
     "grokWebCookiePlaceholder": "Grok Web Cookie のプレースホルダー",
     "herokuBaseUrlHint": "Heroku ベース URL のヒント",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Firecrawl クラウドのデフォルトをそのまま使用するか、セルフホスト型 Firecrawl サーバーのURL入力します。 Web 検索は、サーバー設定で許可されていない限り、ローカル アドレスとプライベート アドレスを拒否します。",
     "hideEmail": "メールアドレスを非表示",
     "imageProviders": "画像プロバイダー",
     "videoProviders": "ビデオ生成",
     "embeddingRerankProviders": "埋め込みと再ランク付け",
     "imagesShortLabel": "画像の短縮ラベル",
     "llmProviders": "LLM プロバイダー",
-    "localProviderApiKeyOptionalHint": "ローカルプロバイダーの API キー（任意）のヒント",
-    "localProviderBaseUrlHint": "ローカルプロバイダーのベース URL のヒント",
+    "localServerApiKeyOptionalHint": "オプション。 {provider}サーバーがAPIキーを必要としない場合は、空白のままにします。",
+    "localServerBaseUrlHint": "{provider}サーバーのURL 。デフォルト: {baseUrl}",
     "localProviders": "ローカルプロバイダー",
     "maxConcurrentWholeNumberError": "最大同時実行数には整数を指定してください",
     "m365TierLabel": "Copilot ティア",
@@ -7538,6 +7573,8 @@
     "tierOverrideHelpText": "OmniRoute にモデルの価格設定から推測させる代わりに、このプロバイダーをルーティングティアに固定します。",
     "museSparkWebCookieHint": "Muse Spark Web Cookie のヒント",
     "museSparkWebCookiePlaceholder": "Muse Spark Web Cookie のプレースホルダー",
+    "nativeJsonSchemaDescription": "request_format json_schema を json_object にダウングレードするのではなく、変更せずに転送します。",
+    "nativeJsonSchemaLabel": "ネイティブJSONスキーマのサポート",
     "oauth": "OAuth",
     "openCliTools": "CLI ツールを開く",
     "openSettings": "設定を開く",
@@ -8993,6 +9030,31 @@
     "backgroundDegradationDesc": "バックグラウンドタスク（タイトル、要約）を自動検出し、安価なモデルにルーティング",
     "enableDegradation": "バックグラウンド降格を有効化",
     "enableDegradationHint": "有効にすると、タイトル生成や要約などのバックグラウンドタスクが自動的に安価なモデルにルーティングされます",
+    "taskRoutingTitle": "タスク認識ルーティング",
+    "taskRoutingDesc": "各リクエストを、その種類のタスクに合わせて選択したモデルにルーティングします。",
+    "taskRoutingEnable": "タスク認識ルーティングを有効にする",
+    "taskRoutingEnableHint": "オンの間、クライアントが要求したモデルは、リクエストのタスク タイプに設定されたモデルに置き換えられます。デフォルトではオフです。",
+    "taskRoutingAnchorTitle": "会話ごとに 1 つのモデル",
+    "taskRoutingAnchorHint": "会話の最初のプロンプトから決定し、そのモデルを毎ターン維持するため、プロンプト キャッシュは温かいままになります。 Claude Code やCodexなどのコーディング エージェントに推奨されます。",
+    "taskRoutingModelsTitle": "タスクタイプごとのモデル",
+    "taskRoutingModelsHint": "クライアントが要求したモデルを維持するには、タスク タイプを空のままにしておきます。",
+    "taskRoutingKeepRequested": "要求されたモデルを保持します",
+    "taskRoutingRestoreDefaults": "デフォルトに戻す",
+    "taskRoutingTaskCoding": "コーディング",
+    "taskRoutingTaskAnalysis": "分析",
+    "taskRoutingTaskSummarization": "概要",
+    "taskRoutingTaskBackground": "バックグラウンドタスク",
+    "taskRoutingTaskVision": "画像",
+    "taskRoutingTaskCreative": "クリエイティブライティング",
+    "taskRoutingTaskChat": "一般的なチャット",
+    "taskRoutingComplexityTitle": "複雑なプロンプトをより強力なモデルに送信する",
+    "taskRoutingComplexityHint": "プロンプトに 0 ～ 100 のスコアを付けます (会話ごとに 1 つのモデルがオンになっている場合の最初のプロンプト)。しきい値以上のエージェント リクエストは、以下のモデルに送られます。ツールを使用しないリクエスト、バックグラウンド タスク、画像は決して実行されません。",
+    "taskRoutingComplexityModel": "より強力なモデル",
+    "taskRoutingComplexityThreshold": "しきい値",
+    "taskRoutingComplexityModelRequired": "これをオンにするには、より強力なモデルを選択してください。",
+    "taskRoutingStats": "{detected}リクエストがチェックされ、 {routed}がルーティングされました",
+    "taskRoutingLoadFailed": "タスク対応ルーティング設定をロードできません。",
+    "taskRoutingSaveFailed": "変更を保存できませんでした。もう一度やり直してください。",
     "tasksDetected": "検出されたタスク",
     "degradationMap": "モデル降格マップ",
     "premiumModel": "プレミアムモデル",
@@ -9332,6 +9394,11 @@
     "noExactAliasesConfigured": "完全一致のエイリアスが設定されていません。",
     "wildcardRulesTitle": "ワイルドカードルール",
     "noWildcardAliasesConfigured": "ワイルドカードエイリアスが設定されていません。",
+    "dbAliasesTitle": "DBエイリアス",
+    "dbAliasesDesc": "データベース名前空間に保存されるエイリアス。ここでは設定行にそれらが表示されていない場合でも、それらはルーティングに参加します。",
+    "noDbAliasesConfigured": "DBエイリアスは保存されていません。",
+    "dbAliasOrphaned": "孤児",
+    "dbAliasOrphanedTitle": "ターゲットのプロバイダーは存在しません—マッチング要求は 401 で失敗します。",
     "overview": "概要",
     "unknownError": "不明なエラー",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10049,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "週単位の残り時間がこのパーセンテージ未満の場合は、5 時間のリセットをスキップします。",
     "bankedResetAutoApplyExpiringHoursLabel": "有効期限が切れるクレジットウィンドウ (時間)",
     "bankedResetAutoApplyExpiringHoursHint": "この数時間以内に期限切れになるクレジットは、制限の壁がなくても引き換えることができます。",
+    "bankedResetAutoApplyExpiringMinutesLabel": "有効期限が切れるクレジットウィンドウ (分)",
+    "bankedResetAutoApplyExpiringMinutesHint": "上記の時間にさらに分が追加されます。0 時と 10 分では、10 分以内に期限切れになるクレジットが対象となります。時間を丸ごと使い続けるには、分を 0 に戻します。",
     "bankedResetAutoApplyExpiringUsedLabel": "期限切れのクレジットの最低使用量 (%)",
     "bankedResetAutoApplyExpiringUsedHint": "有効期限が切れるクレジットの場合、アカウントは最もビジーなウィンドウの少なくともこの割合を使用している必要があります。",
     "bankedResetAutoApplyPoolTitle": "プール",
@@ -10580,6 +10649,7 @@
         "usa": "米国",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (南アフリカ)",
+        "russian": "ロシア",
         "full": "すべて"
       },
       "builtinTypes": "組み込みタイプ",
@@ -10606,7 +10676,12 @@
         "za_id": "南アフリカの ID 番号",
         "za_phone": "南アフリカの電話番号",
         "za_vat": "南アフリカの VAT 番号",
-        "za_tax_ref": "南アフリカの税務参照番号"
+        "za_tax_ref": "南アフリカの税務参照番号",
+        "phone_ru": "ロシアの電話番号",
+        "passport_ru": "ロシアの国内パスポート",
+        "snils_ru": "ロシア語のSNILS番号",
+        "inn_ru": "ロシアのINN税IDs",
+        "vin": "車両識別番号 (VIN)"
       },
       "customPatterns": "カスタムパターン",
       "customPatternsDesc": "一致した部分は [CUSTOM_REDACTED] に置き換えられます。パターンは最大 {max} 件です。壊滅的なバックトラックの恐れがあるパターンは拒否されます。",
@@ -10617,6 +10692,7 @@
       "sampleText": "パターンをテストするサンプルテキスト",
       "test": "テスト",
       "testMatches": "{count} 件一致",
+      "notMaskedInStream": "ストリーミング応答では、このサンプルの一部はパターンが一致する前に出力されます。",
       "testFailed": "パターンが拒否されました: {message}",
       "add": "パターンを追加",
       "saved": "保存しました",
@@ -13174,6 +13250,7 @@
     "googleLoopbackTunnelLabel": "または、SSH経由でダッシュボードポートを転送し、トンネルを通じてOmniRouteを再読み込みします:",
     "googleLoopbackTunnelNote": "{userPlaceholder} を SSH ユーザー名に置き換え、ターミナルを開いたままにしておき、次に {localUrl} を開いて、そこから再接続してください。",
     "googleLoopbackHeadlessAlt": "完全にヘッドレスでローカルコールバックを一切使用しない場合は、<a>独自のGoogle OAuth資格情報</a>と公開ベースURLを設定してください。",
+    "googlePublicCallbackNotice": "Google 、 OmniRouteが提供する{redirectUri}にリダイレクトして戻ります。ブラウザが自動的にこのダイアログに戻らない場合は、アドレス バーからコールバックURLをコピーし、下に貼り付けます。",
     "remoteAccessInfo": "リモート アクセス: OmniRoute にリモートでアクセスしているため、認証後にエラー ページ (localhost が見つかりません) が表示されます。これは正常です。ブラウザのアドレス バーから完全な URL をコピーして、下に貼り付けるだけです。",
     "loopbackMismatchTitle": "このアドレスからサインインを完了できません",
     "loopbackMismatchWhatHappened": "何が起こっているのですか",
@@ -14010,7 +14087,27 @@
     "throughputEndToEnd": "エンドツーエンド",
     "throughputRate": "{value} トークン/秒",
     "throughputMeasuredExplanation": "Post-first-token では、最初と最後のプロバイダーが出力を読み取るまでの時間を使用し、最初のトークンを除外します。エンドツーエンドでは、すべての出力トークンとリクエスト期間全体が使用されます。バッファリングされた配信では、測定レートが膨らむ可能性があります。",
-    "throughputExplanation": "どちらのレートも、出力トークン数と推論トークン数のうち大きい方を使用します。初回トークン以降は、有効な TTFT を除外します。それ以外の場合は全体の時間を使用します。エンドツーエンドは常に全体の時間を使用します。バッファリングされたレスポンスでは、モデルの生成が速くなくても、高いバースト配信レートになることがあります。"
+    "throughputExplanation": "どちらのレートも、出力トークン数と推論トークン数のうち大きい方を使用します。初回トークン以降は、有効な TTFT を除外します。それ以外の場合は全体の時間を使用します。エンドツーエンドは常に全体の時間を使用します。バッファリングされたレスポンスでは、モデルの生成が速くなくても、高いバースト配信レートになることがあります。",
+    "hiddenRows": "{count}隠し",
+    "hideInternal": "内部を隠す",
+    "hideInternalTooltip": "内部リクエストを非表示にする (モデル同期、接続テスト、モデルテスト、コンボテスト)",
+    "hideEmbeddings": "埋め込みを非表示にする",
+    "hideEmbeddingsTooltip": "埋め込みリクエストを非表示にする (/v1/embeddings)",
+    "hideCategories": "カテゴリー",
+    "hideCategoriesTitle": "リクエストカテゴリを非表示にする",
+    "hideCategoriesShowAll": "すべて表示",
+    "hideCategoriesResetDefaults": "デフォルトにリセットする",
+    "categoryEmbeddings": "埋め込み",
+    "categoryRerank": "リランク",
+    "categorySearch": "検索",
+    "categoryImages": "画像",
+    "categoryVideos": "動画",
+    "categoryMusic": "音楽",
+    "categoryChat": "チャット",
+    "categoryResponses": "応答",
+    "categoryMessages": "メッセージ",
+    "categoryCompletions": "完了",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "すべて",
@@ -14760,6 +14857,7 @@
     "certNotTrusted": "証明書は信頼されていません",
     "investigatingNotice": "このエージェントは調査中です。ホストとAPIサーフェスは現在確認中です。アップストリームAPIがドキュメント化され次第、セットアップが利用可能になります。",
     "modelMappingsLabel": "モデルマッピング",
+    "captureOnlyNotice": "キャプチャのみ: AgentBridge 、このエージェントのリクエストを Traffic Inspector の上記のホストに記録し、変更せずに転送します。モデル マッピングは適用されません。",
     "sourceModel": "ソースモデル（エージェントネイティブ）",
     "targetModel": "ターゲットモデル（OmniRoute）",
     "noMappings": "モデルマッピングが設定されていません。セットアップウィザードを実行してモデルを自動検出してください。",
@@ -16328,6 +16426,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "反重力CLI: ゴーcrypto/tls HTTP/1.1トランスポート",
         "description": "Antigravity CLIアウトバウンド リクエストをオプションの Go HTTP/1.1サイドカー経由でルーティングします。サイドカーは起動時に使用可能である必要があります。標準フェッチは、サイドカーが利用できない場合、または再試行が安全な場合に使用されます。デフォルトではオフです。"
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "タグキャッシュウォームリクエスト",
+        "description": "出力を 1 トークン (max_tokens、max_completion_tokens、または max_output_tokens) に制限し、プロンプト キャッシュ ウォーム リプレイの形式であるクライアント セッションに名前を付けるリクエストのコール ログにリクエスト タイプ cache_warm を保存することで、ウォーム トラフィックをユーザー ターンと区別できるようになります。ログタグのみ: ルーティング、クォータ、および使用状況カウンターは変更されません。デフォルトではオフ: これらの行は、以前と同様に空のリクエスト タイプを保持します。"
       }
     },
     "envOnlyHint": "デプロイメント環境から読み取ります。ダッシュボードでは変更できません。"
@@ -17913,6 +18015,9 @@
     "autoRefreshTitle": "このリストがサーバーから再取得される頻度。",
     "autoRefresh": "自動更新",
     "loading": "会話を読み込み中...",
+    "noConversations": "マルチターン会話はまだありません。",
+    "generating": "生成中…",
+    "turnsCount": "{count, plural, one {#ターン} other {#ターン}}",
     "colConversation": "会話",
     "colTurns": "ターン",
     "colContinuation": "継続",
@@ -17973,7 +18078,24 @@
     "btnDisable": "無効化",
     "btnEnable": "有効化",
     "btnEdit": "編集",
-    "btnDelete": "削除"
+    "btnDelete": "削除",
+    "fieldName": "名前",
+    "fieldNamePlaceholder": "生産倉庫",
+    "fieldType": "宛先タイプ",
+    "keepStoredValue": "保存された値を保持するには空白のままにします",
+    "fieldBatchSize": "バッチサイズ",
+    "fieldBatchSizeHint": "カーソルバッチあたりの行数",
+    "fieldMaxRows": "実行ごとの最大行数",
+    "fieldMaxRowsHint": "1 時間ごとの実行に上限を設ける",
+    "fieldIncludeBodies": "プロンプトと応答をエクスポートする",
+    "fieldIncludeBodiesNotice": "各呼び出しのクライアント ビューとプロバイダー ビューを含む、ログ詳細ペインに表示されるリクエストとレスポンスのペイロードを送信します。資格情報フィールドは編集されます。プロンプトに貼り付けられたキーはそうではありません。通話が記録されたときにPIIマスキング (PII_RESPONSE_SANITIZATION、デフォルトではオフ) がオンになっていない限り、プロンプトと応答の個人データはマスクされずに出荷されます。ログなしAPIキーを使用して行われた呼び出しではペイロードが保存されないため、何も伝送されません。",
+    "fieldMaxBodyBytes": "フィールドごとの最大ペイロードバイト数",
+    "fieldMaxBodyBytesHint": "長いペイロードはドロップされずに切り詰められます",
+    "fieldEnabled": "時間単位のエクスポートに—を含めることを有効にしました",
+    "saveChanges": "変更を保存する",
+    "createDestination": "宛先の作成",
+    "editDialogTitle": "エクスポート先の編集",
+    "addDialogTitle": "エクスポート先を追加"
   },
   "cliproxyHealth": {
     "cardTitle": "CLIProxyAPI アカウント",

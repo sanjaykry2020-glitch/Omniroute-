@@ -369,6 +369,8 @@
     "skipToContent": "דלג לתוכן",
     "maintenanceServerIssues": "השרת נתקל בבעיות. ייתכן שחלק מהתכונות לא יהיו זמינות.",
     "maintenanceServerUnreachable": "לא ניתן להתחבר לשרת. מתחבר מחדש...",
+    "sessionEnded": "הפגישה שלך הסתיימה. העתק כל דבר שלא שמרת ואז היכנס שוב.",
+    "signInAgain": "היכנס שוב",
     "accept": "קבל",
     "accountId": "מזהה חשבון",
     "alias": "כינוי",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "מחמיר",
     "queryPlaceholder": "הזינו שאילתת חיפוש...",
     "providerAuto": "אוטומטי (הזול ביותר)",
+    "comboOption": "שילוב: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "חדשות",
     "optionAny": "כלשהו",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — צי מתארח עצמאית של סוכני קוד; פרופיל אימות אחד מכוון את כולם ל-OmniRoute",
       "whycodes": "סוכן CLI אוטונומי WhyCodes עם כתובת URL בסיסית תואמת OpenAI",
       "mistral-vibe": "Mistral Vibe CLI & vibe-acp סוכן קידוד — ספק מותאם אישית דרך ~/.vibe/config.toml",
-      "zed": "עורך הקוד Zed — סוכן מובנה דרך ספק תואם OpenAI"
+      "zed": "עורך הקוד Zed — סוכן מובנה דרך ספק תואם OpenAI",
+      "atomcode": "סוכן קידוד מסוף AtomCode עם ספק תואם OpenAI ב- config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro דורש חשבון אמזון."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "לְהַתְקִין",
+            "desc": "npm להתקין -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "בסיס URL"
+          },
+          "3": {
+            "title": "מפתח API"
+          },
+          "4": {
+            "title": "בחר דגם"
+          },
+          "5": {
+            "title": "הוסף את הספק",
+            "desc": "הוסף את הבלוק למטה ל- config.toml. אם לקובץ כבר יש חשבון omniroute, ערוך את הערך הזה במקום זאת: TOML לא מאפשר את אותה טבלה פעמיים."
+          },
+          "6": {
+            "title": "הפוך אותו לדגם ברירת המחדל"
+          }
+        },
+        "notes": {
+          "0": "AtomCode קורא ~/.atomcode/config.toml, או $ATOMCODE_HOME/config.toml כאשר המשתנה הזה מוגדר. לדגם אחר, הוסף עוד אחד [מודלים.* ] טבלה עם אותו חשבון. AtomCode מניח חלון הקשר של 128000 אסימון; הגדר context_window בטבלת המודלים כאשר שלך שונה."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "חיפוש מודל גלובלי (שילוב מותאם אישית)",
     "builderGlobalSearchPlaceholder": "חפש מודלים בכל הספקים (למשל opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "הוסף הכל",
+    "builderGlobalAddSelected": "הוסף נבחרים ({count})",
+    "builderGlobalClearSelection": "נקה בחירה",
+    "builderGlobalHiddenSelections": "{count} נבחר מחוץ לתוצאות אלו",
+    "builderGlobalSelectModel": "בחר {model} מתוך {provider}",
     "builderGlobalShortcuts": "קיצורים:",
     "builderGlobalNoResults": "לא נמצא מודל עבור \"{query}\".",
     "builderGlobalProviderLabel": "ספק:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "מציין מיקום לקובץ Cookie של Grok Web",
     "herokuBaseUrlHint": "הנחיה לכתובת ה-URL הבסיסית של Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "שמור על ברירת המחדל עבור ענן Firecrawl, או הזן את ה- URL של שרת Firecrawl המתארח בעצמך. חיפוש באינטרנט מסרב לכתובות מקומיות ופרטיות אלא אם הגדרות השרת מאפשרות זאת.",
     "hideEmail": "הסתרת כתובת האימייל",
     "imageProviders": "ספקי תמונות",
     "videoProviders": "יצירת וידאו",
     "embeddingRerankProviders": "הטמעות ודירוג מחדש",
     "imagesShortLabel": "תווית קצרה לתמונות",
     "llmProviders": "ספקי LLM",
-    "localProviderApiKeyOptionalHint": "הנחיה למפתח API אופציונלי של ספק מקומי",
-    "localProviderBaseUrlHint": "הנחיה לכתובת ה-URL הבסיסית של ספק מקומי",
+    "localServerApiKeyOptionalHint": "אופציונלי. השאר ריק אם שרת {provider} שלך אינו דורש מפתח API.",
+    "localServerBaseUrlHint": "URL של שרת {provider} שלך. ברירת מחדל: {baseUrl}",
     "localProviders": "ספקים מקומיים",
     "maxConcurrentWholeNumberError": "שגיאה: המספר המרבי של בקשות מקבילות חייב להיות מספר שלם",
     "m365TierLabel": "דרגת Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "הצמד ספק זה לדרגת ניתוב במקום לתת ל-OmniRoute להסיק זאת מתמחור המודל.",
     "museSparkWebCookieHint": "הנחיה לקובץ Cookie של Muse Spark Web",
     "museSparkWebCookiePlaceholder": "מציין מיקום לקובץ Cookie של Muse Spark Web",
+    "nativeJsonSchemaDescription": "Forward response_format json_schema ללא שינוי במקום לשדרג אותה לאחור ל-json_object.",
+    "nativeJsonSchemaLabel": "תמיכה בסכימת JSON מקורית",
     "oauth": "OAuth",
     "openCliTools": "פתיחת כלי CLI",
     "openSettings": "פתיחת ההגדרות",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "זיהוי אוטומטי של משימות רקע (כותרות, סיכומים) והפניה למודלים זולים יותר",
     "enableDegradation": "הפעל הפחתת משימות רקע",
     "enableDegradationHint": "כאשר מופעל, משימות רקע כמו יצירת כותרות וסיכומים מופנות אוטומטית למודלים זולים יותר",
+    "taskRoutingTitle": "ניתוב מודע למשימה",
+    "taskRoutingDesc": "נתב כל בקשה לדגם שאתה בוחר לסוג המשימה שלו",
+    "taskRoutingEnable": "אפשר ניתוב מודע למשימות",
+    "taskRoutingEnableHint": "כאשר הוא פועל, הדגם שלקוח מבקש מוחלף בדגם שהוגדר עבור סוג המשימה של הבקשה. כבוי כברירת מחדל.",
+    "taskRoutingAnchorTitle": "דגם אחד לכל שיחה",
+    "taskRoutingAnchorHint": "החלט מההנחיה הראשונה של השיחה ושמור על הדגם הזה בכל סיבוב, כך שמטמון ההנחיות יישאר חם. מומלץ עבור סוכני קידוד כגון Claude Code ו- Codex.",
+    "taskRoutingModelsTitle": "דגם לכל סוג משימה",
+    "taskRoutingModelsHint": "השאר סוג משימה ריק כדי לשמור על הדגם שהלקוח ביקש.",
+    "taskRoutingKeepRequested": "שמור את הדגם המבוקש",
+    "taskRoutingRestoreDefaults": "שחזר ברירת מחדל",
+    "taskRoutingTaskCoding": "סִמוּל",
+    "taskRoutingTaskAnalysis": "אָנָלִיזָה",
+    "taskRoutingTaskSummarization": "סיכומים",
+    "taskRoutingTaskBackground": "משימות רקע",
+    "taskRoutingTaskVision": "תמונות",
+    "taskRoutingTaskCreative": "כתיבה יצירתית",
+    "taskRoutingTaskChat": "צ'אט כללי",
+    "taskRoutingComplexityTitle": "שלח הנחיות מורכבות למודל חזק יותר",
+    "taskRoutingComplexityHint": "מדרג את ההנחיה מ-0 עד 100 (ההנחיה הראשונה כאשר מודל אחד לשיחה פועל). בקשות סוכן שנמצאות בסף או מעליו עוברות לדגם שלהלן; בקשות ללא כלים, משימות רקע ותמונות אף פעם לא עושות.",
+    "taskRoutingComplexityModel": "דגם חזק יותר",
+    "taskRoutingComplexityThreshold": "סַף",
+    "taskRoutingComplexityModelRequired": "בחר דגם חזק יותר כדי להפעיל את זה.",
+    "taskRoutingStats": "בקשות {detected} נבדקו, {routed} נותבו",
+    "taskRoutingLoadFailed": "לא ניתן לטעון את הגדרות הניתוב של Task-Aware.",
+    "taskRoutingSaveFailed": "לא ניתן היה לשמור את השינוי. נסה שוב.",
     "tasksDetected": "משימות שזוהו",
     "degradationMap": "מפת הפחתת מודלים",
     "premiumModel": "מודל פרימיום",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "לא הוגדרו כינויים בהתאמה מדויקת.",
     "wildcardRulesTitle": "כללי תווים כלליים",
     "noWildcardAliasesConfigured": "לא הוגדרו כינויים עם תווים כלליים.",
+    "dbAliasesTitle": "DB כינויים",
+    "dbAliasesDesc": "כינויים המאוחסנים במרחב השמות של מסד הנתונים. הם משתתפים בניתוב למרות שאף שורת הגדרות לא מציגה אותם כאן.",
+    "noDbAliasesConfigured": "לא מאוחסנים כינויים DB.",
+    "dbAliasOrphaned": "מְיוּתָם",
+    "dbAliasOrphanedTitle": "ספק היעד כבר לא קיים בקשות התאמת — נכשלות עם 401.",
     "overview": "סקירה כללית",
     "unknownError": "שגיאה לא ידועה",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "דלג על איפוס של 5 שעות כאשר בחלון השבועי נותר פחות מאחוז זה.",
     "bankedResetAutoApplyExpiringHoursLabel": "חלון אשראי שפג תוקפו (שעות)",
     "bankedResetAutoApplyExpiringHoursHint": "ניתן לממש זיכוי שיפוג תוך שעות רבות אלו גם ללא חומת מגבלה.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "חלון אשראי שפג תוקפו (דקות)",
+    "bankedResetAutoApplyExpiringMinutesHint": "דקות נוספות שנוספו לשעות לעיל: עם שעות 0 ודקות 10, זיכוי שיפוג בעוד 10 דקות או פחות מזכה. הגדר את הדקות חזרה ל-0 כדי להמשיך להשתמש בשעות שלמות.",
     "bankedResetAutoApplyExpiringUsedLabel": "שימוש מינימלי באשראי פג (%)",
     "bankedResetAutoApplyExpiringUsedHint": "עבור זיכויים שפג תוקפם, החשבון חייב להשתמש לפחות באחוז זה מהחלון העמוס ביותר שלו.",
     "bankedResetAutoApplyPoolTitle": "פּוּל",
@@ -10580,6 +10650,7 @@
         "usa": "ארה״ב",
         "gdpr": "GDPR (EU)",
         "popia": "POPIA (דרום אפריקה)",
+        "russian": "רוּסִי",
         "full": "מלא"
       },
       "builtinTypes": "סוגים מובנים",
@@ -10606,7 +10677,12 @@
         "za_id": "מספרי ID דרום אפריקאים",
         "za_phone": "מספרי טלפון בדרום אפריקה",
         "za_vat": "מספרי VAT דרום אפריקאים",
-        "za_tax_ref": "אסמכתאות מס בדרום אפריקה"
+        "za_tax_ref": "אסמכתאות מס בדרום אפריקה",
+        "phone_ru": "מספרי טלפון רוסיים",
+        "passport_ru": "דרכונים פנימיים רוסיים",
+        "snils_ru": "מספרי SNILS רוסיים",
+        "inn_ru": "INN הרוסי IDs",
+        "vin": "מספרי זיהוי רכב (VIN)"
       },
       "customPatterns": "תבניות מותאמות אישית",
       "customPatternsDesc": "התאמות מוחלפות ב-[CUSTOM_REDACTED]. עד {max} תבניות. תבניות בסיכון לחזרה לאחור קטסטרופלית נדחות.",
@@ -10617,6 +10693,7 @@
       "sampleText": "טקסט לדוגמה לבדיקת התבנית",
       "test": "בדיקה",
       "testMatches": "התאמות: {count}",
+      "notMaskedInStream": "בתשובה זורמת, חלק מהמדגם הזה ייצא לפני התאמת הדפוס.",
       "testFailed": "התבנית נדחתה: {message}",
       "add": "הוספת תבנית",
       "saved": "נשמר",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "או להעביר את פורט הלוח בקרה דרך SSH ולרענן את OmniRoute דרך המנהרה:",
     "googleLoopbackTunnelNote": "החלף את {userPlaceholder} בשם המשתמש שלך ב-SSH, שמור את הטרמינל פתוח, ואז פתח את {localUrl} והתחבר שוב משם.",
     "googleLoopbackHeadlessAlt": "לשימוש מלא ללא ממשק משתמש עם שום קריאה חוזרת מקומית, <a>הגדר את אישורי ה-OAuth של Google שלך</a> בנוסף ל-URL בסיס ציבורי.",
+    "googlePublicCallbackNotice": "Google יפנה בחזרה ל- {redirectUri}, אשר OmniRoute משרת. אם הדפדפן לא חוזר לדיאלוג זה באופן אוטומטי, העתק את ה-callback URL מסרגל הכתובות והדבק אותו למטה.",
     "remoteAccessInfo": "גישה מרחוק: מכיוון שאתה ניגש ל-OmniRoute מרחוק, לאחר האישור תראה דף שגיאה (המארח המקומי לא נמצא). זה נורמלי - פשוט העתק את כתובת האתר המלאה מסרגל הכתובות של הדפדפן שלך והדבק אותה למטה.",
     "loopbackMismatchTitle": "ההתחברות לא יכולה להסתיים מכתובת זו",
     "loopbackMismatchWhatHappened": "מה קורה",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "מקצה לקצה",
     "throughputRate": "{value} טוקנים/שנייה",
     "throughputMeasuredExplanation": "Post-first-token משתמש בזמן בין קריאת הספק הראשון והאחרון הנושא פלט ואינו כולל את האסימון הראשון. מקצה לקצה משתמש בכל אסימוני הפלט ובמשך הבקשה המלא. אספקה במאגר יכולה לנפח את הקצב הנמדד.",
-    "throughputExplanation": "שני הקצבים משתמשים במספר הגדול מבין ספירות טוקני הפלט והחשיבה. הקצב שלאחר הטוקן הראשון אינו כולל TTFT תקף; אחרת הוא משתמש במשך המלא. קצב מקצה לקצה משתמש תמיד במשך המלא. לתגובה עם חוצץ יכולה להיות מהירות אספקה גבוהה בפרץ בלי יצירת מודל מהירה יותר."
+    "throughputExplanation": "שני הקצבים משתמשים במספר הגדול מבין ספירות טוקני הפלט והחשיבה. הקצב שלאחר הטוקן הראשון אינו כולל TTFT תקף; אחרת הוא משתמש במשך המלא. קצב מקצה לקצה משתמש תמיד במשך המלא. לתגובה עם חוצץ יכולה להיות מהירות אספקה גבוהה בפרץ בלי יצירת מודל מהירה יותר.",
+    "hiddenRows": "{count} מוסתר",
+    "hideInternal": "הסתר פנימי",
+    "hideInternalTooltip": "הסתר בקשות פנימיות (סנכרון דגם, בדיקת חיבור, בדיקת מודל, בדיקה משולבת)",
+    "hideEmbeddings": "הסתר הטבעות",
+    "hideEmbeddingsTooltip": "הסתר בקשות הטמעה (/v1/embeddings)",
+    "hideCategories": "קטגוריות",
+    "hideCategoriesTitle": "הסתר קטגוריות של בקשות",
+    "hideCategoriesShowAll": "הצג הכל",
+    "hideCategoriesResetDefaults": "אפס את ברירת המחדל",
+    "categoryEmbeddings": "הטבעות",
+    "categoryRerank": "דרג מחדש",
+    "categorySearch": "לְחַפֵּשׂ",
+    "categoryImages": "תמונות",
+    "categoryVideos": "סרטונים",
+    "categoryMusic": "מוּסִיקָה",
+    "categoryChat": "לְשׂוֹחֵחַ",
+    "categoryResponses": "תגובות",
+    "categoryMessages": "הודעות",
+    "categoryCompletions": "השלמות",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "הכול",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "התעודה אינה מהימנה",
     "investigatingNotice": "סוכן זה נמצא בבדיקה. המארחים וממשק ה-API עדיין בתהליך אימות. ההגדרה תהיה זמינה לאחר ש-API המקור יתועד.",
     "modelMappingsLabel": "מיפויי מודלים",
+    "captureOnlyNotice": "לכידה בלבד: AgentBridge מתעד את הבקשות של סוכן זה למארחים למעלה ב-Traffic Inspector ומעביר אותם ללא שינוי. מיפוי מודלים לא חלים.",
     "sourceModel": "מודל מקור (מקורי של הסוכן)",
     "targetModel": "מודל יעד (OmniRoute)",
     "noMappings": "לא הוגדרו מיפויי מודלים. הפעל את אשף ההגדרות כדי לזהות מודלים באופן אוטומטי.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravity CLI: Go crypto/tls HTTP/1.1 Transport",
         "description": "נתב בקשות יוצאות של Antigravity CLI דרך הצד האופציונלי של Go HTTP/1.1. רכב הצד חייב להיות זמין בעת ההפעלה. אחזור סטנדרטי משמש כאשר הקרון הצדדי אינו זמין או ניסיון חוזר בטוח. כבוי כברירת מחדל."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Tag Cache-Warm Requests",
+        "description": "אחסן את סוג הבקשה cache_warm ביומן השיחות עבור בקשה שמגבילה את הפלט שלה ב-1 אסימון (max_tokens, max_completion_tokens או max_output_tokens) ונותנת שם להפעלת לקוח, בצורת שידור חוזר של הפקודה-מטמון, כך שניתן להבחין בין תעבורה חמה לתור המשתמש. תג יומן בלבד: מוני ניתוב, מכסה ושימוש ללא שינוי. כבוי כברירת מחדל: שורות אלה שומרות על סוג בקשה ריק, כמו קודם."
       }
     },
     "envOnlyHint": "קרא מסביבת הפריסה. לוח המחוונים לא יכול לשנות את זה."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "באיזו תדירות רשימה זו מתעדכנת מחדש מהשרת.",
     "autoRefresh": "רענון אוטומטי",
     "loading": "טוען שיחות...",
+    "noConversations": "עדיין אין שיחות מרובי פניות.",
+    "generating": "יוצר...",
+    "turnsCount": "{count, plural, one {# זקה} other {# מסתובב}}",
     "colConversation": "שיחה",
     "colTurns": "סיבובים",
     "colContinuation": "המשך",
@@ -17973,7 +18079,24 @@
     "btnDisable": "כיבוי",
     "btnEnable": "הפעלה",
     "btnEdit": "עריכה",
-    "btnDelete": "מחיקה"
+    "btnDelete": "מחיקה",
+    "fieldName": "שֵׁם",
+    "fieldNamePlaceholder": "מחסן ייצור",
+    "fieldType": "סוג יעד",
+    "keepStoredValue": "השאר ריק כדי לשמור את הערך המאוחסן",
+    "fieldBatchSize": "גודל אצווה",
+    "fieldBatchSizeHint": "שורות לכל אצווה סמן",
+    "fieldMaxRows": "מקסימום שורות לריצה",
+    "fieldMaxRowsHint": "מכסה ריצה אחת לשעה",
+    "fieldIncludeBodies": "ייצוא הנחיות ותגובות",
+    "fieldIncludeBodiesNotice": "שולח את עומסי הבקשות והתגובה המוצגים בחלונית הפרטים היומנים, כולל תצוגות הלקוח והספק של כל שיחה. שדות אישורים נמחקים. מפתחות שהודבקו בהנחיה לא. נתונים אישיים בהודעות ובתשובות נשלחים ללא מסיכה אלא אם מיסוך PII (PII_RESPONSE_SANITIZATION, כבוי כברירת מחדל) היה מופעל כאשר השיחה נרשמה. שיחות שבוצעו עם מפתח API ללא יומן לאחסן ללא מטענים, אז הם לא נושאים אף אחד.",
+    "fieldMaxBodyBytes": "מקסימום בתים של מטען לכל שדה",
+    "fieldMaxBodyBytesHint": "מטענים ארוכים יותר נחתכים, לא נשמטים",
+    "fieldEnabled": "מופעלת — include בייצוא השעתי",
+    "saveChanges": "שמור שינויים",
+    "createDestination": "צור יעד",
+    "editDialogTitle": "ערוך יעד ייצוא",
+    "addDialogTitle": "הוסף יעד ייצוא"
   },
   "cliproxyHealth": {
     "cardTitle": "חשבונות CLIProxyAPI",

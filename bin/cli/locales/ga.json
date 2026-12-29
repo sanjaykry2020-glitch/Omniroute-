@@ -16,9 +16,28 @@
     "positiveIntegerRequired": "Ní mór teorainn a bheith ina slánuimhir dhearfach.",
     "starHint": "Tá ★ OmniRoute saor in aisce. Má chabhraigh sé, cuidíonn réalta le daoine eile é a fháil: {url}"
   },
+  "localOnly": {
+    "refused": "Oibríonn omniroute {command} ar an meaisín seo amháin, ach is é an sprioc ná {server}. Níor athraíodh aon rud.",
+    "useThere": "  Don fhreastalaí sin, rith: omniroute {alternative}",
+    "runOnThatMachine": "  Don fhreastalaí sin, rith ar an meaisín sin é.",
+    "runHere": "  Maidir leis an meaisín seo, bain úsáid as: --base-url {url}",
+    "actsHere": "Feidhmíonn omniroute {command} ar an meaisín seo, ní ar {server}.",
+    "needsValue": "Tá luach ag teastáil ó --base-url agus --context. Níor athraíodh aon rud."
+  },
   "setup": {
     "title": "Socrú OmniRoute",
+    "database": "Bunachar Sonraí: {path}",
+    "askPassword": "Socraigh pasfhocal riaracháin anois?",
     "passwordPrompt": "Pasfhocal riaracháin",
+    "confirmPassword": "Deimhnigh pasfhocal",
+    "passwordMismatch": "Ní hionann pasfhocail.",
+    "passwordTooShort": "Ní mór go mbeadh 8 gcarachtar ar a laghad ag pasfhocal.",
+    "passwordSkipped": "Léimeadh socrú pasfhocail. Tá logáil isteach an phainéil díchumasaithe fós.",
+    "askProvider": "Cuir do chéad soláthraí leis anois?",
+    "chooseProvider": "Roghnaigh soláthraí:",
+    "provider": "Soláthraí",
+    "providerApiKey": "{name} API eochair",
+    "providerApiKeyRequired": "Tá eochair API soláthraí ag teastáil. Pas --api-key nó OMNIROUTE_API_KEY.",
     "providerPrompt": "Soláthraí réamhshocraithe (fág bán le scipeáil)",
     "done": "Socrú críochnaithe",
     "passwordSet": "Tá pasfhocal riaracháin socraithe",
@@ -27,8 +46,10 @@
     "testPassed": "Tá an tástáil soláthraí rathúil",
     "testFailed": "Theip ar thástáil soláthraí: {error}",
     "loginEnabled": "Logáil istigh: cumasaithe (pasfhocal nuashonraithe)",
+    "loginUnchanged": "Logáil isteach: cumasaithe",
     "loginDisabled": "Logáil istigh: díchumasaithe",
     "providerInfo": "Soláthraí: {info}",
+    "providerSkipped": "Soláthraí: skip",
     "opencode": "Suiteáil agus coinníollach an @omniroute/opencode-plugin comhtháite le haghaidh OpenCode"
   },
   "doctor": {
@@ -176,9 +197,16 @@
     },
     "budget": {
       "description": "Bainistigh buiséid costais",
+      "unknownKey": "Níl an t-ainm nó ID \"{scope}\" ar eochair API. Baineann gach buiséad le eochair API amháin.",
+      "ambiguousKey": "Tugtar \"{scope}\" ar roinnt eochracha API. Bain úsáid as ceann amháin díobh seo IDs: {ids}",
       "set": {
-        "scope": "Scóp an bhuiséid (réamhshocrú: domhanda)",
-        "period": "Tréimhse buiséid: laethúil|seachtúil|míosúil (réamhshocrú: míosúil)"
+        "key": "Ainm nó ID na heochrach API chun teorainn a chur leis",
+        "period": "Tréimhse buiséid: laethúil|seachtúil|míosúil (réamhshocrú: míosúil)",
+        "invalidAmount": "Méid neamhbhailí: {amount}. Bain úsáid as uimhir os cionn 0, nó \" athshocrú buiséid úsáide <key>\" chun na teorainneacha a bhaint.",
+        "limitEnded": "Rabhadh: níl feidhm ag an teorainn {period} de ${limit} ar \"{name}\" a thuilleadh. Tháinig sé ón teorainn laethúil. Chun é a shocrú arís, rith: buiséad úsáide omniroute socraithe {limit} --scope {id} --period {period}"
+      },
+      "reset": {
+        "confirm": "Bain gach teorainn buiséid de \"{name}\"? Cailltear an tairseach rabhaidh agus an t-am athshocraithe freisin."
       }
     },
     "quota": {
@@ -209,8 +237,7 @@
       "api_key": "Scag logaí de réir API eochair"
     },
     "utilization": {
-      "description": "Taispeáin príomhtháscairí úsáide eochracha API",
-      "api_key": "Scag de réir API key"
+      "description": "Taispeáin príomhtháscairí úsáide eochracha API"
     },
     "history": {
       "description": "Taispeáin Stair Iarratais",
@@ -295,7 +322,6 @@
     "confirmRestore": "Forscríobh sonraí reatha le cúltaca ó {ts}?",
     "createDescription": "Cruthaigh cúltaca de shonraí OmniRoute",
     "nameOpt": "Ainm saincheaptha cúltaca",
-    "cloudOpt": "Uaslódáil cúltaca go stóráil scamall",
     "encryptOpt": "Criptigh cúltaca le AES-256-GCM",
     "keyFileOpt": "Cosán go comhaid ina bhfuil pasfhocal criptithe",
     "excludeOpt": "Cuir as comhaid a mheaitseáil le patrún (in-atráite)",
@@ -303,8 +329,7 @@
     "passphrasePrompt": "Pasfhocal criptithe:",
     "noPassphrase": "Tá pasfhocal ag teastáil le haghaidh cúltaca criptithe.",
     "restoreDecryptFailed": "Níorbh fhéidir cúltaca {name} a dhíchriptiú (pasfhrása mícheart nó comhad damáiste); níor athraíodh aon rud.",
-    "cloudFailed": "Rabhadh: theip ar uaslódáil scamall. Cúltaca áitiúil shábháilte.",
-    "cloudUploaded": "Cúltaca scamall uaslódáilte: {url}",
+    "cloudRefused": "Ní oibríonn --cloud agus diúltaítear anois é. Ní dhearnadh tada. Gan é, coimeádtar an cúltaca ar an meaisín seo.",
     "auto": {
       "title": "Sceideal Cúltaca",
       "enableDescription": "Cumasaigh cúltacaí uathoibríocha sceidealaithe",
@@ -357,6 +382,15 @@
     "noProviders": "Níl aon soláthraí cumraithe. Cuir ceann le: omniroute keys add"
   },
   "update": {
+    "description": "Seiceáil le haghaidh nuashonruithe OmniRoute nó cuir i bhfeidhm iad",
+    "title": "OmniRoute Nuashonrú",
+    "current": "Leagan reatha: {version}",
+    "latest": "Leagan is déanaí: {version}",
+    "currentUnknown": "Níorbh fhéidir an leagan reatha a chinneadh",
+    "latestUnknown": "Níorbh fhéidir an leagan is déanaí a sheiceáil. An bhfuil npm ar fáil?",
+    "applyHint": "Rith `omniroute update --apply` a shuiteáil go huathoibríoch.",
+    "confirm": "Ar aghaidh leis an nuashonrú ar {latest}?",
+    "backupFailed": "Theip ar chruthú cúltaca. Ag cur deireadh leis an nuashonrú.",
     "checking": "Ag seiceáil le haghaidh nuashonruithe...",
     "upToDate": "Tá sé seo cothrom le dáta cheana féin ({version}).",
     "available": "Nuashonrú ar fáil: {current} → {latest}",
@@ -520,8 +554,9 @@
     "tailOpt": "Líon na línte loga le taispeáint",
     "typeRequired": "Tá cineál túinéil de dhíth.",
     "noLogs": "Níl logchomhaid ar fáil.",
-    "notAvailable": "Eolas túinéil gan infheictheacht.",
-    "noTunnels": "Níl túinéil ghníomhacha ann.",
+    "approveFirst": "Teastaíonn do cheadú ó Tailscale ar dtús. Oscail {url} agus bain triail eile as.",
+    "notOpened": "Níor oscail an tollán.",
+    "stillOpen": "Tá an tollán fós oscailte.",
     "infoTitle": "Eolas túinéil: {type}",
     "rotated": "URL túinéil athraithe: {url}",
     "confirmRotate": "Rothlaigh túinéal {type}? (ginefar URL nua)"
@@ -583,8 +618,7 @@
       "description": "Liostaigh scileanna suiteáilte",
       "type": "Scag de réir cineáil (sandbox|custom|builtin|hybrid|skillssh)",
       "enabled": "Taispeáin scileanna cumasaithe amháin",
-      "disabled": "Taispeáin scileanna díchumasaithe amháin",
-      "api_key": "Scag de réir eochair API"
+      "disabled": "Taispeáin scileanna díchumasaithe amháin"
     },
     "get": {
       "description": "Faigh sonraí do scile de réir aitheantais"
@@ -1027,16 +1061,13 @@
       "provider": "Ainm an tsoláthraí",
       "baseUrl": "Bun URL don nóid",
       "name": "Ainm an nóid",
-      "weight": "Meáchan iarmhíocháin ualaithe",
-      "region": "Clib réigiúin",
+      "type": "Cén API labhraíonn an nód",
+      "apiType": "OpenAI API a fhreastalaíonn ar an nód (comhrá, freagraí, leabaithe, ...)",
       "authHeader": "Ceannteideal údaraithe saincheaptha (key=value)"
     },
     "update": {
       "baseUrl": "Bun URL nua",
-      "name": "Ainm nua",
-      "weight": "Meáchan nua",
-      "region": "Réigiún nua",
-      "enabled": "Cumasaigh nó díchumasaigh (true|false)"
+      "name": "Ainm nua"
     },
     "remove": {
       "yes": "Scipeáil dearbhú"
@@ -1158,9 +1189,6 @@
     "suggest": {
       "description": "Mol an comhoibriúchán is fearr le haghaidh tasc le scóráil AI",
       "task": "Cur síos ar an tasc",
-      "maxCost": "Costas uasta in aghaidh an iarratais i USD",
-      "maxLatencyMs": "Latency uasta i milleasoicindí",
-      "weights": "Meáchain scórála JSON m.sh. {\"latency\":0.7,\"cost\":0.3}",
       "top": "Líon na moltaí is fearr le taispeáint (réamhshocrú: 5)",
       "explain": "Priontáil an fáth chuig stderr",
       "switch": "Gníomhachtaigh an comhoiriú is fearr ranga"
@@ -1292,9 +1320,7 @@
     "filter": "Scag de réir leibhéal (earráid, rabhadh, eolas) — le cultacha leithliseach",
     "lines": "Líon na línte le fáil",
     "timeout": "Am feithimh ceangail i ms",
-    "baseUrl": "URL bonn API OmniRoute",
     "requestId": "Scag de réir ID iarratais",
-    "apiKey": "Scag de réir eochair API",
     "combo": "Scag de réir ainm an chomhá",
     "status": "Scag de réir stádas HTTP",
     "durationMin": "Íosmhéid fad an iarratais i ms",

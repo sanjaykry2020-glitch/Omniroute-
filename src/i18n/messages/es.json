@@ -369,6 +369,8 @@
     "skipToContent": "Saltar al contenido",
     "maintenanceServerIssues": "El servidor está experimentando problemas. Es posible que algunas funciones no estén disponibles.",
     "maintenanceServerUnreachable": "No se puede acceder al servidor. Reconectando...",
+    "sessionEnded": "Tu sesión ha terminado. Copie todo lo que no haya guardado y luego inicie sesión nuevamente.",
+    "signInAgain": "Iniciar sesión nuevamente",
     "accept": "accept",
     "accountId": "accountId",
     "alias": "alias",
@@ -3341,6 +3343,7 @@
     "safeSearchStrict": "Estricta",
     "queryPlaceholder": "Introduce una consulta de búsqueda...",
     "providerAuto": "automático (más barato)",
+    "comboOption": "Combinación: {name}",
     "searchTypeWeb": "web",
     "searchTypeNews": "noticias",
     "optionAny": "cualquiera",
@@ -3773,7 +3776,8 @@
       "5dive": "5dive — flota autoalojada de agentes de codificación; un perfil de autenticación los apunta todos a OmniRoute",
       "whycodes": "Agente CLI autónomo WhyCodes con URL base compatible con OpenAI",
       "mistral-vibe": "Mistral Vibe CLI y vibe-acp agente de codificación — proveedor personalizado a través de ~/.vibe/config.toml",
-      "zed": "Editor de código Zed — agente integrado mediante un proveedor compatible con OpenAI"
+      "zed": "Editor de código Zed — agente integrado mediante un proveedor compatible con OpenAI",
+      "atomcode": "Agente de codificación de terminal AtomCode con un proveedor compatible con OpenAI en config.toml"
     },
     "guides": {
       "cline": {
@@ -3909,6 +3913,33 @@
         },
         "notes": {
           "0": "Kiro requiere cuenta de Amazon."
+        }
+      },
+      "atomcode": {
+        "steps": {
+          "1": {
+            "title": "Instalar",
+            "desc": "npm instala -g @atomgit.com/atomcode"
+          },
+          "2": {
+            "title": "base URL"
+          },
+          "3": {
+            "title": "llave API"
+          },
+          "4": {
+            "title": "Seleccionar modelo"
+          },
+          "5": {
+            "title": "Agregar el proveedor",
+            "desc": "Agregue el siguiente bloque a config.toml. Si el archivo ya tiene una cuenta omniroute, edite esa entrada: TOML no permite la misma tabla dos veces."
+          },
+          "6": {
+            "title": "Conviértalo en el modelo predeterminado"
+          }
+        },
+        "notes": {
+          "0": "AtomCode lee ~/.atomcode/config.toml o $ATOMCODE_HOME/config.toml cuando se establece esa variable. Para otro modelo, agregue uno más [models.* ] tabla con la misma cuenta. AtomCode asume una ventana de contexto de 128000 tokens; establezca context_window en la tabla del modelo cuando el suyo sea diferente."
         }
       },
       "crush": {
@@ -4677,6 +4708,10 @@
     "builderModeGlobal": "Búsqueda de modelo global (Combo personalizado)",
     "builderGlobalSearchPlaceholder": "Buscar modelos en todos los proveedores (por ejemplo, opus, sonnet, deepseek, kimi, qwen)...",
     "builderGlobalAddAll": "Agregar todo",
+    "builderGlobalAddSelected": "Agregar seleccionado ({count})",
+    "builderGlobalClearSelection": "Borrar selección",
+    "builderGlobalHiddenSelections": "{count} seleccionado fuera de estos resultados",
+    "builderGlobalSelectModel": "Seleccione {model} de {provider}",
     "builderGlobalShortcuts": "Atajos:",
     "builderGlobalNoResults": "No se encontró ningún modelo para \"{query}\".",
     "builderGlobalProviderLabel": "Proveedor:",
@@ -7512,14 +7547,15 @@
     "grokWebCookiePlaceholder": "Marcador de posición de la cookie web de Grok",
     "herokuBaseUrlHint": "Sugerencia de la URL base de Heroku",
     "cerebriumBaseUrlHint": "Set this to your Cerebrium deployment's /run endpoint, for example https://api.cerebrium.ai/v4/p-xxxx/my-app/run.",
+    "firecrawlBaseUrlHint": "Mantenga el valor predeterminado para la nube de Firecrawl o ingrese el URL de su servidor Firecrawl autohospedado. La búsqueda web rechaza direcciones locales y privadas a menos que la configuración del servidor lo permita.",
     "hideEmail": "Ocultar correo electrónico",
     "imageProviders": "Proveedores de imágenes",
     "videoProviders": "Generación de vídeo",
     "embeddingRerankProviders": "Incrustaciones y reclasificación",
     "imagesShortLabel": "Etiqueta corta de imágenes",
     "llmProviders": "Proveedores de LLM",
-    "localProviderApiKeyOptionalHint": "Sugerencia de clave de API opcional del proveedor local",
-    "localProviderBaseUrlHint": "Sugerencia de la URL base del proveedor local",
+    "localServerApiKeyOptionalHint": "Opcional. Déjelo en blanco si su servidor {provider} no requiere una clave API.",
+    "localServerBaseUrlHint": "URL de su servidor {provider}. Predeterminado: {baseUrl}",
     "localProviders": "Proveedores locales",
     "maxConcurrentWholeNumberError": "Error: el máximo de solicitudes simultáneas debe ser un número entero",
     "m365TierLabel": "Nivel de Copilot",
@@ -7538,6 +7574,8 @@
     "tierOverrideHelpText": "Fija este proveedor a un nivel de enrutamiento en lugar de permitir que OmniRoute lo deduzca a partir del precio del modelo.",
     "museSparkWebCookieHint": "Sugerencia de la cookie web de Muse Spark",
     "museSparkWebCookiePlaceholder": "Marcador de posición de la cookie web de Muse Spark",
+    "nativeJsonSchemaDescription": "Reenvíe el formato_respuesta json_schema sin cambios en lugar de degradarlo a json_object.",
+    "nativeJsonSchemaLabel": "Soporte de esquema JSON nativo",
     "oauth": "OAuth",
     "openCliTools": "Abrir herramientas de CLI",
     "openSettings": "Abrir configuración",
@@ -8993,6 +9031,31 @@
     "backgroundDegradationDesc": "Detecta automáticamente tareas en segundo plano (títulos, resúmenes) y redirige a modelos más baratos",
     "enableDegradation": "Activar Degradación en Segundo Plano",
     "enableDegradationHint": "Cuando está activado, las tareas en segundo plano como generación de títulos y resúmenes se redirigen automáticamente a modelos más baratos",
+    "taskRoutingTitle": "Enrutamiento basado en tareas",
+    "taskRoutingDesc": "Enrute cada solicitud al modelo que elija para su tipo de tarea",
+    "taskRoutingEnable": "Habilitar el enrutamiento basado en tareas",
+    "taskRoutingEnableHint": "Mientras está activado, el modelo que solicita un cliente se reemplaza por el modelo establecido para el tipo de tarea de la solicitud. Desactivado de forma predeterminada.",
+    "taskRoutingAnchorTitle": "Un modelo por conversación",
+    "taskRoutingAnchorHint": "Decida desde el primer mensaje de la conversación y mantenga ese modelo en cada turno, para que el caché de mensajes se mantenga activo. Recomendado para agentes de codificación como Claude Code y Codex.",
+    "taskRoutingModelsTitle": "Modelo por tipo de tarea",
+    "taskRoutingModelsHint": "Deje un tipo de tarea vacío para mantener el modelo que solicitó el cliente.",
+    "taskRoutingKeepRequested": "Mantener el modelo solicitado",
+    "taskRoutingRestoreDefaults": "Restaurar valores predeterminados",
+    "taskRoutingTaskCoding": "Codificación",
+    "taskRoutingTaskAnalysis": "Análisis",
+    "taskRoutingTaskSummarization": "Resúmenes",
+    "taskRoutingTaskBackground": "Tareas en segundo plano",
+    "taskRoutingTaskVision": "Imágenes",
+    "taskRoutingTaskCreative": "escritura creativa",
+    "taskRoutingTaskChat": "charla general",
+    "taskRoutingComplexityTitle": "Envíe indicaciones complejas a un modelo más sólido",
+    "taskRoutingComplexityHint": "Califica el mensaje de 0 a 100 (el primer mensaje cuando hay un modelo por conversación activado). Las solicitudes de agentes que alcancen o superen el umbral van al modelo siguiente; Las solicitudes sin herramientas, tareas en segundo plano e imágenes nunca funcionan.",
+    "taskRoutingComplexityModel": "Modelo más fuerte",
+    "taskRoutingComplexityThreshold": "Límite",
+    "taskRoutingComplexityModelRequired": "Elija un modelo más potente para activar esto.",
+    "taskRoutingStats": "Solicitudes {detected} comprobadas, {routed} enrutadas",
+    "taskRoutingLoadFailed": "No se puede cargar la configuración de enrutamiento según tareas.",
+    "taskRoutingSaveFailed": "No se pudo guardar el cambio. Intentar otra vez.",
     "tasksDetected": "Tareas detectadas",
     "degradationMap": "Mapa de Degradación de Modelos",
     "premiumModel": "Modelo premium",
@@ -9332,6 +9395,11 @@
     "noExactAliasesConfigured": "No hay alias de coincidencia exacta configurados.",
     "wildcardRulesTitle": "Reglas con comodines",
     "noWildcardAliasesConfigured": "No hay alias con comodines configurados.",
+    "dbAliasesTitle": "DB Alias",
+    "dbAliasesDesc": "Alias almacenados en el espacio de nombres de la base de datos. Participan en el enrutamiento aunque ninguna fila de configuración los muestre aquí.",
+    "noDbAliasesConfigured": "No se almacenan alias DB.",
+    "dbAliasOrphaned": "huérfano",
+    "dbAliasOrphanedTitle": "El proveedor del objetivo ya no existe. Las solicitudes — fallan con 401.",
     "overview": "Resumen",
     "unknownError": "Error desconocido",
     "pricingSourceLiteLLM": "Pricing Source Lite Llm",
@@ -9982,6 +10050,8 @@
     "bankedResetAutoApplyWeeklyFloorHint": "Omita un reinicio de 5 horas cuando a la ventana semanal le quede menos de este porcentaje.",
     "bankedResetAutoApplyExpiringHoursLabel": "Ventana de crédito vencida (horas)",
     "bankedResetAutoApplyExpiringHoursHint": "Un crédito que vence dentro de esta cantidad de horas se puede canjear incluso sin un límite.",
+    "bankedResetAutoApplyExpiringMinutesLabel": "Ventana de crédito vencida (minutos)",
+    "bankedResetAutoApplyExpiringMinutesHint": "Minutos adicionales agregados a las horas anteriores: con horas 0 y minutos 10, un crédito que vence en 10 minutos o menos califica. Vuelva a establecer los minutos en 0 para seguir usando horas completas.",
     "bankedResetAutoApplyExpiringUsedLabel": "Uso mínimo de crédito vencido (%)",
     "bankedResetAutoApplyExpiringUsedHint": "Para créditos que vencen, la cuenta debe haber utilizado al menos este porcentaje de su ventana más ocupada.",
     "bankedResetAutoApplyPoolTitle": "Piscina",
@@ -10580,6 +10650,7 @@
         "usa": "EE. UU.",
         "gdpr": "RGPD (UE)",
         "popia": "POPIA (Sudáfrica)",
+        "russian": "ruso",
         "full": "Completa"
       },
       "builtinTypes": "Tipos integrados",
@@ -10606,7 +10677,12 @@
         "za_id": "Números de identidad sudafricanos",
         "za_phone": "Números de teléfono sudafricanos",
         "za_vat": "Números de IVA sudafricanos",
-        "za_tax_ref": "Referencias fiscales sudafricanas"
+        "za_tax_ref": "Referencias fiscales sudafricanas",
+        "phone_ru": "números de teléfono rusos",
+        "passport_ru": "Pasaportes internos rusos",
+        "snils_ru": "números SNILS rusos",
+        "inn_ru": "impuesto INN ruso IDs",
+        "vin": "Números de identificación del vehículo (VIN)"
       },
       "customPatterns": "Patrones personalizados",
       "customPatternsDesc": "Las coincidencias se reemplazan por [CUSTOM_REDACTED]. Hasta {max} patrones. Se rechazan los patrones con riesgo de backtracking catastrófico.",
@@ -10617,6 +10693,7 @@
       "sampleText": "Texto de ejemplo para probar el patrón",
       "test": "Probar",
       "testMatches": "{count} coincidencias",
+      "notMaskedInStream": "En una respuesta transmitida, parte de esta muestra se enviaría antes de que coincida el patrón.",
       "testFailed": "Patrón rechazado: {message}",
       "add": "Añadir patrón",
       "saved": "Guardado",
@@ -13174,6 +13251,7 @@
     "googleLoopbackTunnelLabel": "O reenvía el puerto del panel a través de SSH y recarga OmniRoute a través del túnel:",
     "googleLoopbackTunnelNote": "Reemplaza {userPlaceholder} con tu nombre de usuario SSH, mantén la terminal abierta, luego abre {localUrl} y conéctate de nuevo desde allí.",
     "googleLoopbackHeadlessAlt": "Para un uso completamente sin cabeza sin ningún callback local, <a>configura tus propias credenciales de Google OAuth</a> más una URL base pública.",
+    "googlePublicCallbackNotice": "Google redirigirá nuevamente a {redirectUri}, que sirve OmniRoute. Si el navegador no regresa a este cuadro de diálogo automáticamente, copie la devolución de llamada URL de la barra de direcciones y péguela a continuación.",
     "remoteAccessInfo": "Acceso remoto: dado que accede a OmniRoute de forma remota, después de la autorización verá una página de error (localhost no encontrado). Esto es normal: simplemente copie la URL completa de la barra de direcciones de su navegador y péguela a continuación.",
     "loopbackMismatchTitle": "No se puede completar el inicio de sesión desde esta dirección",
     "loopbackMismatchWhatHappened": "¿Qué está pasando?",
@@ -14010,7 +14088,27 @@
     "throughputEndToEnd": "De extremo a extremo",
     "throughputRate": "{value} tokens/seg",
     "throughputMeasuredExplanation": "La publicación del primer token utiliza el tiempo entre la primera y la última lectura del proveedor que transporta la salida y excluye el primer token. De un extremo a otro utiliza todos los tokens de salida y la duración completa de la solicitud. La entrega amortiguada puede inflar la tasa medida.",
-    "throughputExplanation": "Ambas tasas usan el mayor de los recuentos de tokens de salida y de razonamiento. La tasa posterior al primer token excluye un TTFT válido; de lo contrario, usa la duración completa. La tasa de extremo a extremo siempre usa la duración completa. Una respuesta almacenada en búfer puede tener una alta tasa de entrega en ráfaga sin una generación del modelo más rápida."
+    "throughputExplanation": "Ambas tasas usan el mayor de los recuentos de tokens de salida y de razonamiento. La tasa posterior al primer token excluye un TTFT válido; de lo contrario, usa la duración completa. La tasa de extremo a extremo siempre usa la duración completa. Una respuesta almacenada en búfer puede tener una alta tasa de entrega en ráfaga sin una generación del modelo más rápida.",
+    "hiddenRows": "{count} escondido",
+    "hideInternal": "Ocultar interno",
+    "hideInternalTooltip": "Ocultar solicitudes internas (sincronización de modelo, prueba de conexión, prueba de modelo, prueba combinada)",
+    "hideEmbeddings": "Ocultar incrustaciones",
+    "hideEmbeddingsTooltip": "Ocultar solicitudes de inserción (/v1/embeddings)",
+    "hideCategories": "Categorías",
+    "hideCategoriesTitle": "Ocultar categorías de solicitud",
+    "hideCategoriesShowAll": "Mostrar todo",
+    "hideCategoriesResetDefaults": "Restablecer valores predeterminados",
+    "categoryEmbeddings": "Incrustaciones",
+    "categoryRerank": "Reclasificar",
+    "categorySearch": "Buscar",
+    "categoryImages": "Imágenes",
+    "categoryVideos": "Vídeos",
+    "categoryMusic": "Música",
+    "categoryChat": "Charlar",
+    "categoryResponses": "Respuestas",
+    "categoryMessages": "Mensajes",
+    "categoryCompletions": "Terminaciones",
+    "categoryClassify": "Classify/Segment"
   },
   "proxyLogger": {
     "filterAll": "Todos",
@@ -14760,6 +14858,7 @@
     "certNotTrusted": "Certificado no confiable",
     "investigatingNotice": "Este agente está siendo investigado. Los hosts y la superficie de la API aún se están confirmando. La configuración estará disponible cuando se documente la API upstream.",
     "modelMappingsLabel": "Asignaciones de modelos",
+    "captureOnlyNotice": "Solo captura: AgentBridge registra las solicitudes de este agente a los hosts anteriores en Traffic Inspector y las reenvía sin cambios. Las asignaciones de modelos no se aplican.",
     "sourceModel": "Modelo de origen (nativo del agente)",
     "targetModel": "Modelo de destino (OmniRoute)",
     "noMappings": "No hay asignaciones de modelos configuradas. Ejecuta el asistente de configuración para detectar automáticamente los modelos.",
@@ -16328,6 +16427,10 @@
       "ANTIGRAVITY_GO_TLS_TRANSPORT_ENABLED": {
         "label": "Antigravedad CLI: Ir crypto/tls HTTP/1.1 Transporte",
         "description": "Enrute las solicitudes salientes de Antigravity CLI a través del sidecar opcional Go HTTP/1.1. El sidecar debe estar disponible al inicio. La recuperación estándar se utiliza cuando el sidecar no está disponible o es seguro volver a intentarlo. Desactivado de forma predeterminada."
+      },
+      "TAG_WARM_REQUESTS": {
+        "label": "Solicitudes activadas de caché de etiquetas",
+        "description": "Almacene el tipo de solicitud cache_warm en el registro de llamadas para una solicitud que limita su salida a 1 token (max_tokens, max_completion_tokens o max_output_tokens) y nombra una sesión de cliente, la forma de una reproducción en caliente de caché de aviso, de modo que el tráfico en caliente se pueda diferenciar de los turnos de los usuarios. Solo una etiqueta de registro: los contadores de enrutamiento, cuota y uso no cambian. Desactivado de forma predeterminada: esas filas mantienen un tipo de solicitud vacío, como antes."
       }
     },
     "envOnlyHint": "Leer desde el entorno de implementación. El tablero no puede cambiarlo."
@@ -17913,6 +18016,9 @@
     "autoRefreshTitle": "Con qué frecuencia esta lista se vuelve a obtener desde el servidor.",
     "autoRefresh": "Actualización automática",
     "loading": "Cargando conversaciones...",
+    "noConversations": "Aún no hay conversaciones de varios turnos.",
+    "generating": "Generando…",
+    "turnsCount": "{count, plural, one {giro #} other {# gira}}",
     "colConversation": "Conversación",
     "colTurns": "Turnos",
     "colContinuation": "Continuación",
@@ -17973,7 +18079,24 @@
     "btnDisable": "Desactivar",
     "btnEnable": "Activar",
     "btnEdit": "Editar",
-    "btnDelete": "Eliminar"
+    "btnDelete": "Eliminar",
+    "fieldName": "Nombre",
+    "fieldNamePlaceholder": "Almacén de producción",
+    "fieldType": "Tipo de destino",
+    "keepStoredValue": "Déjelo en blanco para mantener el valor almacenado.",
+    "fieldBatchSize": "Tamaño del lote",
+    "fieldBatchSizeHint": "Filas por lote de cursor",
+    "fieldMaxRows": "Número máximo de filas por ejecución",
+    "fieldMaxRowsHint": "Limita una sola carrera por hora",
+    "fieldIncludeBodies": "Exportar mensajes y respuestas",
+    "fieldIncludeBodiesNotice": "Envía las cargas útiles de solicitud y respuesta que se muestran en el panel de detalles de Registros, incluidas las vistas de cliente y proveedor de cada llamada. Los campos de credenciales están redactados. Las claves pegadas en un mensaje no lo son. Los datos personales en mensajes y respuestas se envían desenmascarados a menos que el enmascaramiento PII (PII_RESPONSE_SANITIZATION, desactivado de forma predeterminada) estuviera activado cuando se registró la llamada. Las llamadas realizadas con una clave API sin registro no almacenan cargas útiles, por lo que no llevan ninguna.",
+    "fieldMaxBodyBytes": "Bytes de carga útil máximos por campo",
+    "fieldMaxBodyBytesHint": "Las cargas útiles más largas se truncan, no se eliminan",
+    "fieldEnabled": "Incluye — habilitado en la exportación horaria.",
+    "saveChanges": "Guardar cambios",
+    "createDestination": "Crear destino",
+    "editDialogTitle": "Editar destino de exportación",
+    "addDialogTitle": "Agregar destino de exportación"
   },
   "cliproxyHealth": {
     "cardTitle": "Cuentas CLIProxyAPI",
