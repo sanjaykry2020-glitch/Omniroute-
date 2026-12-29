@@ -105,9 +105,7 @@ omniroute audit get <id>
 - `--filter <level>`
 - `--lines <n>`
 - `--timeout <ms>`
-- `--base-url <url>`
 - `--request-id <id>`
-- `--api-key <key>`
 - `--combo <name>`
 - `--status <code>`
 - `--duration-min <ms>`
