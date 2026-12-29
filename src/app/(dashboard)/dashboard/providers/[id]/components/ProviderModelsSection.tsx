@@ -19,8 +19,10 @@ import { matchesModelCatalogQuery } from "@/shared/utils/modelCatalogSearch";
 import { sortModelsFreeFirst } from "@/shared/utils/freeModels";
 import { isModelFreeForProviderPage } from "../providerModelFreeFilter";
 import {
+  buildCompatMap,
   getDisplayModelAlias,
   providerText,
+  resolveModelNoLogOverride,
   type ProviderMessageTranslator,
 } from "../providerPageHelpers";
 import ModelRow, { ModelVisibilityToolbar } from "./ModelRow";
@@ -199,6 +201,14 @@ export default function ProviderModelsSection({
 }: ProviderModelsSectionProps) {
   const [freeFilter, setFreeFilter] = useState<"all" | "free" | "paid">("all");
   const [sortFreeFirst, setSortFreeFirst] = useState(false);
+  const customModelMap = useMemo(
+    () => buildCompatMap(modelMeta.customModels ?? []),
+    [modelMeta.customModels]
+  );
+  const compatOverrideMap = useMemo(
+    () => buildCompatMap(modelMeta.modelCompatOverrides ?? []),
+    [modelMeta.modelCompatOverrides]
+  );
   // #22041: the Free filter/sort/badge use the same display rule as the badge
   // elsewhere (isModelFreeBadge + the strict flag), not the routing decider.
   const strictFreeBadge = useStrictFreeBadge();
@@ -326,6 +336,7 @@ export default function ProviderModelsSection({
           availableModels={syncedAvailableModels}
           syncedCatalogAuthoritative={syncedCatalogAuthoritative}
           customModels={modelMeta.customModels}
+          modelCompatOverrides={modelMeta.modelCompatOverrides}
           fallbackModels={compatibleFallbackModels}
           endpointAdapters={modelMeta.endpointAdapters ?? {}}
           description={description}
@@ -410,6 +421,7 @@ export default function ProviderModelsSection({
           syncedCatalogAuthoritative={syncedCatalogAuthoritative}
           availableModels={syncedAvailableModels}
           customModels={modelMeta.customModels}
+          modelCompatOverrides={modelMeta.modelCompatOverrides}
           endpointAdapters={modelMeta.endpointAdapters ?? {}}
           description={passthroughDescription}
           inputLabel={passthroughInputLabel}
@@ -568,7 +580,10 @@ export default function ProviderModelsSection({
           return (
             <ModelRow
               key={model.id}
-              model={model}
+              model={{
+                ...model,
+                noLog: resolveModelNoLogOverride(model.id, customModelMap, compatOverrideMap),
+              }}
               endpointInfo={(() => {
                 const discovered = syncedAvailableModels.find((row) => row.id === model.id);
                 const operator = modelMeta.customModels.find((row) => row.id === model.id);
