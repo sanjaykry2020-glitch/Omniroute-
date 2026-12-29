@@ -402,9 +402,21 @@ export function findHeldScore(
   );
 }
 
-/** Pick for a conversation in progress: its held candidate, unless the best one clearly wins. */
-export function keepHeldOrBest(ranked: ScoredProvider[], held: ScoredProvider): ScoredProvider {
-  return ranked[0].score - held.score < CLEAR_WINNER_THRESHOLD ? held : ranked[0];
+/**
+ * Pick for a conversation in progress: `held`, unless another candidate clearly wins. The lead does
+ * not count what a rival gains from a lower price: a move costs the upstream prompt cache. A higher
+ * price still counts against it.
+ */
+export function keepHeldOrBest(
+  ranked: ScoredProvider[],
+  held: ScoredProvider,
+  weights: ScoringWeights = DEFAULT_WEIGHTS
+): ScoredProvider {
+  const winner = ranked.find((entry) => {
+    const cheaperBy = Math.max(0, entry.factors.costInv - held.factors.costInv);
+    return entry.score - held.score - weights.costInv * cheaperBy >= CLEAR_WINNER_THRESHOLD;
+  });
+  return winner ?? held;
 }
 
 /**
